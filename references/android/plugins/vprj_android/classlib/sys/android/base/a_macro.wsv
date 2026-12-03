@@ -1,0 +1,37 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "提供一些安卓项目需要使用的嵌入宏" @文档 = "category = \"封装常用宏\"">
+
+# @begin
+#
+# // 执行指定的UI修改动作,根据当前是否处于UI线程而采用不同的执行方法.
+# @def_macro RUN_UI_ACTION(action)        \
+#     if (@dt<应用程序>.sIsUiThread ()) {  \
+#         try {                           \
+#             action;                     \
+#         } catch (Exception e) { }       \
+#     } else {                            \
+#         @m<RUN_ON_UI_THREAD> (action)   \
+#     }
+#
+# // 通知在UI线程中执行指定的动作
+# @def_macro RUN_ON_UI_THREAD(action)  \
+#     @dt<应用程序>.sRunOnUiThread (new Runnable () {  \
+#         @Override public void run () {  \
+#             try {                       \
+#                 action;                 \
+#             } catch (Exception e) { }   \
+#         } } );
+#
+# // 安卓组件转火山组件
+# @def_macro ToVolview(view,volview)                           \
+#     if (view != null) {                                      \
+#         volview vol = null;                                  \                        
+#          vol = new volview (view.getContext(), view, null);  \  // 直接通过原生组件创建火山组件
+#          vol.@an<onInitControlContent> (view.getContext(), null);  \
+#          vol.SetView(view);    \
+#         return vol; }  \
+#     return null;
+#
+# @end
+#

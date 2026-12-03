@@ -1,0 +1,2360 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.图表 <注释 = "提供各类安卓图表组件." 注释 = "开源地址：https://github.com/lecho/hellocharts-android">
+
+# 图表组件===
+
+类 图表组件基础类 <公开 基础类 = 窗口组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "所有图表类型窗口组件的基础类." 编辑时信息 = "1A7FE5, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @禁止创建对象 = 真 @安卓.外部库 = "charts_lib\\hellocharts-library-1.5.8.jar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar"
+        @java.导入 = "lecho.lib.hellocharts.view.AbstractChartView" @安卓.编译时系统需求 = 28>
+{
+
+    # @ @m<DEFINE_ABS_CONTROL> (图表组件基础类, AbstractChartView)
+    #
+    # 属性 ---
+
+    方法 滚动容器可用 <公开 属性读 类型 = 逻辑型 注释 = "获取当前组件是否已启用滚动方案." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetAbstractChartView ().isContainerScrollEnabled ()
+    }
+
+    方法 支持数据动画监听 <公开 属性写 注释 = "设置当前组件是否启用数据加载动画监听.">
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        @ if (@<是否监听>){
+        @     lecho.lib.hellocharts.animation.ChartAnimationListener listener = new lecho.lib.hellocharts.animation.ChartAnimationListener(){
+        @         @Override public void onAnimationStarted() { @<数据加载动画已开始>(); }
+        @         @Override public void onAnimationFinished() { @<数据加载动画已结束>(); }
+        @     };
+        @     GetAbstractChartView ().setDataAnimationListener(listener);
+        @ }else{
+        @     GetAbstractChartView ().setDataAnimationListener(null);
+        @ }
+    }
+
+    方法 支持视图区域动画监听 <公开 属性写 注释 = "设置当前组件是否启用视图区域改变动画监听.">
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        @ if (@<是否监听>){
+        @     lecho.lib.hellocharts.animation.ChartAnimationListener listener = new lecho.lib.hellocharts.animation.ChartAnimationListener(){
+        @         @Override public void onAnimationStarted() { @<视图区域动画已开始>(); }
+        @         @Override public void onAnimationFinished() { @<视图区域动画已结束>(); }
+        @     };
+        @     GetAbstractChartView ().setViewportAnimationListener(listener);
+        @ }else{
+        @     GetAbstractChartView ().setViewportAnimationListener(null);
+        @ }
+    }
+
+    方法 支持视图区域改变监听 <公开 属性写 注释 = "设置当前组件是否启用视图区域改变监听.">
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        @ if (@<是否监听>){
+        @     lecho.lib.hellocharts.listener.ViewportChangeListener listener = new lecho.lib.hellocharts.listener.ViewportChangeListener(){
+        @         @Override public void onViewportChanged(lecho.lib.hellocharts.model.Viewport var1) { @<视图区域改变>(var1); }
+        @     };
+        @     GetAbstractChartView ().setViewportChangeListener(listener);
+        @ }else{
+        @     GetAbstractChartView ().setViewportChangeListener(null);
+        @ }
+    }
+
+    方法 支持值选中显示 <公开 属性写 注释 = "设置当前组件中的内容能否被选中显示.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setValueSelectionEnabled (@<启用>) )
+    }
+
+    方法 支持值选中显示 <公开 属性读 类型 = 逻辑型 注释 = "获取当前组件中的内容能否被选中显示." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetAbstractChartView ().isValueSelectionEnabled ()
+    }
+
+    方法 支持滚动 <公开 属性写 注释 = "设置当前组件中的内容能否跟随手势滚动显示.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setScrollEnabled (@<启用>) )
+    }
+
+    方法 支持滚动 <公开 属性读 类型 = 逻辑型 注释 = "获取当前组件中的内容能否跟随手势滚动显示." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetAbstractChartView ().isScrollEnabled ()
+    }
+
+    方法 支持缩放 <公开 属性写 注释 = "设置当前组件中的内容能否缩放显示.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setZoomEnabled (@<启用>) )
+    }
+
+    方法 支持缩放 <公开 属性读 类型 = 逻辑型 注释 = "获取当前组件中的内容能否缩放显示." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetAbstractChartView ().isZoomEnabled ()
+    }
+
+    方法 支持交互 <公开 属性写 注释 = "设置当前组件中的内容能否与用户交互.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setInteractive (@<启用>) )
+    }
+
+    方法 支持交互 <公开 属性读 类型 = 逻辑型 注释 = "获取当前组件中的内容能否与用户交互." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetAbstractChartView ().isInteractive ()
+    }
+
+    方法 支持点击 <公开 属性写 注释 = "设置当前组件中的内容能否被点击(触摸).">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setValueTouchEnabled (@<启用>) )
+    }
+
+    方法 支持点击 <公开 属性读 类型 = 逻辑型 注释 = "获取当前组件中的内容能否被点击(触摸)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetAbstractChartView ().isValueTouchEnabled ()
+    }
+
+    方法 自动适应大小 <公开 属性写 注释 = "设置当前组件的视图框是否启用自动适应大小功能.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setViewportCalculationEnabled (@<启用>) )
+    }
+
+    方法 自动适应大小 <公开 属性读 类型 = 逻辑型 注释 = "获取当前组件的视图框是否已启用自动适应大小功能." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetAbstractChartView ().isViewportCalculationEnabled ()
+    }
+
+    方法 现行视图区域 <公开 属性写 注释 = "设置当前组件当前可视的视图区域.">
+    参数 视图区域 <类型 = 图表组件视图区域类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setCurrentViewport (@<视图区域>) )
+    }
+
+    方法 现行视图区域 <公开 属性读 类型 = 图表组件视图区域类 注释 = "获取当前组件当前可视的视图区域." @禁止流程检查 = 真>
+    {
+        @ return GetAbstractChartView ().getCurrentViewport ();
+    }
+
+    方法 动画置视图区域 <公开 属性写 注释 = "设置当前图表的可视区域并且启用默认动画显示.">
+    参数 视图区域 <类型 = 图表组件视图区域类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setCurrentViewportWithAnimation(@<视图区域>) )
+    }
+
+    方法 最大视图区域 <公开 属性写 注释 = "设置当前组件的最大视图区域.">
+    参数 视图区域 <类型 = 图表组件视图区域类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setMaximumViewport (@<视图区域>) )
+    }
+
+    方法 最大视图区域 <公开 属性读 类型 = 图表组件视图区域类 注释 = "获取当前组件的最大视图区域." @禁止流程检查 = 真>
+    {
+        @ return GetAbstractChartView ().getMaximumViewport ();
+    }
+
+    方法 缩放级别 <公开 属性读 类型 = 小数 注释 = "获取当前组件的缩放级别." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetAbstractChartView ().getZoomLevel ()
+    }
+
+    方法 最大缩放级别 <公开 属性写 注释 = "设置当前组件的最大缩放级别.">
+    参数 级别 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setMaxZoom ((float)@<级别>) )
+    }
+
+    方法 最大缩放级别 <公开 属性读 类型 = 小数 注释 = "获取当前组件的最大缩放级别." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetAbstractChartView ().getMaxZoom ()
+    }
+
+    方法 缩放类型 <公开 属性读 类型 = 图表组件缩放类型 注释 = "获取当前组件的缩放类型." 返回值注释 = "1:横向缩放;" 返回值注释 = "2:纵向缩放;" 返回值注释 = "3:横纵缩放." @禁止流程检查 = 真>
+    {
+        @ lecho.lib.hellocharts.gesture.ZoomType type = GetAbstractChartView ().getZoomType();
+        @ return ( type == lecho.lib.hellocharts.gesture.ZoomType.HORIZONTAL ? 1 : type == lecho.lib.hellocharts.gesture.ZoomType.VERTICAL ? 2 : 3 );
+    }
+
+    方法 缩放类型 <公开 属性写 注释 = "设置当前组件的缩放类型.">
+    参数 类型 <类型 = 图表组件缩放类型 注释 = "可选值:" 注释 = "1:横向缩放;" 注释 = "2:纵向缩放;" 注释 = "3:横纵缩放." @常量参数 = 真 @默认值 = 图表组件缩放类型.横纵缩放>
+    {
+        @ @m<RUN_UI_ACTION> ( 
+        @     GetAbstractChartView ().setZoomType (
+        @         (@<类型> == 1 ? lecho.lib.hellocharts.gesture.ZoomType.HORIZONTAL : @<类型> == 2 ? lecho.lib.hellocharts.gesture.ZoomType.VERTICAL : lecho.lib.hellocharts.gesture.ZoomType.HORIZONTAL_AND_VERTICAL)
+        @ ) )
+    }
+
+    # 方法 ---
+
+    方法 纵向滚动方案 <公开 注释 = "设置是否启用滚动容器以及指定的滚动方案.">
+    参数 是否启用 <类型 = 逻辑型 注释 = "是否启用滚动效果." @常量参数 = 真>
+    参数 是否纵向 <类型 = 逻辑型 @默认值 = 真 @常量参数 = 真>
+    {
+        如果 (是否纵向)
+        {
+            @ @m<RUN_UI_ACTION> ( GetAbstractChartView().setContainerScrollEnabled(@<是否启用>, lecho.lib.hellocharts.gesture.ContainerScrollType.VERTICAL) )
+        }
+        否则
+        {
+            @ @m<RUN_UI_ACTION> ( GetAbstractChartView().setContainerScrollEnabled(@<是否启用>, lecho.lib.hellocharts.gesture.ContainerScrollType.HORIZONTAL) )
+        }
+    }
+
+    方法 重置视图 <公开 注释 = "重置当前图表组件的视图框.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().resetViewports() )
+    }
+
+    方法 开始数据载入动画 <公开 注释 = "开始运行载入数据的加载动画.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().startDataAnimation() )
+    }
+
+    方法 开始数据载入动画2 <公开 注释 = "开始运行载入数据的加载动画.">
+    参数 持续时间 <类型 = 长整数 注释 = "提供动画所欲进行的时长(单位 毫秒)." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().startDataAnimation(@<持续时间>) )
+    }
+
+    方法 取消数据载入动画 <公开 注释 = "取消运行载入数据的加载动画.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().cancelDataAnimation() )
+    }
+
+    方法 置缩放级别 <公开 注释 = "设置当前组件的缩放级别.">
+    参数 X坐标 <类型 = 小数 注释 = "提供所欲缩放焦点位置的X坐标." @常量参数 = 真>
+    参数 Y坐标 <类型 = 小数 注释 = "提供所欲缩放焦点位置的Y坐标." @常量参数 = 真>
+    参数 级别 <类型 = 小数 注释 = "提供所欲设置缩放级别." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setZoomLevel((float)@<X坐标>, (float)@<Y坐标>, (float)@<级别>) )
+    }
+
+    方法 动画置缩放级别 <公开 注释 = "设置当前组件的缩放级别并显示缩放动画.">
+    参数 X坐标 <类型 = 小数 注释 = "提供所欲缩放焦点位置的X坐标." @常量参数 = 真>
+    参数 Y坐标 <类型 = 小数 注释 = "提供所欲缩放焦点位置的Y坐标." @常量参数 = 真>
+    参数 级别 <类型 = 小数 注释 = "提供所欲设置缩放级别." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setZoomLevelWithAnimation((float)@<X坐标>, (float)@<Y坐标>, (float)@<级别>) )
+    }
+
+    方法 动画置视图区域2 <公开 注释 = "设置当前组件现行视图区域并且使用指定的动画时长显示.">
+    参数 视图区域 <类型 = 图表组件视图区域类 @常量参数 = 真>
+    参数 持续时间 <类型 = 长整数 注释 = "设置动画的持续时间(单位 毫秒)." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().setCurrentViewportWithAnimation(@<视图区域>, @<持续时间>) )
+    }
+
+    方法 移动至 <公开 注释 = "将图表移动到指定位置显示.">
+    参数 X坐标 <类型 = 小数 注释 = "提供所欲移动位置的X坐标." @常量参数 = 真>
+    参数 Y坐标 <类型 = 小数 注释 = "提供所欲移动位置的Y坐标." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().moveTo((float)@<X坐标>, (float)@<Y坐标>) )
+    }
+
+    方法 动画移动至 <公开 注释 = "将图表使用动画效果移动到指定位置显示.">
+    参数 X坐标 <类型 = 小数 注释 = "提供所欲移动位置的X坐标." @常量参数 = 真>
+    参数 Y坐标 <类型 = 小数 注释 = "提供所欲移动位置的Y坐标." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAbstractChartView ().moveToWithAnimation((float)@<X坐标>, (float)@<Y坐标>) )
+    }
+
+    # 事件 ---
+
+    方法 数据加载动画已开始 <公开 定义事件 类型 = 整数 注释 = "当调用\"开始数据加载动画\"后,动画开始将会响应本事件.">
+
+    方法 数据加载动画已结束 <公开 定义事件 类型 = 整数 注释 = "当调用\"开始数据加载动画\"后,动画结束将会响应本事件.">
+
+    方法 视图区域动画已开始 <公开 定义事件 类型 = 整数 注释 = "当视图区域改变,并且调用相关动画改变方法,将会响应本事件.">
+
+    方法 视图区域动画已结束 <公开 定义事件 类型 = 整数 注释 = "当视图区域改变,并且调用相关动画改变方法,将会响应本事件.">
+
+    方法 视图区域改变 <公开 定义事件 类型 = 整数 注释 = "当视图区域发生改变时,将会响应本事件.">
+    参数 当前区域对象 <类型 = 图表组件视图区域类>
+    {
+
+    }
+}
+
+类 图表组件缩放类型 <公开 注释 = "图表组件的缩放类型常量." 折叠 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 横向缩放 <公开 值 = 1>
+    常量 纵向缩放 <公开 值 = 2>
+    常量 横纵缩放 <公开 值 = 3>
+}
+
+类 折线图 <公开 基础类 = 图表组件基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "折线图组件." 编辑时信息 = "1A3FE5, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @java.导入 = "lecho.lib.hellocharts.view.LineChartView"
+        @安卓.窗口组件.布局配置 = "native_class = lecho.lib.hellocharts.view.LineChartView\ncategory = \"图表组件\"\nicon=\"..\\ctrl_echarts\\icon\\折线图.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (折线图, LineChartView)
+    #
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ GetLineChartView().setOnValueTouchListener( new lecho.lib.hellocharts.listener.LineChartOnValueSelectListener(){
+        @     @Override public void onValueSelected(int var1, int var2, lecho.lib.hellocharts.model.PointValue var3) { @<值内容被选中>(var1, var2, var3); }
+        @     @Override public void onValueDeselected() { @<值内容脱离选中>(); }
+        @ } );
+    }
+
+    # 属性 ---
+
+    方法 图表数据 <公开 属性写 注释 = "为当前图表组件设置数据并显示.">
+    参数 数据对象 <类型 = 折线图数据类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetLineChartView ().setLineChartData(@<数据对象>) )
+    }
+
+    方法 图表数据 <公开 属性读 类型 = 折线图数据类 注释 = "获取当前图表组件的数据对象." @禁止流程检查 = 真>
+    {
+        @ return GetLineChartView ().getLineChartData();
+    }
+
+    # 事件 ---
+
+    方法 值内容被选中 <公开 定义事件 类型 = 整数 注释 = "当折线图中内容元素被选中时,将会响应本事件.">
+    参数 线索引 <类型 = 整数 注释 = "被选中的线索引.">
+    参数 点索引 <类型 = 整数 注释 = "被选中的点索引.">
+    参数 值对象 <类型 = 图表节点值类 注释 = "被选中的值对象.">
+
+    方法 值内容脱离选中 <公开 定义事件 类型 = 整数 注释 = "当折线图中内容元素脱离选中状态时,将会响应本事件.">
+}
+
+类 折线预览图 <公开 基础类 = 折线图 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "折线图的预览组件." 编辑时信息 = "1A153B, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @java.导入 = "lecho.lib.hellocharts.view.PreviewLineChartView"
+        @安卓.窗口组件.布局配置 = "native_class = lecho.lib.hellocharts.view.PreviewLineChartView\ncategory = \"图表组件\"\nicon=\"..\\ctrl_echarts\\icon\\折线图.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (折线预览图, PreviewLineChartView)
+    # 属性 ---
+
+    方法 预览颜色值 <公开 属性读 类型 = 整数 注释 = "获取预览图的颜色值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPreviewLineChartView().getPreviewColor()
+    }
+
+    方法 预览颜色值 <公开 属性写 注释 = "设置预览图的颜色值.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetPreviewLineChartView().setPreviewColor(@<颜色>) )
+    }
+}
+
+类 柱状图 <公开 基础类 = 图表组件基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "柱状图组件." 编辑时信息 = "1D2A8D, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @java.导入 = "lecho.lib.hellocharts.view.ColumnChartView"
+        @安卓.窗口组件.布局配置 = "native_class = lecho.lib.hellocharts.view.ColumnChartView\ncategory = \"图表组件\"\nicon=\"..\\ctrl_echarts\\icon\\柱状图.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (柱状图, ColumnChartView)
+    #
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ GetColumnChartView().setOnValueTouchListener( new lecho.lib.hellocharts.listener.ColumnChartOnValueSelectListener(){
+        @     @Override public void onValueSelected(int var1, int var2, lecho.lib.hellocharts.model.SubcolumnValue var3) { @<值内容被选中>(var1, var2, var3); }
+        @     @Override public void onValueDeselected() { @<值内容脱离选中>(); }
+        @ } );
+    }
+
+    # 属性 ---
+
+    方法 图表数据 <公开 属性写 注释 = "为当前图表组件设置数据并显示.">
+    参数 数据对象 <类型 = 柱状图数据类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetColumnChartView ().setColumnChartData(@<数据对象>) )
+    }
+
+    方法 图表数据 <公开 属性读 类型 = 柱状图数据类 注释 = "获取当前图表组件的数据对象." @禁止流程检查 = 真>
+    {
+        @ return GetColumnChartView ().getColumnChartData();
+    }
+
+    # 事件 ---
+
+    方法 值内容被选中 <公开 定义事件 类型 = 整数 注释 = "当柱状图中内容元素被选中时,将会响应本事件.">
+    参数 柱子索引 <类型 = 整数 注释 = "被选中的柱子索引.">
+    参数 子柱子索引 <类型 = 整数 注释 = "被选中的子柱子索引.">
+    参数 值对象 <类型 = 图表柱状节点值类 注释 = "被选中的值对象.">
+
+    方法 值内容脱离选中 <公开 定义事件 类型 = 整数 注释 = "当柱状图中内容元素脱离选中状态时,将会响应本事件.">
+}
+
+类 柱状预览图 <公开 基础类 = 柱状图 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "柱状图的预览组件." 编辑时信息 = "19553C, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @java.导入 = "lecho.lib.hellocharts.view.PreviewColumnChartView"
+        @安卓.窗口组件.布局配置 = "native_class = lecho.lib.hellocharts.view.PreviewColumnChartView\ncategory = \"图表组件\"\nicon=\"..\\ctrl_echarts\\icon\\柱状图.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (柱状预览图, PreviewColumnChartView)
+    # 属性 ---
+
+    方法 预览颜色值 <公开 属性读 类型 = 整数 注释 = "获取预览图的颜色值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPreviewColumnChartView().getPreviewColor()
+    }
+
+    方法 预览颜色值 <公开 属性写 注释 = "设置预览图的颜色值.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetPreviewColumnChartView().setPreviewColor(@<颜色>) )
+    }
+}
+
+类 气泡图 <公开 基础类 = 图表组件基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "气泡图组件." 编辑时信息 = "18AA92, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @java.导入 = "lecho.lib.hellocharts.view.BubbleChartView"
+        @安卓.窗口组件.布局配置 = "native_class = lecho.lib.hellocharts.view.BubbleChartView\ncategory = \"图表组件\"\nicon=\"icon\\BubbleChartView.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (气泡图, BubbleChartView)
+    #
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ GetBubbleChartView().setOnValueTouchListener( new lecho.lib.hellocharts.listener.BubbleChartOnValueSelectListener(){
+        @     @Override public void onValueSelected(int var1, lecho.lib.hellocharts.model.BubbleValue var2) { @<值内容被选中>(var1, var2); }
+        @     @Override public void onValueDeselected() { @<值内容脱离选中>(); }
+        @ } );
+    }
+
+    方法 图表数据 <公开 属性写 注释 = "为当前图表组件设置数据并显示.">
+    参数 数据对象 <类型 = 气泡图数据类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetBubbleChartView ().setBubbleChartData(@<数据对象>) )
+    }
+
+    方法 图表数据 <公开 属性读 类型 = 气泡图数据类 注释 = "获取当前图表组件的数据对象." @禁止流程检查 = 真>
+    {
+        @ return GetBubbleChartView ().getBubbleChartData();
+    }
+
+    方法 清除所有间距 <公开 注释 = "清除气泡所有间距.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetBubbleChartView().removeMargins() )
+    }
+
+    # 事件 ---
+
+    方法 值内容被选中 <公开 定义事件 类型 = 整数 注释 = "当饼状图中内容元素被选中时,将会响应本事件.">
+    参数 气泡索引 <类型 = 整数 注释 = "被选中的线索引.">
+    参数 值对象 <类型 = 图表气泡值类 注释 = "被选中的值对象.">
+
+    方法 值内容脱离选中 <公开 定义事件 类型 = 整数 注释 = "当柱状图中内容元素脱离选中状态时,将会响应本事件.">
+}
+
+类 组合统计图 <公开 基础类 = 图表组件基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "组合统计图组件(折线图与柱状图的结合组件)." 编辑时信息 = "183FE7, 0, 0, 0"
+        @文档 = "category = \"窗口组件\"" @java.导入 = "lecho.lib.hellocharts.view.ComboLineColumnChartView"
+        @安卓.窗口组件.布局配置 = "native_class = lecho.lib.hellocharts.view.ComboLineColumnChartView\ncategory = \"图表组件\"\nicon=\"..\\ctrl_echarts\\icon\\K线图.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (组合统计图, ComboLineColumnChartView)
+    #
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ GetComboLineColumnChartView().setOnValueTouchListener( new lecho.lib.hellocharts.listener.ComboLineColumnChartOnValueSelectListener(){
+        @     @Override public void onPointValueSelected(int var1,int var2, lecho.lib.hellocharts.model.PointValue var3) { @<折线值内容被选中>(var1, var2, var3); }
+        @     @Override public void onColumnValueSelected(int var1,int var2, lecho.lib.hellocharts.model.SubcolumnValue var3) { @<柱形值内容被选中>(var1, var2, var3); }
+        @     @Override public void onValueDeselected() { @<值内容脱离选中>(); }
+        @ } );
+    }
+
+    # 方法 ---
+
+    方法 图表数据 <公开 属性写 注释 = "为当前图表组件设置数据并显示.">
+    参数 数据对象 <类型 = 组合统计图数据类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetComboLineColumnChartView ().setComboLineColumnChartData(@<数据对象>) )
+    }
+
+    方法 图表数据 <公开 属性读 类型 = 组合统计图数据类 注释 = "获取当前图表组件的数据对象." @禁止流程检查 = 真>
+    {
+        @ return GetComboLineColumnChartView ().getComboLineColumnChartData();
+    }
+
+    # 事件 ---
+
+    方法 柱形值内容被选中 <公开 定义事件 类型 = 整数 注释 = "当柱状图中内容元素被选中时,将会响应本事件.">
+    参数 柱子索引 <类型 = 整数 注释 = "被选中的柱子索引.">
+    参数 子柱子索引 <类型 = 整数 注释 = "被选中的子柱子索引.">
+    参数 值对象 <类型 = 图表柱状节点值类 注释 = "被选中的值对象.">
+
+    方法 折线值内容被选中 <公开 定义事件 类型 = 整数 注释 = "当折线图中内容元素被选中时,将会响应本事件.">
+    参数 线索引 <类型 = 整数 注释 = "被选中的线索引.">
+    参数 点索引 <类型 = 整数 注释 = "被选中的点索引.">
+    参数 值对象 <类型 = 图表节点值类 注释 = "被选中的值对象.">
+
+    方法 值内容脱离选中 <公开 定义事件 类型 = 整数 注释 = "当柱状图中内容元素脱离选中状态时,将会响应本事件.">
+}
+
+类 饼状图 <公开 基础类 = 图表组件基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "饼状图组件." 编辑时信息 = "1C1539, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @java.导入 = "lecho.lib.hellocharts.view.PieChartView"
+        @安卓.窗口组件.布局配置 = "native_class = lecho.lib.hellocharts.view.PieChartView\ncategory = \"图表组件\"\nicon=\"..\\ctrl_echarts\\icon\\饼图.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (饼状图, PieChartView)
+    #
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ GetPieChartView().setOnValueTouchListener( new lecho.lib.hellocharts.listener.PieChartOnValueSelectListener(){
+        @     @Override public void onValueSelected(int var1, lecho.lib.hellocharts.model.SliceValue var2) { @<值内容被选中>(var1, var2); }
+        @     @Override public void onValueDeselected() { @<值内容脱离选中>(); }
+        @ } );
+    }
+
+    # 属性 ---
+
+    方法 图表数据 <公开 属性写 注释 = "为当前图表组件设置数据并显示.">
+    参数 数据对象 <类型 = 饼状图数据类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetPieChartView ().setPieChartData(@<数据对象>) )
+    }
+
+    方法 图表数据 <公开 属性读 类型 = 饼状图数据类 注释 = "获取当前图表组件的数据对象." @禁止流程检查 = 真>
+    {
+        @ return GetPieChartView ().getPieChartData();
+    }
+
+    方法 扇形区域 <公开 属性读 类型 = 小数矩形类 注释 = "获取当前图表组件的扇形区域." @禁止流程检查 = 真>
+    {
+        @ return GetPieChartView ().getCircleOval();
+    }
+
+    方法 扇形区域 <公开 属性写 注释 = "设置当前图表组件的扇形区域,可用此方法为饼图设置不同形状(如椭圆)." @禁止流程检查 = 真>
+    参数 区域 <类型 = 小数矩形类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetPieChartView ().setCircleOval(@<区域>) )
+    }
+
+    方法 当前旋转角度 <公开 属性读 类型 = 整数 注释 = "获取当前图表组件的旋转角度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPieChartView ().getChartRotation()
+    }
+
+    方法 支持手动旋转 <公开 属性读 类型 = 逻辑型 注释 = "获取当前图表组件是否支持手动旋转." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPieChartView ().isChartRotationEnabled()
+    }
+
+    方法 支持手动旋转 <公开 属性写 注释 = "设置当前图表组件是否支持手动旋转." @禁止流程检查 = 真>
+    参数 支持 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetPieChartView ().setChartRotationEnabled(@<支持>) )
+    }
+
+    方法 视图比例 <公开 属性读 类型 = 小数 注释 = "获取当前图表组件所占视图比例." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPieChartView ().getCircleFillRatio()
+    }
+
+    方法 视图比例 <公开 属性写 注释 = "设置当前图表组件所占视图比例." @禁止流程检查 = 真>
+    参数 值 <类型 = 小数 注释 = "0-1之间,如提供0.5表示饼图会占当前图表组件整个空间的50%." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetPieChartView ().setCircleFillRatio((float)@<值>) )
+    }
+
+    # 方法 ---
+
+    方法 置当前旋转角度 <公开 注释 = "设置当前图表组件的旋转角度.">
+    参数 旋转度 <类型 = 整数 注释 = "提供所欲旋转的度数." @常量参数 = 真>
+    参数 是否动画 <类型 = 逻辑型 注释 = "是否启用旋转动画." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetPieChartView ().setChartRotation(@<旋转度>, @<是否动画>) )
+    }
+
+    # 事件 ---
+
+    方法 值内容被选中 <公开 定义事件 类型 = 整数 注释 = "当饼状图中内容元素被选中时,将会响应本事件.">
+    参数 切片索引 <类型 = 整数 注释 = "被选中的线索引.">
+    参数 值对象 <类型 = 图表切片值类 注释 = "被选中的值对象.">
+
+    方法 值内容脱离选中 <公开 定义事件 类型 = 整数 注释 = "当柱状图中内容元素脱离选中状态时,将会响应本事件.">
+}
+
+# 图表辅助类/数据类/其他杂类 ====
+
+类 图表节点值类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示图表组件中所设置内容的某个节点的值." 编辑时信息 = "D2A9D, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "lecho.lib.hellocharts.model.PointValue">
+{
+    方法 创建 <公开 静态 类型 = 图表节点值类 注释 = "根据指定的X轴/Y轴位置创建本节点对象." @嵌入式方法 = "">
+    参数 X轴位置 <类型 = 小数>
+    参数 Y轴位置 <类型 = 小数>
+    {
+        @ new lecho.lib.hellocharts.model.PointValue((float)@<X轴位置>, (float)@<Y轴位置>)
+    }
+
+    # 属性 ---
+
+    方法 X轴位置 <公开 静态 属性读 类型 = 小数 注释 = "获取节点在X轴上的位置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表节点值类>
+    {
+        @ @<欲操作本对象>.getX()
+    }
+
+    方法 Y轴位置 <公开 静态 属性读 类型 = 小数 注释 = "获取节点在Y轴上的位置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表节点值类>
+    {
+        @ @<欲操作本对象>.getY()
+    }
+
+    # 方法 ---
+
+    方法 置位置 <公开 静态 注释 = "为当前节点对象设置指定位置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表节点值类>
+    参数 X轴位置 <类型 = 小数>
+    参数 Y轴位置 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.set((float)@<X轴位置>, (float)@<Y轴位置>)
+    }
+
+    方法 置标签值 <公开 静态 注释 = "设置当前节点对象所包含的标签值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表节点值类>
+    参数 值 <类型 = 文本型 注释 = "提供所欲设置的值.">
+    {
+        @ @<欲操作本对象>.setLabel(@<值>)
+    }
+
+    方法 取标签值 <公开 静态 类型 = "字符[]" 注释 = "获取当前节点对象所包含的标签值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表节点值类>
+    {
+        @ @<欲操作本对象>.getLabelAsChars()
+    }
+
+    方法 置动画目标值 <公开 静态 注释 = "设置当前节点动画目标值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表节点值类>
+    参数 X轴目标位置 <类型 = 小数>
+    参数 Y轴目标位置 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.setTarget((float)@<X轴目标位置>, (float)@<Y轴目标位置>)
+    }
+}
+
+类 图表节点值集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表节点值类,图表节点值枚举器类">
+
+类 图表节点值数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表节点值类,图表节点值集合类">
+
+类 图表节点值枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表节点值类">
+
+类 图表节点值列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表节点值类, 图表节点值集合类, 图表节点值列表枚举器类">
+
+类 图表节点值列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表节点值类, 图表节点值枚举器类">
+
+类 图表节点值数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表节点值类, 图表节点值列表类">
+
+# ---
+
+类 图表柱状节点值类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示柱状图表中的节点值." 编辑时信息 = "1E2A8C, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "lecho.lib.hellocharts.model.SubcolumnValue">
+{
+    方法 创建 <公开 静态 类型 = 图表柱状节点值类 注释 = "根据指定的数据值创建本节点对象." @嵌入式方法 = "">
+    参数 值 <类型 = 小数>
+    {
+        @ new lecho.lib.hellocharts.model.SubcolumnValue((float)@<值>)
+    }
+
+    方法 创建2 <公开 静态 类型 = 图表柱状节点值类 注释 = "根据指定的数据值创建本节点对象." @嵌入式方法 = "">
+    参数 数据值 <类型 = 小数>
+    参数 颜色值 <类型 = 整数 注释 = "所欲显示的柱子颜色值.">
+    {
+        @ new lecho.lib.hellocharts.model.SubcolumnValue((float)@<数据值>, @<颜色值>)
+    }
+
+    # 属性 ---
+
+    方法 数据值 <公开 静态 属性读 类型 = 小数 注释 = "获取节点的数据值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表柱状节点值类>
+    {
+        @ @<欲操作本对象>.getValue()
+    }
+
+    方法 数据值 <公开 静态 属性写 注释 = "设置节点的数据值.">
+    参数 欲操作本对象 <类型 = 图表柱状节点值类>
+    参数 值 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.setValue((float)@<值>);
+    }
+
+    方法 颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取柱子节点颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表柱状节点值类>
+    {
+        @ @<欲操作本对象>.getColor()
+    }
+
+    方法 混合颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取柱子节点混合处理后的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表柱状节点值类>
+    {
+        @ @<欲操作本对象>.getDarkenColor()
+    }
+
+    方法 颜色 <公开 静态 属性写 注释 = "设置柱子节点颜色.">
+    参数 欲操作本对象 <类型 = 图表柱状节点值类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setColor(@<颜色值>);
+    }
+
+    # 方法 ---
+
+    方法 置标签值 <公开 静态 注释 = "设置当前节点对象所包含的标签值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表柱状节点值类>
+    参数 值 <类型 = 文本型 注释 = "提供所欲设置的值.">
+    {
+        @ @<欲操作本对象>.setLabel(@<值>)
+    }
+
+    方法 取标签值 <公开 静态 类型 = "字符[]" 注释 = "获取当前节点对象所包含的标签值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表柱状节点值类>
+    {
+        @ @<欲操作本对象>.getLabelAsChars()
+    }
+
+    方法 置动画目标值 <公开 静态 注释 = "设置当前节点动画目标值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表柱状节点值类>
+    参数 目标值 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.setTarget((float)@<目标值>)
+    }
+}
+
+类 图表柱状节点值集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱状节点值类,图表柱状节点值枚举器类">
+
+类 图表柱状节点值数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱状节点值类,图表柱状节点值集合类">
+
+类 图表柱状节点值枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱状节点值类">
+
+类 图表柱状节点值列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\""
+        @模板实现类 = "图表柱状节点值类, 图表柱状节点值集合类, 图表柱状节点值列表枚举器类">
+
+类 图表柱状节点值列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱状节点值类, 图表柱状节点值枚举器类">
+
+类 图表柱状节点值数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱状节点值类, 图表柱状节点值列表类">
+
+类 图表切片值类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示饼状图的切片值." @文档 = "category = \"辅助类\""
+        @别名 = "lecho.lib.hellocharts.model.SliceValue">
+{
+    方法 创建 <公开 静态 类型 = 图表切片值类 注释 = "根据指定的数据值创建本切片对象." @嵌入式方法 = "">
+    参数 值 <类型 = 小数>
+    {
+        @ new lecho.lib.hellocharts.model.SliceValue((float)@<值>)
+    }
+
+    方法 创建2 <公开 静态 类型 = 图表切片值类 注释 = "根据指定的数据值创建本切片对象." @嵌入式方法 = "">
+    参数 数据值 <类型 = 小数>
+    参数 颜色值 <类型 = 整数 注释 = "所欲显示的切片颜色值.">
+    {
+        @ new lecho.lib.hellocharts.model.SliceValue((float)@<数据值>, @<颜色值>)
+    }
+
+    # 属性 ---
+
+    方法 数据值 <公开 静态 属性读 类型 = 小数 注释 = "获取切片的数据值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表切片值类>
+    {
+        @ @<欲操作本对象>.getValue()
+    }
+
+    方法 数据值 <公开 静态 属性写 注释 = "设置切片的数据值.">
+    参数 欲操作本对象 <类型 = 图表切片值类>
+    参数 值 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.setValue((float)@<值>);
+    }
+
+    方法 颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取切片颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表切片值类>
+    {
+        @ @<欲操作本对象>.getColor()
+    }
+
+    方法 颜色 <公开 静态 属性写 注释 = "设置切片颜色.">
+    参数 欲操作本对象 <类型 = 图表切片值类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setColor(@<颜色值>);
+    }
+
+    方法 混合颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取切片混合处理后的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表切片值类>
+    {
+        @ @<欲操作本对象>.getDarkenColor()
+    }
+
+    # 方法 ---
+
+    方法 置标签值 <公开 静态 注释 = "设置当前切片对象所包含的标签值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表切片值类>
+    参数 值 <类型 = 文本型 注释 = "提供所欲设置的值.">
+    {
+        @ @<欲操作本对象>.setLabel(@<值>)
+    }
+
+    方法 取标签值 <公开 静态 类型 = "字符[]" 注释 = "获取当前切片对象所包含的标签值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表切片值类>
+    {
+        @ @<欲操作本对象>.getLabelAsChars()
+    }
+
+    方法 置动画目标值 <公开 静态 注释 = "设置当前切片动画目标值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表切片值类>
+    参数 目标值 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.setTarget((float)@<目标值>)
+    }
+}
+
+类 图表切片值集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表切片值类,图表切片值枚举器类">
+
+类 图表切片值数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表切片值类,图表切片值集合类">
+
+类 图表切片值枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表切片值类">
+
+类 图表切片值列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 编辑时信息 = "10FFEF, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @模板实现类 = "图表切片值类, 图表切片值集合类, 图表切片值列表枚举器类">
+
+类 图表切片值列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表切片值类, 图表切片值枚举器类">
+
+类 图表切片值数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表切片值类, 图表切片值列表类">
+
+类 图表气泡值类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示气泡图的气泡值." @文档 = "category = \"辅助类\""
+        @别名 = "lecho.lib.hellocharts.model.BubbleValue">
+{
+    方法 创建 <公开 静态 类型 = 图表气泡值类 注释 = "根据指定的数据值创建本气泡值对象." @嵌入式方法 = "">
+    参数 X值 <类型 = 小数 注释 = "X轴线上的位置.">
+    参数 Y值 <类型 = 小数 注释 = "Y轴线上的位置.">
+    参数 Z值 <类型 = 小数 注释 = "Z值表示气泡的半径.">
+    {
+        @ new lecho.lib.hellocharts.model.BubbleValue((float)@<X值>, (float)@<Y值>, (float)@<Z值>)
+    }
+
+    方法 创建2 <公开 静态 类型 = 图表气泡值类 注释 = "根据指定的数据值创建本气泡值对象." @嵌入式方法 = "">
+    参数 X值 <类型 = 小数 注释 = "X轴线上的位置.">
+    参数 Y值 <类型 = 小数 注释 = "Y轴线上的位置.">
+    参数 Z值 <类型 = 小数 注释 = "Z值表示气泡的半径.">
+    参数 颜色值 <类型 = 整数 注释 = "所欲显示的气泡颜色值.">
+    {
+        @ new lecho.lib.hellocharts.model.BubbleValue((float)@<X值>, (float)@<Y值>, (float)@<Z值>, @<颜色值>)
+    }
+
+    # 属性 ---
+
+    方法 X值 <公开 静态 属性读 类型 = 小数 注释 = "获取气泡在X轴线上的位置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    {
+        @ @<欲操作本对象>.getX()
+    }
+
+    方法 Y值 <公开 静态 属性读 类型 = 小数 注释 = "获取气泡在Y轴线上的位置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    {
+        @ @<欲操作本对象>.getY()
+    }
+
+    方法 Z值 <公开 静态 属性读 类型 = 小数 注释 = "获取气泡的半径." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    {
+        @ @<欲操作本对象>.getZ()
+    }
+
+    方法 颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取气泡颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    {
+        @ @<欲操作本对象>.getColor()
+    }
+
+    方法 颜色 <公开 静态 属性写 注释 = "设置气泡颜色.">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setColor(@<颜色值>);
+    }
+
+    方法 混合颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取气泡混合处理后的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    {
+        @ @<欲操作本对象>.getDarkenColor()
+    }
+
+    方法 气泡形状 <公开 静态 属性读 类型 = 整数 注释 = "获取当前气泡所显示的形状." 返回值注释 = "1:圆形;" 返回值注释 = "2:矩形;" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    {
+        @ lecho.lib.hellocharts.model.ValueShape shape = @<欲操作本对象>.getShape();
+        @ return ( shape == lecho.lib.hellocharts.model.ValueShape.CIRCLE ? 1 : 2 );
+    }
+
+    方法 气泡形状 <公开 静态 属性写 注释 = "设置当前气泡所显示的形状.">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    参数 形状 <类型 = 整数 注释 = "可选值:" 注释 = "1:圆形;" 注释 = "2:矩形;">
+    {
+        @ @<欲操作本对象>.setShape( 
+        @     (@<形状> == 1 ? lecho.lib.hellocharts.model.ValueShape.CIRCLE : lecho.lib.hellocharts.model.ValueShape.SQUARE)
+        @ );
+    }
+
+    # 方法 ---
+
+    方法 置数据值 <公开 静态 注释 = "设置气泡的数据值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    参数 X值 <类型 = 小数>
+    参数 Y值 <类型 = 小数>
+    参数 Z值 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.set((float)@<X值>, (float)@<Y值>, (float)@<Z值>)
+    }
+
+    方法 置标签值 <公开 静态 注释 = "设置当前气泡对象所显示的标签值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    参数 值 <类型 = 文本型 注释 = "提供所欲设置的值.">
+    {
+        @ @<欲操作本对象>.setLabel(@<值>)
+    }
+
+    方法 取标签值 <公开 静态 类型 = "字符[]" 注释 = "获取当前气泡对象所显示的标签值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    {
+        @ @<欲操作本对象>.getLabelAsChars()
+    }
+
+    方法 置动画目标值 <公开 静态 注释 = "设置当前气泡动画目标值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表气泡值类>
+    参数 X值 <类型 = 小数>
+    参数 Y值 <类型 = 小数>
+    参数 Z值 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.setTarget((float)@<X值>, (float)@<Y值>, (float)@<Z值>)
+    }
+}
+
+类 图表气泡值集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表气泡值类,图表气泡值枚举器类">
+
+类 图表气泡值数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表气泡值类,图表气泡值集合类">
+
+类 图表气泡值枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表气泡值类">
+
+类 图表气泡值列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表气泡值类, 图表气泡值集合类, 图表气泡值列表枚举器类">
+
+类 图表气泡值列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表气泡值类, 图表气泡值枚举器类">
+
+类 图表气泡值数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表气泡值类, 图表气泡值列表类">
+
+# ---
+
+类 图表折线类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示图表中的折线对象." @文档 = "category = \"辅助类\""
+        @别名 = "lecho.lib.hellocharts.model.Line">
+{
+    方法 创建 <公开 静态 类型 = 图表折线类 注释 = "提供指定的节点值列表以创建本折线对象." @嵌入式方法 = "">
+    参数 值列表 <类型 = 图表节点值列表类>
+    {
+        @ new lecho.lib.hellocharts.model.Line(@<值列表>)
+    }
+
+    # 属性 ---
+
+    方法 节点值列表 <公开 静态 属性读 类型 = 图表节点值列表类 注释 = "获取本折线对象的节点值列表." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ return @<欲操作本对象>.getValues();
+    }
+
+    方法 节点值列表 <公开 静态 属性写 注释 = "设置本折线对象的节点值列表.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 值列表 <类型 = 图表节点值列表类>
+    {
+        @ @<欲操作本对象>.setValues(@<值列表>);
+    }
+
+    方法 颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取当前折线所使用的颜色值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.getColor()
+    }
+
+    方法 颜色 <公开 静态 属性写 注释 = "设置当前折线所使用的颜色值.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setColor(@<颜色>);
+    }
+
+    方法 节点颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取当前折线上节点所使用的颜色值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.getPointColor()
+    }
+
+    方法 节点颜色 <公开 静态 属性写 注释 = "设置当前折线上节点所使用的颜色值.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setPointColor(@<颜色>);
+    }
+
+    方法 混合颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取当前折线的混合颜色值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.getDarkenColor()
+    }
+
+    方法 透明度 <公开 静态 属性读 类型 = 整数 注释 = "获取当前折线所使用的透明度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.getAreaTransparency()
+    }
+
+    方法 透明度 <公开 静态 属性写 注释 = "设置当前折线所使用的透明度.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 透明度 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setAreaTransparency(@<透明度>);
+    }
+
+    方法 边缘宽度 <公开 静态 属性读 类型 = 整数 注释 = "获取当前折线所使用的边缘宽度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.getStrokeWidth()
+    }
+
+    方法 边缘宽度 <公开 静态 属性写 注释 = "设置当前折线所使用的边缘宽度.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 宽度 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setStrokeWidth(@<宽度>);
+    }
+
+    方法 显示节点 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前折线上是否显示节点." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.hasPoints()
+    }
+
+    方法 显示节点 <公开 静态 属性写 注释 = "设置当前折线上是否显示节点.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasPoints(@<显示>);
+    }
+
+    方法 节点半径 <公开 静态 属性读 类型 = 整数 注释 = "获取当前折线上的节点半径." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.getPointRadius()
+    }
+
+    方法 节点半径 <公开 静态 属性写 注释 = "设置当前折线上的节点半径.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 半径 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setPointRadius(@<半径>);
+    }
+
+    方法 显示折线 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前折线对象是否显示折线." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.hasLines()
+    }
+
+    方法 显示折线 <公开 静态 属性写 注释 = "设置当前折线对象是否显示折线.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasLines(@<显示>);
+    }
+
+    方法 显示标签 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前折线对象是否显示标签文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.hasLabels()
+    }
+
+    方法 显示标签 <公开 静态 属性写 注释 = "设置当前折线对象是否显示标签文本.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasLabels(@<显示>);
+    }
+
+    方法 选择数据提示 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前折线对象是否启用点击数据坐标提示数据." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.hasLabelsOnlyForSelected()
+    }
+
+    方法 选择数据提示 <公开 静态 属性写 注释 = "设置当前折线对象是否启用点击数据坐标提示数据." 注释 = "注意:如果\"显示标签\" 属性 设置为真,本方法将设置无效.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasLabelsOnlyForSelected(@<启用>);
+    }
+
+    方法 平滑折线 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前折线对象是否启用平滑曲线(即曲线或折线)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.isCubic()
+    }
+
+    方法 平滑折线 <公开 静态 属性写 注释 = "设置当前折线对象是否启用平滑曲线(即曲线或折线).">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 启用 <类型 = 逻辑型 注释 = "如果提供真,表示使用曲线平滑,否则将为折线(直线).">
+    {
+        @ @<欲操作本对象>.setCubic(@<启用>);
+    }
+
+    方法 矩形折线 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前折线对象是否启用矩形折线效果." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.isSquare()
+    }
+
+    方法 矩形折线 <公开 静态 属性写 注释 = "设置当前折线对象是否启用矩形折线效果." 注释 = "注意:如果设置本属性,\"平滑曲线\"将会无效.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setSquare(@<启用>);
+    }
+
+    方法 区域填充 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取折线覆盖区域是否填充." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ @<欲操作本对象>.isFilled()
+    }
+
+    方法 区域填充 <公开 静态 属性写 注释 = "设置折线覆盖区域是否启用填充.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setFilled(@<启用>);
+    }
+
+    方法 节点形状 <公开 静态 属性读 类型 = 整数 注释 = "获取当前折线上所显示节点的形状." 返回值注释 = "1:圆形;" 返回值注释 = "2:矩形;" 返回值注释 = "3:棱形." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ lecho.lib.hellocharts.model.ValueShape shape = @<欲操作本对象>.getShape();
+        @ return ( shape == lecho.lib.hellocharts.model.ValueShape.CIRCLE ? 1 : shape == lecho.lib.hellocharts.model.ValueShape.SQUARE ? 2 : 3 );
+    }
+
+    方法 节点形状 <公开 静态 属性写 注释 = "设置当前折线上所显示节点的形状.">
+    参数 欲操作本对象 <类型 = 图表折线类>
+    参数 形状 <类型 = 整数 注释 = "可选值:" 注释 = "1:圆形;" 注释 = "2:矩形;" 注释 = "3:棱形.">
+    {
+        @ @<欲操作本对象>.setShape( 
+        @     (@<形状> == 1 ? lecho.lib.hellocharts.model.ValueShape.CIRCLE : @<形状> == 2 ? lecho.lib.hellocharts.model.ValueShape.SQUARE : lecho.lib.hellocharts.model.ValueShape.DIAMOND)
+        @ );
+    }
+
+    方法 值格式化对象 <公开 静态 属性读 类型 = 折线图值格式化类 注释 = "获取当前折线对象的值格式化对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ return (@dt<折线图值格式化类>)@<欲操作本对象>.getFormatter();
+    }
+
+    方法 值格式化对象 <公开 静态 属性写 注释 = "设置当前折线对象的值格式化对象.">
+    参数 欲操作本对象 <类型 = 图表折线类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 格式化对象 <类型 = 折线图值格式化类 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setFormatter(@<格式化对象>);
+    }
+
+    方法 路径效果 <公开 静态 属性读 类型 = 路径效果类 注释 = "获取当前折线对象所使用的路径效果." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表折线类>
+    {
+        @ return @<欲操作本对象>.getPathEffect();
+    }
+
+    方法 路径效果 <公开 静态 属性写 注释 = "设置当前折线对象所使用的路径效果.">
+    参数 欲操作本对象 <类型 = 图表折线类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 效果 <类型 = 路径效果类 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setPathEffect(@<效果>);
+    }
+}
+
+类 图表柱子类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示图表中的柱子对象." 编辑时信息 = "133FEC, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "lecho.lib.hellocharts.model.Column">
+{
+    方法 创建 <公开 静态 类型 = 图表柱子类 注释 = "提供指定的节点值列表以创建本柱子对象." @嵌入式方法 = "">
+    参数 值列表 <类型 = 图表柱状节点值列表类>
+    {
+        @ new lecho.lib.hellocharts.model.Column(@<值列表>)
+    }
+
+    # 属性 ---
+
+    方法 节点值列表 <公开 静态 属性读 类型 = 图表柱状节点值列表类 注释 = "获取本柱子对象的节点值列表." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表柱子类>
+    {
+        @ return @<欲操作本对象>.getValues();
+    }
+
+    方法 节点值列表 <公开 静态 属性写 注释 = "设置本柱子对象的节点值列表.">
+    参数 欲操作本对象 <类型 = 图表柱子类>
+    参数 值列表 <类型 = 图表柱状节点值列表类>
+    {
+        @ @<欲操作本对象>.setValues(@<值列表>);
+    }
+
+    方法 显示标签 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前柱子对象是否显示标签文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表柱子类>
+    {
+        @ @<欲操作本对象>.hasLabels()
+    }
+
+    方法 显示标签 <公开 静态 属性写 注释 = "设置当前柱子对象是否显示标签文本.">
+    参数 欲操作本对象 <类型 = 图表柱子类>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasLabels(@<显示>);
+    }
+
+    方法 选择数据提示 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前柱子对象是否启用点击数据坐标提示数据." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表柱子类>
+    {
+        @ @<欲操作本对象>.hasLabelsOnlyForSelected()
+    }
+
+    方法 选择数据提示 <公开 静态 属性写 注释 = "设置当前柱子对象是否启用点击数据坐标提示数据." 注释 = "注意:如果使用了\"显示标签 = 真\",本方法将设置无效.">
+    参数 欲操作本对象 <类型 = 图表柱子类>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasLabelsOnlyForSelected(@<启用>);
+    }
+
+    方法 值格式化对象 <公开 静态 属性读 类型 = 柱状图值格式化类 注释 = "获取当前柱子对象的值格式化对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表柱子类>
+    {
+        @ return (@dt<柱状图值格式化类>)@<欲操作本对象>.getFormatter();
+    }
+
+    方法 值格式化对象 <公开 静态 属性写 注释 = "设置当前柱子对象的值格式化对象.">
+    参数 欲操作本对象 <类型 = 图表柱子类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 格式化对象 <类型 = 柱状图值格式化类 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setFormatter(@<格式化对象>);
+    }
+}
+
+# ---
+
+类 图表折线集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表折线类,图表折线枚举器类">
+
+类 图表折线数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表折线类,图表折线集合类">
+
+类 图表折线枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表折线类">
+
+类 图表折线列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表折线类, 图表折线集合类, 图表折线列表枚举器类">
+
+类 图表折线列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表折线类, 图表折线枚举器类">
+
+类 图表折线数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表折线类, 图表折线列表类">
+
+# ---
+
+类 图表柱子集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱子类,图表柱子枚举器类">
+
+类 图表柱子数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱子类,图表柱子集合类">
+
+类 图表柱子枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱子类">
+
+类 图表柱子列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱子类, 图表柱子集合类, 图表柱子列表枚举器类">
+
+类 图表柱子列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱子类, 图表柱子枚举器类">
+
+类 图表柱子数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表柱子类, 图表柱子列表类">
+
+# ===
+
+类 饼状图数据类 <公开 基础类 = 图表数据基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类表示饼图组件的数据类." 编辑时信息 = "172A93, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "lecho.lib.hellocharts.model.PieChartData">
+{
+    方法 创建 <公开 静态 类型 = 饼状图数据类 注释 = "根据给定切片值列表对象创建本类实例." @嵌入式方法 = "">
+    参数 列表 <类型 = 图表切片值列表类>
+    {
+        @ new lecho.lib.hellocharts.model.PieChartData(@<列表>)
+    }
+
+    # 属性 ---
+
+    方法 切片列表 <公开 静态 属性读 类型 = 图表切片值列表类 注释 = "获取当前数据对象所包含的切片值对象列表." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ return @<欲操作本对象>.getValues();
+    }
+
+    方法 切片列表 <公开 静态 属性写 注释 = "设置当前数据对象所包含的切片值对象列表.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 列表 <类型 = 图表切片值列表类>
+    {
+        @ @<欲操作本对象>.setValues(@<列表>);
+    }
+
+    方法 显示标签 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前数据对象是否显示标签文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.hasLabels()
+    }
+
+    方法 显示标签 <公开 静态 属性写 注释 = "设置当前数据对象是否显示标签文本.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 显示 <类型 = 逻辑型 注释 = "是否显示标签文本.">
+    {
+        @ @<欲操作本对象>.setHasLabels(@<显示>);
+    }
+
+    方法 选择数据提示 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前数据对象是否启用点击数据提示数据." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.hasLabelsOnlyForSelected()
+    }
+
+    方法 选择数据提示 <公开 静态 属性写 注释 = "设置当前数据对象是否启用点击数据提示数据." 注释 = "注意:如果使用了\"显示标签 = 真\",本方法将设置无效.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasLabelsOnlyForSelected(@<启用>);
+    }
+
+    方法 标签外部显示 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前数据对象是否将标签显示在外部." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.hasLabelsOutside()
+    }
+
+    方法 标签外部显示 <公开 静态 属性写 注释 = "设置当前数据对象是否将标签显示在外部.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 外部显示 <类型 = 逻辑型 注释 = "是否在切片外部显示标签文本.">
+    {
+        @ @<欲操作本对象>.setHasLabelsOutside(@<外部显示>);
+    }
+
+    方法 中间空心圆 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取饼图中间是否留一个空圆(中间空心圆)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.hasCenterCircle()
+    }
+
+    方法 中间空心圆 <公开 静态 属性写 注释 = "设置饼图中间是否留一个空圆(中间空心圆).">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 空心 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasCenterCircle(@<空心>);
+    }
+
+    方法 空心圆颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取饼图中间空心圆的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.getCenterCircleColor()
+    }
+
+    方法 空心圆颜色 <公开 静态 属性写 注释 = "设置饼图中间空心圆的颜色.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setCenterCircleColor(@<颜色>);
+    }
+
+    方法 空心圆大小 <公开 静态 属性读 类型 = 小数 注释 = "获取饼图中间空心圆的大小比例." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.getCenterCircleScale()
+    }
+
+    方法 空心圆大小 <公开 静态 属性写 注释 = "设置饼图中间空心圆的大小比例.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 比例 <类型 = 小数 注释 = "值在0-1之间,如提供0.5表示会占用当前图表显示空间的50%.">
+    {
+        @ @<欲操作本对象>.setCenterCircleScale((float)@<比例>);
+    }
+
+    方法 中间文本 <公开 静态 属性读 类型 = 文本型 注释 = "获取饼图中间文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.getCenterText1()
+    }
+
+    方法 中间文本 <公开 静态 属性写 注释 = "设置饼图中间文本.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setCenterText1(@<文本>);
+    }
+
+    方法 中间文本颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取饼图中间文本颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.getCenterText1Color()
+    }
+
+    方法 中间文本颜色 <公开 静态 属性写 注释 = "设置饼图中间文本颜色.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setCenterText1Color(@<颜色>);
+    }
+
+    方法 中间文本尺寸 <公开 静态 属性读 类型 = 整数 注释 = "获取饼图中间文本尺寸." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.getCenterText1FontSize()
+    }
+
+    方法 中间文本尺寸 <公开 静态 属性写 注释 = "设置饼图中间文本尺寸.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setCenterText1FontSize(@<尺寸>);
+    }
+
+    方法 中间文本字体 <公开 静态 属性读 类型 = 字体类 注释 = "获取饼图中间文本字体类型." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ return @<欲操作本对象>.getCenterText1Typeface();
+    }
+
+    方法 中间文本字体 <公开 静态 属性写 注释 = "设置饼图中间文本字体类型.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 字体 <类型 = 字体类>
+    {
+        @ @<欲操作本对象>.setCenterText1Typeface(@<字体>);
+    }
+
+    方法 中间文本2 <公开 静态 属性读 类型 = 文本型 注释 = "获取饼图中间第二行的文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.getCenterText2()
+    }
+
+    方法 中间文本2 <公开 静态 属性写 注释 = "设置饼图中间第二行的文本.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setCenterText2(@<文本>);
+    }
+
+    方法 中间文本颜色2 <公开 静态 属性读 类型 = 整数 注释 = "获取饼图中间第二行的文本颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.getCenterText2Color()
+    }
+
+    方法 中间文本颜色2 <公开 静态 属性写 注释 = "设置饼图中间第二行的文本颜色.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setCenterText2Color(@<颜色>);
+    }
+
+    方法 中间文本尺寸2 <公开 静态 属性读 类型 = 整数 注释 = "获取饼图中间第二行的文本尺寸." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.getCenterText2FontSize()
+    }
+
+    方法 中间文本尺寸2 <公开 静态 属性写 注释 = "设置饼图中间第二行的文本尺寸.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setCenterText2FontSize(@<尺寸>);
+    }
+
+    方法 中间文本字体2 <公开 静态 属性读 类型 = 字体类 注释 = "获取饼图中间第二行的文本字体类型." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ return @<欲操作本对象>.getCenterText2Typeface();
+    }
+
+    方法 中间文本字体2 <公开 静态 属性写 注释 = "设置饼图中间第二行的文本字体类型.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 字体 <类型 = 字体类>
+    {
+        @ @<欲操作本对象>.setCenterText2Typeface(@<字体>);
+    }
+
+    方法 切片间距 <公开 静态 属性读 类型 = 整数 注释 = "获取饼图各个切片之间的间距." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ @<欲操作本对象>.getSlicesSpacing()
+    }
+
+    方法 切片间距 <公开 静态 属性写 注释 = "设置饼图各个切片之间的间距.">
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    参数 间距 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setSlicesSpacing(@<间距>);
+    }
+
+    方法 值格式化对象 <公开 静态 属性读 类型 = 饼图值格式化类 注释 = "获取当前数据对象的值格式化对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 饼状图数据类>
+    {
+        @ return (@dt<饼图值格式化类>)@<欲操作本对象>.getFormatter();
+    }
+
+    方法 值格式化对象 <公开 静态 属性写 注释 = "设置当前数据对象的值格式化对象.">
+    参数 欲操作本对象 <类型 = 饼状图数据类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 格式化对象 <类型 = 饼图值格式化类 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setFormatter(@<格式化对象>);
+    }
+}
+
+类 组合统计图数据类 <公开 基础类 = 图表数据基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类表示组合统计图组件的数据类." 编辑时信息 = "EAA9C, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "lecho.lib.hellocharts.model.ComboLineColumnChartData">
+{
+    方法 创建 <公开 静态 类型 = 组合统计图数据类 注释 = "根据给定柱状以及折线图数据对象创建本类实例." @嵌入式方法 = "">
+    参数 柱形数据对象 <类型 = 柱状图数据类>
+    参数 折线数据对象 <类型 = 折线图数据类>
+    {
+        @ new lecho.lib.hellocharts.model.ComboLineColumnChartData(@<柱形数据对象>, @<折线数据对象>)
+    }
+
+    # 属性 ---
+
+    方法 柱状图数据对象 <公开 静态 属性读 类型 = 柱状图数据类 注释 = "取柱状图数据对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 组合统计图数据类>
+    {
+        @ return @<欲操作本对象>.getColumnChartData();
+    }
+
+    方法 柱状图数据对象 <公开 静态 属性写 注释 = "设置柱状图数据对象.">
+    参数 欲操作本对象 <类型 = 组合统计图数据类>
+    参数 柱形数据对象 <类型 = 柱状图数据类>
+    {
+        @ @<欲操作本对象>.setColumnChartData(@<柱形数据对象>);
+    }
+
+    方法 折线图数据对象 <公开 静态 属性读 类型 = 折线图数据类 注释 = "取折线图数据对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 组合统计图数据类>
+    {
+        @ return @<欲操作本对象>.getLineChartData();
+    }
+
+    方法 折线图数据对象 <公开 静态 属性写 注释 = "设置折线图数据对象.">
+    参数 欲操作本对象 <类型 = 组合统计图数据类>
+    参数 折线数据对象 <类型 = 折线图数据类>
+    {
+        @ @<欲操作本对象>.setLineChartData(@<折线数据对象>);
+    }
+}
+
+类 柱状图数据类 <公开 基础类 = 图表数据基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类表示柱状图组件的数据类." 编辑时信息 = "107FEF, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "lecho.lib.hellocharts.model.ColumnChartData">
+{
+    方法 创建 <公开 静态 类型 = 柱状图数据类 注释 = "根据给定柱子列表对象创建本类实例." @嵌入式方法 = "">
+    参数 柱子 <类型 = 图表柱子列表类>
+    {
+        @ new lecho.lib.hellocharts.model.ColumnChartData(@<柱子>)
+    }
+
+    # 属性 ---
+
+    方法 柱子列表 <公开 静态 属性读 类型 = 图表柱子列表类 注释 = "获取当前数据对象所包含的柱子对象列表." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 柱状图数据类>
+    {
+        @ return @<欲操作本对象>.getColumns();
+    }
+
+    方法 柱子列表 <公开 静态 属性写 注释 = "设置当前数据对象所包含的柱子对象列表.">
+    参数 欲操作本对象 <类型 = 柱状图数据类>
+    参数 列表 <类型 = 图表柱子列表类>
+    {
+        @ @<欲操作本对象>.setColumns(@<列表>);
+    }
+
+    方法 堆积柱子 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前数据对象所包含的柱子是否为堆积模式." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 柱状图数据类>
+    {
+        @ @<欲操作本对象>.isStacked()
+    }
+
+    方法 堆积柱子 <公开 静态 属性写 注释 = "设置当前数据对象所包含的柱子对象的堆积模式.">
+    参数 欲操作本对象 <类型 = 柱状图数据类>
+    参数 堆积 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setStacked(@<堆积>);
+    }
+
+    方法 柱子宽度系数 <公开 静态 属性读 类型 = 小数 注释 = "获取当前数据对象所包含的柱子的宽度系数." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 柱状图数据类>
+    {
+        @ @<欲操作本对象>.getFillRatio()
+    }
+
+    方法 柱子宽度系数 <公开 静态 属性写 注释 = "设置当前数据对象所包含的柱子的宽度系数.">
+    参数 欲操作本对象 <类型 = 柱状图数据类>
+    参数 系数 <类型 = 小数 注释 = "柱子宽度的倍数,范围0-1之间.">
+    {
+        @ @<欲操作本对象>.setFillRatio((float)@<系数>);
+    }
+
+    方法 基础值 <公开 静态 属性读 类型 = 小数 注释 = "获取当前数据对象所包含的基础值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 柱状图数据类>
+    {
+        @ @<欲操作本对象>.getBaseValue()
+    }
+
+    方法 基础值 <公开 静态 属性写 注释 = "设置当前数据对象所包含的基础值.">
+    参数 欲操作本对象 <类型 = 柱状图数据类>
+    参数 值 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.setBaseValue((float)@<值>);
+    }
+}
+
+类 气泡图数据类 <公开 基础类 = 图表数据基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类表示气泡图组件的数据类." 编辑时信息 = "B9549, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "lecho.lib.hellocharts.model.BubbleChartData">
+{
+    方法 创建 <公开 静态 类型 = 气泡图数据类 注释 = "根据给定气泡列表对象创建本类实例." @嵌入式方法 = "">
+    参数 气泡列表 <类型 = 图表气泡值列表类>
+    {
+        @ new lecho.lib.hellocharts.model.BubbleChartData(@<气泡列表>)
+    }
+
+    # 属性 ---
+
+    方法 气泡值列表 <公开 静态 属性读 类型 = 图表气泡值列表类 注释 = "获取当前数据对象所包含的气泡值对象列表." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    {
+        @ return @<欲操作本对象>.getValues();
+    }
+
+    方法 气泡值列表 <公开 静态 属性写 注释 = "设置当前数据对象所包含的气泡值对象列表.">
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    参数 列表 <类型 = 图表气泡值列表类>
+    {
+        @ @<欲操作本对象>.setValues(@<列表>);
+    }
+
+    方法 显示标签 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前数据对象是否显示标签文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    {
+        @ @<欲操作本对象>.hasLabels()
+    }
+
+    方法 显示标签 <公开 静态 属性写 注释 = "设置当前数据对象是否显示标签文本.">
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    参数 显示 <类型 = 逻辑型 注释 = "是否显示标签文本.">
+    {
+        @ @<欲操作本对象>.setHasLabels(@<显示>);
+    }
+
+    方法 选择数据提示 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前数据对象是否启用点击数据提示数据." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    {
+        @ @<欲操作本对象>.hasLabelsOnlyForSelected()
+    }
+
+    方法 选择数据提示 <公开 静态 属性写 注释 = "设置当前数据对象是否启用点击数据提示数据." 注释 = "注意:如果使用了\"显示标签 = 真\",本方法将设置无效.">
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasLabelsOnlyForSelected(@<启用>);
+    }
+
+    方法 气泡最小半径 <公开 静态 属性读 类型 = 整数 注释 = "获取当前数据对象所定义的气泡最小半径." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    {
+        @ @<欲操作本对象>.getMinBubbleRadius()
+    }
+
+    方法 气泡最小半径 <公开 静态 属性写 注释 = "设置当前数据对象的气泡最小半径.">
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    参数 最小半径 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setMinBubbleRadius(@<最小半径>);
+    }
+
+    方法 气泡尺寸比例 <公开 静态 属性读 类型 = 小数 注释 = "获取当前数据对象所定义的气泡尺寸比例." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    {
+        @ @<欲操作本对象>.getBubbleScale()
+    }
+
+    方法 气泡尺寸比例 <公开 静态 属性写 注释 = "设置当前数据对象的气泡尺寸比例.">
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    参数 比例 <类型 = 小数 注释 = "提供0-1之间的百分比例值.">
+    {
+        @ @<欲操作本对象>.setBubbleScale((float)@<比例>);
+    }
+
+    方法 值格式化对象 <公开 静态 属性读 类型 = 气泡图值格式化类 注释 = "获取当前数据对象的值格式化对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 气泡图数据类>
+    {
+        @ return (@dt<气泡图值格式化类>)@<欲操作本对象>.getFormatter();
+    }
+
+    方法 值格式化对象 <公开 静态 属性写 注释 = "设置当前数据对象的值格式化对象.">
+    参数 欲操作本对象 <类型 = 气泡图数据类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 格式化对象 <类型 = 气泡图值格式化类 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setFormatter(@<格式化对象>);
+    }
+}
+
+类 折线图数据类 <公开 基础类 = 图表数据基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类表示折线图组件的数据类." 编辑时信息 = "CD548, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "lecho.lib.hellocharts.model.LineChartData">
+{
+    方法 创建 <公开 静态 类型 = 折线图数据类 注释 = "根据给定折线列表对象创建本类实例." @嵌入式方法 = "">
+    参数 折线 <类型 = 图表折线列表类>
+    {
+        @ new lecho.lib.hellocharts.model.LineChartData(@<折线>)
+    }
+
+    # 属性 ---
+
+    方法 折线列表 <公开 静态 属性读 类型 = 图表折线列表类 注释 = "获取当前数据对象所包含的折线对象列表." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 折线图数据类>
+    {
+        @ return @<欲操作本对象>.getLines();
+    }
+
+    方法 折线列表 <公开 静态 属性写 注释 = "设置当前数据对象所包含的折线对象列表.">
+    参数 欲操作本对象 <类型 = 折线图数据类>
+    参数 列表 <类型 = 图表折线列表类>
+    {
+        @ @<欲操作本对象>.setLines(@<列表>);
+    }
+
+    方法 基础值 <公开 静态 属性读 类型 = 小数 注释 = "获取当前数据对象所包含的基础值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 折线图数据类>
+    {
+        @ @<欲操作本对象>.getBaseValue()
+    }
+
+    方法 基础值 <公开 静态 属性写 注释 = "设置当前数据对象所包含的基础值.">
+    参数 欲操作本对象 <类型 = 折线图数据类>
+    参数 值 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.setBaseValue((float)@<值>);
+    }
+}
+
+类 图表数据基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类表示所有图表组件的数据类的基础类." 编辑时信息 = "86AA2, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "lecho.lib.hellocharts.model.AbstractChartData" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 底部轴线 <公开 静态 属性读 类型 = 图表轴线类 注释 = "获取当前处于底部的轴线对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    {
+        @ return @<欲操作本对象>.getAxisXBottom();
+    }
+
+    方法 底部轴线 <公开 静态 属性写 注释 = "设置所欲处于底部的轴线对象.">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    参数 轴线 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.setAxisXBottom(@<轴线>);
+    }
+
+    方法 左侧轴线 <公开 静态 属性读 类型 = 图表轴线类 注释 = "获取当前处于左侧的轴线对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    {
+        @ return @<欲操作本对象>.getAxisYLeft();
+    }
+
+    方法 左侧轴线 <公开 静态 属性写 注释 = "设置所欲处于左侧的轴线对象.">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    参数 轴线 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.setAxisYLeft(@<轴线>);
+    }
+
+    方法 右侧轴线 <公开 静态 属性读 类型 = 图表轴线类 注释 = "获取当前处于右侧的轴线对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    {
+        @ return @<欲操作本对象>.getAxisYRight();
+    }
+
+    方法 右侧轴线 <公开 静态 属性写 注释 = "设置所欲处于右侧的轴线对象.">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    参数 轴线 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.setAxisYRight(@<轴线>);
+    }
+
+    方法 顶部轴线 <公开 静态 属性读 类型 = 图表轴线类 注释 = "获取当前处于顶部的轴线对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    {
+        @ return @<欲操作本对象>.getAxisXTop();
+    }
+
+    方法 顶部轴线 <公开 静态 属性写 注释 = "设置所欲处于顶部的轴线对象.">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    参数 轴线 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.setAxisXTop(@<轴线>);
+    }
+
+    方法 值标签文本颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取当前所设置的值标签文本颜色值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    {
+        @ @<欲操作本对象>.getValueLabelTextColor()
+    }
+
+    方法 值标签文本颜色 <公开 静态 属性写 注释 = "设置当前值标签文本的颜色值.">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setValueLabelsTextColor(@<颜色>);
+    }
+
+    方法 值标签文本尺寸 <公开 静态 属性读 类型 = 整数 注释 = "获取当前所设置的值标签文本字体尺寸." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    {
+        @ @<欲操作本对象>.getValueLabelTextSize()
+    }
+
+    方法 值标签文本尺寸 <公开 静态 属性写 注释 = "设置当前值标签文本的字体尺寸.">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setValueLabelTextSize(@<尺寸>);
+    }
+
+    方法 值标签字体类型 <公开 静态 属性读 类型 = 字体类 注释 = "获取当前值标签文本的字体类型." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    {
+        @ return @<欲操作本对象>.getValueLabelTypeface();
+    }
+
+    方法 值标签字体类型 <公开 静态 属性写 注释 = "设置当前值标签文本的字体类型.">
+    参数 欲操作本对象 <类型 = 图表数据基础类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 字体 <类型 = 字体类 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setValueLabelTypeface(@<字体>);
+    }
+
+    方法 值标签背景可用 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前值标签背景是否可用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    {
+        @ @<欲操作本对象>.isValueLabelBackgroundEnabled()
+    }
+
+    方法 值标签背景可用 <公开 静态 属性写 注释 = "设置当前值标签背景是否可用.">
+    参数 欲操作本对象 <类型 = 图表数据基础类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 可用 <类型 = 逻辑型 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setValueLabelBackgroundEnabled(@<可用>);
+    }
+
+    方法 值标签自动背景 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前值标签自动启用/关闭背景属性." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    {
+        @ @<欲操作本对象>.isValueLabelBackgroundAuto()
+    }
+
+    方法 值标签自动背景 <公开 静态 属性写 注释 = "设置当前值标签自动启用/关闭背景.">
+    参数 欲操作本对象 <类型 = 图表数据基础类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 自动 <类型 = 逻辑型 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setValueLabelBackgroundAuto(@<自动>);
+    }
+
+    方法 值标签背景色 <公开 静态 属性读 类型 = 整数 注释 = "获取当前值标签的背景颜色值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表数据基础类>
+    {
+        @ @<欲操作本对象>.getValueLabelBackgroundColor()
+    }
+
+    方法 值标签背景色 <公开 静态 属性写 注释 = "设置当前值标签的背景颜色值.">
+    参数 欲操作本对象 <类型 = 图表数据基础类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 颜色 <类型 = 整数 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setValueLabelBackgroundColor(@<颜色>);
+    }
+}
+
+# ===
+
+类 图表轴线类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示图表组件中的轴线对象." @文档 = "category = \"辅助类\""
+        @别名 = "lecho.lib.hellocharts.model.Axis">
+{
+    方法 创建自轴线值 <公开 静态 类型 = 图表轴线类 注释 = "创建本类实例对象." @嵌入式方法 = "">
+    参数 轴线值列表 <类型 = 图表轴线值列表类>
+    {
+        @ new lecho.lib.hellocharts.model.Axis(@<轴线值列表>)
+    }
+
+    方法 创建自定义范围 <公开 静态 类型 = 图表轴线类 注释 = "创建本类实例对象." @嵌入式方法 = "">
+    参数 起始值 <类型 = 小数 注释 = "轴线起始位置.">
+    参数 结束值 <类型 = 小数 注释 = "轴线结束位置.">
+    参数 步进值 <类型 = 小数 注释 = "轴线起始至结束的步进值.">
+    {
+        @ lecho.lib.hellocharts.model.Axis.generateAxisFromRange((float)@<起始值>, (float)@<结束值>, (float)@<步进值>)
+    }
+
+    # 属性 ---
+
+    方法 值对象列表 <公开 静态 属性读 类型 = 图表轴线值列表类 注释 = "获取当前轴线对象所包含的值列表." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ return @<欲操作本对象>.getValues();
+    }
+
+    方法 值对象列表 <公开 静态 属性写 注释 = "设置当前轴线对象所包含的值列表.">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    参数 值列表 <类型 = 图表轴线值列表类>
+    {
+        @ @<欲操作本对象>.setValues(@<值列表>);
+    }
+
+    方法 名称 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前轴线对象的名称." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.getName()
+    }
+
+    方法 名称 <公开 静态 属性写 注释 = "设置当前轴线对象的名称.">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    参数 欲设置名称 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setName(@<欲设置名称>);
+    }
+
+    方法 自动生成 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前轴线是否为自动生成." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.isAutoGenerated()
+    }
+
+    方法 自动生成 <公开 静态 属性写 注释 = "设置当前轴线是否为自动生成.">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    参数 自动 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setAutoGenerated(@<自动>);
+    }
+
+    方法 显示网格线 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前轴线对象是否显示轴网格线." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.hasLines()
+    }
+
+    方法 显示网格线 <公开 静态 属性写 注释 = "设置当前轴线对象是否显示轴网格线.">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasLines(@<显示>);
+    }
+
+    方法 显示分隔线 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前轴线对象是否显示分隔线." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.hasSeparationLine()
+    }
+
+    方法 显示分隔线 <公开 静态 属性写 注释 = "设置当前轴线对象是否显示分隔线.">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasSeparationLine(@<显示>);
+    }
+
+    方法 文本颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取当前轴线对象上的文本颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.getTextColor()
+    }
+
+    方法 文本颜色 <公开 静态 属性写 注释 = "设置当前轴线对象上的文本颜色.">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setTextColor(@<颜色值>);
+    }
+
+    方法 内部显示文本 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前轴线对象是否为内部显示文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.isInside()
+    }
+
+    方法 内部显示文本 <公开 静态 属性写 注释 = "设置当前轴线对象是否为内部显示文本.">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    参数 内部显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setInside(@<内部显示>);
+    }
+
+    方法 显示标题文本 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前轴线对象是否显示标题文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.hasTiltedLabels()
+    }
+
+    方法 显示标题文本 <公开 静态 属性写 注释 = "设置当前轴线对象是否显示标题文本.">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setHasTiltedLabels(@<显示>);
+    }
+
+    方法 网格线颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取当前轴线对象的网格线颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.getLineColor()
+    }
+
+    方法 网格线颜色 <公开 静态 属性写 注释 = "设置当前轴线对象的网格线颜色.">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setLineColor(@<颜色值>);
+    }
+
+    方法 文本尺寸 <公开 静态 属性读 类型 = 整数 注释 = "获取当前轴线对象上的文本字体尺寸." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.getTextSize()
+    }
+
+    方法 文本尺寸 <公开 静态 属性写 注释 = "设置当前轴线对象上的文本字体尺寸." 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 欲操作本对象 <类型 = 图表轴线类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 尺寸 <类型 = 整数 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setTextSize(@<尺寸>);
+    }
+
+    方法 最大轴数据 <公开 静态 属性读 类型 = 整数 注释 = "获取当前轴线对象最大可显示的轴数据数量." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ @<欲操作本对象>.getMaxLabelChars()
+    }
+
+    方法 最大轴数据 <公开 静态 属性写 注释 = "设置当前轴线对象最大可显示的轴数据数量.">
+    参数 欲操作本对象 <类型 = 图表轴线类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 数量 <类型 = 整数 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setMaxLabelChars(@<数量>);
+    }
+
+    方法 字体类型 <公开 静态 属性读 类型 = 字体类 注释 = "获取当前轴线对象的字体类型." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ return @<欲操作本对象>.getTypeface();
+    }
+
+    方法 字体类型 <公开 静态 属性写 注释 = "设置当前轴线对象的字体类型.">
+    参数 欲操作本对象 <类型 = 图表轴线类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 字体 <类型 = 字体类 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setTypeface(@<字体>);
+    }
+
+    方法 值格式化对象 <公开 静态 属性读 类型 = 图表轴线值格式化类 注释 = "获取当前轴线对象的值格式化对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 图表轴线类>
+    {
+        @ return (@dt<图表轴线值格式化类>)@<欲操作本对象>.getFormatter();
+    }
+
+    方法 值格式化对象 <公开 静态 属性写 注释 = "设置当前轴线对象的值格式化对象.">
+    参数 欲操作本对象 <类型 = 图表轴线类 编辑时信息 = "37FFC, 0, 0, 0">
+    参数 格式化对象 <类型 = 图表轴线值格式化类 编辑时信息 = "37FFC, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setFormatter(@<格式化对象>);
+    }
+}
+
+# ---
+
+类 图表轴线集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线类,图表轴线枚举器类">
+
+类 图表轴线数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线类,图表轴线集合类">
+
+类 图表轴线枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线类">
+
+类 图表轴线列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线类, 图表轴线集合类, 图表轴线列表枚举器类">
+
+类 图表轴线列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线类, 图表轴线枚举器类">
+
+类 图表轴线数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线类, 图表轴线列表类">
+
+# ===
+
+类 图表轴线值类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示图表组件中的轴线对象的值." 编辑时信息 = "C9548, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "lecho.lib.hellocharts.model.AxisValue" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 图表轴线值类 注释 = "创建包含指定值的本类实例对象." @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "提供所欲设置的值.">
+    {
+        @ new lecho.lib.hellocharts.model.AxisValue((float)@<值>)
+    }
+
+    # 属性 ---
+
+    方法 当前值 <公开 静态 属性写 注释 = "设置当前值对象所表示的值.">
+    参数 欲操作本对象 <类型 = 图表轴线值类>
+    参数 值 <类型 = 小数 注释 = "提供所欲设置的值.">
+    {
+        @ @<欲操作本对象>.setValue((float)@<值>);
+    }
+
+    方法 当前值 <公开 静态 属性读 类型 = 小数 注释 = "获取当前值对象所表示的值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线值类>
+    {
+        @ @<欲操作本对象>.getValue()
+    }
+
+    # 方法 ---
+
+    方法 置标签值 <公开 静态 注释 = "设置当前值对象所包含的标签值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线值类>
+    参数 值 <类型 = 文本型 注释 = "提供所欲设置的值.">
+    {
+        @ @<欲操作本对象>.setLabel(@<值>)
+    }
+
+    方法 取标签值 <公开 静态 类型 = "字符[]" 注释 = "获取当前值对象所包含的标签值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表轴线值类>
+    {
+        @ @<欲操作本对象>.getLabelAsChars()
+    }
+}
+
+类 图表轴线值集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线值类,图表轴线值枚举器类">
+
+类 图表轴线值数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线值类,图表轴线值集合类">
+
+类 图表轴线值枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线值类">
+
+类 图表轴线值列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 编辑时信息 = "21D533, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @模板实现类 = "图表轴线值类, 图表轴线值集合类, 图表轴线值列表枚举器类">
+
+类 图表轴线值列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线值类, 图表轴线值枚举器类">
+
+类 图表轴线值数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "图表轴线值类, 图表轴线值列表类">
+
+# ===
+
+类 图表组件视图区域类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示图表组件当前可视区域的类,类似于矩形." @文档 = "category = \"辅助类\""
+        @别名 = "lecho.lib.hellocharts.model.Viewport">
+{
+    方法 创建 <公开 静态 类型 = 图表组件视图区域类 注释 = "提供具体上,下,左,右位置创建本类实例对象." @嵌入式方法 = "">
+    参数 参_上 <类型 = 小数>
+    参数 参_下 <类型 = 小数>
+    参数 参_左 <类型 = 小数>
+    参数 参_右 <类型 = 小数>
+    {
+        @ new lecho.lib.hellocharts.model.Viewport((float)@<参_左>, (float)@<参_上>, (float)@<参_右>, (float)@<参_下>)
+    }
+
+    # 属性 ---
+
+    方法 左 <公开 静态 属性读 类型 = 小数 注释 = "取左边位置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    {
+        @ @<欲操作本对象>.left
+    }
+
+    方法 左 <公开 静态 属性写 注释 = "设置左边位置.">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    参数 位置 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.left = (float)@<位置>;
+    }
+
+    方法 右 <公开 静态 属性读 类型 = 小数 注释 = "取右边位置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    {
+        @ @<欲操作本对象>.right
+    }
+
+    方法 右 <公开 静态 属性写 注释 = "设置右边位置.">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    参数 位置 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.right = (float)@<位置>;
+    }
+
+    方法 上 <公开 静态 属性读 类型 = 小数 注释 = "取上顶边位置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    {
+        @ @<欲操作本对象>.top
+    }
+
+    方法 上 <公开 静态 属性写 注释 = "设置上顶边位置.">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    参数 位置 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.top = (float)@<位置>;
+    }
+
+    方法 下 <公开 静态 属性读 类型 = 小数 注释 = "取下底边位置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    {
+        @ @<欲操作本对象>.bottom
+    }
+
+    方法 下 <公开 静态 属性写 注释 = "设置下底边位置.">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    参数 位置 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.bottom = (float)@<位置>;
+    }
+
+    方法 是否为空 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断本对象内容是否为空(并不代表空对象)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    {
+        @ @<欲操作本对象>.isEmpty()
+    }
+
+    方法 宽度 <公开 静态 属性读 类型 = 小数 注释 = "取宽度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    {
+        @ @<欲操作本对象>.width()
+    }
+
+    方法 高度 <公开 静态 属性读 类型 = 小数 注释 = "取高度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    {
+        @ @<欲操作本对象>.height()
+    }
+
+    方法 中心横坐标 <公开 静态 属性读 类型 = 小数 注释 = "取中心点的横坐标(X坐标)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    {
+        @ @<欲操作本对象>.centerX()
+    }
+
+    方法 中心纵坐标 <公开 静态 属性读 类型 = 小数 注释 = "取中心点的纵坐标(Y坐标)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    {
+        @ @<欲操作本对象>.centerY()
+    }
+
+    # 方法 ---
+
+    方法 置空 <公开 静态 注释 = "将本对象内容置空(并不代表空对象)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    {
+        @ @<欲操作本对象>.setEmpty()
+    }
+
+    方法 置偏移位置 <公开 静态 注释 = "将本对象位置进行指定尺寸的偏移." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    参数 横向偏移量 <类型 = 小数 注释 = "提供横向偏移量.">
+    参数 纵向偏移量 <类型 = 小数 注释 = "提供纵向偏移量.">
+    {
+        @ @<欲操作本对象>.offset((float)@<横向偏移量>, (float)@<纵向偏移量>)
+    }
+
+    方法 偏移至指定位置 <公开 静态 注释 = "将本对象位置进行指定位置的偏移." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    参数 参_左 <类型 = 小数 注释 = "提供所欲偏移至新位置的左边位置.">
+    参数 参_上 <类型 = 小数 注释 = "提供所欲偏移至新位置的上顶边位置.">
+    {
+        @ @<欲操作本对象>.offsetTo((float)@<参_左>, (float)@<参_上>)
+    }
+
+    方法 嵌入指定位置 <公开 静态 注释 = "将本对象嵌入指定X/Y位置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表组件视图区域类>
+    参数 X位置 <类型 = 小数>
+    参数 Y位置 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.inset((float)@<X位置>, (float)@<Y位置>)
+    }
+}
+
+# ===
+
+类 图表值格式化模板类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "值格式化模板基础类定义." 注释 = "\"模板类型1\"用作提供对应值格式化的类." 编辑时信息 = "2DEA7C, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "模板类型1" @禁止继承 = 真 @模板基础类 = 真>
+{
+    方法 创建 <公开 静态 类型 = 模板类型1 注释 = "创建本类实例对象." @嵌入式方法 = "">
+    参数 小数位数 <类型 = 整数 注释 = "提供所欲格式化(保留)小数的位数.">
+    {
+        @ new @dt<模板类型1>(@<小数位数>)
+    }
+
+    # 属性 ---
+
+    方法 格式化位数 <公开 静态 属性读 类型 = 整数 注释 = "获取本格式化对象当前的格式化小数位数." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表值格式化模板类>
+    {
+        @ @<欲操作本对象>.getDecimalDigitsNumber()
+    }
+
+    方法 格式化位数 <公开 静态 属性写 注释 = "设置本格式化对象当前的格式化小数位数.">
+    参数 欲操作本对象 <类型 = 图表值格式化模板类>
+    参数 小数位数 <类型 = 整数 注释 = "提供所欲格式化(保留)小数的位数.">
+    {
+        @ @<欲操作本对象>.setDecimalDigitsNumber(@<小数位数>);
+    }
+
+    方法 小数分割符 <公开 静态 属性读 类型 = 字符 注释 = "获取小数分割符." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 图表值格式化模板类>
+    {
+        @ @<欲操作本对象>.getDecimalSeparator()
+    }
+
+    方法 小数分割符 <公开 静态 属性写 注释 = "设置小数分隔符.">
+    参数 欲操作本对象 <类型 = 图表值格式化模板类>
+    参数 欲设置值 <类型 = 字符 注释 = "提供所欲设置小数分隔符.">
+    {
+        @ @<欲操作本对象>.setDecimalSeparator(@<欲设置值>);
+    }
+
+    # 方法 ---
+
+    方法 取附加字符串 <公开 静态 类型 = "字符 []" 注释 = "获取附加字符串." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 模板类型1>
+    {
+        @ @<欲操作本对象>.getAppendedText()
+    }
+
+    方法 置附加字符串 <公开 静态 注释 = "设置附加字符串." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 模板类型1>
+    参数 欲设置值 <类型 = "字符 []" 注释 = "提供所欲设置的附加字符数组.">
+    {
+        @ @<欲操作本对象>.setAppendedText(@<欲设置值>)
+    }
+
+    方法 取预备字符串 <公开 静态 类型 = "字符 []" 注释 = "获取预备字符串." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 模板类型1>
+    {
+        @ @<欲操作本对象>.getPrependedText()
+    }
+
+    方法 置预备字符串 <公开 静态 注释 = "设置预备字符串." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 模板类型1>
+    参数 欲设置值 <类型 = "字符 []" 注释 = "提供所欲设置的预备字符数组.">
+    {
+        @ @<欲操作本对象>.setPrependedText(@<欲设置值>)
+    }
+}
+
+# ---
+
+类 图表轴线值格式化类 <公开 基础类 = 图表值格式化模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用以约束轴线上节点的值格式化." 编辑时信息 = "EAA9C, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "lecho.lib.hellocharts.formatter.SimpleAxisValueFormatter" @模板实现类 = "图表轴线值格式化类"
+        @禁止创建对象 = 真>
+
+类 折线图值格式化类 <公开 基础类 = 图表值格式化模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用以约束折线图中折线节点的值格式化." 编辑时信息 = "13FFEC, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "lecho.lib.hellocharts.formatter.SimpleLineChartValueFormatter" @模板实现类 = "折线图值格式化类"
+        @禁止创建对象 = 真>
+
+类 饼图值格式化类 <公开 基础类 = 图表值格式化模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用以约束饼状图中切片的值格式化." 编辑时信息 = "10D544, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "lecho.lib.hellocharts.formatter.SimplePieChartValueFormatter" @模板实现类 = "饼图值格式化类"
+        @禁止创建对象 = 真>
+
+类 柱状图值格式化类 <公开 基础类 = 图表值格式化模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用以约束柱状图中柱子的值格式化." 编辑时信息 = "EFFF1, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "lecho.lib.hellocharts.formatter.SimpleColumnChartValueFormatter" @模板实现类 = "柱状图值格式化类"
+        @禁止创建对象 = 真>
+
+类 气泡图值格式化类 <公开 基础类 = 图表值格式化模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用以约束气泡图中的值格式化." 编辑时信息 = "E3FF1, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @别名 = "lecho.lib.hellocharts.formatter.SimpleBubbleChartValueFormatter" @模板实现类 = "气泡图值格式化类"
+        @禁止创建对象 = 真>

@@ -1,0 +1,161 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓 <注释 = "★ 本库由\"创世魂\"封装." 注释 = "开源地址：https://github.com/wajahatkarim3/EasyFlipView">
+
+类 翻转容器 <公开 基础类 = 帧布局器 注释 = "可以实现一个反转效果的容器" 注释 = "注意:在本容器内最多可放两个组件,第一个放置的组件为背面,第二个放置的组件为正面." 编辑时信息 = "15FFEA, 0, 0, 0"
+        @安卓.外部库 = "lib\\EasyFlipView-3.0.3.aar" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.wajahatkarim3.easyflipview.EasyFlipView\nicon = \"icon\\icon.bmp\"\nhelper = \"layout_helper.LinearLayout.1\"\nself\n{\n     attr\n    {\n        name = app.flipEnabled\n        shown_name = \"启用翻转\"\n        desc = \"此属性决定是否启用翻转。如果设置为假，则无论何时尝试翻转视图，它都不会翻转。\\r\\n\"\n        data_type = boolean\n    }\n    attr\n    {\n        name = app.flipOnTouch\n        shown_name = \"启用触摸翻转\"\n        desc = \"此属性决定是否在触摸视图时执行翻转动画。如果设置为 真，当用户点击或触摸视图时，它会自动翻转。\\r\\n\"\n        data_type = boolean\n    }\n  attr\n    {\n        name = app.flipDuration\n        shown_name = \"翻转时间\"\n        desc = \"此属性定义了翻转动画的持续时间，单位为毫秒。\\r\\n\"\n        data_type = int\n    }\n attr\n    {\n        name = app.flipType\n        shown_name = \"翻转方向\"\n        desc = \"指定具体布局翻转方向\\r\\n\"\n        data_type = string\n        detail_type = enum\n        default_value = vertical\n\n        item\n        {\n            name = horizontal\n            shown_name = \"横向\"\n        }\n\n        item\n        {\n            name = vertical\n            shown_name = \"纵向\"\n        }\n    }\n  attr\n    {\n        name = app.flipFrom\n        shown_name = \"翻转模式\"\n        desc = \"此属性定义了翻转模式。\\r\\n当“翻转方向”为“横向”时， 本选项可以选择“左面”或“左面”。\\r\\n当“翻转方向”为“纵向”时， 本选项可以选择“前面”或“后面”。\\r\\n\"\n        data_type = string\n        detail_type = enum\n        item\n        {\n            name = front\n            shown_name = \"前面\"\n            desc = \"从前向后翻转\\r\\n\"\n        }\n\n        item\n        {\n            name = back\n            shown_name = \"后面\"\n            desc = \"从后向前翻转\\r\\n\"\n        }\n\n       item\n        {\n            name = left\n            shown_name = \"左面\"\n            desc = \"从左向右翻转\\r\\n\"\n        }\n\n        item\n        {\n            name = right\n            shown_name = \"右面\"\n            desc = \"从右向左翻转\\r\\n\"\n        }\n    }\n  attr\n    {\n        name = app.autoFlipBack\n        shown_name = \"启用自动翻回正面\"\n        desc = \"指定组件翻转后是否自动翻转回正面\\r\\n\"\n        data_type = boolean\n    }\n  attr\n    {\n        name = app.autoFlipBackTime\n        shown_name = \"自动翻转正面时间\"\n        desc = \"此属性定义了从背面自动翻回正面的时间，单位为毫秒。\\r\\n\"\n        data_type = int\n    }\n attr\n    {\n        name = app.flipOnceEnabled\n        shown_name = \"启用翻转一次\"\n        desc = \"这个属性决定了视图是否只能翻转一次。\\r\\n如果设置为真，那么无论是通过触摸还是代码，视图都只会翻转一次，然后就不再翻转。\\r\\n\"\n        data_type = boolean\n    }\n\n\n}"
+        @强制依赖 = "兼容系列基础类" @java.导入 = "com.wajahatkarim3.easyflipview.EasyFlipView">
+{
+
+    # @ @m<DEFINE_CONTROL2> (翻转容器, EasyFlipView, com.wajahatkarim3.easyflipview.EasyFlipView)
+
+    方法 启用翻转 <公开 属性写 注释 = "此属性决定是否启用翻转." 注释 = "如果设置为假,则无论何时尝试翻转视图,它都不会翻转." 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ GetEasyFlipView().setFlipEnabled(@<是否启用>);
+    }
+
+    方法 启用翻转 <公开 属性读 类型 = 逻辑型 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetEasyFlipView().isFlipEnabled();
+    }
+
+    方法 启用触摸翻转 <公开 属性写 注释 = "此属性决定是否在触摸视图时执行翻转动画." 注释 = "如果设置为 真,当用户点击或触摸视图时,它会自动翻转." 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ GetEasyFlipView().flipTheView(@<是否启用>);
+    }
+
+    方法 启用触摸翻转 <公开 属性读 类型 = 逻辑型 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetEasyFlipView().isFlipOnTouch();
+    }
+
+    方法 翻转时间 <公开 属性写 注释 = "此属性定义了翻转动画的持续时间" 折叠>
+    参数 毫秒 <类型 = 整数 注释 = "单位毫秒">
+    {
+        @ GetEasyFlipView().setFlipDuration(@<毫秒>);
+    }
+
+    方法 翻转时间 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetEasyFlipView().getFlipDuration();
+    }
+
+    方法 启用翻转一次 <公开 属性写 注释 = "这个属性决定了视图是否只能翻转一次." 注释 = "如果设置为真,那么无论是通过触摸还是代码,视图都只会翻转一次,然后就不再翻转." 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ GetEasyFlipView().setFlipOnceEnabled(@<是否启用>);
+    }
+
+    方法 启用翻转一次 <公开 属性读 类型 = 逻辑型 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetEasyFlipView().isFlipOnceEnabled();
+    }
+
+    方法 正面 <公开 属性读 类型 = 逻辑型 注释 = "判断是否为正面" 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetEasyFlipView().isFrontSide();
+    }
+
+    方法 背面 <公开 属性读 类型 = 逻辑型 注释 = "判断是否为背面" 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetEasyFlipView().isBackSide();
+    }
+
+    方法 横向翻转 <公开 属性读 类型 = 逻辑型 注释 = "判断是否为横向翻转" @禁止流程检查 = 真>
+    {
+        @ return GetEasyFlipView().isHorizontalType();
+    }
+
+    方法 横向翻转 <公开 属性写 注释 = "设置为横向翻转">
+    参数 是否为横向 <类型 = 逻辑型 注释 = "设置为假则表示纵向翻转">
+    {
+        如果 (是否为横向)
+        {
+            @ GetEasyFlipView().setToHorizontalType();
+        }
+        否则
+        {
+            @ GetEasyFlipView().setToVerticalType();
+        }
+    }
+
+    方法 纵向翻转 <公开 属性读 类型 = 逻辑型 注释 = "判断是否为纵向翻转" @禁止流程检查 = 真>
+    {
+        @ return GetEasyFlipView().isVerticalType();
+    }
+
+    方法 左侧翻转 <公开 属性写 注释 = "当翻转模式为\"横向翻转\"时,此属性用于控制是否从左侧翻转." 折叠>
+    参数 是否从左侧 <类型 = 逻辑型>
+    {
+        如果 (是否从左侧)
+        {
+            @ GetEasyFlipView().setFlipTypeFromLeft();
+        }
+        否则
+        {
+            @ GetEasyFlipView().setFlipTypeFromRight();
+        }
+    }
+
+    方法 向前翻转 <公开 属性写 注释 = "当翻转模式为\"纵向翻转\"时,此属性用于控制是否从向前翻转.">
+    参数 是否从左侧 <类型 = 逻辑型>
+    {
+        如果 (是否从左侧)
+        {
+            @ GetEasyFlipView().setFlipTypeFromFront();
+        }
+        否则
+        {
+            @ GetEasyFlipView().setFlipTypeFromBack();
+        }
+    }
+
+    方法 启用自动翻回正面 <公开 属性写>
+    参数 自动翻回 <类型 = 逻辑型>
+    {
+        @ GetEasyFlipView().setAutoFlipBack(@<自动翻回>);
+    }
+
+    方法 启用自动翻回正面 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetEasyFlipView().isAutoFlipBack();
+    }
+
+    方法 自动翻转正面时间 <公开 属性写>
+    参数 毫秒 <类型 = 整数>
+    {
+        @ GetEasyFlipView().setAutoFlipBackTime(@<毫秒>);
+    }
+
+    方法 自动翻转正面时间 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetEasyFlipView().getAutoFlipBackTime();
+    }
+
+    方法 启用翻转监听 <公开 属性写 注释 = "启用后,当容器进行翻转时会触发\"开始翻转\"事件.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ EasyFlipView.OnFlipAnimationListener listener = new EasyFlipView.OnFlipAnimationListener() {
+        @    @Override public void onViewFlipCompleted(EasyFlipView flipView, EasyFlipView.FlipState newCurrentSide){
+        @        @<开始翻转>(newCurrentSide == EasyFlipView.FlipState.FRONT_SIDE);
+        @    } };
+        @ GetEasyFlipView().setOnFlipListener(@<启用> ? listener : null);
+    }
+
+    # ---
+
+    方法 翻转 <公开 注释 = "开始翻转到容器另外一侧">
+    参数 使用动画 <类型 = 逻辑型 注释 = "是否启用翻转动画" @默认值 = 真 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetEasyFlipView().flipTheView(@<使用动画>))
+    }
+
+    方法 开始翻转 <公开 定义事件 类型 = 整数 注释 = "设置\"启用翻转监听\"为真可以触发本事件.">
+    参数 为正面 <类型 = 逻辑型 注释 = "如果为正面返回真,否则返回假.">
+    {
+
+    }
+}

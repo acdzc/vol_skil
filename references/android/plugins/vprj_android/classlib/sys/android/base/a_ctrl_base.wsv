@@ -1,0 +1,3279 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "安卓基本窗口组件部分">
+
+类 组件可视状态 <公开 注释 = "用作提供组件的各种可视状态" @文档 = "category = \"窗口组件.基础类.辅助类\"" @常量类 = 整数>
+{
+    常量 可视 <公开 值 = @android.view.View.VISIBLE 注释 = "组件处于可视状态" 编辑时信息 = "0, D3326, 0, 0">
+    常量 隐藏但保留位置 <公开 值 = @android.view.View.INVISIBLE 注释 = "组件处于不可视状态,但是保留其在窗口中的位置." 编辑时信息 = "0, D3326, 0, 0">
+    常量 完全隐藏 <公开 值 = @android.view.View.GONE 注释 = "组件处于不可视状态,而且不保留其在窗口中的位置." 编辑时信息 = "0, D3326, 0, 0">
+}
+
+# ---
+
+类 组件滚动条风格 <公开 注释 = "用作提供组件滚动条的各种风格" @文档 = "category = \"窗口组件.基础类.辅助类\"" @常量类 = 整数>
+{
+    常量 内侧覆盖 <公开 值 = 0 注释 = "滚动条位于组件内边缘,并且有可能覆盖组件内容.本风格为默认风格.">
+    常量 内侧嵌入 <公开 值 = 0x01000000 注释 = "滚动条位于组件内边缘,通过增加组件内边距的方式避免覆盖组件内容.">
+    常量 外侧覆盖 <公开 值 = 0x02000000 注释 = "滚动条位于组件外边缘,并且有可能覆盖组件内容.">
+    常量 外侧嵌入 <公开 值 = 0x03000000 注释 = "滚动条位于组件外边缘,通过增加组件内边距的方式避免覆盖组件内容.">
+}
+
+# ---
+
+类 组件文本对齐模式 <公开 注释 = "用作提供组件中的文本水平对齐模式" @文档 = "category = \"窗口组件.基础类.辅助类\"" @常量类 = 整数>
+{
+    常量 默认 <公开 值 = @android.view.View.TEXT_ALIGNMENT_GRAVITY>
+    常量 段落起始端 <公开 值 = @android.view.View.TEXT_ALIGNMENT_TEXT_START 注释 = "  文本水平对齐到所处段落的起始端."
+            注释 = "  注: 文本的起始端和结束端的左右位置根据当前系统语言区域而定," 注释 = "如果当前系统语言为从左到右阅读的习惯,则起始端位于左侧,结束端" 注释 = "位于右侧,如果当前系统语言为从右到左阅读的习惯,则反过来. 下同.">
+    常量 段落结束端 <公开 值 = @android.view.View.TEXT_ALIGNMENT_TEXT_END 注释 = "文本水平对齐到所处段落的结束端">
+    常量 居中 <公开 值 = @android.view.View.TEXT_ALIGNMENT_CENTER 注释 = "文本水平居中">
+    常量 组件起始端 <公开 值 = @android.view.View.TEXT_ALIGNMENT_VIEW_START 注释 = "文本水平对齐到所处组件的起始端(根据组件自身的水平布局方向而定)">
+    常量 组件结束端 <公开 值 = @android.view.View.TEXT_ALIGNMENT_VIEW_END 注释 = "文本水平对齐到所处组件的结束端(根据组件自身的水平布局方向而定)">
+}
+
+# ---
+
+类 组件文本方向 <公开 注释 = "用作提供组件中的文本显示方向类型" @文档 = "category = \"窗口组件.基础类.辅助类\"" @常量类 = 整数>
+{
+    常量 默认 <公开 值 = @android.view.View.TEXT_DIRECTION_INHERIT 注释 = "从父组件继承当前文本显示方向">
+    常量 首方向字符 <公开 值 = @android.view.View.TEXT_DIRECTION_FIRST_STRONG 注释 = "  根据文本中第一个可用作确认方向的特定字符来判断文本段落的" 注释 = "显示方向.">
+    常量 自动判断 <公开 值 = @android.view.View.TEXT_DIRECTION_ANY_RTL 注释 = "  如果文本中包括任意一个确定只可能在从右到左段落中存在的字"
+            注释 = "符,则从右到左显示,如果文本中包括任意一个确定只可能在从左到" 注释 = "右段落中存在的字符,则从左到右显示.">
+    常量 从左到右 <公开 值 = @android.view.View.TEXT_DIRECTION_LTR 注释 = "从左到右显示文本,文本起始端在左,结束端在右.">
+    常量 从右到左 <公开 值 = @android.view.View.TEXT_DIRECTION_RTL 注释 = "从右到左显示文本,文本起始端在右,结束端在左.">
+    常量 根据语言区域 <公开 值 = @android.view.View.TEXT_DIRECTION_LOCALE 注释 = "由系统中的语言区域设置来定">
+}
+
+# ---
+
+类 常用边框类型 <公开 注释 = "提供一些常用组件边框类型" @文档 = "category = \"窗口组件.基础类.辅助类\"" @常量类 = 整数>
+{
+    常量 无 <公开 值 = 0 注释 = "无边框">
+    常量 矩形 <公开 值 = 1 注释 = "矩形边框">
+    常量 圆角矩形 <公开 值 = 2 注释 = "圆角矩形边框">
+    常量 斜圆角矩形 <公开 值 = 3 注释 = "左上和右下角圆角比左下和右上圆角大的圆角矩形边框">
+    常量 椭圆 <公开 值 = 4 注释 = "椭圆形边框">
+}
+
+# ---
+
+类 组件焦点移动方向 <公开 注释 = "提供组件焦点的移动方向" @文档 = "category = \"窗口组件.基础类.辅助类\"" @常量类 = 整数>
+{
+    常量 前 <公开 值 = @android.view.View.FOCUS_FORWARD 注释 = "向前移动到最近的焦点组件">
+    常量 后 <公开 值 = @android.view.View.FOCUS_BACKWARD 注释 = "向后移动到最近的焦点组件">
+    常量 上 <公开 值 = @android.view.View.FOCUS_UP 注释 = "向上移动到最近的焦点组件">
+    常量 下 <公开 值 = @android.view.View.FOCUS_DOWN 注释 = "向下移动到最近的焦点组件">
+    常量 左 <公开 值 = @android.view.View.FOCUS_LEFT 注释 = "向左移动到最近的焦点组件">
+    常量 右 <公开 值 = @android.view.View.FOCUS_RIGHT 注释 = "向右移动到最近的焦点组件">
+}
+
+# ---
+
+类 组件超越滚动模式 <公开 注释 = "提供窗口组件所支持的各种超越滚动模式" 注释 = "超越滚动: 用户拖动窗口组件内容进行滚动超出了当前所允许的最大或最小可滚动范围" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @常量类 = 整数>
+{
+    常量 始终允许 <公开 值 = 0 注释 = "始终允许超越滚动">
+    常量 内容超出才允许 <公开 值 = 1 注释 = "当窗口组件中的已有内容超出了其父组件可容纳的最大尺寸时才允许超越滚动">
+    常量 不允许 <公开 值 = 2 注释 = "不允许超越滚动">
+}
+
+# ---
+
+类 组件声音效果 <公开 注释 = "提供可以在窗口组件上播放的各种声音效果" @文档 = "category = \"窗口组件.基础类.辅助类\"">
+{
+    常量 单击 <公开 类型 = 整数 值 = @android.view.SoundEffectConstants.CLICK>
+    常量 焦点向下 <公开 类型 = 整数 值 = @android.view.SoundEffectConstants.NAVIGATION_DOWN>
+    常量 焦点向左 <公开 类型 = 整数 值 = @android.view.SoundEffectConstants.NAVIGATION_LEFT>
+    常量 焦点向右 <公开 类型 = 整数 值 = @android.view.SoundEffectConstants.NAVIGATION_RIGHT>
+    常量 焦点向上 <公开 类型 = 整数 值 = @android.view.SoundEffectConstants.NAVIGATION_UP>
+
+    方法 取声音效果 <公开 静态 类型 = 整数 注释 = "返回对应组件焦点移动方向的声音效果常量值(在本类首部定义)" @嵌入式方法 = "">
+    参数 焦点移动方向 <类型 = 组件焦点移动方向 注释 = "提供欲获取其对应声音效果常量值的组件焦点移动方向">
+    {
+        @ android.view.SoundEffectConstants.getContantForFocusDirection (@<焦点移动方向>)
+    }
+}
+
+# ---
+
+类 组件绘制层类型 <公开 注释 = "提供组件后台绘制层的各种类型" @文档 = "category = \"窗口组件.基础类.辅助类\"" @常量类 = 整数>
+{
+    常量 无 <公开 值 = @android.view.View.LAYER_TYPE_NONE 注释 = "无后台绘制层" 编辑时信息 = "0, ACCC2, 0, 0">
+    常量 软件 <公开 值 = @android.view.View.LAYER_TYPE_SOFTWARE 注释 = "使用安卓软件绘制管线的后台绘制层" 编辑时信息 = "0, ACCC2, 0, 0">
+    常量 硬件 <公开 值 = @android.view.View.LAYER_TYPE_HARDWARE 注释 = "使用安卓硬件加速绘制管线的后台绘制层." 注释 = "注意如果使用此类型绘制层,一些绘制操作可能不会被设备支持."
+            编辑时信息 = "0, ACCC2, 0, 0">
+}
+
+# ---
+
+类 组件触觉反馈类型 <公开 注释 = "提供组件的各种触觉反馈类型" @文档 = "category = \"窗口组件.基础类.辅助类\"" @常量类 = 整数>
+{
+    常量 软键 <公开 值 = @android.view.HapticFeedbackConstants.KEYBOARD_TAP 注释 = "用户按下了软键盘中的一个键" 编辑时信息 = "0, F4435, 0, 0">
+    常量 长按 <公开 值 = @android.view.HapticFeedbackConstants.LONG_PRESS 注释 = "用户在一个组件上进行了长按导致一个动作将被执行" 编辑时信息 = "0, F4435, 0, 0">
+    常量 虚拟键 <公开 值 = @android.view.HapticFeedbackConstants.VIRTUAL_KEY 注释 = "用户按下了在屏幕上显示的一个设备虚拟键" 编辑时信息 = "0, F4435, 0, 0">
+}
+
+# ---
+
+类 组件拖放动作 <公开 注释 = "提供组件的各种拖放动作通知类型" @文档 = "category = \"窗口组件.基础类.拖放相关\"" @常量类 = 整数>
+{
+    常量 开始 <公开 值 = @android.view.DragEvent.ACTION_DRAG_STARTED 注释 = "通知拖动操作开始">
+    常量 结束 <公开 值 = @android.view.DragEvent.ACTION_DRAG_ENDED 注释 = "通知拖动操作结束">
+    常量 拖进 <公开 值 = @android.view.DragEvent.ACTION_DRAG_ENTERED 注释 = "对象被拖进了本组件区域内">
+    常量 拖出 <公开 值 = @android.view.DragEvent.ACTION_DRAG_EXITED 注释 = "对象被拖出了本组件区域内">
+    常量 停留 <公开 值 = @android.view.DragEvent.ACTION_DRAG_LOCATION 注释 = "对象被拖进了本组件区域内,然后在本组件上停留." 注释 = "本动作通知在\"拖入\"动作通知后发送.">
+    常量 放下 <公开 值 = @android.view.DragEvent.ACTION_DROP 注释 = "所拖动对象在本组件上被放下">
+}
+
+# ---
+
+类 组件拖放事件类 <公开 注释 = "记录组件拖放事件信息" @文档 = "category = \"窗口组件.基础类.拖放相关\"" @别名 = "android.view.DragEvent" @禁止创建对象 = 真>
+{
+    方法 动作 <公开 静态 属性读 类型 = 组件拖放动作 注释 = "返回当前具体拖动动作" @嵌入式方法 = "">
+    参数 所处理本对象 <类型 = 组件拖放事件类 注释 = "提供所欲处理的本对象">
+    {
+        @ @<所处理本对象>.getAction ()
+    }
+
+    方法 被放下数据 <公开 静态 属性读 类型 = 剪贴数据类 注释 = "返回当前被拖动放下的具体数据,如无则为空对象." 注释 = "注意: 本属性仅在\"动作\"属性为\"放下\"时才有效." @禁止流程检查 = 真>
+    参数 所处理本对象 <类型 = 组件拖放事件类 注释 = "提供所欲处理的本对象">
+    {
+        @ return @<所处理本对象>.getClipData ();
+    }
+
+    方法 被拖动数据信息 <公开 静态 属性读 类型 = 剪贴数据描述类 注释 = "返回当前被拖动数据的描述信息,如无则为空对象." @禁止流程检查 = 真>
+    参数 所处理本对象 <类型 = 组件拖放事件类 注释 = "提供所欲处理的本对象">
+    {
+        @ return @<所处理本对象>.getClipDescription ();
+    }
+
+    方法 自定义对象 <公开 静态 属性读 类型 = 对象类 注释 = "返回调用\"开始拖动\"方法时所提供的\"自定义对象\"参数值" @禁止流程检查 = 真>
+    参数 所处理本对象 <类型 = 组件拖放事件类 注释 = "提供所欲处理的本对象">
+    {
+        @ return @<所处理本对象>.getLocalState ();
+    }
+
+    方法 拖放结果 <公开 静态 属性读 类型 = 逻辑型 注释 = "  本属性仅在\"动作\"属性为\"结束\"时才有效,用作提供相关拖动结束状态."
+            注释 = "  当用户放下所拖动对象时,如果所放下位置位于一个可以接收\"放下\"动作通知的组件的有效区域内," 注释 = "系统将首先发送并处理动作类型为\"放下\"的通知,本属性值为该通知事件处理方法的返回值. 如果所"
+            注释 = "拖动对象放下位置在应用程序的有效区域之外,系统将不会发送动作类型为\"放下\"的通知,而且本属" 注释 = "性的值将为假." @嵌入式方法 = "">
+    参数 所处理本对象 <类型 = 组件拖放事件类 注释 = "提供所欲处理的本对象">
+    {
+        @ @<所处理本对象>.getResult ()
+    }
+
+    方法 水平位置 <公开 静态 属性读 类型 = 整数 注释 = "  本属性仅在\"动作\"属性为\"停留\"或\"放下\"时才有效," 注释 = "用作返回拖动点的当前水平坐标位置." @嵌入式方法 = "">
+    参数 所处理本对象 <类型 = 组件拖放事件类 注释 = "提供所欲处理的本对象">
+    {
+        @ (int)@<所处理本对象>.getX ()
+    }
+
+    方法 垂直位置 <公开 静态 属性读 类型 = 整数 注释 = "  本属性仅在\"动作\"属性为\"停留\"或\"放下\"时才有效," 注释 = "用作返回拖动点的当前垂直坐标位置." @嵌入式方法 = "">
+    参数 所处理本对象 <类型 = 组件拖放事件类 注释 = "提供所欲处理的本对象">
+    {
+        @ (int)@<所处理本对象>.getY ()
+    }
+}
+
+# ---
+
+类 拖动阴影绘制类 <公开 注释 = "用作绘制组件/数据被拖动时的阴影." 注释 = "用户必须定义本类的继承类,并处理本类中定义的相关通知." @文档 = "category = \"窗口组件.基础类.拖放相关\""
+        @外部基础类 = "android.view.View.DragShadowBuilder">
+{
+
+    # 通知 ---
+
+    方法 通知_获取阴影信息 <公开 注释 = "  用户必须处理本通知以让系统获取本拖动阴影的尺寸以及" 注释 = "拖动触摸点在本阴影中的具体位置." 注释 = "  如果不处理本通知或所提供信息无效,阴影在拖动时将不会" 注释 = "被显示."
+            @虚拟方法 = 可覆盖 @输出名 = "onProvideShadowMetrics">
+    参数 阴影尺寸 <类型 = 坐标类 注释 = "  用户必须将阴影的具体横纵向尺寸分别填写到本类对象的" 注释 = "\"横坐标\"和\"纵坐标\"属性中.">
+    参数 触摸点位置 <类型 = 坐标类 注释 = "  用户必须将拖动触摸点在本阴影中的具体位置(相对本阴影" 注释 = "左上角)填写到本类对象中.">
+    {
+        @ super.onProvideShadowMetrics (@<阴影尺寸>, @<触摸点位置>);
+    }
+
+    方法 通知_绘制阴影 <公开 注释 = "用户必须处理本通知以即时绘制本拖动阴影." 注释 = "如果不处理本通知,阴影在拖动时将不会被显示." @虚拟方法 = 可覆盖 @输出名 = "onDrawShadow">
+    参数 画板对象 <类型 = 画板类 注释 = "  提供欲将阴影绘制在其上的画板对象,必定不为空对象,且其" 注释 = "尺寸必定为\"通知_获取阴影信息\"中所返回的阴影尺寸.">
+    {
+        @ super.onDrawShadow (@<画板对象>);
+    }
+}
+
+# ---
+
+类 安卓窗口组件 <公开 注释 = "安卓本地最基础窗口组件类" @文档 = "category = \"窗口组件.基础类\"" @别名 = "android.view.View" @禁止创建对象 = 真>
+{
+    方法 取窗口组件 <公开 静态 类型 = 窗口组件 注释 = "返回本安卓窗口组件所对应的火山窗口组件,如果不对应任何火山窗口组件,将返回空对象." @嵌入式方法 = "">
+    参数 欲检查组件 <类型 = 安卓窗口组件 注释 = "提供所欲检查的安卓窗口组件">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@<欲检查组件>)
+    }
+
+    方法 取安卓窗口环境 <公开 静态 类型 = 安卓窗口环境 注释 = "返回本安卓窗口组件所处的安卓窗口环境对象,必定不为空对象." @嵌入式方法 = "">
+    参数 欲检查组件 <类型 = 安卓窗口组件 注释 = "提供所欲检查的安卓窗口组件">
+    {
+        @ @<欲检查组件>.getContext ()
+    }
+
+    方法 创建窗口组件 <公开 静态 注释 = "动态创建并返回一个指定数据类型的窗口组件对象" 注释 = "如果所指定窗口组件数据类型不能创建实例,将返回空对象." @嵌入式方法 = "">
+    参数 欲基于组件对象 <类型 = 安卓窗口组件 注释 = "提供所基于的安卓窗口组件对象">
+    参数 欲创建窗口组件类 <类型 = 窗口组件 注释 = "提供所欲创建窗口组件的数据类型" @需求类型 = 数据类型 @返回值类型 = 0>
+    参数 初始化数据对象 <类型 = 对象类 注释 = "提供用来初始化被创建窗口组件内容的数据对象,为空对象表示无." @默认值 = 空对象>
+    {
+        @ @<欲创建窗口组件类>.@m<NEW_INSTANCE_METHOD_NAME> (@<欲基于组件对象>.getContext (), @<初始化数据对象>)
+    }
+
+    方法 取布局对象 <公开 静态 类型 = 组件布局类 注释 = "  如果本组件为根据\"组件布局类\"所创建(譬如调用\"窗口容器组件\"类的\"加入子布局\"方法"
+            注释 = "或\"帧布局器\"类的\"置布局\"方法),返回对应的该类对象,否则返回空对象." @嵌入式方法 = "">
+    参数 欲检查组件 <类型 = 安卓窗口组件 注释 = "提供所欲检查的安卓窗口组件">
+    {
+        @ @dt<组件布局类>.sSafeGetLayoutObject (@<欲检查组件>)
+    }
+}
+
+# --
+
+类 窗口组件 <公开 基础类 = 标记类 注释 = "火山系统所使用的窗口组件类,其对安卓窗口组件进行了封装." @文档 = "category = \"窗口组件.基础类\"" @输出名 = "@AndroidView" @禁止静态 = 真
+        @安卓.窗口组件.布局配置 = "native_class = View\nhelper = \"layout_helper.View.1\"\nhidden\ndefault_event = \"被单击\"\n\nself\n{  \n    attr\n    {\n        name = background\n        shown_name = \"背景图\"\n        desc = \"设置组件背景图.\\r\\n注意：背景图和背景色只能设置其中一个.\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = @visibility\n        shown_name = \"可视模式\"\n        desc = \"指定本组件的可视模式,通过  组件名字.可视=组件可视状态.XX  写属性可以设置其可视状态.\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @visible\n            shown_name = \"可视\"\n            desc = \"指定组件为可视模式,其常量值为 组件可视状态.可视 .\\r\\n\"\n        }\n\n        item\n        {\n            name = @invisible\n            shown_name = \"隐藏但保留位置\"\n            desc = \"指定组件不可视,但是在布局时依旧为本组件保留空间位置,其常量值为 组件可视状态.隐藏但保留位置 .\\r\\n\"\n        }\n\n        item\n        {\n            name = @gone\n            shown_name = \"完全隐藏\"\n            desc = \"指定组件不可视,而且在布局时不为本组件保留空间位置,其常量值为 组件可视状态.完全隐藏 .\\r\\n\"\n        }\n    }\n\n   attr\n    {\n        name = layout_gravity\n        shown_name = \"对齐方式\"\n        desc = \"指定本组件对齐方式.\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = top\n            shown_name = \"顶对齐\"\n            desc = \"顶部对齐 \\r\\n\"\n        }\n\n        item\n        {\n            name = bottom\n            shown_name = \"底对齐\"\n            desc = \"底部对齐 \\r\\n\"\n        }\n\n        item\n        {\n            name = left\n            shown_name = \"左对齐\"\n            desc = \"左边对齐\\r\\n\"\n        }\n   item\n        {\n            name = right\n            shown_name = \"右对齐\"\n            desc = \"右边对齐\\r\\n\"\n        }\n\n    item\n        {\n            name = center_vertical\n            shown_name = \"垂直居中\"\n            desc = \"在垂直方向居中 \\r\\n\"\n        }\n\n\n    item\n        {\n            name = fill_vertical\n            shown_name = \"垂直填充\"\n            desc = \"垂直填充布局 \\r\\n\"\n        }\n\n    item\n        {\n            name = center_horizontal\n            shown_name = \"水平居中\"\n            desc = \" 水平方向居中 \\r\\n\"\n        }\n\n    item\n        {\n            name = fill_horizontal\n            shown_name = \"水平填充\"\n            desc = \"水平填充布局 \\r\\n\"\n        }\n\n    item\n        {\n            name = center\n            shown_name = \"居中对齐\"\n            desc = \"水平垂直方向居中 \\r\\n\"\n        }\n\n    item\n        {\n            name = fill\n            shown_name = \"填充\"\n            desc = \"水平和垂直填充 \\r\\n\"\n        }\n\n    item\n        {\n            name = clip_vertical\n            shown_name = \"垂直裁剪\"\n            desc = \"在垂直方向上的裁剪范围,它可以限制视图的最大高度,以确保其不会超出指定的边界. \\r\\n\"\n        }\n\n    item\n        {\n            name = clip_horizontal\n            shown_name = \"水平裁剪\"\n            desc = \" 在水平方向上的裁剪范围,它可以限制视图的最大宽度,以确保其不会超出指定的边界. \\r\\n\"\n        }\n\n    item\n        {\n            name = start\n            shown_name = \"开始位置\"\n            desc = \"将组件放到容器开始位置 \\r\\n\"\n        }\n\n    item\n        {\n            name = end\n            shown_name = \"结束位置\"\n            desc = \"将组件放到容器结束位置 \\r\\n\"\n        }\n\n    }\n\n    attr\n    {\n        name = padding\n        shown_name = \"内边距\"\n        desc = \"指定组件上下左右的内部间隙尺寸,通过  组件名字.置内边距() 方法可以设置动态内边距.\\r\\n注:界面设计器中的尺寸为DP单位.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = @paddingLeft\n        shown_name = \"左内边距\"\n        desc = \"指定组件左侧的内部间隙尺寸,通过  组件名字.左内边距=30 写属性可以设置内边距为30像素的距离.\\r\\n注:界面设计器中的尺寸为DP单位,也可以通过 组件名字.置内边距() 方法统一设置.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = @paddingRight\n        shown_name = \"右内边距\"\n        desc = \"指定组件右侧的内部间隙尺寸,通过  组件名字.右内边距=30 写属性可以设置内边距为30像素的距离.\\r\\n注:界面设计器中的尺寸为DP单位,也可以通过 组件名字.置内边距() 方法统一设置.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = @paddingTop\n        shown_name = \"顶内边距\"\n        desc = \"指定组件顶部的内部间隙尺寸,通过  组件名字.上内边距=30 写属性可以设置内边距为30像素的距离.\\r\\n注:界面设计器中的尺寸为DP单位,也可以通过 组件名字.置内边距() 方法统一设置.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = @paddingBottom\n        shown_name = \"底内边距\"\n        desc = \"指定组件底部的内部间隙尺寸,通过  组件名字.下内边距=30 写属性可以设置内边距为30像素的距离.\\r\\n注:界面设计器中的尺寸为DP单位,也可以通过 组件名字.置内边距() 方法统一设置.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = @minWidth\n        shown_name = \"期望最小宽度\"\n        desc = \"指定所期望的组件最小宽度. 注意系统只能尽量而不一定能确保满足此要求.\"\n        data_type = double\n        detail_type = dim\n        min_value = 0\n    }\n\n    attr\n    {\n        name = @minHeight\n        shown_name = \"期望最小高度\"\n        desc = \"指定所期望的组件最小高度. 注意系统只能尽量而不一定能确保满足此要求.\"\n        data_type = double\n        detail_type = dim\n        min_value = 0\n    }\n\n    attr\n    {\n        name = scrollbarThumbHorizontal\n        shown_name = \"水平滚动条滑块图\"\n        desc = \"指定水平滚动条的滑块所使用的可绘制资源\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = scrollbarTrackHorizontal\n        shown_name = \"水平滚动条滑轨图\"\n        desc = \"指定水平滚动条的滑轨所使用的可绘制资源\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = scrollbarThumbVertical\n        shown_name = \"垂直滚动条滑块图\"\n        desc = \"指定垂直滚动条的滑块所使用的可绘制资源\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = scrollbarTrackVertical\n        shown_name = \"垂直滚动条滑轨图\"\n        desc = \"指定垂直滚动条的滑轨所使用的可绘制资源\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = scrollbarAlwaysDrawHorizontalTrack\n        shown_name = \"始终绘制水平滚动条滑轨\"\n        desc = \"指定组件是否始终绘制水平滚动条的滑轨\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = scrollbarAlwaysDrawVerticalTrack\n        shown_name = \"始终绘制垂直滚动条滑轨\"\n        desc = \"指定组件是否始终绘制垂直滚动条的滑轨\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = tag\n        shown_name = \"标记\"\n        desc = \"指定本组件的标记文本,可通过  组件名字.标签文本 属性读写标记数据.\\r\\n\"\n        data_type = string\n    }\n\n\n attr\n    {\n        name = duplicateParentState\n        shown_name = \"跟随父组件状态\"\n        desc = \"指定本组件是否始终跟随父组件(点击、焦点)等状态.\\r\\n当本属性设置为真时,如果父组件无任何(点击、焦点)等状态,可以取消当前组件的(点击、焦点)等状态.\\r\\n\"\n        data_type = boolean\n    }\n attr\n    {\n        name = clipChildren\n        shown_name = \"限制子组件显示范围\"\n        desc = \"指定本组件是否限制子组件显示范围.\\r\\n\"\n        data_type = boolean\n    }\n    attr\n    {\n        name = fitsSystemWindows\n        shown_name = \"适配系统窗口\"\n        desc = \"本属性设置为真，可以让组件避开状态栏或导航栏，必要的时候会自动添加外边距。\\r\\n\"\n        data_type = boolean\n    }\n  attr\n    {\n        name = contentDescription\n        shown_name = \"无障碍描述\"\n        desc = \"定义组件的描述文本,主要用于视障人群无障碍辅助阅读.\\r\\n\"\n        data_type = string\n    }\n attr\n    {\n        name = overScrollMode\n        shown_name = \"越界阴影模式\"\n        desc = \"指定本组件滑动至尽头时持续滑动时的阴影模式\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = always\n            shown_name = \"总是显示\"\n            desc = \"指定越界滚动后总是显示阴影\\r\\n\"\n        }\n\n        item\n        {\n            name = ifContentScrolls\n            shown_name = \"仅内容超出显示\"\n            desc = \"指定越界滚动后仅在内容超出可滚动时显示阴影\\r\\n\"\n        }\n\n        item\n        {\n            name = never\n            shown_name = \"隐藏\"\n            desc = \"指定越界滚动时不显示任何阴影\\r\\n\"\n        }\n    }\n    attr\n    {\n        name = rotation\n        shown_name = \"旋转角度\"\n        desc = \"指定组件旋转角度.\\r\\n\"\n        data_type = double\n    }\n}">
+{
+
+    # 事件 ---
+
+    方法 被单击 <公开 定义事件 类型 = 整数 注释 = "用户在组件上单击事件" 注释 = "注意:" 注释 = "  1. \"按钮\"类别及\"图片按钮\"组件会自动初始设置\"支持单击\"属性为真,不需要单独设置;"
+            注释 = "  2. 除开上述类别组件外,必须将组件的\"支持单击\"属性设置为真才会发送本事件." "">
+
+    方法 被长按 <公开 定义事件 类型 = 整数 注释 = "用户在组件上常时间按下事件" 注释 = "注意: 必须将组件的\"支持长按\"属性值设置为真才会发送本事件"
+            返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理或需要继续进行默认处理." 返回值注释 = "如果返回未处理,则安卓系统后续将尝试显示设置在本组件上的上下文菜单,否则上下文菜单将被屏蔽.">
+
+    方法 弹出菜单项被选择 <公开 定义事件 类型 = 整数 注释 = "当用户选择了\"弹出菜单\"方法所弹出菜单中的菜单项目后,将发送本事件."
+            返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理或需要继续进行默认处理.">
+    参数 所选择菜单项 <类型 = 菜单项 注释 = "提供用户所选择的具体菜单项">
+
+    方法 被触摸 <公开 定义事件 类型 = 整数 注释 = "当用户触摸了本组件后将发送本事件." 注释 = "注意: 必须将组件的\"支持触摸\"属性值设置为真才会发送本事件."
+            返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理或需要继续进行默认处理.">
+    参数 触摸动作 <类型 = 动作事件类 注释 = "提供具体的被触摸动作信息">
+
+    方法 被拖放 <公开 定义事件 类型 = 整数 注释 = "当用户在本组件上进行了拖放操作后将发送本事件." 注释 = "注意: 必须将组件的\"支持拖放\"属性值设置为真才会发送本事件."
+            返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理或需要继续进行默认处理.">
+    参数 拖放信息 <类型 = 组件拖放事件类 注释 = "提供具体的被拖放动作信息">
+
+    方法 组件焦点被改变 <公开 定义事件 类型 = 整数 注释 = "当本组件的获得/失去输入焦点后将发送本事件." 注释 = "注意: 必须将组件的\"支持焦点改变监听\"属性值设置为真才会发送本事件.">
+    参数 是否获得焦点 <类型 = 逻辑型 注释 = "为真表示本组件当前获得了焦点,为假表示失去了焦点.">
+
+    方法 挂接到窗口 <公开 定义事件 类型 = 整数 注释 = "当本组件挂接到窗口或者从窗口中脱离时,本事件被发送." 注释 = "注意: 必须将组件的\"支持窗口挂接监听\"属性值设置为真才会发送本事件.">
+    参数 是否挂接 <类型 = 逻辑型 注释 = "为真表示挂接到窗口,为假表示从窗口中脱离.">
+
+    方法 通用动作 <公开 定义事件 类型 = 整数 注释 = "  当用户在本组件上使用除开按键/触摸屏/鼠标/轨迹球以外的设备进行输入时" 注释 = "(譬如游戏控制杆等),将发送本事件."
+            注释 = "  注意: 必须将组件的\"支持通用动作监听\"属性值设置为真才会发送本事件." 返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理.">
+    参数 通用动作信息 <类型 = 动作事件类 注释 = "提供具体的通用动作事件信息">
+
+    方法 指针经过 <公开 定义事件 类型 = 整数 注释 = "当一个指针类设备未被按下时进入/离开/经过了本组件所处区域时,将发送本事件." 注释 = "注意: 必须将组件的\"支持指针经过监听\"属性值设置为真才会发送本事件."
+            返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理.">
+    参数 指针经过信息 <类型 = 动作事件类 注释 = "提供具体的指针经过事件信息">
+
+    方法 按键输入 <公开 定义事件 类型 = 整数 注释 = "当用户在本组件上使用设备真实/虚拟按键进行输入时,将发送本事件." 注释 = "注意: 必须将组件的\"支持按键监听\"属性值设置为真才会发送本事件."
+            返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理.">
+    参数 按键代码 <类型 = 整数 注释 = "提供按键的代码值,可能的代码值请见\"按键代码类\"中定义的常量表.">
+    参数 按键输入事件 <类型 = 按键事件类 注释 = "提供具体的按键输入事件">
+
+    方法 即将开始绘制 <公开 定义事件 类型 = 整数 注释 = "当本组件即将开始绘制时将发送本事件." 注释 = "注意: 必须将组件的\"支持即将绘制监听\"属性值设置为真才会发送本事件.">
+
+    方法 布局完毕 <公开 定义事件 类型 = 整数 注释 = "当本组件已完成布局(绘制)时将发送本事件." 注释 = "注意: 必须将组件的\"支持布局完毕监听\"属性值设置为真才会发送本事件.">
+
+    # 事件启用属性 ---
+
+    方法 支持单击 <公开 属性读 类型 = 逻辑型 注释 = "返回是否支持截获发送用户在组件上单击的事件" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isClickable ()
+    }
+
+    方法 支持单击 <公开 属性写 注释 = "设置是否支持截获发送用户在组件上单击的事件" 折叠>
+    参数 是否支持单击 <类型 = 逻辑型 注释 = "指定是否支持截获发送用户的单击事件" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setClickable (@<是否支持单击>))
+
+        // 更新对应的事件监听对象
+        @ @m<RUN_E> (  // 必须俘获异常,因为AdapterView类组件不能调用setOnClickListener,会抛出异常.
+        @     if (@<是否支持单击>) {
+        @        m_view.setOnClickListener (new View.OnClickListener () {
+        @                @Override public void onClick (View v) {
+        @                    @<被单击> ();
+        @                } } );
+        @     } else {
+        @         m_view.setOnClickListener (null);
+        @     } )
+    }
+
+    方法 支持触摸 <公开 属性写 注释 = "设置是否支持截获发送用户在组件上触摸的事件" 折叠>
+    参数 是否支持触摸 <类型 = 逻辑型 注释 = "指定是否支持截获发送用户的触摸事件" @常量参数 = 真>
+    {
+        // 更新对应的事件监听对象
+        @ @m<RUN_E> (
+        @     if (@<是否支持触摸>) {
+        @        m_view.setOnTouchListener (new View.OnTouchListener () {
+        @                @Override public boolean onTouch (View v, android.view.MotionEvent event) {
+        @                    return (@<被触摸> (event) != 0);
+        @                } } );
+        @     } else {
+        @         m_view.setOnTouchListener (null);
+        @     } )
+    }
+
+    方法 支持长按 <公开 属性读 类型 = 逻辑型 注释 = "返回是否支持用户在组件上长按" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isLongClickable ()
+    }
+
+    方法 支持长按 <公开 属性写 注释 = "设置是否支持用户在组件上长按" 折叠>
+    参数 是否支持长按 <类型 = 逻辑型 注释 = "指定是否支持长按,默认不支持." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setLongClickable (@<是否支持长按>))
+
+        // 更新对应的事件监听对象
+        @ @m<RUN_E> (
+        @     if (@<是否支持长按>) {
+        @         m_view.setOnLongClickListener (new View.OnLongClickListener () {
+        @             @Override public boolean onLongClick (View v) {
+        @                 return (@<被长按> () != 0);  // 返回是否被处理
+        @             } } );
+        @     } else {
+        @         m_view.setOnLongClickListener (null);
+        @     } )
+    }
+
+    方法 支持拖放 <公开 属性写 注释 = "设置是否支持监听用户在组件上的拖放事件" 折叠>
+    参数 是否支持拖放 <类型 = 逻辑型 注释 = "指定是否支持监听拖放事件,默认不支持." @常量参数 = 真>
+    {
+        // 更新对应的事件监听对象
+        @ @m<RUN_E> (
+        @     if (@<是否支持拖放>) {
+        @        m_view.setOnDragListener (new View.OnDragListener () {
+        @                @Override public boolean onDrag (View v, android.view.DragEvent event) {
+        @                    return (@<被拖放> (event) != 0);
+        @                } } );
+        @     } else {
+        @         m_view.setOnDragListener (null);
+        @     } )
+    }
+
+    方法 支持焦点改变监听 <公开 属性写 注释 = "设置是否支持监听本组件上的输入焦点被改变事件" 折叠>
+    参数 是否支持监听 <类型 = 逻辑型 注释 = "指定是否支持监听焦点改变事件,默认不支持." @常量参数 = 真>
+    {
+        // 更新对应的事件监听对象
+        @ @m<RUN_E> (
+        @     if (@<是否支持监听>) {
+        @        m_view.setOnFocusChangeListener (new View.OnFocusChangeListener () {
+        @                @Override public void onFocusChange (View v, boolean hasFocus) {
+        @                    @<组件焦点被改变> (hasFocus);
+        @                } } );
+        @     } else {
+        @         m_view.setOnFocusChangeListener (null);
+        @     } )
+
+    }
+
+    方法 支持窗口挂接监听 <公开 属性写 注释 = "设置是否支持监听本组件挂接到窗口和从窗口脱离事件" 折叠>
+    参数 是否支持监听 <类型 = 逻辑型 注释 = "指定是否支持监听本组件挂接到窗口和从窗口脱离事件,默认不支持." @常量参数 = 真>
+    {
+        @ if (@<是否支持监听>) {
+        @     if (m_stateChangeListener == null) {
+        @         m_stateChangeListener = new View.OnAttachStateChangeListener () {
+        @             @Override public void onViewAttachedToWindow (View v)  {  @<挂接到窗口> (true);  }
+        @             @Override public void onViewDetachedFromWindow (View v)  {  @<挂接到窗口> (false);  }
+        @         } ;
+        @         m_view.addOnAttachStateChangeListener (m_stateChangeListener);
+        @     }
+        @ }
+        @ else if (m_stateChangeListener != null) {
+        @     m_view.removeOnAttachStateChangeListener (m_stateChangeListener);
+        @     m_stateChangeListener = null;
+        @ }
+    }
+
+    方法 支持通用动作监听 <公开 属性写 注释 = "设置是否支持截获发送用户在本组件上进行的通用动作事件" 折叠>
+    参数 是否支持监听 <类型 = 逻辑型 注释 = "指定是否支持截获发送本组件上的通用动作事件" @常量参数 = 真>
+    {
+        // 更新对应的事件监听对象
+        @ @m<RUN_E> (
+        @     if (@<是否支持监听>) {
+        @        m_view.setOnGenericMotionListener (new View.OnGenericMotionListener () {
+        @                @Override public boolean onGenericMotion (View v, android.view.MotionEvent event) {
+        @                    return (@<通用动作> (event) != 0);
+        @                } } );
+        @     } else {
+        @         m_view.setOnGenericMotionListener (null);
+        @     } )
+    }
+
+    方法 支持指针经过监听 <公开 属性写 注释 = "设置是否支持监听本组件上的指针经过事件" 折叠>
+    参数 是否支持监听 <类型 = 逻辑型 注释 = "指定是否支持监听指针经过事件,默认不支持." @常量参数 = 真>
+    {
+        // 更新对应的事件监听对象
+        @ @m<RUN_E> (
+        @     if (@<是否支持监听>) {
+        @        m_view.setOnHoverListener (new View.OnHoverListener () {
+        @                @Override public boolean onHover (View v, android.view.MotionEvent event) {
+        @                    return (@<指针经过> (event) != 0);
+        @                } } );
+        @     } else {
+        @         m_view.setOnHoverListener (null);
+        @     } )
+    }
+
+    方法 支持按键监听 <公开 属性写 注释 = "设置是否支持监听本组件上的按键输入事件" 折叠>
+    参数 是否支持监听 <类型 = 逻辑型 注释 = "指定是否支持监听按键输入事件,默认不支持." @常量参数 = 真>
+    {
+        // 更新对应的事件监听对象
+        @ @m<RUN_E> (
+        @     if (@<是否支持监听>) {
+        @        m_view.setOnKeyListener (new View.OnKeyListener () {
+        @                @Override public boolean onKey (View v, int keyCode, android.view.KeyEvent event) {
+        @                    return (@<按键输入> (keyCode, event) != 0);
+        @                } } );
+        @     } else {
+        @         m_view.setOnKeyListener (null);
+        @     } )
+    }
+
+    方法 支持即将绘制监听 <公开 属性写 注释 = "设置是否支持监听本组件的即将开始绘制事件." 折叠>
+    参数 是否支持监听 <类型 = 逻辑型 注释 = "指定是否支持监听本组件的即将开始绘制事件,默认不监听.">
+    {
+        @ android.view.ViewTreeObserver observer = m_view.getViewTreeObserver();
+        @ if (!observer.isAlive()) return;
+        @ if (@<是否支持监听>){
+        @     if (m_drawListener == null){
+        @         m_drawListener = new android.view.ViewTreeObserver.OnDrawListener() {
+        @             @Override public void onDraw() { @<即将开始绘制>(); }
+        @         };
+        @         observer.addOnDrawListener (m_drawListener);
+        @     }
+        @ }
+        @ else if (m_drawListener != null) {
+        @     observer.removeOnDrawListener (m_drawListener);
+        @     m_drawListener = null;
+        @ }
+    }
+
+    方法 支持布局完毕监听 <公开 属性写 注释 = "设置是否支持监听本组件的布局完毕事件." 折叠>
+    参数 是否支持监听 <类型 = 逻辑型 注释 = "指定是否支持监听本组件的布局完毕事件,默认不监听.">
+    {
+        @ android.view.ViewTreeObserver observer = m_view.getViewTreeObserver();
+        @ if (!observer.isAlive()) return;
+        @ if (@<是否支持监听>){
+        @     if (m_layoutListener == null){
+        @         m_layoutListener = new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+        @             @Override public void onGlobalLayout() { @<布局完毕>(); }
+        @         };
+        @         observer.addOnGlobalLayoutListener (m_layoutListener);
+        @     }
+        @ }
+        @ else if (m_layoutListener != null) {
+        @     observer.removeOnGlobalLayoutListener (m_layoutListener);
+        @     m_layoutListener = null;
+        @ }
+    }
+
+    # 属性 ---
+
+    方法 许可 <公开 属性读 类型 = 逻辑型 注释 = "返回组件当前是否被许可与用户交互" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isEnabled ()
+    }
+
+    方法 许可 <公开 属性写 注释 = "设置组件当前是否许可与用户交互" 折叠>
+    参数 是否许可 <类型 = 逻辑型 注释 = "指定组件当前是否许可与用户交互" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setEnabled (@<是否许可>))
+    }
+
+    方法 可视 <公开 属性读 类型 = 组件可视状态 注释 = "返回组件当前的可视状态" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getVisibility ()
+    }
+
+    方法 可视 <公开 属性写 注释 = "设置组件当前的可视状态" 折叠>
+    参数 可视状态 <类型 = 组件可视状态 注释 = "指定组件当前的可视状态" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setVisibility (@<可视状态>))
+    }
+
+    方法 填充系统界面 <公开 属性写 注释 = "设置此组件是否填充以占据整个系统界面(例如状态栏).">
+    参数 填充 <类型 = 逻辑型 注释 = "指定组件当前的填充状态." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setFitsSystemWindows (@<填充>))
+    }
+
+    方法 填充系统界面 <公开 属性读 类型 = 逻辑型 注释 = "获取此组件是否填充占据了整个系统界面(例如状态栏)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getFitsSystemWindows ()
+    }
+
+    方法 所处窗口是否可视 <公开 属性读 类型 = 逻辑型 注释 = "返回组件当前所处的窗口是否可视" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getWindowVisibility () == android.view.View.VISIBLE
+    }
+
+    方法 透明度 <公开 属性读 类型 = 小数 注释 = "返回组件当前的透明度" 返回值注释 = "所返回值位于0到1之间,0表示完全透明,1表示完全不透明." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getAlpha ()
+    }
+
+    方法 透明度 <公开 属性写 注释 = "设置组件当前的透明度">
+    参数 参_透明度 <类型 = 小数 注释 = "指定组件当前的透明度,参数值应该位于0到1之间,0表示完全透明,1表示完全不透明." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setAlpha (Math.max (0, Math.min (1, (float)@<参_透明度>))))
+    }
+
+    方法 内容描述 <公开 属性读 类型 = 文本型 注释 = "返回组件当前的内容描述文本" @嵌入式方法 = "">
+    {
+        @ String.valueOf (@sn<this>.GetView ().getContentDescription ())
+    }
+
+    方法 内容描述 <公开 属性写 注释 = "设置组件当前的内容描述文本">
+    参数 内容描述文本 <类型 = 文本型 注释 = "指定组件当前的内容描述文本" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setContentDescription (@<内容描述文本>))
+    }
+
+    方法 边界淡出 <公开 属性读 类型 = 逻辑型 注释 = "返回滚动组件时组件边界是否使用淡出效果" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isVerticalFadingEdgeEnabled ()
+    }
+
+    方法 边界淡出 <公开 属性写 注释 = "设置滚动组件时组件边界是否使用淡出效果">
+    参数 允许边界淡出 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setVerticalFadingEdgeEnabled (@<允许边界淡出>))
+    }
+
+    方法 ID <公开 属性读 类型 = 整数 注释 = "返回组件所对应的ID值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getId ()
+    }
+
+    方法 ID <公开 属性写 注释 = "设置组件所对应的ID值">
+    参数 所设置ID <类型 = 整数 注释 = "提供所欲设置的ID值,必须大于0." @常量参数 = 真>
+    {
+        @ m_view.setId (Math.max (1, @<所设置ID>));
+    }
+
+    方法 强制屏幕打开 <公开 属性读 类型 = 逻辑型 注释 = "返回组件是否强制屏幕一直处于打开状态" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getKeepScreenOn ()
+    }
+
+    方法 强制屏幕打开 <公开 属性写 注释 = "设置组件是否强制屏幕一直处于打开状态">
+    参数 是否强制屏幕一直打开 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setKeepScreenOn (@<是否强制屏幕一直打开>))
+    }
+
+    方法 允许声音效果 <公开 属性读 类型 = 逻辑型 注释 = "返回组件在被用户操作(譬如单击)时是否播放对应的声音效果" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isSoundEffectsEnabled ()
+    }
+
+    方法 允许声音效果 <公开 属性写 注释 = "设置组件在被用户操作(譬如单击)时是否播放对应的声音效果">
+    参数 是否允许声音效果 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setSoundEffectsEnabled (@<是否允许声音效果>))
+    }
+
+    方法 被选择 <公开 属性读 类型 = 逻辑型 注释 = "  返回组件当前是否处于被选择状态" 注释 = "  组件的被选择状态不等同于获得焦点状态,被选择状态为程序设置,焦点状态为用"
+            注释 = "户操作设置.可以有多个组件同时具有被选择状态,而焦点状态只能一个组件拥有." 注释 = "  被选择状态的典型应用场合为当组件位于列表框或表格内时,处于被选择状态的" 注释 = "组件将被高亮显示." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isSelected ()
+    }
+
+    方法 被选择 <公开 属性写 注释 = "设置组件当前是否处于被选择状态">
+    参数 是否被选择 <类型 = 逻辑型 注释 = "提供欲设置的组件被选择状态" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setSelected (@<是否被选择>))
+    }
+
+    方法 标签文本 <公开 属性读 类型 = 文本型 注释 = "返回组件的默认标签对象中记录的文本." 注释 = "如果组件的默认标签对象中记录的不是文本,将返回空文本." 注释 = "组件中支持的标签分为两类:"
+            注释 = "  1. 默认标签对象. 这是组件固有记录的一个标签对象,也是本属性所返回的对象;" 注释 = "  2. 扩展标签对象. 通过表记录了一系列对应到某个ID值资源的标签对象,只能通过\"取扩展标签对象\"方法返回."
+            @禁止流程检查 = 真>
+    {
+        @ Object objTag = m_view.getTag ();
+        @ if (objTag instanceof String)
+        @     return (String)objTag;
+        @ return "";
+    }
+
+    方法 标签文本 <公开 属性写 注释 = "将指定文本设置为组件的默认标签对象." 注释 = "注意: 本属性所设置的值会被\"置默认标签对象\"方法覆盖." 注释 = "组件中支持的标签分为两类:"
+            注释 = "  1. 默认标签对象. 这是组件固有记录的一个标签对象,也是本属性所设置的对象;" 注释 = "  2. 扩展标签对象. 通过表记录了一系列对应到某个ID值资源的标签对象,只能通过\"置扩展标签对象\"方法设置.">
+    参数 欲设置标签文本 <类型 = 文本型 注释 = "提供所欲设置的标签文本" @常量参数 = 真>
+    {
+        @ m_view.setTag (@<欲设置标签文本>);
+    }
+
+    方法 最小期望高度 <公开 属性读 类型 = 整数 注释 = "返回组件的所期望最小高度,单位像素." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getMinimumHeight ()
+    }
+
+    方法 最小期望高度 <公开 属性写 注释 = "设置组件的所期望最小高度,单位像素." 注释 = "注意此期望尺寸能否最终实现依赖组件所处父组件布局器">
+    参数 组件最小高度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setMinimumHeight (@<组件最小高度>))
+    }
+
+    方法 最小期望宽度 <公开 属性读 类型 = 整数 注释 = "返回组件的所期望最小宽度,单位像素." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getMinimumWidth ()
+    }
+
+    方法 最小期望宽度 <公开 属性写 注释 = "设置组件的所期望最小宽度,单位像素." 注释 = "注意此期望尺寸能否最终实现依赖组件所处父组件布局器">
+    参数 组件最小宽度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setMinimumWidth (@<组件最小宽度>))
+    }
+
+    方法 属性动画播放器 <公开 属性读 类型 = 组件属性动画播放器 注释 = "获取本组件的属性动画播放器,用作在本组件上播放属性动画." @禁止流程检查 = 真>
+    {
+        @ if (m_animator == null)
+        @     m_animator = new @dt<组件属性动画播放器> (m_view.animate ());
+        @ return m_animator;
+    }
+
+    方法 文本基线 <公开 属性读 类型 = 整数 注释 = "返回组件中文本内容的基线相对组件顶部的纵向偏移位置,如果本组件不支持基线对齐,本属性将返回-1." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getBaseline ()
+    }
+
+    方法 激活 <公开 属性读 类型 = 逻辑型 注释 = "返回本组件是否处于被激活状态" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isActivated ()
+    }
+
+    方法 激活 <公开 属性写 注释 = "设置本组件是否处于被激活状态">
+    参数 是否被激活 <类型 = 逻辑型 注释 = "指定本组件是否处于被激活状态" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setActivated (@<是否被激活>))
+    }
+
+    方法 触觉反馈 <公开 属性读 类型 = 逻辑型 注释 = "返回本组件在产生类似\"长按\"事件时是否支持触觉反馈" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isHapticFeedbackEnabled ()
+    }
+
+    方法 触觉反馈 <公开 属性写 注释 = "设置本组件在产生类似\"长按\"事件时是否支持触觉反馈">
+    参数 是否支持触觉反馈 <类型 = 逻辑型 注释 = "指定本组件是否支持触觉反馈">
+    {
+        @ m_view.setHapticFeedbackEnabled (@<是否支持触觉反馈>);
+    }
+
+    方法 是否为触摸模式 <公开 属性读 类型 = 逻辑型 注释 = "返回设备当前是否位于触摸模式中." 注释 = "当用户开始使用触摸的方式与设备交互时,将进入触摸模式." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isInTouchMode ()
+    }
+
+    方法 是否被按下 <公开 属性读 类型 = 逻辑型 注释 = "返回本组件当前是否处于被按下状态" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isPressed ()
+    }
+
+    方法 是否被按下 <公开 属性写 注释 = "设置本组件当前是否处于被按下状态">
+    参数 是否置为被按下 <类型 = 逻辑型 注释 = "指定本组件当前是否处于被按下状态" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setPressed (@<是否置为被按下>))
+    }
+
+    方法 指针位于上方 <公开 属性读 类型 = 逻辑型 注释 = "返回是否存在指针设备(如鼠标)的位置位于本组件的上方" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isHovered ()
+    }
+
+    方法 指针位于上方 <公开 属性写 注释 = "设置是否存在指针设备(如鼠标)的位置位于本组件的上方">
+    参数 是否位于上方 <类型 = 逻辑型 注释 = "指定是否存在指针设备(如鼠标)的位置位于本组件的上方" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setHovered (@<是否位于上方>))
+    }
+
+    方法 是否启用硬件加速 <公开 属性读 类型 = 逻辑型 注释 = "  返回本组件所位于的窗口是否启用了硬件加速." 注释 = "  注意: 即使本属性值为真,也不见得实际绘制本组件时所使用的画板对象"
+            注释 = "也启用了硬件加速,因为本组件可能在绘制时首先绘制到离屏位图中." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isHardwareAccelerated ()
+    }
+
+    方法 当前绘制层 <公开 属性读 类型 = 组件绘制层类型 注释 = "返回在绘制本组件时所使用的后台绘制层类型" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getLayerType ()
+    }
+
+    方法 当前绘制层 <公开 属性写 注释 = "设置在绘制本组件时所使用的后台绘制层类型." 注释 = "注意: 设置本属性将覆盖已经设置的\"硬件加速\"属性值.">
+    参数 绘制层类型 <类型 = 组件绘制层类型 注释 = "提供所欲设置的具体绘制层类型" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setLayerType (@<绘制层类型>, null))
+    }
+
+    方法 硬件加速 <公开 属性写 注释 = "指定在绘制本组件时是否启用硬件加速." 注释 = "如果本组件为\"画板\",有些效果必须关闭其硬件加速后才能成功绘制." 注释 = "注意: 设置本属性将覆盖已经设置的\"当前绘制层\"属性值.">
+    参数 参_是否启用硬件加速 <类型 = 逻辑型 注释 = "指定在绘制本组件时是否启用硬件加速" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setLayerType ((@<参_是否启用硬件加速> ? android.view.View.LAYER_TYPE_HARDWARE : android.view.View.LAYER_TYPE_SOFTWARE), null))
+    }
+
+    方法 文本对齐模式 <公开 属性读 类型 = 组件文本对齐模式 注释 = "返回本组件当前所使用的文本水平对齐模式" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getTextAlignment ()
+    }
+
+    方法 文本对齐模式 <公开 属性写 注释 = "设置本组件当前所使用的文本水平对齐模式">
+    参数 所欲设置的对齐模式 <类型 = 组件文本对齐模式 注释 = "指定所欲设置的具体文本水平对齐模式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setTextAlignment (@<所欲设置的对齐模式>))
+    }
+
+    方法 文本方向 <公开 属性读 类型 = 组件文本方向 注释 = "返回本组件当前所使用的文本水平显示方向" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getTextDirection ()
+    }
+
+    方法 文本方向 <公开 属性写 注释 = "设置本组件当前所使用的文本水平显示方向">
+    参数 所欲设置的文本方向 <类型 = 组件文本方向 注释 = "指定所欲设置的具体文本水平显示方向" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setTextDirection (@<所欲设置的文本方向>))
+    }
+
+    # 组件焦点相关属性 --
+
+    方法 启用默认焦点背景 <公开 属性写 注释 = "设置本组件是否启用默认的焦点背景." 注释 = "默认为启用状态,可通过本属性关闭." @安卓.编译时系统需求 = 26>
+    参数 是否启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+        @     @m<RUN_UI_ACTION> (m_view.setDefaultFocusHighlightEnabled (@<是否启用>))
+        @ }
+    }
+
+    方法 可获得焦点 <公开 属性读 类型 = 逻辑型 注释 = "返回组件当前是否可以获得焦点" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isFocusable ()
+    }
+
+    方法 可获得焦点 <公开 属性写 注释 = "设置组件当前是否可以获得焦点">
+    参数 是否可获得焦点 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setFocusable (@<是否可获得焦点>))
+    }
+
+    方法 触摸模式下可获得焦点 <公开 属性读 类型 = 逻辑型 注释 = "返回组件当前在触摸模式下是否可以获得焦点" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isFocusableInTouchMode ()
+    }
+
+    方法 触摸模式下可获得焦点 <公开 属性写 注释 = "设置组件当前在触摸模式下是否可以获得焦点">
+    参数 是否可获得焦点 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setFocusableInTouchMode (@<是否可获得焦点>))
+    }
+
+    方法 上焦点组件 <公开 属性读 类型 = 整数 注释 = "返回当输入焦点在组件上时,用户单击向上键后获得焦点的组件ID." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getNextFocusUpId ()
+    }
+
+    方法 上焦点组件 <公开 属性写 注释 = "设置当输入焦点在组件上时,用户单击向上键后获得焦点的组件ID.">
+    参数 组件ID <类型 = 整数 注释 = "提供当用户操作后新获得输入焦点的组件ID" @常量参数 = 真>
+    {
+        @ m_view.setNextFocusUpId (@<组件ID>);
+    }
+
+    方法 下焦点组件 <公开 属性读 类型 = 整数 注释 = "返回当输入焦点在组件上时,用户单击向下键后获得焦点的组件ID." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getNextFocusDownId ()
+    }
+
+    方法 下焦点组件 <公开 属性写 注释 = "设置当输入焦点在组件上时,用户单击向下键后获得焦点的组件ID.">
+    参数 组件ID <类型 = 整数 注释 = "提供当用户操作后新获得输入焦点的组件ID" @常量参数 = 真>
+    {
+        @ m_view.setNextFocusDownId (@<组件ID>);
+    }
+
+    方法 左焦点组件 <公开 属性读 类型 = 整数 注释 = "返回当输入焦点在组件上时,用户单击向左键后获得焦点的组件ID." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getNextFocusLeftId ()
+    }
+
+    方法 左焦点组件 <公开 属性写 注释 = "设置当输入焦点在组件上时,用户单击向左键后获得焦点的组件ID.">
+    参数 组件ID <类型 = 整数 注释 = "提供当用户操作后新获得输入焦点的组件ID" @常量参数 = 真>
+    {
+        @ m_view.setNextFocusLeftId (@<组件ID>);
+    }
+
+    方法 右焦点组件 <公开 属性读 类型 = 整数 注释 = "返回当输入焦点在组件上时,用户单击向右键后获得焦点的组件ID." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getNextFocusRightId ()
+    }
+
+    方法 右焦点组件 <公开 属性写 注释 = "设置当输入焦点在组件上时,用户单击向右键后获得焦点的组件ID.">
+    参数 组件ID <类型 = 整数 注释 = "提供当用户操作后新获得输入焦点的组件ID" @常量参数 = 真>
+    {
+        @ m_view.setNextFocusRightId (@<组件ID>);
+    }
+
+    方法 前焦点组件 <公开 属性读 类型 = 整数 注释 = "返回当输入焦点在组件上时,用户单击向前键后获得焦点的组件ID." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getNextFocusForwardId ()
+    }
+
+    方法 前焦点组件 <公开 属性写 注释 = "设置当输入焦点在组件上时,用户单击向前键后获得焦点的组件ID.">
+    参数 组件ID <类型 = 整数 注释 = "提供当用户操作后新获得输入焦点的组件ID" @常量参数 = 真>
+    {
+        @ m_view.setNextFocusForwardId (@<组件ID>);
+    }
+
+    # 内边距相关属性 --
+
+    方法 上内边距 <公开 属性读 类型 = 整数 注释 = "返回当前组件的顶部内边距,单位像素." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getPaddingTop ()
+    }
+
+    方法 上内边距 <公开 属性写 注释 = "设置当前组件的顶部内边距">
+    参数 边距值 <类型 = 整数 注释 = "提供所欲设置的边距值,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setPadding (m_view.getPaddingLeft (), @<边距值>, m_view.getPaddingRight (), m_view.getPaddingBottom ()))
+    }
+
+    方法 下内边距 <公开 属性读 类型 = 整数 注释 = "返回当前组件的底部内边距,单位像素." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getPaddingBottom ()
+    }
+
+    方法 下内边距 <公开 属性写 注释 = "设置当前组件的底部内边距">
+    参数 边距值 <类型 = 整数 注释 = "提供所欲设置的边距值,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setPadding (m_view.getPaddingLeft (), m_view.getPaddingTop (), m_view.getPaddingRight (), @<边距值>))
+    }
+
+    方法 左内边距 <公开 属性读 类型 = 整数 注释 = "返回当前组件的左侧内边距,单位像素." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getPaddingLeft ()
+    }
+
+    方法 左内边距 <公开 属性写 注释 = "设置当前组件的左侧内边距">
+    参数 边距值 <类型 = 整数 注释 = "提供所欲设置的边距值,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setPadding (@<边距值>, m_view.getPaddingTop (), m_view.getPaddingRight (), m_view.getPaddingBottom ()))
+    }
+
+    方法 右内边距 <公开 属性读 类型 = 整数 注释 = "返回当前组件的右侧内边距,单位像素." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getPaddingRight ()
+    }
+
+    方法 右内边距 <公开 属性写 注释 = "设置当前组件的右侧内边距">
+    参数 边距值 <类型 = 整数 注释 = "提供所欲设置的边距值,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setPadding (m_view.getPaddingLeft (), m_view.getPaddingTop (), @<边距值>, m_view.getPaddingBottom ()))
+    }
+
+    # 组件形状/位置属性 --
+
+    方法 锚点水平位置 <公开 属性读 类型 = 小数 注释 = "返回当前组件的锚点的水平坐标位置,相对当前组件左上角,单位像素." 注释 = "如果未设置,锚点默认位于当前组件的中心位置." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getPivotX ()
+    }
+
+    方法 锚点水平位置 <公开 属性写 注释 = "设置当前组件的锚点的水平坐标位置,相对当前组件左上角,单位像素." 注释 = "如果未设置,锚点默认位于当前组件的中心位置.">
+    参数 水平坐标位置 <类型 = 小数 注释 = "提供所欲设置的锚点水平坐标位置,相对组件左上角." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setPivotX ((float)@<水平坐标位置>))
+    }
+
+    方法 锚点垂直位置 <公开 属性读 类型 = 小数 注释 = "返回当前组件的锚点的垂直坐标位置,相对当前组件左上角,单位像素." 注释 = "如果未设置,锚点默认位于当前组件的中心位置." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getPivotY ()
+    }
+
+    方法 锚点垂直位置 <公开 属性写 注释 = "设置当前组件的锚点的垂直坐标位置,相对当前组件左上角,单位像素." 注释 = "如果未设置,锚点默认位于当前组件的中心位置.">
+    参数 垂直坐标位置 <类型 = 小数 注释 = "提供所欲设置的锚点垂直坐标位置,相对组件左上角." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setPivotY ((float)@<垂直坐标位置>))
+    }
+
+    方法 旋转角度 <公开 属性读 类型 = 小数 注释 = "返回当前组件围绕其锚点的旋转角度,单位度." 注释 = "注意本操作针对组件自身而不是组件内容" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getRotation ()
+    }
+
+    方法 旋转角度 <公开 属性写 注释 = "设置当前组件围绕其锚点的旋转角度" 注释 = "注意本操作针对组件自身而不是组件内容">
+    参数 参_旋转角度 <类型 = 小数 注释 = "提供所欲设置的待旋转角度值,单位度." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setRotation ((float)@<参_旋转角度>))
+    }
+
+    方法 水平旋转角度 <公开 属性读 类型 = 小数 注释 = "返回当前组件围绕其X锚点轴的旋转角度,单位度." 注释 = "注意本操作针对组件自身而不是组件内容" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getRotationX ()
+    }
+
+    方法 水平旋转角度 <公开 属性写 注释 = "设置当前组件围绕其X锚点轴的旋转角度" 注释 = "注意本操作针对组件自身而不是组件内容">
+    参数 参_旋转角度 <类型 = 小数 注释 = "提供所欲设置的待旋转角度值,单位度." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setRotationX ((float)@<参_旋转角度>))
+    }
+
+    方法 垂直旋转角度 <公开 属性读 类型 = 小数 注释 = "返回当前组件围绕其Y锚点轴的旋转角度,单位度." 注释 = "注意本操作针对组件自身而不是组件内容" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getRotationY ()
+    }
+
+    方法 垂直旋转角度 <公开 属性写 注释 = "设置当前组件围绕其Y锚点轴的旋转角度" 注释 = "注意本操作针对组件自身而不是组件内容">
+    参数 参_旋转角度 <类型 = 小数 注释 = "提供所欲设置的待旋转角度值,单位度." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setRotationY ((float)@<参_旋转角度>))
+    }
+
+    方法 水平缩放比 <公开 属性读 类型 = 小数 注释 = "返回当前组件围绕其锚点在水平方向的缩放比例,该缩放比以1为基数,1表示无缩放." 注释 = "注意本操作针对组件自身而不是组件内容" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getScaleX ()
+    }
+
+    方法 水平缩放比 <公开 属性写 注释 = "设置当前组件围绕其锚点在水平方向的缩放比例" 注释 = "注意本操作针对组件自身而不是组件内容">
+    参数 缩放比例 <类型 = 小数 注释 = "提供所欲设置的缩放比例,该缩放比例以1为基数,1表示无缩放." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setScaleX ((float)@<缩放比例>))
+    }
+
+    方法 垂直缩放比 <公开 属性读 类型 = 小数 注释 = "返回当前组件围绕其锚点在垂直方向的缩放比例,该缩放比以1为基数,1表示无缩放." 注释 = "注意本操作针对组件自身而不是组件内容" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getScaleY ()
+    }
+
+    方法 垂直缩放比 <公开 属性写 注释 = "设置当前组件围绕其锚点在垂直方向的缩放比例" 注释 = "注意本操作针对组件自身而不是组件内容">
+    参数 缩放比例 <类型 = 小数 注释 = "提供所欲设置的缩放比例,该缩放比例以1为基数,1表示无缩放." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setScaleY ((float)@<缩放比例>))
+    }
+
+    方法 水平偏移 <公开 属性读 类型 = 小数 注释 = "返回当前组件的水平偏移量,单位像素." 注释 = "注意本操作针对组件自身而不是组件内容" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getTranslationX ()
+    }
+
+    方法 水平偏移 <公开 属性写 注释 = "设置当前组件的水平偏移量" 注释 = "注意本操作针对组件自身而不是组件内容">
+    参数 偏移量 <类型 = 小数 注释 = "提供所欲设置的偏移量,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setTranslationX ((float)@<偏移量>))
+    }
+
+    方法 垂直偏移 <公开 属性读 类型 = 小数 注释 = "返回当前组件的垂直偏移量,单位像素." 注释 = "注意本操作针对组件自身而不是组件内容" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getTranslationY ()
+    }
+
+    方法 垂直偏移 <公开 属性写 注释 = "设置当前组件的垂直偏移量" 注释 = "注意本操作针对组件自身而不是组件内容">
+    参数 偏移量 <类型 = 小数 注释 = "提供所欲设置的偏移量,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setTranslationY ((float)@<偏移量>))
+    }
+
+    方法 位置矩阵 <公开 属性读 类型 = 矩阵类 注释 = "返回当前组件的位置矩阵." 注释 = "该位置矩阵根据当前组件的旋转角度/缩放比例/锚点位置等属性综合计算得出." @禁止流程检查 = 真>
+    {
+        @ return GetView ().getMatrix ();
+    }
+
+    方法 水平位置 <公开 属性读 类型 = 小数 注释 = "返回组件的当前水平坐标位置." 注释 = "\"水平位置\"属性值等于组件当前\"左边\"属性值加上\"水平偏移\"属性值." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getX ()
+    }
+
+    方法 水平位置 <公开 属性写 注释 = "设置组件的当前水平坐标位置." 注释 = "\"水平位置\"属性值等于组件当前\"左边\"属性值加上\"水平偏移\"属性值.">
+    参数 所欲设置的水平位置 <类型 = 小数 注释 = "提供所欲设置的新水平坐标位置" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setX ((float)@<所欲设置的水平位置>))
+    }
+
+    方法 垂直位置 <公开 属性读 类型 = 小数 注释 = "返回组件的当前垂直坐标位置." 注释 = "\"垂直位置\"属性值等于组件当前\"顶边\"属性值加上\"垂直偏移\"属性值." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetView ().getY ()
+    }
+
+    方法 垂直位置 <公开 属性写 注释 = "设置组件的当前垂直坐标位置." 注释 = "\"垂直位置\"属性值等于组件当前\"顶边\"属性值加上\"垂直偏移\"属性值.">
+    参数 所欲设置的垂直位置 <类型 = 小数 注释 = "提供所欲设置的新垂直坐标位置" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setY ((float)@<所欲设置的垂直位置>))
+    }
+
+    方法 左边 <公开 属性写 注释 = "设置组件左边相对其所处父组件左边的X向位置">
+    参数 左边位置 <类型 = 整数 注释 = "单位像素">
+    {
+        置外边距2 (左边位置)
+    }
+
+    方法 右边 <公开 属性写 注释 = "设置组件右边相对其所处父组件左边的X向位置">
+    参数 右边位置 <类型 = 整数 注释 = "单位像素">
+    {
+        置外边距2 (, , 右边位置)
+    }
+
+    方法 顶边 <公开 属性写 注释 = "设置组件顶边相对其所处父组件顶边的Y向位置">
+    参数 顶边位置 <类型 = 整数 注释 = "单位像素">
+    {
+        置外边距2 (, 顶边位置)
+    }
+
+    方法 底边 <公开 属性写 注释 = "设置组件底边相对其所处父组件顶边的Y向位置">
+    参数 底边位置 <类型 = 整数>
+    {
+        置外边距2 (, , , 底边位置)
+    }
+
+    方法 左边 <公开 属性读 类型 = 整数 注释 = "返回组件左边相对其所处父组件左边的X向位置" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getLeft ()
+    }
+
+    方法 顶边 <公开 属性读 类型 = 整数 注释 = "返回组件顶边相对其所处父组件顶边的Y向位置" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getTop ()
+    }
+
+    方法 右边 <公开 属性读 类型 = 整数 注释 = "返回组件右边相对其所处父组件左边的X向位置" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getRight ()
+    }
+
+    方法 底边 <公开 属性读 类型 = 整数 注释 = "返回组件底边相对其所处父组件顶边的Y向位置" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getBottom ()
+    }
+
+    # 滚动支持属性/方法 --
+
+    方法 为可滚动容器 <公开 属性读 类型 = 逻辑型 注释 = "返回组件是否可以作为可滚动容器使用" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isScrollContainer ()
+    }
+
+    方法 为可滚动容器 <公开 属性写 注释 = "设置组件是否可以作为可滚动容器使用">
+    参数 可作为可滚动容器使用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ m_view.setScrollContainer (@<可作为可滚动容器使用>);
+    }
+
+    方法 超越滚动 <公开 属性读 类型 = 组件超越滚动模式 注释 = "返回组件的当前超越滚动模式." 注释 = "超越滚动: 用户拖动窗口组件内容进行滚动超出了当前所允许的最大或最小可滚动范围" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getOverScrollMode ()
+    }
+
+    方法 超越滚动 <公开 属性写 注释 = "设置组件的当前超越滚动模式." 注释 = "超越滚动: 用户拖动窗口组件内容进行滚动超出了当前所允许的最大或最小可滚动范围">
+    参数 欲设置模式 <类型 = 组件超越滚动模式 注释 = "提供所欲设置的超越滚动模式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setOverScrollMode (@<欲设置模式>))
+    }
+
+    方法 允许水平滚动条 <公开 属性读 类型 = 逻辑型 注释 = "返回是否允许水平滚动条" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isHorizontalScrollBarEnabled ()
+    }
+
+    方法 允许水平滚动条 <公开 属性写 注释 = "设置是否允许水平滚动条" 注释 = "默认为不允许状态">
+    参数 是否允许水平滚动条 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setHorizontalScrollBarEnabled (@<是否允许水平滚动条>))
+    }
+
+    方法 允许垂直滚动条 <公开 属性读 类型 = 逻辑型 注释 = "返回是否允许垂直滚动条" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isVerticalScrollBarEnabled ()
+    }
+
+    方法 允许垂直滚动条 <公开 属性写 注释 = "设置是否允许垂直滚动条" 注释 = "默认为不允许状态">
+    参数 是否允许垂直滚动条 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setVerticalScrollBarEnabled (@<是否允许垂直滚动条>))
+    }
+
+    方法 滚动条淡出 <公开 属性读 类型 = 逻辑型 注释 = "返回未使用组件的滚动条时,是否将其淡出显示." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isScrollbarFadingEnabled ()
+    }
+
+    方法 滚动条淡出 <公开 属性写 注释 = "设置未使用组件的滚动条时,是否将其淡出显示.">
+    参数 允许滚动条淡出 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setScrollbarFadingEnabled (@<允许滚动条淡出>))
+    }
+
+    方法 滚动条淡出等待时间 <公开 属性读 类型 = 整数 注释 = "返回组件滚动条在淡出前等待多长时间,单位毫秒." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getScrollBarDefaultDelayBeforeFade ()
+    }
+
+    方法 滚动条淡出等待时间 <公开 属性写 注释 = "设置组件滚动条在淡出前等待多长时间,单位毫秒.">
+    参数 淡出等待时间 <类型 = 整数 注释 = "指定组件滚动条在淡出前等待多长时间,单位毫秒." @常量参数 = 真>
+    {
+        @ m_view.setScrollBarDefaultDelayBeforeFade (@<淡出等待时间>);
+    }
+
+    方法 滚动条淡出时间 <公开 属性读 类型 = 整数 注释 = "返回组件滚动条的淡出过程将花费多长时间,单位毫秒." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getScrollBarFadeDuration ()
+    }
+
+    方法 滚动条淡出时间 <公开 属性写 注释 = "设置组件滚动条的淡出过程将花费多长时间,单位毫秒.">
+    参数 淡出时间 <类型 = 整数 注释 = "指定组件滚动条的淡出过程将花费多长时间,单位毫秒." @常量参数 = 真>
+    {
+        @ m_view.setScrollBarFadeDuration (@<淡出时间>);
+    }
+
+    方法 滚动条尺寸 <公开 属性读 类型 = 整数 注释 = "返回组件滚动条的尺寸,单位像素." 注释 = "滚动条尺寸: 组件水平滚动条的高度和组件垂直滚动条的宽度" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getScrollBarSize ()
+    }
+
+    方法 滚动条尺寸 <公开 属性写 注释 = "设置组件滚动条的尺寸,单位像素." 注释 = "滚动条尺寸: 组件水平滚动条的高度和组件垂直滚动条的宽度">
+    参数 欲设置滚动条尺寸 <类型 = 整数 注释 = "指定所欲设置的滚动条尺寸" @常量参数 = 真>
+    {
+        @ m_view.setScrollBarSize (@<欲设置滚动条尺寸>);
+    }
+
+    方法 滚动条风格 <公开 属性读 类型 = 组件滚动条风格 注释 = "返回组件滚动条的风格" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getScrollBarStyle ()
+    }
+
+    方法 滚动条风格 <公开 属性写 注释 = "设置组件滚动条的风格">
+    参数 欲设置滚动条风格 <类型 = 组件滚动条风格 注释 = "指定所欲设置的滚动条风格" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setScrollBarStyle (@<欲设置滚动条风格>))
+    }
+
+    方法 内容水平偏移 <公开 属性读 类型 = 整数 注释 = "返回组件中内容的当前水平滚动偏移位置,单位像素." 注释 = "注意本操作针对组件中的内容而不是组件自身" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getScrollX ()
+    }
+
+    方法 内容水平偏移 <公开 属性写 注释 = "设置组件中内容的当前水平滚动偏移位置,单位像素." 注释 = "注意本操作针对组件中的内容而不是组件自身">
+    参数 欲设置到滚动偏移位置 <类型 = 整数 注释 = "提供所欲设置到的组件内容水平滚动偏移位置,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setScrollX (@<欲设置到滚动偏移位置>))
+    }
+
+    方法 内容垂直偏移 <公开 属性读 类型 = 整数 注释 = "返回组件中内容的当前垂直滚动偏移位置,单位像素." 注释 = "注意本操作针对组件中的内容而不是组件自身" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getScrollY ()
+    }
+
+    方法 内容垂直偏移 <公开 属性写 注释 = "设置组件中内容的当前垂直滚动偏移位置,单位像素." 注释 = "注意本操作针对组件中的内容而不是组件自身">
+    参数 欲设置到滚动偏移位置 <类型 = 整数 注释 = "提供所欲设置到的组件内容垂直滚动偏移位置,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setScrollY (@<欲设置到滚动偏移位置>))
+    }
+
+    方法 水平边缘淡出 <公开 属性读 类型 = 逻辑型 注释 = "  返回组件在水平滚动时是否允许边缘淡出" 注释 = "  边缘淡出: 在用户拖动组件内容进行滚动时,可以提供一个在有效内容尺寸外的淡出边缘长度,"
+            注释 = "该边缘长度加上有效内容尺寸为用户可以总共在此方向上拖动的距离,当用户拖动超出有效内容尺" 注释 = "寸外后,此淡出边缘用作表示在此方向还有更多的内容可以被载入并显示出来." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isHorizontalFadingEdgeEnabled ()
+    }
+
+    方法 水平边缘淡出 <公开 属性写 注释 = "  设置组件在水平滚动时是否允许边缘淡出" 注释 = "  边缘淡出: 在用户拖动组件内容进行滚动时,可以提供一个在有效内容尺寸外的淡出边缘长度,"
+            注释 = "该边缘长度加上有效内容尺寸为用户可以总共在此方向上拖动的距离,当用户拖动超出有效内容尺" 注释 = "寸外后,此淡出边缘用作表示在此方向还有更多的内容可以被载入并显示出来.">
+    参数 是否允许边缘淡出 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setHorizontalFadingEdgeEnabled (@<是否允许边缘淡出>))
+    }
+
+    方法 垂直边缘淡出 <公开 属性读 类型 = 逻辑型 注释 = "  返回组件在垂直滚动时是否允许边缘淡出" 注释 = "  边缘淡出: 在用户拖动组件内容进行滚动时,可以提供一个在有效内容尺寸外的淡出边缘长度,"
+            注释 = "该边缘长度加上有效内容尺寸为用户可以总共在此方向上拖动的距离,当用户拖动超出有效内容尺" 注释 = "寸外后,此淡出边缘用作表示在此方向还有更多的内容可以被载入并显示出来." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isVerticalFadingEdgeEnabled ()
+    }
+
+    方法 垂直边缘淡出 <公开 属性写 注释 = "  设置组件在垂直滚动时是否允许边缘淡出" 注释 = "  边缘淡出: 在用户拖动组件内容进行滚动时,可以提供一个在有效内容尺寸外的淡出边缘长度,"
+            注释 = "该边缘长度加上有效内容尺寸为用户可以总共在此方向上拖动的距离,当用户拖动超出有效内容尺" 注释 = "寸外后,此淡出边缘用作表示在此方向还有更多的内容可以被载入并显示出来.">
+    参数 是否允许边缘淡出 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setVerticalFadingEdgeEnabled (@<是否允许边缘淡出>))
+    }
+
+    方法 淡出边缘长度 <公开 属性写 注释 = "  设置组件淡出边缘长度值" 注释 = "  边缘淡出: 在用户拖动组件内容进行滚动时,可以提供一个在有效内容尺寸外的淡出边缘长度,"
+            注释 = "该边缘长度加上有效内容尺寸为用户可以总共在此方向上拖动的距离,当用户拖动超出有效内容尺" 注释 = "寸外后,此淡出边缘用作表示在此方向还有更多的内容可以被载入并显示出来.">
+    参数 参_淡出边缘长度 <类型 = 整数 注释 = "提供所设置的淡出边缘长度值,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setFadingEdgeLength (Math.max (0, @<参_淡出边缘长度>)))
+    }
+
+    方法 水平淡出边缘长度 <公开 属性读 类型 = 整数 注释 = "  返回水平方向上组件淡出边缘长度值,如果\"水平边缘淡出\"属性值为假,则返回0."
+            注释 = "  边缘淡出: 在用户拖动组件内容进行滚动时,可以提供一个在有效内容尺寸外的淡出边缘长度," 注释 = "该边缘长度加上有效内容尺寸为用户可以总共在此方向上拖动的距离,当用户拖动超出有效内容尺"
+            注释 = "寸外后,此淡出边缘用作表示在此方向还有更多的内容可以被载入并显示出来." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getHorizontalFadingEdgeLength ()
+    }
+
+    方法 垂直淡出边缘长度 <公开 属性读 类型 = 整数 注释 = "  返回垂直方向上组件淡出边缘长度值,如果\"垂直边缘淡出\"属性值为假,则返回0."
+            注释 = "  边缘淡出: 在用户拖动组件内容进行滚动时,可以提供一个在有效内容尺寸外的淡出边缘长度," 注释 = "该边缘长度加上有效内容尺寸为用户可以总共在此方向上拖动的距离,当用户拖动超出有效内容尺"
+            注释 = "寸外后,此淡出边缘用作表示在此方向还有更多的内容可以被载入并显示出来." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getVerticalFadingEdgeLength ()
+    }
+
+    方法 纵向滚动条位置 <公开 属性读 类型 = 整数 注释 = "返回当前纵向滚动条的滚动位置" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getVerticalScrollbarPosition ()
+    }
+
+    方法 纵向滚动条位置 <公开 属性写 注释 = "设置当前纵向滚动条的滚动位置">
+    参数 所欲设置的滚动位置 <类型 = 整数 注释 = "提供所欲设置的纵向滚动条滚动位置" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setVerticalScrollbarPosition (@<所欲设置的滚动位置>))
+    }
+
+    方法 纵向滚动条宽度 <公开 属性读 类型 = 整数 注释 = "  返回当前纵向滚动条的宽度(单位像素)," 注释 = "如果当前不存在纵向滚动条,则返回0." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getVerticalScrollbarWidth ()
+    }
+
+    方法 是否可横向滚动 <公开 类型 = 逻辑型 注释 = "返回本组件当前是否可以按指定方向横向滚动" @嵌入式方法 = "">
+    参数 横向滚动方向 <类型 = 整数 注释 = "负数向左滚动,正数向右滚动.">
+    {
+        @ @sn<this>.GetView ().canScrollHorizontally (@<横向滚动方向>)
+    }
+
+    方法 是否可纵向滚动 <公开 类型 = 逻辑型 注释 = "返回本组件当前是否可以按指定方向纵向滚动" @嵌入式方法 = "">
+    参数 纵向滚动方向 <类型 = 整数 注释 = "负数向上滚动,正数向下滚动.">
+    {
+        @ @sn<this>.GetView ().canScrollVertically (@<纵向滚动方向>)
+    }
+
+    # 背景设置相关的属性和方法,注意同时只能有其中一种起作用. ---
+
+    方法 背景图 <公开 属性写 注释 = "设置组件的当前背景,注意本设置将覆盖以其它方式所设置的背景.">
+    参数 组件背景资源 <类型 = 可绘制资源 注释 = "提供组件的当前背景资源" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setBackgroundResource (@<组件背景资源>))
+    }
+
+    方法 背景色 <公开 属性写 注释 = "设置组件的当前背景色,注意本设置将覆盖以其它方式所设置的背景." @值细节类型 = 颜色>
+    参数 欲设置颜色 <类型 = 整数 注释 = "提供所欲设置的背景颜色,可以使用颜色类中定义的常量颜色值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setBackgroundColor (@<欲设置颜色>))
+    }
+
+    方法 边框背景 <公开 属性写 注释 = "设置组件的当前常用边框类型,注意本设置将覆盖以其它方式所设置的背景.">
+    参数 所设置边框类型 <类型 = 常用边框类型 注释 = "指定组件的常用组件边框类型">
+    {
+        置边框背景 (所设置边框类型)
+    }
+
+    方法 取背景图 <公开 类型 = 可绘制对象类 注释 = "返回组件当前所设置的背景图像对象" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getBackground ()
+    }
+
+    方法 置背景图 <公开 注释 = "设置组件的当前背景图像对象,注意本设置将覆盖以其它方式所设置的背景.">
+    参数 组件背景对象 <类型 = 可绘制对象类 注释 = "提供组件的当前背景可绘制图像对象" @常量参数 = 真>
+    {
+        如果 (组件背景对象 != 空对象)
+        {
+            @ @m<RUN_UI_ACTION> (m_view.setBackground (@<组件背景对象>))
+        }
+    }
+
+    方法 置状态背景图 <公开 注释 = "设置组件的当前背景图像对象,注意本设置将覆盖以其它方式所设置的背景.">
+    参数 状态背景图对象 <类型 = 状态到图像表 注释 = "提供组件的当前背景状态到图像表对象">
+    {
+        置背景图 (状态背景图对象.创建 ())
+    }
+
+    方法 置边框背景 <公开 注释 = "设置组件的当前常用边框类型,注意本设置将覆盖以其它方式所设置的背景." 注释 = "本方法会根据所设置的边框类型自动调整组件内边距(类型为椭圆时除外)."
+            注释 = "有关单位dp的说明,请参见\"尺寸单位.DP\"常量.">
+    参数 所设置边框类型 <类型 = 常用边框类型 注释 = "指定组件的常用组件边框类型">
+    参数 边框线宽度 <类型 = 整数 注释 = "提供所欲设置的边框线宽度,单位DP." @默认值 = 1>
+    参数 边框线颜色 <类型 = 整数 注释 = "提供所欲设置的边框线颜色,可以使用颜色类中定义的常量颜色值." @默认值 = 颜色类.黑色>
+    参数 填充颜色 <类型 = 整数 注释 = "提供所欲填充的背景颜色,可以使用颜色类中定义的常量颜色值." @默认值 = 颜色类.透明色>
+    参数 圆角半径 <类型 = 整数 注释 = "如果所设置的为圆角边框,提供圆角的半径,否则未被使用.单位DP." @默认值 = 10>
+    参数 内边距 <类型 = 整数 注释 = "指定边框线与组件内容之间的内边距,单位DP." @默认值 = 2>
+    参数 使用精确内边距 <类型 = 逻辑型 注释 = "指定是否直接使用\"内边距\"参数值作为最终所设置的内边距" @默认值 = 假>
+    {
+        @ int nBorderType = @<所设置边框类型>;
+        @ int nBorderWidth = (int)(@<资源管理器.DP到像素> (@<边框线宽度>) + 0.5);
+        @ final int nBorderColor = @<边框线颜色>;
+        @ final int nFillColor = @<填充颜色>;
+        @ int nRoundRadius = (int)(@<资源管理器.DP到像素> (@<圆角半径>) + 0.5);
+        @ final int nPaddingSize = (int)(@<资源管理器.DP到像素> (@<内边距>) + 0.5);
+
+        @ if (nBorderWidth < 1)  nBorderWidth = 1;
+        @ if (nRoundRadius < 0)  nRoundRadius = 0;
+
+        @ int xPadding = nPaddingSize;
+        @ int yPadding = nPaddingSize;
+
+        @ // 建立对应的外形对象
+        @ android.graphics.drawable.shapes.Shape objShape;
+        @ if (nBorderType == @<常用边框类型.矩形>) {
+        @     objShape = new android.graphics.drawable.shapes.RectShape ();
+        @ }
+        @ else if (nBorderType == @<常用边框类型.椭圆>) {
+        @     objShape = new android.graphics.drawable.shapes.OvalShape ();
+        @ }
+        @ else if (nBorderType == @<常用边框类型.圆角矩形>) {
+        @     if (nRoundRadius > xPadding)  xPadding = nRoundRadius;
+        @     if (nRoundRadius > yPadding)  yPadding = nRoundRadius;
+
+        @     float fr = (float)nRoundRadius;
+        @     objShape = new android.graphics.drawable.shapes.RoundRectShape (new float [] { fr, fr, fr, fr, fr, fr, fr, fr }, null, null);
+        @ }
+        @ else if (nBorderType == @<常用边框类型.斜圆角矩形>) {
+        @     final int nBigRadius = nRoundRadius * 2;  // 大圆角的半径为2倍
+        @     if (nBigRadius > xPadding)  xPadding = nBigRadius;
+        @     if (nBigRadius > yPadding)  yPadding = nBigRadius;
+
+        @     float fr = (float)nRoundRadius;
+        @     float fr1 = (float)nBigRadius;
+        @     objShape = new android.graphics.drawable.shapes.RoundRectShape (new float [] { fr1, fr1, fr, fr, fr1, fr1, fr, fr }, null, null);
+        @ }
+        @ else {
+        @     // 清除现有背景
+        @     if (m_view.getBackground () != null)
+        @             @m<RUN_UI_ACTION> (m_view.setBackground (null));
+        @     return;
+        @ }
+
+        @ // 建立对应的可绘制外形对象
+        @ final android.graphics.drawable.ShapeDrawable objBorder = new android.graphics.drawable.ShapeDrawable (objShape) {
+        @     @Override protected void onDraw (android.graphics.drawable.shapes.Shape shape, android.graphics.Canvas canvas, android.graphics.Paint paint) {
+        @         if (nFillColor != 0) {  // 不为透明色?
+        @             paint.setStyle (android.graphics.Paint.Style.FILL);  // 填充
+        @             paint.setColor (nFillColor);  // 设置填充颜色
+        @             shape.draw (canvas, paint);
+        @         }
+
+        @         paint.setStyle (android.graphics.Paint.Style.STROKE);  //不填充
+        @         paint.setColor (nBorderColor);  // 设置画笔颜色
+        @         shape.draw (canvas, paint);
+        @     } };
+
+        @ if (@<使用精确内边距>) {
+        @     objBorder.setPadding (nPaddingSize, nPaddingSize, nPaddingSize, nPaddingSize);  // 设置精确内边距
+        @ }
+        @ else {
+        @     xPadding += nBorderWidth;  // 将内边距加上边框宽度
+        @     yPadding += nBorderWidth;
+        @     objBorder.setPadding (xPadding, yPadding, xPadding, yPadding);  // 设置建议内边距
+        @ }
+        @ objBorder.getPaint ().setStrokeWidth ((float)nBorderWidth);  // 设置画笔宽度
+
+        @ @m<RUN_UI_ACTION> (m_view.setBackground (objBorder))  // 设置为组件的背景
+    }
+
+    # 方法 ---
+
+    方法 取父组件 <公开 类型 = 窗口容器组件 注释 = "返回本组件的父容器组件" 注释 = "如果不存在或者该父组件不为火山窗口组件对象,将返回空对象." @禁止流程检查 = 真>
+    {
+        @ android.view.ViewParent ctlParent = m_view.getParent ();
+        @ if (ctlParent == null || (ctlParent instanceof ViewGroup) == false)  // ViewParent有可能为ViewRootImpl类,该类不为ViewGroup.
+        @     return null;
+        @ return (@dt<窗口容器组件>)sSafeGetVolView ((ViewGroup)ctlParent);
+    }
+
+    方法 取焦点组件 <公开 类型 = 窗口组件 注释 = "如果本组件或者其任意一个直接/间接子组件具有输入焦点,返回该组件对象." 注释 = "如果不存在或者该组件不为火山窗口组件对象,将返回空对象." @嵌入式方法 = "">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@sn<this>.GetView ().findFocus ())
+    }
+
+    方法 是否获得焦点 <公开 类型 = 逻辑型 注释 = "返回当前组件是否已经获得焦点" @禁止流程检查 = 真>
+    参数 是否检查子组件 <类型 = 逻辑型 注释 = "  如果不是当前组件自身而是当前组件的子组件获得了焦点," 注释 = "本参数值为真时本方法返回真,否则将返回假." @默认值 = 真>
+    {
+        @ return (@<是否检查子组件> ? m_view.hasFocus () : m_view.isFocused ());
+    }
+
+    方法 可否获得焦点 <公开 属性读 类型 = 逻辑型 注释 = "返回本组件是否可以获得输入焦点" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().hasFocusable ()
+    }
+
+    方法 所处窗口是否获得焦点 <公开 类型 = 逻辑型 注释 = "返回本组件的所处窗口是否获得了窗口焦点" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().hasWindowFocus ()
+    }
+
+    方法 获得焦点 <公开 注释 = "如果当前组件能够获得焦点,则将输入焦点转移到当前组件或者其子组件上.">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.requestFocusFromTouch ())
+    }
+
+    方法 获得输入焦点 <公开 注释 = " 如果当前组件能够获得焦点,则将输入焦点转移到当前组件或者其子组件上." 注释 = " 本方法通常可用来解决多个输入焦点冲突的问题," 注释 = " 例如:浏览框和编辑框之间的输入焦点冲突.">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.requestFocus ())
+    }
+
+    方法 释放焦点 <公开 注释 = "如果当前组件获得了输入焦点,则将输入焦点释放掉.">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.clearFocus ())
+    }
+
+    方法 查找焦点组件 <公开 类型 = 窗口组件 注释 = "寻找并返回相对本组件指定方向上的最近可以获取焦点的组件" 返回值注释 = "找到返回该组件对象,未找到或者所找到的组件不为火山窗口组件,将返回空对象." @嵌入式方法 = "">
+    参数 查找方向 <类型 = 组件焦点移动方向 注释 = "提供具体的焦点组件查找方向">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@sn<this>.GetView ().focusSearch (@<查找方向>))
+    }
+
+    方法 是否被显示 <公开 类型 = 逻辑型 注释 = "  返回当前组件是否处于被显示状态" 注释 = "  本方法会向上遍历本组件的所有父组件,一旦发现本组件或者其任何直接/间接父组件"
+            注释 = "不处于可视状态,或者本组件没有挂接到窗口中,都将返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isShown ()
+    }
+
+    方法 取内边距 <公开 类型 = 矩形类 注释 = "返回组件的当前内边距,单位像素." @禁止流程检查 = 真>
+    {
+        @ return new android.graphics.Rect (m_view.getPaddingLeft (), m_view.getPaddingTop (),
+        @     m_view.getPaddingRight (), m_view.getPaddingBottom ());
+    }
+
+    方法 置内边距 <公开 注释 = "设置组件的当前内边距,单位像素.">
+    参数 参_左内边距 <类型 = 整数 注释 = "所欲设置的左侧内边距,单位像素." @常量参数 = 真>
+    参数 参_上内边距 <类型 = 整数 注释 = "所欲设置的顶部内边距,单位像素." @常量参数 = 真>
+    参数 参_右内边距 <类型 = 整数 注释 = "所欲设置的右侧内边距,单位像素." @常量参数 = 真>
+    参数 参_下内边距 <类型 = 整数 注释 = "所欲设置的底部内边距,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setPadding (@<参_左内边距>, @<参_上内边距>, @<参_右内边距>, @<参_下内边距>))
+    }
+
+    方法 置内边距DP <公开 注释 = "设置组件的当前内边距,单位DP.">
+    参数 参_左内边距 <类型 = 整数 注释 = "所欲设置的左侧内边距." @常量参数 = 真>
+    参数 参_上内边距 <类型 = 整数 注释 = "所欲设置的顶部内边距." @常量参数 = 真>
+    参数 参_右内边距 <类型 = 整数 注释 = "所欲设置的右侧内边距." @常量参数 = 真>
+    参数 参_下内边距 <类型 = 整数 注释 = "所欲设置的底部内边距." @常量参数 = 真>
+    {
+        置内边距 (DP到像素2 (参_左内边距), DP到像素2 (参_上内边距), DP到像素2 (参_右内边距), DP到像素2 (参_下内边距))
+    }
+
+    方法 取外边距 <公开 类型 = 矩形类 注释 = "返回组件当前在所处父组件中的外边距,单位像素." 注释 = "如果当前组件尚不可被设置外边距(尚未设置父组件或其父组件的布局参数不支持设置外边距),将全部返回0." 折叠
+            @禁止流程检查 = 真>
+    {
+        @ android.graphics.Rect rtMargin = new android.graphics.Rect ();
+
+        @ ViewGroup.LayoutParams pmLayout = m_view.getLayoutParams ();
+        @ if (pmLayout != null && pmLayout instanceof ViewGroup.MarginLayoutParams) {  // 设置了父组件且其布局参数支持外边距?
+        @     ViewGroup.MarginLayoutParams pmMargin = (ViewGroup.MarginLayoutParams)pmLayout;
+        @     rtMargin.set (pmMargin.leftMargin, pmMargin.topMargin, pmMargin.rightMargin, pmMargin.bottomMargin);
+        @ }
+
+        @ return rtMargin;
+    }
+
+    方法 置外边距 <公开 注释 = "设置组件当前在所处父组件中的外边距,单位像素." 注释 = "如果当前组件尚不可被设置外边距(尚未设置父组件或其父组件的布局参数不支持设置外边距),将没有效果." 折叠>
+    参数 外边距 <类型 = 矩形类 注释 = "所欲设置的外边距,单位像素." @常量参数 = 真>
+    {
+        @ ViewGroup.LayoutParams pmLayout = m_view.getLayoutParams ();
+        @ if (pmLayout == null || pmLayout instanceof ViewGroup.MarginLayoutParams == false)  // 尚未设置父组件或其布局参数不支持外边距?
+        @     return;
+
+        @ @m<RUN_UI_ACTION> (
+        @     ViewGroup.MarginLayoutParams pmNewMargin = (ViewGroup.MarginLayoutParams)m_view.getLayoutParams ();
+        @     pmNewMargin.setMargins (@<外边距>.left, @<外边距>.top, @<外边距>.right, @<外边距>.bottom);
+        @     m_view.setLayoutParams (pmNewMargin))
+    }
+
+    方法 置外边距2 <公开 注释 = "设置组件当前在所处父组件中的外边距,单位像素." 注释 = "如果当前组件尚不可被设置外边距(尚未设置父组件或其父组件的布局参数不支持设置外边距),将没有效果." 折叠>
+    参数 左外边距 <类型 = 整数 注释 = "所欲设置的左侧外边距,单位像素.如果为-1,则表示不修改原有值." @默认值 = -1>
+    参数 上外边距 <类型 = 整数 注释 = "所欲设置的顶部外边距,单位像素.如果为-1,则表示不修改原有值." @默认值 = -1>
+    参数 右外边距 <类型 = 整数 注释 = "所欲设置的右侧外边距,单位像素.如果为-1,则表示不修改原有值." @默认值 = -1>
+    参数 下外边距 <类型 = 整数 注释 = "所欲设置的底部外边距,单位像素.如果为-1,则表示不修改原有值." @默认值 = -1>
+    {
+        @ ViewGroup.LayoutParams pmLayout = m_view.getLayoutParams ();
+        @ if (pmLayout == null || pmLayout instanceof ViewGroup.MarginLayoutParams == false)  // 尚未设置父组件或其布局参数不支持外边距?
+        @     return;
+
+        @ ViewGroup.MarginLayoutParams pmMargin = (ViewGroup.MarginLayoutParams)pmLayout;
+        @ final android.graphics.Rect rtNew = new android.graphics.Rect (
+        @         (@<左外边距> == -1 ?  pmMargin.leftMargin : @<左外边距>),
+        @         (@<上外边距> == -1 ?  pmMargin.topMargin : @<上外边距>),
+        @         (@<右外边距> == -1 ?  pmMargin.rightMargin : @<右外边距>),
+        @         (@<下外边距> == -1 ?  pmMargin.bottomMargin : @<下外边距>));
+
+        @ @m<RUN_UI_ACTION> (
+        @     ViewGroup.MarginLayoutParams pmNewMargin = (ViewGroup.MarginLayoutParams)m_view.getLayoutParams ();
+        @     pmNewMargin.setMargins (rtNew.left, rtNew.top, rtNew.right, rtNew.bottom);
+        @     m_view.setLayoutParams (pmNewMargin))
+    }
+
+    常量 填满父组件 <公开 类型 = 整数 值 = -1 注释 = "用作布局需求宽度/高度使用,指定组件的宽度/高度等于其所处父组件客户区的宽度/高度.">
+    常量 等于内容尺寸 <公开 类型 = 整数 值 = -2 注释 = "用作布局需求宽度/高度使用,指定组件的宽度/高度等于组件中内容的宽度/高度.">
+
+    方法 置需求宽度 <公开 注释 = "设置组件在其所处布局器中的需求宽度,单位像素." 注释 = "如果组件当前尚未设置父组件,则本方法不会立即生效(被添加到窗口中显示时生效).">
+    参数 欲设置宽度值 <类型 = 整数 注释 = "  指定所欲设置的需求宽度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"窗口组件.填满父组件\"或\"窗口组件.等于内容尺寸\"常量值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     ViewGroup.LayoutParams pmLayout = m_view.getLayoutParams ();
+        @     if (pmLayout == null)    //尚未拥有父容器?
+        @         pmLayout = new ViewGroup.LayoutParams (@<欲设置宽度值>, -2);
+        @     else
+        @         pmLayout.width = @<欲设置宽度值>;
+        @     m_view.setLayoutParams (pmLayout);
+        @ )
+    }
+
+    方法 取需求宽度 <公开 类型 = 整数 注释 = "返回组件在其所处布局器中的需求宽度,单位像素." 注释 = "注意:" 注释 = "  1. 所返回值也可能为\"窗口组件.填满父组件\"或\"窗口组件.等于内容尺寸\"常量值;"
+            注释 = "  2. 如果组件当前尚未设置父组件,则返回0." @禁止流程检查 = 真>
+    {
+        @ ViewGroup.LayoutParams pmLayout = m_view.getLayoutParams ();
+        @ return (pmLayout != null ? pmLayout.width : 0);
+    }
+
+    方法 置需求高度 <公开 注释 = "设置组件在其所处布局器中的需求高度,单位像素." 注释 = "如果组件当前尚未设置父组件,则本方法不会立即生效(被添加到窗口中显示时生效).">
+    参数 欲设置高度值 <类型 = 整数 注释 = "  指定所欲设置的需求高度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"窗口组件.填满父组件\"或\"窗口组件.等于内容尺寸\"常量值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     ViewGroup.LayoutParams pmLayout = m_view.getLayoutParams ();
+        @     if (pmLayout == null)    //尚未拥有父容器?
+        @         pmLayout = new ViewGroup.LayoutParams (-2, @<欲设置高度值>);
+        @     else
+        @         pmLayout.height = @<欲设置高度值>;
+        @     m_view.setLayoutParams (pmLayout);
+        @ )
+    }
+
+    方法 取需求高度 <公开 类型 = 整数 注释 = "返回组件在其所处布局器中的需求高度,单位像素." 注释 = "注意:" 注释 = "  1. 所返回值也可能为\"窗口组件.填满父组件\"或\"窗口组件.等于内容尺寸\"常量值;"
+            注释 = "  2. 如果组件当前尚未设置父组件,则返回0." @禁止流程检查 = 真>
+    {
+        @ ViewGroup.LayoutParams pmLayout = m_view.getLayoutParams ();
+        @ return (pmLayout != null ? pmLayout.height : 0);
+    }
+
+    方法 置需求尺寸 <公开 注释 = "同时设置组件在其所处布局器中的需求宽度和高度,单位像素." 注释 = "如果组件当前尚未设置父组件,则本方法不会立即生效(被添加到窗口中显示时生效).">
+    参数 欲设置宽度值 <类型 = 整数 注释 = "  指定所欲设置的需求宽度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"窗口组件.填满父组件\"或\"窗口组件.等于内容尺寸\"常量值." @常量参数 = 真>
+    参数 欲设置高度值 <类型 = 整数 注释 = "  指定所欲设置的需求高度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"窗口组件.填满父组件\"或\"窗口组件.等于内容尺寸\"常量值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     ViewGroup.LayoutParams pmLayout = m_view.getLayoutParams ();
+        @     if (pmLayout != null) {
+        @         pmLayout.width = @<欲设置宽度值>;
+        @         pmLayout.height = @<欲设置高度值>;
+        @         m_view.setLayoutParams (pmLayout);
+        @     } else { // view只是被创建出来,还未加载到窗口,无法获取layoutParams.所以创建一个.
+        @        m_view.setLayoutParams (new ViewGroup.LayoutParams (@<欲设置宽度值>, @<欲设置高度值>));
+        @     }
+        @ )
+    }
+
+    方法 置需求尺寸DP <公开 注释 = "同时设置组件在其所处布局器中的需求宽度和高度,单位DP." 注释 = "如果组件当前尚未设置父组件,则本方法不会立即生效(被添加到窗口中显示时生效)." 折叠 折叠2>
+    参数 欲设置宽度值 <类型 = 整数 注释 = "  指定所欲设置的需求宽度值,可以为一个指定的大于等于0的精确尺寸值." @常量参数 = 真>
+    参数 欲设置高度值 <类型 = 整数 注释 = "  指定所欲设置的需求高度值,可以为一个指定的大于等于0的精确尺寸值." @常量参数 = 真>
+    {
+        置需求尺寸 ((整数)DP到像素 (欲设置宽度值), (整数)DP到像素 (欲设置高度值))
+    }
+
+    方法 置外边距DP <公开 注释 = "设置组件当前在所处父组件中的外边距,单位DP." 注释 = "如果当前组件尚不可被设置外边距(尚未设置父组件或其父组件的布局参数不支持设置外边距),将没有效果." 折叠 折叠2>
+    参数 左外边距 <类型 = 整数 注释 = "所欲设置的左侧外边距,单位DP.如果为-1,则表示不修改原有值." @默认值 = -1>
+    参数 上外边距 <类型 = 整数 注释 = "所欲设置的顶部外边距,单位DP.如果为-1,则表示不修改原有值." @默认值 = -1>
+    参数 右外边距 <类型 = 整数 注释 = "所欲设置的右侧外边距,单位DP.如果为-1,则表示不修改原有值." @默认值 = -1>
+    参数 下外边距 <类型 = 整数 注释 = "所欲设置的底部外边距,单位DP.如果为-1,则表示不修改原有值." @默认值 = -1>
+    {
+        置外边距2 ((整数)DP到像素 (左外边距), (整数)DP到像素 (上外边距), (整数)DP到像素 (右外边距), (整数)DP到像素 (下外边距))
+    }
+
+    方法 置需求宽度DP <公开 注释 = "设置组件在其所处布局器中的需求宽度,单位DP." 注释 = "如果组件当前尚未设置父组件,则本方法不会立即生效(被添加到窗口中显示时生效)." 折叠2>
+    参数 欲设置宽度值 <类型 = 整数 注释 = "  指定所欲设置的需求宽度值,可以为一个指定的大于等于0的精确尺寸值," @常量参数 = 真>
+    {
+        置需求宽度 ((整数)DP到像素 (欲设置宽度值))
+    }
+
+    方法 置需求高度DP <公开 注释 = "设置组件在其所处布局器中的需求高度,单位DP." 注释 = "如果组件当前尚未设置父组件,则本方法不会立即生效(被添加到窗口中显示时生效)." 折叠 折叠2>
+    参数 欲设置高度值 <类型 = 整数 注释 = "  指定所欲设置的需求高度值,可以为一个指定的大于等于0的精确尺寸值." @常量参数 = 真>
+    {
+        置需求高度 ((整数)DP到像素 (欲设置高度值))
+    }
+
+    方法 置布局位置 <公开 注释 = "设置组件相对于其父控件中的位置." 折叠>
+    参数 左 <类型 = 整数 注释 = "父布局中的相对左侧位置." @常量参数 = 真>
+    参数 上 <类型 = 整数 注释 = "父布局中的相对顶部位置." @常量参数 = 真>
+    参数 右 <类型 = 整数 注释 = "父布局中的相对右部位置." @常量参数 = 真>
+    参数 下 <类型 = 整数 注释 = "父布局中的相对底部位置." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( m_view.layout(@<左>, @<上>, @<右>, @<下>) )
+    }
+
+    方法 取高度 <公开 类型 = 整数 注释 = "返回组件当前在布局后的实际测量结果高度,单位像素." 注释 = "注意:" 注释 = "  1. 本高度值是所设置布局需求高度被所处父组件布局器处理后的结果高度;"
+            注释 = "  2. 如果组件当前尚未设置父组件或所处父组件尚未完成布局,则返回0." 折叠 折叠2 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getMeasuredHeight ()
+    }
+
+    方法 取宽度 <公开 类型 = 整数 注释 = "返回组件当前在布局后的实际测量结果宽度,单位像素." 注释 = "注意:" 注释 = "  1. 本宽度值是所设置布局需求宽度被所处父组件布局器处理后的结果宽度;"
+            注释 = "  2. 如果组件当前尚未设置父组件或所处父组件尚未完成布局,则返回0." 折叠 折叠2 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getMeasuredWidth ()
+    }
+
+    方法 取命中矩形 <公开 类型 = 矩形类 注释 = "返回本组件在其父组件中的命中测试矩形区域位置" 折叠 @禁止流程检查 = 真>
+    {
+        @ android.graphics.Rect rtHit = new android.graphics.Rect ();
+        @ m_view.getHitRect (rtHit);
+        @ return rtHit;
+    }
+
+    方法 取相对屏幕位置 <公开 类型 = 坐标类 注释 = "返回本组件相对于屏幕的坐标位置" 返回值注释 = "失败返回坐标0,0" 折叠 @禁止流程检查 = 真>
+    {
+        变量 坐标 <类型 = 坐标类>
+        变量 location <类型 = "整数 [2]">
+        @ m_view.getLocationOnScreen (@<location>);
+        如果 (location != 空对象)
+        {
+            坐标.置坐标 (location [0], location [1])
+        }
+        否则
+        {
+            坐标.置坐标 (0, 0)
+        }
+        返回 (坐标)
+    }
+
+    方法 取相对窗口位置 <公开 类型 = 坐标类 注释 = "返回本组件相对于窗口的坐标位置" 返回值注释 = "失败返回坐标0,0" 折叠 @禁止流程检查 = 真>
+    {
+        变量 坐标 <类型 = 坐标类>
+        变量 location <类型 = "整数 [2]">
+        @ m_view.getLocationInWindow (@<location>);
+        如果 (location != 空对象)
+        {
+            坐标.置坐标 (location [0], location [1])
+        }
+        否则
+        {
+            坐标.置坐标 (0, 0)
+        }
+        返回 (坐标)
+    }
+
+    方法 取相对屏幕可视区域 <公开 类型 = 矩形类 注释 = "取出组件可视相对屏幕可视区域的坐标." 折叠 @禁止流程检查 = 真>
+    {
+        @ android.graphics.Rect globalRect = new android.graphics.Rect ();
+        @ m_view.getGlobalVisibleRect (globalRect);
+        @ return globalRect;
+    }
+
+    方法 取相对组件可视区域 <公开 类型 = 矩形类 注释 = "取出组件可视区域相对于自身组件位置左上角的坐标" 折叠 @禁止流程检查 = 真>
+    {
+        @ android.graphics.Rect localRect = new android.graphics.Rect ();
+        @ m_view.getLocalVisibleRect (localRect);
+        @ return localRect;
+    }
+
+    方法 置默认标签对象 <公开 注释 = "设置组件的默认标签对象" 注释 = "组件中支持的标签分为两类:" 注释 = "  1. 默认标签对象. 这是组件固有记录的一个标签对象,也是本方法所设置到的对象;"
+            注释 = "  2. 扩展标签对象. 通过表记录了一系列对应到某个ID值资源的标签对象." 折叠 折叠2>
+    参数 所对应对象 <类型 = 对象类 注释 = "用作提供对应该标签值的对象">
+    {
+        @ @m<RUN_E> (m_view.setTag (@<所对应对象>))
+    }
+
+    方法 取默认标签对象 <公开 类型 = 对象类 注释 = "返回组件的默认标签对象,如果不存在则返回空对象." 注释 = "组件中支持的标签分为两类:"
+            注释 = "  1. 默认标签对象. 这是组件固有记录的一个标签对象,也是本方法所返回的对象;" 注释 = "  2. 扩展标签对象. 通过表记录了一系列对应到某个ID值资源的标签对象." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getTag ()
+    }
+
+    方法 置扩展标签对象 <公开 注释 = "设置组件所指定标签值中记录的扩展标签对象" 注释 = "组件中支持的标签分为两类:" 注释 = "  1. 默认标签对象. 这是组件固有记录的一个标签对象;"
+            注释 = "  2. 扩展标签对象. 通过表记录了一系列对应到某个ID值资源的标签对象,也是本方法所设置的对象.">
+    参数 扩展标签值 <类型 = ID值资源 注释 = "必须为ID值资源,用作提供所使用的唯一性扩展标签值.">
+    参数 所对应对象 <类型 = 对象类 注释 = "用作提供对应该标签值的对象">
+    {
+        @ @m<RUN_E> (m_view.setTag (@<扩展标签值>, @<所对应对象>))
+    }
+
+    方法 取扩展标签对象 <公开 类型 = 对象类 注释 = "返回组件所指定标签值中记录的扩展标签对象,如果不存在则返回空对象." 注释 = "组件中支持的标签分为两类:" 注释 = "  1. 默认标签对象. 这是组件固有记录的一个标签对象;"
+            注释 = "  2. 扩展标签对象. 通过表记录了一系列对应到某个ID值资源的标签对象,也是本方法所返回的对象." @嵌入式方法 = "">
+    参数 扩展标签值 <类型 = ID值资源 注释 = "必须为ID值资源,用作提供所使用的唯一性扩展标签值.">
+    {
+        @ @sn<this>.GetView ().getTag (@<扩展标签值>)
+    }
+
+    方法 滚动内容到 <公开 注释 = "将组件中的内容滚到到所指定位置" 注释 = "注意本操作针对组件内容而不是组件自身">
+    参数 欲滚动到水平位置 <类型 = 整数 注释 = "提供欲滚动到的水平位置,单位像素." @常量参数 = 真>
+    参数 欲滚动到垂直位置 <类型 = 整数 注释 = "提供欲滚动到的垂直位置,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.scrollTo (@<欲滚动到水平位置>, @<欲滚动到垂直位置>))
+    }
+
+    方法 滚动内容 <公开 注释 = "将组件中的内容相对滚动所指定的偏移量" 注释 = "注意本操作针对组件内容而不是组件自身">
+    参数 水平滚动量 <类型 = 整数 注释 = "提供水平方向欲滚动的增量,该增量值加上当前水平滚动位置即为最终滚到到的水平位置,单位像素." @常量参数 = 真>
+    参数 垂直滚动量 <类型 = 整数 注释 = "提供垂直方向欲滚动的增量,该增量值加上当前垂直滚动位置即为最终滚到到的垂直位置,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.scrollBy (@<水平滚动量>, @<垂直滚动量>))
+    }
+
+    方法 重新绘制2 <公开 注释 = "本方法可以在非UI线程(子线程)中请求重绘当前组件">
+    {
+        @ m_view.postInvalidate();
+    }
+
+    方法 重新绘制 <公开 注释 = "  当本组件的内容被改变需要重新绘制时,调用本方法通知系统." 注释 = "  一般情况下,安卓系统会自动在需要的时候调用本方法,用户无需自行调用," 注释 = "除非特殊情况或当前组件为自绘组件.">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.invalidate ())
+    }
+
+    方法 重新绘制指定区域 <公开 注释 = "  当本组件的内容被改变需要重新绘制其中部分区域时,调用本方法通知系统." 注释 = "  一般情况下,安卓系统会自动在需要的时候调用本方法,用户无需自行调用,"
+            注释 = "除非特殊情况或当前组件为自绘组件." 折叠 折叠2>
+    参数 参_左边 <类型 = 整数 注释 = "指定所欲重新绘制的矩形区域的左边位置" @常量参数 = 真>
+    参数 参_顶边 <类型 = 整数 注释 = "指定所欲重新绘制的矩形区域的顶边位置" @常量参数 = 真>
+    参数 参_右边 <类型 = 整数 注释 = "指定所欲重新绘制的矩形区域的右边位置" @常量参数 = 真>
+    参数 参_底边 <类型 = 整数 注释 = "指定所欲重新绘制的矩形区域的底边位置" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.invalidate (@<参_左边>, @<参_顶边>, @<参_右边>, @<参_底边>))
+    }
+
+    方法 重新绘制指定区域2 <公开 注释 = "  当本组件的内容被改变需要重新绘制其中部分区域时,调用本方法通知系统." 注释 = "  一般情况下,安卓系统会自动在需要的时候调用本方法,用户无需自行调用,"
+            注释 = "除非特殊情况或当前组件为自绘组件." 折叠 折叠2>
+    参数 所欲重绘矩形区域 <类型 = 矩形类 注释 = "指定所欲重新绘制的矩形区域" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.invalidate (@<所欲重绘矩形区域>))
+    }
+
+    方法 刷新状态外形 <公开 注释 = "  当组件的当前状态(譬如获得焦点/被禁止等)改变后,调" 注释 = "用本方法可以重新绘制组件所对应的外形." 注释 = "  一般情况下,在状态改变后,安卓系统会自动调用本方法,"
+            注释 = "用户无需自行调用,本方法仅用作在某些特殊场合使用.">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.refreshDrawableState ())
+    }
+
+    方法 重新布局 <公开 注释 = "  当本组件内容发生改变导致其在窗口中的布局位置也被改变时,调用本方法" 注释 = "通知父组件对本组件进行重新布局." 注释 = "  一般情况下,安卓系统会自动在需要的时候调用本方法,用户无需自行调用,"
+            注释 = "除非特殊情况或当前组件为自定义组件.">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.requestLayout ())
+    }
+
+    方法 取所处窗口 <公开 类型 = 窗口 注释 = "返回本组件所处的窗口对象" 注释 = "如果本组件不处于窗口中,将返回空对象." @禁止流程检查 = 真>
+    {
+        @ android.content.Context ct = m_view.getContext ();
+        @ return ((ct != null && ct instanceof @dt<窗口>) ? (@dt<窗口>)ct : null);
+    }
+
+    方法 取所处安卓窗口 <公开 类型 = 安卓窗口 注释 = "返回本组件所处的安卓窗口对象" 注释 = "如果本组件不处于安卓窗口中,将返回空对象." @禁止流程检查 = 真>
+    {
+        @ android.content.Context ct = m_view.getContext ();
+        @ return ((ct != null && ct instanceof @dt<安卓窗口>) ? (@dt<安卓窗口>)ct : null);
+    }
+
+    方法 取安卓窗口环境 <公开 类型 = 安卓窗口环境 注释 = "返回本组件所处的安卓窗口环境对象,必定不为空对象." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getContext ()
+    }
+
+    方法 取安卓环境 <公开 类型 = 安卓环境 注释 = "返回本组件所处的安卓环境对象,必定不为空对象." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().getContext ()
+    }
+
+    方法 取安卓窗口组件 <公开 类型 = 安卓窗口组件 注释 = "返回本组件所对应的安卓本地组件对象" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ()
+    }
+
+    方法 创建窗口组件 <公开 注释 = "动态创建并返回一个指定数据类型的窗口组件对象" 注释 = "如果所指定窗口组件数据类型不能创建实例,将返回空对象." @嵌入式方法 = "">
+    参数 欲创建窗口组件类 <类型 = 窗口组件 注释 = "提供所欲创建窗口组件的数据类型" @需求类型 = 数据类型 @返回值类型 = 0>
+    参数 初始化数据对象 <类型 = 对象类 注释 = "提供用来初始化被创建窗口组件内容的数据对象,为空对象表示无." @默认值 = 空对象>
+    {
+        @ @<欲创建窗口组件类>.@m<NEW_INSTANCE_METHOD_NAME> (@sn<this>.GetView ().getContext (), @<初始化数据对象>)
+    }
+
+    方法 显示上下文菜单 <公开 注释 = "显示本组件上设置的上下文菜单">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.showContextMenu ())
+    }
+
+    方法 是否不透明 <公开 类型 = 逻辑型 注释 = "返回本组件在绘制时是否完全不透明" 返回值注释 = "返回真表示本组件完全不透明,返回假表示透明/半透明." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetView ().isOpaque ()
+    }
+
+    方法 弹出菜单 <公开 注释 = "在本组件上弹出所指定的菜单" 注释 = "当用户选择了其中的菜单项目后,本组件将发送\"弹出菜单项被选择\"事件.">
+    参数 所欲弹出菜单内容 <类型 = 菜单信息 注释 = "提供所欲弹出菜单的全部菜单项内容">
+    {
+        如果 (所欲弹出菜单内容.是否为空 () == 假)
+        {
+            @ PopupMenu pm = new PopupMenu (m_view.getContext (), m_view);
+            @ @<菜单.加入菜单项2> (pm.getMenu (), @<所欲弹出菜单内容>);
+            @ pm.setOnMenuItemClickListener (new PopupMenu.OnMenuItemClickListener () {
+            @     @Override public boolean onMenuItemClick (android.view.MenuItem item) {
+            @        return (@<弹出菜单项被选择> (item) != 0);
+            @     } } );
+            @ pm.show ();
+        }
+    }
+
+    方法 弹出菜单2 <公开 静态 注释 = "在本方法的子语句体内处理菜单被选择事件,调用\"取被选择菜单项()\"方法取出被选择的菜单项目."
+            注释 = "注意:子语句体末尾需要调用\"局部返回(真)\",表示菜单事件已经被处理且不再需要进行默认处理."
+            @嵌入式方法 = "name = MenuItem\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \" });\"" @安卓.使用D8生成DEX = 真>
+    参数 当前组件 <类型 = 窗口组件>
+    参数 当前组件环境 <类型 = 安卓环境 注释 = "通过\"组件名称.取安卓环境()\"可以取出组件所处环境.">
+    参数 所欲弹出菜单内容 <类型 = 菜单信息 注释 = "提供所欲弹出菜单的全部菜单项内容,本参数不能为空." 编辑时信息 = "117931, 0, 0, 0">
+    {
+        @ PopupMenu pm = new PopupMenu (@<当前组件环境>, @<当前组件>.GetView());
+        @ @<菜单.加入菜单项2> (pm.getMenu (), @<所欲弹出菜单内容>);
+        @ pm.show ();
+        @ pm.setOnMenuItemClickListener (vol_MenuItem -> {
+    }
+
+    方法 取被选择菜单项 <公开 静态 类型 = 菜单项 注释 = "本方法只能在\"弹出菜单2\"方法的子语句体内运行." @嵌入式方法 = "parent = \"MenuItem\"">
+    {
+        @ vol_MenuItem
+    }
+
+    方法 提升组件到最前 <公开 注释 = "改变本组件的叠放顺序,将本组件移动到所有兄弟组件的最前方.">
+    参数 欲提升的子组件 <类型 = 窗口组件 注释 = "提供欲提升到顶部的子窗口组件对象">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.bringToFront ())
+    }
+
+    方法 模拟组件单击 <公开 注释 = "模拟一次用户在本组件上的单击事件">
+    参数 是否执行关联动作 <类型 = 逻辑型 注释 = "指定是否执行对应的单击关联动作(譬如播放被单击声音等)" @默认值 = 真>
+    {
+        @ if (@<是否执行关联动作>)
+        @     @m<RUN_UI_ACTION> (m_view.performClick ())
+        @ else
+        @     @m<RUN_UI_ACTION> (m_view.callOnClick ())
+    }
+
+    方法 模拟组件长按 <公开 注释 = "模拟一次用户在本组件上的长按事件">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.performLongClick ())
+    }
+
+    方法 模拟组件触觉反馈 <公开 注释 = "模拟一次用户在本组件上的触觉反馈动作." 注释 = "注意: 仅当\"触觉反馈\"属性为真时本方法才有效果.">
+    参数 触觉反馈的类型 <类型 = 组件触觉反馈类型 注释 = "指定欲模拟的组件触觉反馈类型" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.performHapticFeedback (@<触觉反馈的类型>))
+    }
+
+    方法 查找子组件 <公开 类型 = 窗口组件 注释 = "在本组件内递归查找返回具有指定ID的子组件" 注释 = "注意:" 注释 = "  1. 本寻找操作是递归操作,也就是说,本组件子组件内的子组件也会被查找;"
+            注释 = "  2. 如果未找到或者所找到的子组件不为火山窗口组件,将返回空对象." @嵌入式方法 = "">
+    参数 欲查找组件ID <类型 = 整数 注释 = "提供所欲查找子组件的ID">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@sn<this>.GetView ().findViewById (@<欲查找组件ID>))
+    }
+
+    方法 标签查找子组件 <公开 类型 = 窗口组件 注释 = "在本组件内递归查找返回具有指定标签的子组件" 注释 = "注意:" 注释 = "  1. 本寻找操作是递归操作,也就是说,类似本组件的子组件内的子组件也会被查找;"
+            注释 = "  2. 本方法只会查找组件的默认标签对象而非扩展标签对象;" 注释 = "  3. 如果未找到或者所找到的子组件不为火山窗口组件,将返回空对象." @嵌入式方法 = "">
+    参数 欲寻找标签 <类型 = 对象类 注释 = "提供所欲查找子组件的默认标签对象,注意不是扩展标签对象.">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@sn<this>.GetView ().findViewWithTag (@<欲寻找标签>))
+    }
+
+    方法 生成组件ID值 <公开 静态 类型 = 整数 注释 = "生成并返回一个本类\"ID\"属性可以使用的ID值" @嵌入式方法 = "">
+    {
+        @ android.view.View.generateViewId ()
+    }
+
+    方法 播放声音效果 <公开 注释 = "播放所指定的组件声音效果." 注释 = "注意: 只有当\"允许声音效果\"属性值为真时才会播放." @嵌入式方法 = "">
+    参数 欲播放声音效果 <类型 = 整数 注释 = "为\"组件声音效果\"类中定义的常量值">
+    {
+        @ @sn<this>.GetView ().playSoundEffect (@<欲播放声音效果>)
+    }
+
+    方法 置当前绘制层 <公开 注释 = "设置在绘制本组件时所使用的后台绘制层类型." 注释 = "注意: 调用本方法将覆盖所已经设置的\"硬件加速\"和\"当前绘制层\"属性值.">
+    参数 绘制层类型 <类型 = 组件绘制层类型 注释 = "提供所欲设置的具体绘制层类型" @常量参数 = 真>
+    参数 所基于的画笔 <类型 = 画笔类 注释 = "提供用作为所设置绘制层提供相关属性的画笔对象,如无则为空对象." 注释 = "如果本参数不为空对象,则画笔中的如下属性将被应用到绘制层中:"
+            注释 = "  \"透明度\", \"图像混合\", \"颜色过滤器\"" 注释 = "当\"绘制层类型\"参数值为\"组件绘制层类型.无\"时,本参数被忽略." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setLayerType (@<绘制层类型>, @<所基于的画笔>))
+    }
+
+    方法 置当前绘制层画笔 <公开 注释 = "设置用作为当前绘制层提供相关属性的画笔对象." 注释 = "如果当前绘制层的类型为\"组件绘制层类型.无\",本设置不起作用.">
+    参数 所基于的画笔 <类型 = 画笔类 注释 = "提供对应的画笔对象,如无则为空对象." 注释 = "如果本参数不为空对象,则画笔中的如下属性将被应用到当前绘制层中:" 注释 = "  \"透明度\", \"图像混合\", \"颜色过滤器\""
+            注释 = "  如果本组件的\"透明度\"属性值小于1,本画笔对象中的\"透明度\"属性将" 注释 = "被该值所替换." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setLayerPaint (@<所基于的画笔>))
+    }
+
+    方法 拖动开始 <公开 类型 = 逻辑型 注释 = "  启动一个拖放操作,拖放操作成功启动后,系统将自动在拖动过程中向被涉及" 注释 = "到的组件发送\"被拖放\"事件."
+            返回值注释 = "成功返回真,失败返回假,此时说明系统无法启动本拖动操作." @禁止流程检查 = 真>
+    参数 被拖放数据 <类型 = 剪贴数据类 注释 = "  提供本拖动操作所关联的数据,本数据被存放到\"被拖放\"事件的\"组件拖放事" 注释 = "件类\"类型参数对象中的\"被放下数据\"属性中.">
+    参数 自定义对象 <类型 = 对象类 注释 = "  本对象被存放到\"被拖放\"事件的\"组件拖放事件类\"类型参数对象中的\"自定义" 注释 = "对象\"属性中,用作在拖动的源/经过/目的组件之间传递自定义数据使用.">
+    参数 拖动阴影绘制对象 <类型 = 拖动阴影绘制类 注释 = "  如果本对象不为空对象,则用作在拖动过程中绘制对应的阴影,如果为空对象," 注释 = "则在拖动过程中默认绘制本组件的外形作为拖动阴影." @默认值 = 空对象>
+    {
+        @ return m_view.startDrag (@<被拖放数据>, (@<拖动阴影绘制对象> == null ? new View.DragShadowBuilder (m_view) : @<拖动阴影绘制对象>), @<自定义对象>, 0);
+    }
+
+    方法 取布局对象 <公开 类型 = 组件布局类 注释 = "  如果本组件为根据\"组件布局类\"所创建(譬如调用\"窗口容器组件\"类的\"加入子布局\"方法"
+            注释 = "或\"帧布局器\"类的\"置布局\"方法),返回对应的该类对象,否则返回空对象." @嵌入式方法 = "">
+    {
+        @ @dt<组件布局类>.sSafeGetLayoutObject (@sn<this>.GetView  ())
+    }
+
+    方法 开始居间动画 <公开 "">
+    参数 欲开始的动画 <类型 = 居间动画资源>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.startAnimation(android.view.animation.AnimationUtils.loadAnimation(GetView ().getContext(), @<欲开始的动画>)))
+    }
+
+    方法 开始单击 <公开 注释 = "在本方法的子语句体内可用于处理常用组件的被单击事件,注意需要设置\"支持单击\"属性为真." 折叠
+            @嵌入式方法 = "has_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \" } } ); \"">
+    {
+        @ @sn<this>.GetView ().setOnClickListener (new android.view.View.OnClickListener () { @Override public void onClick (android.view.View v) {
+    }
+
+    方法 开始触摸 <公开 注释 = "在本方法的子语句体内可用于处理常用组件的被触摸事件,注意需要设置\"支持触摸\"属性为真." 注释 = "注意:子语句体内需要使用\"局部返回\"方法,设置触摸事件行为."
+            注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理或需要继续进行默认处理." 注释 = "示例代码:" 注释 = "   组件名字.支持触摸=真" 注释 = "   组件名字.开始触摸()"
+            注释 = "    |" 注释 = "    |  局部返回(真)" 注释 = " 在本方法的子语句体内调用\"取触摸动作\"可以取出动作事件对象."
+            @嵌入式方法 = "name = OnTouch\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \" } } ); \"">
+    {
+        @ @sn<this>.GetView ().setOnTouchListener (new android.view.View.OnTouchListener () { @Override public boolean onTouch (android.view.View v, android.view.MotionEvent vol__event) {
+    }
+
+    方法 取触摸动作 <公开 静态 类型 = 动作事件类 注释 = "本方法只能在开始触摸的子语句体内调用." 折叠 @嵌入式方法 = "parent = \"OnTouch\"">
+    {
+        @ vol__event
+    }
+
+    方法 开始长按 <公开 注释 = "在本方法的子语句体内可用于处理常用组件的被长按事件,注意需要设置\"支持长按\"属性为真." 注释 = "注意:子语句体内需要使用\"局部返回\"方法,设置长按事件行为."
+            注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理或需要继续进行默认处理." 注释 = "示例代码:" 注释 = "   组件名字.支持长按=真" 注释 = "   组件名字.开始长按()"
+            注释 = "    |" 注释 = "    |  局部返回(真)" @嵌入式方法 = "has_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \" } } ); \"">
+    {
+        @ @sn<this>.GetView ().setOnLongClickListener (new android.view.View.OnLongClickListener () { @Override public boolean onLongClick (android.view.View v) {
+    }
+
+    方法 开始插值动画 <公开 注释 = "开始一个插值器动画.">
+    参数 动画 <类型 = 插值器动画>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.startAnimation(@<动画.取安卓插值器动画>()))
+    }
+
+    方法 取布局参数 <公开 类型 = 安卓容器布局参数 @禁止流程检查 = 真>
+    {
+        @ return m_view.getLayoutParams();
+    }
+
+    方法 置布局参数 <公开 "">
+    参数 欲设置布局参数 <类型 = 安卓容器布局参数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setLayoutParams(@<欲设置布局参数>))
+    }
+
+    # 相关本地代码 ---
+
+    常量 火山组件保存ID <类型 = ID值资源 值 = "" 注释 = "用作在安卓View对象中保存其所对应的火山窗口组件对象">
+
+    方法 初始化内容 <注释 = "仅用作继承类初始化组件的内容" 注释 = "此时组件对象已经准备就绪,可以在其中进行譬如修改相关属性/加入子组件之类的工作." @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境 注释 = "提供本窗口组件所处的安卓窗口环境对象,必定不为空对象.">
+    参数 数据对象 <类型 = 对象类 注释 = "提供用来初始化组件内容的数据对象,为空对象表示无.">
+
+    # @begin
+    #
+    # private View m_view;  // 用作接收所欲操作的组件
+    # private @dt<组件属性动画播放器> m_animator;
+    # private View.OnAttachStateChangeListener m_stateChangeListener;  // 用作记录挂接状态监听器,为null表示未监听.
+    #
+    # private android.view.ViewTreeObserver.OnDrawListener m_drawListener;  // 定义绘制监听器,null则未监听,防止用户重复add导致事件多次回调.
+    # private android.view.ViewTreeObserver.OnGlobalLayoutListener m_layoutListener;  // 定义组件布局(绘制)完成监听器,null则未监听,防止用户重复add导致事件多次回调.
+    #
+    # // 所有的直接/间接继承类必须提供对应的构造方法
+    # public @dt<窗口组件> (android.content.Context context, View view, Object objInitData) {
+    #     m_view = view;
+    #     m_view.setTag (@<火山组件保存ID>, this);  // 用作支持从View查询本对象
+    # }
+    # public @dt<窗口组件> (android.content.Context context, View view) {
+    #     this (context, view, null);
+    # }
+    #
+    # // 本方法在组件被创建后由编译器自动调用,用作初始化组件的内容,此时组件对象已经被创建且构造完毕.
+    # public void @an<onInitControlContent> (android.content.Context context, Object objInitData) {
+    #     OnInitView (context, objInitData);  // 以Java格式通知继承类初始化本组件内容
+    #     @<初始化内容> (context, objInitData);  // 以火山格式通知继承类初始化本组件内容
+    # }
+    #
+    # // 返回本火山窗口组件对象所对应的安卓View对象
+    # public View GetView () { return m_view; }
+    # // 给当前火山组件设置安卓view组件
+    # public void SetView (View view) { m_view = view; }
+    # // 定义实例创建方法
+    # @m<DEFINE_NEW_INSTANCE_METHOD> (窗口组件, View)
+    #
+    # // 返回指定安卓View对象所对应的火山组件对象
+    # public static @dt<窗口组件> sSafeGetVolView (View view) {
+    #     if (view != null) {
+    #         Object obj = view.getTag (@<火山组件保存ID>);
+    #         if (obj != null && obj instanceof @dt<窗口组件>){
+    #             return (@dt<窗口组件>)obj;
+    #          }
+    #         @dt<窗口组件> vol_view = new  @dt<窗口组件> (view.getContext(), view, null); //创建火山组件
+    #         vol_view.@an<onInitControlContent> (view.getContext(), null);  
+    #         vol_view.SetView(view);   //设置原生组件,防止原生组件属性丢失.
+    #         return vol_view;         //返回火山组件
+    #     }
+    #     return null;
+    # }
+    #
+    # // 继承类可以覆盖此方法以实现自己的初始化处理
+    # protected void OnInitView (android.content.Context context, Object objInitData) {
+    # }
+    #
+    # @end
+}
+
+# ---
+
+类 窗口组件数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的数组列表类型数据" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口组件, 窗口组件列表类">
+
+类 窗口组件枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的枚举器对象" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口组件">
+
+类 窗口组件列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的列表类型数据" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口组件, 窗口组件集合类, 窗口组件列表枚举器类">
+
+类 窗口组件集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的集合类型数据" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口组件,窗口组件枚举器类">
+
+类 窗口组件列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的列表枚举器对象" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口组件, 窗口组件枚举器类">
+
+# ===
+
+类 安卓窗口容器组件 <公开 基础类 = 安卓窗口组件 注释 = "安卓本地最基础窗口容器组件类" @文档 = "category = \"窗口组件.基础类\"" @别名 = "android.view.ViewGroup"
+        @禁止创建对象 = 真>
+{
+    方法 取窗口容器组件 <公开 静态 类型 = 窗口容器组件 注释 = "返回本安卓窗口容器组件所对应的火山窗口容器组件,如果不对应任何火山窗口容器组件,将返回空对象." @禁止流程检查 = 真>
+    参数 欲检查组件 <类型 = 安卓窗口容器组件 注释 = "提供所欲检查的安卓窗口容器组件">
+    {
+        @ @dt<窗口组件> control = @dt<窗口组件>.sSafeGetVolView (@<欲检查组件>);
+        @ if (control != null && control instanceof @dt<窗口容器组件>)
+        @     return (@dt<窗口容器组件>)control;
+        @ else
+        @     return null;
+    }
+}
+
+# --
+
+类 子组件焦点模式 <公开 注释 = "用作设置窗口容器组件中的子组件如何获得输入焦点" @文档 = "category = \"窗口组件.基础类.辅助类\"" @常量类 = 整数>
+{
+    常量 先于子组件 <公开 值 = 0x20000 注释 = "窗口容器组件会优先于其中的子组件获取到焦点">
+    常量 后于子组件 <公开 值 = 0x40000 注释 = "窗口容器组件仅当其中的子组件不需要焦点时才会获得焦点">
+    常量 阻止子组件 <公开 值 = 0x60000 注释 = "窗口容器组件会阻止其中的所有子组件获得焦点,即使它们可以获得焦点.">
+}
+
+# --
+
+类 窗口容器组件 <公开 基础类 = 窗口组件 编辑时信息 = "132A97, 0, 0, 0" @文档 = "category = \"窗口组件.基础类\"" @输出名 = "@AndroidViewGroup" @禁止创建对象 = 真
+        @安卓.窗口组件.布局配置 = "native_class = ViewGroup\nhelper = \"layout_helper.ViewGroup.1\"\nhidden\n\nchild\n{\n\n  attr\n    {\n        name = layout_margin\n        shown_name = \"外边距\"\n        desc = \"指定组件上下左右的外部间隙尺寸.\\r\\n通过  组件名字.置外边距()  方法可以动态设置外边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = @layout_marginLeft\n        shown_name = \"左外边距\"\n        desc = \"指定组件左侧的外部间隙尺寸.\\r\\n通过  组件名字.左边=xx  写属性可以动态设置左外边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = @layout_marginRight\n        shown_name = \"右外边距\"\n        desc = \"指定组件右侧的外部间隙尺寸.\\r\\n通过  组件名字.右边=xx  写属性可以动态设置右外边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = @layout_marginTop\n        shown_name = \"顶外边距\"\n        desc = \"指定组件顶部的外部间隙尺寸.\\r\\n通过  组件名字.顶边=xx  写属性可以动态设置顶外边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = @layout_marginBottom\n        shown_name = \"底外边距\"\n        desc = \"指定组件底部的外部间隙尺寸.\\r\\n通过  组件名字.底边=xx  写属性可以动态设置底外边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n\n\n    attr\n    {\n        name = @p_layout_width_type\n        shown_name = \"组件宽度类型\"\n        desc = \"指定组件如何指定在其所处父组件中的宽度\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @wrap_content\n            shown_name = \"匹配内容宽度\"\n            desc = \"指定组件希望其宽度刚好包容其内容宽度,通过   组件名字.置需求宽度(窗口组件.等于内容尺寸)  方法可以动态调整为此设置.\\r\\n\"\n        }\n\n        item\n        {\n            name = @match_parent\n            shown_name = \"匹配父组件宽度\"\n            desc = \"指定组件希望其宽度与其所处父组件一样,通过   组件名字.置需求宽度(窗口组件.填满父组件)  方法可以动态调整为此设置.\\r\\n\"\n        }\n\n        item\n        {\n            name = @p_specified\n            shown_name = \"直接指定\"\n            desc = \"直接指定组件的具体宽度,通过   组件名字.置需求宽度(30)  方法可以动态调整组件尺寸为30像素的宽度(注:界面设计器中设置的尺寸单位为DP).\\r\\n\"\n        }\n    }\n\n    attr\n    {\n        name = @p_layout_width_value\n        shown_name = \"组件宽度值\"\n        desc = \"当组件宽度类型为直接指定方式时,直接设置组件的宽度.\\r\\n通过   组件名字.置需求宽度(30)  方法可以动态调整组件尺寸为30像素的宽度(注:界面设计器中设置的尺寸单位为DP).\\r\\n\"\n        data_type = double\n        detail_type = dim\n        min_value = 0  ; 必须大于等于0,此处不能修改.\n        default_value = 50\n    }\n\n    attr\n    {\n        name = @p_layout_height_type\n        shown_name = \"组件高度类型\"\n        desc = \"指定组件如何指定在其所处父组件中的高度\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @wrap_content\n            shown_name = \"匹配内容高度\"\n            desc = \"指定组件希望其高度刚好包容其内容高度,通过   组件名字.置需求高度(窗口组件.等于内容尺寸)  方法可以动态调整为此设置.\\r\\n\"\n        }\n\n        item\n        {\n            name = @match_parent\n            shown_name = \"匹配父组件高度\"\n            desc = \"指定组件希望其高度与其所处父组件一样,通过   组件名字.置需求高度(窗口组件.填满父组件)  方法可以动态调整为此设置.\\r\\n\"\n        }\n\n        item\n        {\n            name = @p_specified\n            shown_name = \"直接指定\"\n            desc = \"直接指定组件的具体高度,通过   组件名字.置需求高度(30)  方法可以动态调整组件尺寸为30像素的高度(注:界面设计器中设置的尺寸单位为DP).\\r\\n\"\n        }\n    }\n\n    attr\n    {\n        name = @p_layout_height_value\n        shown_name = \"组件高度值\"\n        desc = \"当组件高度类型为直接指定方式时,直接设置组件的高度.\\r\\n通过   组件名字.置需求高度(30)  方法可以动态调整组件尺寸为30像素的高度(注:界面设计器中设置的尺寸单位为DP).\\r\\n\"\n        data_type = double\n        detail_type = dim\n        min_value = 0  ; 必须大于等于0,此处不能修改.\n        default_value = 30\n    }\n}">
+{
+
+    # @ @m<DEFINE_ABS_CONTROL> (窗口容器组件, ViewGroup)
+    # @ public static @dt<窗口容器组件> GetToViewGroup (android.view.ViewGroup view) { @m<ToVolview>(view,@dt<窗口容器组件>) }
+    # 事件 ---
+
+    方法 子组件被加入 <公开 定义事件 类型 = 整数 注释 = "当一个新的子组件被加入到本容器组件中后,将发送本事件." 注释 = "注意: 必须将本容器组件的\"支持子组件监听\"属性值设置为真才会发送本事件.">
+    参数 所加入子组件 <类型 = 安卓窗口组件 注释 = "提供已经加入到本容器组件中的子组件">
+
+    方法 子组件被删除 <公开 定义事件 类型 = 整数 注释 = "当一个已有子组件被从本容器组件中删除后,将发送本事件." 注释 = "注意: 必须将本容器组件的\"支持子组件监听\"属性值设置为真才会发送本事件.">
+    参数 所删除子组件 <类型 = 安卓窗口组件 注释 = "提供已经被从本容器组件中删除的子组件">
+
+    # 属性 ---
+
+    方法 子组件焦点 <公开 属性读 类型 = 子组件焦点模式 注释 = "返回当前所设置的子组件焦点模式." 注释 = "子组件焦点模式: 用作设置窗口容器组件中的子组件如何获得输入焦点,具体说明请常见该常量类." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewGroup ().getDescendantFocusability ()
+    }
+
+    方法 子组件焦点 <公开 属性写 注释 = "设置当前子组件焦点模式" 注释 = "子组件焦点模式: 用作设置窗口容器组件中的子组件如何获得输入焦点,具体说明请常见该常量类.">
+    参数 欲设置模式 <类型 = 子组件焦点模式 注释 = "提供所欲设置的子组件焦点模式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewGroup ().setDescendantFocusability (@<欲设置模式>))
+    }
+
+    方法 子组件状态同步 <公开 属性读 类型 = 逻辑型 注释 = "  返回组件当前是否与其子组件的外观状态同步." 注释 = "  本属性如果为真,则当子组件的外观状态发生改变时,父组件的外观状态会自动与之同步.譬如如果本属"
+            注释 = "性值为真,当子组件获得或失去焦点后,父组件的外观也会同样作出改变,以保持两者之间的整体协调." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewGroup ().addStatesFromChildren ()
+    }
+
+    方法 子组件状态同步 <公开 属性写 注释 = "  设置组件当前是否与其子组件的外观状态同步" 注释 = "  本属性如果为真,则当子组件的外观状态发生改变时,父组件的外观状态会自动与之同步.譬如如果本属"
+            注释 = "性值为真,当子组件获得或失去焦点后,父组件的外观也会同样作出改变,以保持两者之间的整体协调.">
+    参数 是否同步 <类型 = 逻辑型 注释 = "指定组件当前是否与其子组件的外观状态同步" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewGroup ().setAddStatesFromChildren (@<是否同步>))
+    }
+
+    方法 边界剪切子组件 <公开 属性写 注释 = "设置本容器组件中的所有子组件在绘制时是否被其自身边界矩形剪切." 注释 = "本属性的默认值为真.">
+    参数 是否剪切 <类型 = 逻辑型 注释 = "指定是否进行剪切" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewGroup ().setClipChildren (@<是否剪切>))
+    }
+
+    方法 内边剪切子组件 <公开 属性写 注释 = "设置本容器组件中的所有子组件在绘制时是否被本容器组件的内边缘(由内边距决定)所剪切" 注释 = "本属性的默认值为真.">
+    参数 是否剪切 <类型 = 逻辑型 注释 = "指定是否进行剪切" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewGroup ().setClipToPadding (@<是否剪切>))
+    }
+
+    方法 分割动作事件 <公开 属性读 类型 = 逻辑型 注释 = "  返回在本容器组件内是否允许分割发送动作事件." 注释 = "  如果本属性值为真,则单个动作事件可能会被分割成多个事件后发送到不同的子组件"
+            注释 = "上(根据动作事件的初始按下位置),否则单个动作事件仅会被发送到同一个子组件上." 注释 = "  本属性值为真时用作支持类似以下操作:" 注释 = "    1. 独立地滚动两个不同的面板内容;"
+            注释 = "    2. 按钮双击;" 注释 = "    3. 在内容的不同片段处执行独立的手势操作." 注释 = "  本属性的默认值为真." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewGroup ().isMotionEventSplittingEnabled ()
+    }
+
+    方法 分割动作事件 <公开 属性写 注释 = "  设置在本容器组件内是否允许分割发送动作事件." 注释 = "  如果本属性值为真,则单个动作事件可能会被分割成多个事件后发送到不同的子组件"
+            注释 = "上(根据动作事件的初始按下位置),否则单个动作事件仅会被发送到同一个子组件上." 注释 = "  本属性值为真时用作支持类似以下操作:" 注释 = "    1. 独立地滚动两个不同的面板内容;"
+            注释 = "    2. 按钮双击;" 注释 = "    3. 在内容的不同片段处执行独立的手势操作." 注释 = "  本属性的默认值为真.">
+    参数 是否支持分割 <类型 = 逻辑型 注释 = "指定是否支持分割动作事件">
+    {
+        @ GetViewGroup ().setMotionEventSplittingEnabled (@<是否支持分割>);
+    }
+
+    方法 支持子组件监听 <公开 属性写 注释 = "设置是否支持监听加入或删除子组件">
+    参数 是否支持监听 <类型 = 逻辑型 注释 = "指定是否支持监听子组件的加入或删除">
+    {
+        // 更新对应的事件监听对象
+        @ @m<RUN_E> (
+        @     if (@<是否支持监听>) {
+        @        GetViewGroup ().setOnHierarchyChangeListener (new ViewGroup.OnHierarchyChangeListener () {
+        @                @Override public void onChildViewAdded (View parent, View child) {
+        @                    @<子组件被加入> (child);
+        @                }
+        @                @Override public void onChildViewRemoved (View parent, View child) {
+        @                    @<子组件被删除> (child);
+        @                } } );
+        @     } else {
+        @         GetViewGroup ().setOnHierarchyChangeListener (null);
+        @     } )
+    }
+
+    # 方法 ---
+
+    方法 取安卓窗口容器组件 <公开 类型 = 安卓窗口容器组件 注释 = "返回本组件所对应的安卓本地容器组件对象" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewGroup ()
+    }
+
+    方法 提到最前 <公开 注释 = "  将指定子组件移动到本父组件中子组件记录列表的尾部," 注释 = "在帧布局器中,实际上就是所有子组件的叠放层次的最上方.">
+    参数 欲提升的子组件 <类型 = 窗口组件 注释 = "提供欲提升到顶部的子窗口组件对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewGroup ().bringChildToFront (@<欲提升的子组件>.GetView ()))
+    }
+
+    方法 添加子组件 <公开 注释 = "将所指定的子组件添加进本容器组件内">
+    参数 欲添加组件 <类型 = 窗口组件 注释 = "提供欲添加的组件,注意不能为空对象.">
+    参数 位置组件 <类型 = 窗口组件 注释 = "提供本容器内的一个已有组件,新的组件将添加在它前面.如果为空对象,则添加在最后." @默认值 = 空对象>
+    {
+        @ final ViewGroup vg = GetViewGroup ();
+        @ final View viewAdd = @<欲添加组件>.GetView ();
+        @ final int nIndex = (@<位置组件> == null ? -1 : vg.indexOfChild (@<位置组件>.GetView ()));
+        @ @m<RUN_UI_ACTION> (
+        @     if (nIndex < 0)
+        @         vg.addView (viewAdd);
+        @     else
+        @         vg.addView (viewAdd, nIndex))
+    }
+
+    方法 添加指定尺寸子组件 <公开 注释 = "将所指定的子组件设置为指定尺寸大小后添加进本容器组件内.">
+    参数 欲添加组件 <类型 = 窗口组件 注释 = "提供欲添加的组件,注意不能为空对象." @常量参数 = 真>
+    参数 欲设置宽度值 <类型 = 整数 注释 = "  指定所欲设置的需求宽度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"窗口组件.填满父组件\"或\"窗口组件.等于内容尺寸\"常量值.">
+    参数 欲设置高度值 <类型 = 整数 注释 = "  指定所欲设置的需求高度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"窗口组件.填满父组件\"或\"窗口组件.等于内容尺寸\"常量值.">
+    {
+        @ final ViewGroup.LayoutParams lp = new ViewGroup.LayoutParams(@<欲设置宽度值>, @<欲设置高度值>);
+        @ @m<RUN_UI_ACTION> ( GetViewGroup ().addView(@<欲添加组件>.GetView(), lp) )
+    }
+
+    方法 删除子组件 <公开 注释 = "删除本容器组件中的指定子组件">
+    参数 欲删除组件 <类型 = 窗口组件 注释 = "提供欲删除的子组件,不能为空对象." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewGroup ().removeView (@<欲删除组件>.GetView ()))
+    }
+
+    方法 加入子布局 <公开 类型 = 组件布局类 注释 = "创建指定的组件布局,然后将其添加进本容器组件内." 返回值注释 = "  成功返回所创建的组件布局对象,读取该对象的\"布局内容\"属性即可获得所"
+            返回值注释 = "具体添加进去的窗口组件,失败返回空对象." @嵌入式方法 = "">
+    参数 欲添加组件布局 <类型 = 组件布局类 注释 = "提供欲添加的组件布局类" @需求类型 = 数据类型>
+    参数 支持挂接状态监听 <类型 = 逻辑型 注释 = "指定创建子布局时是否支持其对挂接到窗口的状态进行监听" @默认值 = 假>
+    参数 位置组件 <类型 = 窗口组件 注释 = "提供本容器内的一个已有组件,新的组件将添加在它前面.如果为空对象,则添加在最后." @默认值 = 空对象>
+    参数 用户对象1 <类型 = 对象类 注释 = "提供欲传送到\"组件布局类.通知_初始化\"通知的第1个用户对象" @默认值 = 空对象>
+    参数 用户对象2 <类型 = 对象类 注释 = "提供欲传送到\"组件布局类.通知_初始化\"通知的第2个用户对象" @默认值 = 空对象>
+    {
+        @ new @<欲添加组件布局> ().initAndAddIntoViewGroup (@sn<this>, @<支持挂接状态监听>, @<位置组件>, @<用户对象1>, @<用户对象2>, false)
+    }
+
+    方法 删除指定位置子组件 <公开 注释 = "删除本容器组件中所指定索引位置处的子组件">
+    参数 欲删除组件索引位置 <类型 = 整数 注释 = "提供欲删除子组件所处的索引位置" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewGroup ().removeViewAt (@<欲删除组件索引位置>))
+    }
+
+    方法 删除指定范围子组件 <公开 注释 = "删除本容器组件中所指定索引位置范围内的所有子组件">
+    参数 首子组件索引位置 <类型 = 整数 注释 = "提供欲删除首子组件所处的索引位置" @常量参数 = 真>
+    参数 欲删除子组件数目 <类型 = 整数 注释 = "提供欲删除子组件的数目" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewGroup ().removeViews (@<首子组件索引位置>, @<欲删除子组件数目>))
+    }
+
+    方法 删除所有子组件 <公开 注释 = "删除本容器组件中的所有子组件">
+    {
+        @ @m<RUN_UI_ACTION> (GetViewGroup ().removeAllViews ())
+    }
+
+    方法 取子组件数目 <公开 类型 = 整数 注释 = "返回本容器组件中的现有子组件数目" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewGroup ().getChildCount ()
+    }
+
+    方法 取子组件 <公开 类型 = 窗口组件 注释 = "返回本容器组件中指定索引位置处的子组件" 注释 = "如果所提供索引位置无效/超出范围,或者所指定位置处的子组件不为火山窗口组件,将返回空对象." @嵌入式方法 = "">
+    参数 子组件索引位置 <类型 = 整数 注释 = "提供所欲获取子组件在本容器组件内的索引位置">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@sn<this>.GetViewGroup ().getChildAt (@<子组件索引位置>))
+    }
+
+    方法 查找子组件位置 <公开 类型 = 整数 注释 = "查找并返回所指定子组件在本容器组件中的索引位置,如果不存在则返回-1." @嵌入式方法 = "">
+    参数 欲查找子组件 <类型 = 窗口组件 注释 = "提供所欲查找的子组件">
+    {
+        @ @sn<this>.GetViewGroup ().indexOfChild (@<欲查找子组件>.GetView ())
+    }
+
+    方法 取焦点子组件 <公开 类型 = 窗口组件 注释 = "返回本容器组件中具有焦点的子组件." 返回值注释 = "如果不存在或者该子组件不为火山窗口组件则返回空对象." @嵌入式方法 = "">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@sn<this>.GetViewGroup ().getFocusedChild ())
+    }
+
+    方法 本组件矩形到子组件 <公开 注释 = "将基于本组件空间中的指定矩形位置转换到基于所指定子组件空间" @嵌入式方法 = "">
+    参数 子组件 <类型 = 窗口组件 注释 = "提供欲将所指定矩形位置转换到的子组件">
+    参数 所欲转换矩形 <类型 = 矩形类 注释 = "提供所欲转换的矩形对象,本方法返回后,该对象中的内容将被修改.">
+    {
+        @ @sn<this>.GetViewGroup ().offsetRectIntoDescendantCoords (@<子组件>.GetView (), @<所欲转换矩形>)
+    }
+
+    方法 子组件矩形到本组件 <公开 注释 = "将基于所指定子组件空间中的指定矩形位置转换到基于本组件空间" @嵌入式方法 = "">
+    参数 子组件 <类型 = 窗口组件 注释 = "提供欲将所指定矩形位置转换到的子组件">
+    参数 所欲转换矩形 <类型 = 矩形类 注释 = "提供所欲转换的矩形对象,本方法返回后,该对象中的内容将被修改.">
+    {
+        @ @sn<this>.GetViewGroup ().offsetDescendantRectToMyCoords (@<子组件>.GetView (), @<所欲转换矩形>)
+    }
+}
+
+# 定义窗口组件继承类时所需要使用的宏 ---
+#
+# @begin
+#
+# // 用作定义不可实例化的窗口组件继承类时使用
+# @def_macro DEFINE_ABS_CONTROL(vol_class_name, local_class_name)  \
+#     @m<DEFINE_ABS_CONTROL2> (vol_class_name, local_class_name, local_class_name)
+#
+# // 用作定义可实例化的窗口组件继承类时使用
+# @def_macro DEFINE_CONTROL(vol_class_name, local_class_name)  \
+#     @m<DEFINE_CONTROL2> (vol_class_name, local_class_name, local_class_name)
+#
+# // 用作定义不可实例化的窗口组件继承类时使用
+# @def_macro DEFINE_ABS_CONTROL2(vol_class_name, get_method_name, local_class_name)  \
+#     @m<DEFINE_CONTROL_CLASS_HEADER> (vol_class_name, get_method_name, local_class_name)  \
+#     @m<DEFINE_NULL_NEW_INSTANCE_METHOD> (vol_class_name)
+#
+# // 用作定义可实例化的窗口组件继承类时使用
+# @def_macro DEFINE_CONTROL2(vol_class_name, get_method_name, local_class_name)  \
+#     @m<DEFINE_CONTROL_CLASS_HEADER> (vol_class_name, get_method_name, local_class_name)  \
+#     @m<DEFINE_NEW_INSTANCE_METHOD> (vol_class_name, local_class_name)
+#
+# // 内部使用 --
+#
+# @def_macro DEFINE_CONTROL_CLASS_HEADER(vol_class_name, get_method_name, local_class_name)  \
+#     public @dt<vol_class_name> (android.content.Context context, local_class_name view, Object objInitData) { super (context, view, objInitData); }  \
+#     public @dt<vol_class_name> (android.content.Context context, local_class_name view) { this (context, view, null); }  \
+#     public local_class_name Get##get_method_name () { return (local_class_name)GetView (); }
+#
+# // 新建窗口对象及其对应View的方法名称
+# @def_macro NEW_INSTANCE_METHOD_NAME  sNewInstance
+# // 新建窗口对象并挂接已有View的方法名称
+# @def_macro NEW_INSTANCE_AND_ATTACH_METHOD_NAME  sNewInstanceAndAttachView
+#
+# // 用作定义创建本窗口组件的方法
+# @def_macro DEFINE_NEW_INSTANCE_METHOD(vol_class_name, local_class_name)  \
+#     public static @dt<vol_class_name> @m<NEW_INSTANCE_METHOD_NAME> (android.content.Context context) {  \
+#         return @m<NEW_INSTANCE_AND_ATTACH_METHOD_NAME> (context, new local_class_name (context), null);  \
+#     }  \
+#     public static @dt<vol_class_name> @m<NEW_INSTANCE_METHOD_NAME> (android.content.Context context, Object objInitData) {  \
+#         return @m<NEW_INSTANCE_AND_ATTACH_METHOD_NAME> (context, new local_class_name (context), objInitData);  \
+#     }  \
+#     public static @dt<vol_class_name> @m<NEW_INSTANCE_AND_ATTACH_METHOD_NAME> (android.content.Context context, local_class_name viewAttach) {  \
+#         return @m<NEW_INSTANCE_AND_ATTACH_METHOD_NAME> (context, viewAttach, null);  \
+#     }  \
+#     public static @dt<vol_class_name> @m<NEW_INSTANCE_AND_ATTACH_METHOD_NAME> (android.content.Context context, local_class_name viewAttach, Object objInitData) {  \
+#         @dt<vol_class_name> objControl = new @dt<vol_class_name> (context, viewAttach, objInitData);  \
+#         objControl.@an<onInitControlContent> (context, objInitData);  \
+#         return objControl;  \
+#     }
+#
+# // 本方法用作不能实例化的窗口组件类使用
+# @def_macro DEFINE_NULL_NEW_INSTANCE_METHOD(vol_class_name)  \
+#     public static @dt<vol_class_name> @m<NEW_INSTANCE_METHOD_NAME> (android.content.Context context) {  \
+#         return null;  \
+#     }  \
+#     public static @dt<vol_class_name> @m<NEW_INSTANCE_METHOD_NAME> (android.content.Context context, Object objInitData) {  \
+#         return null;  \
+#     }
+#
+# @end
+#
+# ===
+
+类 组件属性动画播放器 <公开 注释 = "用作支持窗口组件的属性动画播放." 注释 = "本类对象只能通过读取\"窗口组件\"类的\"属性动画播放器\"属性获取." 注释 = "关于动画系列:"
+        注释 = "  调用本类中的各种动画设置方法并不会马上启动相关动画播放,而会等到下一次" 注释 = "系统空闲时才会自动启动. 在系统空闲处理所有需要自动启动播放的动画时,所有"
+        注释 = "同一组件当前已经被设置的动画将被认为处于同一动画系列." @文档 = "category = \"窗口组件.属性动画\"" @禁止创建对象 = 真>
+{
+
+    # 事件 ---
+
+    方法 动画系列播放开始 <公开 定义事件 类型 = 整数 注释 = "在当前动画系列被实际启动播放时,本事件被触发." 注释 = "有关\"动画系列\"的概念,请参见本类中的相关说明." 注释 = "注意:"
+            注释 = "  1. 在每次播放动画系列时,必须调用\"监听动画系列开始\"方法才能监听本事件;" 注释 = "  2. 每次调用\"监听动画系列开始\"方法只能监听当前动画系列的开始播放,下一个动画系列要想监听本事件必须再次调用;"
+            注释 = "  3. 如果\"启动周期\"属性值大于0,则仅当该周期时间等待完毕后正式启动播放时,才会触发本事件.">
+    参数 动画系列标记值 <类型 = 整数 注释 = "用作标记当前所播放的动画系列,由\"监听动画系列开始\"方法的\"动画系列标记值\"参数提供.">
+    参数 动画系列标记对象 <类型 = 对象类 注释 = "用作标记当前所播放的动画系列,由\"监听动画系列开始\"方法的\"动画系列标记对象\"参数提供.">
+
+    方法 动画系列播放结束 <公开 定义事件 类型 = 整数 注释 = "在当前动画系列被播放结束后,本事件被触发." 注释 = "有关\"动画系列\"的概念,请参见本类中的相关说明." 注释 = "注意:"
+            注释 = "  1. 在每次播放动画系列时,必须调用\"监听动画系列结束\"方法才能监听本事件;" 注释 = "  2. 每次调用\"监听动画系列结束\"方法只能监听当前动画系列的结束播放,下一个动画系列要想监听本事件必须再次调用;"
+            注释 = "  3. 仅当动画系列正常播放结束,才会触发本事件,调用\"中止播放\"方法停止动画播放不会触发.">
+    参数 动画系列标记值 <类型 = 整数 注释 = "用作标记当前所播放的动画系列,由\"监听动画系列结束\"方法的\"动画系列标记值\"参数提供.">
+    参数 动画系列标记对象 <类型 = 对象类 注释 = "用作标记当前所播放的动画系列,由\"监听动画系列结束\"方法的\"动画系列标记对象\"参数提供.">
+
+    # 属性 ---
+
+    方法 动画周期 <公开 属性读 类型 = 长整数 注释 = "返回当前所设置的动画周期时间,单位毫秒." @禁止流程检查 = 真>
+    {
+        @ return m_animator.getDuration ();
+    }
+
+    方法 动画周期 <公开 属性写 注释 = "设置动画周期时间">
+    参数 所欲设置的动画周期 <类型 = 长整数 注释 = "提供所欲设置的动画周期时间,必须大于等于0.单位毫秒.">
+    {
+        @ m_animator.setDuration (@<所欲设置的动画周期>);
+    }
+
+    方法 启动周期 <公开 属性读 类型 = 长整数 注释 = "返回当前所设置的动画启动周期时间,单位毫秒." @禁止流程检查 = 真>
+    {
+        @ return m_animator.getStartDelay ();
+    }
+
+    方法 启动周期 <公开 属性写 注释 = "设置动画启动周期时间">
+    参数 所欲设置的启动周期 <类型 = 长整数 注释 = "提供所欲设置的动画启动周期时间,必须大于等于0.单位毫秒.">
+    {
+        @ m_animator.setStartDelay (@<所欲设置的启动周期>);
+    }
+
+    # 方法 ---
+
+    方法 透明度 <公开 类型 = 组件属性动画播放器 注释 = "启动透明度(Alpha通道值)属性动画" 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标透明度 <类型 = 小数 注释 = "提供目标透明度值或者到目标透明度的偏移量(由下一参数决定)." 注释 = "透明度有效值从0到1,0表示全透明,1表示不透明.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) m_animator.alphaBy ((float)@<目标透明度>); else m_animator.alpha ((float)@<目标透明度>);
+        @ return this;
+    }
+
+    方法 旋转角度 <公开 类型 = 组件属性动画播放器 注释 = "启动以组件锚点为原点的旋转角度属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标旋转角度 <类型 = 小数 注释 = "提供目标旋转角度值或者到目标旋转角度的偏移量(由下一参数决定)." 注释 = "旋转角度的单位为度,旋转方向为顺时针.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) m_animator.rotationBy ((float)@<目标旋转角度>); else m_animator.rotation ((float)@<目标旋转角度>);
+        @ return this;
+    }
+
+    方法 水平旋转角度 <公开 类型 = 组件属性动画播放器 注释 = "启动以组件水平锚点轴为旋转轴的旋转角度属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标旋转角度 <类型 = 小数 注释 = "提供目标旋转角度值或者到目标旋转角度的偏移量(由下一参数决定)." 注释 = "旋转角度的单位为度,旋转方向为顺时针.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) m_animator.rotationXBy ((float)@<目标旋转角度>); else m_animator.rotationX ((float)@<目标旋转角度>);
+        @ return this;
+    }
+
+    方法 垂直旋转角度 <公开 类型 = 组件属性动画播放器 注释 = "启动以组件垂直锚点轴为旋转轴的旋转角度属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标旋转角度 <类型 = 小数 注释 = "提供目标旋转角度值或者到目标旋转角度的偏移量(由下一参数决定)." 注释 = "旋转角度的单位为度,旋转方向为顺时针.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) m_animator.rotationYBy ((float)@<目标旋转角度>); else m_animator.rotationY ((float)@<目标旋转角度>);
+        @ return this;
+    }
+
+    方法 水平缩放比 <公开 类型 = 组件属性动画播放器 注释 = "启动在组件水平锚点轴方向上的缩放属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标缩放比 <类型 = 小数 注释 = "提供目标缩放比例值或者到目标缩放比例的偏移量(由下一参数决定)." 注释 = "缩放比值为1表示组件缩放百分比例为100%.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) m_animator.scaleXBy ((float)(@<目标缩放比>)); else m_animator.scaleX ((float)(@<目标缩放比>));
+        @ return this;
+    }
+
+    方法 垂直缩放比 <公开 类型 = 组件属性动画播放器 注释 = "启动在组件垂直锚点轴方向上的缩放属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标缩放比 <类型 = 小数 注释 = "提供目标缩放比例值或者到目标缩放比例的偏移量(由下一参数决定)." 注释 = "缩放比值为1表示组件缩放百分比例为100%.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) m_animator.scaleYBy ((float)(@<目标缩放比>)); else m_animator.scaleY ((float)(@<目标缩放比>));
+        @ return this;
+    }
+
+    方法 水平偏移 <公开 类型 = 组件属性动画播放器 注释 = "启动在组件X轴方向上的偏移位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标偏移位置 <类型 = 小数 注释 = "提供目标X轴偏移位置或者到目标X轴偏移位置的偏移量(由下一参数决定)." 注释 = "\"水平偏移\"位置为组件的当前\"水平位置\"减去组件左侧属性值后的值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) m_animator.translationXBy ((float)@<目标偏移位置>); else m_animator.translationX ((float)@<目标偏移位置>);
+        @ return this;
+    }
+
+    方法 垂直偏移 <公开 类型 = 组件属性动画播放器 注释 = "启动在组件Y轴方向上的偏移位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标偏移位置 <类型 = 小数 注释 = "提供目标Y轴偏移位置或者到目标Y轴偏移位置的偏移量(由下一参数决定)." 注释 = "\"垂直偏移\"位置为组件的当前\"垂直位置\"减去组件顶边属性值后的值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) m_animator.translationYBy ((float)@<目标偏移位置>); else m_animator.translationY ((float)@<目标偏移位置>);
+        @ return this;
+    }
+
+    方法 水平位置 <公开 类型 = 组件属性动画播放器 注释 = "启动组件的水平坐标位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 X目标位置 <类型 = 小数 注释 = "提供目标X坐标位置或者到目标X坐标位置的偏移量(由下一参数决定)." 注释 = "\"水平位置\"等于组件当前\"左边\"属性值加上\"水平偏移\"属性值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) m_animator.xBy ((float)@<X目标位置>); else m_animator.x ((float)@<X目标位置>);
+        @ return this;
+    }
+
+    方法 垂直位置 <公开 类型 = 组件属性动画播放器 注释 = "启动组件的垂直坐标位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 Y目标位置 <类型 = 小数 注释 = "提供目标Y坐标位置或者到目标Y坐标位置的偏移量(由下一参数决定)." 注释 = "\"垂直位置\"等于组件当前\"顶边\"属性值加上\"垂直偏移\"属性值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) m_animator.yBy ((float)@<Y目标位置>); else m_animator.y ((float)@<Y目标位置>);
+        @ return this;
+    }
+
+    方法 中止播放 <公开 注释 = "中止当前动画的播放">
+    {
+        @ m_animator.cancel ();
+    }
+
+    方法 开启硬件加速 <公开 类型 = 组件属性动画播放器 注释 = "  在播放当前动画系列时启用硬件加速绘制模式." 注释 = "  注意: 调用本方法后在系统空闲时启动播放现有动画系列时会自动启用关联组件的硬件加速绘制模式,"
+            注释 = "但是一旦当前动画系列全部播放完毕,关联组件的硬件加速绘制模式将自动恢复到以前的值." 注释 = "  有关\"动画系列\"的概念,请参见本类中的相关说明." 返回值注释 = "返回本对象自身,用作支持连续调用设置."
+            @禁止流程检查 = 真>
+    {
+        @ m_animator.withLayer ();
+        @ return this;
+    }
+
+    方法 监听动画系列开始 <公开 类型 = 组件属性动画播放器 注释 = "  监听当前动画系列的播放启动事件.调用本方法后,当前动画系列实际开始播放时将发送\"动画系" 注释 = "列播放开始\"事件."
+            注释 = "  注意: 每次调用本方法只能监听当前动画系列的开始播放,下一个动画系列要想监听该事件必须" 注释 = "再次调用." 注释 = "  有关\"动画系列\"的概念,请参见本类中的相关说明."
+            返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 动画系列标记值 <类型 = 整数 注释 = "用作标记当前所播放的动画系列,该参数值将提交到\"动画系列播放开始\"事件的\"动画系列标记值\"参数上." @常量参数 = 真 @默认值 = 0>
+    参数 动画系列标记对象 <类型 = 对象类 注释 = "用作标记当前所播放的动画系列,该参数值将提交到\"动画系列播放开始\"事件的\"动画系列标记对象\"参数上." @常量参数 = 真 @默认值 = 空对象>
+    {
+        @ m_animator.withStartAction (new Runnable () {
+        @     @Override public void run () {
+        @         @<动画系列播放开始> (@<动画系列标记值>, @<动画系列标记对象>);
+        @     } } );
+        @ return this;
+    }
+
+    方法 监听动画系列结束 <公开 类型 = 组件属性动画播放器 注释 = "  监听当前动画系列的播放结束事件.调用本方法后,当前动画系列正常播放结束(即调用\"中止播放\"方" 注释 = "法停止播放除外)后将发送\"动画系列播放结束\"事件."
+            注释 = "  注意: 每次调用本方法只能监听当前动画系列的结束播放,下一个动画系列要想监听该事件必须" 注释 = "再次调用." 注释 = "  有关\"动画系列\"的概念,请参见本类中的相关说明."
+            返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 动画系列标记值 <类型 = 整数 注释 = "用作标记当前所播放的动画系列,该参数值将提交到\"动画系列播放结束\"事件的\"动画系列标记值\"参数上." @常量参数 = 真 @默认值 = 0>
+    参数 动画系列标记对象 <类型 = 对象类 注释 = "用作标记当前所播放的动画系列,该参数值将提交到\"动画系列播放结束\"事件的\"动画系列标记对象\"参数上." @常量参数 = 真 @默认值 = 空对象>
+    {
+        @ m_animator.withEndAction (new Runnable () {
+        @     @Override public void run () {
+        @         @<动画系列播放结束> (@<动画系列标记值>, @<动画系列标记对象>);
+        @     } } );
+        @ return this;
+    }
+
+    # 相关本地代码 ---
+    #
+    # @ android.view.ViewPropertyAnimator m_animator;
+    #
+    # @ public @sn<current_class> (android.view.ViewPropertyAnimator animator) {
+    # @     m_animator = animator;
+    # @ }
+}
+
+类 组件属性动画兼容类 <公开 注释 = "  本类为一个工具类,可以理解为\"组件属性动画播放器\"的升级版." 注释 = "  与\"组件属性动画播放器\"不同的是,本类通过方法\"启动\"开始动画."
+        注释 = "并且由事件\"动画开始\",\"动画被取消\",\"动画结束\"通知用户当前动画" 注释 = "状态." 注释 = "" 折叠 编辑时信息 = "1ADDC3, 0, 0, 0"
+        @文档 = "category = \"窗口组件.属性动画\"" @禁止创建对象 = 真
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar" @强制依赖 = "高级兼容系列基础类"
+        @java.导入.安卓X忽略 = "android.support.v4.view.ViewCompat\nandroid.support.v4.view.ViewPropertyAnimatorListener\nandroid.support.v4.view.ViewPropertyAnimatorCompat"
+        @java.导入.安卓X = "androidx.core.view.ViewCompat\nandroidx.core.view.ViewPropertyAnimatorListener\nandroidx.core.view.ViewPropertyAnimatorCompat"
+        @安卓.编译时系统需求 = 28>
+{
+
+    # 动画事件------
+
+    方法 动画开始 <公开 定义事件 类型 = 整数 注释 = "当动画开始时,将触发本事件.">
+    参数 当前动画组件 <类型 = 窗口组件 注释 = "当前播放动画的窗口组件">
+
+    方法 动画被取消 <公开 定义事件 类型 = 整数 注释 = "当动画被取消播放后,将触发本事件.">
+    参数 当前动画组件 <类型 = 窗口组件 注释 = "当前播放动画的窗口组件">
+
+    方法 动画结束 <公开 定义事件 类型 = 整数 注释 = "当动画播放结束时,将触发本事件.">
+    参数 当前动画组件 <类型 = 窗口组件 注释 = "当前播放动画的窗口组件">
+
+    # 普通方法------
+
+    方法 创建自组件 <公开 静态 类型 = 组件属性动画兼容类 注释 = "通过指定组件,创建一个属性动画示例." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 所指定窗口组件 <类型 = 窗口组件 注释 = "所欲创建动画示例的窗口组件.">
+    {
+        @ final @dt<组件属性动画兼容类> result = new @dt<组件属性动画兼容类> ();
+        @ result.mViewPropertyAnim = ViewCompat.animate (@<所指定窗口组件>.GetView ());
+        // 挂接事件.
+        @ result.mViewPropertyAnim.setListener(new ViewPropertyAnimatorListener() {
+        @     @Override
+        @     public void onAnimationStart(android.view.View view) {
+        @         result.@<动画开始> (@dt<窗口组件>.sSafeGetVolView (view));
+        @     }
+        @     @Override
+        @     public void onAnimationEnd(android.view.View view) {
+        @         result.@<动画结束> (@dt<窗口组件>.sSafeGetVolView (view));
+        @     }
+        @     @Override
+        @     public void onAnimationCancel(android.view.View view) {
+        @         result.@<动画被取消> (@dt<窗口组件>.sSafeGetVolView (view));
+        @     }
+        @ });
+        @ return result;
+    }
+
+    方法 置透明度 <公开 类型 = 组件属性动画兼容类 注释 = "启动透明度(Alpha通道值)属性动画" 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 所欲设置透明度 <类型 = 小数 注释 = "提供目标透明度值或者到目标透明度的偏移量(由下一参数决定)." 注释 = "透明度有效值从0到1,0表示全透明,1表示不透明.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.alphaBy ((float)@<所欲设置透明度>); else mViewPropertyAnim.alpha ((float)@<所欲设置透明度>);
+        @ return this;
+    }
+
+    方法 置旋转角度 <公开 类型 = 组件属性动画兼容类 注释 = "启动以组件锚点为原点的旋转角度属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 所欲设置旋转角度 <类型 = 小数 注释 = "提供目标旋转角度值或者到目标旋转角度的偏移量(由下一参数决定)." 注释 = "旋转角度的单位为度,旋转方向为顺时针.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.rotationBy ((float)@<所欲设置旋转角度>); else mViewPropertyAnim.rotation ((float)@<所欲设置旋转角度>);
+        @ return this;
+    }
+
+    方法 置水平旋转角度 <公开 类型 = 组件属性动画兼容类 注释 = "启动以组件水平锚点轴为旋转轴的旋转角度属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 所欲设置旋转角度 <类型 = 小数 注释 = "提供目标旋转角度值或者到目标旋转角度的偏移量(由下一参数决定)." 注释 = "旋转角度的单位为度,旋转方向为顺时针.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.rotationXBy ((float)@<所欲设置旋转角度>); else mViewPropertyAnim.rotationX ((float)@<所欲设置旋转角度>);
+        @ return this;
+    }
+
+    方法 置垂直旋转角度 <公开 类型 = 组件属性动画兼容类 注释 = "启动以组件垂直锚点轴为旋转轴的旋转角度属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 所欲设置旋转角度 <类型 = 小数 注释 = "提供目标旋转角度值或者到目标旋转角度的偏移量(由下一参数决定)." 注释 = "旋转角度的单位为度,旋转方向为顺时针.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.rotationYBy ((float)@<所欲设置旋转角度>); else mViewPropertyAnim.rotationY ((float)@<所欲设置旋转角度>);
+        @ return this;
+    }
+
+    方法 置水平缩放 <公开 类型 = 组件属性动画兼容类 注释 = "启动在组件水平锚点轴方向上的缩放属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 所欲设置缩放比 <类型 = 小数 注释 = "提供目标缩放比例值或者到目标缩放比例的偏移量(由下一参数决定)." 注释 = "缩放比值为1表示组件缩放百分比例为100%.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.scaleXBy ((float)@<所欲设置缩放比>); else mViewPropertyAnim.scaleX ((float)@<所欲设置缩放比>);
+        @ return this;
+    }
+
+    方法 置垂直缩放 <公开 类型 = 组件属性动画兼容类 注释 = "启动在组件垂直锚点轴方向上的缩放属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 所欲设置缩放比 <类型 = 小数 注释 = "提供目标缩放比例值或者到目标缩放比例的偏移量(由下一参数决定)." 注释 = "缩放比值为1表示组件缩放百分比例为100%.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.scaleYBy ((float)@<所欲设置缩放比>); else mViewPropertyAnim.scaleY ((float)@<所欲设置缩放比>);
+        @ return this;
+    }
+
+    方法 置动画时长 <公开 类型 = 组件属性动画兼容类 注释 = "设置动画周期时长" 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 所欲设置旋转角度 <类型 = 长整数 注释 = "提供所欲设置的动画周期时间,必须大于等于0.单位毫秒.">
+    {
+        @ mViewPropertyAnim.setDuration (@<所欲设置旋转角度>);
+        @ return this;
+    }
+
+    方法 取动画时长 <公开 类型 = 长整数 注释 = "返回当前所设置的动画周期时长,单位毫秒." @嵌入式方法 = "">
+    {
+        @ @sn<this>.mViewPropertyAnim.getDuration ()
+    }
+
+    方法 置动画插值器 <公开 类型 = 组件属性动画兼容类 注释 = "设置动画插值器,插值器将帮助动画展示更好的效果." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 所欲设置插值器 <类型 = 插值器基础类 注释 = "所欲设置插值器.">
+    {
+        @ mViewPropertyAnim.setInterpolator (@<所欲设置插值器>);
+        @ return this;
+    }
+
+    方法 取动画插值器 <公开 类型 = 插值器基础类 注释 = "取得动画插值器,如果您未设置过插值器,本方法将返回空对象." @嵌入式方法 = "">
+    {
+        @ @sn<this>.mViewPropertyAnim.getInterpolator ()
+    }
+
+    方法 置启动周期 <公开 类型 = 组件属性动画兼容类 注释 = "设置动画启动周期时长" 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 所欲设置的启动周期 <类型 = 长整数 注释 = "提供所欲设置的动画启动周期时间,必须大于等于0.单位毫秒.">
+    {
+        @ mViewPropertyAnim.setStartDelay (@<所欲设置的启动周期>);
+        @ return this;
+    }
+
+    方法 取启动周期 <公开 类型 = 长整数 注释 = "设置动画启动周期时间" @嵌入式方法 = "">
+    {
+        @ @sn<this>.mViewPropertyAnim.getStartDelay ()
+    }
+
+    方法 置水平偏移 <公开 类型 = 组件属性动画兼容类 注释 = "启动在组件X轴方向上的偏移位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标偏移位置 <类型 = 小数 注释 = "提供目标X轴偏移位置或者到目标X轴偏移位置的偏移量(由下一参数决定)." 注释 = "\"水平偏移\"位置为组件的当前\"水平位置\"减去组件左侧属性值后的值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.translationXBy ((float)@<目标偏移位置>); else mViewPropertyAnim.translationX ((float)@<目标偏移位置>);
+        @ return this;
+    }
+
+    方法 置垂直偏移 <公开 类型 = 组件属性动画兼容类 注释 = "启动在组件Y轴方向上的偏移位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标偏移位置 <类型 = 小数 注释 = "提供目标Y轴偏移位置或者到目标Y轴偏移位置的偏移量(由下一参数决定)." 注释 = "\"垂直偏移\"位置为组件的当前\"垂直位置\"减去组件顶边属性值后的值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.translationYBy ((float)@<目标偏移位置>); else mViewPropertyAnim.translationY ((float)@<目标偏移位置>);
+        @ return this;
+    }
+
+    方法 置Z轴偏移 <公开 类型 = 组件属性动画兼容类 注释 = "启动在组件Z轴方向上的偏移位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 目标偏移位置 <类型 = 小数 注释 = "提供目标Z轴偏移位置或者到目标Z轴偏移位置的偏移量(由下一参数决定)." 注释 = "\"Z轴偏移\"位置为组件的当前\"Z轴偏移\"减去组件顶边属性值后的值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.translationZBy ((float)@<目标偏移位置>); else mViewPropertyAnim.translationZ ((float)@<目标偏移位置>);
+        @ return this;
+    }
+
+    方法 置水平位置 <公开 类型 = 组件属性动画兼容类 注释 = "启动组件的水平坐标位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 X目标位置 <类型 = 小数 注释 = "提供目标X坐标位置或者到目标X坐标位置的偏移量(由下一参数决定)." 注释 = "\"水平位置\"等于组件当前\"左边\"属性值加上\"水平偏移\"属性值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.xBy ((float)@<X目标位置>); else mViewPropertyAnim.x ((float)@<X目标位置>);
+        @ return this;
+    }
+
+    方法 置垂直位置 <公开 类型 = 组件属性动画兼容类 注释 = "启动组件的垂直坐标位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 Y目标位置 <类型 = 小数 注释 = "提供目标Y坐标位置或者到目标Y坐标位置的偏移量(由下一参数决定)." 注释 = "\"垂直位置\"等于组件当前\"顶边\"属性值加上\"垂直偏移\"属性值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.yBy ((float)@<Y目标位置>); else mViewPropertyAnim.y ((float)@<Y目标位置>);
+        @ return this;
+    }
+
+    方法 置Z轴位置 <公开 类型 = 组件属性动画兼容类 注释 = "启动组件的Z轴坐标位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 Z目标位置 <类型 = 小数 注释 = "提供目标Z坐标位置或者到目标Z坐标位置的偏移量(由下一参数决定)." 注释 = "\"Z轴位置\"等于组件当前\"顶边\"属性值加上\"Z轴位置\"属性值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.zBy ((float)@<Z目标位置>); else mViewPropertyAnim.z ((float)@<Z目标位置>);
+        @ return this;
+    }
+
+    方法 启动 <公开 注释 = "开始启动动画." @嵌入式方法 = "">
+    {
+        @ @sn<this>.mViewPropertyAnim.start ()
+    }
+
+    方法 取消 <公开 注释 = "取消正在播放的动画." @嵌入式方法 = "">
+    {
+        @ @sn<this>.mViewPropertyAnim.cancel ()
+    }
+
+    # @ public ViewPropertyAnimatorCompat mViewPropertyAnim;
+    #
+    # @ public @sn<current_class> (ViewPropertyAnimatorCompat  m) {
+    # @    mViewPropertyAnim = m;
+    # @ }
+}
+
+类 组件属性动画兼容类X <公开 注释 = "  本类为一个安卓X版本的\"组件属性动画兼容类\"." 注释 = "  与\"组件属性动画播放器\"不同的是,本类通过方法\"启动\"开始动画."
+        注释 = "并且由事件\"动画开始\",\"动画被取消\",\"动画结束\"通知用户当前动画" 注释 = "状态." 折叠 编辑时信息 = "1ADFE5, 0, 0, 0" @文档 = "category = \"窗口组件.属性动画\""
+        @禁止创建对象 = 真 @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar"
+        @强制依赖 = "高级兼容系列基础类"
+        @java.导入.安卓X忽略 = "android.support.v4.view.ViewCompat\nandroid.support.v4.view.ViewPropertyAnimatorListener\nandroid.support.v4.view.ViewPropertyAnimatorCompat"
+        @java.导入.安卓X = "androidx.core.view.ViewCompat\nandroidx.core.view.ViewPropertyAnimatorListener\nandroidx.core.view.ViewPropertyAnimatorCompat"
+        @安卓.编译时系统需求 = 28>
+{
+    方法 动画开始 <公开 定义事件 类型 = 整数 注释 = "当动画开始时,将触发本事件." 折叠>
+    参数 当前动画组件 <类型 = 窗口组件 注释 = "当前播放动画的窗口组件">
+
+    方法 动画被取消 <公开 定义事件 类型 = 整数 注释 = "当动画被取消播放后,将触发本事件." 折叠>
+    参数 当前动画组件 <类型 = 窗口组件 注释 = "当前播放动画的窗口组件">
+
+    方法 动画结束 <公开 定义事件 类型 = 整数 注释 = "当动画播放结束时,将触发本事件." 折叠>
+    参数 当前动画组件 <类型 = 窗口组件 注释 = "当前播放动画的窗口组件">
+
+    方法 创建自组件 <公开 静态 类型 = 组件属性动画兼容类X 注释 = "通过指定组件,创建一个属性动画示例." 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 所指定窗口组件 <类型 = 窗口组件 注释 = "所欲创建动画示例的窗口组件.">
+    {
+        @ final @dt<组件属性动画兼容类X> result = new @dt<组件属性动画兼容类X> ();
+        @ result.mViewPropertyAnim = ViewCompat.animate (@<所指定窗口组件>.GetView ());
+        @ result.mViewPropertyAnim.setListener(new ViewPropertyAnimatorListener() {
+        @     @Override
+        @     public void onAnimationStart(android.view.View view) {
+        @         result.@<动画开始> (@dt<窗口组件>.sSafeGetVolView (view));
+        @     }
+        @     @Override
+        @     public void onAnimationEnd(android.view.View view) {
+        @         result.@<动画结束> (@dt<窗口组件>.sSafeGetVolView (view));
+        @     }
+        @     @Override
+        @     public void onAnimationCancel(android.view.View view) {
+        @         result.@<动画被取消> (@dt<窗口组件>.sSafeGetVolView (view));
+        @     }
+        @ });
+        @ return result;
+    }
+
+    方法 置透明度 <公开 类型 = 组件属性动画兼容类X 注释 = "启动透明度(Alpha通道值)属性动画" 返回值注释 = "返回本对象自身,用作支持连续调用设置." @禁止流程检查 = 真>
+    参数 所欲设置透明度 <类型 = 小数 注释 = "提供目标透明度值或者到目标透明度的偏移量(由下一参数决定)." 注释 = "透明度有效值从0到1,0表示全透明,1表示不透明.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.alphaBy ((float)@<所欲设置透明度>); else mViewPropertyAnim.alpha ((float)@<所欲设置透明度>);
+        @ return this;
+    }
+
+    方法 置旋转角度 <公开 类型 = 组件属性动画兼容类X 注释 = "启动以组件锚点为原点的旋转角度属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 所欲设置旋转角度 <类型 = 小数 注释 = "提供目标旋转角度值或者到目标旋转角度的偏移量(由下一参数决定)." 注释 = "旋转角度的单位为度,旋转方向为顺时针.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.rotationBy ((float)@<所欲设置旋转角度>); else mViewPropertyAnim.rotation ((float)@<所欲设置旋转角度>);
+        @ return this;
+    }
+
+    方法 置水平旋转角度 <公开 类型 = 组件属性动画兼容类X 注释 = "启动以组件水平锚点轴为旋转轴的旋转角度属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 所欲设置旋转角度 <类型 = 小数 注释 = "提供目标旋转角度值或者到目标旋转角度的偏移量(由下一参数决定)." 注释 = "旋转角度的单位为度,旋转方向为顺时针.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.rotationXBy ((float)@<所欲设置旋转角度>); else mViewPropertyAnim.rotationX ((float)@<所欲设置旋转角度>);
+        @ return this;
+    }
+
+    方法 置垂直旋转角度 <公开 类型 = 组件属性动画兼容类X 注释 = "启动以组件垂直锚点轴为旋转轴的旋转角度属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 所欲设置旋转角度 <类型 = 小数 注释 = "提供目标旋转角度值或者到目标旋转角度的偏移量(由下一参数决定)." 注释 = "旋转角度的单位为度,旋转方向为顺时针.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.rotationYBy ((float)@<所欲设置旋转角度>); else mViewPropertyAnim.rotationY ((float)@<所欲设置旋转角度>);
+        @ return this;
+    }
+
+    方法 置水平缩放 <公开 类型 = 组件属性动画兼容类X 注释 = "启动在组件水平锚点轴方向上的缩放属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 所欲设置缩放比 <类型 = 小数 注释 = "提供目标缩放比例值或者到目标缩放比例的偏移量(由下一参数决定)." 注释 = "缩放比值为1表示组件缩放百分比例为100%.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.scaleXBy ((float)@<所欲设置缩放比>); else mViewPropertyAnim.scaleX ((float)@<所欲设置缩放比>);
+        @ return this;
+    }
+
+    方法 置垂直缩放 <公开 类型 = 组件属性动画兼容类X 注释 = "启动在组件垂直锚点轴方向上的缩放属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 所欲设置缩放比 <类型 = 小数 注释 = "提供目标缩放比例值或者到目标缩放比例的偏移量(由下一参数决定)." 注释 = "缩放比值为1表示组件缩放百分比例为100%.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量> == true) mViewPropertyAnim.scaleYBy ((float)@<所欲设置缩放比>); else mViewPropertyAnim.scaleY ((float)@<所欲设置缩放比>);
+        @ return this;
+    }
+
+    方法 置动画时长 <公开 类型 = 组件属性动画兼容类X 注释 = "设置动画周期时长" 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 所欲设置旋转角度 <类型 = 长整数 注释 = "提供所欲设置的动画周期时间,必须大于等于0.单位毫秒.">
+    {
+        @ mViewPropertyAnim.setDuration (@<所欲设置旋转角度>);
+        @ return this;
+    }
+
+    方法 取动画时长 <公开 类型 = 长整数 注释 = "返回当前所设置的动画周期时长,单位毫秒." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.mViewPropertyAnim.getDuration ()
+    }
+
+    方法 置动画插值器 <公开 类型 = 组件属性动画兼容类X 注释 = "设置动画插值器,插值器将帮助动画展示更好的效果." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 所欲设置插值器 <类型 = 插值器基础类 注释 = "所欲设置插值器.">
+    {
+        @ mViewPropertyAnim.setInterpolator (@<所欲设置插值器>);
+        @ return this;
+    }
+
+    方法 取动画插值器 <公开 类型 = 插值器基础类 注释 = "取得动画插值器,如果您未设置过插值器,本方法将返回空对象." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.mViewPropertyAnim.getInterpolator ()
+    }
+
+    方法 置启动周期 <公开 类型 = 组件属性动画兼容类X 注释 = "设置动画启动周期时长" 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 所欲设置的启动周期 <类型 = 长整数 注释 = "提供所欲设置的动画启动周期时间,必须大于等于0.单位毫秒.">
+    {
+        @ mViewPropertyAnim.setStartDelay (@<所欲设置的启动周期>);
+        @ return this;
+    }
+
+    方法 取启动周期 <公开 类型 = 长整数 注释 = "设置动画启动周期时间" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.mViewPropertyAnim.getStartDelay ()
+    }
+
+    方法 置水平偏移 <公开 类型 = 组件属性动画兼容类X 注释 = "启动在组件X轴方向上的偏移位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 目标偏移位置 <类型 = 小数 注释 = "提供目标X轴偏移位置或者到目标X轴偏移位置的偏移量(由下一参数决定)." 注释 = "\"水平偏移\"位置为组件的当前\"水平位置\"减去组件左侧属性值后的值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.translationXBy ((float)@<目标偏移位置>); else mViewPropertyAnim.translationX ((float)@<目标偏移位置>);
+        @ return this;
+    }
+
+    方法 置垂直偏移 <公开 类型 = 组件属性动画兼容类X 注释 = "启动在组件Y轴方向上的偏移位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 目标偏移位置 <类型 = 小数 注释 = "提供目标Y轴偏移位置或者到目标Y轴偏移位置的偏移量(由下一参数决定)." 注释 = "\"垂直偏移\"位置为组件的当前\"垂直位置\"减去组件顶边属性值后的值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.translationYBy ((float)@<目标偏移位置>); else mViewPropertyAnim.translationY ((float)@<目标偏移位置>);
+        @ return this;
+    }
+
+    方法 置Z轴偏移 <公开 类型 = 组件属性动画兼容类X 注释 = "启动在组件Z轴方向上的偏移位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 目标偏移位置 <类型 = 小数 注释 = "提供目标Z轴偏移位置或者到目标Z轴偏移位置的偏移量(由下一参数决定)." 注释 = "\"Z轴偏移\"位置为组件的当前\"Z轴偏移\"减去组件顶边属性值后的值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.translationZBy ((float)@<目标偏移位置>); else mViewPropertyAnim.translationZ ((float)@<目标偏移位置>);
+        @ return this;
+    }
+
+    方法 置水平位置 <公开 类型 = 组件属性动画兼容类X 注释 = "启动组件的水平坐标位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 X目标位置 <类型 = 小数 注释 = "提供目标X坐标位置或者到目标X坐标位置的偏移量(由下一参数决定)." 注释 = "\"水平位置\"等于组件当前\"左边\"属性值加上\"水平偏移\"属性值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.xBy ((float)@<X目标位置>); else mViewPropertyAnim.x ((float)@<X目标位置>);
+        @ return this;
+    }
+
+    方法 置垂直位置 <公开 类型 = 组件属性动画兼容类X 注释 = "启动组件的垂直坐标位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 Y目标位置 <类型 = 小数 注释 = "提供目标Y坐标位置或者到目标Y坐标位置的偏移量(由下一参数决定)." 注释 = "\"垂直位置\"等于组件当前\"顶边\"属性值加上\"垂直偏移\"属性值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.yBy ((float)@<Y目标位置>); else mViewPropertyAnim.y ((float)@<Y目标位置>);
+        @ return this;
+    }
+
+    方法 置Z轴位置 <公开 类型 = 组件属性动画兼容类X 注释 = "启动组件的Z轴坐标位置属性动画." 返回值注释 = "返回本对象自身,用作支持连续调用设置." 折叠 @禁止流程检查 = 真>
+    参数 Z目标位置 <类型 = 小数 注释 = "提供目标Z坐标位置或者到目标Z坐标位置的偏移量(由下一参数决定)." 注释 = "\"Z轴位置\"等于组件当前\"顶边\"属性值加上\"Z轴位置\"属性值.">
+    参数 是否为偏移量 <类型 = 逻辑型 注释 = "  指定前一参数值是目标值还是偏移量.当为目标值时,前一参数指定直接的属性目标值;" 注释 = "当为偏移量时,前一参数值加上组件的该属性当前值为属性目标值." @默认值 = 假>
+    {
+        @ if (@<是否为偏移量>) mViewPropertyAnim.zBy ((float)@<Z目标位置>); else mViewPropertyAnim.z ((float)@<Z目标位置>);
+        @ return this;
+    }
+
+    方法 启动 <公开 注释 = "开始启动动画." @嵌入式方法 = "">
+    {
+        @ @sn<this>.mViewPropertyAnim.start ()
+    }
+
+    方法 取消 <公开 注释 = "取消正在播放的动画." @嵌入式方法 = "">
+    {
+        @ @sn<this>.mViewPropertyAnim.cancel ()
+    }
+
+    # @ public ViewPropertyAnimatorCompat mViewPropertyAnim;
+    # @ public @sn<current_class> (ViewPropertyAnimatorCompat  m) {
+    # @    mViewPropertyAnim = m;
+    # @ }
+}
+
+# ===
+
+类 窗口容器组件集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的集合类型数据" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口容器组件,窗口容器组件枚举器类">
+
+类 窗口容器组件数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的数据集类型" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口容器组件,窗口容器组件集合类">
+
+类 窗口容器组件数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的数组列表类型数据" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口容器组件, 窗口容器组件列表类">
+
+类 窗口容器组件枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的枚举器对象" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口容器组件">
+
+类 窗口容器组件列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的列表类型数据" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口容器组件, 窗口容器组件集合类, 窗口容器组件列表枚举器类">
+
+类 窗口容器组件列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供窗口组件的列表枚举器对象" @文档 = "category = \"窗口组件.基础类.辅助类\""
+        @模板实现类 = "窗口容器组件, 窗口容器组件枚举器类">
+
+# ===
+
+类 插值器基础类 <公开 注释 = "本类为插值器基础类,用户不得使用本类." @文档 = "category = \"窗口组件.插值器\"" @别名 = "android.view.animation.Interpolator"
+        @禁止创建对象 = 真>
+{
+
+    # // android.view.animation.BaseInterpolator Added in API level 22.
+}
+
+类 加速减速插值器 <公开 基础类 = 插值器基础类 注释 = "由慢到快再到慢加速减速效果." @文档 = "category = \"窗口组件.插值器\""
+        @别名 = "android.view.animation.AccelerateDecelerateInterpolator">
+
+类 加速插值器 <公开 基础类 = 插值器基础类 注释 = "由慢到快的加速效果." @文档 = "category = \"窗口组件.插值器\""
+        @别名 = "android.view.animation.AccelerateInterpolator" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 加速插值器 注释 = "通过指定加速系数创建一个加速插值器对象." @嵌入式方法 = "">
+    参数 所欲设置系数 <类型 = 小数 注释 = "所欲设置加速系数,本值越大,加速越快.">
+    {
+        @ new android.view.animation.AccelerateInterpolator ((float)@<所欲设置系数>)
+    }
+}
+
+类 减速插值器 <公开 基础类 = 插值器基础类 注释 = "从起点向目标加速行驶,动画过程中慢慢减速." 折叠 @文档 = "category = \"窗口组件.插值器\""
+        @别名 = "android.view.animation.DecelerateInterpolator" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 减速插值器 注释 = "通过指定参数,创建插值器对象." @嵌入式方法 = "">
+    参数 所欲设置系数 <类型 = 小数 注释 = "所欲设置减速系数,本值越大,速度越慢.">
+    {
+        @ new android.view.animation.DecelerateInterpolator ((float)@<所欲设置系数>)
+    }
+}
+
+类 皮筋插值器 <公开 基础类 = 插值器基础类 注释 = "开始时向后缩一点,然后快速向目标前进,超过目标值之后,回弹到目标值." @文档 = "category = \"窗口组件.插值器\""
+        @别名 = "android.view.animation.AnticipateOvershootInterpolator" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 皮筋插值器 注释 = "通过指定参数,创建插值器对象." @嵌入式方法 = "">
+    参数 所欲设置张力系数 <类型 = 小数 注释 = "所欲设置张力系数,此值越大,启动时回弹越大.">
+    参数 所欲设置张力倍数 <类型 = 小数 注释 = "所欲设置张力倍数,此值越大,超出目标位置越大.">
+    {
+        @ new android.view.animation.AnticipateOvershootInterpolator ((float)@<所欲设置张力系数>, (float)@<所欲设置张力倍数>)
+    }
+}
+
+类 弹性插值器 <公开 基础类 = 插值器基础类 注释 = "从起点向目标加速行驶,达到目标值之后,进行由大到小幅度回弹." @文档 = "category = \"窗口组件.插值器\""
+        @别名 = "android.view.animation.BounceInterpolator">
+
+类 线性插值器 <公开 基础类 = 插值器基础类 注释 = "本类为匀速线性插值器." @文档 = "category = \"窗口组件.插值器\""
+        @别名 = "android.view.animation.LinearInterpolator">
+
+类 周期插值器 <公开 基础类 = 插值器基础类 注释 = "按照正弦曲线进行插值,实现周期性动画." @文档 = "category = \"窗口组件.插值器\""
+        @别名 = "android.view.animation.CycleInterpolator" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 周期插值器 注释 = "通过指定参数,创建插值器对象." @嵌入式方法 = "">
+    参数 周期数 <类型 = 小数 注释 = "周期数,即一个周期的长度">
+    {
+        @ new android.view.animation.CycleInterpolator ((float)@<周期数>)
+    }
+}
+
+类 移动插值器 <公开 基础类 = 插值器动画 注释 = "用于移动效果的插值器动画" @文档 = "category = \"窗口组件.插值器\""
+        @java.导入 = "android.view.animation.TranslateAnimation">
+{
+
+    # @begin
+    # public TranslateAnimation mTranslateAnimation;
+    # @sn<current_class> (TranslateAnimation translateAnimation) { 
+    #   super (translateAnimation); 
+    #   mTranslateAnimation=translateAnimation;
+    # }
+    # @end
+
+    方法 创建 <公开 静态 类型 = 移动插值器 @禁止流程检查 = 真>
+    参数 开始横坐标 <类型 = 小数 注释 = "要在动画开始时应用的X坐标的更改" @默认值 = 0>
+    参数 结束横坐标 <类型 = 小数 注释 = "要在动画结束时应用的X坐标的更改" @默认值 = 0>
+    参数 开始纵坐标 <类型 = 小数 注释 = "要在动画开始时应用的Y坐标的更改" @默认值 = 0>
+    参数 结束纵坐标 <类型 = 小数 注释 = "更改Y坐标以应用于动画结尾" @默认值 = 0>
+    {
+        @ return new @dt<移动插值器>(new TranslateAnimation((float)@<开始横坐标>,(float)@<结束横坐标>,(float)@<开始纵坐标>,(float)@<结束纵坐标>));
+    }
+
+    方法 创建2 <公开 静态 类型 = 移动插值器 @禁止流程检查 = 真>
+    参数 开始横向类型 <类型 = 插值器动画类型 @默认值 = 插值器动画类型.相对自身>
+    参数 开始横坐标 <类型 = 小数 注释 = "要在动画开始时应用的X坐标的更改" @默认值 = 0>
+    参数 结束横向类型 <类型 = 插值器动画类型 @默认值 = 插值器动画类型.相对自身>
+    参数 结束横坐标 <类型 = 小数 注释 = "要在动画结束时应用的X坐标的更改" @默认值 = 0>
+    参数 开始纵向类型 <类型 = 插值器动画类型 @默认值 = 插值器动画类型.相对自身>
+    参数 开始纵坐标 <类型 = 小数 注释 = "要在动画开始时应用的Y坐标的更改" @默认值 = 0>
+    参数 结束纵向类型 <类型 = 插值器动画类型 @默认值 = 插值器动画类型.相对自身>
+    参数 结束纵坐标 <类型 = 小数 注释 = "更改Y坐标以应用于动画结尾" @默认值 = 0>
+    {
+        @ return new @dt<移动插值器>(new TranslateAnimation((int)@<开始横向类型>,(float)@<开始横坐标>,(int)@<结束横向类型>,(float)@<结束横坐标>,(int)@<开始纵向类型>,(float)@<开始纵坐标>,(int)@<结束纵向类型>,(float)@<结束纵坐标>));
+    }
+}
+
+类 插值器动画类型 <公开 @文档 = "category = \"窗口组件.插值器.辅助类\"" @常量类 = 整数>
+{
+    常量 绝对 <公开 值 = @android.view.animation.Animation.ABSOLUTE>
+    常量 相对自身 <公开 值 = @android.view.animation.Animation.RELATIVE_TO_SELF>
+    常量 相对父组件 <公开 值 = @android.view.animation.Animation.RELATIVE_TO_PARENT>
+}
+
+类 插值器动画参数类 <公开 注释 = "主要用于参数返回插值器动画对象." @文档 = "category = \"窗口组件.插值器\"">
+{
+    变量 动画 <公开 参考 类型 = 插值器动画 @输出名 = "mAnimation">
+}
+
+类 安卓插值器动画 <公开 注释 = "如果需要转换成\"插值器动画\",使用\"插值器动画.创建插值器()\"方法即可." @文档 = "category = \"窗口组件.插值器.辅助类\"" @禁止创建对象 = 真
+        @别名 = "android.view.animation.Animation">
+
+类 插值器动画 <公开 注释 = "本类为内部类,外部使用\"插值器动画集\",或者其它子类." @文档 = "category = \"窗口组件.插值器\"" @禁止创建对象 = 真
+        @java.导入 = "android.view.animation.Animation">
+{
+
+    # @begin
+    # public Animation mAnimation;
+    # public @sn<current_class> (Animation animation) {
+    #      mAnimation=animation;
+    # //    mAnimation.setAnimationListener(new Animation.AnimationListener(){
+    # //        @Override public void onAnimationStart (Animation animation) { @<动画已开始> (new @dt<插值器动画>(animation) ); }
+    # //       @Override public void onAnimationRepeat (Animation animation) { @<动画开始重复> (new @dt<插值器动画>(animation)); }
+    # //        @Override public void onAnimationEnd (Animation animation) { @<动画已结束> (  new @dt<插值器动画>(animation) );}
+    # //    });
+    # }
+    # @end
+
+    方法 支持动画监听 <公开 属性写 注释 = "本属性设置为真,当有动画执行时会触发\"动画xx\"系列事件.">
+    参数 是否监听动画 <类型 = 逻辑型>
+    {
+        @ if (@<是否监听动画>){
+        @     mAnimation.setAnimationListener(new Animation.AnimationListener(){
+        @        @Override public void onAnimationStart (Animation animation) { @<动画已开始> (new @dt<插值器动画>(animation) ); }
+        @        @Override public void onAnimationRepeat (Animation animation) { @<动画开始重复> (new @dt<插值器动画>(animation)); }
+        @        @Override public void onAnimationEnd (Animation animation) { @<动画已结束> (  new @dt<插值器动画>(animation) );}
+        @     });
+        @ }else{
+        @    mAnimation.setAnimationListener(null);
+        @ }
+    }
+
+    方法 创建插值器 <公开 静态 类型 = 插值器动画 折叠 @禁止流程检查 = 真>
+    参数 插值器 <类型 = 安卓插值器动画>
+    {
+        @ return new @dt<插值器动画>(@<插值器>);
+    }
+
+    方法 取安卓插值器动画 <公开 类型 = 安卓插值器动画 折叠 @禁止流程检查 = 真>
+    {
+        @ return mAnimation;
+    }
+
+    方法 开始 <公开 折叠>
+    {
+        @ mAnimation.start();
+    }
+
+    方法 立即开始 <公开 折叠>
+    {
+        @ mAnimation.startNow();
+    }
+
+    方法 关闭 <公开 注释 = "关闭动画" 折叠>
+    {
+        @ mAnimation.cancel();
+    }
+
+    方法 计算时间 <公开 类型 = 长整数 注释 = "计算整个动画可能持续的毫秒数" @禁止流程检查 = 真>
+    {
+        @ return mAnimation.computeDurationHint();
+    }
+
+    方法 是否结束 <公开 类型 = 逻辑型 注释 = "判断动画是否已经结束" 折叠 @禁止流程检查 = 真>
+    {
+        @ return mAnimation.hasEnded ();
+    }
+
+    方法 是否开始 <公开 类型 = 逻辑型 注释 = "判断动画是否已经开始" 折叠 @禁止流程检查 = 真>
+    {
+        @ return mAnimation.hasStarted ();
+    }
+
+    方法 重置 <公开 注释 = "重置到开始状态" 折叠 @禁止流程检查 = 真>
+    {
+        @ mAnimation.reset();
+    }
+
+    # 事件--
+
+    方法 动画已结束 <公开 定义事件 类型 = 整数 注释 = "需要设置\"支持动画监听=真\",当动画结束时触发本事件.">
+    参数 动画对象 <类型 = 插值器动画>
+
+    方法 动画开始重复 <公开 定义事件 类型 = 整数 注释 = "需要设置\"支持动画监听=真\",当动画开始重复时触发本事件.">
+    参数 动画对象 <类型 = 插值器动画>
+
+    方法 动画已开始 <公开 定义事件 类型 = 整数 注释 = "需要设置\"支持动画监听=真\",当动画开始时触发本事件.">
+    参数 动画对象 <类型 = 插值器动画>
+
+    # 属性--
+
+    方法 最大运行时间 <公开 属性写>
+    参数 时间 <类型 = 长整数>
+    {
+        @ mAnimation.restrictDuration (@<时间>);
+    }
+
+    方法 缩放时长 <公开 属性写>
+    参数 缩放值 <类型 = 小数 注释 = "范围0-1">
+    {
+        @ mAnimation.scaleCurrentDuration ((float)@<缩放值>);
+    }
+
+    方法 时长 <公开 属性读 类型 = 长整数 注释 = "取动画持续时间" @禁止流程检查 = 真>
+    {
+        @ return mAnimation.getDuration ();
+    }
+
+    方法 时长 <公开 属性写 注释 = "设置持续时间">
+    参数 时间 <类型 = 长整数>
+    {
+        @ mAnimation.setDuration (@<时间>);
+    }
+
+    方法 结束后填充 <公开 属性读 类型 = 逻辑型 注释 = "当前是否在动画结束后填充" @禁止流程检查 = 真>
+    {
+        @ return mAnimation.getFillAfter ();
+    }
+
+    方法 结束后填充 <公开 属性写 注释 = "设置动画是否在结束后填充">
+    参数 是否填充 <类型 = 逻辑型>
+    {
+        @ mAnimation.setFillAfter(@<是否填充>);
+    }
+
+    方法 开始前填充 <公开 属性读 类型 = 逻辑型 注释 = "当前是否在动画开始前填充" @禁止流程检查 = 真>
+    {
+        @ return mAnimation.getFillBefore ();
+    }
+
+    方法 开始前填充 <公开 属性写 注释 = "设置动画是否在开始前填充">
+    参数 是否填充 <类型 = 逻辑型>
+    {
+        @ mAnimation.setFillBefore(@<是否填充>);
+    }
+
+    方法 "//启用填充" <公开 属性读 类型 = 逻辑型 注释 = "是否启用填充" @禁止流程检查 = 真>
+    {
+        @ return mAnimation.getFillEnabled ();
+    }
+
+    方法 启用填充 <公开 属性写 注释 = "设置是否启用填充">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ mAnimation.setFillEnabled (@<是否启用>);
+    }
+
+    方法 插值器 <公开 属性读 类型 = 插值器基础类 注释 = "获取插值器" @禁止流程检查 = 真>
+    {
+        @ return mAnimation.getInterpolator ();
+    }
+
+    方法 插值器 <公开 属性写 注释 = "设置插值器">
+    参数 插值对象 <类型 = 插值器基础类>
+    {
+        @ mAnimation.setInterpolator(@<插值对象>);
+    }
+
+    方法 重复次数 <公开 属性读 类型 = 整数 注释 = "获取动画重复次数" @禁止流程检查 = 真>
+    {
+        @ return mAnimation.getRepeatCount ();
+    }
+
+    方法 重复次数 <公开 属性写 注释 = "设置动画重复次数">
+    参数 次数 <类型 = 整数>
+    {
+        @ mAnimation.setRepeatCount(@<次数>);
+    }
+
+    方法 重复模式 <公开 属性读 类型 = 整数 返回值注释 = "1：表示重新开始." 返回值注释 = "2：反向开始" @禁止流程检查 = 真>
+    {
+        @ return mAnimation.getRepeatMode ();
+    }
+
+    方法 重复模式 <公开 属性写>
+    参数 模式 <类型 = 整数 注释 = "1：表示重新开始." 注释 = "2：反向开始">
+    {
+        @ mAnimation.setRepeatMode (@<模式>);
+    }
+
+    方法 起始开始时间 <公开 属性读 类型 = 长整数 注释 = "相对于\"开始时间\"此动画应在何时开始." @禁止流程检查 = 真>
+    {
+        @ return mAnimation.getStartOffset ();
+    }
+
+    方法 起始开始时间 <公开 属性写>
+    参数 时间 <类型 = 长整数>
+    {
+        @ mAnimation.setStartOffset(@<时间>);
+    }
+
+    方法 开始时间 <公开 属性读 类型 = 长整数 注释 = "获取动画什么时候开始" @禁止流程检查 = 真>
+    {
+        @ return mAnimation.getStartTime ();
+    }
+
+    方法 开始时间 <公开 属性写 注释 = "设置开始时间">
+    参数 时间 <类型 = 长整数>
+    {
+        @ mAnimation.setStartTime(@<时间>);
+    }
+}
+
+类 透明插值器动画类 <公开 基础类 = 插值器动画 注释 = "本对象可用于执行透明度动画" @文档 = "category = \"窗口组件.插值器\"" @禁止创建对象 = 真
+        @java.导入 = "android.view.animation.AlphaAnimation">
+{
+
+    # @ @sn<current_class> (AlphaAnimation alphaAnimation) { super (alphaAnimation);  }
+
+    方法 创建 <公开 静态 类型 = 透明插值器动画类 @禁止流程检查 = 真>
+    参数 起始透明度 <类型 = 单精度小数 注释 = "位于0到1之间,0表示完全透明,1表示完全不透明.">
+    参数 结束透明度 <类型 = 单精度小数 注释 = "位于0到1之间,0表示完全透明,1表示完全不透明.">
+    {
+        @ return new @dt<透明插值器动画类>(new AlphaAnimation(@<起始透明度>,@<结束透明度>));
+    }
+}
+
+类 安卓插值器动画集 <公开 @文档 = "category = \"窗口组件.插值器\"" @别名 = "android.view.animation.AnimationSet">
+
+类 插值器动画集 <公开 基础类 = 插值器动画 注释 = "是一个用于控制多个动画的集合." 注释 = "它可以包含多个动画控制器,每个控制器可以控制一个单独的动画."
+        注释 = "可以用来创建复杂的动画序列,例如角色在不同场景下的移动、旋转和变形等." @文档 = "category = \"窗口组件.插值器\""
+        @java.导入 = "android.view.animation.AnimationSet" @禁止创建对象 = 真>
+{
+
+    # @begin
+    # public AnimationSet mAnimationSet;
+    # public @sn<current_class> (AnimationSet animationSet) { 
+    #   super (animationSet); 
+    #   mAnimationSet=animationSet;
+    # }
+    # @end
+
+    方法 创建 <公开 静态 类型 = 插值器动画集 折叠 @禁止流程检查 = 真>
+    参数 共享插值器 <类型 = 逻辑型 注释 = "是否所有的动画都使用同一个插值器">
+    {
+        @ return new @dt<插值器动画集>(new AnimationSet(@<共享插值器>));
+    }
+
+    方法 取插值器动画集 <公开 类型 = 安卓插值器动画集 @禁止流程检查 = 真>
+    {
+        @ return mAnimationSet;
+    }
+
+    方法 添加动画 <公开>
+    参数 动画对象 <类型 = 插值器动画>
+    {
+        @ mAnimationSet.addAnimation(@<动画对象>.mAnimation);
+    }
+
+    方法 取动画列表 <公开 类型 = 安卓插值器动画列表 @禁止流程检查 = 真>
+    {
+        @ return mAnimationSet.getAnimations();
+    }
+}
+
+# 列表类--
+
+类 安卓插值器动画集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "安卓插值器动画, 安卓插值器动画枚举器类">
+
+类 安卓插值器动画数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "安卓插值器动画, 安卓插值器动画集合类">
+
+类 安卓插值器动画枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "安卓插值器动画">
+
+类 安卓插值器动画列表 <公开 基础类 = 列表模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "安卓插值器动画, 安卓插值器动画集合类, 安卓插值器动画列表枚举器类">
+
+类 安卓插值器动画列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "安卓插值器动画, 安卓插值器动画枚举器类">
+
+类 安卓插值器动画数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "安卓插值器动画, 安卓插值器动画列表">
+
+# --
+
+类 输入法模式 <公开 @文档 = "category = \"窗口组件.辅助类\"">
+{
+    常量 状态_默认 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED 注释 = "由系统根据界面内容智能决定是否显示输入法"
+            编辑时信息 = "0, 103FEF, 0, 0">
+    常量 状态_保持不变 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_UNCHANGED
+            注释 = "保持输入法在窗口获得焦点前的​​当前状态​​(显示或隐藏),不进行其它改变." 编辑时信息 = "0, 103FEF, 0, 0">
+    常量 状态_隐藏 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN
+            注释 = "当用户​​正向导航​​（如打开新页面）到该窗口时,在合适的情况下隐藏软键盘." 编辑时信息 = "0, 103FEF, 0, 0">
+    常量 状态_总是隐藏 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN 注释 = "强制隐藏输入法"
+            编辑时信息 = "0, 103FEF, 0, 0">
+    常量 状态_可视 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE
+            注释 = "当用户​​正向导航​​到该窗口且存在可输入组件时,自动显示输入法." 编辑时信息 = "0, 103FEF, 0, 0">
+    常量 状态_总是可视 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+            注释 = "只要该窗口获得焦点,就​​强制显示输入法." 编辑时信息 = "0, 103FEF, 0, 0">
+    常量 调整_默认 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_UNSPECIFIED 注释 = "由系统根据窗口布局自动选择"
+            编辑时信息 = "0, 103FEF, 0, 0">
+    常量 调整_调整大小 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+            注释 = "窗口会​​调整大小​​（高度减小）,为输入法腾出空间,内容可滚动." 编辑时信息 = "0, 103FEF, 0, 0">
+    常量 调整_平移 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN
+            注释 = "窗口不会改变大小，而是将​​当前输入焦点平移​​到输入法上方,确保用户可见." 编辑时信息 = "0, 103FEF, 0, 0">
+    常量 调整_无 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
+            注释 = "窗口​​不做任何调整​​,输入法会直接覆盖在应用内容之上." 编辑时信息 = "0, 103FEF, 0, 0">
+}

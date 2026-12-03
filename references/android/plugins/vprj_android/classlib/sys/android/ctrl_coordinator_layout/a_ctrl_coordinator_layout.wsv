@@ -1,0 +1,113 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件
+
+类 安卓协调布局器 <基础类 = 安卓窗口容器组件 注释 = "安卓协调布局器基础类" @文档 = "category = \"窗口组件.辅助类\""
+        @别名 = "android.support.design.widget.CoordinatorLayout"
+        @扩展属性表 = "androidx_native_class=\"androidx.coordinatorlayout.widget.CoordinatorLayout\"">
+
+类 安卓协调布局器本地类 <公开 基础类 = 安卓协调布局器 注释 = "安卓协调布局器基础类" 折叠 @文档 = "category = \"窗口组件.辅助类\"">
+{
+
+    # @begin
+    # public @dt<安卓协调布局器本地类>(android.content.Context context) {
+    #     super(context);
+    # }
+    # public @dt<安卓协调布局器本地类>(android.content.Context context, android.util.AttributeSet attrs) {
+    #     super(context, attrs);
+    # }
+    # public @dt<安卓协调布局器本地类>(android.content.Context context, android.util.AttributeSet attrs, int defStyleAttr) {
+    #     super(context, attrs, defStyleAttr);
+    # }
+    # @end
+}
+
+类 协调布局器 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "  该布局器可协调其子布局的相互关系,如位置以及大小.在滚动页面中,这个组合布局可以让指定"
+        注释 = "组件一同滚动又或者是指定谁不可滚动或者停留在顶端." 注释 = "  相关信息可以参见网址: https://www.jianshu.com/p/cd93da2b7a24#!/xh" 折叠
+        编辑时信息 = "1E9FE1, 0, 0, 0" @文档 = "category = \"窗口组件\"" @强制依赖 = "Design系列基础类\n高级兼容系列基础类"
+        @安卓.窗口组件.布局配置 = "native_class = @安卓协调布局器本地类\nhelper = \"layout_helper.FrameLayout.1\"\n\nchild\n{\n    attr\n    {\n        name = @p_layout_horz_align\n        shown_name = \"横向对齐\"\n        desc = \"指定组件在所处布局器中的横向位置对齐方式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @left\n            shown_name = \"左对齐\"\n            desc = \"指定组件在布局器中横向向左对齐\"\n        }\n\n        item\n        {\n            name = @right\n            shown_name = \"右对齐\"\n            desc = \"指定组件在布局器中横向向右对齐\"\n        }\n\n        item\n        {\n            name = @center_horizontal\n            shown_name = \"居中\"\n            desc = \"指定组件在布局器中横向居中对齐\"\n        }\n    }\n\n    attr\n    {\n        name = @p_layout_vert_align\n        shown_name = \"纵向对齐\"\n        desc = \"指定组件在所处布局器中的纵向位置对齐方式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @top\n            shown_name = \"顶对齐\"\n            desc = \"指定组件在布局器中纵向顶部对齐\"\n        }\n\n        item\n        {\n            name = @bottom\n            shown_name = \"底对齐\"\n            desc = \"指定组件在布局器中纵向底部对齐\"\n        }\n\n        item\n        {\n            name = @center_vertical\n            shown_name = \"居中\"\n            desc = \"指定组件在布局器中纵向居中对齐\"\n        }\n    }\n    attr\n    {\n        name = app.layout_behavior\n        shown_name = \"协调处理类\"\n        desc = \"指定协调处理类,如果头布局使用头部布局器,则可使用内置处理类@string/appbar_scrolling_view_behavior\"\n        data_type = string\n    }\n}"
+        @安卓.使用D8生成DEX = 真 @java.导入.安卓X = "androidx.coordinatorlayout.widget.CoordinatorLayout"
+        @java.导入.安卓X忽略 = "android.support.design.widget.CoordinatorLayout">
+{
+
+    # @ @m<DEFINE_CONTROL2> (协调布局器, CoordinatorLayout, @dt<安卓协调布局器本地类>)
+
+    方法 置子组件对齐方式 <公开 注释 = "设置所指定子组件在本布局器内的对齐方式" 折叠>
+    参数 子组件 <类型 = 窗口组件 注释 = "提供欲修改的在本布局器内的子组件对象" @常量参数 = 真>
+    参数 欲设置水平对齐方式 <类型 = 水平对齐方式 注释 = "提供所欲设置的水平对齐方式">
+    参数 欲设置垂直对齐方式 <类型 = 垂直对齐方式 注释 = "提供所欲设置的垂直对齐方式">
+    {
+        @ ViewGroup.LayoutParams pmLayout = @<子组件>.GetView ().getLayoutParams ();
+        @ if (pmLayout instanceof CoordinatorLayout.LayoutParams) {
+        @     CoordinatorLayout.LayoutParams pm = (CoordinatorLayout.LayoutParams)pmLayout;
+        @     final int nNewGravity = (@<欲设置水平对齐方式> | @<欲设置垂直对齐方式>);
+        @     if (pm.gravity != nNewGravity) {
+        @         pm.gravity = nNewGravity;
+        @         final CoordinatorLayout.LayoutParams pmNew = pm;
+        @         @m<RUN_UI_ACTION> (@<子组件>.GetView ().setLayoutParams (pmNew))
+        @     } }
+    }
+}
+
+# ==
+
+类 安卓协调头布局器 <基础类 = 安卓窗口容器组件 注释 = "安卓协调头布局器基础类" @文档 = "category = \"窗口组件.辅助类\""
+        @别名 = "android.support.design.widget.AppBarLayout"
+        @扩展属性表 = "androidx_native_class=\"com.google.android.material.appbar.AppBarLayout\"">
+
+类 安卓协调头布局器本地类 <公开 基础类 = 安卓协调头布局器 注释 = "安卓协调头布局器基础类" @文档 = "category = \"窗口组件.辅助类\"">
+{
+
+    # @begin
+    # public @dt<安卓协调头布局器本地类>(android.content.Context context) {
+    #     super(context);
+    # }
+    # public @dt<安卓协调头布局器本地类>(android.content.Context context, android.util.AttributeSet attrs) {
+    #     super(context, attrs);
+    # }
+    # @end
+}
+
+类 协调头布局器 <公开 基础类 = 线性布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "与线性布局器用法一致,但布局方向固定纵向,可定制当某个可滚动组件发生滚动时其子组件做出相应的动作."
+        编辑时信息 = "1D0FE2, 0, 0, 0" @文档 = "category = \"窗口组件\"" @java.导入.安卓X = "com.google.android.material.appbar.AppBarLayout"
+        @java.导入.安卓X忽略 = "android.support.design.widget.AppBarLayout" @强制依赖 = "Design系列基础类\n高级兼容系列基础类"
+        @安卓.窗口组件.布局配置 = "native_class = @安卓协调头布局器本地类\nhelper = \"layout_helper.LinearLayout.1\"\n\nchild\n{\n    attr\n    {\n        name = app.layout_scrollFlags\n        shown_name = \"滑动方式\"\n        desc = \"确定哪个组件是可滑动的,以及滑动的方式\"\n        data_type = string\n        detail_type = flags\n        item\n        {\n            name = scroll\n            shown_name = \"滚出屏幕\"\n            desc = \"指定在滚动时该组件将会一同滚出屏幕显示范围\"\n        }\n        item\n        {\n            name = enterAlways\n            shown_name = \"快速返回\"\n            desc = \"指定任意向下的滚动马上将此组件变为可见状态\"\n        }\n        item\n        {\n            name = enterAlwaysCollapsed\n            shown_name = \"最小高度进入\"\n            desc = \"指定该组件以最小高度进入,仅当整个滚动到达顶部时显示完整高度\"\n        }\n        item\n        {\n            name = exitUntilCollapsed\n            shown_name = \"最小高度退出\"\n            desc = \"指定该组件以最小高度退出,仅当整个滚动到达底部时隐藏整个高度\"\n        }\n        item\n        {\n            name = snap\n            shown_name = \"弹性吸附\"\n            desc = \"指定该组件在滚动时使用弹性吸附效果\"\n        }\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (协调头布局器, AppBarLayout, @dt<安卓协调头布局器本地类>)
+    #
+    # @ private AppBarLayout.OnOffsetChangedListener mOnOffsetChangedListener = new AppBarLayout.OnOffsetChangedListener(){
+    # @     @Override
+    # @     public void onOffsetChanged(AppBarLayout var1, int var2){
+    # @         @<滑动偏移变化>(var2);
+    # @     }
+    # @ };
+
+    方法 支持滑动监听 <公开 属性写 注释 = "是否监听该头布局器的滑动变化事件.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        如果 (启用)
+        {
+            @ GetAppBarLayout().addOnOffsetChangedListener(mOnOffsetChangedListener);
+        }
+        否则
+        {
+            @ GetAppBarLayout().removeOnOffsetChangedListener(mOnOffsetChangedListener);
+        }
+    }
+
+    方法 滑动范围 <公开 属性读 类型 = 整数 注释 = "计算当前布局可滑动高度的一个固定值," @禁止流程检查 = 真>
+    {
+        @ return GetAppBarLayout().getTotalScrollRange();
+    }
+
+    方法 滑动偏移变化 <公开 定义事件 类型 = 整数 注释 = "当该头部布局器在页面滚动中进行滑动时本事件将被发送.">
+    参数 滑动偏移 <类型 = 整数>
+
+    方法 置当前状态 <公开 注释 = "指定该头布局器的展开状态.">
+    参数 是否展开 <类型 = 逻辑型 注释 = "指定该头布局器当前的展开状态." @常量参数 = 真>
+    参数 动画 <类型 = 逻辑型 注释 = "是否显示展开/折叠动画." @默认值 = 真 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetAppBarLayout ().setExpanded (@<是否展开>, @<动画>) )
+    }
+}

@@ -1,0 +1,2279 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.超级播放器 <注释 = "By 北京时间零点." 注释 = "" 注释 = "本库使用了以下GITHUB开源库,感谢原作者无私开源,排名不分前后." 注释 = "  slf4j-api    - 优秀的日志输出工具类."
+        注释 = "  IJKPlayer    - 哔哩哔哩开源的一款优秀的播放器." 注释 = "  AnimatedGif  - 不知出处的知名GIF合成工具类,将所指定图片,合并为GIF图像."
+        注释 = "  videffects   - 一款优秀的视频渲染器.可通过自定义着色器语言,为视频增加不同的滤镜."
+        注释 = "  GPUImage     - 一款基于OPENGLES的图像滤镜类库,播放器借鉴其部分代码,用于实现绿幕过滤."
+        注释 = "  grafika      - 谷歌开源的测试示例库,播放器借鉴了其部分录制代码,用于实现组件层面的录制." 注释 = "请注意:"
+        注释 = "  1.超级播放器类库内,集成了很多图像以及布局资源,为了避免与您的图像或布局资源重名,类库内的资源,全部以\"bjtime_\"" 注释 = "为开头."
+        注释 = "  2.本播放器,集成了四种渲染组件,第一种为\"开发者画板\",顾名思义,这是为开发者而集成的,使用本组件,可以在视频播放期"
+        注释 = "间获得实时帧图像,这一点,GL画板也可以做到,但是与GL画板不同的是,本组件支持用户将图像绘制到播放器中,例如,您获取到"
+        注释 = "实时帧图像后,对图像进行编辑,美颜或增加水印, 然后再绘制到播放器中.第二种为高级画板,其实,就是火山中的高级画板组件"
+        注释 = ",此组件适合用于播放视频,电影等等,除了能播放视频之外,没有其他用处,第三种是GL画板,这个GL画板,相当于高级画板的升级"
+        注释 = "版,使用GL画板,支持获取正在播放的视频的实时帧图像,允许为视频增加滤镜效果等等.第四种,是滤幕画板,这个画板,较为特殊"
+        注释 = ",并不建议用户使用此画板来写播放器(那种播放影视剧的播放器),此组件的主要目的,是为了能替换视频中的指定背景色,比如,"
+        注释 = "将视频中的绿色背景,在播放时,替换为指定的图像或颜色,理论来说,任何颜色的背景色,都可以被替换,但是目前只支持替换绿" 注释 = "色,其他颜色,目前有些问题,所以并未开放颜色指定接口."
+        注释 = "  3.本播放器,提供了两种截图方式, 一种是组件层的截图\"截图\", 一种是内核层的截图\"软解截图\",提供两种方案,主要是因为"
+        注释 = "两种方案可以进行缺点互补,方法\"截图\"不支持高级画板,而\"软解截图\"不支持硬件解码,只要您不是既开启硬解码,又使用高级画" 注释 = "板,本播放器,就能给您一种截图的方案."
+        注释 = "  4.关于第3点补充,使用开发者画板组件的话,默认是不绘制视频画面的,只是通过事件\"帧图像被更新\"将画面图像通知给用户,用"
+        注释 = "户可以对图像进行处理,如果想要将画面绘制到播放器上,可以使用方法\"绘制帧图像 ()\"将视频画面绘制到播放器上.但是,请您注"
+        注释 = "意一点,因为这个事件,会实时的将视频画面传送给用户,所以,如果视频分辨率很高,则很有可能造成app卡顿,所以不建议使用开发" 注释 = "者画板来播放影视."
+        注释 = "  5.关于绿幕渲染组件渲染视频时,设置视频缩放模式可能会出现无效的情况,这不是bug,算是有待优化的地方,并且,这个缩放模式"
+        注释 = "无效,也并不是真的无效,因为是使用gles着色器,将视频中指定的绿色替换为背景图(主要是纹理操作),这个缩放,就涉及到了一个"
+        注释 = "背景图缩放和抠出来的前景图缩放,如果同时对两个纹理(可以理解为两张图像,但为了略显专业,以下称纹理A(背景图)与纹理B(前"
+        注释 = "景图)),就肯定有一个图像尺寸不一样大,缩放度也不一样大的问题(如果你使用一张与视频文件一样大的图像,则可以避免这种情况"
+        注释 = "),当纹理A尺寸大于纹理B的时候,纹理B缩放比就会比纹理A要小,纹理A小于纹理B的时候,就会造成纹理B显示不全,想要解决这个问题" 注释 = ",目前只能参考我上面说的,使用与视频文件一样尺寸的图像."
+        注释 = "  6.如何录制正在播放的视频,录制播放的视频,当前版本中已经实现, 就是使用 \"开始录制视频\" 与 \"停止录制视频\",之前的方法"
+        注释 = "\"录制直播流\" 与 \"停止录制直播流\"被暂时弃用,因为这俩方法,只能录制直播数据流,新增加的方法\"开始录制视频\",是直接录制"
+        注释 = "渲染组件上的画面,这样做的好处,就是可以同时将画面效果(例如, 替换绿幕)一起录制到新视频中,这种方法,效果要比直接在解码" 注释 = "层将视频数据重新编码写出到视频文件中要强一些."
+        注释 = "  7.关于 \"高级画板\",\"GL画板\",\"滤镜画板\"在旋转屏幕时,会造成短暂黑屏,以及旋转前暂停,旋转后也黑屏的问题以及解决方案,这"
+        注释 = "是因为,在旋转屏幕时,播放器其实会将播放器组件从窗口中暂时移除(View从Windows上被剥离)一段时间,这一段时间内,因为无法接"
+        注释 = "受来自播放器的画面数据,所以会造成黑屏,解决方案很多简单,可以在播放器上放一个图片框,当旋转时,先暂停播放,并且获取当前"
+        注释 = "的画面,设置到图片框上,旋转完毕后,渲染画板虽然没有画面数据,但是图片框有呀,给用户造成一种错觉,就是实际上播放器还是有" 注释 = "画面的."
+        注释 = "  8.关于使用\"滤幕画板\"时,执行\"开始替换绿幕XX\"会崩溃,这是因为,渲染器还未做好准备,就接收到了替换绿幕的命令,此时内部数据"
+        注释 = "还未初始化完毕呢,解决方案,不要在播放视频后,立即设置替换绿幕,您应该在事件\"滤幕准备完毕\"下,进行绿幕替换\"开始替换绿幕XX\""
+        注释 = "  9.关于\"滤幕画板\"旋转后,视频播放恢复初始状态(替换的背景图没了),这个问题,与第七条一样,都是因为旋转时暂时将组件剥离窗口," 注释 = "导致,解决方案, 参考第8条,在事件下,重新设置背景图." 注释 = ""
+        注释 = "设计理念,您只有彻底理解了,才可以自行扩展内核以及其他代码."
+        注释 = "  1.首先呢,这个\"超级播放器\" 其实只是一个容器组件,这个容器组件里面,放置SurfaceView,或TextureView,或GLSurfaceView,"
+        注释 = "这三种组件都是用来展示视频画面的,只不过是各有各的优点,理解了组件的用处之后,其他的就很容易理解了,当您执行超级播"
+        注释 = "放器的播放方法时,内部将会根据用户设置的参数,自动创建播放器内核,就是例如系统播放内核,以及IJK播放内核那样,这个播" 注释 = "放内核,其实就是一个代理类,通过代理类代理真实的播放器内核,从而达到集成多种播放器内核."
+        注释 = "" 注释 = "  2.代理类,这个代理类,负责创建播放器内核,以及调用播放器方法,当超级播放器的方法被执行时,所执行命令将会被转发到播放"
+        注释 = "内核代理类中(这一步是通过java代码来实现的,因为火山不支持接口以及抽象类),然后代理类再调用播放内核的方法,这样,就完" 注释 = "成了多种内核继承,且互不干扰." 注释 = ""
+        注释 = "IJK内核支持格式: https, rtsp, rtmp, ffconcat, assets, resoource, mp4, m3u8, flv...等等常见协议与格式." 注释 = "" 注释 = "目前库版本号: 2.3"
+        注释 = "目前版本特点:" 注释 = "  1.FFMPEG加持,全媒体格式支持." 注释 = "  2.丰富的媒体文件传输协议(http/https/ftp/mms/rtsp/rtmp/hls/ffcona等)"
+        注释 = "  3.支持将多个 ts/flv/mp4 分段切片文件组成 m3u8 无缝播放." 注释 = "  4.支持播放本地媒体,资源中媒体,资产中的媒体." 注释 = "  5.支持实时获取视频画面."
+        注释 = "  6.支持用户获取视频画面后,绘制到播放器(必须使用\"开发者画板\"),此功能,可做到给视频添加水印,或在视频画面上绘制内容等." 注释 = "  7.支持为视频添加滤镜特效(必须使用GL画板)."
+        注释 = "  8.支持录制GIF,将所播放的视频录制为GIF." 注释 = "  9.支持截图,截图方式有两种,一种是软解截图,一种是组件层面的截图." 注释 = "  10.支持滑动调节音量, 进度, 亮度."
+        注释 = "  11.使用IJK播放器内核,支持在播放地址之前加入\"ijklivehook\",加入此文本后,播放过程中断网,播放器会进入等待连接模式,联网后,播放器继续播放." 注释 = "  12.支持多个播放器内核动态切换."
+        注释 = "  13.支持多个画面渲染组件动态切换." 注释 = "  14.支持自行扩展播放器内核." 注释 = "相对于上个版本增加:" 注释 = "  15.支持替换视频绿色背景为指定图像或颜色."
+        注释 = "  16.支持录制正在播放的视频(必须使用 滤幕画板)." 注释 = "  17.直播点播视频流." 注释 = "  18.支持无缝切换渲染组件." 注释 = "  19.增加了 rmvb, mpeg等多个编解码器."
+        注释 = "  20.增加属性\"取消画面预览\",允许用户暂停/继续视频画面渲染."
+        注释 = "  21.增加控制器事件\"被双击\",\"被单击\",\"被滑动\",\"滑动完毕\"事件,可通过这几个事件,自行编写滑动修改进度,音量,亮度,暂停继续等."
+        注释 = "  22.播放器增加事件\"绿幕准备完毕\",此事件只对滤幕画板有效,此事件被触发后,您才可以为正在播放的视频替换背景色为图片或其他颜色值."
+        注释 = "  23.修改控制器,交换两侧滑动功能,改为左侧垂直滑动为调整亮度,右侧垂直滑动为调整音量(大部分播放器,都是左侧亮度,右侧音量)." 注释 = ""
+        注释 = "关于一些常见信息说明(在火山中,会在信息前标记\"错误\",但是没有任何影响,可以忽略)."
+        注释 = "  1.query: BufferQueue has been abandoned  dequeueBuffer: BufferQueue has been abandoned - 这两条信息,通常都是同时出现的,这是因为,在动态"
+        注释 = "切换渲染组件时,surface已被销毁,而播放器还在播放,还会想surface写入数据,解决方案: 在切换渲染组件时,先暂停播放,然后切换组件完毕后,继续播放就"
+        注释 = "可以了. 这种信息,还会在播放器正在播放,但是APP却进入了后台时输出,这也是因为当渲染组件不可视,内部的surface被销毁,而播放器还在不停的向surface" 注释 = "写入数据所导致,同样,暂停播放即可." 折叠2>
+
+类 安卓超级播放器基础类 <公开 注释 = "本类仅为\"超级播放器\"提供方法重载和事件." 注释 = "" 注释 = "" 折叠 编辑时信息 = "1BFFE4, 0, 0, 0"
+        "//@安卓.外部库" = "libs\\ijkplayer-0.9.8.jar" @安卓.外部库 = "libs\\player.aar" "//@安卓.外部库" = "libs\\videocache-2.7.1.jar"
+        "//@安卓.外部库" = "..\\GSYVideoPlayer\\libs\\gsyvideoplayer-androidvideocache-v8.3.5-release-jitpack.aar"
+        @安卓.外部库 = "..\\GSYVideoPlayer\\libs\\gsyvideoplayer-androidvideocache-11.2.0.aar\n..\\GSYVideoPlayer\\libs\\gsyvideoplayer-ex_so-11.2.0.aar"
+        @安卓.外部库 = "..\\websocket\\lib\\slf4j-api-2.0.0-alpha1.jar"
+        "//@安卓.外部库" = "..\\GSYVideoPlayer\\libs\\ljk\\GSYIjkJava-1.0.0.aar\n..\\GSYVideoPlayer\\libs\\ljk\\gsyVideoPlayer-ex_so-v8.3.5-release-jitpack.aar"
+        @安卓.外部库 = "..\\GSYVideoPlayer\\libs\\ljk\\GSYIjkJava-1.0.0.aar"
+        "//@安卓.外部库" = "libs\\jniLibs\\armeabi-v7a\\libijkffmpeg.so" "//@安卓.外部库" = "libs\\jniLibs\\armeabi-v7a\\libijkplayer.so"
+        "//@安卓.外部库" = "libs\\jniLibs\\armeabi-v7a\\libijksdl.so" "" @外部基础类 = "com.bjtime.videoplayer.player.VideoView"
+        @文档 = "category = \"辅助类\"" @安卓.系统需求 = 18>
+{
+
+    # @begin
+    #  private @dt<安卓超级播放器基础类> thiz;
+    #  public  boolean isCache = false;
+    #  public  com.danikula.videocache.HttpProxyCacheServer mCacheServer;
+    #  public  int mBufferedPercentage;
+    #  public  java.io.File mCachePath = null;
+    #
+    #  public @dt<安卓超级播放器基础类> (android.content.Context context) {
+    #         this(context, null);
+    #     }
+    #
+    #     public @dt<安卓超级播放器基础类> (android.content.Context context, android.util.AttributeSet attrs) {
+    #         this(context, attrs, 0);
+    #     }
+    #
+    #     public @dt<安卓超级播放器基础类> (android.content.Context context, android.util.AttributeSet attrs, int defStyleAttr) {
+    #         super(context, attrs, defStyleAttr);
+    #         thiz = this;
+    #     }    
+    #     
+    #     public com.bjtime.videoplayer.controller.BaseVideoController getPlayerContro () {
+    #         return mVideoController;
+    #     }
+    #
+    #     public boolean isInPlaybackState1 () {
+    #         return isInPlaybackState ();
+    #     }
+    #
+    #     public void playStop () {
+    #         mMediaPlayer.stop ();
+    #     }
+    #
+    #     @Override
+    #     public void onVideoSizeChanged(int videoWidth, int videoHeight) {
+    #         super.onVideoSizeChanged (videoWidth, videoHeight);
+    #         if (mOnErrorListener != null) mOnErrorListener.onVideoSizeChanged (videoWidth, videoHeight);
+    #     }
+    #
+    #     @Override
+    #     protected void setPlayState(int playState) {
+    #         super.setPlayState (playState);
+    #         if (mOnErrorListener != null) mOnErrorListener.onStateChange (playState);
+    #     }
+    #
+    #     @Override
+    #     public void release (boolean isMust) {
+    #         if (mCacheServer != null)
+    #             mCacheServer.shutdown ();
+    #         super.release (isMust);
+    #     }
+    #     // 返回文本是否为空文本,返回真则为空, 返回假则不是空文本.
+    #     private boolean isStringEmpty (String str) {
+    #         try {
+    #             return mCurrentUrl.isEmpty ();
+    #         } catch (@dt<基本异常类> e) {
+    #             return true;
+    #         }
+    #     }
+    #     @Override
+    #     protected void startPrepare (boolean needReset) { // 必须为网络视频才可以,且不可为 RTSP,RTMP,M3U8. 用户自行判断是否为本地视频,本地视频也不支持缓存.
+    #         
+    #         if (isStringEmpty (mCurrentUrl) && mAssetFileDescriptor == null) return;
+    #         if (needReset) mMediaPlayer.reset();    
+    #         if (isCache == false) {
+    #             if (mCacheServer != null)
+    #                 mCacheServer.shutdown ();
+    #             if (mAssetFileDescriptor != null) {
+    #                 mMediaPlayer.setDataSource(mAssetFileDescriptor);
+    #             } else {
+    #                 mMediaPlayer.setDataSource(mCurrentUrl, mHeaders);
+    #             }
+    #             mMediaPlayer.prepareAsync();
+    #             setPlayState(STATE_PREPARING);
+    #             setPlayerState(isFullScreen() ? PLAYER_FULL_SCREEN : isTinyScreen() ? PLAYER_TINY_SCREEN : PLAYER_NORMAL);
+    #             return;
+    #         } else {
+    #
+    #             mCacheServer = new com.danikula.videocache.HttpProxyCacheServer
+    #                 .Builder(getContext ().getApplicationContext())
+    #                 .cacheDirectory (mCachePath)
+    #                 .maxCacheSize(1024 * 1024 * 1024)
+    #                 .build ();
+    #
+    #             String proxyPath = mCacheServer.getProxyUrl(mCurrentUrl);
+    #             mCacheServer.registerCacheListener(cacheListener, mCurrentUrl);
+    #             if (mCacheServer.isCached(mCurrentUrl))
+    #                 mBufferedPercentage = 100;
+    #             mMediaPlayer.setDataSource(proxyPath, mHeaders);
+    #             mMediaPlayer.prepareAsync();
+    #             setPlayState(STATE_PREPARING);
+    #             setPlayerState(isFullScreen() ? PLAYER_FULL_SCREEN : PLAYER_NORMAL);
+    #             return;
+    #         }
+    #     }
+    #     // 缓存监听
+    #     private com.danikula.videocache.CacheListener cacheListener = new com.danikula.videocache.CacheListener() {
+    #         @Override
+    #         public void onCacheAvailable (java.io.File cacheFile, String url, int percentsAvailable) {
+    #             mBufferedPercentage = percentsAvailable;
+    #             if (mOnErrorListener != null) mOnErrorListener.onCacheAvailable (cacheFile, url, percentsAvailable);
+    #             if (percentsAvailable == 100)
+    #                 mCacheServer.unregisterCacheListener (this);
+    #         }
+    #     };
+    #     // 播放器内核向GL画板绘制画面时,触发本方法.
+    #     @Override 
+    #     public android.graphics.Bitmap getGLFream (android.graphics.Bitmap freamBitmap) {
+    #        if (mOnErrorListener != null) mOnErrorListener.onGLDrawFrame (freamBitmap);
+    #         return null;
+    #     }
+    #
+    #     @Override 
+    #     public void onError (int w, int iw) {
+    #         super.onError (w, iw);
+    #         if (mOnErrorListener != null) mOnErrorListener.onError (w, iw);
+    #     }
+    #     // 网络状态被改变.
+    #     @Override 
+    #     public boolean NetworkChange (int type) {
+    #         if (mOnErrorListener != null) return mOnErrorListener.onNetworkChange (type);
+    #         return false;
+    #     }
+    #
+    #     @Override 
+    #     public void OnGreenViewPrepared () {
+    #         if (mOnErrorListener != null) 
+    #             mOnErrorListener.OnGreenViewPrepared ();
+    #     }
+    #
+    #     private OnErrorListener mOnErrorListener;
+    #     public interface OnErrorListener {
+    #         void onError (int w, int iw);
+    #         void onVideoSizeChanged(int videoWidth, int videoHeight);
+    #         void onCacheAvailable (java.io.File cacheFile, String url, int percentsAvailable);
+    #         void onGLDrawFrame (android.graphics.Bitmap bitmap);
+    #         void onStateChange (int state);
+    #         boolean onNetworkChange (int type);
+    #         void    OnGreenViewPrepared ();
+    #     }
+    #
+    #     public void setOnErrorListener (OnErrorListener l) {
+    #         mOnErrorListener = l;
+    #     }
+    #
+    # @end
+}
+
+类 超级播放器 <公开 基础类 = 帧布局器 注释 = "  超级播放器." 注释 = "  本播放器,集成了IJK播放器内核与系统播放器内核,做到了更多协议,更多格式的支持,也支持"
+        注释 = "视频滤镜等特效,如果您想更多了解本组件,请您阅读本源文件顶部注释." 编辑时信息 = "1C9538, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = @安卓超级播放器基础类\nicon = \"icon\\HSPlayer.bmp\"\nadd_child_enabled = true\ncategory = \"扩展组件\"\n\nself\n{\n    attr\n    {\n        name = app.usingSurfaceType\n        shown_name = \"渲染组件\"\n        desc = \"设置播放器渲染组件,请注意: 只有使用GL高级画板,才可支持设置视频滤镜.\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = SurfaceView\n            shown_name = \"高级画板\"\n            desc = \"使用SurfaceView\"\n        }\n\n        item\n        {\n            name = TextureView\n            shown_name = \"开发者画板\"\n            desc = \"使用TextureView\"\n        }\n\n        item\n        {\n            name = GLSurfaceView\n            shown_name = \"GL高级画板\"\n            desc = \"使用GLSurfaceView\"\n        }\n    }\n\n\n    attr\n    {\n        name = app.screenScaleType\n        shown_name = \"视频填充模式\"\n        desc = \"视频画面填充模式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = type_default\n            shown_name = \"默认尺寸\"\n        }\n\n        item\n        {\n            name = type_16_9\n            shown_name = \"16:9\"\n        }\n\n        item\n        {\n            name = type_4_3\n            shown_name = \"4:3\"\n        }\n\n        item\n        {\n            name = type_match_parent\n            shown_name = \"全屏拉伸\"\n        }\n\n\n        item\n        {\n            name = type_original\n            shown_name = \"原始尺寸\"\n        }\n\n        item\n        {\n            name = type_center_crop\n            shown_name = \"全屏剪切\"\n        }\n    }\n}"
+        @java.外部源文件 = "libs\\AnimatedGifEncoder.java" @java.导入 = "com.lovebbq.ijkVideoPlayer.utils.AnimatedGifEncoder"
+        @安卓.编译时系统需求 = 28 @安卓.系统需求 = 18 @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.读外部存储 @安卓.权限需求 = 安卓权限.写外部存储 @安卓.权限需求 = 安卓权限.获取网络状态>
+{
+
+    # @ @m<DEFINE_CONTROL2> (超级播放器, HSPlayer, @dt<安卓超级播放器基础类>)
+    # 事件------
+
+    方法 滤幕准备完毕 <公开 定义事件 类型 = 整数 注释 = "当滤幕画板初始化完毕后(可以开始替换绿幕背景),将会通过本事件通知用户.">
+
+    方法 网络状态被改变 <公开 定义事件 类型 = 整数 注释 = "  当播放器开始播放视频时,将会进行网络检测,检测结果将会通过本事件通知给用户."
+            注释 = "  请注意: 本事件返回值拥有具体意义,返回0,则开始播放视频,返回1,则不进行播放视频(可以理解为 返回假,不管网络状态,一律播放," 注释 = "返回真,只要是移动网络,就不播放)."
+            返回值注释 = "返回值为0或1,对应真和假.返回1,则视为不进行,返回0,则开始播放.">
+    参数 当前网络状态 <类型 = 整数 注释 = "-1为未知网络" 注释 = "0为没有网络连接" 注释 = "1网络断开或关闭" 注释 = "2为以太网" 注释 = "3为WiFi网络" 注释 = "其他值为移动网络.">
+
+    方法 状态被改变 <公开 定义事件 类型 = 整数 注释 = "当播放器状态被改变时,将通过本事件通知用户.">
+    参数 当前状态 <类型 = 播放器状态 注释 = "当前播放器状态.">
+
+    方法 帧图像被更新 <公开 定义事件 类型 = 整数 注释 = "  当播放内核将视频内容绘制到播放器上的时候,将触发本事件." 注释 = "  请注意: 本事件只有在渲染组件为开发者画板时,才有效,且本事件会被多次触发,"
+            注释 = "例如,您所播放的视频一秒大概有25帧.那么这一秒内,就会触发25次本事件.">
+    参数 所绘制图像对象 <类型 = 位图类 注释 = "当前所绘制图像对象.">
+
+    方法 缓存进度被改变 <公开 定义事件 类型 = 整数 注释 = "当媒体缓存进度被改变时,将触发本事件." 注释 = "请注意:本事件,必须在执行\"播放\"方法时,指定开启缓存以及缓存路径,才可被触发.">
+    参数 当前所缓存路径 <类型 = 文件名类 注释 = "当前媒体缓存路径">
+    参数 当前所缓存媒体 <类型 = 文本型 注释 = "当前媒体路径,指的是网络视频URL.">
+    参数 当前缓存百分比 <类型 = 整数 注释 = "当前媒体缓存的百分比.">
+
+    方法 尺寸被改变 <公开 定义事件 类型 = 整数 注释 = "  当获得所加载的视频尺寸(宽度/高度)时,将触发本事件,您可在本事件下对播放器" 注释 = "设置填充方式.">
+    参数 新宽度 <类型 = 整数 注释 = "所加载视频的宽度.">
+    参数 新高度 <类型 = 整数 注释 = "所加载视频的高度.">
+
+    方法 GIF进度被改变 <公开 定义事件 类型 = 整数 注释 = "  当录制GIF进度被改变时,将触发本事件." 注释 = "  请注意: Gif录制,是不停的截取视频图像,然后将所截的所有图像按顺序都合并在一起,本事件则是通知当"
+            注释 = "前已合并数量以及所需合并的图像数量.">
+    参数 当前处理数量 <类型 = 整数 注释 = "当前已经合并的图像数量.">
+    参数 总需处理数量 <类型 = 整数 注释 = "所需合并的图像数量.">
+
+    方法 GIF合成完毕 <公开 定义事件 类型 = 整数 注释 = "当Gif合并完毕之后,将触发本事件.">
+    参数 是否成功 <类型 = 逻辑型 注释 = "当前Gif合成,是否成功.">
+    参数 所保存文件 <类型 = 文件名类 注释 = "Gif图像所保存路径以及文件名.">
+
+    方法 截图完毕 <公开 定义事件 类型 = 整数 注释 = "当截图完毕后,将触发本事件.">
+    参数 所截取图像位图 <类型 = 位图类 注释 = "本次所截取图像位图对象.">
+
+    方法 播放错误 <公开 定义事件 类型 = 整数 注释 = "当播放媒体失败时,触发本事件,并且提供错误类型与错误代码.">
+    参数 错误原因 <类型 = 播放错误类型 注释 = "错误类型,具体值可以参考: 播放错误类型.xxx">
+    参数 错误代码 <类型 = 播放错误代码 注释 = "错误代码,具体值可以参考: 播放错误代码.xxx.">
+
+    # 读写属性------
+
+    方法 取消画面预览 <公开 属性写 注释 = "设置是否取消(暂停)将视频画面时时渲染至播放器画板上." 注释 = "请注意:" 注释 = "  1.您必须在开始播放后,才可以执行本方法,设置继续或暂停画面渲染."
+            注释 = "  2.本方法对于\"开发者画板\"无效,因为使用开发者画板,将允许用户自行绘制画面,所以不受本方法限制." "">
+    参数 是否取消预览 <类型 = 逻辑型 注释 = "是否取消预览,传入真则取消(暂停)画面渲染,传入假则开始画面渲染." @常量参数 = 真>
+    {
+        如果 (渲染组件 == 渲染组件模式.开发者画板)
+        {
+            返回
+        }
+        @ @m<RUN_UI_ACTION> (  GetHSPlayer().cancelPreview ( @<是否取消预览> ) )
+    }
+
+    方法 启用开发者模式 <公开 属性写 注释 = "  当您选择使用\"开发者画板\"作为渲染组件时,开启本属性,播放器将允许用户通过事件\"帧图像被更新\"实时"
+            注释 = "接收视频画面位图对象,并且在该事件下将位图对象绘制到播放器中.本属性默认为关闭状态.">
+    参数 是否开启 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetHSPlayer().setUseDrawFream (@<是否开启>) )
+    }
+
+    方法 启用硬解 <公开 属性写 注释 = "设置播放器是否使用硬件解码." 注释 = "请注意: 如果您所欲启用或禁用硬解,则您必须先释放播放器.">
+    参数 是否支持硬解 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetHSPlayer().setEnableMediaCodec (@<是否支持硬解>) )
+    }
+
+    方法 启用硬解 <公开 属性读 类型 = 逻辑型 注释 = "获取播放器是否正在使用硬件解码." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSPlayer().getEnableMediaCodec ()
+    }
+
+    方法 启用自动旋转 <公开 属性写 注释 = "设置播放器是否根据重力,自动切换方向.">
+    参数 是否自动切换方向 <类型 = 逻辑型 注释 = "是否允许自动切换方向." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().setAutoRotate(@<是否自动切换方向>))
+    }
+
+    方法 启用自动旋转 <公开 属性读 类型 = 逻辑型 注释 = "获取播放器是否根据重力,自动切换方向." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSPlayer().getAutoRotate()
+    }
+
+    方法 播放宽度 <公开 属性读 类型 = 整数 注释 = "取得当前视频,在播放器中的宽度." 注释 = "请注意: 获取成功,则返回播放视频时的宽度,失败则返回-1." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> (-1, GetHSPlayer().getPlayVideoWidth ())
+    }
+
+    方法 视频宽度 <公开 属性读 类型 = 整数 注释 = "获得当前播放器,所播放的视频宽度." 注释 = "请注意: 获取成功,则返回播放视频时的宽度,失败则返回-1." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSPlayer().getVideoSize () [0]
+    }
+
+    方法 视频高度 <公开 属性读 类型 = 整数 注释 = "获得当前播放器,所播放的视频高度." 注释 = "请注意: 获取成功,则返回播放视频时的高度,失败则返回-1." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSPlayer().getVideoSize () [1]
+    }
+
+    方法 画面旋转 <公开 属性写 注释 = "设置视频画面为镜像旋转(通用属性)." 注释 = "请注意:此效果只适用于\"开发者画板\"">
+    参数 旋转角度 <类型 = 整数 注释 = "所欲设置角度,分比为0,90,180,270." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSPlayer().setRotation (@<旋转角度>))
+    }
+
+    方法 播放速度 <公开 属性写 注释 = "设置媒体播放速度,有效值为0.0-2.0,1为正常速度,小于1则减速,大于1则加速,仅适用于IJK内核."
+            注释 = "请注意: 本属性只适用于IJK播放内核,对于系统播放内核无效,如果您自行扩展播放内核,请自行处理播放速度.">
+    参数 所欲设置播放速度 <类型 = 小数 注释 = "有效范围为: 0.0 - 2.0" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>( GetHSPlayer().setSpeed ( (float) @<所欲设置播放速度>) )
+    }
+
+    方法 资产媒体 <公开 属性写 注释 = "设置资产中的媒体文件." 注释 = "请注意: 资产中的媒体,只支持循环播放,不支持重播,如果想要实现重播,请重新调用本属性,然后进行播放.">
+    参数 所欲设置媒体文件名 <类型 = 文本型 注释 = "所欲设置资产中的媒体名称." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @    android.content.res.AssetFileDescriptor afd = null;
+        @    android.content.res.AssetManager am = @dt<应用程序>.sGetApp ().getResources ().getAssets ();
+        @    afd = am.openFd(@<所欲设置媒体文件名>);
+        @    GetHSPlayer ().setAssetFileDescriptor (afd);
+        @ )
+    }
+
+    方法 是否为全屏 <公开 属性读 类型 = 逻辑型 注释 = "获取当前播放器是否为全屏(横屏全屏)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSPlayer().isFullScreen ()
+    }
+
+    方法 是否为小屏 <公开 属性读 类型 = 逻辑型 注释 = "获取当前播放器是否为小屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSPlayer().isTinyScreen ()
+    }
+
+    方法 媒体长度 <公开 属性读 类型 = 长整数 注释 = "获取当前所播放媒体总长度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSPlayer().getDuration ()
+    }
+
+    方法 当前播放位置 <公开 属性读 类型 = 长整数 注释 = "获取当前媒体所播放位置(进度)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSPlayer().getCurrentPosition ()
+    }
+
+    方法 当前播放位置 <公开 属性写 注释 = "设置当前媒体所播放位置(进度)." 注释 = "请注意: 所设置的播放位置,不可大于媒体长度,且不可小于0.">
+    参数 所欲设置位置 <类型 = 长整数 注释 = "所欲设置播放位置" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().seekTo (@<所欲设置位置>))
+    }
+
+    方法 系统最大音量等级 <公开 属性读 类型 = 整数 注释 = "获取系统最大音量等级." @禁止流程检查 = 真>
+    {
+        @ if (manager == null)
+        @     manager = (android.media.AudioManager) GetHSPlayer().getContext().getSystemService(android.content.Context.AUDIO_SERVICE);
+        @ return manager.getStreamMaxVolume (android.media.AudioManager.STREAM_MUSIC);
+    }
+
+    方法 系统音量等级 <公开 属性读 类型 = 整数 注释 = "获取系统媒体音量等级." 注释 = "请注意: 本属性所获取的音量为系统媒体音量等级." @禁止流程检查 = 真>
+    {
+        @ if (manager == null)
+        @     manager = (android.media.AudioManager) GetHSPlayer().getContext().getSystemService(android.content.Context.AUDIO_SERVICE);
+        @ return manager.getStreamVolume(android.media.AudioManager.STREAM_MUSIC);
+    }
+
+    方法 系统音量等级 <公开 属性写 注释 = "  设置系统媒体音量等级." 注释 = "  请注意: 本播放器所调节的音量为系统音量等级(系统媒体播放音量),如果您想要针对播放器设置音量(与系统媒体音量无关),"
+            注释 = "请使用\"置音量()\",本属性等同于\"音频管理器.置音频音量()\".">
+    参数 所欲设置音量等级 <类型 = 整数 注释 = "所欲设置音量等级,并非是音量值,这个音量等级,不同厂家的手机,甚至不同型号的手机都不同,最大等级,则是最大音量,0则为静音.">
+    {
+        @ if (manager == null)
+        @     manager = (android.media.AudioManager) GetHSPlayer().getContext().getSystemService(android.content.Context.AUDIO_SERVICE);
+        @ if (@<所欲设置音量等级> > manager.getStreamMaxVolume (android.media.AudioManager.STREAM_MUSIC))
+        @     @<所欲设置音量等级> = manager.getStreamMaxVolume (android.media.AudioManager.STREAM_MUSIC);
+        @ manager.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, (int) @<所欲设置音量等级>, 0);
+    }
+
+    方法 启用循环播放 <公开 属性写 注释 = "设置播放器是否循环播放媒体.">
+    参数 是否循环播放 <类型 = 逻辑型 注释 = "是否循环播放." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().setLooping (@<是否循环播放>))
+    }
+
+    方法 启用循环播放 <公开 属性读 类型 = 逻辑型 注释 = "设置播放器是否循环播放媒体." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(false, GetHSPlayer().getLooping ())
+    }
+
+    方法 正在播放 <公开 属性读 类型 = 逻辑型 注释 = "  获取播放器当前是否处于播放状态." 注释 = "  请注意:本属性将返回播放器是正在播放视频,即便为暂停状态,也会返回真,如果想要判"
+            注释 = "断是否已经暂停播放,请使用属性\"是否已暂停\"" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> (false, GetHSPlayer().isInPlaybackState1 ())
+    }
+
+    方法 是否已暂停 <公开 属性读 类型 = 逻辑型 注释 = "获取当前播放器是否已经暂停播放." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSPlayer().isPlaying () == true ? false : true
+    }
+
+    方法 缓冲位置 <公开 属性读 类型 = 整数 注释 = "取得视频缓存进度." 注释 = "请注意: 如果播放器还未开始播放,或已播放结束,本属性将返回0" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> (0, GetHSPlayer().getBufferedPercentage ())
+    }
+
+    方法 渲染组件 <公开 属性读 类型 = 渲染组件模式 注释 = "获取当前视频渲染组件." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> (@<渲染组件模式.开发者画板>, GetHSPlayer().getUsingSurfaceType ())
+    }
+
+    方法 渲染组件 <公开 属性写 注释 = "设置当前视频渲染组件." 注释 = "请注意: 如果您需要播放时,支持添加滤镜效果,请使用GL画板组件." @禁止流程检查 = 真>
+    参数 所欲设置渲染组件 <类型 = 渲染组件模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetHSPlayer().setUsingSurfaceType (@<所欲设置渲染组件>) )
+    }
+
+    方法 启用日志 <公开 属性读 类型 = 逻辑型 注释 = "获取是否启用日志输出." @禁止流程检查 = 真>
+    {
+        @ return com.bjtime.videoplayer.config.PlayConfig.getEnableLog ();
+    }
+
+    方法 启用日志 <公开 属性写 注释 = "设置是否禁用so库的日志输出,仅适用于IJK内核.">
+    参数 是否启用日志输出 <类型 = 逻辑型>
+    {
+        @ com.bjtime.videoplayer.config.PlayConfig.setEnableLog (@<是否启用日志输出>);
+    }
+
+    方法 启用焦点 <公开 属性读 类型 = 逻辑型 注释 = "获取播放器是否启用音频焦点." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> (false, GetHSPlayer().getEnableAudioFocus ())
+    }
+
+    方法 启用焦点 <公开 属性写 注释 = "设置是否启用音频焦点." 注释 = "请注意: 为了避免多个APP同时播放音频,请开启本属性,本属性开启后,其他app播放音频时,本播放器将会自动暂停播放.">
+    参数 是否启用媒体焦点 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetHSPlayer().setEnableAudioFocus (@<是否启用媒体焦点>) )
+    }
+
+    方法 预置进度 <公开 属性写 注释 = "预先设置播放进度,当视频被加载完毕后,自动跳到所指定位置进行播放." 注释 = "请注意:本属性所设置值,不可超过媒体总长度(媒体长度)以及不可小于0.">
+    参数 所欲设置进度值 <类型 = 长整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetHSPlayer().skipPositionWhenPlay ((int) @<所欲设置进度值>) )
+    }
+
+    方法 视频填充方式 <公开 属性读 类型 = 视频填充方式 注释 = "获取当前播放器视频填充方式." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> (0, GetHSPlayer().getScreenScale () )
+    }
+
+    方法 视频填充方式 <公开 属性写 注释 = "设置当前播放器视频填充方式.">
+    参数 所欲设置填充方式 <类型 = 视频填充方式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetHSPlayer().setScreenScale (@<所欲设置填充方式>) )
+    }
+
+    方法 缓冲速度 <公开 属性读 类型 = 长整数 注释 = "本属性所返回的,其实是缓冲过程中的网速." 注释 = "请注意: 如果当前播放器还未播放,或已经播放完毕,本属性将返回0." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> ( 0, GetHSPlayer().getTcpSpeed () )
+    }
+
+    方法 缓冲网速 <公开 属性读 类型 = 文本型 注释 = "将缓冲速度格式化为文本型" @禁止流程检查 = 真>
+    {
+        @ long speed = GetHSPlayer().getTcpSpeed ();
+        @ String text = "";
+        @ if (speed >= 0 && speed < 1024) {
+        @     text = speed + " KB/s";
+        @ } else if (speed >= 1024 && speed < (1024 * 1024)) {
+        @     text = Double.toString(speed / 1024) + " KB/s";
+        @ } else if (speed >= (1024 * 1024) && speed < (1024 * 1024 * 1024)) {
+        @     text = Double.toString(speed / (1024 * 1024)) + " MB/s";
+        @ }
+        @ return text;
+    }
+
+    方法 地址 <公开 属性写 注释 = "设置所欲播放的媒体地址." 注释 = "请注意:" 注释 = "  1.本属性可接受http,https,rtsp,rtmp,ffconn等多种协议,也可播放本地媒体文件,但是不支持设置"
+            注释 = "资产中的视频文件,如果您所欲播放资产中的媒体文件,请使用属性\"资产媒体\"." 注释 = "  2.如果您使用IJK播放器内核,则本属性将支持在URL地址之前加入\"ijklivehook\"文本,加入此文本之"
+            注释 = "后,如果播放过程中断开网络,则播放器会进入等待连接模式,网络连接后,播放器继续播放.">
+    参数 所欲设置媒体地址 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>( GetHSPlayer().setUrl(@<所欲设置媒体地址>) )
+    }
+
+    方法 地址 <公开 属性读 类型 = 文本型 注释 = "获取所欲播放的媒体地址." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSPlayer().getUrl()
+    }
+
+    方法 正在录制GIF <公开 属性读 类型 = 逻辑型 注释 = "取得当前是否正在录制GIF." @禁止流程检查 = 真>
+    {
+        @ return (mTimer == null &&  mTask == null) == true ? false : true;
+    }
+
+    # 普通方法----
+
+    方法 进入小屏幕 <公开 注释 = "本方法允许用户将播放器小屏化显示(类似于悬浮窗口,但是不可移动)." @禁止流程检查 = 真>
+    {
+        @ @m<RUN_E> (GetHSPlayer().startTinyScreen ())
+    }
+
+    方法 退出小屏幕 <公开 注释 = "本方法将小屏模式下的播放器,还原原本位置和尺寸." 注释 = "" @禁止流程检查 = 真>
+    {
+        @ @m<RUN_E> (GetHSPlayer().stopTinyScreen ())
+    }
+
+    方法 置小屏尺寸 <公开 注释 = "设置小屏模式下,播放器尺寸" @禁止流程检查 = 真>
+    参数 宽度 <类型 = 整数 注释 = "所欲设置播放器宽度." @常量参数 = 真>
+    参数 高度 <类型 = 整数 注释 = "所欲设置播放器高度." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSPlayer().setTinyScreenSize (new int[] {@<宽度>, @<高度>}))
+    }
+
+    方法 绘制帧图像 <公开 类型 = 逻辑型 注释 = "本方法允许用户将一个位图对象内的图像数据绘制到播放器中." 注释 = "请注意: 本方法仅在渲染组件为\"开发者画板\"使用才有效,对于高级画板与GL画板,将忽略本方法."
+            @禁止流程检查 = 真>
+    参数 所绘制位图图像对象 <类型 = 位图类>
+    {
+        @ @m<R_RUN_E> (false, GetHSPlayer().drawFrameImage (@<所绘制位图图像对象>))
+    }
+
+    方法 取缓存进度 <公开 类型 = 整数 注释 = "获取当前视频缓存进度." 注释 = "请注意: 只有您设置方法\"启用缓存\"为真,才会缓存视频." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> (0, GetHSPlayer().getBufferedPercentage ())
+    }
+
+    方法 取播放内核 <公开 类型 = 超级播放器内核基础类 注释 = "获取当前播放器所使用播放内核." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> (null, (@dt<超级播放器内核基础类>)GetHSPlayer().getPlayerCore () )
+    }
+
+    方法 置播放内核 <公开 注释 = "设置播放器内核." 注释 = "请注意:播放器默认使用IJK播放内核进行播放.">
+    参数 所欲设置内核 <类型 = 超级播放器内核基础类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(
+        @   if (@<所欲设置内核> != null)
+        @       GetHSPlayer().setPlayerCore (@<所欲设置内核>);
+        @ )
+    }
+
+    方法 开始录制GIF <公开 注释 = "开始录制Gif.">
+    参数 所指定临时目录 <类型 = 文件名类 注释 = "所欲指定临时文件储存目录">
+    参数 图像压缩级别 <类型 = 整数 注释 = "与位图类\"压缩输出\"参数一样,此值越大,则图像越模糊,但是文件越小." @默认值 = 100>
+    参数 压缩图像格式 <类型 = 位图压缩格式 注释 = "设置图像压缩格式," @默认值 = 位图压缩格式.JPEG>
+    {
+        @ switch (@<压缩图像格式>) {
+        @     case @<位图压缩格式.JPEG>:  mCompressFormat = android.graphics.Bitmap.CompressFormat.JPEG; break;
+        @     case @<位图压缩格式.WEBP>:  mCompressFormat = android.graphics.Bitmap.CompressFormat.WEBP; break;
+        @     default:  mCompressFormat = android.graphics.Bitmap.CompressFormat.PNG; break;
+        @ }
+        @ mCompressLevel = @<图像压缩级别>;
+        @ mGifTempDir = @<所指定临时目录>;
+        @ mPicList.clear ();
+        取消录制GIF (假)  // 这个是为了防止当前有正在录制的任务.
+        @ mTimer = new java.util.Timer ();
+        @ mTask = new ShotImgTask ();
+        @ mTimer.schedule (mTask, 0, 1); // 启动间隔, 录制间隔
+    }
+
+    方法 停止录制GIF <公开 注释 = "停止录制,并且将保存临时图像合并为GIF.">
+    参数 GIF保存路径 <类型 = 文件名类 注释 = "所欲设置最终生成gif的保存路径." @常量参数 = 真>
+    {
+        取消录制GIF (假)
+        @ isShotImgSuccess = true;
+        // GIF合成及其耗时,所以放到线程中执行.
+        @ new Thread(new Runnable() {
+        @     @Override public void run() {
+        @         @<合成GIF> (@<GIF保存路径>, mPicList, 2);
+        @     }
+        @ }).start();
+    }
+
+    方法 取消录制GIF <公开 注释 = "取消Gif录制任务.">
+    参数 是否清理临时文件 <类型 = 逻辑型 注释 = "取消Gif录制后,是否清理临时文件." @默认值 = 真>
+    {
+        @ if (mTask != null) {
+        @     mTask.cancel ();
+        @     mTask = null;
+        @ }
+        @ if (mTimer != null) {
+        @     mTimer.cancel ();
+        @     mTimer = null;
+        @ }
+        @ if (@<是否清理临时文件>)
+        @     @<删除GIF临时文件> ();
+    }
+
+    方法 合成GIF <注释 = "内部方法,合并Gif.">
+    参数 所欲保存文件名 <类型 = 文件名类 @常量参数 = 真>
+    参数 所欲合成图像路径数组 <类型 = 文本列表类>
+    参数 所欲设置采样率 <类型 = 整数>
+    {
+        @ java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+        @ AnimatedGifEncoder mGifTool = new AnimatedGifEncoder();
+        @ mGifTool.start(baos);
+        @ mGifTool.setRepeat(0);
+        @ mGifTool.setDelay(0);
+
+        @ for (int i = 0; i < mPicList.size(); i++) {
+        @     final int c = i;
+        @     @m<RUN_ON_UI_THREAD> (@<GIF进度被改变> (c, mPicList.size()))
+        @     android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+        @     options.inSampleSize = @<所欲设置采样率>;
+        @     options.inJustDecodeBounds = true;
+        @     android.graphics.BitmapFactory.decodeFile(mPicList.get(i), options);
+        @     options.inJustDecodeBounds = false;
+        @     android.graphics.Bitmap bitmap = android.graphics.BitmapFactory.decodeFile(mPicList.get(i), options);
+        @     android.graphics.Bitmap pic = android.media.ThumbnailUtils.extractThumbnail(bitmap, (int) options.outWidth, (int) options.outHeight);
+        @     mGifTool.addFrame(pic);
+        @     bitmap.recycle();
+        @     pic.recycle();
+        @ }
+        @ mGifTool.finish();
+        @ try {
+        @     java.io.FileOutputStream fos = new java.io.FileOutputStream(@<所欲保存文件名>.getPath());
+        @     baos.writeTo(fos);
+        @     baos.flush();
+        @     fos.flush();
+        @     baos.close();
+        @     fos.close();
+        @ } catch (java.io.IOException e) {
+        @     // 因为是从线程调用的,所以通过宏RUN_ON_UI_THREAD,以UI线程通知事件
+        @     @m<RUN_ON_UI_THREAD> (@<GIF合成完毕> (false, @<所欲保存文件名>))
+        @     @<删除GIF临时文件> ();
+        @     return;
+        @ }
+        @ @m<RUN_ON_UI_THREAD> (@<GIF合成完毕> (true, @<所欲保存文件名>))
+        @ @<删除GIF临时文件> ();
+    }
+
+    方法 删除GIF临时文件 <注释 = "内部方法,清空Gif临时文件.">
+    {
+        @ new Thread(new Runnable() {
+        @     @Override public void run() {
+        @         for (int i = 0; i < mPicList.size(); i++) {
+        @             new java.io.File (mPicList.get (i)).delete ();
+        @         }
+        @     }
+        @ }).start();
+    }
+
+    方法 置音量 <公开 注释 = "  设置媒体播放音量." 注释 = "  请注意: 本方法所设置音量,为播放器的音量,与系统媒体音量无关,只针对播放器有效,请您注意一点,如果您使用本方法,将"
+            注释 = "播放器音量设为了0,那么无论您的系统音量有多大,播放器始终会静音播放.">
+    参数 左声道音量 <类型 = 小数 注释 = "所欲设置左声道音量." @常量参数 = 真>
+    参数 右声道音量 <类型 = 小数 注释 = "所欲设置右声道音量." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().setVolume ((float)@<左声道音量>, (float)@<右声道音量>))
+    }
+
+    方法 置地址 <公开 注释 = "设置所欲播放的媒体地址." 注释 = "请注意:" 注释 = "  1.本属性可接受http,https,rtsp,rtmp,ffconn等多种协议,也可播放本地媒体文件,但是不支持设置"
+            注释 = "资产中的视频文件,如果您所欲播放资产中的媒体文件,请使用属性\"资产媒体\"." 注释 = "  2.如果您使用IJK播放器内核,则本属性将支持在URL地址之前加入\"ijklivehook\"文本,加入此文本之"
+            注释 = "后,如果播放过程中断开网络,则播放器会进入等待连接模式,网络连接后,播放器继续播放.">
+    参数 所欲设置媒体地址 <类型 = 文本型 注释 = "所欲设置的媒体地址,可以为本地媒体或网络媒体." @常量参数 = 真>
+    参数 请求头文本 <类型 = 文本型 注释 = "请求网络媒体时,所提供的请求头." 注释 = "例如设置不允许重定向:" 注释 = "  请求头文本: \"android-allow-cross-domain-redirect\""
+            注释 = "  请求值文本: \"0\"" @默认值 = "" @常量参数 = 真>
+    参数 请求值文本 <类型 = 文本型 注释 = "请求网络媒体时,所提供的请求头值." @默认值 = "" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(
+        @     java.util.Map <String, String> h = new java.util.HashMap<String, String> ();
+        @     h.put (@<请求头文本>, @<请求值文本>);
+        @     GetHSPlayer().setUrl(@<所欲设置媒体地址>, h) 
+        @ )
+    }
+
+    方法 切换屏幕 <公开 注释 = "切换屏幕方向." 注释 = "请注意:" 注释 = "  1.本方法将自动判断横屏或竖屏,如果为竖屏,则切换到横屏,且将播放器填充到整个窗口," 注释 = "同时会隐藏标题栏(如果存在),虚拟导航栏,状态栏."
+            注释 = "  2.本播放器切换屏幕方向的原理是,先从窗口中把播放器移除(这个过程及其短暂),然后为" 注释 = "窗口设置方向标志,最后将之前所移除的播放器添加到窗口中的根布局中,这个过程虽然很短"
+            注释 = "暂,但是依然会因为渲染组件被移除了,导致播放器内核无法将内容渲染至组件上,虽然不会出" 注释 = "现任何错误,但是会导致so内部找不到渲染组件,而输出一条或多条提示内容,请放心,这只是"
+            注释 = "提示,并非错误.如果不想输出这种错误,请在执行本方法时,将本方法的参数\"是否暂停播放\"设" 注释 = "为真,这样,开始切换屏幕方向的时候,就会暂停播放(暂停画面渲染),就不会输出任何信息了."
+            注释 = "  3.如果您按照第二个方法,旋转屏幕时,暂停播放,那么当您旋转完毕后,会发现播放器黑屏显" 注释 = "示,没有任何内容,这是因为,当暂停播放后,播放器内核就已经不再向组件进行渲染视频画面了,"
+            注释 = "如果想要旋转后还继续显示暂停之前的画面,您可以在播放器上方放置一个图片框,播放器播放" 注释 = "的时候,隐藏这个图片框,当播放器暂停后,显示这个图片框,图片框设置图片为暂停之前的画面."
+            注释 = "  如果不暂停播放,将会输出\"SDL_Android_NativeWindow_display_l: ANativeWindow_lock" 注释 = ": failed -19\".">
+    参数 是否暂停播放 <类型 = 逻辑型 @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().getPlayerContro().doStartStopFullScreen (@<是否暂停播放>))
+    }
+
+    方法 退出全屏 <公开 注释 = "退出全屏状态(横屏)." 注释 = "请注意:" 注释 = "  1.本播放器切换屏幕方向的原理是,先从窗口中把播放器移除(这个过程及其短暂),然后"
+            注释 = "为窗口设置方向标志,最后将之前所移除的播放器添加到窗口中的根布局中,这个过程虽然" 注释 = "很短暂,但是依然会因为渲染组件被移除了,导致播放器内核无法将内容渲染至组件上,虽然"
+            注释 = "不会出现任何错误,但是会导致so内部找不到渲染组件,而输出一条或多条提示内容,请放心" 注释 = ",这只是提示,并非错误.如果不想输出这种错误,请在执行本方法时,将本方法的参数\"是否"
+            注释 = "暂停播放\"设为真,这样,开始切换屏幕方向的时候,就会暂停播放(暂停画面渲染),就不会输" 注释 = "出任何信息了." 注释 = "  2.如果您按照第一个方法,旋转屏幕时,暂停播放,那么当您旋转完毕后,会发现播放器黑"
+            注释 = "屏显示,没有任何内容,这是因为,当暂停播放后,播放器内核就已经不再向组件进行渲染视" 注释 = "频画面了,如果想要旋转后还继续显示暂停之前的画面,您可以在播放器上方放置一个图片"
+            注释 = "框,播放器播放的时候,隐藏这个图片框,当播放器暂停后,显示这个图片框,图片框设置图片" 注释 = "为暂停之前的画面."
+            注释 = "  如果不暂停播放,将会输出\"SDL_Android_NativeWindow_display_l: ANativeWindow_lock" 注释 = ": failed -19\".">
+    参数 是否暂停播放 <类型 = 逻辑型 @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().getPlayerContro().getMediaPlayer().stopFullScreen(@<是否暂停播放>))
+    }
+
+    方法 进入全屏 <公开 注释 = "进入全屏状态(横屏)." 注释 = "请注意:" 注释 = "  1.本播放器切换屏幕方向的原理是,先从窗口中把播放器移除(这个过程及其短暂),然后"
+            注释 = "为窗口设置方向标志,最后将之前所移除的播放器添加到窗口中的根布局中,这个过程虽然" 注释 = "很短暂,但是依然会因为渲染组件被移除了,导致播放器内核无法将内容渲染至组件上,虽然"
+            注释 = "不会出现任何错误,但是会导致so内部找不到渲染组件,而输出一条或多条提示内容,请放心" 注释 = ",这只是提示,并非错误.如果不想输出这种错误,请在执行本方法时,将本方法的参数\"是否"
+            注释 = "暂停播放\"设为真,这样,开始切换屏幕方向的时候,就会暂停播放(暂停画面渲染),就不会输" 注释 = "出任何信息了." 注释 = "  2.如果您按照第一个方法,旋转屏幕时,暂停播放,那么当您旋转完毕后,会发现播放器黑"
+            注释 = "屏显示,没有任何内容,这是因为,当暂停播放后,播放器内核就已经不再向组件进行渲染视" 注释 = "频画面了,如果想要旋转后还继续显示暂停之前的画面,您可以在播放器上方放置一个图片"
+            注释 = "框,播放器播放的时候,隐藏这个图片框,当播放器暂停后,显示这个图片框,图片框设置图片" 注释 = "为暂停之前的画面."
+            注释 = "  如果不暂停播放,将会输出\"SDL_Android_NativeWindow_display_l: ANativeWindow_lock" 注释 = ": failed -19\".">
+    参数 是否暂停播放 <类型 = 逻辑型 @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().getPlayerContro().getMediaPlayer().startFullScreen (@<是否暂停播放>))
+    }
+
+    方法 置滤镜 <公开 注释 = "为播放器设置滤镜效果." 注释 = "请注意; 如果您所欲支持滤镜效果,请一定要设置渲染组件为GL画板组件,否则将不支持滤镜.">
+    参数 所欲设置滤镜对象 <类型 = 滤镜基础类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>( GetHSPlayer().setEffect (@<所欲设置滤镜对象>) )
+    }
+
+    方法 截图 <公开 注释 = "  截取播放器当前画面." 注释 = "  请注意: 本方法截图完毕后,将通过事件\"截图完毕\"通知您,如果您所使用的渲染组件为GL画板,并且设置了滤镜"
+            注释 = "效果,那么所截取的图像将会带有滤镜效果.如果您将渲染组件设为高级画板,则无法截图,高级画板模式下,即使执" 注释 = "行本方法,也不会进行截图,也不会触发事件\"截图完毕\".请使用\"软解截图\"进行图像截取.">
+    {
+        @ @m<RUN_UI_ACTION>( GetHSPlayer().ShotImage ( new com.bjtime.videoplayer.widget.IShotImageListener () {
+        @     @Override
+        @     public void getBitmap (final android.graphics.Bitmap bitmap) {
+        @         @<截图完毕> (bitmap);
+        @     }
+        @ }) )
+    }
+
+    方法 "//录制直播流" <公开 类型 = 整数 注释 = "开始录制直播视频.(测试方法,请勿用于实际项目),仅适用于IJK内核." 注释 = "请注意:" 注释 = "  1.本方法不支持硬解模式下录制."
+            注释 = "  2.本方法只可以录制直播媒体,对于点播媒体无效." 注释 = "  3.本方法目前只适用于\"IJK播放器内核\",对于\"系统播放器内核\"无效." @禁止流程检查 = 真 "">
+    参数 视频保存路径 <类型 = 文本型>
+    {
+        @ @m<R_RUN_E>(-1, GetHSPlayer().startRec (@<视频保存路径>) ) // 位与 ff_play.c 775L
+    }
+
+    方法 "//停止录制直播流" <公开 类型 = 整数 注释 = "停止正在进行的直播录制.(测试方法,请勿用于实际项目),仅适用于IJK内核." 注释 = "请注意:本方法目前只适用于\"IJK播放器内核\",对于\"系统播放器内核\"无效."
+            @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(-1, GetHSPlayer().stopRec () ) // 位与 ff_play.c 890L
+    }
+
+    方法 播放 <公开 注释 = "开始播放媒体." 注释 = "请注意: 本方法支持缓存媒体,但是只支持点播媒体,对于直播媒体无效.">
+    参数 是否缓存本视频 <类型 = 逻辑型 注释 = "是否缓存当前所播放的媒体." @默认值 = 假>
+    参数 所欲设置缓存路径 <类型 = 文件名类 注释 = "所欲设置的缓存路径,所缓存的媒体,将会被储存至该路径." @默认值 = 空对象>
+    {
+        @ @m<RUN_E>(
+        @     GetHSPlayer().isCache = @<是否缓存本视频>;
+        @     GetHSPlayer().mCachePath = @<所欲设置缓存路径>;
+        @     GetHSPlayer().start ())
+    }
+
+    方法 暂停 <公开 注释 = "暂停播放.">
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().pause ())
+    }
+
+    方法 继续 <公开 注释 = "继续播放.">
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().resume ())
+    }
+
+    方法 停止 <公开 注释 = "停止播放.">
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().stopPlayback())
+    }
+
+    方法 释放 <公开 注释 = "释放播放器.">
+    {
+        @ @m<RUN_E>(
+        @    if (@<取播放内核> () instanceof @dt<超级播放器内核基础类>)
+        @        GetHSPlayer().release(true);
+        @     else
+        @         GetHSPlayer().release(false);
+        @ )
+    }
+
+    方法 重新播放 <公开 注释 = "重新播放视频." 注释 = "请注意: 本方法,不支持重播资产中的媒体文件.">
+    参数 是否从头开始播放 <类型 = 逻辑型 注释 = "是否从头开始播放." @默认值 = 真 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(GetHSPlayer().replay (@<是否从头开始播放>))
+    }
+
+    方法 置控制器 <公开 注释 = "为播放器设置控制器." 注释 = "请注意: 本方法允许传入空对象参数,如果参数为空对象,则取消已设置的控制器.">
+    参数 所欲设置控制器对象 <类型 = 控制器基础类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(
+        @     GetHSPlayer().setVideoController(@<所欲设置控制器对象>);
+        @     @<所欲设置控制器对象>.setVideoView (GetHSPlayer())
+        @ )
+    }
+
+    方法 取控制器 <公开 类型 = 控制器基础类 注释 = "为播放器设置控制器." 注释 = "请注意: 本方法允许传入空对象参数,如果参数为空对象,则取消已设置的控制器." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null, (@dt<控制器基础类>)GetHSPlayer().getVideoController())
+    }
+
+    方法 开始替换绿幕位图 <公开 注释 = "将视频中的绿幕背景,替换为指定位图图像." 注释 = "请注意:" 注释 = "  1.您必须将渲染组件,设置为\"滤幕画板\",此方法才可生效."
+            注释 = "  2.此方法,您必须保证所提供的位图对象为有效对象,且您不可自行对位图对象进行释放或回收," 注释 = "否则将会引起播放的画面出现错误(大部分错误,为前景图像部分变成黑色)."
+            注释 = "  3.所提供的图像尺寸,最好与视频尺寸保持一致,这样,在调整播放器尺寸(实际叫做 视频填充方" 注释 = "式),背景图与视频会达到完美的缩放同步,如果尺寸不一致,则会出现缩放度不同步的情况.">
+    参数 位图对象 <类型 = 位图类 @常量参数 = 真>
+    {
+        如果 (渲染组件 != 渲染组件模式.滤幕画板 && 正在播放 == 真)
+        {
+            返回
+        }
+        @ @m<RUN_UI_ACTION> (GetHSPlayer().startGreen (@<位图对象>))
+    }
+
+    方法 开始替换绿幕资源 <公开 注释 = "将视频中的绿幕背景,替换为指定资源图像." 注释 = "请注意:" 注释 = "  1.您必须将渲染组件,设置为\"滤幕画板\",此方法才可生效."
+            注释 = "  2.此方法,您必须将提供有效的资源ID(可绘制资源),如果提供的可绘制资源无效," 注释 = "程序将使用默认的图像资源进行替换."
+            注释 = "  3.所提供的图像尺寸,最好与视频尺寸保持一致,这样,在调整播放器尺寸(实际叫" 注释 = "做 视频填充方式),背景图与视频会达到完美的缩放同步,如果尺寸不一致,则会出现" 注释 = "缩放度不同步的情况.">
+    参数 资源ID <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        如果 (渲染组件 != 渲染组件模式.滤幕画板 && 正在播放 == 真)
+        {
+            返回
+        }
+        @ if (@<资源ID> == 0)
+        @     @m<RUN_UI_ACTION> (GetHSPlayer().startGreen (@<资源反射工具类.取可绘制资源ID>("bitime_default_green_video_back_image_haha_lai_wan_wan_ya_shuai_ge")))
+        @ else 
+        @     @m<RUN_UI_ACTION> (GetHSPlayer().startGreen (@<资源ID>))
+    }
+
+    方法 开始替换绿幕颜色 <公开 注释 = "将视频中的绿幕背景,替换为指定颜色值." 注释 = "请注意: 您必须将渲染组件,设置为\"滤幕画板\",此方法才可生效.">
+    参数 所欲替换颜色 <类型 = 整数>
+    {
+        变量 临时位图 <参考 类型 = 位图类>
+        变量 滑板对象 <参考 类型 = 画板类>
+        临时位图 = 位图类.从尺寸创建 (10, 10, 位图配置格式.RGB565)  // 尺寸没有多大意义, 因为播放器内部,会将图像进行缩放,只要不是0即可.
+        滑板对象 = 画板类.从位图创建 (临时位图)
+        滑板对象.填充颜色 (所欲替换颜色)
+        开始替换绿幕位图 (临时位图)
+    }
+
+    方法 开始录制视频 <公开 注释 = "开始录制正在播放的视频." 注释 = "请注意:" 注释 = "  1.必须使用滤幕画板来当做渲染组件," 注释 = "  2.录制期间,不可切换渲染组件,否则将可能会引发崩溃."
+            注释 = "  3.您必须在视频播放完毕之前,停止录制,否则所录制出来的视频文件将会无效." 注释 = "  4.如果您在录制之前,没有开启替换背景的功能,则录制期间,也不允许开启,否则将会引起崩溃.">
+    参数 视频保存文件名 <类型 = 文本型 @常量参数 = 真>
+    {
+        如果 (渲染组件 != 渲染组件模式.滤幕画板)
+        {
+            返回
+        }
+        @ @m<RUN_UI_ACTION> (GetHSPlayer().startRecord (@<视频保存文件名>)); //@<视频保存文件名>
+    }
+
+    方法 停止录制视频 <公开 注释 = "停止录制视频.">
+    {
+        如果 (渲染组件 != 渲染组件模式.滤幕画板)
+        {
+            返回
+        }
+        @ @m<RUN_UI_ACTION> (GetHSPlayer().stopRecord ());
+    }
+
+    # 相机控制代码------
+
+    方法 检查相机 <类型 = 逻辑型 注释 = "检查相机对象是否正常." @禁止流程检查 = 真>
+    参数 当前相机对象 <类型 = 超级播放器内核基础类>
+    {
+        @ return @<当前相机对象> != null &&  @<当前相机对象> instanceof @dt<摄像头内核类> == true;
+    }
+
+    方法 摄像头 <公开 类型 = 摄像头类 注释 = "检查相机对象是否正常." @禁止流程检查 = 真>
+    {
+        返回 (((摄像头内核类)取播放内核 ()).摄像头)
+    }
+
+    方法 相机_开始预览 <公开 注释 = "开始将相机图像渲染至展示组件." 注释 = "请注意: 如果使用摄像头内核类, 则您必须将渲染组件设为开发者画板,或高级画板,GL画板不支持摄像机.">
+    {
+        如果 (检查相机 (取播放内核 ()) == 真)
+        {
+            变量 临时对象 <参考 类型 = 摄像头内核类>
+            临时对象 = (摄像头内核类)取播放内核 ()
+            挂接事件 (临时对象)
+            临时对象.播放 ()
+        }
+    }
+
+    方法 相机_预览方向 <公开 注释 = "设置相机预览画面方向,0与180为左右横屏,90-270为上下竖屏.">
+    参数 所欲设置方向 <类型 = 整数>
+    {
+        如果 (检查相机 (取播放内核 ()) == 真)
+        {
+            ((摄像头内核类)取播放内核 ()).方向 (所欲设置方向)
+        }
+    }
+
+    方法 相机_开始聚焦 <公开 注释 = "设置相机开始聚焦.">
+    {
+        如果 (检查相机 (取播放内核 ()) == 真)
+        {
+            ((摄像头内核类)取播放内核 ()).聚焦 ()
+        }
+    }
+
+    方法 相机_启用闪光灯 <公开 属性写 注释 = "设置相机闪光灯模式.">
+    参数 所欲设置闪光灯模式 <类型 = 摄像头闪光灯模式>
+    {
+        如果 (检查相机 (取播放内核 ()) == 真)
+        {
+            ((摄像头内核类)取播放内核 ()).闪光灯 (所欲设置闪光灯模式)
+        }
+    }
+
+    方法 相机_启用闪光灯 <公开 属性读 类型 = 摄像头闪光灯模式 注释 = "获取相机闪光灯模式.">
+    {
+        如果 (检查相机 (取播放内核 ()) == 真)
+        {
+            返回 (((摄像头内核类)取播放内核 ()).是否已开启闪光灯 ())
+        }
+        返回 (摄像头闪光灯模式.关闭)
+    }
+
+    方法 相机_开始录像 <公开 类型 = 逻辑型 注释 = "开始通过相机录制视频.">
+    参数 视频储存目录 <类型 = 文本型>
+    参数 媒体录制方向 <类型 = 整数 注释 = "默认为90度方向,如果是用手机录制,且所使用摄像头为后置摄像头,那么90度为竖屏." @默认值 = 90>
+    参数 媒体录制视频编码 <类型 = 媒体录制视频编码 @默认值 = 媒体录制视频编码.H264>
+    参数 媒体录制音频编码 <类型 = 媒体录制音频编码 @默认值 = 媒体录制音频编码.ACC>
+    参数 媒体录制编码比特率 <类型 = 整数 注释 = "20971520‬" 注释 = "20779630592" @默认值 = 20971520>
+    参数 媒体录制视频宽度 <类型 = 整数 @默认值 = 1920>
+    参数 媒体录制视频高度 <类型 = 整数 @默认值 = 1080>
+    参数 媒体录制视频采样率 <类型 = 整数 @默认值 = 30>
+    参数 媒体录制音频编码比特率 <类型 = 整数 注释 = "‭52428800‬" @默认值 = 52428800>
+    参数 媒体录制音频采样率 <类型 = 整数 @默认值 = 48000>
+    {
+        如果 (检查相机 (取播放内核 ()) == 真)
+        {
+            返回 (((摄像头内核类)取播放内核 ()).开始录像 (视频储存目录, 媒体录制方向, 媒体录制视频编码, 媒体录制音频编码, 媒体录制编码比特率, 媒体录制视频宽度, 媒体录制视频高度, 媒体录制视频采样率, 媒体录制音频编码比特率, 媒体录制音频采样率))
+        }
+        返回 (假)
+    }
+
+    方法 相机_停止录像 <公开 注释 = "停止相机录制任务.">
+    {
+        如果 (检查相机 (取播放内核 ()) == 真)
+        {
+            ((摄像头内核类)取播放内核 ()).停止录制 ()
+        }
+    }
+
+    方法 相机_正在录制 <公开 属性读 类型 = 逻辑型 注释 = "取得相机是否正在录制视频.">
+    {
+        如果 (检查相机 (取播放内核 ()) == 真)
+        {
+            返回 (((摄像头内核类)取播放内核 ()).是否正在录制 ())
+        }
+        返回 (假)
+    }
+
+    方法 摄像头内核类_聚焦完毕 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 摄像头内核类>
+    参数 标记值 <类型 = 整数>
+    参数 聚焦成功 <类型 = 逻辑型>
+    {
+        聚焦完毕 (聚焦成功)
+        返回 (0)
+    }
+
+    方法 聚焦完毕 <公开 定义事件 类型 = 整数 注释 = "当摄像头聚焦完毕后,将通过本事件通知用户.">
+    参数 聚焦成功 <类型 = 逻辑型 注释 = "当前聚焦是否成功.">
+
+    # 本地代码------
+    # @begin
+    #     // 控制在TimerTask中截图.
+    #     private com.bjtime.fakeview.encoder.video.TextureMovieEncoder mEncoder;
+    #     private boolean isShotImgSuccess = true;
+    #     private ShotImgTask mTask;
+    #     private java.io.File mGifTempDir;
+    #     private android.media.AudioManager manager = null;
+    #     private int mCompressLevel = 100;
+    #     private android.graphics.Bitmap.CompressFormat mCompressFormat = android.graphics.Bitmap.CompressFormat.JPEG;
+    #     private java.util.Timer mTimer;
+    #     private java.util.List<String> mPicList = new java.util.ArrayList <String> ();
+    #    
+    #     protected void OnInitView (android.content.Context context, Object objInitData) {
+    #         super.OnInitView (context, objInitData);
+    #         GetHSPlayer().setOnErrorListener (new @dt<安卓超级播放器基础类>.OnErrorListener () {
+    #             @Override
+    #             public void onError (int w, int iw) { @<播放错误> (w, iw); }
+    #             @Override
+    #             public void onVideoSizeChanged(int videoWidth, int videoHeight) { 
+    #                 @<尺寸被改变> (videoWidth, videoHeight);
+    #             }
+    #             @Override
+    #             public void onCacheAvailable (java.io.File cacheFile, String url, int percentsAvailable) {
+    #                 @<缓存进度被改变> (cacheFile, url, percentsAvailable);
+    #             }
+    #             @Override
+    #             public void onGLDrawFrame (android.graphics.Bitmap bitmap) { 
+    #                 @<帧图像被更新> (bitmap);
+    #             } 
+    #             @Override
+    #             public void onStateChange (int state) {
+    #                 @<状态被改变> (state);
+    #             }
+    #             @Override
+    #             public boolean onNetworkChange (int type) {
+    #                 return @<网络状态被改变> (type) != 0;
+    #             }
+    #             @Override
+    #             public void OnGreenViewPrepared () {
+    #                 @<滤幕准备完毕> ();
+    #             }
+    #         });
+    #         @<置播放内核> ((@dt<超级播放器内核基础类>) @dt<IJK播放器内核类>.create ( GetHSPlayer().getContext () ));
+    #     }
+    #
+    #     private boolean saveShotImage (android.graphics.Bitmap bitmap, java.io.File saveFile) {
+    #         if (bitmap == null)
+    #             return false;
+    #         java.io.OutputStream os;
+    #         try {
+    #             os = new java.io.FileOutputStream (saveFile);
+    #             bitmap.compress(mCompressFormat, mCompressLevel, os);
+    #             bitmap.recycle();
+    #             return true;
+    #         } catch (java.io.FileNotFoundException e) { 
+    #             return false;
+    #         }
+    #     }
+    #     
+    #     private void shotImage1 () {
+    #          final java.io.File file = new java.io.File (mGifTempDir, "temp_gif_" + System.currentTimeMillis() + ".png");
+    #          GetHSPlayer().ShotImage ( new com.bjtime.videoplayer.widget.IShotImageListener () {
+    #              @Override
+    #              public void getBitmap (final android.graphics.Bitmap bitmap) {
+    #                  isShotImgSuccess = true;
+    #                  if (bitmap != null) {
+    #                      if (saveShotImage (bitmap, file) == false) {  
+    #                          android.util.Log.e ("VolDev", "保存图像失败,是否为空位图：" + (bitmap == null));  
+    #                          return;
+    #                      }
+    #                      mPicList.add (file.getAbsolutePath());
+    #                  }
+    #              }
+    #          });
+    #     }
+    #     // 定时截图时钟.
+    #     private class ShotImgTask extends java.util.TimerTask {
+    #         @Override public void run() {
+    #             if (isShotImgSuccess) {
+    #                 isShotImgSuccess = false;
+    #                 shotImage1 ();
+    #             }
+    #         }
+    #     }
+    # @end
+}
+
+类 渲染组件模式 <公开 注释 = "超级播放器渲染组件模式." @常量类 = 整数 @文档 = "category = \"辅助类\"">
+{
+    常量 高级画板 <公开 值 = 0 注释 = "此组件为SurfaceView.">
+    常量 开发者画板 <公开 值 = 1 注释 = "此组件为TextureView.">
+    常量 GL画板 <公开 值 = 2 注释 = "此组件为GLSurfaceView.">
+    常量 滤幕画板 <公开 值 = 3 注释 = "  此组件可以将所播放的视频,绿色背景替换为指定图像." 注释 = "  请注意: 由于各手机厂商视频解码能力有强有弱,并不固定,所以使用此画板渲染视频时,请勿使用硬解播放"
+            注释 = ",否则可能会在某些解码运算能力弱的设备上,造成画面损坏.">
+}
+
+类 视频填充方式 <公开 注释 = "超级播放器视频填充模式" @常量类 = 整数 @文档 = "category = \"辅助类\"">
+{
+    常量 尺寸_原始 <公开 值 = 4 注释 = "设置以视频原始尺寸进行显示播放.">
+    常量 尺寸_默认 <公开 值 = 0 注释 = "设置以默认尺寸进行显示播放.">
+    常量 尺寸_16_9 <公开 值 = 1 注释 = "设置以16:9的比例进行显示播放.">
+    常量 尺寸_4_3 <公开 值 = 2 注释 = "设置以4:3的比例进行显示播放.">
+    常量 尺寸_全屏剪裁 <公开 值 = 5 注释 = "设置视频填充到播放器组件." 注释 = "请注意:" 注释 = "  1.此模式下,为了让视频能够合理拉伸,将会对视频进行剪裁."
+            注释 = "  2.本模式,对于开发者画板不适用.只适用于GL画板与高级画板.">
+    常量 尺寸_全屏拉伸 <公开 值 = 3 注释 = "设置视频以拉伸模式填充到播放器.">
+}
+
+类 播放器屏幕状态 <公开 注释 = "超级播放器尺寸状态常量." 折叠 @常量类 = 整数 @文档 = "category = \"辅助类\"">
+{
+    常量 正常 <公开 值 = 10 注释 = "正常模式,">
+    常量 全屏 <公开 值 = 11 注释 = "播放器处于全屏模式.">
+    常量 小屏 <公开 值 = 12 注释 = "小屏,指的是安卓8.0以上的画中画模式,火山还未支持.">
+}
+
+类 控制器布局类 <公开 注释 = "播放器控制布局对象." 折叠 @禁止创建对象 = 真 @文档 = "category = \"辅助类\"">
+{
+    变量 所返回布局对象 <公开 参考 类型 = 窗口组件>
+}
+
+类 播放器状态 <公开 注释 = "超级播放器播放状态." 折叠 @常量类 = 整数 @文档 = "category = \"辅助类\"">
+{
+    常量 错误 <公开 值 = -1 注释 = "当前遇到错误">
+    常量 正常 <公开 值 = 0 注释 = "播放器正常工作.">
+    常量 准备中 <公开 值 = 1 注释 = "播放器正在准备媒体.">
+    常量 准备完毕 <公开 值 = 2 注释 = "媒体准备完毕,即将开始播放.">
+    常量 播放中 <公开 值 = 3 注释 = "播放器正在播放媒体中.">
+    常量 已暂停 <公开 值 = 4 注释 = "播放器已经暂停播放.">
+    常量 播放完毕 <公开 值 = 5 注释 = "播放器已经播放完毕媒体.">
+    常量 缓冲中 <公开 值 = 6 注释 = "播放器开始缓冲媒体,暂停播放.">
+    常量 缓冲完毕 <公开 值 = 7 注释 = "播放器缓冲完毕,继续播放.">
+}
+
+# 控制器类 ======
+
+类 控制器基础类 <公开 注释 = "本类默认提供了一套比较精美的UI,如果您想要自定义,请继承或添加本类的全部事件进行定制."
+        注释 = "请注意: 如果您添加了事件\"取布局器\",那么,您需要添加本类的所有事件,并且设置正确的值,否则将会引发崩溃." 注释 = "" 注释 = "新增:" 注释 = "  1.增加控制器单击事件."
+        注释 = "  2.增加控制器双击事件." 注释 = "  3.增加控制器滑动事件." @外部基础类 = "com.bjtime.videoplayer.controller.GestureVideoController"
+        @文档 = "category = \"辅助类\"">
+{
+    方法 支持触摸事件 <公开 属性写 注释 = "  设置是否允许用户自行监听处理控制器触摸事件." 注释 = "  请注意: 控制器默认是在内部处理触摸事件(滑动,双击,单击),只有开启本属性,才会在控制器发生触发"
+            注释 = "时,将触摸事件转发给用户.">
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        如果 (是否支持 == 真)
+        {
+            @ mControllerListener = new com.bjtime.videoplayer.controller.IBaseVideoController () {
+            @     @Override public boolean onDoubleClick () {
+            @         return @<被双击> () == 0 ? false : true;
+            @     }
+            @     @Override public boolean onClick () {
+            @         return @<被单击> () == 0 ? false : true;
+            @     }
+            @     // type 0,1,2,  开始位置, 结束位置.
+            @     @Override public boolean onSlide (int type, float startPos, float endPos, float vvv) {
+            @         return @<被滑动> (type, (double)startPos, (double)endPos, (double)vvv) == 0 ? false : true; 
+            @     }
+            @     @Override public boolean onSlided (int type, float vvv) {
+            @         return @<滑动完毕> (type, (double)vvv) == 0 ? false : true; 
+            @     }
+            @ };
+        }
+        否则
+        {
+            @ mControllerListener = null;
+        }
+    }
+
+    方法 开始进度时钟 <公开 属性写 注释 = "设置控制器开始进度条时钟.">
+    参数 是否启动时钟 <类型 = 逻辑型>
+    {
+        如果 (是否启动时钟)
+        {
+            @ post(mShowProgress);
+        }
+        否则
+        {
+            @ removeCallbacks(mShowProgress);
+        }
+    }
+
+    方法 是否可滑动 <公开 属性读 类型 = 逻辑型 注释 = "获取控制器是否允许通过滑动更改音量,进度,亮度." @禁止流程检查 = 真>
+    {
+        @ return mIsGestureEnabled;
+    }
+
+    方法 是否可滑动 <公开 属性写 注释 = "设置控制器是否允许通过滑动更改音量,进度,亮度." @禁止流程检查 = 真>
+    参数 是否允许滑动 <类型 = 逻辑型 注释 = "是否允许滑动.">
+    {
+        @  mIsGestureEnabled = @<是否允许滑动>;
+    }
+
+    方法 是否显示 <公开 属性读 类型 = 逻辑型 注释 = "返回控制器是否已经显示." @禁止流程检查 = 真>
+    {
+        @ return mShowing;
+    }
+
+    方法 是否显示 <公开 属性写 注释 = "设置控制器是否显示." 注释 = "请注意: 本属性只适用于默认控制器.">
+    参数 是否显示控制器 <类型 = 逻辑型>
+    {
+        @ mShowing = @<是否显示控制器>;
+    }
+
+    方法 创建 <公开 静态 类型 = 控制器基础类 注释 = "  创建控制器对象." 注释 = "  请注意:创建完毕本对象之后,您需要立即为其挂接事件(只要在\"准备\"方法之前挂接即可),并且添加事件"
+            注释 = "\"初始化控制器\",在该事件下返回一个布局对象." @嵌入式方法 = "">
+    参数 窗口对象 <类型 = 安卓窗口 注释 = "当前窗口对象.">
+    {
+        @ new @dt<控制器基础类> (@<窗口对象>)
+    }
+
+    方法 准备 <公开 注释 = "控制器创建后,必须调用本方法,使内部资源开始准备." @嵌入式方法 = "">
+    {
+        @ @sn<this>.initView ()
+    }
+
+    方法 播放暂停 <公开 注释 = "根据播放器当前状态,自动进行播放或暂停." @禁止流程检查 = 真>
+    {
+        @ @m<RUN_E>( doPauseResume () )
+    }
+
+    方法 格式化时间 <公开 类型 = 文本型 注释 = "将播放时间(毫秒)格式化为文本时间." @禁止流程检查 = 真>
+    参数 当前播放时间 <类型 = 整数 注释 = "所欲格式化的毫秒事件.">
+    {
+        @ return stringForTime (@<当前播放时间>);
+    }
+
+    # 事件------
+
+    方法 被双击 <公开 定义事件 类型 = 整数 注释 = "当控制器被双击时,将会触发本事件." 注释 = "返回值: 返回0,则控制器继续处理(暂停继续),如果返回1,则控制器不做任何处理.">
+
+    方法 被单击 <公开 定义事件 类型 = 整数 注释 = "当控制器被单击时,将会触发本事件." 注释 = "返回值: 返回0,则控制器继续处理(显示隐藏),如果返回1,则控制器不做任何处理.">
+
+    方法 滑动完毕 <公开 定义事件 类型 = 整数 注释 = "当用户滑动手势完毕后(抬起手指后),将触发本事件.." 注释 = "返回值: 返回0,则控制器继续处理(修改播放进度),如果返回1,则控制器不做任何处理.">
+    参数 滑动类型 <类型 = 整数 注释 = "0为左侧垂直滑动." 注释 = "1为右侧垂直滑动." 注释 = "2为水平滑动,播放器范围.">
+    参数 最终建议值 <类型 = 小数 注释 = "内部计算的建议值,您也可以自行计算.">
+
+    方法 被滑动 <公开 定义事件 类型 = 整数 注释 = "当用户开始滑动时(滑动过程中),将会实时触发本事件." 注释 = "返回值: 本事件下返回0,则控制器继续处理(修改亮度,音量等),如果返回1,则控制器不做任何处理.">
+    参数 滑动类型 <类型 = 整数 注释 = "0为左侧垂直滑动." 注释 = "1为右侧垂直滑动." 注释 = "2为水平滑动,播放器范围.">
+    参数 开始滑动位置 <类型 = 小数 注释 = "当前滑动动作开始位置.">
+    参数 当前滑动位置 <类型 = 小数 注释 = "当前滑动动作结束位置.">
+    参数 最终建议数值 <类型 = 小数 注释 = "内部根据滑动距离,播放器尺寸计算出来的最佳值." 注释 = "请注意:如果滑动类型为2(水平),则本值一直为0,建议值将会在事件\"滑动完毕\"下通知给用户.">
+
+    方法 显示隐藏 <公开 定义事件 类型 = 整数 注释 = "当播放器被点击时,将触发本事件." 注释 = "用户可在本事件下对控制器布局进行显示或隐藏.">
+
+    方法 进度被改变 <公开 定义事件 类型 = 整数 注释 = "当播放器缓冲进度或播放进度被改变时将通过本事件通知用户.">
+
+    方法 状态被改变 <公开 定义事件 类型 = 整数 注释 = "当播放器状态被改变时,将通过本事件通知用户.">
+    参数 当前状态 <类型 = 播放器状态 注释 = "当前播放器状态.">
+
+    方法 屏幕状态被改变 <公开 定义事件 类型 = 整数 注释 = "当播放器屏幕状态(横竖屏切换)时,将通过本事件通知用户.">
+    参数 当前屏幕状态 <类型 = 播放器屏幕状态 注释 = "当前屏幕状态.">
+
+    方法 初始化控制器 <公开 定义事件 类型 = 整数 注释 = "当控制器准备完毕之后,将触发本事件." 注释 = "请注意: 您必须在本事件下,为控制器设置布局内容,也就是控制器布局.">
+    参数 当前播放器方向 <类型 = 播放器屏幕状态 注释 = "当前屏幕方向状态.">
+    参数 所返回布局内容 <类型 = 控制器布局类 注释 = "您若返回自定义布局内容,请将布局器赋值给\"所返回布局内容.所返回布局对象\".">
+
+    # @begin
+    #     public @dt<控制器基础类> (android.content.Context context) {
+    #         super (context);
+    #         postDelayed(mFadeOut, mDefaultTimeout);
+    #     }
+    #     
+    #     public void initView () {
+    #         initView (007); // 数值无意义,主要是为了与父类中的方法区分开.
+    #     }
+    #
+    #     public void initView (int type) {
+    #         @dt<控制器布局类> mLayout = new @dt<控制器布局类> ();
+    #         @ @dt<帧布局器> mFrame = new @dt<帧布局器> (this.getContext(), this.thiz, null);
+    #         @<初始化控制器> (type, mLayout); // , (@dt<帧布局器>)@dt<帧布局器>.sSafeGetVolView (this.thiz)
+    #         if (mControllerView != null) // 防止重复添加
+    #             ((android.view.ViewGroup)mControllerView).removeAllViews();
+    #         mControllerView = mLayout.@n<控制器布局类.所返回布局对象>.GetView (); //mLayout.@n<控制器布局类.所返回布局对象>.GetView ();
+    #         mFormatBuilder  = new StringBuilder();
+    #         mFormatter      = new java.util.Formatter (mFormatBuilder, java.util.Locale.getDefault ());
+    #         mStatusView     = new com.bjtime.videoplayer.widget.StatusView(getContext());
+    #         addView (mControllerView);
+    #         setClickable (true);
+    #         setFocusable (true);
+    #         super.initView1 ();
+    #     }
+    #
+    #     @Override
+    #     public int getLayoutId () { return 0; }
+    #
+    #     @Override
+    #     public void setPlayState(int playState) {
+    #         super.setPlayState(playState);
+    #         if (playState == com.bjtime.videoplayer.player.VideoView.STATE_PLAYING)
+    #             @ post (mShowProgress);
+    #         else if  (playState == com.bjtime.videoplayer.player.VideoView.STATE_PLAYBACK_COMPLETED
+    #             || playState == com.bjtime.videoplayer.player.VideoView.STATE_ERROR)
+    #             removeCallbacks(mShowProgress);
+    #         @<状态被改变> (playState);
+    #
+    #         //if (mPlayer.getRenderView() instanceof com.bjtime.videoplayer.widget.BaseFuckView) {
+    #           //mPlayer.addDisplay (0);
+    #         //}
+    #     }
+    #
+    #     @Override
+    #     public void setPlayerState(int playerState) {
+    #         super.setPlayerState(playerState);
+    #         @<屏幕状态被改变> (playerState);
+    #     }
+    #
+    #     @Override
+    #     protected int setProgress() {
+    #         @<进度被改变> ();
+    #         return (int) mMediaPlayer.getCurrentPosition();
+    #     }
+    #
+    #     @Override
+    #     public void showAndHide () {
+    #         @m<RUN_ON_UI_THREAD> (@<显示隐藏> ())
+    #     }
+    # @end
+}
+
+# 播放器内核类,普通用户无需接触,如果想要封装其他播放器内核,请参考ijk或系统播放器内核.======
+
+类 超级播放器内核基础类 <公开 注释 = "  本类为超级播放器内核基础类,如果您所欲自行扩展内核(增加其他播放器内核),请继承本类,参照\"IJK内核\"以及\"系统内核\"进行扩展." 注释 = "   注意:"
+        注释 = "     1.为了更全面兼容各种不同类型的播放器内核(主要是为了照顾各种视频输入源使用的预览类型不一样,有texture,surface,holder等),"
+        注释 = "所以,在您创建播放器内核时,请为\"RenderMode\"成员指定类型,0为surface,1为texture,2为holder,对于holder,播放器框架没有做任何处理." 折叠
+        编辑时信息 = "192A91, 0, 0, 0" @外部基础类 = "com.bjtime.videoplayer.player.AbstractPlayer"
+        @java.导入 = "android.content.res.AssetFileDescriptor\nandroid.view.Surface\nandroid.view.SurfaceHolder\ncom.bjtime.videoplayer.listener.PlayerEventListener\njava.util.Map"
+        @文档 = "category = \"播放器内核\"" @强制依赖 = "安卓超级播放器基础类">
+{
+
+    # @begin
+    #     public static final int MEDIA_INFO_VIDEO_RENDERING_START = 3;
+    #     public static final int MEDIA_INFO_BUFFERING_START = 701;
+    #     public static final int MEDIA_INFO_BUFFERING_END = 702;
+    #     public static final int MEDIA_INFO_VIDEO_ROTATION_CHANGED = 10001;
+    #     protected PlayerEventListener mPlayerEventListener;
+    #
+    #     @Override
+    #     public void initPlayer() {
+    #         @<初始化内核> ();
+    #     }
+    #     @Override
+    #     public void setDataSource(String path, Map<String, String> headers) {
+    #         @<置媒体来源> (path, headers);
+    #     }
+    #
+    #     @Override
+    #     public void setDataSource(android.content.res.AssetFileDescriptor fd) {
+    #         @<置资产媒体> (fd);
+    #     }
+    #
+    #     @Override
+    #     public void start() {
+    #         @<播放> ();
+    #     }
+    #     @Override
+    #     public void pause() {
+    #         @<暂停> ();
+    #     }
+    #     @Override
+    #     public void stop() {
+    #         @<停止> ();
+    #     }
+    #     @Override
+    #     public void prepareAsync() {
+    #         @<异步准备> ();
+    #     }
+    #     @Override
+    #     public void reset() {
+    #         @<重新播放> ();
+    #     }
+    #     @Override
+    #     public boolean isPlaying() {
+    #         return @<是否正在播放> ();
+    #     }
+    #     @Override
+    #     public void seekTo(long time) {
+    #         @<置播放位置> (time);
+    #     }
+    #     @Override
+    #     public void release() {
+    #         @<释放> ();
+    #     }
+    #     @Override
+    #     public long getCurrentPosition() { 
+    #         return @<取播放位置> (); 
+    #     }
+    #     @Override
+    #     public long getDuration() { 
+    #         return @<取媒体长度> (); 
+    #     }
+    #     @Override
+    #     public int getBufferedPercentage() { 
+    #         return @<取缓冲进度> (); 
+    #     }
+    #     @Override
+    #     public void setVolume(float v1, float v2) {
+    #         @<置播放器音量> (v1, v2);
+    #     }
+    #     @Override
+    #     public void setEnableMediaCodec(boolean isEnable) {
+    #         @<置硬件解码> (isEnable);
+    #     }
+    #     @Override
+    #     public void setSpeed(float speed) {
+    #         @<置播放速度> (speed);
+    #     }
+    #     @Override
+    #     public long getTcpSpeed() { 
+    #         return @<取网络速度> (); 
+    #     }
+    #
+    #     @Override
+    #     public void bindVideoView (PlayerEventListener playerEventListener) {
+    #         this.mPlayerEventListener = playerEventListener;
+    #     }
+    #
+    #     @Override
+    #     public void setLooping(boolean isLooping) { 
+    #         @<否循环播放> (isLooping);
+    #     }
+    #     // 设置ffplay/ijkplay选项.暂不公开.
+    #     @Override
+    #     public void setOptions() {}
+    #     // 因为火山暂未封装 SurefaceHolder 和 Surface类,所以这俩方法,暂时无法使用,也就是,大家只能使用我提供给大家的 SurfaceView/TextureView/GLSurfaceView.
+    #     @Override
+    #     public void setTexture (android.graphics.SurfaceTexture surfaceTexture) {  }
+    #     @Override
+    #     public void setSurface (Surface surface) {  }
+    #     @Override
+    #     public void setDisplay (SurfaceHolder holder) {  }
+    #
+    #     // 开始录制视频流    
+    #     @Override
+    #     public int startRec (String path) {
+    #         return @<开始录制视频> (path);
+    #     }
+    #     // 停止录制
+    #     @Override
+    #     public int stopRec () {
+    #         return @<停止录制视频> ();
+    #     }
+    #     // C层的截图方法,可用于任何展示组件.
+    #     @Override
+    #     public android.graphics.Bitmap ShotBitmap (int width, int height) {
+    #         return @<截取帧图像> (width, height);
+    #     }
+    #
+    # @end
+
+    方法 开始录制视频 <公开 类型 = 整数 注释 = "开始录制正在播放器的视频." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在本方法对当前正在播放的视频进行录制." @虚拟方法 = 可覆盖>
+    参数 视频保存路径 <类型 = 文本型>
+    {
+        返回 (-1)
+    }
+
+    方法 停止录制视频 <公开 类型 = 整数 注释 = "开始录制正在播放器的视频." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在本方法对停止录制任务." @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    {
+        返回 (-1)
+    }
+
+    方法 截取帧图像 <公开 类型 = 位图类 注释 = "开始录制正在播放器的视频." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在本方法对当前正在播放的视频进行帧图像截取." @虚拟方法 = 可覆盖>
+    参数 所欲截取图像宽度 <类型 = 整数>
+    参数 所欲截取图像高度 <类型 = 整数>
+    {
+        返回 (空对象)
+    }
+
+    方法 初始化内核 <公开 注释 = "初始化播放器内核." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在本方法下创建播放器内核." @虚拟方法 = 可覆盖>
+
+    方法 否循环播放 <公开 注释 = "设置媒体是否循环播放." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应设置实际播放器内核是否循环播放." @虚拟方法 = 可覆盖>
+    参数 是否循环 <类型 = 逻辑型 注释 = "是否循环播放视频.">
+
+    方法 置资产媒体 <公开 注释 = "加载资产目录中的媒体." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应该在此方法设置播放器内核加载资产中的媒体." @虚拟方法 = 可覆盖>
+    参数 所欲设置资产媒体 <类型 = 对象类 注释 = "所欲设置的媒体对象.">
+
+    方法 置媒体来源 <公开 注释 = "设置媒体来源." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应该在此方法设置播放器内核播放媒体路径/网址." @虚拟方法 = 可覆盖>
+    参数 所欲设置媒体路径 <类型 = 文本型 注释 = "所欲设置的媒体路径,允许为本地媒体与网络媒体.">
+    参数 所欲设置请求头 <类型 = 文本到文本键值对集合类 注释 = "所欲设置请求头.">
+
+    方法 播放 <公开 注释 = "开始播放媒体." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应该在此方法下开始播放视频." @虚拟方法 = 可覆盖>
+
+    方法 暂停 <公开 注释 = "暂停播放媒体." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应该在此方法下暂停播放视频." @虚拟方法 = 可覆盖>
+
+    方法 停止 <公开 注释 = "停止播放媒体." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应该在此方法下停止播放视频." @虚拟方法 = 可覆盖>
+
+    方法 异步准备 <公开 注释 = "异步准备." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在此方法下开始准备视频(例如: 媒体基础类为\"准备\"/\"异步准备\")." @虚拟方法 = 可覆盖>
+
+    方法 重新播放 <公开 注释 = "重新播放视频." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应该在此方法下重新播放视频." @虚拟方法 = 可覆盖>
+
+    方法 是否正在播放 <公开 类型 = 逻辑型 注释 = "获取当前播放器是否正在播放媒体." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在本方法下返回播放器内核是否正在播放媒体." @虚拟方法 = 可覆盖>
+    {
+        返回 (假)
+    }
+
+    方法 置播放位置 <公开 注释 = "设置播放器播放位置(或称播放进度)." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在本方法下设置播放器的播放位置(或称进度)." @虚拟方法 = 可覆盖>
+    参数 所欲设置进度位置 <类型 = 长整数>
+
+    方法 取播放位置 <公开 类型 = 长整数 注释 = "获取播放器播放位置(或称进度)." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在本方法下返回当前所播放媒体的进度." @虚拟方法 = 可覆盖>
+    {
+        返回 (0)
+    }
+
+    方法 取网络速度 <公开 类型 = 长整数 注释 = "  获取网络请求速度." 注释 = "  此方法由超级播放器(它只是一个框架)调用,用户应再本方法下返回播放器请求媒体资源时的"
+            注释 = "网络速度,如果所使用播放器内核不支持获取网络速度,用户可忽略本方法." @虚拟方法 = 可覆盖>
+    {
+        返回 (0)
+    }
+
+    方法 置播放速度 <公开 注释 = "  设置媒体播放速度." 注释 = "  此方法由超级播放器(它只是一个框架)调用,用户应再本方法下设置播放器播放速度,如果所" 注释 = "使用播放器内核不支持速度调节,用户可忽略本方法."
+            @虚拟方法 = 可覆盖>
+    参数 所欲设置播放速度 <类型 = 小数>
+
+    方法 取媒体长度 <公开 类型 = 长整数 注释 = "获取媒体总长度." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在本方法下返回播放器所播放媒体的总长度." @虚拟方法 = 可覆盖>
+    {
+        返回 (0)
+    }
+
+    方法 取缓冲进度 <公开 类型 = 整数 注释 = "  获取缓冲进度." 注释 = "  此方法由超级播放器(它只是一个框架)调用,用户应在本方法下返回播放器的缓冲进度,如果所使用播放器内"
+            注释 = "核不支持缓冲或不支持获取缓冲进度,用户可不处理本方法." @虚拟方法 = 可覆盖>
+    {
+        返回 (0)
+    }
+
+    方法 置播放器音量 <公开 注释 = "  设置播放器音量." 注释 = "  此方法由超级播放器(它只是一个框架)调用,用户应在本方法下设置播放器的音量,如果播放器内核不支持音" 注释 = "量设置,可以在本方法下设置系统媒体音量."
+            @虚拟方法 = 可覆盖>
+    参数 左声道音量 <类型 = 小数>
+    参数 右声道音量 <类型 = 小数>
+
+    方法 置硬件解码 <公开 注释 = "设置开启或禁用硬件解码." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在本方法下设置开启或禁用硬解,如果播放器内核不支持硬解,可忽略本方法." @虚拟方法 = 可覆盖>
+    参数 是否开启硬件解码 <类型 = 逻辑型>
+
+    方法 释放 <公开 注释 = "播放播放器." 注释 = "此方法由超级播放器(它只是一个框架)调用,用户应在本方法下对播放器内核进行释放操作." @虚拟方法 = 可覆盖>
+}
+
+类 IJK播放器内核类 <公开 基础类 = 超级播放器内核基础类 注释 = "IJK播放器内核代理类." 注释 = "普通用户接触不到此类,如果您想自行扩展内核,请参考本类." 折叠 编辑时信息 = "FCFF0, 0, 0, 0"
+        @java.导入 = "android.content.ContentResolver\nandroid.content.Context\nandroid.content.res.AssetFileDescriptor\nandroid.media.AudioManager\nandroid.net.Uri\nandroid.os.Bundle\nandroid.view.Surface\nandroid.view.SurfaceHolder\ncom.bjtime.videoplayer.config.PlayConfig\ncom.bjtime.videoplayer.player.AbstractPlayer\njava.util.Map\ntv.danmaku.ijk.media.player.IMediaPlayer\ntv.danmaku.ijk.media.player.IjkMediaPlayer"
+        @java.外部源文件 = "libs\\RawDataSourceProvider.java" @文档 = "category = \"播放器内核\"">
+{
+    方法 创建 <公开 静态 类型 = IJK播放器内核类 @嵌入式方法 = "">
+    参数 上下文对象 <类型 = 安卓环境>
+    {
+        @ new @dt<IJK播放器内核类> (@<上下文对象>)
+    }
+
+    方法 取媒体长度 <公开 类型 = 长整数 @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    {
+        @ return mMediaPlayer.getDuration();
+    }
+
+    方法 置资产媒体 <公开 @虚拟方法 = 可覆盖>
+    参数 所欲设置资产媒体 <类型 = 对象类>
+    {
+        @ @m<RUN_E> ( mMediaPlayer.setDataSource(new com.videoplayer.ijk.RawDataSourceProvider((android.content.res.AssetFileDescriptor)@<所欲设置资产媒体>)) )
+    }
+
+    方法 置媒体来源 <公开 注释 = "  因为火山实际上并未封装IJK播放器,只是通过一个代理类,来创建IJK,所以无法完全用火山代码来编写."
+            注释 = "如果大家对于播放器内核继承感兴趣,请到论坛查找帖子,帖子内我会提供一个简单的集成迅雷播放器内核" 注释 = "的代码,大家可以根据这个代码,自行继承其他播放器内核,将超级播放器壮大起来." @虚拟方法 = 可覆盖>
+    参数 所欲设置媒体路径 <类型 = 文本型>
+    参数 所欲设置请求头 <类型 = 文本到文本键值对集合类>
+    {
+        @ @m<RUN_E> (
+        @     Uri uri = Uri.parse(@<所欲设置媒体路径>);
+        @     if (ContentResolver.SCHEME_ANDROID_RESOURCE.equals(uri.getScheme())) {
+        @         com.videoplayer.ijk.RawDataSourceProvider rawDataSourceProvider = com.videoplayer.ijk.RawDataSourceProvider.create(mAppContext, uri);
+        @         mMediaPlayer.setDataSource(rawDataSourceProvider);
+        @     } else {
+        @         mMediaPlayer.setDataSource(mAppContext, uri, @<所欲设置请求头>);
+        @     }
+        @ )
+    }
+
+    方法 置硬件解码 <公开 @虚拟方法 = 可覆盖>
+    参数 是否开启硬件解码 <类型 = 逻辑型>
+    {
+        @ mIsEnableMediaCodec = @<是否开启硬件解码>;
+        @ int value = @<是否开启硬件解码> ? 1 : 0; // 开启硬解以及旋转属性.
+        @ mMediaPlayer.setOption(IjkMediaPlayer.OPT_CATEGORY_PLAYER, "mediacodec", value);
+        @ mMediaPlayer.setOption(IjkMediaPlayer.OPT_CATEGORY_PLAYER, "mediacodec-auto-rotate", value);
+        @ mMediaPlayer.setOption(IjkMediaPlayer.OPT_CATEGORY_PLAYER, "mediacodec-handle-resolution-change", value);
+    }
+
+    方法 置播放速度 <公开 @虚拟方法 = 可覆盖>
+    参数 所欲设置播放速度 <类型 = 小数>
+    {
+        @ mMediaPlayer.setSpeed((float) @<所欲设置播放速度>);
+    }
+
+    方法 取网络速度 <公开 类型 = 长整数 @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    {
+        @ return mMediaPlayer.getTcpSpeed();
+    }
+
+    方法 初始化内核 <公开 折叠 @虚拟方法 = 可覆盖>
+    {
+        @ mMediaPlayer = new IjkMediaPlayer();
+        @ IjkMediaPlayer.native_setLogLevel(PlayConfig.getEnableLog() ? IjkMediaPlayer.IJK_LOG_DEBUG : IjkMediaPlayer.IJK_LOG_SILENT);
+        @ setOptions();
+        @ mMediaPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+        @ mMediaPlayer.setOnErrorListener(onErrorListener);
+        @ mMediaPlayer.setOnCompletionListener(onCompletionListener);
+        @ mMediaPlayer.setOnInfoListener(onInfoListener);
+        @ mMediaPlayer.setOnBufferingUpdateListener(onBufferingUpdateListener);
+        @ mMediaPlayer.setOnPreparedListener(onPreparedListener);
+        @ mMediaPlayer.setOnVideoSizeChangedListener(onVideoSizeChangedListener);
+        @ mMediaPlayer.setOnNativeInvokeListener(new IjkMediaPlayer.OnNativeInvokeListener() {
+        @     @Override
+        @     public boolean onNativeInvoke(int i, Bundle bundle) {
+        @         return true;
+        @     }
+        @ });
+    }
+
+    方法 暂停 <公开 @虚拟方法 = 可覆盖>
+    {
+        @ @m<RUN_E> (  mMediaPlayer.pause()  )
+    }
+
+    方法 播放 <公开 @虚拟方法 = 可覆盖>
+    {
+        @ @m<RUN_E> (  mMediaPlayer.start()  )
+    }
+
+    方法 停止 <公开 @虚拟方法 = 可覆盖>
+    {
+        @ @m<RUN_E> ( mMediaPlayer.stop() )
+    }
+
+    方法 异步准备 <公开 @虚拟方法 = 可覆盖>
+    {
+        @ @m<RUN_E> (  mMediaPlayer.prepareAsync() )
+    }
+
+    方法 重新播放 <公开 @虚拟方法 = 可覆盖>
+    {
+        @ mMediaPlayer.stop();
+        @ mMediaPlayer.reset();
+        @ mMediaPlayer.setOnVideoSizeChangedListener(onVideoSizeChangedListener);
+        @ mMediaPlayer.setLooping(mIsLooping);
+        @ setOptions();
+        @ setEnableMediaCodec(mIsEnableMediaCodec);
+    }
+
+    方法 是否正在播放 <公开 类型 = 逻辑型 @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    {
+        @ return mMediaPlayer.isPlaying();
+    }
+
+    方法 置播放位置 <公开 @虚拟方法 = 可覆盖>
+    参数 所欲设置进度位置 <类型 = 长整数>
+    {
+        @ @m<RUN_E> (  mMediaPlayer.seekTo((int) @<所欲设置进度位置>) )
+    }
+
+    方法 取播放位置 <公开 类型 = 长整数 @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    {
+        @ return mMediaPlayer.getCurrentPosition();
+    }
+
+    方法 取缓冲进度 <公开 类型 = 整数 @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    {
+        @ return mBufferedPercent;
+    }
+
+    方法 释放 <公开 @虚拟方法 = 可覆盖>
+    {
+        @ @m<RUN_E> (
+        @     mMediaPlayer.setSurface(null);
+        @     mMediaPlayer.release();
+        @ )
+    }
+
+    方法 置播放器音量 <公开 @虚拟方法 = 可覆盖>
+    参数 左声道音量 <类型 = 小数>
+    参数 右声道音量 <类型 = 小数>
+    {
+        @ mMediaPlayer.setVolume((float) @<左声道音量>, (float) @<右声道音量>);
+    }
+
+    方法 否循环播放 <公开 @虚拟方法 = 可覆盖>
+    参数 是否循环 <类型 = 逻辑型>
+    {
+        @ this.mIsLooping = @<是否循环>;
+        @ mMediaPlayer.setLooping(@<是否循环>);
+    }
+
+    方法 开始录制视频 <公开 类型 = 整数 @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    参数 视频保存路径 <类型 = 文本型>
+    {
+        // @ return mMediaPlayer.startRecord (@<视频保存路径>);
+        返回 (0)
+    }
+
+    方法 停止录制视频 <公开 类型 = 整数 @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    {
+        // @ return mMediaPlayer.stopRecord ();
+        返回 (0)
+    }
+
+    方法 截取帧图像 <公开 类型 = 位图类 @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    参数 所欲截取图像宽度 <类型 = 整数>
+    参数 所欲截取图像高度 <类型 = 整数>
+    {
+        // @ android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(@<所欲截取图像宽度>, @<所欲截取图像高度>, android.graphics.Bitmap.Config.ARGB_8888);
+        // @ if (mMediaPlayer.getCurrentFrame (bitmap))
+        // @     return bitmap;
+        @ return null;
+    }
+
+    # @begin
+    #     protected tv.danmaku.ijk.media.player.IjkMediaPlayer mMediaPlayer;
+    #     private boolean mIsLooping;
+    #     private boolean mIsEnableMediaCodec;
+    #     protected  android.content.Context mAppContext;
+    #     private int mBufferedPercent;
+    #     // 构造.
+    #     public @dt<IJK播放器内核类> (Context context) {
+    #         mAppContext = context.getApplicationContext();
+    #         RenderMode = 0;
+    #     }
+    #     // 在初始化时,播放器框架内部通过此方法创建播放器内核.
+    #     public static com.bjtime.videoplayer.player.AbstractPlayer create(android.content.Context context) {
+    #         return new @dt<IJK播放器内核类> (context.getApplicationContext());
+    #     }
+    #
+    #     // 设置渲染组件,这里写死,不允许用户自行更改.
+    #     @Override
+    #     public void setTexture (android.graphics.SurfaceTexture surfaceTexture) { 
+    #         setSurface(new android.view.Surface(surfaceTexture));
+    #     }
+    #
+    #     @Override
+    #     public void setSurface(android.view.Surface surface) {
+    #         mMediaPlayer.setSurface(surface);
+    #     }
+    #
+    #     @Override
+    #     public void setDisplay(SurfaceHolder holder) {
+    #         mMediaPlayer.setDisplay(holder);
+    #     }
+    #
+    #     // 错误转发事件
+    #     private IMediaPlayer.OnErrorListener onErrorListener = new IMediaPlayer.OnErrorListener() {
+    #         @Override
+    #         public boolean onError(IMediaPlayer iMediaPlayer, int framework_err, int impl_err) {
+    #             mPlayerEventListener.onError(framework_err, impl_err);
+    #             return true;
+    #         }
+    #     };
+    #     // 播放完毕事件
+    #     private IMediaPlayer.OnCompletionListener onCompletionListener = new IMediaPlayer.OnCompletionListener() {
+    #         @Override
+    #         public void onCompletion(IMediaPlayer iMediaPlayer) {
+    #             mPlayerEventListener.onCompletion();
+    #         }
+    #     };
+    #     // 消息分发事件
+    #     private IMediaPlayer.OnInfoListener onInfoListener = new IMediaPlayer.OnInfoListener() {
+    #         @Override
+    #         public boolean onInfo(IMediaPlayer iMediaPlayer, int what, int extra) {
+    #             mPlayerEventListener.onInfo(what, extra);
+    #             return true;
+    #         }
+    #     };
+    #     // 缓冲进度事件
+    #     private IMediaPlayer.OnBufferingUpdateListener onBufferingUpdateListener = new IMediaPlayer.OnBufferingUpdateListener() {
+    #         @Override
+    #         public void onBufferingUpdate(IMediaPlayer iMediaPlayer, int percent) {
+    #             mBufferedPercent = percent;
+    #         }
+    #     };
+    #     // 准备/异步准备事件
+    #     private IMediaPlayer.OnPreparedListener onPreparedListener = new IMediaPlayer.OnPreparedListener() {
+    #         @Override
+    #         public void onPrepared(IMediaPlayer iMediaPlayer) {
+    #             mPlayerEventListener.onPrepared();
+    #         }
+    #     };
+    #     // 视频尺寸事件
+    #     private IMediaPlayer.OnVideoSizeChangedListener onVideoSizeChangedListener = new IMediaPlayer.OnVideoSizeChangedListener() {
+    #         @Override
+    #         public void onVideoSizeChanged(IMediaPlayer iMediaPlayer, int i, int i1, int i2, int i3) {
+    #             int videoWidth = iMediaPlayer.getVideoWidth();
+    #             int videoHeight = iMediaPlayer.getVideoHeight();
+    #             if (videoWidth != 0 && videoHeight != 0) {
+    #                 mPlayerEventListener.onVideoSizeChanged(videoWidth, videoHeight);
+    #             }
+    #         }
+    #     };
+    # @end
+}
+
+类 系统播放器内核类 <公开 基础类 = 超级播放器内核基础类 注释 = "系统播放器内核代理类." 折叠 @java.外部源文件 = "libs\\RawDataSourceProvider.java"
+        @文档 = "category = \"播放器内核\"">
+{
+    变量 "//播放器内核" <参考 类型 = 媒体播放基础类>
+    变量 播放器内核 <参考 类型 = 媒体播放类>
+    变量 类变_是否循环 <类型 = 逻辑型 值 = 假>
+    变量 类变_缓冲进度 <类型 = 整数 值 = 0>
+
+    方法 创建 <公开 静态 类型 = 系统播放器内核类 @嵌入式方法 = "">
+    参数 上下文对象 <类型 = 安卓环境>
+    {
+        @ new @dt<系统播放器内核类> (@<上下文对象>)
+    }
+
+    方法 初始化内核 <公开 @虚拟方法 = 可覆盖>
+    {
+        播放器内核 = 新建对象 (媒体播放类)
+        挂接事件 (播放器内核)
+        @ @<播放器内核>.setAudioStreamType(android.media.AudioManager.STREAM_MUSIC);
+    }
+
+    方法 媒体播放类_播放结束 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 媒体播放类>
+    参数 标记值 <类型 = 整数>
+    {
+        @ mPlayerEventListener.onCompletion();
+        返回 (0)
+    }
+
+    方法 媒体播放类_播放出错 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 媒体播放类>
+    参数 标记值 <类型 = 整数>
+    参数 错误类型 <类型 = 播放错误类型>
+    参数 错误代码 <类型 = 播放错误代码>
+    {
+        @ mPlayerEventListener.onError(@<错误类型>, @<错误代码>);
+        返回 (0)
+    }
+
+    方法 媒体播放类_得到信息 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 媒体播放类>
+    参数 标记值 <类型 = 整数>
+    参数 信息类型 <类型 = 播放信息类型>
+    参数 信息代码 <类型 = 整数>
+    {
+        @ mPlayerEventListener.onInfo(@<信息类型>, @<信息代码>);
+        返回 (0)
+    }
+
+    方法 媒体播放类_缓冲被更新 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 媒体播放类>
+    参数 标记值 <类型 = 整数>
+    参数 百分比 <类型 = 整数>
+    {
+        类变_缓冲进度 = 百分比
+        返回 (0)
+    }
+
+    方法 媒体播放类_准备完毕 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 媒体播放类>
+    参数 标记值 <类型 = 整数>
+    {
+        @ mPlayerEventListener.onPrepared();
+        播放器内核.播放 ()
+        返回 (0)
+    }
+
+    方法 媒体播放类_视频尺寸被改变 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 媒体播放类>
+    参数 标记值 <类型 = 整数>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        变量 现行宽度 <类型 = 整数>
+        变量 现行高度 <类型 = 整数>
+        现行宽度 = 来源对象.视频宽度
+        现行高度 = 来源对象.视频高度
+        如果 (现行宽度 != 0 && 现行高度 != 0)
+        {
+            @  mPlayerEventListener.onVideoSizeChanged(@<现行宽度>, @<现行高度>);
+        }
+        返回 (0)
+    }
+
+    方法 置资产媒体 <公开 @虚拟方法 = 可覆盖>
+    参数 所欲设置资产媒体 <类型 = 对象类>
+    {
+        @ android.content.res.AssetFileDescriptor fd = (android.content.res.AssetFileDescriptor) @<所欲设置资产媒体>;
+        @ @m<RUN_E> ( @<播放器内核>.setDataSource(fd.getFileDescriptor(), fd.getStartOffset(), fd.getLength()) )
+    }
+
+    方法 置媒体来源 <公开 @虚拟方法 = 可覆盖>
+    参数 所欲设置媒体路径 <类型 = 文本型>
+    参数 所欲设置请求头 <类型 = 文本到文本键值对集合类>
+    {
+        @ @m<RUN_E> (@<播放器内核>.setDataSource (mAppContext, android.net.Uri.parse(@<所欲设置媒体路径>), @<所欲设置请求头>))
+    }
+
+    方法 取媒体长度 <公开 类型 = 长整数 @虚拟方法 = 可覆盖>
+    {
+        返回 (播放器内核.长度)
+    }
+
+    方法 暂停 <公开 @虚拟方法 = 可覆盖>
+    {
+        播放器内核.暂停 ()
+    }
+
+    方法 播放 <公开 @虚拟方法 = 可覆盖>
+    {
+        播放器内核.播放 ()
+    }
+
+    方法 停止 <公开 @虚拟方法 = 可覆盖>
+    {
+        播放器内核.停止 ()
+    }
+
+    方法 异步准备 <公开 @虚拟方法 = 可覆盖>
+    {
+        播放器内核.异步准备 ()
+    }
+
+    方法 重新播放 <公开 @虚拟方法 = 可覆盖>
+    {
+        播放器内核.置音量 (1, 1)
+        播放器内核.重置 ()
+        播放器内核.是否循环 = 类变_是否循环
+    }
+
+    方法 是否正在播放 <公开 类型 = 逻辑型 @虚拟方法 = 可覆盖>
+    {
+        如果 (播放器内核 == 空对象)
+        {
+            返回 (假)
+        }
+        返回 (播放器内核.是否播放)
+    }
+
+    方法 置播放位置 <公开 @虚拟方法 = 可覆盖>
+    参数 所欲设置进度位置 <类型 = 长整数>
+    {
+        播放器内核.现行位置 = (整数)所欲设置进度位置
+    }
+
+    方法 取播放位置 <公开 类型 = 长整数 @虚拟方法 = 可覆盖>
+    {
+        返回 (播放器内核.现行位置)
+    }
+
+    方法 取缓冲进度 <公开 类型 = 整数 @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    {
+        返回 (本对象.类变_缓冲进度)
+    }
+
+    方法 释放 <公开 @虚拟方法 = 可覆盖>
+    {
+        播放器内核.释放 ()
+        播放器内核 = 空对象
+    }
+
+    方法 置播放器音量 <公开 @虚拟方法 = 可覆盖>
+    参数 左声道音量 <类型 = 小数>
+    参数 右声道音量 <类型 = 小数>
+    {
+        播放器内核.置音量 (左声道音量, 右声道音量)
+    }
+
+    方法 否循环播放 <公开 @虚拟方法 = 可覆盖>
+    参数 是否循环 <类型 = 逻辑型>
+    {
+        本对象.类变_是否循环 = 是否循环
+        播放器内核.是否循环 = 是否循环
+    }
+
+    # @begin
+    #     protected  android.content.Context mAppContext;
+    #     // 构造.
+    #     public @dt<系统播放器内核类> (android.content.Context context) {
+    #         mAppContext = context.getApplicationContext();
+    #         RenderMode = 0;
+    #     }
+    #     // 在初始化时,播放器框架内部通过此方法创建播放器内核.
+    #     public static com.bjtime.videoplayer.player.AbstractPlayer create(android.content.Context context) {
+    #         return new @dt<系统播放器内核类> (context.getApplicationContext());
+    #     }
+    #
+    #     @Override
+    #     public void setTexture (android.graphics.SurfaceTexture surfaceTexture) { 
+    #         @<播放器内核>.setSurface(new android.view.Surface(surfaceTexture));
+    #     }
+    #
+    #     @Override
+    #     public void setSurface (android.view.Surface surface) {
+    #         @<播放器内核>.setSurface(surface);
+    #     }
+    #
+    #     @Override
+    #     public void setDisplay (android.view.SurfaceHolder holder) {
+    #         @<播放器内核>.setDisplay(holder);
+    #     }
+    # @end
+}
+
+类 摄像头内核类 <公开 基础类 = 超级播放器内核基础类 折叠 @文档 = "category = \"播放器内核\"">
+{
+    变量 媒体录制 <公开 参考 类型 = 媒体录制类>
+    变量 摄像头 <公开 参考 类型 = 摄像头类>
+
+    方法 创建 <公开 静态 类型 = 摄像头内核类 折叠 @禁止流程检查 = 真>
+    {
+        @ @dt<摄像头内核类> thiz =  new @dt<摄像头内核类> ();
+        @ thiz.RenderMode = 1;
+        @ return thiz;
+    }
+
+    方法 初始化内核 <公开 折叠 @虚拟方法 = 可覆盖>
+    {
+        摄像头 = 新建对象 (摄像头类)
+        挂接事件 (摄像头)
+        摄像头.打开 (0)
+        摄像头.锁定 ()
+        摄像头.显示角度 = 0
+        摄像头.停止检测脸部 ()
+    }
+
+    方法 释放 <公开 折叠 @虚拟方法 = 可覆盖>
+    {
+        如果 (摄像头 != 空对象)
+        {
+            摄像头.停止预览 ()
+            @ @m<RUN_E> (  @<摄像头>.getCameraObj ().setPreviewCallback (null))
+            摄像头.停止检测脸部 ()
+            摄像头.释放 ()
+            摄像头 = 空对象
+        }
+    }
+
+    方法 播放 <公开 @虚拟方法 = 可覆盖>
+    {
+        摄像头.开始预览 ()
+    }
+
+    方法 方向 <公开>
+    参数 所欲设置方向 <类型 = 整数>
+    {
+        摄像头.显示角度 = 所欲设置方向
+    }
+
+    方法 聚焦 <公开>
+    {
+        摄像头.开始聚焦 ()
+    }
+
+    方法 闪光灯 <公开>
+    参数 所欲设置模式 <类型 = 摄像头闪光灯模式>
+    {
+        摄像头.闪光灯模式 = 所欲设置模式
+    }
+
+    方法 是否已开启闪光灯 <公开 类型 = 摄像头闪光灯模式>
+    {
+        返回 (摄像头.闪光灯模式)
+    }
+
+    方法 摄像头类_聚焦完毕 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 摄像头类>
+    参数 标记值 <类型 = 整数>
+    参数 聚焦成功 <类型 = 逻辑型>
+    {
+        聚焦完毕 (聚焦成功)
+        返回 (0)
+    }
+
+    方法 聚焦完毕 <公开 定义事件 类型 = 整数>
+    参数 聚焦成功 <类型 = 逻辑型>
+
+    方法 开始录像 <公开 类型 = 逻辑型 @安卓.权限需求 = 安卓权限.录音 @安卓.权限需求 = 安卓权限.访问摄像头 @禁止流程检查 = 真>
+    参数 视频储存目录 <类型 = 文本型>
+    参数 媒体录制方向 <类型 = 整数 注释 = "默认为90度方向,如果是用手机录制,且所使用摄像头为后置摄像头,那么90度为竖屏." @默认值 = 90>
+    参数 媒体录制视频编码 <类型 = 媒体录制视频编码 @默认值 = 媒体录制视频编码.H264>
+    参数 媒体录制音频编码 <类型 = 媒体录制音频编码 @默认值 = 媒体录制音频编码.ACC>
+    参数 媒体录制编码比特率 <类型 = 整数 注释 = "20971520 / 1024 / 1024" @默认值 = 20971520>
+    参数 媒体录制视频宽度 <类型 = 整数 @默认值 = 1920>
+    参数 媒体录制视频高度 <类型 = 整数 @默认值 = 1080>
+    参数 媒体录制视频采样率 <类型 = 整数 @默认值 = 30>
+    参数 媒体录制音频编码比特率 <类型 = 整数 @默认值 = 52428800>
+    参数 媒体录制音频采样率 <类型 = 整数 @默认值 = 48000>
+    {
+        如果 (摄像头 == 空对象)  // 因为已经将摄像头暴露出去了,所以可能会出现用户将摄像头释放掉的可能,此处判断一下.
+        {
+            摄像头 = 新建对象 (摄像头类)
+            挂接事件 (摄像头)
+            摄像头.打开 (摄像头类.后置摄像头)
+            摄像头.显示角度 = 0
+        }
+        否则
+        {
+            摄像头.解锁 ()
+            摄像头.停止预览 ()
+            @  @m<RUN_E> ( @<摄像头>.getCameraObj ().setPreviewTexture (null) )
+        }
+        @ if (mRecorder != null)  // 只要媒体录制对象不等于空对象, 则认为正在录制,
+        {
+            @ if (mRecorder != null)
+            @     try {
+            @         mRecorder.stop ();
+            @         mRecorder = null;
+            @     } catch (@dt<基本异常类> e) {
+            @         mRecorder = null;
+            @     }
+        }
+        @ mRecorder = new android.media.MediaRecorder ();
+        @ try {
+        @     mRecorder.setCamera (@<摄像头>.getCameraObj());
+        @     mRecorder.setVideoSource (android.media.MediaRecorder.VideoSource.CAMERA);
+        @     mRecorder.setAudioSource (android.media.MediaRecorder.AudioSource.MIC);
+        @     mRecorder.setOrientationHint (@<媒体录制方向>);
+        @     mRecorder.setOutputFormat (android.media.MediaRecorder.OutputFormat.MPEG_4);
+        @     mRecorder.setVideoEncoder (@<媒体录制视频编码>);
+        @     mRecorder.setVideoEncodingBitRate (@<媒体录制编码比特率>);
+        @     mRecorder.setVideoSize (@<媒体录制视频宽度>, @<媒体录制视频高度>);
+        @     mRecorder.setVideoFrameRate (@<媒体录制视频采样率>);
+        @     mRecorder.setAudioEncoder (@<媒体录制视频编码>);
+        @     mRecorder.setAudioEncodingBitRate (@<媒体录制音频编码比特率>);
+        @     mRecorder.setAudioSamplingRate (@<媒体录制音频采样率>);
+        @     mRecorder.setPreviewDisplay (new android.view.Surface (mSurfaceTexture));
+        // @     mRecorder.setProfile(android.media.CamcorderProfile.get(android.media.CamcorderProfile.QUALITY_480P));
+        @     mRecorder.setOutputFile (@<视频储存目录>);
+        @     mRecorder.prepare ();
+        @     mRecorder.start ();
+        @     return true;
+        @ } catch (@dt<基本异常类> e) {
+        @     android.util.Log.e ("VolDev", "录制失败：" + e.getMessage ());
+        @     mRecorder = null;
+        @     return false;
+        @ }
+    }
+
+    方法 停止录制 <公开 折叠>
+    {
+        @ if (mRecorder == null)
+        @     return;
+        @ try {
+        @     mRecorder.stop ();
+        @     mRecorder = null;
+        @ } catch (@dt<基本异常类> e) {
+        @     android.util.Log.e ("VolDev", "停止失败：" + e.getMessage ());
+        @     mRecorder = null;
+        @ }
+        @  @m<RUN_E> ( @<摄像头>.getCameraObj ().setPreviewTexture (mSurfaceTexture) )
+    }
+
+    方法 是否正在录制 <公开 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return mRecorder == null ? false : true;
+    }
+
+    # @begin
+    #     private android.graphics.SurfaceTexture mSurfaceTexture;
+    #     private android.media.MediaRecorder mRecorder;
+    #     private android.content.Context mAppContext;
+    #     // 在初始化时,播放器框架内部通过此方法创建播放器内核. com.bjtime.videoplayer.player.AbstractPlayer
+    #
+    #     public @dt<摄像头内核类> (android.content.Context context) {
+    #         mAppContext = context.getApplicationContext();
+    #         RenderMode = 1;
+    #     }
+    #     // 在初始化时,播放器框架内部通过此方法创建播放器内核.
+    #     public static com.bjtime.videoplayer.player.AbstractPlayer create(android.content.Context context) {
+    #         return new @dt<摄像头内核类> (context.getApplicationContext());
+    #     }
+    #
+    #     @Override
+    #     public void setTexture (android.graphics.SurfaceTexture surfaceTexture) { 
+    #         mSurfaceTexture = surfaceTexture;
+    #         if (@<摄像头> != null && @<摄像头>.getCameraObj() != null) {
+    #             @m<RUN_E> ( @<摄像头>.getCameraObj().setPreviewTexture (surfaceTexture) )
+    #         }
+    #     }
+    #
+    #     @Override
+    #     public void setSurface (android.view.Surface surface) {  
+    #         try { // setPreviewSurface 是hide.反射它.
+    #             Class<?> mClass = @<摄像头>.getCameraObj().getClass();
+    #             java.lang.reflect.Method mF =  mClass.getMethod("setPreviewSurface", android.view.Surface.class);
+    #             mF.invoke(surface);
+    #         } catch (Exception e) { }        
+    #     }
+    #
+    #     @Override
+    #     public void setDisplay (android.view.SurfaceHolder holder) {
+    #         if (@<摄像头> != null && @<摄像头>.getCameraObj() != null) {
+    #             @m<RUN_E> ( @<摄像头>.getCameraObj().setPreviewDisplay (holder) )
+    #         }
+    #     }
+    # @end
+}
+
+# GL滤镜类======
+
+类 滤镜基础类 <公开 注释 = "本类为所有视频滤镜效果类的基础类,如果您要自行扩展效果,请继承本类,并且参考例子." @别名 = "com.bjtime.videoplayer.effect.ShaderInterface"
+        @文档 = "category = \"视频滤镜类\"">
+
+类 空滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类实现了对视频画面还原,如果您为视频画面设置过其他滤镜器,则您可以使用本类,还原视频画面." 编辑时信息 = "253FDA, 0, 0, 0"
+        @别名 = "com.bjtime.videoplayer.effect.NoEffect" @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 空滤镜类 注释 = "创建一个空的滤镜对象." @嵌入式方法 = "">
+    {
+        @ new @dt<空滤镜类> ()
+    }
+}
+
+类 阴影滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类可对视频画面进行四周显示半透明黑色阴影." @别名 = "com.bjtime.videoplayer.effect.VignetteEffect"
+        @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 阴影滤镜类 注释 = "通过指定阴影尺寸,创建阴影滤镜类实例对象." @嵌入式方法 = "">
+    参数 所欲设置阴影尺寸 <类型 = 小数 注释 = "本参数有效范围为0.0-1.0, 此参数值越大,则阴影越大.">
+    {
+        @ new @dt<阴影滤镜类> ((float) @<所欲设置阴影尺寸>)
+    }
+}
+
+类 色温滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类可实现对视频画面的色温进行调整." @别名 = "com.bjtime.videoplayer.effect.TemperatureEffect"
+        @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 色温滤镜类 注释 = "通过指定色温值(实际是升高还是降低),创建色温滤镜类实例对象." @嵌入式方法 = "">
+    参数 所欲指定色温值 <类型 = 小数 注释 = "本参数有效范围为0.0-1.0, 0.5以下为降低色温, 0.5以上为提高色温.">
+    {
+        @ new @dt<色温滤镜类> ((float) @<所欲指定色温值>)
+    }
+}
+
+类 锐度滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类可对视频图像进行锐度调节." @别名 = "com.bjtime.videoplayer.effect.SharpnessEffect"
+        @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 锐度滤镜类 注释 = "通过指定锐度值,创建锐度滤镜类实例对象." @嵌入式方法 = "">
+    参数 所欲指定锐度值 <类型 = 小数 注释 = "本参数有效范围为0.0-1.0, 0表示无变化, 0以上则标识增加锐度.">
+    {
+        @ new @dt<锐度滤镜类> ((float) @<所欲指定锐度值>)
+    }
+}
+
+类 饱和度滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类可对视频图像进行饱和度调节." @别名 = "com.bjtime.videoplayer.effect.SaturationEffect"
+        @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 饱和度滤镜类 注释 = "通过指定饱和度,创建饱和度滤镜类实例对象." @嵌入式方法 = "">
+    参数 所欲设置顶饱和度 <类型 = 小数 注释 = "-1-1.0, 0表示无变化, 0以下表示减低饱和度,0以上表示增加饱和度.">
+    {
+        @ new @dt<饱和度滤镜类> ((float) @<所欲设置顶饱和度>)
+    }
+}
+
+类 简单模糊滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类可对视频图像进行模糊显示." @别名 = "com.bjtime.videoplayer.effect.SampleBlurEffect"
+        @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 简单模糊滤镜类 注释 = "通过指定模糊系数,创建简单模糊滤镜类实例对象." @嵌入式方法 = "">
+    参数 所欲设置模糊系数 <类型 = 小数 注释 = "此参数最小值为0,最大值无限制, 值越大,则越模糊,超过一定值之后,会显示为虚影模式.">
+    {
+        @ new @dt<简单模糊滤镜类> ((float) @<所欲设置模糊系数>)
+    }
+}
+
+类 重叠滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类可对视频图像进行重叠显示." @别名 = "com.bjtime.videoplayer.effect.OverlayEffect"
+        @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 重叠滤镜类 注释 = "通过指定重叠系数,创建重叠滤镜类实例对象." @嵌入式方法 = "">
+    参数 所欲设置重叠系数 <类型 = 小数 注释 = "此参数最小值为0,最大值无限制,值越大,则重叠区域越大." 注释 = "请注意:本参数最好控制在1.0以下,因为超过1.0,因为重叠部分过大,过多,导致播放器只会显示黑色区域."
+            @默认值 = 0.0015>
+    {
+        @ new @dt<重叠滤镜类> ((float) @<所欲设置重叠系数>)
+    }
+}
+
+类 反色滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类可以视频画面进行反色处理." @别名 = "com.bjtime.videoplayer.effect.InvertColorsEffect"
+        @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 反色滤镜类 注释 = "创建反色滤镜类实例对象." @嵌入式方法 = "">
+    {
+        @ new @dt<反色滤镜类> ()
+    }
+}
+
+类 高斯模糊滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类可对视频画面进行高斯模糊." @别名 = "com.bjtime.videoplayer.effect.GaussianBlurEffect"
+        @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 高斯模糊滤镜类 注释 = "通过指定模糊系数,创建高斯模糊滤镜类实例对象." @嵌入式方法 = "">
+    参数 所欲设置模糊系数 <类型 = 小数 注释 = "所欲设置模糊系数,此参数越大,则成像越模糊.">
+    {
+        @ new @dt<高斯模糊滤镜类> ((float) @<所欲设置模糊系数>)
+    }
+}
+
+类 黑白滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类可对视频图像黑白显示(形成怀旧效果)." 注释 = "本类可通过新建对象来创建,创建()方法来创建实例对象."
+        @别名 = "com.bjtime.videoplayer.effect.DocumentaryEffect" @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 黑白滤镜类 注释 = "创建黑白滤镜类实例对象." @嵌入式方法 = "">
+    {
+        @ new @dt<黑白滤镜类> ()
+    }
+}
+
+类 对比度滤镜 <公开 基础类 = 滤镜基础类 注释 = "本类可对视频画面进行对比度调整" 注释 = "" @别名 = "com.bjtime.videoplayer.effect.ContrastEffect"
+        @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 对比度滤镜 注释 = "通过指定对比度创建本类实例对象." @嵌入式方法 = "">
+    参数 所欲设置对比度 <类型 = 小数 注释 = "所欲设置的对比度,有效值为0.0-2.0, 1.0为正常.小于1.0为降低对比度,大于1.0为增加对比度.">
+    {
+        @ new @dt<对比度滤镜> ((float) @<所欲设置对比度>)
+    }
+}
+
+类 马赛克滤镜类 <公开 基础类 = 滤镜基础类 注释 = "本类可对视频画面进行马赛克处理." @别名 = "com.bjtime.videoplayer.effect.PixelationEffect"
+        @文档 = "category = \"视频滤镜类\"">
+{
+    方法 创建 <公开 静态 类型 = 马赛克滤镜类 注释 = "通过指定马赛克像素尺寸来创建马赛克滤镜类实例对象." 注释 = "请注意: 本方法中参数\"所欲设置像素尺寸\"值越大.马赛克格子也就越大." @嵌入式方法 = "">
+    参数 所欲设置像素尺寸 <类型 = 小数 注释 = "所欲设置马赛克像素尺寸.">
+    {
+        @ new @dt<马赛克滤镜类> ((float) @<所欲设置像素尺寸>)
+    }
+}

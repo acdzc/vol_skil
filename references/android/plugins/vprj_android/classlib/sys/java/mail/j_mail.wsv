@@ -1,0 +1,598 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.Java.网络.邮件收发 <注释 = "提供对电子邮件的收发支持">
+
+类 邮件收发器 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用作提供邮件收发功能的支持." 注释 = "" @安卓.外部库 = "mail\\libs\\mail.jar"
+        @安卓.外部库 = "mail\\libs\\additionnal.jar" @安卓.外部库 = "mail\\libs\\activation.jar" @安卓.权限需求 = 安卓权限.访问网络 @禁止创建对象 = 真>
+{
+    方法 发送简单邮件 <公开 静态 类型 = 逻辑型 注释 = "本方法可直接向指定邮箱发送不带附件以及图片的简单邮件(可插入HTML代码)" 注释 = "注意:本方法禁止在主线程调用,必须在子线程中运行,因为发送过程将请求网络."
+            注释 = "具体用法请查看本类例程." 返回值注释 = "发送邮件成功返回真,否则返回假." @禁止流程检查 = 真>
+    参数 设置对象 <类型 = 邮件发送数据类 注释 = "所欲发送邮件的设置对象,该设置对象必须指定发送人的数据以及接收邮箱数据." @常量参数 = 真>
+    参数 内容对象 <类型 = 邮件发送内容类 注释 = "所欲发送邮件的内容对象,该内容对象必须设置邮件的内容.">
+    {
+        @ java.util.Properties properties = new java.util.Properties();
+        @ properties.put("mail.smtp.auth", "true");
+        @ properties.put("mail.smtp.starttls.enable", @<设置对象.TLS开关>);
+        @ properties.put("mail.smtp.host", @<设置对象.邮箱服务器>);
+        @ properties.put("mail.smtp.port", @<设置对象.邮箱端口>);
+        @ properties.put("mail.pop3.timeout", @<设置对象.读取超时>);
+        @ properties.put("mail.pop3.connectiontimeout", @<设置对象.连接超时>);
+        @ properties.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
+        @ properties.put("mail.smtp.socketFactory.port", @<设置对象.邮箱端口>);
+        @ javax.mail.Authenticator authenticator = new javax.mail.Authenticator() {
+        @     protected javax.mail.PasswordAuthentication getPasswordAuthentication() {
+        @         return new javax.mail.PasswordAuthentication(@<设置对象.发件人账号>, @<设置对象.发件人密码>);
+        @         }
+        @     };
+        @ javax.mail.Session session = javax.mail.Session.getInstance(properties, authenticator);
+        @ session.setDebug(true);//开启session调试
+        @ try {
+        @     javax.mail.Message message = new javax.mail.internet.MimeMessage(session);
+        @     message.setFrom(new javax.mail.internet.InternetAddress(@<设置对象.发件人邮箱>));
+        @     message.setRecipients(javax.mail.Message.RecipientType.TO, javax.mail.internet.InternetAddress.parse(@<设置对象.收件人邮箱>));
+        @     message.setSubject(@<内容对象.邮件主题>);
+        @     message.setText(@<内容对象.邮件内容>);
+        @     if (@<内容对象.HTML内容>() != null)
+        @         message.setContent(@<内容对象.HTML内容>(), "text/html");
+        @     javax.mail.Transport.send(message);
+        @     return true;
+        @     }catch(Exception e){
+        @     e.printStackTrace();
+        @     return false;
+        @ }
+    }
+
+    方法 发送带图邮件 <公开 静态 类型 = 逻辑型 注释 = "本方法可直接向指定邮箱发送带图片的邮件(可插入HTML代码)" 注释 = "注意:本方法禁止在主线程调用,必须在子线程中运行,因为发送过程将请求网络."
+            注释 = "具体用法请查看本类例程." 返回值注释 = "发送邮件成功返回真,否则返回假." @禁止流程检查 = 真>
+    参数 设置对象 <类型 = 邮件发送数据类 注释 = "所欲发送邮件的设置对象,该设置对象必须指定发送人的数据以及接收邮箱数据." @常量参数 = 真>
+    参数 内容对象 <类型 = 邮件发送内容类 注释 = "所欲发送邮件的内容对象,该内容对象必须设置邮件的内容.">
+    {
+        @ java.util.Properties properties = new java.util.Properties();
+        @ properties.put("mail.smtp.auth", "true");
+        @ properties.put("mail.smtp.starttls.enable", @<设置对象.TLS开关>);
+        @ properties.put("mail.smtp.host", @<设置对象.邮箱服务器>);
+        @ properties.put("mail.smtp.port", @<设置对象.邮箱端口>);
+        @ properties.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
+        @ properties.put("mail.smtp.socketFactory.port", @<设置对象.邮箱端口>);
+        @ properties.put("mail.pop3.timeout", @<设置对象.读取超时>);
+        @ properties.put("mail.pop3.connectiontimeout", @<设置对象.连接超时>);
+        @ javax.mail.Authenticator authenticator = new javax.mail.Authenticator() {
+        @     protected javax.mail.PasswordAuthentication getPasswordAuthentication() {
+        @         return new javax.mail.PasswordAuthentication(@<设置对象.发件人账号>, @<设置对象.发件人密码>);
+        @     }
+        @ };
+        @ javax.mail.Session session = javax.mail.Session.getInstance(properties, authenticator);
+        @ session.setDebug(true);//开启session调试
+        @ try {
+        @     javax.mail.Message message = new javax.mail.internet.MimeMessage(session);
+        @     message.setFrom(new javax.mail.internet.InternetAddress(@<设置对象.发件人邮箱>));
+        @     message.setRecipients(javax.mail.Message.RecipientType.TO, javax.mail.internet.InternetAddress.parse(@<设置对象.收件人邮箱>));
+        @     message.setSubject(@<内容对象.邮件主题>);
+        @     javax.mail.Multipart multipart = new javax.mail.internet.MimeMultipart("related");
+        @     javax.mail.BodyPart messageBodyPart = new javax.mail.internet.MimeBodyPart();
+        @     if (@<内容对象.HTML内容>() != null )
+        @         messageBodyPart.setContent(@<内容对象.HTML内容>(), "text/html");
+        @     multipart.addBodyPart(messageBodyPart);
+        @     if (@<内容对象.邮件附件>() != null){
+        @         java.util.List<String> files = @<内容对象.邮件附件>();
+        @         for (String file : files){
+        @             messageBodyPart = new javax.mail.internet.MimeBodyPart();
+        @             javax.activation.DataSource source = new javax.activation.FileDataSource(file);
+        @             messageBodyPart.setDataHandler(new javax.activation.DataHandler(source));
+        @             messageBodyPart.setHeader("Content-ID", "<image>");
+        @             messageBodyPart.setFileName(file);
+        @             multipart.addBodyPart(messageBodyPart);
+        @         }
+        @     }
+        @     message.setContent(multipart);
+        @     javax.mail.Transport.send(message);
+        @     return true;
+        @ } catch (Exception e) {
+        @     e.printStackTrace();
+        @     return false;
+        @ }
+    }
+
+    方法 发送带附件邮件 <公开 静态 类型 = 逻辑型 注释 = "本方法可直接向指定邮箱发送带附件的邮件." 注释 = "注意:本方法禁止在主线程调用,必须在子线程中运行,因为发送过程将请求网络." 注释 = "具体用法请查看本类例程."
+            返回值注释 = "发送邮件成功返回真,否则返回假." @禁止流程检查 = 真>
+    参数 设置对象 <类型 = 邮件发送数据类 注释 = "所欲发送邮件的设置对象,该设置对象必须指定发送人的数据以及接收邮箱数据." @常量参数 = 真>
+    参数 内容对象 <类型 = 邮件发送内容类 注释 = "所欲发送邮件的内容对象,该内容对象必须设置邮件的内容.">
+    参数 连接超时 <类型 = 整数 注释 = "提供一个连接超时时间(单位毫秒),默认5秒." @默认值 = 5000>
+    {
+        @ java.util.Properties properties = new java.util.Properties();
+        @ properties.put("mail.smtp.auth", "true");
+        @ properties.put("mail.smtp.starttls.enable", @<设置对象.TLS开关>);
+        @ properties.put("mail.smtp.host", @<设置对象.邮箱服务器>);
+        @ properties.put("mail.smtp.port", @<设置对象.邮箱端口>);
+        @ properties.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
+        @ properties.put("mail.smtp.socketFactory.port", @<设置对象.邮箱端口>);
+        @ properties.put("mail.pop3.timeout", @<设置对象.读取超时>);
+        @ properties.put("mail.pop3.connectiontimeout", @<设置对象.连接超时>);
+        @ javax.mail.Authenticator authenticator = new javax.mail.Authenticator() {
+        @     protected javax.mail.PasswordAuthentication getPasswordAuthentication() {
+        @         return new javax.mail.PasswordAuthentication(@<设置对象.发件人账号>, @<设置对象.发件人密码>);
+        @     }
+        @ };
+        @ javax.mail.Session session = javax.mail.Session.getInstance(properties, authenticator);
+        @ session.setDebug(true);
+        @ try {
+        @     javax.mail.Message message = new javax.mail.internet.MimeMessage(session);
+        @     message.setFrom(new javax.mail.internet.InternetAddress(@<设置对象.发件人邮箱>));
+        @     message.setRecipients(javax.mail.Message.RecipientType.TO, javax.mail.internet.InternetAddress.parse(@<设置对象.收件人邮箱>));
+        @     message.setSubject(@<内容对象.邮件主题>);
+        @     javax.mail.Multipart multipart = new javax.mail.internet.MimeMultipart();
+        @     javax.mail.BodyPart messageBodyPart = new javax.mail.internet.MimeBodyPart();
+        @     messageBodyPart.setText(@<内容对象.邮件内容>);
+        @     if (@<内容对象.HTML内容>() != null )
+        @         messageBodyPart.setContent(@<内容对象.HTML内容>(), "text/html");
+        @     multipart.addBodyPart(messageBodyPart);
+        @     if (@<内容对象.邮件附件>() != null){
+        @         java.util.List<String> files = @<内容对象.邮件附件>();
+        @         for (String file : files){
+        @             messageBodyPart = new javax.mail.internet.MimeBodyPart();
+        @             javax.activation.DataSource source = new javax.activation.FileDataSource(file);
+        @             messageBodyPart.setDataHandler(new javax.activation.DataHandler(source));
+        @             messageBodyPart.setFileName(file);
+        @             multipart.addBodyPart(messageBodyPart);
+        @         }
+        @     }
+        @     message.setContent(multipart);
+        @     javax.mail.Transport.send(message);
+        @     return true;
+        @ } catch (Exception e) {
+        @     e.printStackTrace();
+        @     return false;
+        @ }
+    }
+
+    方法 查询所有邮件 <公开 静态 类型 = "邮件信息类[]" 注释 = "调用本方法以查询接收到的邮件,如需实现实时接收逻辑,请自行轮询该方法以实现实时接收效果."
+            注释 = "注意:本方法禁止在主线程调用,必须在子线程中运行,因为发送过程将请求网络." 返回值注释 = "返回接收邮件的内容对象数组,该数组的每个成员代表每封邮件信息."
+            返回值注释 = "可通过该对象解析邮件相关信息,可通过判断该数组成员数拿到邮件数量." @禁止流程检查 = 真>
+    参数 设置对象 <类型 = 邮件发送数据类 注释 = "所欲接收邮件的设置对象,该设置对象必须指定发送人的数据以及邮箱服务器相关数据.">
+    {
+        @ java.util.Properties properties = new java.util.Properties();
+        @ properties.put("mail.pop3.host", @<设置对象.邮箱服务器>);
+        @ properties.put("mail.pop3.port", @<设置对象.邮箱端口>);
+        @ properties.put("mail.pop3.starttls.enable", @<设置对象.TLS开关>);
+        @ properties.put("mail.pop3.timeout", @<设置对象.读取超时>);
+        @ properties.put("mail.pop3.connectiontimeout", @<设置对象.连接超时>);
+        @ javax.mail.Session emailSession = javax.mail.Session.getDefaultInstance(properties);
+        @ emailSession.setDebug(true);
+        @ try{
+        @    restore = emailSession.getStore("pop3s");
+        @    restore.connect(@<设置对象.邮箱服务器>, @<设置对象.发件人账号>, @<设置对象.发件人密码>);
+        @    reemailFolder = restore.getFolder("INBOX"); //拿收件箱.
+        @    if (reemailFolder == null)
+        @         return null;
+        @    reemailFolder.open(javax.mail.Folder.READ_ONLY);
+        @    javax.mail.Message[] messages = reemailFolder.getMessages();
+        @    return messages;
+        @ }catch(Exception e){ 
+        @    return null; 
+        @ }
+    }
+
+    # @ static javax.mail.Folder reemailFolder;
+    # @ static javax.mail.Store restore;
+
+    方法 查询指定邮件 <公开 静态 类型 = "邮件信息类[]" 注释 = "调用本方法以查询接收到的邮件,如需实现实时接收逻辑,请自行轮询该方法以实现实时接收效果."
+            注释 = "注意:本方法禁止在主线程调用,必须在子线程中运行,因为发送过程将请求网络." 返回值注释 = "返回接收邮件的内容对象数组,该数组的每个成员代表每封邮件信息."
+            返回值注释 = "可通过该对象解析邮件相关信息,可通过判断该数组成员数拿到邮件数量." @禁止流程检查 = 真>
+    参数 设置对象 <类型 = 邮件发送数据类 注释 = "所欲获取接收邮件的设置对象,该设置对象必须指定发送人的数据以及邮箱服务器相关数据.">
+    参数 搜索类型 <类型 = 邮件搜索范围类 注释 = "所欲查询指定范围内的搜索类型对象.">
+    {
+        @ java.util.Properties properties = new java.util.Properties();
+        @ properties.put("mail.pop3.host", @<设置对象.邮箱服务器>);
+        @ properties.put("mail.pop3.port", @<设置对象.邮箱端口>);
+        @ properties.put("mail.pop3.timeout", @<设置对象.读取超时>);
+        @ properties.put("mail.pop3.connectiontimeout", @<设置对象.连接超时>);
+        @ properties.put("mail.pop3.starttls.enable", @<设置对象.TLS开关>);
+        @ javax.mail.Session emailSession = javax.mail.Session.getDefaultInstance(properties);
+        @ emailSession.setDebug(true);
+        @ try{
+        @    restore = emailSession.getStore("pop3s");
+        @    restore.connect(@<设置对象.邮箱服务器>, @<设置对象.发件人账号>, @<设置对象.发件人密码>);
+        @    reemailFolder = restore.getFolder("INBOX"); //拿收件箱.
+        @    if (reemailFolder == null)
+        @         return null;
+        @    reemailFolder.open(javax.mail.Folder.READ_ONLY);
+        @    javax.mail.Message[] messages = reemailFolder.search(@<搜索类型>);  
+        @    return messages;
+        @ }catch(Exception e){ 
+        @    return null; 
+        @ }
+    }
+
+    方法 关闭邮件查询 <公开 静态 注释 = "释放对邮件相关对象的引用,最好在窗口将被清理下调用.">
+    {
+        @ if (reemailFolder != null)
+        @     @m<RUN_E>( reemailFolder.close(false) )
+        @ if (restore != null)
+        @     @m<RUN_E>( restore.close() )
+    }
+}
+
+# ===
+
+类 邮件发送数据类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于构造发送邮件所需各种信息." @文档 = "category = \"辅助类\"">
+{
+    变量 收件人邮箱 <公开 类型 = 文本型 注释 = "读取/设置收件人的邮箱地址." @属性变量 = 真>
+    变量 发件人邮箱 <公开 类型 = 文本型 注释 = "读取/设置发件人的邮箱地址." @属性变量 = 真>
+    变量 发件人账号 <公开 类型 = 文本型 注释 = "读取/设置发件人的邮箱账号." @属性变量 = 真>
+    变量 发件人密码 <公开 类型 = 文本型 注释 = "读取/设置发件人的邮箱地址." @属性变量 = 真>
+    变量 邮箱服务器 <公开 类型 = 文本型 注释 = "读取/设置邮箱服务器地址." @属性变量 = 真>
+    变量 邮箱端口 <公开 类型 = 文本型 注释 = "读取/设置收件人的邮箱端口." @属性变量 = 真>
+    变量 读取超时 <公开 类型 = 整数 值 = 5000 注释 = "读取/设置邮箱操作的I/O操作超时时间." @属性变量 = 真>
+    变量 连接超时 <公开 类型 = 整数 值 = 5000 注释 = "读取/设置邮箱操作的连接服务器超时时间." @属性变量 = 真>
+    变量 TLS开关 <公开 类型 = 逻辑型 值 = 假 注释 = "读取/设置邮箱的TLS开关状态." @属性变量 = 真>
+}
+
+类 邮件发送内容类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于构造欲发送邮件内容的所需各种信息." @文档 = "category = \"辅助类\"">
+{
+    变量 邮件主题 <公开 类型 = 文本型 注释 = "读取/设置欲发送邮件的主题文本." @属性变量 = 真>
+    变量 邮件内容 <公开 类型 = 文本型 注释 = "读取/设置欲发送邮件的内容文本." @属性变量 = 真>
+    变量 变量_邮件附件 <参考 类型 = 文本列表类>
+    变量 变量_HTML内容 <参考 类型 = 文本型 注释 = "读取/设置欲发送邮件的HTML内容.">
+
+    方法 邮件附件 <公开 属性读 类型 = 文本列表类 注释 = "读取欲发送邮件附件的文件路径列表">
+    {
+        返回 (变量_邮件附件)
+    }
+
+    方法 邮件附件 <公开 属性写 注释 = "添加一个邮件附件文件列表.">
+    参数 附件列表 <类型 = 文本列表类 注释 = "欲添加的路径列表,每个成员代表一个附件.">
+    {
+        变量_邮件附件 = 附件列表
+    }
+
+    方法 HTML内容 <公开 属性读 类型 = 文本型 注释 = "读取欲发送邮件的HTML内容">
+    {
+        返回 (变量_HTML内容)
+    }
+
+    方法 HTML内容 <公开 属性写 注释 = "添加欲发送邮件的HTML内容" 注释 = "注意:如果发邮件时设置了HTML内容,那么文本内容将被忽略.">
+    参数 内容 <类型 = 文本型 注释 = "欲添加的HTML内容">
+    {
+        变量_HTML内容 = 内容
+    }
+}
+
+类 邮件信息类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于描述一封具体的邮件的信息." @文档 = "category = \"辅助类\"" @别名 = "javax.mail.Message"
+        @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 信息大小 <公开 静态 属性读 类型 = 整数 注释 = "获取邮件信息大小(字节)" 返回值注释 = "如果读取异常将返回-1." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( -1, @<欲操作本对象>.getSize() )
+    }
+
+    方法 行数 <公开 静态 属性读 类型 = 整数 注释 = "获取邮件信息行数." 返回值注释 = "如果读取异常将返回-1." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( -1, @<欲操作本对象>.getLineCount() )
+    }
+
+    方法 内容 <公开 静态 属性读 类型 = 对象类 注释 = "获取邮件信息的内容对象." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getContent() )
+    }
+
+    方法 主题 <公开 静态 属性读 类型 = 文本型 注释 = "获取邮件信息主题." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getSubject() )
+    }
+
+    方法 序号 <公开 静态 属性读 类型 = 整数 注释 = "获取邮件信息的序列号,相当于索引." 返回值注释 = "如果读取异常将返回-1." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( -1, @<欲操作本对象>.getMessageNumber() )
+    }
+
+    方法 接收日期 <公开 静态 属性读 类型 = 时间类 注释 = "获取邮件信息接收时间." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getReceivedDate() )
+    }
+
+    方法 发送日期 <公开 静态 属性读 类型 = 时间类 注释 = "获取邮件信息发送时间." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getSentDate() )
+    }
+
+    方法 所有头部信息 <公开 静态 属性读 类型 = 文本到文本哈希表类 注释 = "获取邮件信息的所有头信息." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        变量 头信息 <类型 = 文本到文本哈希表类>
+        @ try{
+        @     java.util.Enumeration headers = @<欲操作本对象>.getAllHeaders();
+        @     while( headers.hasMoreElements() ){ //枚举所有头部信息
+        @     javax.mail.Header header = (javax.mail.Header)headers.nextElement();
+        @     @<头信息>.put(header.getName(), header.getValue());
+        @     }
+        @     return @<头信息>;
+        @ }catch(Exception e){ return null; }
+    }
+
+    方法 内容类型 <公开 静态 属性读 类型 = 文本型 注释 = "获取邮件信息的内容类型." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getContentType() )
+    }
+
+    方法 内容概要 <公开 静态 属性读 类型 = 文本型 注释 = "获取邮件信息的内容简介." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getDescription() )
+    }
+
+    方法 内部信息 <公开 静态 属性读 类型 = 文本型 注释 = "获取邮件信息的内部信息." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getDisposition() )
+    }
+
+    方法 附件文件名 <公开 静态 属性读 类型 = 文本型 注释 = "获取邮件信息的附件文件名." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getFileName() )
+    }
+
+    方法 输入流 <公开 静态 属性读 类型 = 输入流 注释 = "获取邮件信息的输入流对象." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getInputStream() )
+    }
+
+    方法 是否已读 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取邮件当前的读取状态." 返回值注释 = "如果已读返回真,未读返回假." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    {
+        @ @m<R_RUN_E>( false, @<欲操作本对象>.getFlags().contains(javax.mail.Flags.Flag.SEEN) )
+    }
+
+    # 方法 ---
+
+    方法 写出数据 <公开 静态 注释 = "将该邮件信息对象写出至输出流对象.">
+    参数 欲操作本对象 <类型 = 邮件信息类>
+    参数 输出对象 <类型 = 输出流 注释 = "欲写出输出流对象.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.writeTo(@<输出对象>) )
+    }
+}
+
+类 邮件多节类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于获取邮件信息对象的多个部分内容对象." @文档 = "category = \"辅助类\"" @别名 = "javax.mail.Multipart"
+        @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 节数量 <公开 静态 属性读 类型 = 整数 注释 = "获取多节对象的节数量." 返回值注释 = "如果读取异常将返回-1." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件多节类>
+    {
+        @ @m<R_RUN_E>( -1,@<欲操作本对象>.getCount() )
+    }
+
+    # 方法 ---
+
+    方法 取指定节 <公开 静态 类型 = 邮件单节类 注释 = "获取多节对象指定的单节对象." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件多节类>
+    参数 节索引 <类型 = 整数 注释 = "欲取节对象的索引.">
+    {
+        @ @m<R_RUN_E>( null,@<欲操作本对象>.getBodyPart(@<节索引>) )
+    }
+}
+
+类 邮件单节类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于描述邮件多节对象的单节数据." @文档 = "category = \"辅助类\"" @别名 = "javax.mail.Part"
+        @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 信息大小 <公开 静态 属性读 类型 = 整数 注释 = "获取邮件信息大小(字节)" 返回值注释 = "如果读取异常将返回-1." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件单节类>
+    {
+        @ @m<R_RUN_E>( -1, @<欲操作本对象>.getSize() )
+    }
+
+    方法 行数 <公开 静态 属性读 类型 = 整数 注释 = "获取邮件信息行数" 返回值注释 = "如果读取异常将返回-1." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件单节类>
+    {
+        @ @m<R_RUN_E>( -1, @<欲操作本对象>.getLineCount() )
+    }
+
+    方法 内容 <公开 静态 属性读 类型 = 对象类 注释 = "获取邮件信息的内容对象." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件单节类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getContent() )
+    }
+
+    方法 所有头部信息 <公开 静态 属性读 类型 = 文本到文本哈希表类 注释 = "获取邮件信息的所有头信息." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件单节类>
+    {
+        变量 头信息 <类型 = 文本到文本哈希表类>
+        @ try{
+        @     java.util.Enumeration headers = @<欲操作本对象>.getAllHeaders();
+        @     while( headers.hasMoreElements() ){ //枚举所有头部信息
+        @     javax.mail.Header header = (javax.mail.Header)headers.nextElement();
+        @     @<头信息>.put(header.getName(), header.getValue());
+        @     }
+        @     return @<头信息>;
+        @ }catch(Exception e){ return null; }
+    }
+
+    方法 内容类型 <公开 静态 属性读 类型 = 文本型 注释 = "获取邮件信息的内容类型." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件单节类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getContentType() )
+    }
+
+    方法 内容概要 <公开 静态 属性读 类型 = 文本型 注释 = "获取邮件信息的内容简介." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件单节类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getDescription() )
+    }
+
+    方法 内部信息 <公开 静态 属性读 类型 = 文本型 注释 = "获取邮件信息的内部信息." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件单节类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getDisposition() )
+    }
+
+    方法 附件文件名 <公开 静态 属性读 类型 = 文本型 注释 = "获取邮件信息的附件文件名." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件单节类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getFileName() )
+    }
+
+    方法 输入流 <公开 静态 属性读 类型 = 输入流 注释 = "获取邮件信息的输入流对象." 返回值注释 = "如果读取异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 邮件单节类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getInputStream() )
+    }
+
+    方法 写出数据 <公开 静态 注释 = "将该邮件信息对象写出至输出流对象.">
+    参数 欲操作本对象 <类型 = 邮件单节类>
+    参数 输出对象 <类型 = 输出流 注释 = "欲写出输出流对象.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.writeTo(@<输出对象>) )
+    }
+}
+
+类 邮件搜索范围类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类无实际作用,请使用该类的子类创建搜索范围对象." @文档 = "category = \"辅助类\""
+        @别名 = "javax.mail.search.StringTerm" @禁止创建对象 = 真>
+{
+
+    # 常量 ---
+
+    常量 等于 <公开 类型 = 整数 值 = 3>
+    常量 不等于 <公开 类型 = 整数 值 = 4>
+    常量 大于 <公开 类型 = 整数 值 = 5>
+    常量 小于 <公开 类型 = 整数 值 = 2>
+    常量 大于等于 <公开 类型 = 整数 值 = 6>
+    常量 小于等于 <公开 类型 = 整数 值 = 1>
+}
+
+类 邮件内容搜索范围类 <公开 基础类 = 邮件搜索范围类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于创建邮件的内容搜索对象." @别名 = "javax.mail.search.BodyTerm" @禁止继承 = 真
+        @文档 = "category = \"辅助类\"" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 邮件内容搜索范围类 注释 = "创建一个内容搜索范围对象" 返回值注释 = "如果创建失败将返回空对象" @禁止流程检查 = 真>
+    参数 关键词 <类型 = 文本型 注释 = "欲搜索的关键字.">
+    {
+        @ @m<R_RUN_E>( null, new javax.mail.search.BodyTerm(@<关键词>) )
+    }
+}
+
+类 邮件主题搜索范围类 <公开 基础类 = 邮件搜索范围类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于创建邮件的内容搜索对象." @别名 = "javax.mail.search.SubjectTerm"
+        @文档 = "category = \"辅助类\"" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 邮件主题搜索范围类 注释 = "创建一个主题内容搜索范围对象" 返回值注释 = "如果创建失败将返回空对象" @禁止流程检查 = 真>
+    参数 关键词 <类型 = 文本型 注释 = "欲搜索的关键字.">
+    {
+        @ @m<R_RUN_E>( null, new javax.mail.search.SubjectTerm(@<关键词>) )
+    }
+}
+
+类 邮件尺寸搜索范围类 <公开 基础类 = 邮件搜索范围类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于创建邮件的尺寸搜索对象." @文档 = "category = \"辅助类\""
+        @别名 = "javax.mail.search.SizeTerm" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 邮件尺寸搜索范围类 注释 = "创建一个以尺寸比较来确定搜索范围的对象." 返回值注释 = "如果创建失败将返回空对象" @禁止流程检查 = 真>
+    参数 比较方式 <类型 = 整数 注释 = "具体比较方式请查看本类常量,例如\"邮件尺寸搜索范围类.大于\".">
+    参数 尺寸 <类型 = 整数 注释 = "欲搜索的尺寸大小.">
+    {
+        @ @m<R_RUN_E>( null, new javax.mail.search.SizeTerm(@<比较方式>, @<尺寸>) )
+    }
+}
+
+类 邮件发送日期搜索范围类 <公开 基础类 = 邮件搜索范围类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于创建邮件的发送日期搜索对象." @文档 = "category = \"辅助类\""
+        @别名 = "javax.mail.search.SentDateTerm" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 邮件发送日期搜索范围类 注释 = "创建一个以发送日期比较来确定搜索范围的对象." 返回值注释 = "如果创建失败将返回空对象" @禁止流程检查 = 真>
+    参数 比较方式 <类型 = 整数 注释 = "具体比较方式请查看本类常量,例如\"邮件尺寸搜索范围类.大于\".">
+    参数 日期 <类型 = 时间类 注释 = "欲搜索的日期.">
+    {
+        @ @m<R_RUN_E>( null, new javax.mail.search.SentDateTerm(@<比较方式>, @<日期>) )
+    }
+}
+
+类 邮件接收日期搜索范围类 <公开 基础类 = 邮件搜索范围类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于创建邮件的接收日期搜索对象." @文档 = "category = \"辅助类\""
+        @别名 = "javax.mail.search.ReceivedDateTerm" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 邮件接收日期搜索范围类 注释 = "创建一个以接收日期比较来确定搜索范围的对象." 返回值注释 = "如果创建失败将返回空对象" @禁止流程检查 = 真>
+    参数 比较方式 <类型 = 整数 注释 = "具体比较方式请查看本类常量,例如\"邮件尺寸搜索范围类.大于\".">
+    参数 日期 <类型 = 时间类 注释 = "欲搜索的接收日期.">
+    {
+        @ @m<R_RUN_E>( null, new javax.mail.search.ReceivedDateTerm(@<比较方式>, @<日期>) )
+    }
+}
+
+类 邮件序号搜索范围类 <公开 基础类 = 邮件搜索范围类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于创建邮件的序号搜索对象." @文档 = "category = \"辅助类\""
+        @别名 = "javax.mail.search.MessageNumberTerm" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 邮件序号搜索范围类 注释 = "创建一个以邮件序号来确定搜索范围的对象." 返回值注释 = "如果创建失败将返回空对象" @禁止流程检查 = 真>
+    参数 序号 <类型 = 整数 注释 = "请输入欲搜索邮件的序号.">
+    {
+        @ @m<R_RUN_E>( null, new javax.mail.search.MessageNumberTerm(@<序号>) )
+    }
+}
+
+类 邮件标记搜索范围类 <公开 基础类 = 邮件搜索范围类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于创建邮件的标记搜索对象." @文档 = "category = \"辅助类\""
+        @别名 = "javax.mail.search.MessageIDTerm" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 邮件标记搜索范围类 注释 = "创建一个以邮件标记值来确定搜索范围的对象." 返回值注释 = "如果创建失败将返回空对象" @禁止流程检查 = 真>
+    参数 标记 <类型 = 文本型 注释 = "请输入欲搜索邮件的标记文本.">
+    {
+        @ @m<R_RUN_E>( null, new javax.mail.search.MessageIDTerm(@<标记>) )
+    }
+}
+
+类 邮件发件人搜索范围类 <公开 基础类 = 邮件搜索范围类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于创建邮件的发件人搜索对象." @文档 = "category = \"辅助类\""
+        @别名 = "javax.mail.search.FromStringTerm" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 邮件发件人搜索范围类 注释 = "创建一个以邮件的发件人来确定搜索范围的对象." 返回值注释 = "如果创建失败将返回空对象" @禁止流程检查 = 真>
+    参数 地址 <类型 = 文本型 注释 = "请输入欲搜索的发件人地址.">
+    {
+        @ @m<R_RUN_E>( null, new javax.mail.search.FromStringTerm(@<地址>) )
+    }
+}
+
+类 邮件首部搜索范围类 <公开 基础类 = 邮件搜索范围类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于创建邮件的首部搜索对象." @文档 = "category = \"辅助类\""
+        @别名 = "javax.mail.search.HeaderTerm" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 邮件首部搜索范围类 注释 = "创建一个以邮件的首部来确定搜索范围的对象." 返回值注释 = "如果创建失败将返回空对象" @禁止流程检查 = 真>
+    参数 键 <类型 = 文本型 注释 = "请提供所欲搜索邮件首部键对象.">
+    参数 值 <类型 = 文本型 注释 = "请提供所欲搜索邮件首部值对象.">
+    {
+        @ @m<R_RUN_E>( null, new javax.mail.search.HeaderTerm(@<键>, @<值>) )
+    }
+}
+
+类 邮件媒体转码类 <公开 注释 = "用于邮件媒体中某些编码解码相关操作">
+{
+    方法 编码文本 <公开 静态 类型 = 文本型 注释 = "  将指定的内容编码为邮件媒体所支持的编码内容,譬如某" 注释 = "些中文附件名称,必须使用本方法经过编码后提供邮件发送." 返回值注释 = "返回编码后的内容,编码失败返回空对象."
+            @禁止流程检查 = 真>
+    参数 内容 <类型 = 文本型 注释 = "提供等待编码的源文本内容">
+    {
+        @ @m<R_RUN_E>( null, javax.mail.internet.MimeUtility.encodeText(@<内容>) )
+    }
+
+    方法 编码文本2 <公开 静态 类型 = 文本型 注释 = "  将指定的内容编码为邮件媒体所支持的编码内容,譬如某" 注释 = "些中文附件名称,必须使用本方法经过编码后提供邮件发送."
+            返回值注释 = "返回编码后的内容,编码失败返回空对象." @禁止流程检查 = 真>
+    参数 内容 <类型 = 文本型 注释 = "提供等待编码的源文本内容">
+    参数 字符集 <类型 = 文本型 注释 = "提供编码目标内容的字符集类型">
+    参数 编码格式 <类型 = 文本型 注释 = "提供所欲使用的编码格式">
+    {
+        @ @m<R_RUN_E>( null, javax.mail.internet.MimeUtility.encodeText(@<内容>, @<字符集>, @<编码格式>) )
+    }
+
+    方法 解码文本 <公开 静态 类型 = 文本型 注释 = "  将指定被邮件媒体所编码后的内容进行解码,譬如某" 注释 = "些中文附件名称,必须使用本方法经过解码后才可正常显示." 返回值注释 = "返回解码后的内容,解码失败返回空对象."
+            @禁止流程检查 = 真>
+    参数 内容 <类型 = 文本型 注释 = "提供等待解码的源文本内容">
+    {
+        @ @m<R_RUN_E>( null, javax.mail.internet.MimeUtility.decodeText(@<内容>) )
+    }
+}

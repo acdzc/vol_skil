@@ -1,0 +1,374 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.号卡认证 <编辑时信息 = "107FEF, 0, 0, 0">
+
+类 手机号一键登录 <公开 注释 = "-- 本类由\"创世魂\"封装." 注释 = "支持移动联动电信三网号卡认证服务,泛用于APP端的一键登录、授权认证、安全支付、风险管控场景." 注释 = "注意:使用本类需要打开蜂窝移动数据."
+        注释 = "移动号卡认证开发者官网:https://dev.10086.cn/docInside?contentId=11039000498302"
+        注释 = "中国移动号卡认证隐私条款:https://wap.cmpassport.com/resources/html/contract.html" 编辑时信息 = "116FEE, 0, 0, 0"
+        @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.获取WiFi状态 @安卓.权限需求 = 安卓权限.获取网络状态 @安卓.权限需求 = 安卓权限.改变网络状态
+        @安卓.外部库 = "dev_libs\\quick_login_android_5.9.6.aar"
+        @安卓.附加清单 = "<\\@manifest\\@application > \n   <activity\n            android:name=\"com.cmic.gen.sdk.view.GenLoginAuthActivity\"\n   android:configChanges=\"orientation|keyboardHidden|screenSize\"\n  android:screenOrientation=\"unspecified\"\n   android:launchMode=\"singleTop\"\n         android:theme=\"@android:style/Theme.Material.Light.NoActionBar\" />\n </@application>"
+        @java.导入 = "com.cmic.gen.sdk.auth.GenAuthnHelper\ncom.cmic.gen.sdk.auth.GenTokenListener\norg.json.JSONObject"
+        @禁止创建对象 = 真>
+{
+
+    # @begin
+    #  private static String APP_ID;
+    #  private static String APP_KEY;
+    #  private GenAuthnHelper mGenAuthnHelper;
+    #  private GenTokenListener mListener;
+    #      public @sn<current_class> ( GenAuthnHelper helper ){
+    #      mGenAuthnHelper = helper; 
+    #       mGenAuthnHelper.setPageInListener(new com.cmic.gen.sdk.view.GenLoginPageInListener() {
+    #         @Override public void onLoginPageInComplete(String resultCode, JSONObject jsonObj) {
+    #                 if(resultCode.equals("200087")){   @<授权页已打开>(jsonObj);  }
+    #          }
+    #    });
+    #      mListener = new GenTokenListener() {
+    #       @Override  public void onGetTokenComplete(final int SDKRequestCode,final JSONObject jObj) {
+    #              switch (SDKRequestCode) {
+    #                  case 22222:
+    #                     @m<RUN_UI_ACTION> (@<授权完毕>(jObj))
+    #              }      
+    #               
+    #       } };
+    # }
+    # @end
+
+    方法 创建 <公开 静态 类型 = 手机号一键登录 注释 = "使用之前首先要进行创建." @禁止流程检查 = 真>
+    参数 APP_ID <类型 = 文本型 注释 = "官网申请：https://dev.10086.cn/">
+    参数 APP_KEY <类型 = 文本型 注释 = "官网申请：https://dev.10086.cn/">
+    {
+        @ APP_ID = @<APP_ID>;
+        @ APP_KEY = @<APP_KEY>;
+        @ return new @dt<手机号一键登录>(GenAuthnHelper.getInstance(@dt<应用程序>.sGetApp()));
+    }
+
+    方法 取网络状态和运营商 <公开 类型 = "文本型[]" 注释 = "返回的文本数组有两个成员,成员1为网络状态,成员2为运营商." 折叠 @安卓.权限需求 = 安卓权限.读电话状态 @禁止流程检查 = 真>
+    {
+        开始俘获异常 ()
+        {
+            @ String[] operatorArray = {"未知", "移动", "联通", "电信"};
+            @ String[] networkArray = {"未知", "数据流量", "WiFi", "流量+WiFi"};
+            @ JSONObject jsonObject = mGenAuthnHelper.getNetworkType(@dt<应用程序>.sGetApp());
+            @ int operator,net;
+            @ operator = Integer.parseInt(jsonObject.getString("operatortype"));
+            @ net = Integer.parseInt(jsonObject.getString("networktype"));
+            @ String[] arr = {networkArray [net],operatorArray [operator]};
+            @ return arr;
+        }
+        俘获所有异常 ()
+        返回 (新建数组 (文本型, 2))
+    }
+
+    方法 发起授权 <公开 @安卓.权限需求 = 安卓权限.读电话状态>
+    {
+        @ mGenAuthnHelper.loginAuth(APP_ID,APP_KEY, mListener, 22222);
+    }
+
+    方法 置授权页主题配置 <公开>
+    参数 配置对象 <类型 = 手机号授权页配置>
+    {
+        @ mGenAuthnHelper.setAuthThemeConfig(@<配置对象>.themeConfigBuilder.build());
+    }
+
+    方法 关闭 <公开 注释 = "关闭授权页" 折叠>
+    {
+        @ mGenAuthnHelper.quitAuthActivity();
+    }
+
+    方法 删除临时取号凭证 <公开 折叠>
+    {
+        @ mGenAuthnHelper.delScrip();
+    }
+
+    方法 置超时时间 <公开 注释 = "默认为8000毫秒" 折叠>
+    参数 超时时间 <类型 = 长整数>
+    {
+        @ mGenAuthnHelper.setOverTime(@<超时时间>);
+    }
+
+    方法 授权完毕 <公开 定义事件 类型 = 整数 注释 = "当调用\"发起授权\"方法触发本事件">
+    参数 结果 <类型 = JSON对象类>
+
+    方法 授权页已打开 <公开 定义事件 类型 = 整数>
+    参数 结果 <类型 = JSON对象类>
+}
+
+类 手机号授权页配置 <公开 注释 = "使用当前对象前,需要首先调用初始化方法." 编辑时信息 = "B7FF4, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @java.导入 = "com.cmic.gen.sdk.view.GenAuthThemeConfig\norg.json.JSONObject\ncom.cmic.gen.sdk.view.GenLoginClickListener\ncom.cmic.gen.sdk.view.GenBackPressedListener\ncom.cmic.gen.sdk.view.GenCheckedChangeListener">
+{
+
+    # @begin
+    #   public  GenAuthThemeConfig.Builder themeConfigBuilder;
+    #      public @sn<current_class> ( GenAuthThemeConfig.Builder builder ){
+    #      themeConfigBuilder = builder; 
+    # }
+    # @end
+
+    方法 初始化 <公开 注释 = "初始化当前对象">
+    {
+        @ themeConfigBuilder = new GenAuthThemeConfig.Builder();
+        @ themeConfigBuilder.setLogBtnClickListener(new GenLoginClickListener() {
+        @     @Override public void onLoginClickStart(android.content.Context context, JSONObject jsonObj) {
+        @         @<登陆按钮被单击>(context,jsonObj);
+        @      }
+        @     @Override public void onLoginClickComplete(android.content.Context context, JSONObject jsonObj) {
+        @         @<登陆完成>(context,jsonObj);
+        @      }
+        @  } ).setGenBackPressedListener(new GenBackPressedListener() {
+        @     @Override public void onBackPressed() {
+        @         @<授权页返回键按下>();
+        @      }
+        @  } ).setGenCheckedChangeListener(new GenCheckedChangeListener() {
+        @     @Override public void onCheckedChanged(boolean b) {
+        @         @<多选框被选中>(b);
+        @      }
+        @  } );
+    }
+
+    方法 置状态栏颜色 <公开 类型 = 手机号授权页配置 注释 = "设置状态栏背景色和字体颜色" @禁止流程检查 = 真>
+    参数 状态栏颜色 <类型 = 整数 注释 = "设置状态栏背景色">
+    参数 字体深色 <类型 = 逻辑型 注释 = "设置状态栏文本颜色是否为深色.">
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setStatusBar(@<状态栏颜色>,@<字体深色>));
+    }
+
+    方法 置授权页布局组件 <公开 类型 = 手机号授权页配置 折叠 @禁止流程检查 = 真>
+    参数 欲显示的组件 <类型 = 窗口组件>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setAuthContentView(@<欲显示的组件>.GetView()));
+    }
+
+    方法 置底部导航自适应 <公开 类型 = 手机号授权页配置 注释 = "开启安卓底部导航栏自适应." 注释 = "开启后,导航栏唤起时,授权页面元素也会相对变化;" 注释 = "不开启自适应,自定义内容可以铺满全屏,设置状态栏透明后,可"
+            注释 = "以达到沉浸式显示效果." 折叠 @禁止流程检查 = 真>
+    参数 开启自适应 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setFitsSystemWindows(@<开启自适应>));
+    }
+
+    方法 置号码颜色 <公开 类型 = 手机号授权页配置 折叠 @禁止流程检查 = 真>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setNumberColor(@<颜色值>));
+    }
+
+    方法 置号码字号 <公开 类型 = 手机号授权页配置 折叠 @禁止流程检查 = 真>
+    参数 字号 <类型 = 整数>
+    参数 是否加粗 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setNumberSize(@<字号>,@<是否加粗>));
+    }
+
+    方法 置号码相对状态栏下偏移 <公开 类型 = 手机号授权页配置 注释 = "设置号码栏相对于状态栏下边缘 y 偏移" @禁止流程检查 = 真>
+    参数 偏移值 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setNumFieldOffsetY(@<偏移值>));
+    }
+
+    方法 置号码相对底部偏移 <公开 类型 = 手机号授权页配置 注释 = "设置号码栏相对于底部 y 偏移" @禁止流程检查 = 真>
+    参数 偏移值 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setNumFieldOffsetY_B(@<偏移值>));
+    }
+
+    方法 置号码相对默认位置X偏移 <公开 类型 = 手机号授权页配置 注释 = "设置号码栏相对于默认位置的 X 轴偏移量" @禁止流程检查 = 真>
+    参数 偏移值 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setNumberOffsetX(@<偏移值>));
+    }
+
+    方法 置登陆按钮内容 <公开 类型 = 手机号授权页配置 注释 = "设置登录按钮文本内容" @禁止流程检查 = 真>
+    参数 欲设置的内容 <类型 = 文本型>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setLogBtnText(@<欲设置的内容>));
+    }
+
+    方法 置登陆按钮样式 <公开 类型 = 手机号授权页配置 注释 = "设置登录按钮样式" @禁止流程检查 = 真>
+    参数 欲设置的内容 <类型 = 文本型 @默认值 = "本机号码一键登录">
+    参数 文本颜色 <类型 = 整数 @默认值 = 0xffffffff>
+    参数 字体尺寸 <类型 = 整数 @默认值 = 14>
+    参数 是否加粗 <类型 = 逻辑型 @默认值 = 假>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setLogBtnText(@<欲设置的内容>,@<文本颜色>,@<字体尺寸>,@<是否加粗>));
+    }
+
+    方法 置登陆按钮文本颜色 <公开 类型 = 手机号授权页配置 注释 = "设置登录按钮文本颜色" @禁止流程检查 = 真>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setLogBtnTextColor(@<颜色值>));
+    }
+
+    方法 置登陆按钮资源图片 <公开 类型 = 手机号授权页配置 注释 = "设置授权登录按钮图片" 折叠 @禁止流程检查 = 真>
+    参数 资源文件名 <类型 = 文本型 注释 = "提供可绘制资源文件名">
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setLogBtnImgPath(@<资源文件名>));
+    }
+
+    方法 置登陆按钮尺寸 <公开 类型 = 手机号授权页配置 注释 = "设置登录按钮的宽高" 折叠 @禁止流程检查 = 真>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setLogBtn(@<宽度>,@<高度>));
+    }
+
+    方法 置登陆按钮左右外边距 <公开 类型 = 手机号授权页配置 注释 = "设置登录按钮相对于屏幕左右边缘边距" 折叠 @禁止流程检查 = 真>
+    参数 左外边距 <类型 = 整数>
+    参数 右外边距 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setLogBtnMargin(@<左外边距>,@<右外边距>));
+    }
+
+    方法 置登陆按钮相对状态栏下偏移 <公开 类型 = 手机号授权页配置 注释 = "设置登录按钮相对于状态栏下边缘 y 偏移" @禁止流程检查 = 真>
+    参数 偏移值 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setLogBtnOffsetY(@<偏移值>));
+    }
+
+    方法 置登陆按钮相对底部偏移 <公开 类型 = 手机号授权页配置 注释 = "设置登录按钮相对于底部 y 偏移" 折叠 @禁止流程检查 = 真>
+    参数 偏移值 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setLogBtnOffsetY_B(@<偏移值>));
+    }
+
+    方法 置隐私条款 <公开 类型 = 手机号授权页配置 注释 = "设置隐私条款的协议文本,自定义条款,自定义条款链接(支持四份" 注释 = "条款)." 折叠 @禁止流程检查 = 真>
+    参数 隐私文本 <类型 = 文本型 @默认值 = "登陆即同意">
+    参数 条款1 <类型 = 文本型 @默认值 = "">
+    参数 条款1地址 <类型 = 文本型 @默认值 = "">
+    参数 条款2 <类型 = 文本型 @默认值 = "">
+    参数 条款2地址 <类型 = 文本型 @默认值 = "">
+    参数 条款3 <类型 = 文本型 @默认值 = "">
+    参数 条款3地址 <类型 = 文本型 @默认值 = "">
+    参数 条款4 <类型 = 文本型 @默认值 = "">
+    参数 条款4地址 <类型 = 文本型 @默认值 = "">
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setPrivacyAlignment(@<隐私文本>,@<条款1>,@<条款1地址>,@<条款2>,@<条款2地址>,@<条款3>,@<条款3地址>,@<条款4>,@<条款4地址>));
+    }
+
+    方法 置隐私条款样式 <公开 类型 = 手机号授权页配置 注释 = "设置隐私条款的字体大小,文本颜色,是否居中." 折叠 @禁止流程检查 = 真>
+    参数 文本字体尺寸 <类型 = 整数 @默认值 = 10>
+    参数 条款基础颜色 <类型 = 整数 @默认值 = 0xff666666>
+    参数 条款颜色 <类型 = 整数 @默认值 = 0xff0085d0>
+    参数 是否居中 <类型 = 逻辑型 @默认值 = 假>
+    参数 是否加粗 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setPrivacyText(@<文本字体尺寸>,@<条款基础颜色>,@<条款颜色>,@<是否居中>,@<是否加粗>));
+    }
+
+    方法 置隐私条款相对状态栏下偏移 <公开 类型 = 手机号授权页配置 注释 = "设置隐私条款相对于状态栏下边缘 y 偏移" @禁止流程检查 = 真>
+    参数 偏移值 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setPrivacyOffsetY(@<偏移值>));
+    }
+
+    方法 置隐私条款相对底部偏移 <公开 类型 = 手机号授权页配置 注释 = "设置隐私条款相对于底部 y 偏移" 折叠 @禁止流程检查 = 真>
+    参数 偏移值 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setPrivacyOffsetY_B(@<偏移值>));
+    }
+
+    方法 置隐私条款左右外边距 <公开 类型 = 手机号授权页配置 注释 = "设置隐私条款距离手机左右边缘的边距" 折叠 @禁止流程检查 = 真>
+    参数 左外边距 <类型 = 整数>
+    参数 右外边距 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setPrivacyMargin(@<左外边距>,@<右外边距>));
+    }
+
+    方法 置多选框图片 <公开 类型 = 手机号授权页配置 注释 = "设置多选框图片" 折叠 @禁止流程检查 = 真>
+    参数 选中图片 <类型 = 文本型 注释 = "提供可绘制资源文件名">
+    参数 未选中图片 <类型 = 文本型 注释 = "提供可绘制资源文件名">
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setCheckBoxImgPath(@<选中图片>,@<未选中图片>,@<宽度>,@<高度>));
+    }
+
+    方法 默认选中多选框 <公开 类型 = 手机号授权页配置 注释 = "设置是否默认勾选多选框,建议设置为假." 折叠 @禁止流程检查 = 真>
+    参数 是否默认选中 <类型 = 逻辑型 @默认值 = 假>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setPrivacyState(@<是否默认选中>));
+    }
+
+    方法 置多选框对齐方式 <公开 类型 = 手机号授权页配置 注释 = "设置多选框相对右侧协议文案居上或者居中." 注释 = "默认居上。0-居上，1-居中." 折叠 @禁止流程检查 = 真>
+    参数 对齐方式 <类型 = 整数 注释 = "0-居上，1-居中.">
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setCheckBoxLocation(@<对齐方式>));
+    }
+
+    方法 置多选框抖动动画 <公开 类型 = 手机号授权页配置 注释 = "设置协议多选框+协议文本的抖动动画效果,默认无抖动." 编辑时信息 = "81FF7, 0, 0, 0" @禁止流程检查 = 真
+            @安卓.外部资源.居间动画 = "dev_libs\\res\\umcsdk_anim_shake.xml\ndev_libs\\res\\umcsdk_anim_shake_interpolator.xml">
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setPrivacyAnimation("umcsdk_anim_shake"));
+    }
+
+    方法 置授权页进入动画 <公开 类型 = 手机号授权页配置 编辑时信息 = "60FF9, 0, 0, 0" @禁止流程检查 = 真
+            @安卓.外部资源.居间动画 = "dev_libs\\res\\in_activity.xml\ndev_libs\\res\\out_activity.xml">
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setAuthPageActIn("in_activity","out_activity"));
+    }
+
+    方法 置授权页退出动画 <公开 类型 = 手机号授权页配置 编辑时信息 = "79FF8, 0, 0, 0"
+            @安卓.外部资源.居间动画 = "dev_libs\\res\\in_activity.xml\ndev_libs\\res\\out_activity.xml" @禁止流程检查 = 真>
+    {
+        @ return new @dt<手机号授权页配置>(themeConfigBuilder.setAuthPageActOut("in_activity","out_activity"));
+    }
+
+    方法 授权页返回键按下 <公开 定义事件 类型 = 整数>
+
+    方法 多选框被选中 <公开 定义事件 类型 = 整数>
+    参数 是否被勾选 <类型 = 逻辑型>
+
+    方法 登陆按钮被单击 <公开 定义事件 类型 = 整数>
+    参数 当前环境 <类型 = 安卓环境>
+    参数 返回对象 <类型 = JSON对象类>
+
+    方法 登陆完成 <公开 定义事件 类型 = 整数>
+    参数 当前环境 <类型 = 安卓环境>
+    参数 返回对象 <类型 = JSON对象类>
+}
+
+类 手机认证返回码 <公开 @文档 = "category = \"辅助类\"">
+{
+    常量 成功 <公开 类型 = 文本型 值 = "103000">
+    常量 无网络 <公开 类型 = 文本型 值 = "102101">
+    常量 网络异常 <公开 类型 = 文本型 值 = "102102">
+    常量 未开启数据网络 <公开 类型 = 文本型 值 = "102103">
+    常量 参数错误 <公开 类型 = 文本型 值 = "102203">
+    常量 数据解析异常 <公开 类型 = 文本型 值 = "102223" 注释 = "数据解析异常，一般是卡欠费">
+    常量 登录超时 <公开 类型 = 文本型 值 = "102507" 注释 = "登录超时（授权页点登录按钮时）">
+    常量 请求签名错误 <公开 类型 = 文本型 值 = "103101">
+    常量 包签名错误 <公开 类型 = 文本型 值 = "103102" 注释 = "社区填写的 appid 和对应的包名包签名必须一致">
+    常量 网关IP错误 <公开 类型 = 文本型 值 = "103111" 注释 = "检查是否开了 vpn 或者境外 ip">
+    常量 appid不存在 <公开 类型 = 文本型 值 = "103119" 注释 = "检查传的 appid 是否正确或是否有空格">
+    常量 其他错误 <公开 类型 = 文本型 值 = "103211">
+    常量 无效的请求 <公开 类型 = 文本型 值 = "103412">
+    常量 参数校验异常 <公开 类型 = 文本型 值 = "103414">
+    常量 白名单校验失败 <公开 类型 = 文本型 值 = "103511" 注释 = "服务器 ip 白名单校验失败">
+    常量 token为空 <公开 类型 = 文本型 值 = "103811">
+    常量 scrip失效 <公开 类型 = 文本型 值 = "103902" 注释 = "scrip 失效（客户端高频调用请求 token 接口）">
+    常量 请求过于频繁 <公开 类型 = 文本型 值 = "103911" 注释 = "token 请求过于频繁，10 分钟内获取 token 且未使用的数量不超过 30 个">
+    常量 已失效 <公开 类型 = 文本型 值 = "104201" 注释 = "token 已失效或不存在（重复校验或失效）">
+    常量 联通取号失败 <公开 类型 = 文本型 值 = "105001" 注释 = "联通取号失败">
+    常量 移动取号失败 <公开 类型 = 文本型 值 = "105002" 注释 = "移动取号失败（一般是物联网卡）">
+    常量 电信取号失败 <公开 类型 = 文本型 值 = "105003" 注释 = "电信取号失败">
+    常量 不支持电信取号 <公开 类型 = 文本型 值 = "105012">
+    常量 不支持联通取号 <公开 类型 = 文本型 值 = "105013">
+    常量 权限不足 <公开 类型 = 文本型 值 = "105018" 注释 = "token权限不足（使用了本机号码校验的 token 获取号码）">
+    常量 应用未授权 <公开 类型 = 文本型 值 = "105019" 注释 = "应用未授权">
+    常量 取号限额 <公开 类型 = 文本型 值 = "105021" 注释 = "当天已达取号限额">
+    常量 不在白名单 <公开 类型 = 文本型 值 = "105302" 注释 = "appid不在白名单">
+    常量 余量不足 <公开 类型 = 文本型 值 = "105312" 注释 = "体验版到期或套餐用完">
+    常量 非法请求 <公开 类型 = 文本型 值 = "105313">
+    常量 未安装手机卡 <公开 类型 = 文本型 值 = "200002" 注释 = "用户未安装手机卡">
+    常量 无法识别手机卡 <公开 类型 = 文本型 值 = "200010" 注释 = "无法识别手机卡或没有手机卡">
+    常量 用户未授权 <公开 类型 = 文本型 值 = "200005">
+    常量 授权页关闭 <公开 类型 = 文本型 值 = "200020">
+    常量 数据解析异常2 <公开 类型 = 文本型 值 = "200021" 注释 = "数据解析异常（一般是卡欠费）">
+    常量 无网络2 <公开 类型 = 文本型 值 = "200022">
+    常量 请求超时 <公开 类型 = 文本型 值 = "200023">
+    常量 数据网络切换失败 <公开 类型 = 文本型 值 = "200024">
+    常量 异网取号网络请求失败 <公开 类型 = 文本型 值 = "200038">
+    常量 异网取号网关取号失败 <公开 类型 = 文本型 值 = "200039">
+    常量 服务器繁忙 <公开 类型 = 文本型 值 = "200082">
+    常量 授权页成功调起 <公开 类型 = 文本型 值 = "200087">
+}

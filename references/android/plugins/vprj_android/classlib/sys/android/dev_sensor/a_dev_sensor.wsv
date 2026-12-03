@@ -1,0 +1,877 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.设备.传感器 <注释 = "提供安卓传感器设备的访问支持">
+
+类 位置传感器类 <公开 注释 = "提供基于GPS对位置信息的获取支持" 编辑时信息 = "15331E, 0, 0, 0"
+        @java.导入 = "android.location.LocationManager\nandroid.content.Context\nandroid.content.ActivityNotFoundException\nandroid.content.Intent\njava.util.List\nandroid.location.Criteria\nandroid.location.LocationListener\nandroid.location.Location\nandroid.os.Bundle"
+        @安卓.权限需求 = "android.permission.ACCESS_FINE_LOCATION\nandroid.permission.ACCESS_COARSE_LOCATION">
+{
+
+    # 事件 ---
+
+    方法 位置发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监测位置后,位置发生改变时将会触发本事件.">
+    参数 当前纬度 <类型 = 小数 注释 = "位置信息改变时,返回的纬度信息.">
+    参数 当前经度 <类型 = 小数 注释 = "位置信息改变时,返回的经度信息.">
+    参数 当前海拔 <类型 = 小数 注释 = "位置信息改变时,返回的海拔信息,单位为 米.">
+    参数 当前速度 <类型 = 小数 注释 = "位置信息改变时,返回的速度信息,单位为 km/h.">
+    参数 当前方向 <类型 = 小数 注释 = "位置信息改变时,返回的方向信息,方向信息为当前方向与正北方向的顺时针夹角的度数.">
+
+    方法 状态发生改变 <公开 定义事件 类型 = 整数 注释 = "当开始监测位置后,位置传感器状态发生改变时将会触发本事件.">
+    参数 传感器状态 <类型 = 位置传感器状态 注释 = "返回当前设备的位置传感器状态" 注释 = "具体值请参考常量类:位置传感器状态.">
+
+    方法 位置服务被开启 <公开 定义事件 类型 = 整数 注释 = "当位置服务开启时,将会触发本事件.">
+
+    方法 位置服务被关闭 <公开 定义事件 类型 = 整数 注释 = "当位置服务关闭时,将会触发本事件.">
+
+    # 方法 ---
+
+    方法 类_初始化 <公开>
+    {
+        @ context = @dt<应用程序>.sGetApp ();
+
+        @ locationManager = ((LocationManager)context.getSystemService (Context.LOCATION_SERVICE));
+        @ locationListener = new LocationListener () {
+        @     @Override
+        @     public void onLocationChanged (Location location) {
+        @         @<位置发生变化> (location.getLatitude (), location.getLongitude (), location.getAltitude (), location.getSpeed (), location.getBearing ());
+        @     }
+
+        @     @Override
+        @     public void onStatusChanged(String s, int i, Bundle bundle) {
+        @         switch (i) {        
+        @             case 2: 
+        @                 @<状态发生改变>(@<位置传感器状态.可用>);
+        @                 break;
+        @             case 0: 
+        @                 @<状态发生改变>(@<位置传感器状态.不在服务区>);
+        @                 break;
+        @             case 1: 
+        @                 @<状态发生改变>(@<位置传感器状态.暂停>);
+        @             }
+        @     }
+
+        @    @Override
+        @    public void onProviderEnabled(String s) {
+        @        @<位置服务被开启> ();
+        @    }
+
+        @    @Override
+        @    public void onProviderDisabled(String s) {
+        @        @<位置服务被关闭>();
+        @    }
+        @ };
+    }
+
+    方法 硬件是否有效 <公开 属性读 类型 = 逻辑型 注释 = "  本方法可获取当前设备是否支持位置服务" 注释 = "  注意:本方法返回的是位置传感器服务是否可用(是否支持位置传感器服务),并不代表位置传感器的开关状态."
+            返回值注释 = "返回当前设备的位置传感器服务是否可用" @禁止流程检查 = 真>
+    {
+        @ if (locationManager == null)
+        @     return false;
+
+        @ List<String> providers = locationManager.getAllProviders ();
+        @ if (providers == null) 
+        @     return false;
+
+        @ return providers.contains ("gps");
+    }
+
+    方法 位置传感器开关 <公开 属性读 类型 = 逻辑型 注释 = "本方法获取当前设备的位置传感器开关状态" @禁止流程检查 = 真>
+    {
+        @ if (locationManager == null)
+        @     return false;
+
+        @ return locationManager.isProviderEnabled ("gps");
+    }
+
+    方法 打开设置界面 <公开 注释 = "本方法直接打开当前设备位置传感器的设置页面" "">
+    {
+        @ Intent intent = new Intent();
+        @ intent.setAction ("android.settings.LOCATION_SOURCE_SETTINGS");
+        @ intent.addFlags (Intent.FLAG_ACTIVITY_NEW_TASK);
+        @ try { context.startActivity (intent); }
+        @    catch (ActivityNotFoundException ex) {
+        @      intent.setAction ("android.settings.SETTINGS");
+        @      try { context.startActivity (intent); }
+        @      catch (Exception e) { }
+        @    }
+    }
+
+    方法 开始监测位置 <公开 注释 = "本方法将开启位置监测,当获取到当前位置或位置发生改变时将会触发位置改变事件.">
+    参数 监测模式 <类型 = 整数 注释 = "提供所欲设置的位置传感器监测模式,可参考常量类\'位置传感器监测模式\'." "">
+    参数 高度模式 <类型 = 逻辑型 注释 = "是否要求位置服务必须提供海拔高度信息">
+    参数 方向模式 <类型 = 逻辑型 注释 = "是否要求位置服务必须提供方向信息">
+    参数 流量模式 <类型 = 逻辑型 注释 = "是否使用运营商提供的网络来监测位置信息,为真则会消耗流量.">
+    参数 电量消耗模式 <类型 = 整数 注释 = "提供所欲设置的电量消耗模式,可参考常量类\'位置传感器电池消耗模式\'.">
+    参数 刷新周期 <类型 = 整数 注释 = "定义位置服务的更新周期,单位为毫秒">
+    参数 定位精度 <类型 = 整数 注释 = "定义位置服务的定位精度,单位为米">
+    {
+        @ if (locationManager.isProviderEnabled("gps")) {
+        @     if (criteria == null)
+        @         criteria = new Criteria ();
+
+        @     criteria.setAccuracy (@<监测模式>);
+        @     criteria.setAltitudeRequired (@<高度模式>);
+        @     criteria.setBearingRequired (@<方向模式>);
+        @     criteria.setCostAllowed (@<流量模式>);
+        @     criteria.setPowerRequirement (@<电量消耗模式>);
+
+        @     provider = locationManager.getBestProvider (criteria, true);
+        @     locationManager.requestLocationUpdates ("gps", (long)@<刷新周期>, (float)@<定位精度>, locationListener);
+        @     location = locationManager.getLastKnownLocation ("gps");
+        @ }
+    }
+
+    方法 停止监测位置 <公开 注释 = "  本方法将关闭位置监测" 注释 = "  注意:本方法只能在开始监测位置后调用,否则无效.">
+    {
+        @ if (locationListener != null)
+        @     locationManager.removeUpdates (locationListener);
+    }
+
+    方法 经度 <公开 属性读 类型 = 小数 注释 = "  本方法可获取当前设备所处经度" 注释 = "  注意:本方法只能在开始监测位置后调用,否则无效." 返回值注释 = "经度" @禁止流程检查 = 真>
+    {
+        @ if (location != null)
+        @     return location.getLongitude ();
+
+        @ return 0.0;
+    }
+
+    方法 纬度 <公开 属性读 类型 = 小数 注释 = "  本方法可获取当前设备所处纬度" 注释 = "  注意:本方法只能在开始监测位置后调用,否则无效." 返回值注释 = "纬度" @禁止流程检查 = 真>
+    {
+        @ if (location != null)
+        @     return location.getLatitude ();
+
+        @ return 0.0;
+    }
+
+    方法 海拔 <公开 属性读 类型 = 小数 注释 = "  本方法可获取当前设备所处海拔高度" 注释 = "  注意:本方法只能在开始监测位置后调用,否则无效." 返回值注释 = "海拔高度" @禁止流程检查 = 真>
+    {
+        @ if (location != null)
+        @     return location.getAltitude ();
+
+        @ return 0.0;
+    }
+
+    方法 速度 <公开 属性读 类型 = 小数 注释 = "本方法可获取当前设备移动速度" 返回值注释 = "移动速度 单位为km/h" @禁止流程检查 = 真>
+    {
+        @ if (location != null)
+        @     return location.getSpeed ();
+
+        @ return 0.0;
+    }
+
+    方法 方向 <公开 属性读 类型 = 小数 注释 = "  本方法可获取当前设备所处方向" 注释 = "  注意:本方法只能在开始监测位置后调用,否则无效." 返回值注释 = "当前方向角度,为当前方向与正北方向的顺时针夹角的度数."
+            @禁止流程检查 = 真>
+    {
+        @ if (location != null)
+        @      return location.getBearing ();
+
+        @ return 0.0;
+    }
+
+    方法 精度 <公开 属性读 类型 = 小数 注释 = "  本方法可获取当前定位的精度" 注释 = "  注意:本方法只能在开始监测位置后调用,否则无效." 返回值注释 = "定位精度 单位为米" @禁止流程检查 = 真>
+    {
+        @ if (location != null && location.hasAccuracy ())
+        @     return location.getAccuracy ();
+
+        @ return 0.0D;
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # private LocationManager locationManager;
+    # private Context context;
+    # private Criteria criteria;
+    # private String provider;
+    # private LocationListener locationListener;
+    # private Location location;
+    #
+    # @end
+}
+
+# ===
+
+类 位置传感器监测模式 <公开 注释 = "提供位置传感器的各种监测模式" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 高精度 <公开 值 = 3 注释 = "高精度模式监测位置信息">
+    常量 中精度 <公开 值 = 2 注释 = "中精度模式监测位置信息">
+    常量 低精度 <公开 值 = 1 注释 = "低精度模式监测位置信息">
+}
+
+# ===
+
+类 位置传感器电池消耗模式 <公开 注释 = "提供位置传感器的各种监测模式" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 无消耗 <公开 值 = 0 注释 = "不消耗电量模式">
+    常量 低消耗 <公开 值 = 1 注释 = "低消耗电量模式">
+    常量 中消耗 <公开 值 = 2 注释 = "中消耗电量模式">
+    常量 高消耗 <公开 值 = 3 注释 = "高消耗电量模式">
+}
+
+# ===
+
+类 位置传感器状态 <公开 注释 = "提供位置传感器的各种监测模式" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 可用 <公开 值 = 1 注释 = "当前传感器可用状态">
+    常量 不在服务区 <公开 值 = 2 注释 = "当前传感器不在服务区">
+    常量 暂停 <公开 值 = 3 注释 = "当前传感器暂停服务">
+}
+
+# ===
+
+类 通用传感器类 <公开 注释 = "安卓设备所有的传感器集合类" 编辑时信息 = "19664D, 0, 0, 0"
+        @java.导入 = "android.hardware.Sensor\nandroid.content.Context\nandroid.hardware.SensorManager\nandroid.hardware.SensorEvent\nandroid.hardware.SensorEventListener">
+{
+    方法 类_初始化 <公开>
+    {
+        @ senserManager = (SensorManager) @dt<应用程序>.sGetApp ().getSystemService (Context.SENSOR_SERVICE);
+        @ oriensensor = senserManager.getDefaultSensor(Sensor.TYPE_ORIENTATION);
+        @ accelsensor = senserManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        @ lightsensor = senserManager.getDefaultSensor(Sensor.TYPE_LIGHT);
+        @ heartsensor = senserManager.getDefaultSensor(21);
+        @ magneticsensor = senserManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
+        @ tempsensor = senserManager.getDefaultSensor(Sensor.TYPE_AMBIENT_TEMPERATURE);
+        @ pressuresensor = senserManager.getDefaultSensor(Sensor.TYPE_PRESSURE);
+        @ gravitysensor = senserManager.getDefaultSensor(Sensor.TYPE_GRAVITY);
+        @ linearsensor = senserManager.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION);
+        @ gyroscopesensor = senserManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE);
+        @ humiditysensor = senserManager.getDefaultSensor(Sensor.TYPE_RELATIVE_HUMIDITY);
+        @ stepSensor = senserManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
+        @ detectorSensor = senserManager.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR);
+    }
+
+    # 方法 ---
+
+    方法 停止监听步数 <公开 注释 = "调用本方法将停止监听步数" 折叠>
+    {
+        @ if (mSensorEventListener != null){
+        @    senserManager.unregisterListener(mSensorEventListener); 
+        @    mSensorEventListener = null; 
+        @ }
+    }
+
+    方法 开始监听步数 <公开 注释 = "调用本方法将触发\"前进了一步\"和\"开机以来总步数\"事件." 折叠 @安卓.权限需求 = 安卓权限.运动步数>
+    {
+        @ mSensorEventListener = new SensorEventListener() {
+        @    @Override public void onSensorChanged(SensorEvent event) {   
+        @        switch (event.sensor.getType()) {
+        @            case Sensor.TYPE_STEP_COUNTER:
+        @                @<开机以来总步数>((int)event.values[0]);
+        @                break;
+        @            case Sensor.TYPE_STEP_DETECTOR:
+        @                if (event.values[0] == 1) {
+        @                     @<前进了一步>();
+        @                }
+        @                break;
+        @            default:
+        @                break;
+        @        }
+        @    }
+        @    @Override public void onAccuracyChanged(Sensor sensor, int accuracy) {    }
+        @ };
+        @  if (stepSensor != null) {
+        @     senserManager.registerListener(mSensorEventListener, stepSensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @  }
+        @  if (detectorSensor != null) {
+        @     senserManager.registerListener(mSensorEventListener, detectorSensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @  }
+    }
+
+    方法 开始监听方向变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用方向传感器,当传感器精度或感应数据发生变化,即会响应方向变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠
+            @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "97FF6, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    {
+        @ if (oriensensor == null) 
+        @     return false;
+
+        @ orienlistener = new SensorEventListener () {  
+        @  @Override
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<方向传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {
+        @            if (event.sensor.getType() == Sensor.TYPE_ORIENTATION) {
+        @                 @<方向发生变化>(event.values[1], event.values[2], event.values[0]);
+        @      }  }
+        @ };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(orienlistener, oriensensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(orienlistener, oriensensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(orienlistener, oriensensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(orienlistener, oriensensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @    return true;
+    }
+
+    方法 开始监听加速度变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用加速度传感器,当传感器精度或感应数据发生变化,即会响应加速度变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠
+            @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "8FFF7, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    参数 取绝对值 <类型 = 逻辑型 注释 = "由于加速度有可能为负值,本参数决定是否取加速度的绝对值." 编辑时信息 = "8FFF7, 0, 0, 0" @默认值 = 真>
+    {
+        @ if (accelsensor == null)
+        @     return false;
+
+        @ final boolean b = @<取绝对值>;
+        @ accellistener = new SensorEventListener () {  
+        @  @Override
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<加速度传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {    //加速度有可能为负值.
+        @            if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
+        @                if (b){
+        @                        @<加速度发生变化> ((double) Math.abs(event.values[0]), (double) Math.abs(event.values[1]), (double) Math.abs(event.values[2]));
+        @                     }else { @<加速度发生变化> ((double) event.values[0], (double) event.values[1], (double) event.values[2]); }       }  }
+        @        };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(accellistener, accelsensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(accellistener, accelsensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(accellistener, accelsensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(accellistener, accelsensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @ return true;
+    }
+
+    方法 开始监听光线变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用光线传感器,当传感器精度或感应数据发生变化,即会响应光线变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠
+            @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "7EAA2, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    {
+        @ if (lightsensor == null)
+        @     return false;
+
+        @ lightlistener = new SensorEventListener () {  
+        @  @Override  
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<光线传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {  
+        @            if (event.sensor.getType() == Sensor.TYPE_LIGHT) {
+        @                    @<光线发生变化> ((double) event.values[0]);
+        @      }  }
+        @ };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(lightlistener, lightsensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(lightlistener, lightsensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(lightlistener, lightsensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(lightlistener, lightsensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @ return true;
+    }
+
+    方法 开始监听心率变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用心率传感器,当检测到人体心率数据发生变化,即会响应心率变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠 折叠2
+            @安卓.权限需求 = "android.permission.BODY_SENSORS" @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "7FFF8, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    {
+        @ if (heartsensor == null)
+        @     return false;
+
+        @ heartlistener = new SensorEventListener () {  
+        @  @Override  
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<心率传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {  
+        @            if (event.sensor.getType() == 21) {
+        @                    @<心率发生变化> ((double) event.values[0]);
+        @      }  }
+        @ };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(heartlistener, heartsensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(heartlistener, heartsensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(heartlistener, heartsensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(heartlistener, heartsensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @ return true;
+    }
+
+    方法 开始监听磁场变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用磁场传感器,当检测到磁场数据发生变化,即会响应磁场变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠 @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "7FFF8, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    {
+        @ if (magneticsensor == null)
+        @     return false;
+
+        @ magneticlistener = new SensorEventListener () {  
+        @  @Override  
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<磁场传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {  
+        @            if (event.sensor.getType() == Sensor.TYPE_MAGNETIC_FIELD) {
+        @                    @<磁场发生变化> ((double) event.values[0], (double) event.values[1] ,(double) event.values[2]);
+        @      }  }
+        @ };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(magneticlistener, magneticsensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(magneticlistener, magneticsensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(magneticlistener, magneticsensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(magneticlistener, magneticsensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @ return true;
+    }
+
+    方法 开始监听温度变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用温度传感器,当检测到温度数据发生变化,即会响应温度变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠 @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "7FFF8, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    {
+        @ if (tempsensor == null)
+        @     return false;
+
+        @ templistener = new SensorEventListener () {  
+        @  @Override  
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<温度传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {  
+        @            if (event.sensor.getType() == Sensor.TYPE_AMBIENT_TEMPERATURE) {
+        @                    @<温度发生变化> ((double) event.values[0]);
+        @      }  }
+        @ };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(templistener, tempsensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(templistener, tempsensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(templistener, tempsensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(templistener, tempsensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @ return true;
+    }
+
+    方法 开始监听压力变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用压力传感器,当检测到压力数据发生变化,即会响应压力变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠 @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "7FFF8, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    {
+        @ if (pressuresensor == null)
+        @     return false;
+
+        @ pressurelistener = new SensorEventListener () {  
+        @  @Override  
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<压力传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {  
+        @            if (event.sensor.getType() == Sensor.TYPE_PRESSURE) {
+        @                    @<压力发生变化> ((double) event.values[0]);
+        @      }  }
+        @ };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(pressurelistener, pressuresensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(pressurelistener, pressuresensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(pressurelistener, pressuresensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(pressurelistener, pressuresensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @ return true;
+    }
+
+    方法 开始监听重力变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用重力传感器,当检测到重力数据发生变化,即会响应重力变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠 @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "7FFF8, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    {
+        @ if (gravitysensor == null)
+        @     return false;
+
+        @ gravitylistener = new SensorEventListener () {  
+        @  @Override  
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<重力传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {  
+        @            if (event.sensor.getType() == Sensor.TYPE_GRAVITY) {
+        @                    @<重力发生变化> ((double) event.values[0], (double) event.values[1], (double) event.values[2]);
+        @      }  }
+        @ };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(gravitylistener, gravitysensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(gravitylistener, gravitysensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(gravitylistener, gravitysensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(gravitylistener, gravitysensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @ return true;
+    }
+
+    方法 开始监听线性加速度变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用线性加速度传感器,当检测到线性加速度数据发生变化,即会响应线性加速度变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠
+            @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "7FFF8, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    {
+        @ if (linearsensor == null)
+        @     return false;
+
+        @ linearlistener = new SensorEventListener () {  
+        @  @Override  
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<线性加速度传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {  
+        @            if (event.sensor.getType() == Sensor.TYPE_LINEAR_ACCELERATION) {
+        @                    @<线性加速度发生变化> ((double) event.values[0], (double) event.values[1], (double) event.values[2]);
+        @      }  }
+        @ };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(linearlistener, linearsensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(linearlistener, linearsensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(linearlistener, linearsensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(linearlistener, linearsensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @ return true;
+    }
+
+    方法 开始监听陀螺仪角度变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用陀螺仪传感器,当检测到陀螺仪数据发生变化,即会响陀螺仪数据变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠
+            @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "7FFF8, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    {
+        @ if (gyroscopesensor == null)
+        @     return false;
+
+        @ gyroscopelistener = new SensorEventListener () {  
+        @  @Override  
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<陀螺仪传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {  
+        @            if (event.sensor.getType() == Sensor.TYPE_GYROSCOPE) {
+        @                    @<陀螺仪数据发生变化> ((double) event.values[0], (double) event.values[1], (double) event.values[2]);
+        @      }  }
+        @ };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(gyroscopelistener, gyroscopesensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(gyroscopelistener, gyroscopesensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(gyroscopelistener, gyroscopesensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(gyroscopelistener, gyroscopesensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @ return true;
+    }
+
+    方法 开始监听湿度变化 <公开 类型 = 逻辑型 注释 = "本方法将开始启用湿度传感器,当检测到湿度数据发生变化,即会响应湿度变化以及精度变化事件." 返回值注释 = "如果当前设备不支持该传感器,将返回假." 折叠 @禁止流程检查 = 真>
+    参数 监听速率 <类型 = 传感器输出速率 注释 = "本参数控制传感器的输出速率,具体值请参考常量类 传感器输出速率." 编辑时信息 = "7FFF8, 0, 0, 0" @默认值 = 传感器输出速率.中速率>
+    {
+        @ if (humiditysensor == null)
+        @     return false;
+
+        @ humiditylistener = new SensorEventListener () {  
+        @  @Override  
+        @    public void onAccuracyChanged (Sensor sensor, int accuracy) {
+        @            @<湿度传感器精度发生变化> (accuracy);
+        @       }  
+        @  @Override  
+        @    public void onSensorChanged (SensorEvent event) {  
+        @            if (event.sensor.getType() == Sensor.TYPE_RELATIVE_HUMIDITY) {
+        @                    @<湿度发生变化> ((double) event.values[0]);
+        @      }  }
+        @ };
+
+        @ switch (@<监听速率>) {
+        @    case @<传感器输出速率.低速率>:
+        @        senserManager.registerListener(humiditylistener, humiditysensor, SensorManager.SENSOR_DELAY_UI);
+        @        break;
+        @    case @<传感器输出速率.中速率>:
+        @        senserManager.registerListener(humiditylistener, humiditysensor, SensorManager.SENSOR_DELAY_NORMAL);
+        @        break;
+        @    case @<传感器输出速率.高速率>:
+        @        senserManager.registerListener(humiditylistener, humiditysensor, SensorManager.SENSOR_DELAY_GAME);
+        @        break;
+        @    case @<传感器输出速率.超高速率>:
+        @        senserManager.registerListener(humiditylistener, humiditysensor, SensorManager.SENSOR_DELAY_FASTEST);
+        @        break;
+        @    }
+        @ return true;
+    }
+
+    方法 停止监听方向变化 <公开 注释 = "本方法相当于关闭传感器的使用" 折叠>
+    {
+        @ if (orienlistener != null){
+        @    senserManager.unregisterListener(orienlistener); 
+        @    orienlistener = null;  }
+    }
+
+    方法 停止监听加速度变化 <公开 注释 = "本方法相当于关闭传感器的使用" 折叠>
+    {
+        @ if (accellistener != null){
+        @    senserManager.unregisterListener(accellistener);
+        @    accellistener = null;  }
+    }
+
+    方法 停止监听光线变化 <公开 注释 = "本方法相当于关闭传感器的使用." 折叠>
+    {
+        @ if (lightlistener != null){
+        @    senserManager.unregisterListener(lightlistener); 
+        @    lightlistener = null; }
+    }
+
+    方法 停止监听心率变化 <公开 注释 = "本方法相当于关闭传感器的使用." 折叠>
+    {
+        @ if (heartlistener != null) {
+        @    senserManager.unregisterListener(heartlistener); 
+        @    heartlistener = null;  }
+    }
+
+    方法 停止监听磁场变化 <公开 注释 = "本方法相当于关闭传感器的使用." 折叠>
+    {
+        @ if (magneticlistener != null) { 
+        @    senserManager.unregisterListener(magneticlistener); 
+        @    magneticlistener = null;  }
+    }
+
+    方法 停止监听温度变化 <公开 注释 = "本方法相当于关闭传感器的使用." 折叠>
+    {
+        @ if (templistener != null) { 
+        @    senserManager.unregisterListener(templistener); 
+        @    templistener = null;  }
+    }
+
+    方法 停止监听压力变化 <公开 注释 = "本方法相当于关闭传感器的使用." 折叠>
+    {
+        @ if (pressurelistener != null){
+        @    senserManager.unregisterListener(pressurelistener); 
+        @    pressurelistener = null;  }
+    }
+
+    方法 停止监听重力变化 <公开 注释 = "本方法相当于关闭传感器的使用." 折叠>
+    {
+        @ if (gravitylistener != null)  { 
+        @    senserManager.unregisterListener(gravitylistener); 
+        @    gravitylistener = null;  }
+    }
+
+    方法 停止监听线性加速度变化 <公开 注释 = "本方法相当于关闭传感器的使用." 折叠>
+    {
+        @ if (linearlistener != null)  { 
+        @    senserManager.unregisterListener(linearlistener); 
+        @    linearlistener = null;  }
+    }
+
+    方法 停止监听陀螺仪变化 <公开 注释 = "本方法相当于关闭传感器的使用." 折叠>
+    {
+        @ if (gyroscopelistener != null) { 
+        @    senserManager.unregisterListener(gyroscopelistener); 
+        @    gyroscopelistener = null;  }
+    }
+
+    方法 停止监听湿度变化 <公开 注释 = "本方法相当于关闭传感器的使用." 折叠>
+    {
+        @ if (humiditylistener != null) {
+        @    senserManager.unregisterListener(humiditylistener); 
+        @    humiditylistener = null;  }
+    }
+
+    # 事件 ---
+
+    方法 方向发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听方向变化后,设备的方向改变将会响应本事件." 折叠>
+    参数 X轴 <类型 = 小数 注释 = "返回当前手机围绕X轴的旋转角度">
+    参数 Y轴 <类型 = 小数 注释 = "返回当前手机围绕Y轴的旋转角度">
+    参数 Z轴 <类型 = 小数 注释 = "返回当前手机围绕Z轴的旋转角度">
+
+    方法 方向传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听方向变化后,传感器精度改变将会响应本事件." 折叠>
+    参数 精度值 <类型 = 整数 注释 = "返回当前传感器的精度值">
+
+    方法 加速度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听加速度变化后,如加速度改变将会响应本事件.">
+    参数 X轴 <类型 = 小数 注释 = "返回当前手机在X轴方向上的加速度信息">
+    参数 Y轴 <类型 = 小数 注释 = "返回当前手机在Y轴方向上的加速度信息">
+    参数 Z轴 <类型 = 小数 注释 = "  返回当前手机在Z轴方向上的加速度信息,由于地心引力的存在,你的手机无论在世界上任何角落都会有一个重力加速度." 注释 = "  这个加速度的值大约为9.8m/s">
+
+    方法 加速度传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听加速度变化后,如传感器精度改变将会响应本事件.">
+    参数 精度值 <类型 = 整数 注释 = "返回当前传感器的精度值">
+
+    方法 光线发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听光线变化后,如光线改变将会响应本事件.">
+    参数 光线强度 <类型 = 小数 注释 = "返回当前光线强度">
+
+    方法 光线传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听光线变化后,如传感器精度改变将会响应本事件.">
+    参数 精度值 <类型 = 整数 注释 = "返回当前传感器的精度值">
+
+    方法 心率发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听心率变化后,如心率改变将会响应本事件.">
+    参数 心率 <类型 = 小数 注释 = "返回当前心率">
+
+    方法 心率传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听心率变化后,如传感器精度改变将会响应本事件.">
+    参数 精度值 <类型 = 整数 注释 = "返回当前传感器的精度值">
+
+    方法 磁场发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听磁场变化后,如磁场数据改变将会响应本事件.">
+    参数 X轴 <类型 = 小数 注释 = "返回传感器X轴磁场数据">
+    参数 Y轴 <类型 = 小数 注释 = "返回传感器Y轴磁场数据">
+    参数 Z轴 <类型 = 小数 注释 = "返回传感器Z轴磁场数据">
+
+    方法 磁场传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听磁场变化后,如磁场传感器精度改变将会响应本事件.">
+    参数 精度值 <类型 = 整数>
+
+    方法 温度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听温度变化后,如温度改变将会响应本事件.">
+    参数 温度 <类型 = 小数 注释 = "返回当前设备温度">
+
+    方法 温度传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听温度变化后,如传感器精度改变将会响应本事件.">
+    参数 精度值 <类型 = 整数 注释 = "返回当前传感器的精度值">
+
+    方法 压力发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听压力变化后,如压力数据改变将会响应本事件.">
+    参数 压力 <类型 = 小数 注释 = "返回当前设备检测到的压力数据">
+
+    方法 压力传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听压力变化后,如传感器精度改变将会响应本事件.">
+    参数 精度值 <类型 = 整数 注释 = "返回当前传感器的精度值">
+
+    方法 重力发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听重力变化后,如重力数据改变将会响应本事件.">
+    参数 X轴 <类型 = 小数 注释 = "返回传感器X轴重力数据">
+    参数 Y轴 <类型 = 小数 注释 = "返回传感器Y轴重力数据">
+    参数 Z轴 <类型 = 小数 注释 = "返回传感器Z轴重力数据">
+
+    方法 重力传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听重力变化后,如磁场传感器精度改变将会响应本事件.">
+    参数 精度值 <类型 = 整数 注释 = "如果该传感器数据为系统内部计算出,则该值为空.">
+
+    方法 线性加速度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听线性加速度变化后,如线性加速度数据改变将会响应本事件.">
+    参数 X轴 <类型 = 小数 注释 = "返回传感器X轴线性加速度数据">
+    参数 Y轴 <类型 = 小数 注释 = "返回传感器Y轴线性加速度数据">
+    参数 Z轴 <类型 = 小数 注释 = "返回传感器Z轴线性加速度数据">
+
+    方法 线性加速度传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听线性加速度变化后,如线性加速度传感器精度改变将会响应本事件.">
+    参数 精度值 <类型 = 整数 注释 = "如果该传感器数据为系统内部计算出,则该值为空.">
+
+    方法 陀螺仪数据发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听陀螺仪数据变化后,如陀螺仪数据改变将会响应本事件." 折叠>
+    参数 X轴 <类型 = 小数 注释 = "返回设备绕X轴旋转的角速度">
+    参数 Y轴 <类型 = 小数 注释 = "返回设备绕Y轴旋转的角速度">
+    参数 Z轴 <类型 = 小数 注释 = "返回设备绕Z轴旋转的角速度">
+
+    方法 陀螺仪传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听陀螺仪数据变化后,如陀螺仪传感器精度改变将会响应本事件.">
+    参数 精度值 <类型 = 整数 注释 = "如果该传感器数据为系统内部计算出,则该值为空.">
+
+    方法 湿度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听湿度变化后,如湿度数据改变将会响应本事件." 折叠>
+    参数 湿度 <类型 = 小数 注释 = "返回当前设备检测到的湿度数据">
+
+    方法 湿度传感器精度发生变化 <公开 定义事件 类型 = 整数 注释 = "当开始监听湿度数据变化后,如湿度传感器精度改变将会响应本事件.">
+    参数 精度值 <类型 = 整数 注释 = "如果该传感器数据为系统内部计算出,则该值为空.">
+
+    方法 前进了一步 <公开 定义事件 类型 = 整数 注释 = "当调用\"开始监听步数\"后,系统检测到前进了一步后触发本事件.">
+
+    方法 开机以来总步数 <公开 定义事件 类型 = 整数 注释 = "当调用\"开始监听步数\"后,本事件返回开机以来当前总步数.">
+    参数 当前步数 <类型 = 整数>
+
+    # @begin
+    # private Sensor detectorSensor; //步进传感器
+    # private Sensor stepSensor; // 步进传感器
+    # private SensorEventListener mSensorEventListener;
+    # private SensorManager senserManager;
+    # private Sensor oriensensor;  //方向传感器
+    # private Sensor accelsensor;  //加速度传感器
+    # private Sensor lightsensor;  //光线度传感器
+    # private Sensor heartsensor;  //心率传感器
+    # private Sensor magneticsensor;  //磁场传感器
+    # private Sensor tempsensor;  //温度传感器
+    # private Sensor humiditysensor;  //湿度传感器
+    # private Sensor pressuresensor;  //压力传感器
+    # private Sensor gravitysensor;  //重力传感器
+    # private Sensor linearsensor;  //线性加速度传感器
+    # private Sensor gyroscopesensor;  //陀螺仪传感器
+    # private SensorEventListener orienlistener;
+    # private SensorEventListener accellistener;
+    # private SensorEventListener lightlistener;
+    # private SensorEventListener heartlistener;
+    # private SensorEventListener magneticlistener;
+    # private SensorEventListener templistener;
+    # private SensorEventListener humiditylistener;
+    # private SensorEventListener pressurelistener;
+    # private SensorEventListener gravitylistener;
+    # private SensorEventListener linearlistener;
+    # private SensorEventListener gyroscopelistener;
+    #
+    # @end
+}
+
+# 常量类 ===
+
+类 传感器输出速率 <公开 注释 = "  本常量类控制传感器的输出速率,共分四个等级,速率越高,传感器响应事件越快." 注释 = "  注意:速率的改变可能会影响到设备的电池消耗,请合理控制."
+        @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 低速率 <公开 值 = 1 注释 = "传感器以低速率输出">
+    常量 中速率 <公开 值 = 2 注释 = "传感器以中速率输出">
+    常量 高速率 <公开 值 = 3 注释 = "传感器以高速率输出">
+    常量 超高速率 <公开 值 = 4 注释 = "传感器以超高速率输出">
+}

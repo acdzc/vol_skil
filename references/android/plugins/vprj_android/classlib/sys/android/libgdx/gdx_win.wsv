@@ -1,0 +1,456 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "安卓窗口功能支持" @文档 = "category = \"窗口\"">
+
+类 GDX_安卓窗口 <公开 基础类 = 安卓窗口 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "" 编辑时信息 = "FBFF0, 0, 0, 0"
+        @别名 = "com.badlogic.gdx.backends.android.AndroidApplication" @强制依赖 = "GDX类" @禁止创建对象 = 真>
+
+类 GDX_窗口 <公开 基础类 = GDX_安卓窗口 注释 = "用户窗口类的基础类" 注释 = "注意:" 注释 = "  1. 用户不能直接定义本类或其继承类的实例,本类实例由安卓系统根据需要自动创建;"
+        注释 = "  2. 线性布局器类为窗口中所有顶层组件使用的默认布局器,帧布局器类为窗口自身所处的布局器," 注释 = "这两个类用户源程序中不见得使用了,但是在安卓目的平台编译插件编译时需要使用,因此必须在此处"
+        注释 = "强制指定依赖关系以确保让系统预编译器将这两个类提交到安卓目的平台编译插件." @禁止创建对象 = 真 @强制依赖 = "线性布局器, 帧布局器">
+{
+
+    # 虚拟方法 ---
+
+    方法 取窗口容器组件 <公开 类型 = 窗口容器组件 注释 = "返回窗口本身所使用的容器组件,窗口载入后必定不为空对象." @虚拟方法 = 不可覆盖 @输出名 = "@GetAndroidActivityContainer">
+    {
+        返回 (空对象)  // 仅用作通过系统预编译器处理,安卓目的平台编译插件在继承类中将自动生成相关代码覆盖并实现本虚拟方法.
+    }
+
+    方法 通知_被创建 <公开 注释 = "当窗口被创建后本方法被调用" 注释 = "本方法被调用后将紧跟着调用\"通知_被启动\"方法" @虚拟方法 = 可覆盖>
+    参数 启动信息对象 <类型 = 启动信息类 注释 = "  提供载入本窗口时所传递过来的启动信息,必定不为空对象.">
+    参数 载入参数 <类型 = "对象类 []" 注释 = "  提供载入本窗口时所传递过来的所有参数(\"载入窗口2\"方法传递)" 注释 = "  注意: 载入本窗口时所传递过来的所有基本数据类型参数均已经被自动转换为对应的"
+            注释 = "封装类对象,所以取用时需要使用对象类的对应\"对象到xxx\"方法将其转换回去.">
+    参数 参数数目 <类型 = 整数 注释 = "  提供\"载入参数\"数组的成员数目,如果为0,则\"载入参数\"可能为空对象.">
+
+    方法 通知_被启动 <公开 注释 = "当窗口进入用户可见状态后本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_被重新启动 <公开 注释 = "如果窗口当前处于被停止状态,被用户重新载入后本方法被调用" 注释 = "本方法被调用后将紧跟着调用\"通知_被启动\"方法" @虚拟方法 = 可覆盖 "">
+
+    方法 通知_被重新启动2 <公开 注释 = "如果窗口未被销毁之前,再次被启动,将会触发本方法." @虚拟方法 = 可覆盖 "">
+    参数 启动信息对象 <类型 = 启动信息类>
+
+    方法 通知_被激活 <公开 注释 = "当窗口进入前台准备好与用户交互前本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_失去激活 <公开 注释 = "当其它窗口替换本窗口进入前台后本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_清理数据 <公开 注释 = "  在本窗口被关闭前本方法被调用,用作通知用户清理本窗口所占用的资源." 注释 = "  即使还存在本窗口的实例对象,窗口在被关闭前本方法也会被调用(但此时\"通知_将被销毁\"不会被调用),"
+            注释 = "因此在本方法中是用户清理本窗口所占用资源的最佳位置." 注释 = "  本方法的调用位置处于\"通知_将被销毁\"方法的前面,\"通知_被停止\"方法的后面." @虚拟方法 = 可覆盖>
+
+    方法 通知_被停止 <公开 注释 = "当其它窗口完全覆盖了本窗口导致本窗口进入用户不可见状态时本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_将被销毁 <公开 注释 = "  在本窗口被销毁前本方法被调用" 注释 = "  注意: 如果要清理本窗口所占用的数据,不应该在本方法中处理,因为窗口关闭时如果还存在"
+            注释 = "本窗口的实例对象,本方法不会被调用,最佳清理位置在方法\"通知_清理数据\"中." @虚拟方法 = 可覆盖>
+
+    方法 通知_即将初始化内容 <公开 注释 = "本方法在\"通知_被创建\"之前调用,并且此时窗口内容尚未被初始化." 注释 = "用户程序可以在本通知中处理一些必须在窗口内容初始化之前做的工作,譬如修改窗口特性等."
+            注释 = "注意: 由于本方法被调用时,窗口内容尚未被初始化,因此在本方法中绝对不能访问窗口中的任何窗口组件." @虚拟方法 = 可覆盖>
+
+    方法 通知_初始化选项菜单 <公开 类型 = 逻辑型 注释 = "  通知用户初始化本窗口的选项菜单内容" 注释 = "  正常情况下,本方法仅在选项菜单第一次被显示前调用一次,如果中间调用了\"重建选项菜单\"方法,"
+            注释 = "本方法会在下次显示前被再调用一次." 注释 = "  需要更新当前选项菜单内容的时候请在\"更新选项菜单\"方法中处理." 返回值注释 = "返回真允许显示菜单,返回假禁止显示菜单." @虚拟方法 = 可覆盖>
+    参数 选项菜单 <类型 = 菜单 注释 = "用户在处理时可以在其中填入所需要显示的菜单项">
+    {
+        返回 (真)
+    }
+
+    方法 通知_更新选项菜单 <公开 类型 = 逻辑型 注释 = "在每次即将显示窗口选项菜单前本方法被调用,用户可以在此方法处理中更新菜单的内容." 返回值注释 = "返回真允许显示菜单,返回假禁止显示菜单." @虚拟方法 = 可覆盖>
+    参数 选项菜单 <类型 = 菜单 注释 = "用户在处理时可以在其中更新其中的内容">
+    {
+        返回 (真)
+    }
+
+    方法 通知_初始化组件上下文菜单 <公开 注释 = "通知用户初始化所指定窗口组件的上下文菜单内容" 注释 = "不同于窗口选项菜单的初始化,本方法在每次显示该组件的上下文菜单前都会被调用"
+            注释 = "注意: 仅当组件的上下文菜单支持功能被开启后,本方法才会被调用." @虚拟方法 = 可覆盖>
+    参数 所欲显示菜单的组件 <类型 = 窗口组件 注释 = "提供所欲显示其上下文菜单的组件">
+    参数 组件上下文菜单 <类型 = 上下文菜单 注释 = "用户在处理时可以在其中填入所需要显示的组件上下文菜单项">
+
+    方法 通知_菜单项被选择 <公开 类型 = 逻辑型 注释 = "当用户选择了某窗口选项菜单项或组件上下文菜单项时本方法被调用" 返回值注释 = "返回真禁止系统对此菜单项进行后续处理,返回假允许后续处理." @虚拟方法 = 可覆盖>
+    参数 所选择菜单项 <类型 = 菜单项 注释 = "提供用户所选择的具体菜单项">
+    参数 是否为组件上下文菜单 <类型 = 逻辑型 注释 = "为真表示该菜单项为组件上下文菜单项,为假表示为窗口选项菜单项.">
+    {
+        返回 (假)
+    }
+
+    方法 通知_菜单被关闭 <公开 注释 = "当用户关闭了选项菜单(譬如用户按下了回退或菜单键,或者选择了某菜单项)时本方法被调用" @虚拟方法 = 可覆盖>
+    参数 被关闭的选项菜单 <类型 = 菜单 注释 = "提供被关闭的选项菜单">
+    参数 是否为组件上下文菜单 <类型 = 逻辑型 注释 = "为真表示该菜单项为组件上下文菜单项,为假表示为窗口选项菜单项.">
+
+    方法 通知_获得返回数据 <公开 注释 = "  如果在本窗口内载入另一窗口对象时所提供的\"返回值请求码\"参数值不为0而且" 注释 = "该窗口对象关闭前使用\"置返回数据\"方法设置了返回数据,该窗口关闭后返回本窗"
+            注释 = "口时将发送本通知." @虚拟方法 = 可覆盖>
+    参数 请求码 <类型 = 整数 注释 = "  提供载入该被关闭的窗口对象时所提供的\"返回值请求码\"参数值">
+    参数 所返回结果码 <类型 = 整数 注释 = "  提供被关闭窗口调用\"置返回数据\"方法所设置的返回结果码值">
+    参数 所返回结果信息 <类型 = 启动信息类 注释 = "  调用该对象的\"取附带数据包\"方法即可获得被关闭窗口调用\"置返回数据\"方法" 注释 = "所设置的返回结果数据内容." 注释 = "  如无则为空对象.">
+
+    方法 通知_即将发送通用动作事件 <公开 类型 = 逻辑型 注释 = "  当用户在本窗口上使用除开按键/触摸屏/鼠标/轨迹球以外的设备进行输入时(譬如游戏控制"
+            注释 = "杆等),将产生\"通用动作事件\".在该类事件被发送到对应的组件之前,本方法首先被调用,用户程" 注释 = "序可以通过覆盖本虚拟方法来截获处理该即将发送的事件."
+            注释 = "  本通知与\"通知_通用动作事件\"的区别是: 本通知在对应组件处理本通用动作事件之前发送." 返回值注释 = "返回真表示本事件已经被截获处理且不再需要被发送到对应的组件,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 通用动作事件 <类型 = 动作事件类 注释 = "提供即将被发送的具体通用动作事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_通用动作事件 <公开 类型 = 逻辑型 注释 = "  当用户在本窗口上使用除开按键/触摸屏/鼠标/轨迹球以外的设备进行输入时(譬如游戏控制杆等),将"
+            注释 = "产生\"通用动作事件,如果该事件没有被窗口中的任何组件所处理本方法将被调用." 注释 = "  本通知与\"通知_即将发送通用动作事件\"的区别是: 本通知在对应组件处理本通用动作事件之后发送."
+            返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 通用动作事件 <类型 = 动作事件类 注释 = "提供具体的通用动作事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_即将发送按键事件 <公开 类型 = 逻辑型 注释 = "  当用户在本窗口上使用设备真实/虚拟按键进行输入时,将产生\"按键输入事件\".在该类事"
+            注释 = "件被发送到对应的组件之前,本方法首先被调用,用户程序可以通过覆盖本虚拟方法来截获处" 注释 = "理该即将发送的事件." 注释 = "  本通知与\"通知_按键事件\"的区别是: 本通知在对应组件处理本事件之前发送."
+            返回值注释 = "返回真表示本事件已经被截获处理且不再需要被发送到对应的组件,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 按键输入事件 <类型 = 按键事件类 注释 = "提供即将被发送的具体按键输入事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_即将发送快捷键事件 <公开 类型 = 逻辑型 注释 = "  当用户在本窗口上按下快捷组合键(Ctrl+任意键)时,将产生\"快捷键事件\".在该类事件"
+            注释 = "被发送到对应的组件之前,本方法首先被调用,用户程序可以通过覆盖本虚拟方法来截获处" 注释 = "理该即将发送的事件." 注释 = "  本通知与\"通知_按键事件\"的区别是: 本通知在对应组件处理本事件之前发送."
+            注释 = "  注意: 快捷键事件为一种特殊的按键事件,因此系统也必将发送对应的按键事件." 返回值注释 = "返回真表示本事件已经被截获处理且不再需要被发送到对应的组件,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 快捷键输入事件 <类型 = 按键事件类 注释 = "提供即将被发送的具体快捷键输入事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_按键事件 <公开 类型 = 逻辑型 注释 = "  当用户在本窗口上使用设备真实/虚拟按键进行输入时,将产生\"按键输入事件\"," 注释 = "如果该事件没有被窗口中的任何组件所处理本方法将被调用."
+            注释 = "  本通知与\"通知_即将发送按键事件\"/\"通知_即将发送快捷键事件\"的区别是: 本" 注释 = "通知在对应组件处理本触摸事件之后发送."
+            返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 通知类型 <类型 = 按键通知类型 注释 = "提供具体的按键通知类型">
+    参数 按键代码 <类型 = 整数 注释 = "提供按键的代码值,可能的代码值请见\"按键代码类\"中定义的常量表.">
+    参数 按键输入事件 <类型 = 按键事件类 注释 = "提供具体的按键输入事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_即将发送触摸事件 <公开 类型 = 逻辑型 注释 = "  当用户触摸了本窗口所在区域时,将产生\"触摸动作事件\".在该类事件被发送到对应的组件"
+            注释 = "之前,本方法首先被调用,用户程序可以通过覆盖本虚拟方法来截获处理该即将发送的事件." 注释 = "  本通知与\"通知_被触摸\"的区别是: 本通知在对应组件处理本触摸事件之前发送."
+            返回值注释 = "返回真表示本事件已经被截获处理且不再需要被发送到对应的组件,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 触摸动作事件 <类型 = 动作事件类 注释 = "提供具体的被触摸动作信息">
+    {
+        返回 (假)
+    }
+
+    方法 通知_被触摸 <公开 类型 = 逻辑型 注释 = "  当用户触摸了本窗口所在区域时,将产生\"触摸动作事件\",如果该事件没有被窗口中的任何组" 注释 = "件所处理本方法将被调用."
+            注释 = "  本通知与\"通知_即将发送触摸事件\"的区别是: 本通知在对应组件处理本触摸事件之后发送." 返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 触摸动作事件 <类型 = 动作事件类 注释 = "提供具体的被触摸动作信息">
+    {
+        返回 (假)
+    }
+
+    方法 通知_即将发送轨迹球事件 <公开 类型 = 逻辑型 注释 = "  当用户基于轨迹球在本窗口内进行输入时,将产生\"轨迹球动作事件\".在该类事件被发送到"
+            注释 = "对应的组件之前,本方法首先被调用,用户程序可以通过覆盖本虚拟方法来截获处理该即将发" 注释 = "送的事件." 注释 = "  本通知与\"通知_轨迹球事件\"的区别是: 本通知在对应组件处理本轨迹球事件之前发送."
+            返回值注释 = "返回真表示本事件已经被截获处理且不再需要被发送到对应的组件,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 轨迹球动作事件 <类型 = 动作事件类 注释 = "提供即将被发送的具体轨迹球动作信息">
+    {
+        返回 (假)
+    }
+
+    方法 通知_轨迹球事件 <公开 类型 = 逻辑型 注释 = "  当用户基于轨迹球在本窗口内进行输入时,将产生\"轨迹球动作事件\",如果该事件没有被窗口中的" 注释 = "任何组件所处理本方法将被调用."
+            注释 = "  本通知与\"通知_即将发送轨迹球事件\"的区别是: 本通知在对应组件处理本轨迹球事件之后发送." 返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 轨迹球动作事件 <类型 = 动作事件类 注释 = "提供具体的轨迹球动作信息">
+    {
+        返回 (假)
+    }
+
+    方法 通知_回退键被按下 <公开 类型 = 逻辑型 注释 = "当用户按下安卓系统回退键时,本方法被调用." 注释 = "覆盖本方法并返回真可以屏蔽掉系统的默认回退处理."
+            返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    {
+        返回 (假)
+    }
+
+    方法 通知_获取窗口描述 <公开 类型 = 文本型 注释 = "  当本窗口不处于激活状态时,系统将调用本方法以获取当前窗口操作状态的简短描述文本," 注释 = "然后在需要时将此文本显示给设备用户."
+            返回值注释 = "返回空对象表示使用默认描述文本,通常是窗口标题." @虚拟方法 = 可覆盖>
+    {
+        返回 (空对象)
+    }
+
+    方法 通知_用户进入 <公开 注释 = "  当用户开始在本窗口上进行任意类型输入操作(按键/轨迹球/触摸等等)时,本方法被调用," 注释 = "表明用户开始与本窗口进行互动."
+            注释 = "  本通知将伴随\"通知_用户离开\",因此用户程序可以通过这两个通知更新本窗口的相关状态," 注释 = "譬如在正确的时间取消所发送的通知等." @虚拟方法 = 可覆盖>
+
+    方法 通知_用户离开 <公开 注释 = "  当用户选择将本窗口置入后台时本方法被调用(譬如用户按下了设备的\"Home\"键)," 注释 = "但是当有拨入电话导致系统电话接听窗口切换到前台时,本窗口的此方法不会被调用."
+            注释 = "  本通知将伴随\"通知_用户进入\",因此用户程序可以通过这两个通知更新本窗口的" 注释 = "相关状态,譬如在正确的时间取消所发送的通知等." @虚拟方法 = 可覆盖>
+
+    方法 通知_窗口焦点改变 <公开 注释 = "当本窗口的焦点状态发生改变后,本方法被调用." 注释 = "一般情况下,处于被激活状态(\"通知_被激活\"方法被调用)的窗口都会拥有焦点,以下情况除外:"
+            注释 = "  1. 本窗口自身显示了一个对话框或者弹出窗口;" 注释 = "  2. 安卓系统显示了一个系统窗口(譬如系统通知面板/系统警告窗口等),此时本窗口将临时失" 注释 = "去焦点但是不会失去被激活状态." @虚拟方法 = 可覆盖>
+    参数 是否获得焦点 <类型 = 逻辑型 注释 = "提供本窗口当前是否获得了焦点">
+
+    方法 初始化 <公开 注释 = "必须在窗口的\"通知_被创建\"下调用本方法." 注释 = "它设置了获取输入事件,通过OpenGL渲染等所需的所有东西." 注释 = "本方法可直接提供游戏的入口类的类型,将会自动创建其入口对象进行初始化."
+            注释 = "如果需要传入对象初始化请使用\"初始化适配器对象()\"方法." 注释 = "如果需要自定义程序的配置参数请使用\"初始化配置()/初始化适配器对象及配置()\"方法."
+            注释 = "注意:本方法将会覆盖窗口的自动生成的根布局,全屏为渲染视图,即:在窗口设计器中的任何布局以及组件都将无效." 注释 = "如欲不覆盖根布局,请使用\"初始化自定义渲染视图()/初始化自定义渲染视图及配置()\"方法."
+            @嵌入式方法 = "">
+    参数 适配器类 <类型 = GDX_应用适配器类 注释 = "提供初始化欲使用的适配器类." @需求类型 = 数据类型>
+    {
+        @ initialize(new @<适配器类>())
+    }
+
+    方法 初始化配置 <公开 注释 = "必须在窗口的\"通知_被创建\"下调用本方法,它设置了获取输入事件,通过OpenGL渲染等所需的所有东西." @嵌入式方法 = "">
+    参数 适配器类 <类型 = GDX_应用适配器类 注释 = "提供初始化欲使用的适配器类." @需求类型 = 数据类型>
+    参数 配置对象 <类型 = GDX_程序配置类 注释 = "提供初始化程序所欲使用的配置对象,如果欲使用默认配置请使用\"初始化()\"方法.">
+    {
+        @ initialize(new @<适配器类>(), @<配置对象>)
+    }
+
+    方法 初始化适配器对象 <公开 注释 = "必须在窗口的\"通知_被创建\"下调用本方法,它设置了获取输入事件,通过OpenGL渲染等所需的所有东西." @嵌入式方法 = "">
+    参数 适配器对象 <类型 = GDX_应用适配器类 注释 = "提供初始化欲使用的适配器对象.">
+    {
+        @ initialize(@<适配器对象>)
+    }
+
+    方法 初始化适配器对象及配置 <公开 注释 = "必须在窗口的\"通知_被创建\"下调用本方法,它设置了获取输入事件,通过OpenGL渲染等所需的所有东西." @嵌入式方法 = "">
+    参数 适配器对象 <类型 = GDX_应用适配器类 注释 = "提供初始化欲使用的适配器对象.">
+    参数 配置对象 <类型 = GDX_程序配置类 注释 = "提供初始化程序所欲使用的配置对象.">
+    {
+        @ initialize(@<适配器对象>, @<配置对象>)
+    }
+
+    方法 初始化自定义渲染视图 <公开 类型 = 窗口组件 注释 = "必须在窗口的\"通知_被创建\"下调用本方法,它设置了获取输入事件,通过OpenGL渲染等所需的所有东西."
+            注释 = "与其他初始化方法不同的是,该方法将会在初始化后返回渲染视图,您可以将返回的窗口组件对象添加至您自己自定义的布局器上." 注释 = "注意:请务必将本方法所返回的组件对象添加至布局器上,否则窗口中将无法显示渲染视图."
+            @禁止流程检查 = 真>
+    参数 适配器对象 <类型 = GDX_应用适配器类 注释 = "提供初始化欲使用的适配器对象.">
+    {
+        @ android.view.View view = initializeForView(@<适配器对象>);
+        @ @dt<窗口组件> objControl = new @dt<窗口组件> (view.getContext(), view);
+        @ objControl.@an<onInitControlContent> (view.getContext(), null);
+        @ return objControl;
+    }
+
+    方法 初始化自定义渲染视图及配置 <公开 类型 = 窗口组件 注释 = "必须在窗口的\"通知_被创建\"下调用本方法,它设置了获取输入事件,通过OpenGL渲染等所需的所有东西."
+            注释 = "与其他初始化方法不同的是,该方法将会在初始化后返回渲染视图,您可以将该视图添加至您自己自定义的布局器上." 注释 = "注意:请务必将本方法所返回的组件对象添加至布局器上,否则窗口中将无法显示渲染视图." @禁止流程检查 = 真>
+    参数 适配器对象 <类型 = GDX_应用适配器类 注释 = "提供初始化欲使用的适配器对象.">
+    参数 配置对象 <类型 = GDX_程序配置类 注释 = "提供初始化程序所欲使用的配置对象.">
+    {
+        @ android.view.View view = initializeForView(@<适配器对象>, @<配置对象>);
+        @ @dt<窗口组件> objControl = new @dt<窗口组件> (view.getContext(), view);
+        @ objControl.@an<onInitControlContent> (view.getContext(), null);
+        @ return objControl;
+    }
+
+    方法 退出程序 <公开 注释 = "退出当前应用程序" @嵌入式方法 = "">
+    {
+        @ exit()
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # private static final String cs_strActivityLoadParams = "@activity_params";  // 用作传递参数到被载入窗口
+    #
+    # //--
+    #
+    # // 初始化窗口,成功返回真,失败返回假.
+    # protected boolean @an<onInitAndroidActivity> () {  // 定义基础类中的该方法,安卓目的平台编译插件所生成的继承类中会将其覆盖.
+    #     if (@dt<应用程序>.sCheckRestart (this) == false)  // 如果需要重启则返回初始化失败
+    #         return false;
+    #     @<通知_即将初始化内容> ();
+    #     return true;
+    # }
+    #
+    # protected void onStart ()    {  super.onStart ();  m_blCleanupMethodCalled = false;  @<通知_被启动> ();  }
+    # protected void onRestart ()  {  super.onRestart ();  @<通知_被重新启动> ();  }
+    # protected void onResume ()   {  super.onResume ();  @<通知_被激活> ();  }
+    # protected void onPause ()    {  super.onPause ();  @<通知_失去激活> ();  }
+    # protected void onNewIntent(android.content.Intent intent) { super.onNewIntent(intent); @<通知_被重新启动2> (intent);  }
+    #
+    # protected void onStop () {
+    #     super.onStop ();
+    #     @<通知_被停止> ();
+    #
+    #     if (isChangingConfigurations ())  // 本窗口为因为配置更新而被自动销毁重建?
+    #         @dt<应用程序>.sForceRestart  ();  // 强制以后重启
+    #
+    #     if (isFinishing ())  // 窗口正在被程序关闭?
+    #         SendCleanupNotify ();  // 通知用户清理数据
+    # }
+    #
+    # protected void onDestroy () {
+    #     super.onDestroy ();
+    #
+    #     SendCleanupNotify ();  // 通知用户清理数据
+    #     @<通知_将被销毁> ();
+    # }
+    #
+    # private boolean m_blCleanupMethodCalled;  // 用作记录是否已经调用了"通知_清理数据"方法
+    #
+    # void SendCleanupNotify () {
+    #     if (m_blCleanupMethodCalled == false) {  // 尚未调用"通知_清理数据"方法?
+    #         m_blCleanupMethodCalled = true;  // 记录"通知_清理数据"方法已经被调用
+    #         @<通知_清理数据> ();  // 通知用户清理数据
+    #     }
+    # }
+    #
+    # @Override protected void onCreate (android.os.Bundle savedInstanceState) {
+    #     super.onCreate (savedInstanceState);
+    #
+    #     @dt<应用程序>.sPermitDiskAndNetworkOperInsideUIThread ();
+    #
+    #     if (getClass ().equals (@sn<startup_class>.class))  // 为启动类窗口?
+    #         @dt<应用程序>.sOnStartupClassEnter ();  // 通知程序组件
+    #
+    #     android.content.Intent objIntent = getIntent ();
+    #
+    #     // 获得载入窗口时所传递过来的参数
+    #     final int nParamDataIdentifier = objIntent.getIntExtra (cs_strActivityLoadParams, 0);
+    #     Object[] aryParams = @dt<应用程序>.sGetGlobalDataCache ().Pop (nParamDataIdentifier);
+    #     if (nParamDataIdentifier != 0 && aryParams == null)  // 提供了参数而参数数据却由于类似"分屏"事件而丢失?
+    #         @dt<应用程序>.sForceRestart ();  // 强制下面onInitAndroidActivity调用重启到启动类
+    #
+    #     if (@an<onInitAndroidActivity> () == false) {  // 窗口内容初始化失败?
+    #         finish ();  // 关闭本窗口
+    #         return;
+    #     }
+    #     
+    #     @<通知_被创建> (objIntent, aryParams, (aryParams == null ? 0 : aryParams.length));
+    # }
+    #
+    # @Override public boolean onCreateOptionsMenu (android.view.Menu menu) {
+    #     final boolean blDisplay = @<通知_初始化选项菜单> (menu);
+    #     return (super.onCreateOptionsMenu (menu) && blDisplay);
+    # }
+    #
+    # @Override public boolean onPrepareOptionsMenu (android.view.Menu menu) {
+    #     final boolean blDisplay = @<通知_更新选项菜单> (menu);
+    #     return (super.onPrepareOptionsMenu (menu) && blDisplay);
+    # }
+    #
+    # @Override public boolean onOptionsItemSelected (android.view.MenuItem item) {
+    #     if (@<通知_菜单项被选择> (item, false))  // 禁止后续处理?
+    #         return true;
+    #     return super.onOptionsItemSelected (item);
+    # }
+    #
+    # @Override public void onOptionsMenuClosed (android.view.Menu menu) {
+    #     @<通知_菜单被关闭> (menu, false);
+    #      super.onOptionsMenuClosed (menu);
+    # }
+    #
+    # @Override public boolean onContextItemSelected (android.view.MenuItem item) {
+    #     if (@<通知_菜单项被选择> (item, true))  // 禁止后续处理?
+    #         return true;
+    #     return super.onContextItemSelected (item);
+    # }
+    #
+    # @Override public void onContextMenuClosed (android.view.Menu menu) {
+    #     @<通知_菜单被关闭> (menu, true);
+    #     super.onContextMenuClosed (menu);
+    # }
+    #
+    # @Override public void onCreateContextMenu (android.view.ContextMenu menu, View v, android.view.ContextMenu.ContextMenuInfo menuInfo) {
+    #     @dt<窗口组件> volView = @dt<窗口组件>.sSafeGetVolView (v);
+    #     if (volView != null)
+    #         @<通知_初始化组件上下文菜单> (volView, menu);
+    #     super.onCreateContextMenu (menu, v, menuInfo);
+    # }
+    #
+    # protected void onActivityResult (int requestCode, int resultCode, android.content.Intent data) {
+    #     super.onActivityResult (requestCode, resultCode, data);
+    #
+    #     @<通知_获得返回数据> (requestCode, resultCode, data);
+    # }
+    #
+    # @Override public boolean dispatchKeyEvent (android.view.KeyEvent event) {
+    #     if (@<通知_即将发送按键事件> (event))
+    #         return true;
+    #     return super.dispatchKeyEvent (event);
+    # }
+    #
+    # @Override public boolean dispatchKeyShortcutEvent (android.view.KeyEvent event) {
+    #     if (@<通知_即将发送快捷键事件> (event))
+    #         return true;
+    #     return super.dispatchKeyShortcutEvent (event);
+    # }
+    #
+    # @Override public boolean dispatchTouchEvent (android.view.MotionEvent event) {
+    #     if (@<通知_即将发送触摸事件> (event))
+    #         return true;
+    #     return super.dispatchTouchEvent (event);
+    # }
+    #
+    # @Override public boolean dispatchTrackballEvent (android.view.MotionEvent event) {
+    #     if (@<通知_即将发送轨迹球事件> (event))
+    #         return true;
+    #     return super.dispatchTrackballEvent (event);
+    # }
+    #
+    # @Override public boolean dispatchGenericMotionEvent (android.view.MotionEvent event) {
+    #     if (@<通知_即将发送通用动作事件> (event))
+    #         return true;
+    #     return super.dispatchGenericMotionEvent (event);
+    # }
+    #
+    # @Override public boolean onTouchEvent (android.view.MotionEvent event) {
+    #     if (@<通知_被触摸> (event))
+    #         return true;
+    #     return super.onTouchEvent (event);
+    # }
+    #
+    # @Override public boolean onGenericMotionEvent (android.view.MotionEvent event) {
+    #     if (@<通知_通用动作事件> (event))
+    #         return true;
+    #     return super.onGenericMotionEvent (event);
+    # }
+    #
+    # @Override public boolean onTrackballEvent (android.view.MotionEvent event) {
+    #     if (@<通知_轨迹球事件> (event))
+    #         return true;
+    #     return super.onTrackballEvent (event);
+    # }
+    #
+    # @Override public boolean onKeyDown (int keyCode, android.view.KeyEvent event) {
+    #     if (@<通知_按键事件> (@<按键通知类型.被按下>, keyCode, event))
+    #         return true;
+    #     return super.onKeyDown (keyCode, event);
+    # }
+    #
+    # @Override public boolean onKeyLongPress (int keyCode, android.view.KeyEvent event) {
+    #     if (@<通知_按键事件> (@<按键通知类型.被长按>, keyCode, event))
+    #         return true;
+    #     return super.onKeyLongPress (keyCode, event);
+    # }
+    #
+    # @Override public boolean onKeyMultiple (int keyCode, int repeatCount, android.view.KeyEvent event) {
+    #     if (@<通知_按键事件> (@<按键通知类型.多重按键>, keyCode, event))
+    #         return true;
+    #     return super.onKeyMultiple (keyCode, repeatCount, event);
+    # }
+    #
+    # @Override public boolean onKeyShortcut (int keyCode, android.view.KeyEvent event) {
+    #     if (@<通知_按键事件> (@<按键通知类型.快捷键被按下>, keyCode, event))
+    #         return true;
+    #     return super.onKeyShortcut (keyCode, event);
+    # }
+    #
+    # @Override public boolean onKeyUp (int keyCode, android.view.KeyEvent event) {
+    #     if (@<通知_按键事件> (@<按键通知类型.被放开>, keyCode, event))
+    #         return true;
+    #     return super.onKeyUp (keyCode, event);
+    # }
+    #
+    # @Override public void onBackPressed () {
+    #     if (@<通知_回退键被按下> ())
+    #         return;
+    #     super.onBackPressed ();
+    # }
+    #
+    # @Override public void onUserInteraction () {
+    #     super.onUserInteraction ();
+    #     @<通知_用户进入> ();
+    # }
+    #
+    # @Override public void onUserLeaveHint () {
+    #     @<通知_用户离开> ();
+    #     super.onUserLeaveHint ();
+    # }
+    #
+    # @Override public void onWindowFocusChanged (boolean hasFocus) {
+    #     super.onWindowFocusChanged (hasFocus);
+    #     @<通知_窗口焦点改变> (hasFocus);
+    # }
+    #
+    # @Override public CharSequence onCreateDescription () {
+    #     final String strDesc = @<通知_获取窗口描述> ();
+    #     return (strDesc != null ? strDesc : super.onCreateDescription ());
+    # }
+    #
+    # @end
+}

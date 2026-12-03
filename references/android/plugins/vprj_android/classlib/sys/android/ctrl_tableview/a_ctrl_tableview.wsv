@@ -1,0 +1,1330 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.表格组件 <注释 = "本组件基于GITHUB开源项目\"SmartTable\"修改而来,感谢原作者." 注释 = "开源地址:https://github.com/huangyanbin/smartTable">
+
+类 表格信息枚举器类 <基础类 = 枚举器模板类 注释 = "表格信息枚举器类,用户不可直接使用." @文档 = "category = \"辅助类\"" @模板实现类 = "表格信息类">
+
+类 表格信息集合类 <基础类 = 集合模板类 注释 = "表格信息集合类,用户不可直接使用." @文档 = "category = \"辅助类\"" @模板实现类 = "表格信息类, 表格信息枚举器类">
+
+类 表格信息列表类 <公开 基础类 = 列表模板类 注释 = "表格信息列表类" @文档 = "category = \"辅助类\"" @模板实现类 = "表格信息类, 表格信息集合类, 表格信息枚举器类">
+
+类 表格信息数组类 <公开 基础类 = 数组列表模板类 注释 = "本类用于创建\"表格信息列表类\"实例对象." @文档 = "category = \"辅助类\"" @模板实现类 = "表格信息类, 表格信息列表类">
+
+类 表格信息类 <公开 注释 = "请注意:" 注释 = "  1.因为高级表格需要在内部反射本类的字段,所以必须为所有使用的" 注释 = "变量名称设置\"@输出名\",且输出名不可为中文和除去\"_\"以外的符号,必"
+        注释 = "须为字母." 注释 = "  2.变量数据类型,都必须为文本型,切不可使用其他基本数据类型和自" 注释 = "定义数据类型." 注释 = "  3.本类,必须为公开,变量名可以不公开,但是本类必须公开,否则高级"
+        注释 = "表格将无法使用本类." 注释 = "  4.本类最大支持40列,如果您需要显示超过40列数据,请修改本类,按照" 注释 = "本类的变量名进行添加新变量,例如:"
+        注释 = "    列41  文本型  @输出名 \"field41\"" 注释 = "变量名可随意写,只要不与之前的变量名重复即可,但是,输出名必须按照" 注释 = "原有的输出名进行设置,即\"field\" + 变量数." 折叠
+        @模板基础类 = 假 @文档 = "category = \"辅助类\"">
+{
+    变量 列1 <公开 类型 = 文本型 @输出名 = "field1">
+    变量 列2 <公开 类型 = 文本型 @输出名 = "field2">
+    变量 列3 <公开 类型 = 文本型 @输出名 = "field3">
+    变量 列4 <公开 类型 = 文本型 @输出名 = "field4">
+    变量 列5 <公开 类型 = 文本型 @输出名 = "field5">
+    变量 列6 <公开 类型 = 文本型 @输出名 = "field6">
+    变量 列7 <公开 类型 = 文本型 @输出名 = "field7">
+    变量 列8 <公开 类型 = 文本型 @输出名 = "field8">
+    变量 列9 <公开 类型 = 文本型 @输出名 = "field9">
+    变量 列10 <公开 类型 = 文本型 @输出名 = "field10">
+    变量 列11 <公开 类型 = 文本型 @输出名 = "field11">
+    变量 列12 <公开 类型 = 文本型 @输出名 = "field12">
+    变量 列13 <公开 类型 = 文本型 @输出名 = "field13">
+    变量 列14 <公开 类型 = 文本型 @输出名 = "field14">
+    变量 列15 <公开 类型 = 文本型 @输出名 = "field15">
+    变量 列16 <公开 类型 = 文本型 @输出名 = "field16">
+    变量 列17 <公开 类型 = 文本型 @输出名 = "field17">
+    变量 列18 <公开 类型 = 文本型 @输出名 = "field18">
+    变量 列19 <公开 类型 = 文本型 @输出名 = "field19">
+    变量 列20 <公开 类型 = 文本型 @输出名 = "field20">
+    变量 列21 <公开 类型 = 文本型 @输出名 = "field21">
+    变量 列22 <公开 类型 = 文本型 @输出名 = "field22">
+    变量 列23 <公开 类型 = 文本型 @输出名 = "field23">
+    变量 列24 <公开 类型 = 文本型 @输出名 = "field24">
+    变量 列25 <公开 类型 = 文本型 @输出名 = "field25">
+    变量 列26 <公开 类型 = 文本型 @输出名 = "field26">
+    变量 列27 <公开 类型 = 文本型 @输出名 = "field27">
+    变量 列28 <公开 类型 = 文本型 @输出名 = "field28">
+    变量 列29 <公开 类型 = 文本型 @输出名 = "field29">
+    变量 列30 <公开 类型 = 文本型 @输出名 = "field30">
+    变量 列31 <公开 类型 = 文本型 @输出名 = "field31">
+    变量 列32 <公开 类型 = 文本型 @输出名 = "field32">
+    变量 列33 <公开 类型 = 文本型 @输出名 = "field33">
+    变量 列34 <公开 类型 = 文本型 @输出名 = "field34">
+    变量 列35 <公开 类型 = 文本型 @输出名 = "field35">
+    变量 列36 <公开 类型 = 文本型 @输出名 = "field36">
+    变量 列37 <公开 类型 = 文本型 @输出名 = "field37">
+    变量 列38 <公开 类型 = 文本型 @输出名 = "field38">
+    变量 列39 <公开 类型 = 文本型 @输出名 = "field39">
+    变量 列40 <公开 类型 = 文本型 @输出名 = "field40">
+
+    方法 取最大列数 <公开 静态 类型 = 整数 注释 = "取得本类中变量总数,此数量也就是您最大可以添加的列数." @禁止流程检查 = 真>
+    {
+        @ return getMaxColumn ();
+    }
+
+    # @begin
+    #     public static @sn<current_class> create (String...text) {
+    #         @dt<表格信息类> thiz = new @dt<表格信息类> ();
+    #         try {
+    #              Class clazz = thiz.getClass ();
+    #              for (int i=0; i<text.length; i++) {
+    #                  java.lang.reflect.Field f = clazz.getField ("field" + (i+1));
+    #                  f.set (thiz, text [i]);
+    #              }
+    #         } catch (java.lang.Exception e) {}
+    #     return thiz;
+    #     }
+    #     // 取最大列数,也就是上面的变量数量,通过反射本类字段实现.
+    #     public static int getMaxColumn () {
+    #         @dt<表格信息类> thiz = new @dt<表格信息类> ();
+    #         int count = 0;
+    #         try {
+    #              Class clazz = thiz.getClass ();
+    #              java.lang.reflect.Field ff[] = clazz.getFields ();
+    #              for (java.lang.reflect.Field f : ff)
+    #                 count++;
+    #         } catch (java.lang.Exception e) {}
+    #         return count;
+    #     }
+    # @end
+}
+
+类 单元格信息类 <注释 = "定义单元格信息,不可由用户访问." 折叠>
+{
+    变量 单元格背景色 <公开 类型 = 整数 值 = 0xFFFFFFFF>
+    变量 单元格文本色 <公开 类型 = 整数 值 = 0x00000000>
+}
+
+类 高级表格框 <公开 基础类 = 窗口组件 注释 = "本组件为高级表格组件,意在为用户提供显示效果佳,操作简单的表格组件." 注释 = "请注意:"
+        注释 = "  1.千万不要在缩放模式下,进行数据添加,修改,以及合并拆分单元格,这些涉及到" 注释 = "重新计算尺寸的操作,会造成顶部表栏与数据表栏错位."
+        注释 = "  2.默认情况下,本组件最大支持列数为40列,如果您需要展示超过40列的数据,请您" 注释 = "跳转到类\"表格信息类\",为该类增加文本型变量,变量名您可随意设置,但是必须按照" 注释 = "规则进行设置\"@输出名\"."
+        编辑时信息 = "17953D, 0, 0, 0" @安卓.外部库 = "libs\\VolDpSmartTable.jar" @文档 = "category = \"窗口组件\""
+        @java.导入 = "com.bin.david.form.core.SmartTable\ncom.bin.david.form.data.form.IForm\ncom.bin.david.form.data.format.IFormat"
+        @安卓.窗口组件.布局配置 = "native_class = com.bin.david.form.core.SmartTable\nicon = \"icon\\SmartTable.bmp\"\ncategory = \"列表表格类型组件\"">
+{
+
+    # // 火山表格类库版本: 2.7.3
+    # @ @m<DEFINE_CONTROL> (高级表格框, SmartTable)
+
+    方法 初始化内容 <注释 = "仅用作继承类初始化组件的内容" 注释 = "此时组件对象已经准备就绪,可以在其中进行譬如修改相关属性/加入子组件之类的工作." @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境 注释 = "提供本窗口组件所处的安卓窗口环境对象,必定不为空对象.">
+    参数 数据对象 <类型 = 对象类 注释 = "提供用来初始化组件内容的数据对象,为空对象表示无.">
+    {
+        @ context = @<环境对象>;
+        @ GetSmartTable ().getConfig ().setShowXSequence (false);
+        支持单元格单击 ()
+        支持列头单击 ()
+        支持自绘序号栏背景 ()
+        支持自绘列头栏背景 ()
+        支持自绘单元格背景 ()
+        支持单元格选中绘制 = 真
+        支持自绘统计栏背景 = 真
+        配置.固定序号栏 = 真
+        @ GetSmartTable ().getConfig().setShowTableTitle (false);
+
+    }
+
+    变量 "//整列选择" <公开 类型 = 逻辑型 值 = 假 注释 = "设置/获取是否开启表格组件整列选择(点击列标题,选择整列)." 注释 = "功能不是太完善,等待完善." 注释 = "" @属性变量 = 真>
+    变量 整行选择 <公开 类型 = 逻辑型 值 = 假 注释 = "设置/获取是否开启表格组件整行选择(点击行标题,选择整行)." @属性变量 = 真>
+    变量 "// 属性代替事件"
+    变量 选中单元格背景色 <公开 类型 = 整数 值 = 0xFFFFB200 注释 = "设置/获取选中单元格背景色." @属性变量 = 真 @值细节类型 = 颜色 "">
+    变量 选中单元格文本色 <公开 类型 = 整数 值 = 0xFF009999 注释 = "设置/获取选中单元格文本颜色." @属性变量 = 真 @值细节类型 = 颜色 "">
+    变量 选中表头背景色 <公开 类型 = 整数 注释 = "设置/获取选中单元格所在列的表头背景颜色." @属性变量 = 真 @值细节类型 = 颜色 "">
+    变量 选中表头文本色 <公开 类型 = 整数 注释 = "设置/获取选中单元格所在列的表头文本颜色." @属性变量 = 真 @值细节类型 = 颜色 "">
+    变量 选中行序号背景色 <公开 类型 = 整数 值 = 0xFF818385 注释 = "设置/获取选中行序号栏背景色." 注释 = "请注意: 您必须开启属性\"整行选择\"本属性才可起效." @属性变量 = 真 @值细节类型 = 颜色>
+    变量 ""
+    变量 选中行背景色 <公开 类型 = 整数 值 = 0xFF818385 注释 = "设置/获取选中行背景颜色." 注释 = "请注意: 您必须开启属性\"整行选择\"本属性才可起效." @属性变量 = 真 @值细节类型 = 颜色 "">
+    变量 选中行文本色 <公开 类型 = 整数 值 = 0xFF009999 注释 = "设置/获取选中行文本颜色." 注释 = "请注意: 您必须开启属性\"整行选择\"本属性才可起效." @属性变量 = 真 @值细节类型 = 颜色 "">
+    变量 选中行序号文本色 <公开 类型 = 整数 值 = 0xFF818385 注释 = "设置/获取选中行序号栏文本颜色." 注释 = "请注意: 您必须开启属性\"整行选择\"本属性才可起效." @属性变量 = 真 @值细节类型 = 颜色 "">
+    变量 "//选中列背景色" <公开 类型 = 整数 值 = 0xFF818385 注释 = "暂时不理想,等待下个版本一起." @属性变量 = 真 @值细节类型 = 颜色>
+    变量 "//以下为私有变量,记录逻辑值"
+    变量 是否支持单元格选中绘制 <类型 = 逻辑型 值 = 假>
+    变量 是否启用统计行 <类型 = 逻辑型 值 = 假>
+
+    # 组件事件------
+
+    方法 单元格被单击 <公开 定义事件 类型 = 整数 注释 = "当表格单元格被单击时,将触发本事件.">
+    参数 当前列名 <类型 = 文本型 注释 = "当前所单击单元格文本数据.">
+    参数 当前列索引 <类型 = 整数 注释 = "当前所单击单元格列索引">
+    参数 当前行索引 <类型 = 整数 注释 = "当前所单击单元格行索引">
+
+    方法 单元格选中绘制 <公开 定义事件 类型 = 整数 注释 = "当选中单元格后,将立即触发本事件." 注释 = "请注意: 必须开启属性\"支持单元格选中绘制\"才会触发本事件." 折叠>
+    参数 当前画板 <类型 = 画板类 注释 = "当前画板对象,所有绘制都必须以此画板来进行.">
+    参数 所绘制矩形 <类型 = 矩形类 注释 = "当前单元格矩形">
+    参数 所显示矩形 <类型 = 矩形类 注释 = "当前单元格显示矩形">
+    参数 当前表配置 <类型 = 高级表格配置类 注释 = "当前表格配置.可通过本参数属性\"画笔\"取得画笔对象.">
+
+    方法 列头被单击 <公开 定义事件 类型 = 整数 注释 = "当列头被单击时,将触发本事件.">
+    参数 当前列名 <类型 = 文本型 注释 = "当前所点击列头名.">
+    参数 当前列索引 <类型 = 整数 注释 = "当前所点击列头信息对象.">
+
+    方法 绘制统计栏背景 <公开 定义事件 类型 = 整数 注释 = "当统计栏需要绘制背景时,将会立即触发本事件,用户可通过本事件所提供的画板进行内容绘制.">
+    参数 当前画板 <类型 = 画板类 注释 = "当前画板对象,所有绘制都必须以此画板来进行.">
+    参数 当前绘制区域 <类型 = 矩形类 注释 = "当前统计栏绘制区域.">
+    参数 当前画笔对象 <类型 = 画笔类 注释 = "当前画笔对象.">
+
+    # 属性读写------
+
+    方法 显示统计行 <公开 属性读 类型 = 逻辑型 注释 = "  取得表格组件是否启用最底部的统计行." 注释 = "  统计行在表格最底部,并且不会随表格纵向滑动而改变位置,该行最主要功能,就是"
+            注释 = "统计列数,统计当前列所有行数据." 注释 = "" 注释 = "  请注意:如果要设置列开启统计功能,请在执行完毕\"添加列\"之后,开启属性\"启用" 注释 = "统计航\",您可仿照如下两种方式:" 注释 = "    1."
+            注释 = "      高级表格1.添加列 ().启用统计行 = 真" 注释 = "    2." 注释 = "      变量名称 列对象  变量类型 高级表格数据列类" 注释 = "      列对象 = 高级表格1.添加列 ()"
+            注释 = "      列对象.启用统计行 = 真" 注释 = "      列对象.xxx()" 注释 = "  相比之下,第二种方式更加合理,但是如果您只需要为列开启统计行,那么很明显" 注释 = "第一种方式最简洁."
+            @禁止流程检查 = 真>
+    {
+        @ if (GetSmartTable ().getTableData () == null) return false;
+        @ return GetSmartTable ().getTableData ().isShowCount ();
+    }
+
+    方法 显示统计行 <公开 属性写 注释 = "设置表格组件是否启用最底部的统计行." 折叠>
+    参数 是否显示统计行 <类型 = 逻辑型 注释 = "是否启用统计行" @常量参数 = 真>
+    {
+        本对象.是否启用统计行 = 是否显示统计行
+        @ if (GetSmartTable ().getTableData () == null) return;
+        @ @m<RUN_UI_ACTION> ( mtableData.setShowCount (@<是否显示统计行>))
+    }
+
+    方法 支持单元格选中绘制 <公开 属性写 注释 = "设置表格组件是否支持用户自行绘制选中单元格." 注释 = "请注意: 只有开启本属性,才会在选中单元格是触发事件\"单元格选中绘制\"." 折叠>
+    参数 是否支持选中绘制 <类型 = 逻辑型 注释 = "是否支持选中绘制">
+    {
+        是否支持单元格选中绘制 = 是否支持选中绘制
+        如果 (是否支持选中绘制)
+        {
+            @ @m<RUN_UI_ACTION> ( 
+            @ GetSmartTable ().setSelectFormat (new com.bin.david.form.data.format.selected.ISelectFormat() {
+            @    public void draw(@dt<画板类> canvas, @dt<矩形类> rect, @dt<矩形类> showRect, @dt<高级表格配置类> config) {
+            @        @<单元格选中绘制> (canvas, rect, showRect, config);
+            @    }
+            @ })
+            @ )
+        }
+        否则
+        {
+            @ @m<RUN_UI_ACTION> (GetSmartTable ().setSelectFormat (null))
+        }
+    }
+
+    # // 内部方法 ↓↓↓------
+
+    方法 支持单元格单击 <注释 = "设置是否支持单元格单击." 注释 = "请注意:本属性必须在添加完毕数据之后才可执行." 折叠>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @ GetSmartTable ().getTableData ().setOnItemClickListener (new com.bin.david.form.data.table.TableData.OnItemClickListener() {
+        @    @Override
+        @    public void onClick(final com.bin.david.form.data.column.Column column, final String value, final Object o, final int col, final int row) {
+        @        selectRowId = col;
+        @        selectItemId = row;
+        @        ((android.app.Activity)context).runOnUiThread (new Runnable () {
+        @            @Override public void run () {
+        @                try { //
+        @                    @<单元格被单击> (value, col, row);
+        @                } catch (Exception e) {  }
+        @             } } );
+        @    }
+        @ })
+        @ )
+    }
+
+    方法 支持列头单击 <注释 = "设置表格是否支持列头单击事件." 注释 = "请注意:本属性必须在添加完毕数据之后才可执行." 折叠>
+    {
+        @ @m<RUN_UI_ACTION> ( 
+        @ GetSmartTable ().setOnColumnClickListener (new com.bin.david.form.listener.OnColumnClickListener () {
+        @    public void onClick(com.bin.david.form.data.column.ColumnInfo info) {
+        @        @<列头被单击> (info.value, info.column.getId ());
+        @    }
+        @ })
+        @ )
+    }
+
+    方法 支持自绘序号栏背景 <注释 = "设置是否开启自定义列头栏背景色." 注释 = "本属性开启后,将会在绘制列头栏背景色和文本色时触发事件\"取序号栏背景色\"和\"取序号栏文本色\"" 折叠>
+    {
+        @ @m<RUN_UI_ACTION> ( 
+        @ GetSmartTable ().getConfig ().setYSequenceCellBgFormat (new com.bin.david.form.data.format.bg.BaseCellBackgroundFormat<Integer> () {
+        @    @Override
+        @    public int getBackGroundColor(Integer integer) {
+        @        if (@<整行选择> && integer - 2 == selectItemId)
+        @            return @<选中行序号背景色>;
+        @        return 0;
+        @    }
+        @    @Override
+        @    public int getTextColor (Integer integer) {
+        @        if (@<整行选择> && integer - 2 == selectItemId)
+        @            return @<选中行序号文本色>;
+        @        return 0xFF000000;
+        @    }
+        @ });
+        @ )
+    }
+
+    方法 支持自绘列头栏背景 <注释 = "设置是否开启自定义列头栏背景色." 注释 = "本属性开启后,将会在绘制列头栏背景色和文本色时触发事件\"取序号栏背景色\"和\"取序号栏文本色\"" 折叠>
+    {
+        @ @m<RUN_UI_ACTION> ( 
+        @ GetSmartTable ().getConfig ().setCountTitleBarBgFormat (new com.bin.david.form.data.format.bg.BaseCellBackgroundFormat<Integer> () {
+        @    @Override
+        @    public int getBackGroundColor(Integer integer) {
+        @        if (integer  == selectRowId)
+        @            return @<选中表头背景色>;
+        @        return 0;
+        @    }
+        @    @Override
+        @    public int getTextColor (Integer integer) {
+        @        if (integer  == selectRowId)
+        @            return @<选中表头文本色>;
+        @        return GetSmartTable ().getConfig ().getPaint ().getColor ();
+        @    }
+        @ });
+        @ )
+    }
+
+    方法 支持自绘单元格背景 <注释 = "设置是否开启自定义单元格背景色." 注释 = "本属性开启后,将会在绘制单元格背景色和文本色时触发事件\"取单元格背景色\"和\"取单元格文本色\"" 折叠>
+    {
+        @ @m<RUN_UI_ACTION> ( 
+        @ GetSmartTable ().getConfig ().setContentCellBackgroundFormat (new com.bin.david.form.data.format.bg.BaseCellBackgroundFormat<com.bin.david.form.data.CellInfo> () {
+        @    @Override
+        @    public int getBackGroundColor(com.bin.david.form.data.CellInfo cellInfo) {
+        @        GetSmartTable ().invalidate ();
+        @        if (cellInfo.row  == selectItemId && cellInfo.col == selectRowId) {
+        @            return @<选中单元格背景色>;
+        @        } else if (cellInfo.row  == selectItemId) {
+        @            if (@<整行选择>)
+        @                return @<选中行背景色>;
+        @        }
+        @        if (CellColorInfos != null && CellColorInfos.size () != 0) {
+        @            for (int i=0; i<CellColorInfos.size (); i++) {
+        @                if (cellInfo.row  == CellColorInfos.get (i).row && cellInfo.col == CellColorInfos.get (i).column) {
+        @                    return CellColorInfos.get (i).backColor;
+        @                }
+        @            }
+        @        }
+        @        if (CellLineInfos != null && CellLineInfos.size () != 0) {
+        @            for (int i=0; i<CellLineInfos.size (); i++) {
+        @                if (cellInfo.row  == CellLineInfos.get (i).row) {
+        @                    return CellLineInfos.get (i).backColor;
+        @                }
+        @            }
+        @        }
+        @        return 0;
+        @    }
+        // 文本颜色.
+        @    @Override
+        @    public int getTextColor (com.bin.david.form.data.CellInfo cellInfo) {
+        @        GetSmartTable ().invalidate ();
+        @        if (cellInfo.row  == selectItemId && cellInfo.col == selectRowId) {
+        @            return @<选中单元格文本色>;
+        @        } else if (cellInfo.row  == selectItemId) {
+        @            if (@<整行选择>)
+        @                return @<选中行文本色>;
+        @        }
+        @        if (CellColorInfos != null && CellColorInfos.size () != 0) {
+        @            for (int i=0; i<CellColorInfos.size (); i++) {
+        @                if (cellInfo.row  == CellColorInfos.get (i).row && cellInfo.col == CellColorInfos.get (i).column) {
+        @                    return CellColorInfos.get (i).textColor;
+        @                }
+        @            }
+        @        }
+        @        if (CellLineInfos != null && CellLineInfos.size () != 0) {
+        @            for (int i=0; i<CellLineInfos.size (); i++) {
+        @                if (cellInfo.row  == CellLineInfos.get (i).row) {
+        @                    return CellLineInfos.get (i).textColor;
+        @                }
+        @            }
+        @        }
+        @        return 0;
+        @    }
+        @ });
+        @ )
+    }
+
+    # // 内部方法 ↑↑↑------
+
+    方法 支持自绘统计栏背景 <公开 属性写 注释 = "设置是否启用自绘统计栏." 注释 = "本属性开启后,如果正在显示统计栏,则会在需要绘制统计栏背景的时候触发事件\"绘制统计栏背景\"" 折叠>
+    参数 是否开启序号栏自绘 <类型 = 逻辑型 注释 = "是否开启序号栏自绘">
+    {
+        如果 (是否开启序号栏自绘)
+        {
+            @ @m<RUN_UI_ACTION> ( GetSmartTable ().getConfig ().setCountBackground (new NativeBaseBackgroundFormat ()))
+        }
+        否则
+        {
+            @ @m<RUN_UI_ACTION> ( GetSmartTable ().getConfig ().setCountBackground (null))
+        }
+    }
+
+    方法 可否缩放 <公开 属性读 类型 = 逻辑型 注释 = "取得表格组件内容是否可以缩放." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSmartTable ().getZoom ()
+    }
+
+    方法 可否缩放 <公开 属性写 注释 = "设置表格组件内容是否可以缩放." 折叠>
+    参数 是否支持表格缩放 <类型 = 逻辑型 注释 = "是否支持缩放" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartTable ().setZoom (@<是否支持表格缩放>))
+    }
+
+    方法 配置 <公开 属性读 类型 = 高级表格配置类 注释 = "取得当前表格组件的配置对象." 注释 = "本属性返回值必定不为空对象,您可通过本属性返回值来直接设置表格配置." 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetSmartTable ().getConfig ();
+    }
+
+    # 普通方法------
+
+    方法 取选中列索引 <公开 类型 = 整数 注释 = "  取得当前选中的列索引." 注释 = "  如果您未开启属性\"整列选择\",则本方法必定返回-1.否则将返回当前用户" 注释 = "所选中列索引." @禁止流程检查 = 真>
+    {
+        @ return selectRowId;
+    }
+
+    方法 取选中行索引 <公开 类型 = 整数 注释 = "  取得当前选中的行索引." 注释 = "  如果您未开启属性\"整行选择\",则本方法必定返回-1.否则将返回当前用户" 注释 = "所选中列索引." @禁止流程检查 = 真>
+    {
+        @ return selectItemId;
+    }
+
+    方法 添加列 <公开 类型 = 高级表格数据列类 注释 = "  为表格添加列" 注释 = "  请注意: 本方法添加列,最大可添加40列,如果您需要添加超过40列,请前往" 注释 = "类\"表格信息类\",按照该类说明添加变量."
+            @禁止流程检查 = 真>
+    参数 所欲设置列标题 <类型 = 文本型 注释 = "所欲设置当前列列名.">
+    参数 所欲设置格式化器 <类型 = 高级表格格式化基础类 注释 = "设置当前列中所有单元格格式化器." @默认值 = 空对象>
+    {
+        @ if (mCurrentTabData == null)
+        {
+            @ mCurrentTabData = new java.util.ArrayList<com.bin.david.form.data.column.Column> ();
+        }
+        @ if (@dt<表格信息类>.getMaxColumn ()  <  mCurrentTabData.size () + 1) //超过数量.
+        {
+            返回 (空对象)
+        }
+        @ @dt<高级表格数据列类> result = new com.bin.david.form.data.column.Column<String> (@<所欲设置列标题>, "field" + (mCurrentTabData.size () + 1), null, @<所欲设置格式化器> == null ? null :  @<所欲设置格式化器>.drawFormat);
+        @ result.setId (mCurrentTabData.size ());
+        @ mCurrentTabData.add (result);
+        支持单元格单击 ()
+        支持单元格选中绘制 = 真
+        支持自绘单元格背景 ()
+        @ return result;
+    }
+
+    方法 清空列 <公开 类型 = 逻辑型 注释 = "清空指定列所有数据." 注释 = "请注意: 如果所指定参数\"所欲删除列索引\"大于总列数,或小于0,本方法则执行失败." @禁止流程检查 = 真>
+    参数 所欲删除列索引 <类型 = 整数 注释 = "所欲清空数据的列索引.">
+    {
+        常量 删除列代码_暂时隐藏 <类型 = 文本型
+                值 = "\"// @ mCurrentTabData.remove (@<所欲删除列索引>);// 移除列之后,开始重新为列设置ID.\n// @ for (int i=0; i<mCurrentTabData.size(); i++) {\n// @    mCurrentTabData.get(i).setId (i);\n// @    mCurrentTabData.get(i).setFieldName (\"field\" + (i+1)); //重新定义所需反射字段名.\n// @ }\""
+                编辑时信息 = "0, 8EAA1, 0, 0">
+        @ if (mCurrentTabData == null || @<所欲删除列索引> > mCurrentTabData.size () || @<所欲删除列索引> < 0)
+        {
+            @ return false;
+        }
+        @ for (int i=0; i<GetSmartTable ().getTableData ().getLineSize (); i++) {
+        @   try {
+        @     @dt<表格信息类> info = (@dt<表格信息类>)mCurrentColumn.get (i);
+        @     Class clazz  = info.getClass ();
+        @     java.lang.reflect.Field f = clazz.getField ("field" + (@<所欲删除列索引> + 1));
+        @     f.set (info, "");
+        @   } catch (@dt<基本异常类> e) {}
+        @ }
+        @ @m<RUN_E> (GetSmartTable ().notifyDataChanged ())
+        返回 (真)
+    }
+
+    方法 添加行 <公开 注释 = "添加行数据到表格中." 注释 = "请注意:" 注释 = "  1.如果您在循环内使用本方法,请在循环结束后,使用方法\"更新数据\"将" 注释 = "新数据绘制到表格框中."
+            注释 = "  2.本方法参数可接受多个文本参数,即,您添加了多少列,那么本方法" 注释 = "就应该有多少个参数,如果参数超出了列数,表格内部将自动把多出来的"
+            注释 = "数据忽略掉,如果参数个数少于列数,则没有分配文本的列会以空白显示." @嵌入式方法 = "">
+    参数 所欲设置文本 <类型 = 文本型 注释 = "所欲设置行数据,支持输入多个文本参数,最好与列数保持一致." @可扩展 = "">
+    {
+        @ @sn<this>.addRow (@<所欲设置文本>)
+    }
+
+    方法 删除范围行 <公开 类型 = 逻辑型 注释 = "删除从指定位置开始到指定结束位置的所有行数据." @嵌入式方法 = "">
+    参数 所欲指定开始删除行索引 <类型 = 整数 注释 = "  开始删除位置,本参数必须小于总行数.且必须小于" 注释 = "\"所欲指定结束删除行索引\".">
+    参数 所欲指定结束删除行索引 <类型 = 整数 注释 = "  结束删除的位置,本参数必须小于总行数,且必须大" 注释 = "于\"所欲指定开始删除行索引\".">
+    {
+        @ @sn<this>.removeItem (@<所欲指定开始删除行索引>, @<所欲指定结束删除行索引>, true)
+    }
+
+    方法 删除行 <公开 类型 = 逻辑型 注释 = "删除表格中指定行." 注释 = "请注意:使用本方法删除行数据之后,自动更新表格数据,请千万不要自行刷新或更新."
+            注释 = "本方法执行成功,返回真,失败返回假,如果本方法执行失败,请您参考以下可能的原因:" 注释 = "  1.所输入多个行索引,但是有重复的索引." 注释 = "  2.所指定行索引小于0,或最大行索引超过了当前表格总行数 - 2."
+            注释 = "  3.还未为表格组件设置行数据(添加行)." @嵌入式方法 = "">
+    参数 所欲指定行索引 <类型 = 整数 注释 = "所欲删除行索引,可输入多个索引." @可扩展 = "">
+    {
+        @ @sn<this>.removeItem (@<所欲指定行索引>)
+    }
+
+    方法 刷新绘制 <公开 注释 = "当数据发生改变后,请通过本方法刷新绘制.">
+    {
+        @ @m<RUN_UI_ACTION> (GetSmartTable ().invalidate ())
+    }
+
+    方法 更新数据 <公开 注释 = "当数据发生改变后,请通过本方法更新数据." 注释 = "请注意: 千万不要在本组件的任何事件下执行本方法.">
+    {
+        @ @m<RUN_UI_ACTION> (GetSmartTable ().notifyDataChanged ())
+    }
+
+    方法 合并单元格 <公开 注释 = "  合并指定位置的单元格." 注释 = "  请注意: 如果所欲合并的单元格已合并,或当前表格正处于缩放状态,都将会造成合并失败,单元格"
+            注释 = "合并完毕后,请使用方法\"更新数据\"与\"刷新绘制\"进行数据的更新与绘制.">
+    参数 所欲合并首行 <类型 = 整数 注释 = "所欲合并单元格起始行" @常量参数 = 真>
+    参数 所欲合并尾行 <类型 = 整数 注释 = "所欲合并单元格终止行" @常量参数 = 真>
+    参数 所欲合并首列 <类型 = 整数 注释 = "所欲合并单元格起始列" @常量参数 = 真>
+    参数 所欲合并尾列 <类型 = 整数 注释 = "所欲合并单元格终止列" @常量参数 = 真>
+    {
+        // 缩放状态下,不可合并/拆分.会造成视图错乱.
+        @ if (GetSmartTable ().getConfig().getZoom() != 1f)
+        @    return;
+        @ @m<RUN_UI_ACTION> ( 
+        @ java.util.List<com.bin.david.form.data.CellRange> crl = GetSmartTable ().getTableData ().getUserCellRange ();
+        @ boolean isExis = false;
+        @ if (crl == null)
+        @    crl = new java.util.ArrayList <com.bin.david.form.data.CellRange> ();
+        @ for (com.bin.david.form.data.CellRange c : crl) {
+        @    if (java.util.Arrays.equals (c.getCellRange (), new int[] {@<所欲合并首行>, @<所欲合并尾行>, @<所欲合并首列>, @<所欲合并尾列>})) {
+        @        isExis = true;
+        @        break;
+        @    }
+        @ }
+        @ if (isExis)
+        @    return;
+        @ com.bin.david.form.data.CellRange cr = new com.bin.david.form.data.CellRange (@<所欲合并首行>,@<所欲合并尾行>,@<所欲合并首列>,@<所欲合并尾列>);
+        @ crl.add (cr);
+        @ GetSmartTable ().getTableData ().setUserCellRange(crl);
+        @ GetSmartTable ().invalidate ()
+        @ )
+    }
+
+    方法 拆分单元格 <公开 注释 = "  拆分指定单元格." 注释 = "  请注意: 如果所欲拆分的单元格经过多次合并,则您需要多次拆分,如果当前表格"
+            注释 = "整处于缩放状态,则会造成单元格拆分失败,单元格拆分完毕后,请使用方法\"更新数" 注释 = "据\"与\"刷新绘制\"进行数据的更新与绘制.">
+    参数 所欲拆分单元格索引 <类型 = 整数 注释 = "设置所欲拆分单元格,如果所指定单元格并未合并过,本方法将不执行." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( 
+        @ if (GetSmartTable ().getConfig().getZoom() != 1f)
+        @    return;
+        @ java.util.List<com.bin.david.form.data.CellRange> crl = GetSmartTable ().getTableData ().getUserCellRange ();
+        @ if (crl != null || crl.size () != 0 && @<所欲拆分单元格索引> < crl.size ()) 
+        @     crl.remove (@<所欲拆分单元格索引>);
+        @ GetSmartTable ().getTableData ().clearCellRangeAddresses();
+        @ )
+    }
+
+    方法 取单元格文本 <公开 类型 = 文本型 注释 = "  取指定单元格文本内容." 注释 = "  请注意: 如果所指定行列索引超出了表格行列总数,或所指定单元" 注释 = "格无文本内容,则本方法返回空文本." @禁止流程检查 = 真>
+    参数 所欲指定行 <类型 = 整数 注释 = "所取文本的单元格行索引">
+    参数 所欲指定列 <类型 = 整数 注释 = "所取文本的单元格列索引">
+    {
+        如果 (所欲指定行 < 0 || 所欲指定行 > 取行数 () || 所欲指定列 < 0 || 所欲指定列 > 取列数 ())
+        {
+            返回 ("")
+        }
+        @ return (String)((@dt<高级表格数据列列表类>)GetSmartTable ().getTableData().getColumns()).get(@<所欲指定列>).getDatas ().get(@<所欲指定行>);
+    }
+
+    方法 置单元格文本 <公开 类型 = 逻辑型 注释 = "设置指定单元格文本内容." 注释 = "请注意: 如果所指定行列索引超出了表格行列总数,本方法将返回假." @禁止流程检查 = 真>
+    参数 所欲指定行 <类型 = 整数 注释 = "所取文本的单元格行索引" @常量参数 = 真>
+    参数 所欲指定列 <类型 = 整数 注释 = "所取文本的单元格列索引" @常量参数 = 真>
+    参数 所欲设置文本内容 <类型 = 文本型 注释 = "所欲修改的文本内容." @常量参数 = 真>
+    {
+        如果 (所欲指定行 < 0 || 所欲指定行 > 取行数 () || 所欲指定列 < 0 || 所欲指定列 > 取列数 ())
+        {
+            返回 (假)
+        }
+        @ @m<RUN_UI_ACTION> (
+        @     @dt<表格信息类> info = (@dt<表格信息类>)mCurrentColumn.get (@<所欲指定行>);
+        @     Class clazz  = info.getClass ();
+        @     java.lang.reflect.Field f = clazz.getField ("field" + (@<所欲指定列> + 1));
+        @     f.set (info, @<所欲设置文本内容>);
+        @     GetSmartTable ().notifyDataChanged ()
+        @ )
+        @ return true;
+    }
+
+    方法 取列数 <公开 类型 = 整数 注释 = "取得当前表格中列数." @禁止流程检查 = 真>
+    {
+        @ return mCurrentTabData == null ? 0 : mCurrentTabData.size ();
+    }
+
+    方法 取行数 <公开 类型 = 整数 注释 = "取得当前表格中行数." @禁止流程检查 = 真>
+    {
+        @ return mCurrentColumn == null ? 0 : mCurrentColumn.size ();
+    }
+
+    方法 取数据表 <公开 类型 = 高级表格数据列列表类 注释 = "取得表格列列表对象,本对象内包含了所有列." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSmartTable ().getTableData ().getColumns ()
+    }
+
+    方法 清空 <公开 注释 = "  删除表格中所有列和行数据." 注释 = "  请注意: 清空数据之后,如果需要继续添加数据,您需要重新添加行和添加列,并且使用置入数据," 注释 = "将行和列数据设置到表格中.">
+    参数 是否清空列 <类型 = 逻辑型 注释 = "设置是否将行数据与列一起清空,默认为假,只清空行数据." @默认值 = 假>
+    {
+        @ clearAllData (@<是否清空列>);
+    }
+
+    # 滚动方法------
+
+    方法 滚动至顶部 <公开 注释 = "快速滚动表格框内容至顶部." 注释 = "本方法执行后,您应该立即使用\"刷新绘制\"方法来刷新内容." "">
+    参数 滚动速度 <类型 = 整数 注释 = "所欲设置滚动速度." @默认值 = 200 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSmartTable ().getMatrixHelper ().flingTop (@<滚动速度>))
+    }
+
+    方法 滚动至底部 <公开 注释 = "快速滚动表格框内容至底部." 注释 = "本方法执行后,您应该立即使用\"刷新绘制\"方法来刷新内容.">
+    参数 滚动速度 <类型 = 整数 注释 = "所欲设置滚动速度." @默认值 = 200 @常量参数 = 真 "">
+    {
+        @ @m<RUN_UI_ACTION> (GetSmartTable ().getMatrixHelper ().flingBottom (@<滚动速度>))
+    }
+
+    方法 滚动至左侧 <公开 注释 = "快速滚动表格框内容至最左侧." 注释 = "本方法执行后,您应该立即使用\"刷新绘制\"方法来刷新内容.">
+    参数 滚动速度 <类型 = 整数 注释 = "所欲设置滚动速度." @默认值 = 200 @常量参数 = 真 "">
+    {
+        @ @m<RUN_UI_ACTION> (GetSmartTable ().getMatrixHelper ().flingLeft (@<滚动速度>))
+    }
+
+    方法 滚动至右侧 <公开 注释 = "快速滚动表格框内容至最右侧." 注释 = "本方法执行后,您应该立即使用\"刷新绘制\"方法来刷新内容.">
+    参数 滚动速度 <类型 = 整数 注释 = "所欲设置滚动速度." @默认值 = 200 @常量参数 = 真 "">
+    {
+        @ @m<RUN_UI_ACTION> (GetSmartTable ().getMatrixHelper ().flingRight (@<滚动速度>))
+    }
+
+    方法 置单元格颜色 <公开 注释 = "设置指定单元格背景色与文本色." 注释 = "请注意: 如果你已为单元格所在行设置了背景色,那么此方法将不会更改所指定的单元格背景色与文本色.">
+    参数 所欲指定单元格行位置 <类型 = 整数 注释 = "所指定单元格水平位置.">
+    参数 所欲指定单元格列位置 <类型 = 整数 注释 = "所指定单元格垂直位置.">
+    参数 所欲设置背景颜色 <类型 = 整数 注释 = "所指定背景颜色.">
+    参数 所欲设置文本颜色 <类型 = 整数 注释 = "所指定文本颜色.">
+    {
+        @ boolean existe = false;
+        @ if (CellColorInfos == null)
+        @     CellColorInfos = new java.util.ArrayList<CellColor> ();
+        @ int i;
+        @ for (i = 0; i<CellColorInfos.size (); i++) {
+        @     if (CellColorInfos.get(i).row == @<所欲指定单元格行位置> && CellColorInfos.get(i).column == @<所欲指定单元格列位置>) {
+        @         existe = true;
+        @         break;
+        @     }
+        @ }
+        @ if (existe == true) {
+        @     CellColor cell = CellColorInfos.get (i);
+        @     cell.textColor = @<所欲设置文本颜色>;
+        @     cell.backColor = @<所欲设置背景颜色>;
+        @     CellColorInfos.set(i, cell);
+        @ } else {
+        @     CellColor cell = new CellColor ();
+        @     cell.row = @<所欲指定单元格行位置> ;
+        @     cell.column = @<所欲指定单元格列位置>;
+        @     cell.textColor = @<所欲设置文本颜色>;
+        @     cell.backColor = @<所欲设置背景颜色>;
+        @     CellColorInfos.add (cell);
+        @ }
+    }
+
+    方法 置单元行颜色 <公开 注释 = "为指定行设置背景色和文本色." 注释 = "请注意: 此方法所设置背景色后,将会覆盖\"置单元格颜色\"所设置的颜色.">
+    参数 所欲指定单元格行位置 <类型 = 整数 注释 = "所指定行索引">
+    参数 所欲设置背景颜色 <类型 = 整数 注释 = "所欲设置背景颜色.">
+    参数 所欲设置文本颜色 <类型 = 整数 注释 = "所欲设置文本颜色">
+    {
+        @ boolean existe = false;
+        @ if (CellLineInfos == null)
+        @     CellLineInfos = new java.util.ArrayList<CellColor> ();
+        @ int i;
+        @ for (i = 0; i<CellLineInfos.size (); i++) {
+        @     if (CellLineInfos.get(i).row == @<所欲指定单元格行位置>) {
+        @         existe = true;
+        @         break;
+        @     }
+        @ }
+        @ if (existe == true) {
+        @     CellColor cell = CellLineInfos.get (i);
+        @     cell.textColor = @<所欲设置文本颜色>;
+        @     cell.backColor = @<所欲设置背景颜色>;
+        @     CellLineInfos.set(i, cell);
+        @ } else {
+        @     CellColor cell = new CellColor ();
+        @     cell.row = @<所欲指定单元格行位置> ;
+        @     cell.textColor = @<所欲设置文本颜色>;
+        @     cell.backColor = @<所欲设置背景颜色>;
+        @     CellLineInfos.add (cell);
+        @ }
+    }
+
+    # 本地代码------
+    # @begin
+    #     // 记录单元格位置
+    #     class CellColor {
+    #         public int row;
+    #         public int column;        
+    #         public int textColor;
+    #         public int backColor;
+    #     }
+    #     private int selectRowId = -1;
+    #     private int selectItemId = -1;
+    #     private android.content.Context context;
+    #     public @dt<高级表格数据列列表类> mCurrentTabData = null;
+    #     public @dt<表格信息列表类> mCurrentColumn = null;
+    #
+    #     public com.bin.david.form.data.table.TableData<@dt<表格信息类>> mtableData;
+    #     
+    #     private java.util.List<CellColor> CellColorInfos; // 记录单元格文本色,背景色
+    #     private java.util.List<CellColor> CellLineInfos;   // 记录单元行文本色,背景色
+    #     private java.util.List<CellColor> CellColumnInfos;   // 记录列文本色,背景色.
+    #
+    #     protected void OnInitView (android.content.Context context, Object objInitData) {
+    #         super.OnInitView (context, objInitData);
+    #          mCurrentColumn = new java.util.ArrayList<@dt<表格信息类>> ();
+    #          mCurrentTabData = new java.util.ArrayList<com.bin.david.form.data.column.Column> ();
+    #          mtableData = new com.bin.david.form.data.table.TableData<@dt<表格信息类>> ("", mCurrentColumn, mCurrentTabData);
+    #          GetSmartTable ().setTableData (mtableData);
+    #          GetSmartTable ().setData (mCurrentColumn);
+    #          CellColorInfos = new java.util.ArrayList<CellColor> ();
+    #          CellLineInfos  = new java.util.ArrayList<CellColor> ();
+    #     }
+    #     public void addRow (final String...rowText) {
+    #         if (mCurrentColumn == null)
+    #             mCurrentColumn = new java.util.ArrayList<@dt<表格信息类>> ();
+    #         mCurrentColumn.add (@dt<表格信息类>.create (rowText));
+    #         mtableData.setT (mCurrentColumn);
+    #     }
+    #
+    #     public void clearAllData (boolean columnclear) {
+    #          if (columnclear) {
+    #              mCurrentTabData.clear ();
+    #              mtableData.setColumns (mCurrentTabData);
+    #          }
+    #          mtableData.setUserCellRange (new java.util.ArrayList<com.bin.david.form.data.CellRange> ());
+    #          mCurrentColumn.clear ();
+    #          CellColorInfos.clear ();
+    #          CellLineInfos.clear ();
+    #          mtableData.setT (mCurrentColumn);
+    #          selectRowId = -1;
+    #          selectItemId = -1;
+    #     }
+    #
+    #     // 删除从指定开始位置到结束位置的所有成员.
+    #     public boolean removeItem (int startPos, int endPos, boolean isLast) { // isLast 是否为范围删除.
+    #         if (startPos >= endPos || startPos < 0) 
+    #             return false;
+    #         if (startPos >= mCurrentColumn.size () || endPos >= mCurrentColumn.size ())// 越界
+    #             return false;
+    #         for (int i=endPos; i>startPos; i--) {
+    #             mCurrentColumn.remove (i);
+    #             for (int i2=0; i2<CellLineInfos.size (); i2++)
+    #                 if (CellLineInfos.get(i2).row == i)
+    #                     CellLineInfos.remove (i2);
+    #             for (int i2=0; i2<CellColorInfos.size (); i2++)
+    #                 if (CellColorInfos.get(i2).row == i)
+    #                     CellColorInfos.remove (i2);
+    #         }
+    #         for (int i2=0; i2<CellLineInfos.size (); i2++)
+    #             if (CellLineInfos.get(i2).row == startPos)
+    #                 CellLineInfos.remove (i2);
+    #         for (int i2=0; i2<CellColorInfos.size (); i2++)
+    #             if (CellColorInfos.get(i2).row == startPos)
+    #                 CellColorInfos.remove (i2);
+    #         mCurrentColumn.remove (startPos);
+    #         mtableData.setT (mCurrentColumn);
+    #         return true;
+    #     }
+    #     // 删除多个不相连成员.
+    #     public boolean removeItem (int...ids) {
+    #         boolean check = true;
+    #         boolean showBottomBar = GetSmartTable ().getTableData ().isShowCount (); // 是否显示底部统计栏.如果显示,则删除表项的时候,先解除显示.
+    #         int     flag = showBottomBar ? 1 : 2;
+    #         if (mCurrentColumn == null) 
+    #             return false; // 还未添加列.
+    #         // 先将int[]转为Integer, 接着开始数组去重, 然后反向排序.
+    #         Integer[] integers = new Integer [ids.length];
+    #         for (int i=0; i<ids.length; i++)
+    #             integers [i] = ids [i];
+    #         // 开始去重
+    #         java.util.Set<Integer> set = new java.util.HashSet<Integer>();
+    #         for(int i=0;i<integers.length;i++)
+    #             set.add(integers[i]);
+    #         integers = (Integer[]) set.toArray(new Integer[set.size()]);
+    #         java.util.Arrays.sort (integers, java.util.Collections.reverseOrder ()); // 倒序.
+    #
+    #         for (Integer id : integers) {
+    #             if (id >= mCurrentColumn.size () || id < 0) // 越界?
+    #                 check = false;
+    #         }
+    #         if (check == false)
+    #             return false;
+    #         // 先解除统计行.
+    #         if (showBottomBar)
+    #             GetSmartTable ().getTableData ().setShowCount (false);
+    #
+    #         for (int i=0; i<integers.length; i++) {
+    #             mCurrentColumn.remove ((int)integers[i]);
+    #             for (int i2=0; i2<CellLineInfos.size (); i2++)
+    #                 if (CellLineInfos.get(i2).row == i)
+    #                     CellLineInfos.remove (i2);
+    #             for (int i2=0; i2<CellColorInfos.size (); i2++)
+    #                 if (CellColorInfos.get(i2).row == i)
+    #                     CellColorInfos.remove (i2);
+    #         }
+    #         mtableData.setT (mCurrentColumn);
+    #         mtableData.setColumns (mCurrentTabData);
+    #         GetSmartTable ().setTableData (mtableData);
+    #
+    #         if (flag == 1)
+    #             GetSmartTable ().getTableData ().setShowCount (true);          
+    #         return true;
+    #     }
+    #     // 添加数据
+    #     public static java.util.List<@dt<表格信息类>> getTabInfoList (@dt<表格信息类> tabInfo) {
+    #         java.util.List<@dt<表格信息类>> info = new java.util.ArrayList<@dt<表格信息类>> ();
+    #         info.add (tabInfo);
+    #         return info;
+    #     }
+    #     class NativeBaseBackgroundFormat extends com.bin.david.form.data.format.bg.BaseBackgroundFormat {
+    #         public NativeBaseBackgroundFormat () {
+    #             super (0xFFFFFFFF);
+    #         }
+    #
+    #         public void drawBackground (@dt<画板类> canvas, @dt<矩形类> rect, @dt<画笔类> paint) {
+    #             @<绘制统计栏背景> (canvas, rect, paint);
+    #         }
+    #     }
+    # @end
+}
+
+类 高级表格数据列类 <公开 注释 = "高级表格数据列类,本类不可被用户创建,只可通过\"高级表格.取数据表().取成员()\"所获得." @文档 = "category = \"辅助类\""
+        @别名 = "com.bin.david.form.data.column.Column" @禁止创建对象 = 真>
+{
+    方法 启用统计行 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取是否为当前列启用统计行." @嵌入式方法 = "">
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    {
+        @ @<当前所操作对象>.isAutoCount ()
+    }
+
+    方法 启用统计行 <公开 静态 属性写 注释 = "设置是否为当前列启用统计行">
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    参数 是否启用统计行 <类型 = 逻辑型 注释 = "是否启用统计行">
+    {
+        @ @<当前所操作对象>.setAutoCount (@<是否启用统计行>);
+    }
+
+    方法 文本对齐 <公开 静态 属性读 类型 = 文本绘制水平对齐方式 注释 = "获取当前列文本对齐方式" @禁止流程检查 = 真>
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    {
+        @ if (android.graphics.Paint.Align.LEFT == @<当前所操作对象>.getTextAlign ())
+        @    return @<文本绘制水平对齐方式.居左>;
+        @ else if (android.graphics.Paint.Align.CENTER == @<当前所操作对象>.getTextAlign ())
+        @    return @<文本绘制水平对齐方式.居中>;
+        @ else if (android.graphics.Paint.Align.RIGHT == @<当前所操作对象>.getTextAlign ())
+        @    return @<文本绘制水平对齐方式.居右>;
+        @ return @<文本绘制水平对齐方式.居左>;
+    }
+
+    方法 文本对齐 <公开 静态 属性写 注释 = "设置当前列文本对齐方式">
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    参数 所欲设置对齐方式 <类型 = 文本绘制水平对齐方式 注释 = "所欲设置对齐方式">
+    {
+        如果 (所欲设置对齐方式 == 文本绘制水平对齐方式.居左)
+        {
+            @ @<当前所操作对象>.setTextAlign (android.graphics.Paint.Align.LEFT);
+        }
+        否则 (所欲设置对齐方式 == 文本绘制水平对齐方式.居中)
+        {
+            @ @<当前所操作对象>.setTextAlign (android.graphics.Paint.Align.CENTER);
+        }
+        否则 (所欲设置对齐方式 == 文本绘制水平对齐方式.居右)
+        {
+            @ @<当前所操作对象>.setTextAlign (android.graphics.Paint.Align.RIGHT);
+        }
+    }
+
+    方法 列头文本对齐 <公开 静态 属性读 类型 = 文本绘制水平对齐方式 注释 = "获取列头标题文本对齐方式" @禁止流程检查 = 真>
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    {
+        @ if (android.graphics.Paint.Align.LEFT == @<当前所操作对象>.getTitleAlign ())
+        @    return @<文本绘制水平对齐方式.居左>;
+        @ else if (android.graphics.Paint.Align.CENTER == @<当前所操作对象>.getTitleAlign ())
+        @    return @<文本绘制水平对齐方式.居中>;
+        @ else if (android.graphics.Paint.Align.RIGHT == @<当前所操作对象>.getTitleAlign ())
+        @    return @<文本绘制水平对齐方式.居右>;
+        @ return @<文本绘制水平对齐方式.居左>;
+    }
+
+    方法 列头文本对齐 <公开 静态 属性写 注释 = "设置列头标题文本对齐方式">
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    参数 所欲设置对齐方式 <类型 = 文本绘制水平对齐方式 注释 = "所欲设置对齐方式">
+    {
+        如果 (所欲设置对齐方式 == 文本绘制水平对齐方式.居左)
+        {
+            @ @<当前所操作对象>.setTitleAlign (android.graphics.Paint.Align.LEFT);
+        }
+        否则 (所欲设置对齐方式 == 文本绘制水平对齐方式.居中)
+        {
+            @ @<当前所操作对象>.setTitleAlign (android.graphics.Paint.Align.CENTER);
+        }
+        否则 (所欲设置对齐方式 == 文本绘制水平对齐方式.居右)
+        {
+            @ @<当前所操作对象>.setTitleAlign (android.graphics.Paint.Align.RIGHT);
+        }
+    }
+
+    方法 列名 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前列列名" @嵌入式方法 = "">
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    {
+        @ @<当前所操作对象>.getColumnName ()
+    }
+
+    方法 列名 <公开 静态 属性写 注释 = "设置当前列列名">
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    参数 所欲设置列名 <类型 = 文本型 注释 = "所欲设置列名">
+    {
+        @ @<当前所操作对象>.setColumnName (@<所欲设置列名>);
+    }
+
+    方法 宽度 <公开 静态 属性读 类型 = 整数 注释 = "获取当前列宽度" @嵌入式方法 = "">
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    {
+        @ @<当前所操作对象>.getWidth ()
+    }
+
+    方法 宽度 <公开 静态 属性写 注释 = "设置当前列宽度.">
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    参数 所欲设置宽度 <类型 = 整数 注释 = "所欲设置宽度">
+    {
+        @ @<当前所操作对象>.setWidth (@<所欲设置宽度>);
+    }
+
+    方法 取数据列表 <公开 静态 类型 = 文本列表类 注释 = "取得当前列对象中,所有单元格文本数据." @禁止流程检查 = 真>
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    {
+        @ return @<当前所操作对象>.getDatas ();
+    }
+
+    方法 索引 <公开 静态 属性读 类型 = 整数 注释 = "取得当前列在表格中的索引." @嵌入式方法 = "">
+    参数 当前所操作对象 <类型 = 高级表格数据列类 注释 = "当前所操作列对象">
+    {
+        @ @<当前所操作对象>.getId ()
+    }
+}
+
+类 高级表格数据列枚举器类 <公开 基础类 = 枚举器模板类 注释 = "高级表格数据列枚举器类" @文档 = "category = \"辅助类\"" @模板实现类 = "高级表格数据列类">
+
+类 高级表格数据列集合类 <公开 基础类 = 集合模板类 注释 = "高级表格数据列集合类" @文档 = "category = \"辅助类\"" @模板实现类 = "高级表格数据列类, 高级表格数据列枚举器类">
+
+类 高级表格数据列列表类 <公开 基础类 = 列表模板类 注释 = "高级表格数据列列表类" @文档 = "category = \"辅助类\"" @模板实现类 = "高级表格数据列类, 高级表格数据列集合类, 高级表格数据列枚举器类">
+
+# 背景单元格/格式化器======
+
+类 格式化所返回对象类 <公开 注释 = "本类用于\"高级表格格式化基础类\"返回可绘制资源.用户不可直接使用本类." 折叠 @文档 = "category = \"辅助类\"">
+{
+    变量 所返回可绘制资源 <公开 类型 = 可绘制资源 注释 = "所返回可绘制资源">
+}
+
+类 高级表格格式化基础类 <公开 注释 = "  本类为图像/图文格式化类的基础类,用户不应该使用本类,请使用本类的子类" 注释 = "\"高级表格图文格式化类\",\"高级表格图像格式化类\"." 折叠 @禁止创建对象 = 真
+        @文档 = "category = \"辅助类\"">
+{
+    方法 取图像资源 <公开 定义事件 类型 = 整数 注释 = "  当单元格需要绘制图像时,将触发本事件,用户只需在本事件下设置" 注释 = "参数\"所返回数据对象.所返回可绘制资源 = 可绘制资源名\"即可.">
+    参数 当前单元格文本 <类型 = 文本型 注释 = "当前单元格文本内容">
+    参数 当前单元格位置 <类型 = 整数 注释 = "当前单元格位置">
+    参数 所返回数据对象 <类型 = 格式化所返回对象类 注释 = "用户需要通过本参数返回一个可绘制资源.">
+
+    # @ public com.bin.david.form.data.format.draw.IDrawFormat drawFormat;
+}
+
+类 高级表格图像格式化类 <公开 基础类 = 高级表格格式化基础类 注释 = "  本类实现了表格单元格图像格式化." 注释 = "  用户需要先创建本类对象,然后通过添加本类事件\"取图像资源\"来返回绘制" 注释 = "单元格所需图像资源."
+        注释 = "  本类对象可以通过\"高级表格.添加列(列名, 格式化器)\"来设置到表格组件." 折叠 @文档 = "category = \"辅助类\"" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 高级表格图像格式化类 注释 = "以指定参数创建一个图像格式化器对象." @禁止流程检查 = 真>
+    参数 图像宽度 <类型 = 整数 注释 = "所欲设置图像宽度,本参数将会影响到单元格宽度.">
+    参数 图像高度 <类型 = 整数 注释 = "所欲设置图像高度,本参数将会影响到单元格高度.">
+    {
+        @ @dt<高级表格图像格式化类> result = new @dt<高级表格图像格式化类> ();
+        @ result.create (result, @<图像宽度>, @<图像高度>);
+        @ return result;
+    }
+
+    # @begin
+    #
+    # public void create (@dt<高级表格图像格式化类> clazz, int w, int h) {
+    #     drawFormat = new NativeImageResDrawFormat (clazz, w, h);
+    # }
+    #
+    # class NativeImageResDrawFormat<T> extends com.bin.david.form.data.format.draw.ImageResDrawFormat<T> {
+    #     @dt<高级表格图像格式化类> clazz;
+    #     public NativeImageResDrawFormat (@dt<高级表格图像格式化类> clazz, int imageWidth, int imageHeight) {
+    #         super (imageWidth, imageHeight);
+    #         this.clazz = clazz;
+    #     }
+    #
+    #     @Override
+    #     protected android.content.Context getContext() {
+    #         return @dt<应用程序>.sGetApp ();
+    #     }
+    #
+    #     @Override
+    #     protected int getResourceID(Object object, String value, int position) {
+    #         @dt<格式化所返回对象类> result = new @dt<格式化所返回对象类> ();
+    #         result.@n<格式化所返回对象类.所返回可绘制资源> = 0;
+    #         @<取图像资源> (value, position, result);
+    #         return result.@n<格式化所返回对象类.所返回可绘制资源>;
+    #     }
+    # }
+    # @end
+}
+
+类 高级表格图文混排方向 <公开 注释 = "本类定义了\"高级表格图文格式化类\"可用的图文混排方向." 折叠 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 左边 <公开 值 = 0 注释 = "图像在左边,文字在右边">
+    常量 顶边 <公开 值 = 1 注释 = "图像在顶边,文字在下边">
+    常量 右边 <公开 值 = 2 注释 = "图像在右边.文字在左边">
+    常量 底边 <公开 值 = 3 注释 = "图像在底边,文字在上边">
+}
+
+类 高级表格图文格式化类 <公开 基础类 = 高级表格格式化基础类 注释 = "  本类实现了表格单元格图文混排格式化." 注释 = "  用户需要先创建本类对象,然后通过添加本类事件\"取图像资源\"来返回绘制"
+        注释 = "单元格所需图像资源." 注释 = "  本类对象可以通过\"高级表格.添加列(列名, 格式化器)\"来设置到表格组件." 折叠 @文档 = "category = \"辅助类\"" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 高级表格图文格式化类 注释 = "以指定参数创建一个图文格式化器对象." @禁止流程检查 = 真>
+    参数 图像宽度 <类型 = 整数 注释 = "所欲设置图像宽度,本参数将会影响到单元格宽度.">
+    参数 图像高度 <类型 = 整数 注释 = "所欲设置图像高度,本参数将会影响到单元格高度.">
+    参数 图文混排方向 <类型 = 高级表格图文混排方向 注释 = "所欲设置图文混排方向.">
+    参数 图文绘制间距 <类型 = 整数 注释 = "所欲设置图像和文字之间的间距.">
+    {
+        @ @dt<高级表格图文格式化类> result = new @dt<高级表格图文格式化类> ();
+        @ result.create (result, @<图像宽度>, @<图像高度>, @<图文混排方向>, @<图文绘制间距>);
+        @ return result;
+    }
+
+    # @begin
+    #
+    # public void create (@dt<高级表格图文格式化类> clazz, int imageWidth, int imageHeight, int direction,int drawPadding) {
+    #     drawFormat = new NativeTextImageDrawFormat (clazz, imageWidth, imageHeight, direction, drawPadding);
+    # }
+    #
+    # class NativeTextImageDrawFormat extends com.bin.david.form.data.format.draw.TextImageDrawFormat {
+    #     @dt<高级表格图文格式化类> clazz = null;
+    #     public NativeTextImageDrawFormat (@dt<高级表格图文格式化类> clazz, int imageWidth, int imageHeight, int direction,int drawPadding) {
+    #         super (imageWidth, imageHeight, direction, drawPadding);
+    #         this.clazz = clazz;
+    #     }
+    #
+    #     @Override
+    #     protected android.content.Context getContext() {
+    #         return @dt<应用程序>.sGetApp ();
+    #     }
+    #
+    #     @Override
+    #     protected int getResourceID (Object object, String value, int position) {
+    #         @dt<格式化所返回对象类> result = new @dt<格式化所返回对象类> ();
+    #         result.@n<格式化所返回对象类.所返回可绘制资源> = 2;
+    #         clazz.@<取图像资源> (value, position, result);
+    #         return result.@n<格式化所返回对象类.所返回可绘制资源>;
+    #     }
+    # }
+    # @end
+}
+
+# 配置类======
+
+类 高级表格配置类 <公开 @文档 = "category = \"辅助类\"" @别名 = "com.bin.david.form.core.TableConfig" @禁止创建对象 = 真 @禁止继承 = 真>
+{
+    方法 缩放比例 <公开 静态 属性读 类型 = 小数 注释 = "读取当前表格组件内容缩放比." 注释 = "请注意:如果当前表格组件未开启\"可否缩放\",则本属性返回1.0" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ return new java.math.BigDecimal(String.valueOf(@<当前对象>.getZoom ())).doubleValue ();
+    }
+
+    方法 缩放比例 <公开 静态 属性写 注释 = "设置当前表格内容缩放比.有效范围在0-1">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 所欲设置缩放比 <类型 = 小数 注释 = "所欲设置缩放比,有效范围0.0-1.0">
+    {
+        @ @<当前对象>.setZoom ((float)@<所欲设置缩放比>);
+    }
+
+    方法 内容文本样式 <公开 静态 属性读 类型 = 高级表格字体样式类 注释 = "取得当前表格组件内容字体样式对象" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ return @<当前对象>.getContentStyle ();
+    }
+
+    方法 内容文本样式 <公开 静态 属性写 注释 = "设置当前表格组件内容字体样式.">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 所欲设置样式对象 <类型 = 高级表格字体样式类 注释 = "所欲设置字体样式对象,本参数不可为空对象.">
+    {
+        @ @<当前对象>.setContentStyle (@<所欲设置样式对象>);
+    }
+
+    方法 左侧序号列文本样式 <公开 静态 属性读 类型 = 高级表格字体样式类 注释 = "取得当前表格组件左侧序号栏(1,2,3栏)内容字体样式对象." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ return @<当前对象>.getXSequenceStyle ();
+    }
+
+    方法 左侧序号列文本样式 <公开 静态 属性写 注释 = "设置当前表格组件左侧序号栏(1,2,3栏)内容字体样式.">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 所欲设置样式对象 <类型 = 高级表格字体样式类 注释 = "所欲设置样式对象,本参数不可为空对象.">
+    {
+        @ @<当前对象>.setXSequenceStyle (@<所欲设置样式对象>);
+    }
+
+    方法 列标题文本样式 <公开 静态 属性读 类型 = 高级表格字体样式类 注释 = "取得当前表格组件列标题内容字体样式对象." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ return @<当前对象>.getColumnTitleStyle ();
+    }
+
+    方法 列标题文本样式 <公开 静态 属性写 注释 = "设置当前表格组件列标题内容字体样式对象.">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 所欲设置样式对象 <类型 = 高级表格字体样式类 注释 = "所欲设置样式对象,本参数不可为空对象.">
+    {
+        @ @<当前对象>.setColumnTitleStyle (@<所欲设置样式对象>);
+    }
+
+    方法 单元格高度 <公开 静态 属性读 类型 = 整数 注释 = "取得当前表格组件单元格高度." 注释 = "请注意:本属性所取高度,其实是以单元格内容为中心,上下的边距高度." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ @<当前对象>.getVerticalPadding ()
+    }
+
+    方法 单元格高度 <公开 静态 属性写 注释 = "设置当前表格组件单元格高度." 注释 = "请注意:本属性所设高度,其实是以单元格内容为中心,上下的边距高度.">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 所欲设置高度 <类型 = 整数 注释 = "所欲设置高度">
+    {
+        @ @<当前对象>.setVerticalPadding (@<所欲设置高度>);
+    }
+
+    方法 单元格宽度 <公开 静态 属性读 类型 = 整数 注释 = "取得当前表格组件单元格宽度." 注释 = "请注意:本属性所取宽度,其实是以单元格内容为中心,左右的边距宽度." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ @<当前对象>.getHorizontalPadding ()
+    }
+
+    方法 单元格宽度 <公开 静态 属性写 注释 = "设置当前表格组件单元格宽度." 注释 = "请注意:本属性所设宽度,其实是以单元格内容为中心,左右的边距宽度.">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 所欲设置宽度 <类型 = 整数 注释 = "所欲设置宽度">
+    {
+        @ @<当前对象>.setHorizontalPadding (@<所欲设置宽度>);
+    }
+
+    方法 画笔 <公开 静态 属性读 类型 = 画笔类 注释 = "取得当前表格组件绘制内容所使用的画笔对象." 注释 = "通过本属性取得画笔对象后,您可通过更改该画笔对象的属性来达到修改表格样式." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ return @<当前对象>.getPaint ();
+    }
+
+    方法 画笔 <公开 静态 属性写 注释 = "设置当前表格组件绘制内容所使用的画笔">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 所欲设置画笔对象 <类型 = 画笔类 注释 = "所欲设置画笔对象,本参数不可为空对象.">
+    {
+        @ @<当前对象>.setPaint (@<所欲设置画笔对象>);
+    }
+
+    方法 单元格线条样式 <公开 静态 属性读 类型 = 高级表格线样式 注释 = "取得当前表格组件单元格线条样式对象." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ return @<当前对象>.getContentGridStyle ();
+    }
+
+    方法 单元格线条样式 <公开 静态 属性写 注释 = "设置当前表格组件单元格线条样式." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 所欲设置样式对象 <类型 = 高级表格线样式 注释 = "所欲设置样式对象,本参数不可为空对象.">
+    {
+        @ @<当前对象>.setContentGridStyle (@<所欲设置样式对象>);
+    }
+
+    方法 固定序号栏 <公开 静态 属性读 类型 = 逻辑型 注释 = "取得当前表格组件是否固定左侧序号栏." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ return @<当前对象>.isFixedYSequence ();
+    }
+
+    方法 固定序号栏 <公开 静态 属性写 注释 = "设置当前表格组件是否固定左侧序号栏." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 是否固定序号栏 <类型 = 逻辑型 注释 = "是否固定序号栏">
+    {
+        @ @<当前对象>.setFixedYSequence (@<是否固定序号栏>);
+    }
+
+    方法 固定列头标题 <公开 静态 属性读 类型 = 逻辑型 注释 = "取得是否固定表格顶部列头标题栏." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ return @<当前对象>.isFixedTitle ();
+    }
+
+    方法 固定列头标题 <公开 静态 属性写 注释 = "设置是否固定表格顶部列头标题栏." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 是否固定列头栏 <类型 = 逻辑型 注释 = "是否固定列头栏">
+    {
+        @ @<当前对象>.setFixedTitle (@<是否固定列头栏>);
+    }
+
+    方法 固定统计行 <公开 静态 属性读 类型 = 逻辑型 注释 = "取得是否固定表格下方的统计栏." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ return @<当前对象>.isFixedCountRow ();
+    }
+
+    方法 固定统计行 <公开 静态 属性写 注释 = "设置是否固定表格下方的统计栏" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 是否固定统计栏 <类型 = 逻辑型 注释 = "是否固定统计栏">
+    {
+        @ @<当前对象>.setFixedCountRow (@<是否固定统计栏>);
+    }
+
+    方法 表格标题文本样式 <公开 静态 属性读 类型 = 高级表格字体样式类 注释 = "取得表格标题内容文本样式对象.删除标记." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    {
+        @ return @<当前对象>.getTableTitleStyle ();
+    }
+
+    方法 表格标题文本样式 <公开 静态 属性写 注释 = "设置表格标题内容文本样式.删除标记." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象">
+    参数 所欲设置样式对象 <类型 = 高级表格字体样式类 注释 = "所欲设置样式对象,本参数不可为空对象.">
+    {
+        @ @<当前对象>.setTableTitleStyle (@<所欲设置样式对象>);
+    }
+
+    方法 显示序号栏 <公开 静态 属性读 类型 = 逻辑型 注释 = "取得表格组件是否显示左侧序号栏(1,2,3栏)." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象.">
+    {
+        @ return @<当前对象>.isShowYSequence ();
+    }
+
+    方法 显示序号栏 <公开 静态 属性写 注释 = "设置表格组件是否显示左侧序号栏(1,2,3栏).">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象.">
+    参数 是否显示序号栏 <类型 = 逻辑型 注释 = "是否显示左侧序号栏.">
+    {
+        @ @<当前对象>.setShowYSequence (@<是否显示序号栏>);
+    }
+
+    方法 序号栏宽度 <公开 静态 属性读 类型 = 整数 注释 = "获取是否显示表格左侧序号栏." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象.">
+    {
+        @ return @<当前对象>.getSequenceHorizontalPadding ();
+    }
+
+    方法 序号栏宽度 <公开 静态 属性写 注释 = "设置左侧序号栏宽度">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象.">
+    参数 所欲设置宽度 <类型 = 整数 注释 = "所欲设置宽度">
+    {
+        @ @<当前对象>.setSequenceHorizontalPadding (@<所欲设置宽度>);
+    }
+
+    方法 列最小宽度 <公开 静态 属性写 注释 = "  设置表格列最小宽度,当表格宽度(假设一列宽度为50,那么只有两列" 注释 = "的情况下,表格无法填充整个表格组件),使用本属性,可以设置当列无法"
+            注释 = "填满整个表格时,列将自动调整宽度.">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象.">
+    参数 所欲设置最小宽度 <类型 = 整数 注释 = "所欲设置最小宽度">
+    {
+        @ @<当前对象>.setMinTableWidth (@<所欲设置最小宽度>);
+    }
+
+    方法 列最小宽度 <公开 静态 属性读 类型 = 整数 注释 = "取得表格列最小宽度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高级表格配置类 注释 = "当前所操作对象.">
+    {
+        @ @<当前对象>.getMinTableWidth ()
+    }
+}
+
+类 高级表格线样式 <公开 注释 = "本类实现了对单元格线条样式修改." 注释 = "请注意: 本类不可自行创建,只可通过\"高级表格.配置.单元格线条样式\"获取实例对象." @文档 = "category = \"辅助类\""
+        @别名 = "com.bin.david.form.data.style.LineStyle" @禁止创建对象 = 真 @禁止继承 = 真>
+{
+    方法 线宽 <公开 静态 属性写 注释 = "设置当前表格组件单元格线条宽度,单位为SP.">
+    参数 当前对象 <类型 = 高级表格线样式 注释 = "当前所操作对象">
+    参数 所欲设置线宽 <类型 = 小数 注释 = "所欲设置线条宽度,单位为SP.">
+    {
+        @ @<当前对象>.setDefaultLineSize (@dt<应用程序>.sGetApp (), (float) @<所欲设置线宽>);
+    }
+
+    方法 线宽 <公开 静态 属性读 类型 = 小数 注释 = "取得当前表格组件单元格线条宽度,单位为SP." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格线样式 注释 = "当前所操作对象">
+    {
+        @ return new java.math.BigDecimal(String.valueOf(@<当前对象>.getWidth ())).doubleValue ();
+    }
+
+    方法 颜色 <公开 静态 属性读 类型 = 整数 注释 = "取得当前表格组件单元格线条颜色" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高级表格线样式 注释 = "当前所操作对象">
+    {
+        @ @<当前对象>.getColor ()
+    }
+
+    方法 颜色 <公开 静态 属性写 注释 = "设置当前表格组件单元格线条颜色" @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 高级表格线样式 注释 = "当前所操作对象">
+    参数 所欲设置颜色 <类型 = 整数 注释 = "所欲设置颜色">
+    {
+        @ @<当前对象>.setColor (@<所欲设置颜色>);
+    }
+
+    方法 是否填充 <公开 静态 属性读 类型 = 逻辑型 注释 = "取得是否将线条填充到整个表格组件" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高级表格线样式 注释 = "当前所操作对象">
+    {
+        @ @<当前对象>.isFill ()
+    }
+
+    方法 是否填充 <公开 静态 属性写 注释 = "设置是否将线条填充到整个表格组件.">
+    参数 当前对象 <类型 = 高级表格线样式 注释 = "当前所操作对象">
+    参数 是否填充线条 <类型 = 逻辑型 注释 = "是否将线条填充到整个表格.">
+    {
+        @ @<当前对象>.setFill (@<是否填充线条>);
+    }
+
+    方法 路径效果 <公开 静态 属性读 类型 = 路径效果类 注释 = "取得当前正在使用的路径效果对象." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格线样式 注释 = "当前所操作对象">
+    {
+        @ return @<当前对象>.getEffect ();
+    }
+
+    方法 路径效果 <公开 静态 属性写 注释 = "为当前表格组件设置路径绘制效果.">
+    参数 当前对象 <类型 = 高级表格线样式 注释 = "当前所操作对象">
+    参数 所欲设置路径对象 <类型 = 路径效果类 注释 = "所欲设置路径效果对象.">
+    {
+        @ @<当前对象>.setEffect (@<所欲设置路径对象>);
+    }
+}
+
+类 高级表格字体样式类 <公开 注释 = "本类实现了对单元格文本字体样式修改." 注释 = "请注意: 本类不可自行创建,只可通过\"高级表格.配置.xx文本样式\"获取实例对象." @文档 = "category = \"辅助类\""
+        @别名 = "com.bin.david.form.data.style.FontStyle" @禁止创建对象 = 真 @禁止继承 = 真>
+{
+    方法 文本对齐 <公开 静态 属性读 类型 = 文本绘制水平对齐方式 注释 = "取得表格内容对齐方式." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级表格字体样式类 注释 = "当前所操作对象">
+    {
+        @ if (@<当前对象>.getAlign () == android.graphics.Paint.Align.LEFT)
+        {
+            返回 (文本绘制水平对齐方式.居左)
+        }
+        @ else if  (@<当前对象>.getAlign () == android.graphics.Paint.Align.CENTER)
+        {
+            返回 (文本绘制水平对齐方式.居中)
+        }
+        @ else if  (@<当前对象>.getAlign () == android.graphics.Paint.Align.RIGHT)
+        {
+            返回 (文本绘制水平对齐方式.居右)
+        }
+        返回 (文本绘制水平对齐方式.居左)
+    }
+
+    方法 文本对齐 <公开 静态 属性写 注释 = "设置表格内容对齐方式.">
+    参数 当前对象 <类型 = 高级表格字体样式类 注释 = "当前所操作对象">
+    参数 所欲设置对齐方式 <类型 = 文本绘制水平对齐方式 注释 = "所欲设置文本对齐方式">
+    {
+        如果 (所欲设置对齐方式 == 文本绘制水平对齐方式.居左)
+        {
+            @ @<当前对象>.setAlign (android.graphics.Paint.Align.LEFT);
+        }
+        否则 (所欲设置对齐方式 == 文本绘制水平对齐方式.居中)
+        {
+            @ @<当前对象>.setAlign (android.graphics.Paint.Align.CENTER);
+        }
+        否则 (所欲设置对齐方式 == 文本绘制水平对齐方式.居右)
+        {
+            @ @<当前对象>.setAlign (android.graphics.Paint.Align.RIGHT);
+        }
+    }
+
+    方法 文本尺寸 <公开 静态 属性读 类型 = 整数 注释 = "取得表格单元格文本尺寸,单位为SP." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高级表格字体样式类 注释 = "当前所操作对象">
+    {
+        @ @<当前对象>.getTextSize ()
+    }
+
+    方法 文本尺寸 <公开 静态 属性写 注释 = "设置表格单元格文本尺寸,单位为SP.">
+    参数 当前对象 <类型 = 高级表格字体样式类 注释 = "当前所操作对象">
+    参数 所欲设置文本尺寸 <类型 = 整数 注释 = "所欲设置文本尺寸,单位为SP.">
+    {
+        @ @<当前对象>.setTextSpSize (@dt<应用程序>.sGetApp (), @<所欲设置文本尺寸>);
+    }
+
+    方法 文本颜色 <公开 静态 属性读 类型 = 整数 注释 = "取得表格单元格文本颜色" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高级表格字体样式类 注释 = "当前所操作对象">
+    {
+        @ @<当前对象>.getTextColor ()
+    }
+
+    方法 文本颜色 <公开 静态 属性写 注释 = "设置表格单元格文本颜色." @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 高级表格字体样式类 注释 = "当前所操作对象">
+    参数 所欲设置颜色 <类型 = 整数 注释 = "所欲设置颜色">
+    {
+        @ @<当前对象>.setTextColor (@<所欲设置颜色>);
+    }
+}

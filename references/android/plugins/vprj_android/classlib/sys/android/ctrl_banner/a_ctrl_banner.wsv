@@ -1,0 +1,159 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.轮播图 <注释 = "提供轮播图窗口组件">
+
+类 轮播图 <公开 基础类 = 窗口组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速实现一个轮播效果,支持同屏显示多个模式,动画切换效果." 注释 = "支持自定义数据体,自定义图片加载逻辑."
+        注释 = "开源地址：https://github.com/YellowMaple/XBanner" 编辑时信息 = "220FDD, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.stx.xhb.xbanner.XBanner\nicon = \"icon\\XBanner.bmp\"\n self{\n     attr{\n         name = app.isAutoPlay\n         shown_name = \"自动开始轮播\"\n         desc = \"是否自动开始轮播\"\n         data_type = boolean\n     }\n     attr{\n         name = app.isTipsMarquee\n         shown_name = \"提示文本跑马灯\"\n         desc = \"是否启用提示文本跑马灯效果\"\n         data_type = boolean\n     }\n     attr{\n         name = app.AutoPlayTime\n         shown_name = \"轮播间隔时间\"\n         desc = \"轮播自动切换页面的间隔时间(单位:毫秒)\"\n         data_type = int\n     }\n     attr{\n         name = app.pointNormal\n         shown_name = \"指示器未选中状态点\"\n         desc = \"当指示器处于未选中状态时所欲显示的可绘制资源\"\n         data_type = string\n         detail_type = drawable_res_file\n     }\n     attr{\n         name = app.pointSelect\n         shown_name = \"指示器选中状态点\"\n         desc = \"当指示器处于选中状态时所欲显示的可绘制资源\"\n         data_type = string\n         detail_type = drawable_res_file\n     }\n     attr{\n         name = app.pointsVisibility\n         shown_name = \"显示指示器\"\n         desc = \"是否显示指示器\"\n         data_type = boolean\n     }\n     attr{\n         name = app.pointsPosition\n         shown_name = \"指示点位置\"\n         desc = \"指定指示点的显示位置(默认为居中)\"\n         data_type = string\n         detail_type = enum\n         item{ \n              name = LEFT\n              shown_name = \"左对齐\"\n              desc = \"指定指示点显示位置为左对齐\"\n         }\n         item{ \n              name = CENTER\n              shown_name = \"居中\"\n              desc = \"指定指示点显示位置为居中对齐\"\n         }\n         item{ \n              name = RIGHT\n              shown_name = \"右对齐\"\n              desc = \"指定指示点显示位置为右对齐\"\n         }\n     }\n     attr{\n         name = app.pointsContainerBackground\n         shown_name = \"指示器背景色\"\n         desc = \"设置指示器的背景颜色\"\n         data_type = string\n         detail_type = color\n     }\n     attr{\n         name = app.pointContainerPosition\n         shown_name = \"指示器位置\"\n         desc = \"指定指示器的显示位置(默认为底部)\"\n         data_type = string\n         detail_type = enum\n         item{ \n              name = TOP\n              shown_name = \"顶部\"\n              desc = \"指定指示器显示在顶部\"\n         }\n         item{ \n              name = BOTTOM\n              shown_name = \"底部\"\n              desc = \"指定指示器显示在底部\"\n         }\n     }\n     attr{\n         name = app.pointContainerLeftRightPadding\n         shown_name = \"指示点容器左右内边距\"\n         desc = \"设置指示点容器的左右内边距\"\n         data_type = double\n         detail_type = dim\n     }\n     attr{\n         name = app.pointLeftRightPadding\n         shown_name = \"指示点左右内边距\"\n         desc = \"设置指示点的左右内边距\"\n         data_type = double\n         detail_type = dim\n     }\n     attr{\n         name = app.pointTopBottomPadding\n         shown_name = \"指示点上下内边距\"\n         desc = \"设置指示点的上下内边距\"\n         data_type = double\n         detail_type = dim\n     }\n     attr{\n         name = app.tipTextColor\n         shown_name = \"提示文本颜色\"\n         desc = \"提示文本的文字颜色\"\n         data_type = string\n         detail_type = color\n     }\n     attr{\n         name = app.tipTextSize\n         shown_name = \"提示文本尺寸\"\n         desc = \"提示文本的文字大小\"\n         data_type = double\n         detail_type = font_size\n     }\n     attr{\n         name = app.isShowNumberIndicator\n         shown_name = \"显示数字指示器\"\n         desc = \"是否显示数字指示器(默认不显示)\"\n         data_type = boolean\n     }\n     attr{\n         name = app.numberIndicatorBacgroud\n         shown_name = \"数字指示器背景\"\n         desc = \"指定数字指示器的背景资源\"\n         data_type = string\n         detail_type = drawable_res_file\n     }\n     attr{\n         name = app.isShowIndicatorOnlyOne\n         shown_name = \"单数据显示指示点\"\n         desc = \"如果当前轮播组件仅有一条数据(一张轮播)时,是否显示指示点,默认不显示\"\n         data_type = boolean\n     }\n     attr{\n         name = app.pageChangeDuration\n         shown_name = \"轮播切换速度\"\n         desc = \"设置当前轮播组件的切换速度(单位:毫秒)\"\n         data_type = int\n     }\n     attr{\n         name = app.isHandLoop\n         shown_name = \"支持手势切换\"\n         desc = \"设置当前轮播组件是否允许用户手势进行页面切换\"\n         data_type = boolean\n     }\n     attr{\n         name = app.placeholderDrawable\n         shown_name = \"整体占位图\"\n         desc = \"设置当前轮播组件的整体占位图资源(无数据显示或其他不显示数据的情况下)\"\n         data_type = string\n         detail_type = drawable_res_file\n     }\n     attr{\n         name = app.isClipChildrenMode\n         shown_name = \"单屏显示多个\"\n         desc = \"是否启用单屏显示多个轮播(默认不开启)\"\n         data_type = boolean\n     }\n     attr{\n         name = app.clipChildrenLeftRightMargin\n         shown_name = \"轮播左右间距\"\n         desc = \"一屏显示多个左右间距值(默认30dp)\"\n         data_type = double\n         detail_type = dim\n     }\n     attr{\n         name = app.clipChildrenTopBottomMargin\n         shown_name = \"轮播上下间距\"\n         desc = \"一屏显示多个上下间距值(默认30dp)\"\n         data_type = double\n         detail_type = dim\n     }\n     attr{\n         name = app.viewpagerMargin\n         shown_name = \"轮播页面间距\"\n         desc = \"轮播两个页面直接的间距值(默认10dp)\"\n         data_type = double\n         detail_type = dim\n     }\n}"
+        @安卓.外部库 = "libs\\XBanner-1.7.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-core-ui-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-coordinatorlayout-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-viewpager-28.0.0.aar"
+        @java.导入 = "com.stx.xhb.xbanner.XBanner" @java.导入.安卓X忽略 = "android.support.v4.view.ViewPager"
+        @java.导入.安卓X = "androidx.viewpager.widget.ViewPager" @强制依赖 = "高级兼容系列基础类">
+{
+
+    # @ @m<DEFINE_CONTROL2> (轮播图, XBanner, com.stx.xhb.xbanner.XBanner)
+
+    方法 初始化内容 <折叠 @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ GetXBanner().loadImage(new XBanner.XBannerAdapter() {
+        @     @Override public void loadBanner(XBanner banner, Object model, android.view.View view, int position) {
+        @         @<加载项目视图>(model, @dt<图片框>.GetToImageView((android.widget.ImageView)view), position);
+        @     }
+        @ });
+    }
+
+    # 属性 ---
+
+    方法 支持轮播单击 <公开 属性写 注释 = "指定本组件是否支持单击事件的响应." 折叠>
+    参数 支持 <类型 = 逻辑型>
+    {
+        @ if (@<支持>){
+        @     GetXBanner().setOnItemClickListener(new XBanner.OnItemClickListener() {
+        @         @Override public void onItemClick(XBanner banner, Object model, android.view.View view, int position) {
+        @             @<轮播被单击>(model, @dt<图片框>.GetToImageView((android.widget.ImageView)view), position);
+        @         }
+        @     });
+        @ }else{
+        @     GetXBanner().setOnItemClickListener(null);
+        @ }
+    }
+
+    方法 支持页面改变监听 <公开 属性写 注释 = "调用本方法以接收轮播页面被改变一系列事件.">
+    参数 是否监听 <类型 = 逻辑型 注释 = "提供真则添加监听事件,提供假则移除相关监听事件.">
+    {
+        @ if(@<是否监听>){
+        @     ViewPager.OnPageChangeListener listener = new ViewPager.OnPageChangeListener(){
+        @         @Override public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels){ @<页面开始滚动>(position, (double)positionOffset, positionOffsetPixels); }
+        @         @Override public void onPageScrollStateChanged(int state) { @<页面滚动状态改变>(state); }
+        @         @Override public void onPageSelected(int position) { @<页面被选择>(position); } };
+        @     GetXBanner().setOnPageChangeListener(listener);
+        @ }else{
+        @     GetXBanner().setOnPageChangeListener(null);
+        @ }
+    }
+
+    方法 指示点可见 <公开 属性写 注释 = "设置组件的指示器上面的点是否可见.">
+    参数 可见 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().setPointsIsVisible(@<可见>) )
+    }
+
+    方法 允许手动滑动 <公开 属性写 注释 = "设置轮播组件是否允许用户手动滑动切换页面.">
+    参数 是否允许 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().setAllowUserScrollable(@<是否允许>) )
+    }
+
+    方法 允许自动切换 <公开 属性写 注释 = "设置轮播组件是否允许自动切换轮播页面.">
+    参数 是否允许 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().setAutoPlayAble(@<是否允许>) )
+    }
+
+    方法 自动切换间隔 <公开 属性写 注释 = "设置轮播组件自动切换页面的时间间隔.">
+    参数 间隔时间 <类型 = 整数 注释 = "单位:毫秒." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().setAutoPalyTime(@<间隔时间>) )
+    }
+
+    方法 页面间距 <公开 属性写 注释 = "设置轮播组件页面直接的间距.">
+    参数 间距 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().setViewPagerMargin(@<间距>) )
+    }
+
+    方法 页面切换速度 <公开 属性写 注释 = "设置轮播组件页面切换速度." 折叠>
+    参数 速度 <类型 = 整数 注释 = "单位:毫秒." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().setPageChangeDuration(@<速度>) )
+    }
+
+    方法 指示器置底部 <公开 属性写 注释 = "设置组件的指示器的位置.">
+    参数 是否置底部 <类型 = 逻辑型 注释 = "如果提供假则会显示在顶部." @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().setPointContainerPosition(@<是否置底部> ? 12 : 10) )
+    }
+
+    方法 当前页面数量 <公开 属性读 类型 = 整数 注释 = "获取当前组件的页面数量." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetXBanner().getRealCount()
+    }
+
+    # 方法 ---
+
+    方法 设置数据 <公开 注释 = "设置当前轮播组件的数据.">
+    参数 图片地址列表 <类型 = 文本列表类 注释 = "提供所欲设置的轮播图片地址列表." 注释 = "所提供地址数据可以是远程地址,例如:\"http://www.voldev.cn/ic.png\";"
+            注释 = "也可以是设备本地储存地址,例如:\"sdcard/voldev/ic.png\"." @常量参数 = 真>
+    参数 提示文本列表 <类型 = 文本列表类 注释 = "提供所欲显示的提示文本列表,如果不想设置提示文字可传入空对象." @常量参数 = 真 @默认值 = 空对象>
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().setData(@<图片地址列表>, @<提示文本列表>) )
+    }
+
+    方法 设置数据2 <公开 注释 = "设置当前轮播组件的数据.">
+    参数 数据对象列表 <类型 = 对象列表类 注释 = "提供所欲设置的数据对象列表." @常量参数 = 真>
+    参数 提示文本列表 <类型 = 文本列表类 注释 = "提供所欲显示的提示文本列表,如果不想设置提示文字可传入空对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().setData(@<数据对象列表>, @<提示文本列表>) )
+    }
+
+    方法 开始自动轮播 <公开 注释 = "开始启动自动轮播.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().startAutoPlay() )
+    }
+
+    方法 结束自动轮播 <公开 注释 = "结束启动自动轮播.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetXBanner().stopAutoPlay() )
+    }
+
+    # 事件 ---
+
+    方法 轮播被单击 <公开 定义事件 类型 = 整数>
+    参数 数据对象 <类型 = 对象类 注释 = "被单击索引的指定数据对象.">
+    参数 组件对象 <类型 = 窗口组件 注释 = "被单击的组件对象.">
+    参数 索引 <类型 = 整数 注释 = "被单击的轮播索引.">
+
+    方法 加载项目视图 <公开 定义事件 类型 = 整数 注释 = "类似于列表框组件的\"取项目视图\"事件,需要在该事件下进行数据的处理,以及对轮播组件的填充.">
+    参数 数据对象 <类型 = 对象类 注释 = "所欲载入的指定数据对象.">
+    参数 组件对象 <类型 = 图片框 注释 = "所欲载入的指定组件对象.">
+    参数 索引 <类型 = 整数 注释 = "当前载入位置索引.">
+
+    方法 页面滚动状态改变 <公开 定义事件 类型 = 整数 注释 = "当轮播页面滚动状态改变时将会响应本事件.">
+    参数 状态 <类型 = 整数 注释 = "具体状态值使用视图容器中的三个常量值." 注释 = "  1.视图容器.正在拖动" 注释 = "  2.视图容器.处于最终位置" 注释 = "  3.视图容器.空闲状态">
+
+    方法 页面开始滚动 <公开 定义事件 类型 = 整数 注释 = "当轮播页面开始滚动时将会响应本事件.">
+    参数 索引 <类型 = 整数 注释 = "当前处于滚动的页面索引">
+    参数 距离原页面偏移 <类型 = 小数 注释 = "取值范围:[0-1]">
+    参数 位置偏移 <类型 = 整数 注释 = "以像素为单位,表示与原位置的偏移量">
+
+    方法 页面被选择 <公开 定义事件 类型 = 整数 注释 = "当切换到指定页面时将会响应本事件.">
+    参数 索引 <类型 = 整数 注释 = "当前处于选中状态的页面索引">
+}
+
+#

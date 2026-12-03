@@ -1,0 +1,2389 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.GSY播放器 <注释 = "GSY视频播放器框架,是一个非常优秀的开源播放器框架,相对于\"超级播放器\"本播放器功能更加稳定可靠."
+        注释 = "  1.支持IJKplayer(bilibili播放器)、ExoPlayer(谷歌播放器)、MediaPlayer(安卓播放器)、AliPlayer(阿里播放器)多种播放器引擎切换;"
+        注释 = "  2.支持支持滤镜、gif截图、片头广告;" 注释 = "  3.支持基本的拖动、声音、亮度调节、支持边播边缓存;"
+        注释 = "  4.支持 h263\\4\\5、Https、concat、rtsp、hls、rtmp、crypto、mpeg等多种协议."
+        注释 = "  开源地址：https://github.com/CarGuo/GSYVideoPlayer" 编辑时信息 = "140FEB, 0, 0, 0">
+
+类 GSY广告播放器 <公开 基础类 = GSY列表播放器 注释 = "支持片头广告的播放器." 注释 = "其实就是在\"GSY列表播放器\"的基础上判断列表中哪个是广告,哪个不是从而进行不同的UI处理." 折叠
+        编辑时信息 = "21FFD, 0, 0, 0"
+        @安卓.窗口组件.布局配置 = "native_class = com.shuyu.gsyvideoplayer.video.GSYSampleADVideoPlayer\nicon = \"..\\ctrl_superplayer\\icon\\HSPlayer.bmp\"\nadd_child_enabled = true\ncategory = \"扩展组件\""
+        @文档 = "category = \"窗口组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (GSY广告播放器, GSYSampleADVideoPlayer, com.shuyu.gsyvideoplayer.video.GSYSampleADVideoPlayer)
+
+    方法 置播放列表_带广告 <公开 折叠>
+    参数 地址数组 <类型 = GSY广告视频地址数组类>
+    参数 是否边播边缓存 <类型 = 逻辑型>
+    参数 需要播放的位置 <类型 = 整数>
+    参数 缓存路径 <类型 = 文件名类 @默认值 = 空对象>
+    参数 请求头 <类型 = 文本到文本键值对集合类 @默认值 = 空对象>
+    {
+        @ GetGSYSampleADVideoPlayer().setAdUp(@<地址数组>,@<是否边播边缓存>,@<需要播放的位置>,@<缓存路径>,@<请求头>==null ? new @dt<文本到文本哈希表类>() : @<请求头>);
+    }
+}
+
+类 GSY列表播放器 <公开 基础类 = GSY播放器 注释 = "提供列表播放支持,主要可用于上下集切换." 折叠 编辑时信息 = "1ACFE5, 0, 0, 0"
+        @安卓.窗口组件.布局配置 = "native_class = com.shuyu.gsyvideoplayer.video.ListGSYVideoPlayer\nicon = \"..\\ctrl_superplayer\\icon\\HSPlayer.bmp\"\nadd_child_enabled = true\ncategory = \"扩展组件\""
+        @文档 = "category = \"窗口组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (GSY列表播放器, ListGSYVideoPlayer, com.shuyu.gsyvideoplayer.video.ListGSYVideoPlayer)
+
+    方法 置播放列表 <公开 注释 = "设置播放列表" 折叠>
+    参数 地址列表 <类型 = GSY视频地址列表>
+    参数 是否边播边缓存 <类型 = 逻辑型>
+    参数 需要播放的位置 <类型 = 整数>
+    参数 缓存路径 <类型 = 文件名类 @默认值 = 空对象>
+    参数 请求头 <类型 = 文本到文本键值对集合类 @默认值 = 空对象>
+    {
+        @ GetListGSYVideoPlayer().setUp(@<地址列表>,@<是否边播边缓存>,@<需要播放的位置>,@<缓存路径>,@<请求头>==null ? new @dt<文本到文本哈希表类>() : @<请求头>);
+    }
+
+    方法 下一集 <公开 类型 = 逻辑型 注释 = "播放下一集" 返回值注释 = "返回真表示还有下一集" @禁止流程检查 = 真>
+    {
+        @ return GetListGSYVideoPlayer().playNext();
+    }
+}
+
+类 GSY无控制器播放器 <公开 基础类 = GSY播放器 注释 = "顾名思义就是可以实现一个无任何控制器的播放器" 折叠 折叠2
+        @安卓.窗口组件.布局配置 = "native_class = com.voldp.gsyvideoplayer.video.EmptyControlVideo\nicon = \"..\\ctrl_superplayer\\icon\\HSPlayer.bmp\"\nadd_child_enabled = true\ncategory = \"扩展组件\""
+        @文档 = "category = \"窗口组件\"" @java.外部源文件 = "java\\EmptyControlVideo.java" @安卓.外部资源 = "res">
+{
+
+    # @ @m<DEFINE_CONTROL2> (GSY无控制器播放器, EmptyControlVideo, com.voldp.gsyvideoplayer.video.EmptyControlVideo)
+
+    方法 允许触摸快进 <公开 属性写 折叠>
+    参数 是否需要 <类型 = 逻辑型>
+    {
+        @ GetEmptyControlVideo().ChangePosition = @<是否需要>;
+    }
+
+    方法 允许触摸音量 <公开 属性写 折叠>
+    参数 是否需要 <类型 = 逻辑型>
+    {
+        @ GetEmptyControlVideo().ChangeVolume = @<是否需要>;
+    }
+
+    方法 允许触摸亮度 <公开 属性写 折叠>
+    参数 是否需要 <类型 = 逻辑型>
+    {
+        @ GetEmptyControlVideo().Brightness = @<是否需要>;
+    }
+
+    方法 允许双击暂停 <公开 属性写 折叠>
+    参数 是否需要 <类型 = 逻辑型>
+    {
+        @ GetEmptyControlVideo().DblClick = @<是否需要>;
+    }
+}
+
+类 GSY播放器 <公开 基础类 = 帧布局器 注释 = "通过本类组件可以进行视频播放操作,如果不会使用请观看自带案例演示." 注释 = "通过\"GSY全局配置类\"可以设置硬件加速或切换播放内核等操作."
+        注释 = "注意：切换内核会增加软件体积,如果在使用过程中发生了软件崩溃,很可能是缺少相关内核支持,调用\"GSY全局配置类\"中的切换内核方法即可." 编辑时信息 = "155FEA, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer\nicon = \"..\\ctrl_superplayer\\icon\\HSPlayer.bmp\"\nadd_child_enabled = true\ncategory = \"扩展组件\""
+        @强制依赖 = "兼容系列基础类\n高级兼容系列基础类" @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.获取网络状态
+        @安卓.外部库 = "libs\\gsyvideoplayer-androidvideocache-11.2.0.aar\nlibs\\gsyvideoplayer-base-11.2.0.aar\nlibs\\gsyvideoplayer-java-11.2.0.aar"
+        @安卓.外部库 = "libs\\ljk\\GSYIjkJava-1.0.0.aar" @安卓.外部库 = "libs\\gsyvideoplayer-ex_so-11.2.0.aar"
+        @java.导入 = "android.app.Activity\nandroid.content.Context\nandroid.widget.TextView\nandroid.widget.ImageView\nandroid.view.View\nandroid.view.ViewGroup\nandroid.view.ViewParent\nandroid.view.WindowManager\nandroid.widget.ProgressBar\nandroid.widget.RelativeLayout\nandroid.widget.SeekBar\ncom.shuyu.gsyvideoplayer.video.base.GSYBaseVideoPlayer\ncom.shuyu.gsyvideoplayer.video.base.GSYVideoPlayer\nandroid.view.Surface\ncom.shuyu.gsyvideoplayer.utils.GifCreateHelper\ncom.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer"
+        @安卓.使用D8生成DEX = 真>
+{
+
+    # @begin
+    #  @m<DEFINE_CONTROL2> (GSY播放器, StandardGSYVideoPlayer, com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer)
+    # //安卓组件转火山组件
+    #  public static @dt<GSY播放器> GetToStandardGSYVideoPlayer (com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer view) { @m<ToVolview>(view,@dt<GSY播放器>) }
+    # //GIF监听
+    #  private GifCreateHelper mGifCreateHelper = null;
+    # private com.shuyu.gsyvideoplayer.listener.GSYVideoGifSaveListener gifListener = new com.shuyu.gsyvideoplayer.listener.GSYVideoGifSaveListener() {
+    #      @Override public void result(boolean success, @dt<文件名类> file) {
+    #          @<生成GIF完毕>(success,file);
+    #      }
+    #      @Override   public void process(int curPosition, int total) {
+    #          @<生成GIF进度>(curPosition,total);
+    #       }
+    # };
+    #  ImageView mBackButton;  //返回按钮组件
+    #  ImageView mFullscreenButton; //全屏按钮组件
+    # //播放状态监听
+    # public com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack back = new com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack(){
+    #        @Override  public void onStartPrepared(String url, Object... objects) { 
+    #            @<开始加载>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onPrepared(String url, Object... objects) { 
+    #            @<加载成功>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickStartIcon(String url, Object... objects) { 
+    #            @<开始播放被单击>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickStartError(String url, Object... objects) { 
+    #            @<错误下的开始按钮被单击>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickStop(String url, Object... objects) { 
+    #            @<停止播放被单击>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickStopFullscreen(String url, Object... objects) { 
+    #            @<全屏状态停止播放被单击>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickResume(String url, Object... objects) { 
+    #            @<继续播放被单击>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickResumeFullscreen(String url, Object... objects) { 
+    #            @<全屏状态继续播放被单击>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickSeekbar(String url, Object... objects) { 
+    #            @<空白位置被单击>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickSeekbarFullscreen(String url, Object... objects) { 
+    #            @<全屏状态空白位置被单击>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onAutoComplete(String url, Object... objects) { 
+    #            @<播放完毕>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onComplete(String url, Object... objects) { 
+    #            @<非正常播放完毕>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onEnterFullscreen(String url, Object... objects) { 
+    #            @<进入全屏>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onQuitFullscreen(String url, Object... objects) { 
+    #            @<退出全屏>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onQuitSmallWidget(String url, Object... objects) { 
+    #            @<退出小窗口>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onEnterSmallWidget(String url, Object... objects) { 
+    #            @<进入小窗口>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onTouchScreenSeekVolume(String url, Object... objects) { 
+    #            @<触摸调整声音>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onTouchScreenSeekPosition(String url, Object... objects) { 
+    #            @<触摸调整进度>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onTouchScreenSeekLight(String url, Object... objects) { 
+    #            @<触摸调整亮度>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onPlayError(String url, Object... objects) { 
+    #            @<播放错误>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickStartThumb(String url, Object... objects) { 
+    #            @<单击空白区域开始播放>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickBlank(String url, Object... objects) { 
+    #            @<播放中的空白区域被单击>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    #        @Override  public void onClickBlankFullscreen(String url, Object... objects) { 
+    #            @<全屏播放的空白区域被单击>(url,String.valueOf (objects[0]), @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)objects[1])); 
+    #        }
+    # };
+    # @end
+    # 属性--
+
+    方法 支持返回和全屏按钮监听 <公开 属性写 注释 = "本属性设置为真会触发\"返回按钮被单击\"和\"全屏按钮被单击\"事件." 折叠>
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        @ mBackButton = GetStandardGSYVideoPlayer().getBackButton();
+        @ if (mBackButton != null)
+        @     mBackButton.setOnClickListener(@<是否监听> ? new View.OnClickListener() {
+        @          @Override  public void onClick(View v) {   @<返回按钮被单击>(@<返回按钮组件>()); }
+        @       } : null);
+        @ mFullscreenButton = GetStandardGSYVideoPlayer().getFullscreenButton();
+        @ if (mFullscreenButton != null)
+        @     mFullscreenButton.setOnClickListener(@<是否监听> ? new View.OnClickListener() {
+        @          @Override  public void onClick(View v) {   @<全屏按钮被单击>(@<全屏按钮组件>()); }
+        @      } : null); 
+    }
+
+    方法 支持锁屏单击监听 <公开 属性写 注释 = "本属性设置为真会触发\"锁屏被单击\"事件." 折叠>
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        @  GetStandardGSYVideoPlayer().setLockClickListener(@<是否监听> ? new com.shuyu.gsyvideoplayer.listener.LockClickListener(){
+        @       @Override  public void onClick(View v, boolean lock) {   @<锁屏被单击>(@dt<窗口组件>.sSafeGetVolView(v),lock); }
+        @   } : null);//锁屏点击
+    }
+
+    方法 支持播放状态监听 <公开 属性写 注释 = "本属性设置为真会触发\"播放状态被改变\"事件." 折叠>
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        @  GetStandardGSYVideoPlayer().setGSYStateUiListener(@<是否监听> ? new com.shuyu.gsyvideoplayer.listener.GSYStateUiListener(){
+        @      @Override public void onStateChanged(int state){ @<播放状态被改变>((@dt<GSY播放状态>)state); }
+        @ } : null);//状态监听
+    }
+
+    方法 支持进度监听 <公开 属性写 注释 = "本属性设置为真会触发\"播放进度被改变\"事件." 折叠>
+    参数 是否监听 <类型 = 逻辑型 "">
+    {
+        @  GetStandardGSYVideoPlayer().setGSYVideoProgressListener(@<是否监听> ? new com.shuyu.gsyvideoplayer.listener.GSYVideoProgressListener(){
+        @       @Override  public void onProgress(long progress, long secProgress, long currentPosition, long duration) {   @<播放进度被改变>(progress,secProgress,currentPosition,duration); }
+        @ } : null);//进度回调
+    }
+
+    方法 支持播放器控制监听 <公开 属性写>
+    参数 是否监听 <类型 = 逻辑型 "">
+    {
+        @ GetStandardGSYVideoPlayer().setVideoAllCallBack(@<是否监听> ? back : null);
+    }
+
+    方法 当前播放进度 <公开 属性读 类型 = 长整数 注释 = "取当前播放进度" @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().getCurrentPositionWhenPlaying();
+    }
+
+    方法 总时长 <公开 属性读 类型 = 长整数 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().getDuration();
+    }
+
+    方法 当前播放状态 <公开 属性读 类型 = GSY播放状态 注释 = "取当前播放状态" @禁止流程检查 = 真>
+    {
+        @ return (@dt<GSY播放状态>)GetStandardGSYVideoPlayer().getCurrentState();
+    }
+
+    方法 正在播放 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isInPlayingState();
+    }
+
+    方法 播放标记位置 <公开 属性写 注释 = "设置播放位置防止错位,并不参与修改播放位置,只是一个标记.">
+    参数 位置 <类型 = 整数>
+    {
+        @ GetStandardGSYVideoPlayer().setPlayPosition(@<位置>);
+    }
+
+    方法 播放标记位置 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().getPlayPosition();
+    }
+
+    方法 网络速度 <公开 属性读 类型 = 文本型 注释 = "注意:这里如果是开启了缓存,因为读取本地代理,缓存成功后还是存在速度的." 注释 = "再打开已经缓存的本地文件,网络速度才会回0.因为正在播放本地文件." @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().getNetSpeedText();
+    }
+
+    方法 开始播放位置 <公开 属性写 注释 = "设置开始播放位置,必须在\"播放\"方法前调用.">
+    参数 位置 <类型 = 长整数 注释 = "单位毫秒">
+    {
+        @ GetStandardGSYVideoPlayer().setSeekOnStart(@<位置>);
+    }
+
+    方法 开始播放位置 <公开 属性读 类型 = 长整数 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().getSeekOnStart();
+    }
+
+    方法 缓存进度 <公开 属性读 类型 = 整数 注释 = "读取缓存进度" @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().getBuffterPoint();
+    }
+
+    方法 全屏 <公开 属性写 注释 = "设置是否全屏播放">
+    参数 是否全屏 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setIfCurrentIsFullscreen(@<是否全屏>);
+    }
+
+    方法 全屏 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isIfCurrentIsFullscreen();
+    }
+
+    方法 循环播放 <公开 属性写>
+    参数 是否循环 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setLooping(@<是否循环>);
+    }
+
+    方法 循环播放 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isLooping();
+    }
+
+    方法 倍速播放 <公开 属性写>
+    参数 倍速 <类型 = 小数>
+    {
+        @ GetStandardGSYVideoPlayer().setSpeed((float)@<倍速>,true);//对6.0下开启变速不变调
+    }
+
+    方法 倍速播放 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetStandardGSYVideoPlayer().getSpeed();
+    }
+
+    方法 暂停显示封面 <公开 属性写 注释 = "解决可能会出现黑屏的问题">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setShowPauseCover(@<是否显示>);
+    }
+
+    方法 播放位置 <公开 属性写 注释 = "设置当前播放位置">
+    参数 位置 <类型 = 长整数 注释 = "毫秒时间">
+    {
+        @ GetStandardGSYVideoPlayer().seekTo(@<位置>);
+    }
+
+    方法 失去音频暂停播放器 <公开 属性写>
+    参数 暂停 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setReleaseWhenLossAudio(@<暂停>);
+    }
+
+    方法 请求头 <公开 属性读 类型 = 文本到文本键值对集合类 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().getMapHeadData();
+    }
+
+    方法 请求头 <公开 属性写 注释 = "设置播放视频的请求头">
+    参数 请求头集合 <类型 = 文本到文本键值对集合类>
+    {
+        @ GetStandardGSYVideoPlayer().setMapHeadData(@<请求头集合>);
+    }
+
+    方法 覆盖扩展类型 <公开 属性写 注释 = "是用于设置音频文件的扩展名." 注释 = "在安卓中音频文件的扩展名通常为 .mp3、.wav、.ogg 等,通过本方法,可以指定一个自定义的扩展名来处理音频文件."
+            注释 = "例如:如果要将所有以 .m4a 结尾的音频文件作为MP4格式进行处理." 注释 = "目前只针对exo内核模式有效.">
+    参数 覆盖类型 <类型 = 文本型>
+    {
+        @ GetStandardGSYVideoPlayer().setOverrideExtension(@<覆盖类型>);
+    }
+
+    方法 覆盖扩展类型 <公开 属性读 类型 = 文本型 注释 = "读取被覆盖的扩展类型" @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().getOverrideExtension();
+    }
+
+    方法 播放标记 <公开 属性写 注释 = "设置播放标记防止播放重复">
+    参数 标记值 <类型 = 文本型 注释 = "保证唯一值即可,留空则取当前毫秒时间." @默认值 = "">
+    {
+        @ GetStandardGSYVideoPlayer().setPlayTag(@<文本型类.文本是否为空>(@<标记值>) ? String.valueOf (System.currentTimeMillis ()) : @<标记值>);
+    }
+
+    方法 支持屏幕旋转 <公开 属性写 注释 = "设置视频是否可以进行屏幕旋转." 注释 = "注意:如果本属性设置为真,同时需要在\"全屏被单击\"事件下设置\"GSY视频旋转类\",处理旋转逻辑.">
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setNeedOrientationUtils(@<是否支持>);
+    }
+
+    方法 封面 <公开 属性写 注释 = "设置视频封面组件,如果需要删除请调用\"删除封面\"即可.">
+    参数 封面组件 <类型 = 窗口组件>
+    {
+        @ GetStandardGSYVideoPlayer().setThumbImageView(@<封面组件>.GetView());
+    }
+
+    方法 封面 <公开 属性读 类型 = 窗口组件 @禁止流程检查 = 真>
+    {
+        @ return @dt<窗口组件>.sSafeGetVolView (GetStandardGSYVideoPlayer ().getThumbImageView ());
+    }
+
+    方法 标题组件 <公开 属性读 类型 = 文本框 注释 = "获取标题组件" @禁止流程检查 = 真>
+    {
+        @ @m<ToVolview>(GetStandardGSYVideoPlayer().getTitleTextView(),@dt<文本框>)
+    }
+
+    方法 返回按钮组件 <公开 属性读 类型 = 图片框 @禁止流程检查 = 真>
+    {
+        @ @m<ToVolview>(GetStandardGSYVideoPlayer().getBackButton(),@dt<图片框>)
+    }
+
+    方法 全屏按钮图标 <公开 属性写>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ GetStandardGSYVideoPlayer().setEnlargeImageRes(@<资源>);
+    }
+
+    方法 退出全屏按钮图标 <公开 属性写>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ GetStandardGSYVideoPlayer().setShrinkImageRes(@<资源>);
+    }
+
+    方法 全屏按钮组件 <公开 属性读 类型 = 图片框 @禁止流程检查 = 真>
+    {
+        @ @m<ToVolview>(GetStandardGSYVideoPlayer().getFullscreenButton(),@dt<图片框>)
+    }
+
+    方法 支持全屏滑动改变 <公开 属性写 注释 = "是否可以全屏滑动界面改变进度,声音等.">
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setIsTouchWigetFull(@<是否支持>);
+    }
+
+    方法 支持全屏滑动改变 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isTouchWigetFull();
+    }
+
+    方法 支持点击封面播放 <公开 属性写>
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setThumbPlay(@<是否支持>);
+    }
+
+    方法 支持播放出错点击重试 <公开 属性写>
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setSurfaceErrorPlay(@<是否支持>);
+    }
+
+    方法 支持播放出错点击重试 <公开 属性读 类型 = 逻辑型 注释 = "返回是否支持出错重试" @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isSurfaceErrorPlay();
+    }
+
+    方法 全屏隐藏虚拟按键 <公开 属性写>
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setHideKey(@<是否支持>);
+    }
+
+    方法 全屏隐藏虚拟按键 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isHideKey();
+    }
+
+    方法 显示流量提示 <公开 属性写 注释 = "当使用流量时是否显示提示">
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setNeedShowWifiTip(@<是否支持>);
+    }
+
+    方法 显示流量提示 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isNeedShowWifiTip();
+    }
+
+    方法 支持滑动改变 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isTouchWiget();
+    }
+
+    方法 支持滑动改变 <公开 属性写 注释 = "设置可以通过手指滑动改变声音、进度、明暗.">
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setIsTouchWiget(@<是否支持>);
+    }
+
+    方法 触摸定位条快进比例 <公开 属性写 注释 = "调整触摸定位条快进的比例,默认1,数值越大滑动的产生的进度越小.">
+    参数 值 <类型 = 小数>
+    {
+        @ GetStandardGSYVideoPlayer().setSeekRatio((float)@<值>);
+    }
+
+    方法 触摸定位条快进比例 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetStandardGSYVideoPlayer().getSeekRatio();
+    }
+
+    方法 全屏播放锁定 <公开 属性读 类型 = 逻辑型 注释 = "是否需要全屏锁定屏幕功能." @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isNeedLockFull();
+    }
+
+    方法 全屏播放锁定 <公开 属性写>
+    参数 是否锁定 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setNeedLockFull(@<是否锁定>);
+    }
+
+    方法 控制器消失时间 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().getDismissControlTime();
+    }
+
+    方法 控制器消失时间 <公开 属性写 注释 = "设置触摸显示控制ui的消失时间,默认为2500毫秒.">
+    参数 毫秒时间 <类型 = 整数>
+    {
+        @ GetStandardGSYVideoPlayer().setDismissControlTime(@<毫秒时间>);
+    }
+
+    方法 显示拖动进度 <公开 属性写 注释 = "拖动定位条进行进度修改时,是否显示拖动进度.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setShowDragProgressTextOnSeekBar(@<是否显示>);
+    }
+
+    方法 显示拖动进度 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isShowDragProgressTextOnSeekBar();
+    }
+
+    方法 使用全屏动画 <公开 属性写 注释 = "是否使用全屏动画效果">
+    参数 是否使用 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setShowFullAnimation(@<是否使用>);
+    }
+
+    方法 使用全屏动画 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isShowFullAnimation();
+    }
+
+    方法 开启自动旋转 <公开 属性写>
+    参数 是否开启 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setRotateViewAuto(@<是否开启>);
+    }
+
+    方法 开启自动旋转 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isRotateViewAuto();
+    }
+
+    方法 锁定横屏 <公开 属性写 注释 = "全屏后自动锁定横屏,可配合\"开启自动旋转\"属性使用.">
+    参数 是否开启 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setLockLand(@<是否开启>);
+    }
+
+    方法 锁定横屏 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isLockLand();
+    }
+
+    方法 跟随系统旋转 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isRotateWithSystem();
+    }
+
+    方法 跟随系统旋转 <公开 属性写 注释 = "如果设置为假,系统禁止旋转也会跟着旋转">
+    参数 是否跟随 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setRotateWithSystem(@<是否跟随>);
+    }
+
+    方法 自动选择竖屏或横屏全屏 <公开 属性读 类型 = 逻辑型 注释 = "读取是否根据视频尺寸,自动选择竖屏全屏或者横屏全屏." 注释 = "注意:这时候默认旋转无效." @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isVerticalFullByVideoSize();
+    }
+
+    方法 自动选择竖屏或横屏全屏 <公开 属性写 注释 = "设置是否根据视频尺寸,自动选择竖屏全屏或者横屏全屏.">
+    参数 自动选择 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setAutoFullWithSize(@<自动选择>);
+    }
+
+    方法 支持返回监听 <公开 属性写 注释 = "全屏返回监听,如果设置真默认返回动作无效,并且将触发\"返回键被按下\"事件." 注释 = "包含返回键和全屏返回按键,前提是这两个按键存在.">
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        @   android.view.View.OnClickListener OnClick = new android.view.View.OnClickListener() {
+        @          @Override  public void onClick(android.view.View v) {  @<返回键被按下>();  }
+        @   };
+        @ GetStandardGSYVideoPlayer().setBackFromFullScreenListener(@<是否监听> ? OnClick : null);
+    }
+
+    方法 全屏隐藏标题栏 <公开 属性写 注释 = "设置全屏后隐藏标题栏">
+    参数 是否隐藏 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setFullHideActionBar(@<是否隐藏>);
+    }
+
+    方法 全屏隐藏标题栏 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isFullHideActionBar();
+    }
+
+    方法 全屏隐藏状态栏 <公开 属性写 注释 = "设置全屏后隐藏状态栏">
+    参数 是否隐藏 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setFullHideStatusBar(@<是否隐藏>);
+    }
+
+    方法 全屏隐藏状态栏 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isFullHideStatusBar();
+    }
+
+    方法 支持视频旋转类 <公开 属性写 注释 = "设置旋转类是否生效,默认为真.">
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setNeedOrientationUtils(@<是否支持>);
+    }
+
+    方法 支持视频旋转类 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isNeedOrientationUtils();
+    }
+
+    方法 适配刘海屏 <公开 属性写 注释 = "是否需要适配在竖屏横屏时,由于刘海屏或者打孔屏占据空间,导致标题显示被遮盖的问题." 注释 = "本属性默认为假.">
+    参数 适配 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setNeedAutoAdaptation(@<适配>);
+    }
+
+    方法 适配刘海屏 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isNeedAutoAdaptation();
+    }
+
+    方法 旋转时仅处理横屏 <公开 属性写 注释 = "设置旋转时仅处理横屏">
+    参数 处理横屏 <类型 = 逻辑型>
+    {
+        @ GetStandardGSYVideoPlayer().setOnlyRotateLand(@<处理横屏>);
+    }
+
+    方法 旋转时仅处理横屏 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetStandardGSYVideoPlayer().isOnlyRotateLand();
+    }
+
+    # 方法--
+
+    方法 取IJK管理器 <公开 类型 = IJK播放管理器类 注释 = "如果当前不是ijk内核播放器将返回空对象." @禁止流程检查 = 真>
+    {
+        @ if (GetStandardGSYVideoPlayer().getGSYVideoManager().getPlayer() instanceof @dt<IJK播放管理器类>) {
+        @    return (@dt<IJK播放管理器类>) GetStandardGSYVideoPlayer().getGSYVideoManager().getPlayer();
+        @ }
+        @ return null;
+    }
+
+    # @ android.media.AudioManager audioManager = (android.media.AudioManager) @dt<应用程序>.sGetApp().getSystemService(android.content.Context.AUDIO_SERVICE);
+
+    方法 增大音量 <公开 类型 = 逻辑型 返回值注释 = "返回是否成功" 折叠 @禁止流程检查 = 真>
+    参数 增加的值 <类型 = 整数>
+    {
+        @ if (audioManager == null || @<增加的值> <= 0) return false;
+        @ int currentVolume = audioManager.getStreamVolume(android.media.AudioManager.STREAM_MUSIC);
+        @ int maxVolume = audioManager.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC);
+        @ if (currentVolume < maxVolume) {
+        @    int newVolume = Math.min(currentVolume + @<增加的值>, maxVolume);
+        @    audioManager.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, newVolume, 0);
+        @    return true;
+        @ }
+        @ return false;
+    }
+
+    方法 减小音量 <公开 类型 = 逻辑型 返回值注释 = "返回是否成功" 折叠 @禁止流程检查 = 真>
+    参数 减小的值 <类型 = 整数>
+    {
+        @ if (audioManager == null || @<减小的值> <= 0) return false;
+        @ int currentVolume = audioManager.getStreamVolume(android.media.AudioManager.STREAM_MUSIC);
+        @ if (currentVolume > 0) {
+        @    int newVolume = Math.max(currentVolume - @<减小的值>, 0);
+        @    audioManager.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, newVolume, 0);
+        @    return true;
+        @ }
+        @ return false;
+    }
+
+    方法 置音量 <公开 类型 = 逻辑型 注释 = "直接调整到指定音量" 返回值注释 = "返回是否成功" 折叠 @禁止流程检查 = 真>
+    参数 欲设置的音量 <类型 = 整数>
+    {
+        @ if (audioManager == null) return false;
+        @ int maxVolume = audioManager.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC);
+        @ int targetVolume = Math.max(0, Math.min(@<欲设置的音量>, maxVolume));
+        @ audioManager.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, targetVolume, 0);
+        @ return true;
+    }
+
+    方法 取最大音量 <公开 类型 = 整数 返回值注释 = "如果失败返回-1" 折叠 @禁止流程检查 = 真>
+    {
+        @ if (audioManager == null) return -1;
+        @ return audioManager.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC);
+    }
+
+    方法 取当前音量 <公开 类型 = 整数 返回值注释 = "如果失败返回-1" 折叠 @禁止流程检查 = 真>
+    {
+        @ if (audioManager == null) return -1;
+        @ return audioManager.getStreamVolume(android.media.AudioManager.STREAM_MUSIC);
+    }
+
+    方法 开始窗口全屏 <公开 类型 = GSY播放器 折叠 @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 隐藏标题栏 <类型 = 逻辑型 @默认值 = 真>
+    参数 隐藏状态栏 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ return @dt<GSY播放器>.GetToStandardGSYVideoPlayer((com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer)GetStandardGSYVideoPlayer().startWindowFullscreen(@<所处窗口>,@<隐藏标题栏>,@<隐藏状态栏>));
+    }
+
+    方法 置播放地址 <公开 类型 = 逻辑型 注释 = "设置视频地址" @禁止流程检查 = 真>
+    参数 地址 <类型 = 文本型 注释 = "支持多种协议">
+    参数 边播边缓存 <类型 = 逻辑型>
+    参数 标题 <类型 = 文本型>
+    参数 缓存路径 <类型 = 文本型 注释 = "如果是M3U8或者HLS,请设置为空对象." @默认值 = 空对象>
+    {
+        @ return GetStandardGSYVideoPlayer().setUp(@<地址>,@<边播边缓存>,@<缓存路径>==null ? null : new java.io.File(@<缓存路径>),@<标题>);
+    }
+
+    方法 置播放地址懒加载 <公开 类型 = 逻辑型 注释 = "通常用于列表播放" 折叠 @禁止流程检查 = 真>
+    参数 地址 <类型 = 文本型 注释 = "支持多种协议">
+    参数 边播边缓存 <类型 = 逻辑型>
+    参数 标题 <类型 = 文本型>
+    参数 缓存路径 <类型 = 文本型 注释 = "如果是M3U8或者HLS,请设置为空对象." @默认值 = 空对象>
+    参数 请求头 <类型 = 文本到文本键值对集合类 注释 = "设置请求头信息,无请求头可提供空对象." @默认值 = 空对象>
+    {
+        @ return GetStandardGSYVideoPlayer().setUpLazy(@<地址>,@<边播边缓存>,@<缓存路径>==null ? null : new java.io.File(@<缓存路径>),@<请求头>,@<标题>);
+    }
+
+    方法 取封面布局 <公开 类型 = 相对布局器 折叠 @禁止流程检查 = 真>
+    {
+        @  @dt<相对布局器> volRelativeLayout = null;
+        @ if (GetStandardGSYVideoPlayer().getThumbImageViewLayout() != null){
+        @     volRelativeLayout = new @dt<相对布局器> (GetStandardGSYVideoPlayer().getContext(), GetStandardGSYVideoPlayer().getThumbImageViewLayout(), null);
+        @     volRelativeLayout.@an<onInitControlContent> (GetStandardGSYVideoPlayer().getContext(), null);
+        @ }
+        @ return volRelativeLayout;
+    }
+
+    方法 删除封面 <公开 折叠>
+    {
+        @ GetStandardGSYVideoPlayer().clearThumbImageView();
+    }
+
+    方法 置播放地址_带请求头 <公开 类型 = 逻辑型 折叠 @禁止流程检查 = 真>
+    参数 地址 <类型 = 文本型 注释 = "支持多种协议">
+    参数 边播边缓存 <类型 = 逻辑型>
+    参数 标题 <类型 = 文本型>
+    参数 缓存路径 <类型 = 文本型 注释 = "如果是M3U8或者HLS,请设置为空对象." @默认值 = 空对象>
+    参数 请求头 <类型 = 文本到文本键值对集合类 注释 = "设置请求头信息,无请求头可提供空对象." @默认值 = 空对象>
+    {
+        @ return GetStandardGSYVideoPlayer().setUp(@<地址>,@<边播边缓存>,@<缓存路径>==null ? null : new java.io.File(@<缓存路径>),@<请求头>,@<标题>);
+    }
+
+    方法 重置 <公开 折叠>
+    {
+        @ GetStandardGSYVideoPlayer().onVideoReset();
+    }
+
+    方法 暂停 <公开 注释 = "暂停播放">
+    {
+        @ GetStandardGSYVideoPlayer().onVideoPause();
+    }
+
+    方法 继续播放 <公开 注释 = "继续播放">
+    {
+        @ GetStandardGSYVideoPlayer().onVideoResume();
+    }
+
+    方法 清空缓存 <公开>
+    {
+        @ GetStandardGSYVideoPlayer().clearCurrentCache();
+    }
+
+    方法 释放 <公开>
+    {
+        @ GetStandardGSYVideoPlayer().release();
+    }
+
+    方法 准备就绪后播放 <公开>
+    {
+        @ GetStandardGSYVideoPlayer().startAfterPrepared();
+    }
+
+    方法 初始化GIF <公开 注释 = "如果要进行gif截图,务必首先调用本方法,然后再去调用\"GIF截图\"方法进行截图." 注释 = "正确的调用顺序如下:" 注释 = " 1. 初始化GIF()" 注释 = " 2. GIF截图()"
+            注释 = " 3. GIF截图完毕()" 注释 = "注意:本方法会触发\"生成GIF完毕\"和\"生成GIF进度\"事件.">
+    参数 每帧间隔 <类型 = 整数 注释 = "毫秒" @默认值 = 0>
+    参数 采样率 <类型 = 整数 注释 = "越大图片越小，越大图片越模糊，需要处理的时长越短." @默认值 = 1>
+    参数 缩减尺寸比例 <类型 = 整数 注释 = "对生成的截图进行缩减，越大图片越模糊，需要处理的时长越短." @默认值 = 5>
+    参数 截图频率 <类型 = 整数 注释 = "毫秒单位,用在定时获取帧图片,越大获取的越少." @默认值 = 50>
+    {
+        @ mGifCreateHelper = new GifCreateHelper(GetStandardGSYVideoPlayer(), gifListener,@<每帧间隔>,@<采样率>,@<缩减尺寸比例>,@<截图频率>);
+    }
+
+    方法 GIF截图 <公开 注释 = "想要进行gif截图首先需要调用\"初始化GIF\"进行初始化,然后再调用本方法." 注释 = "正确的调用顺序如下:" 注释 = " 1. 初始化GIF()" 注释 = " 2. GIF截图()"
+            注释 = " 3. GIF截图完毕()">
+    参数 缓存路径 <类型 = 文件名类 注释 = "GIF临时缓存路径">
+    {
+        @ if(mGifCreateHelper!=null)
+        @       mGifCreateHelper.startGif(@<缓存路径>);
+    }
+
+    方法 GIF截图完毕 <公开 注释 = "正确的调用顺序如下:" 注释 = " 1. 初始化GIF()" 注释 = " 2. GIF截图()" 注释 = " 3. GIF截图完毕()">
+    参数 GIF保存路径 <类型 = 文件名类>
+    {
+        @ if(mGifCreateHelper!=null)
+        @       mGifCreateHelper.stopGif(@<GIF保存路径>);
+    }
+
+    方法 生成GIF <公开 注释 = "一个单独的生成GIF图的方法." 注释 = "本方法会触发\"生成GIF完毕\"和\"生成GIF进度\"事件.">
+    参数 GIF保存路径 <类型 = 文件名类>
+    参数 位图集合 <类型 = 文本列表类>
+    参数 每帧间隔 <类型 = 整数 注释 = "毫秒" @默认值 = 0>
+    参数 采样率 <类型 = 整数 注释 = "越大图片越小，越大图片越模糊，需要处理的时长越短." @默认值 = 1>
+    参数 缩减尺寸比例 <类型 = 整数 注释 = "对生成的截图进行缩减，越大图片越模糊，需要处理的时长越短." @默认值 = 5>
+    {
+        @ if(mGifCreateHelper!=null)
+        @    mGifCreateHelper.createGif(@<GIF保存路径>,@<位图集合>,@<每帧间隔>,@<采样率>,@<缩减尺寸比例>,gifListener);
+    }
+
+    方法 播放 <公开 注释 = "播放视频">
+    {
+        @ GetStandardGSYVideoPlayer().startPlayLogic();
+    }
+
+    方法 置全屏逻辑 <公开 注释 = "设置播放器在全屏状态下的显示逻辑">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 隐藏标题栏 <类型 = 逻辑型 @默认值 = 真>
+    参数 隐藏状态栏 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ GetStandardGSYVideoPlayer().startWindowFullscreen(@<所处窗口>,@<隐藏标题栏>,@<隐藏状态栏>);
+    }
+
+    方法 置定位条图像 <公开 注释 = "设置底部弹出的定位条的图像">
+    参数 进度背景图 <类型 = 可绘制对象类>
+    参数 进度滑块 <类型 = 可绘制对象类>
+    {
+        @ GetStandardGSYVideoPlayer().setBottomShowProgressBarDrawable(@<进度背景图>,@<进度滑块>);
+    }
+
+    方法 置进度条图像 <公开 注释 = "设置底部非弹出形式的进度条图像">
+    参数 进度背景图 <类型 = 可绘制对象类>
+    {
+        @ GetStandardGSYVideoPlayer().setBottomProgressBarDrawable(@<进度背景图>);
+    }
+
+    方法 置声音进度条图像 <公开>
+    参数 进度背景图 <类型 = 可绘制对象类>
+    {
+        @ GetStandardGSYVideoPlayer().setDialogVolumeProgressBar(@<进度背景图>);
+    }
+
+    方法 置中间进度条图像 <公开>
+    参数 进度背景图 <类型 = 可绘制对象类>
+    {
+        @ GetStandardGSYVideoPlayer().setDialogProgressBar(@<进度背景图>);
+    }
+
+    方法 置中间进度条文本颜色 <公开>
+    参数 高亮颜色 <类型 = 整数>
+    参数 正常颜色 <类型 = 整数>
+    {
+        @ GetStandardGSYVideoPlayer().setDialogProgressColor(@<高亮颜色>,@<正常颜色>);
+    }
+
+    方法 截图 <公开 注释 = "将触发\"获取截图完毕\"事件.">
+    参数 是否高清 <类型 = 逻辑型 注释 = "是否获取高清图">
+    {
+        @ GetStandardGSYVideoPlayer().taskShotPic(new com.shuyu.gsyvideoplayer.listener.GSYVideoShotListener(){
+        @    @Override public void getBitmap(@dt<位图类> bitmap){      @<获取截图完毕>(bitmap); }
+        @ },@<是否高清>);
+    }
+
+    方法 保存截图 <公开 注释 = "将触发\"保存截图完毕\"事件">
+    参数 保存位置 <类型 = 文本型>
+    参数 是否高清 <类型 = 逻辑型 注释 = "是否获取高清图">
+    {
+        @ GetStandardGSYVideoPlayer().saveFrame(
+        @     new java.io.File(@<保存位置>),
+        @     @<是否高清>,
+        @     new com.shuyu.gsyvideoplayer.listener.GSYVideoShotSaveListener() {
+        @         @Override 
+        @         public void result(boolean success, java.io.File file) { 
+        @             @<保存截图完毕>(success, file); 
+        @         }
+        @     }
+        @ );
+    }
+
+    方法 重启定时任务 <公开>
+    {
+        @ GetStandardGSYVideoPlayer().restartTimerTask();
+    }
+
+    方法 置滤镜 <公开 注释 = "设置视频滤镜">
+    参数 滤镜对象 <类型 = GSY滤镜基础类 注释 = "参考\"GSY滤镜XXX\"系列对象.">
+    {
+        @ GetStandardGSYVideoPlayer().setEffectFilter(@<滤镜对象>);
+    }
+
+    方法 显示小窗口 <公开>
+    参数 位置 <类型 = 坐标类>
+    参数 隐藏标题栏 <类型 = 逻辑型 @默认值 = 真>
+    参数 隐藏状态栏 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ GetStandardGSYVideoPlayer().showSmallVideo(@<位置>,@<隐藏标题栏>,@<隐藏状态栏>);
+    }
+
+    方法 隐藏小窗口 <公开>
+    {
+        @ GetStandardGSYVideoPlayer().hideSmallVideo();
+    }
+
+    方法 取全屏播放器 <公开 类型 = GSY播放器 @禁止流程检查 = 真>
+    {
+        @ return @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)GetStandardGSYVideoPlayer().getFullWindowPlayer());
+    }
+
+    方法 取小窗口播放器 <公开 类型 = GSY播放器 @禁止流程检查 = 真>
+    {
+        @ return @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)GetStandardGSYVideoPlayer().getSmallWindowPlayer());
+    }
+
+    方法 取当前播放器 <公开 类型 = GSY播放器 @禁止流程检查 = 真>
+    {
+        @ return @dt<GSY播放器>.GetToStandardGSYVideoPlayer((StandardGSYVideoPlayer)GetStandardGSYVideoPlayer().getCurrentPlayer());
+    }
+
+    方法 取管理器 <公开 类型 = GSY视频管理器 @禁止流程检查 = 真>
+    {
+        @ return (@dt<GSY视频管理器>)GetStandardGSYVideoPlayer().getGSYVideoManager();
+    }
+
+    # 事件--
+
+    方法 返回键被按下 <公开 定义事件 类型 = 整数 注释 = "需要设置\"支持返回监听=真\"本事件才会触发.">
+
+    方法 生成GIF进度 <公开 定义事件 类型 = 整数 注释 = "务必首先调用\"初始化GIF\"方法,才能正常进行gif截图操作.">
+    参数 当前进度 <类型 = 整数>
+    参数 总数 <类型 = 整数>
+
+    方法 生成GIF完毕 <公开 定义事件 类型 = 整数 注释 = "务必首先调用\"初始化GIF\"方法,才能正常进行gif截图操作.">
+    参数 是否成功 <类型 = 逻辑型>
+    参数 位置 <类型 = 文件名类>
+
+    方法 保存截图完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"保存截图\"触发本事件">
+    参数 是否成功 <类型 = 逻辑型>
+    参数 位置 <类型 = 文件名类>
+
+    方法 获取截图完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"获取截图\"触发本事件.">
+    参数 截图内容 <类型 = 位图类>
+
+    方法 播放状态被改变 <公开 定义事件 类型 = 整数 注释 = "需要设置\"支持播放状态监听\"属性">
+    参数 当前状态 <类型 = GSY播放状态>
+
+    方法 开始加载 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",当视频开始加载触发本事件" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 加载成功 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",视频加载成功触发本事件" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 开始播放被单击 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",点击了开始播放按钮后触发本事件" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 错误下的开始按钮被单击 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",点击了错误状态下的开始按键" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 停止播放被单击 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",点击了播放状态下的开始按键(准备停止)" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 全屏状态停止播放被单击 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",点击了全屏播放状态下的开始按键(准备停止)" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 继续播放被单击 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",点击了暂停状态下的开始按键(继续播放)" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 全屏状态继续播放被单击 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",点击了全屏暂停状态下的开始按键(继续播放)" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 空白位置被单击 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",空白位置被单击后触发本事件" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 全屏状态空白位置被单击 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",全屏状态下空白位置被单击后触发本事件" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 播放完毕 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",播放完毕后触发本事件" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 非正常播放完毕 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",非正常情况下播放完毕(比如:视频存在问题,网络异常等..)" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 进入全屏 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",进入全屏时触发本事件">
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 退出全屏 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",退出全屏触发本事件">
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 进入小窗口 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",进入小窗口后触发本事件" 折叠>
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 退出小窗口 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",退出小窗口时触发本事件">
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 触摸调整声音 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",通过触摸功能调整声音时触发本事件">
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 触摸调整进度 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",通过触摸调整进度时触发本事件">
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 触摸调整亮度 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",通过触摸调整亮度时触发本事件">
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 播放错误 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",播放错误触发本事件">
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 单击空白区域开始播放 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",点击了空白区域开始播放时触发本事件">
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 播放中的空白区域被单击 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",单击了播放中的空白区域时触发本事件">
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 全屏播放的空白区域被单击 <公开 定义事件 类型 = 整数 注释 = "设置\"支持播放器控制监听\",本事件才会触发.">
+    参数 地址 <类型 = 文本型 注释 = "返回视频地址">
+    参数 标题 <类型 = 文本型 注释 = "返回视频标题">
+    参数 播放器组件 <类型 = GSY播放器 注释 = "返回当前播放器组件">
+
+    方法 播放进度被改变 <公开 定义事件 类型 = 整数 注释 = "需要设置\"支持进度监听\"属性.">
+    参数 播放进度 <类型 = 长整数 注释 = "秒单位,暂停后再播放可能会有跳动.">
+    参数 内存缓冲进度 <类型 = 长整数 注释 = "毫秒单位,可能会有0值.">
+    参数 播放位置 <类型 = 长整数 注释 = "毫秒单位,暂停后再播放可能会有跳动">
+    参数 总时长 <类型 = 长整数 注释 = "毫秒单位">
+
+    方法 锁屏被单击 <公开 定义事件 类型 = 整数 注释 = "需要设置\"支持锁屏单击监听\"属性">
+    参数 被单击组件 <类型 = 窗口组件>
+    参数 是否锁屏 <类型 = 逻辑型>
+
+    方法 全屏按钮被单击 <公开 定义事件 类型 = 整数 注释 = "当视频播放器的全屏按钮被单击触发本事件." 注释 = "注意:需要设置\"支持返回和全屏按钮监听=真\".">
+    参数 返回组件 <类型 = 图片框 注释 = "获取全屏按钮组件">
+
+    方法 返回按钮被单击 <公开 定义事件 类型 = 整数 注释 = "当视频播放器的返回按钮被单击触发本事件." 注释 = "注意:需要设置\"支持返回和全屏按钮监听=真\".">
+    参数 返回组件 <类型 = 图片框 注释 = "获取返回按钮组件">
+}
+
+类 IJK播放管理器类 <公开 @文档 = "category = \"管理器\"" @别名 = "com.shuyu.gsyvideoplayer.player.IjkPlayerManager" @禁止创建对象 = 真>
+{
+    方法 倍速播放 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = IJK播放管理器类>
+    参数 倍速 <类型 = 单精度小数>
+    {
+        @ @<当前对象>.setSpeedPlaying(@<倍速>,true);
+    }
+
+    方法 静音 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = IJK播放管理器类>
+    参数 是否静音 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setNeedMute(@<是否静音>);
+    }
+
+    方法 正在播放 <公开 静态 属性读 类型 = 逻辑型 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.isPlaying()
+    }
+
+    方法 播放位置 <公开 静态 属性写 注释 = "设置当前播放位置">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    参数 位置 <类型 = 长整数 注释 = "毫秒时间">
+    {
+        @ @<当前对象>.seekTo(@<位置>);
+    }
+
+    方法 播放位置 <公开 静态 属性读 类型 = 长整数 注释 = "获取当前播放位置" @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.getCurrentPosition()
+    }
+
+    方法 总时长 <公开 静态 属性读 类型 = 长整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.getDuration()
+    }
+
+    # ---
+
+    方法 释放渲染 <公开 静态 注释 = "释放画面渲染" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.releaseSurface()
+    }
+
+    方法 释放 <公开 静态 注释 = "释放播放器" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.release()
+    }
+
+    方法 取网络速度 <公开 静态 类型 = 长整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.getNetSpeed()
+    }
+
+    方法 开始播放 <公开 静态 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.start()
+    }
+
+    方法 停止播放 <公开 静态 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.stop()
+    }
+
+    方法 暂停播放 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.pause()
+    }
+
+    方法 取视频宽度 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.getVideoWidth()
+    }
+
+    方法 取视频高度 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.getVideoHeight()
+    }
+
+    方法 取轨道信息 <公开 静态 类型 = "IJK轨道信息类[]" @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    {
+        @ @<当前对象>.getTrackInfo()
+    }
+
+    方法 选择轨道 <公开 静态 注释 = "选择一个音频轨道" @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    参数 轨道索引 <类型 = 整数>
+    {
+        @ @<当前对象>.selectTrack(@<轨道索引>)
+    }
+
+    方法 取消选择轨道 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK播放管理器类>
+    参数 轨道索引 <类型 = 整数>
+    {
+        @ @<当前对象>.deselectTrack(@<轨道索引>)
+    }
+}
+
+类 IJK轨道信息类 <公开 @文档 = "category = \"轨道\"" @别名 = "tv.danmaku.ijk.media.player.misc.IjkTrackInfo" @禁止创建对象 = 真>
+{
+    方法 语言 <公开 静态 属性读 类型 = 文本型 注释 = "获取轨道语言" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = IJK轨道信息类>
+    {
+        @ @<当前对象>.getLanguage()
+    }
+
+    方法 类型 <公开 静态 属性读 类型 = IJK轨道类型 注释 = "获取轨道类型" 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = IJK轨道信息类>
+    {
+        @ return (@dt<IJK轨道类型>)@<当前对象>.getTrackType();
+    }
+}
+
+类 IJK轨道类型 <公开 @文档 = "category = \"轨道.辅助类\"" @常量类 = 整数>
+{
+    常量 音频轨道 <公开 值 = @tv.danmaku.ijk.media.player.misc.MEDIA_TRACK_TYPE_AUDIO 编辑时信息 = "0, 1B5FE4, 0, 0">
+    常量 元数据轨道 <公开 值 = @tv.danmaku.ijk.media.player.misc.MEDIA_TRACK_TYPE_METADATA 编辑时信息 = "0, 1B5FE4, 0, 0">
+    常量 字幕轨道1 <公开 值 = @tv.danmaku.ijk.media.player.misc.MEDIA_TRACK_TYPE_SUBTITLE 编辑时信息 = "0, 1B5FE4, 0, 0">
+    常量 字幕轨道2 <公开 值 = @tv.danmaku.ijk.media.player.misc.MEDIA_TRACK_TYPE_TIMEDTEXT 编辑时信息 = "0, 1B5FE4, 0, 0">
+    常量 未知轨道 <公开 值 = @tv.danmaku.ijk.media.player.misc.MEDIA_TRACK_TYPE_UNKNOWN 编辑时信息 = "0, 1B5FE4, 0, 0">
+    常量 视频轨道 <公开 值 = @tv.danmaku.ijk.media.player.misc.MEDIA_TRACK_TYPE_VIDEO 编辑时信息 = "0, 1B5FE4, 0, 0">
+}
+
+# 滤镜类--
+
+类 GSY滤镜基础类 <公开 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.view.GSYVideoGLView.ShaderInterface"
+        @文档 = "category = \"辅助类.滤镜\"">
+
+类 GSY滤镜自动修复 <公开 基础类 = GSY滤镜基础类 注释 = "它可以根据图像的直方图均衡化来自动修复视频." 注释 = "该滤镜可以自动检测图像中的噪点和亮度不平衡,并根据这些信息进行调整,以使图像看起来更加清晰和自然." 折叠
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.AutoFixEffect" @禁止创建对象 = 真 @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜自动修复 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "范围0-1">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.AutoFixEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜马赛克 <公开 基础类 = GSY滤镜基础类 注释 = "马赛克效果滤镜" 折叠 @别名 = "com.voldp.gsyvideoplayer.effect.PixelationEffect"
+        @文档 = "category = \"辅助类.滤镜\"" @java.外部源文件 = "java\\PixelationEffect.java">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜马赛克 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "范围0-100,数值越大马赛克越强.">
+    {
+        @ new com.voldp.gsyvideoplayer.effect.PixelationEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜去色 <公开 基础类 = GSY滤镜基础类 注释 = "黑白效果滤镜" 折叠2 编辑时信息 = "58FFA, 0, 0, 0"
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.BlackAndWhiteEffect" @文档 = "category = \"辅助类.滤镜\"">
+
+类 GSY滤镜对比度 <公开 基础类 = GSY滤镜基础类 折叠 @别名 = "com.shuyu.gsyvideoplayer.render.effect.ContrastEffect" @禁止创建对象 = 真
+        @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜对比度 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "范围应在0.1-2.0之间,1.0为正常值.">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.ContrastEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜交叉处理 <公开 基础类 = GSY滤镜基础类 注释 = "在这种效果下,红色和绿色通道会增强,而蓝色通道会被限制." 注释 = "可以使视频更加生动、鲜明和有趣."
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.CrossProcessEffect" @文档 = "category = \"辅助类.滤镜\"">
+
+类 GSY滤镜黑白纪录片 <公开 基础类 = GSY滤镜基础类 注释 = "在这种效果下,视频会呈现出黑白色调,并且画面会比较暗淡和模糊." 注释 = "这种效果通常用于模拟老旧的胶片或者黑白电影的效果,以达到一种复古、怀旧或者艺术的感觉."
+        折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.DocumentaryEffect" @文档 = "category = \"辅助类.滤镜\"">
+
+类 GSY滤镜双色显示 <公开 基础类 = GSY滤镜基础类 注释 = "在这种效果下，视频会被转换为只有两种颜色色调的画面，通常是黑色和白色."
+        注释 = "这种效果可以用于制作一些艺术性的短片或者广告,以突出视频的主题和情感,并且可以使视频更加简洁、清晰和易于理解." 折叠 折叠2 编辑时信息 = "B4FF4, 0, 0, 0"
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.DuotoneEffect" @禁止创建对象 = 真 @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜双色显示 折叠 @嵌入式方法 = "">
+    参数 第一颜色 <类型 = 整数>
+    参数 第二颜色 <类型 = 整数>
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.DuotoneEffect(@<第一颜色>,@<第二颜色>)
+    }
+}
+
+类 GSY滤镜反光填充 <公开 基础类 = GSY滤镜基础类 注释 = "在这种效果下,视频会被添加一些反光效果,使画面看起来更加明亮和生动." 注释 = "这种效果通常用于模拟日光或者灯光照射的效果,以突出视频的主题和情感." 折叠 折叠2
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.FillLightEffect" @禁止创建对象 = 真 @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜反光填充 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "范围0-1">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.FillLightEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜灰度系数 <公开 基础类 = GSY滤镜基础类 注释 = "在这种效果下,视频会被调整到一个更合适的亮度范围,以使画面看起来更加自然和舒适." 折叠 折叠2
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.GammaEffect" @禁止创建对象 = 真 @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜灰度系数 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "范围0.0 - 2.0">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.GammaEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜噪点 <公开 基础类 = GSY滤镜基础类 注释 = "在这种效果下,视频会被添加一些类似于电影胶片上的颗粒感和噪点效果，以使画面看起来更加真实和自然."
+        注释 = "这种效果通常用于模拟老旧的胶片或者黑白电影的效果,以达到一种复古、怀旧或者艺术的感觉." 折叠 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.GrainEffect"
+        @禁止创建对象 = 真 @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜噪点 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "范围0-1,数值越大噪点越多.">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.GrainEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜色相 <公开 基础类 = GSY滤镜基础类 注释 = "处理色相" 折叠 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.HueEffect" @禁止创建对象 = 真
+        @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜色相 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "范围0-360">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.HueEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜反色 <公开 基础类 = GSY滤镜基础类 注释 = "反转视频颜色" 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.InvertColorsEffect"
+        @文档 = "category = \"辅助类.滤镜\"">
+
+类 GSY滤镜胶片相机 <公开 基础类 = GSY滤镜基础类 注释 = "在这种效果下,视频会被调整到一个类似于老式胶片相机的效果." 折叠2 编辑时信息 = "1A2FE5, 0, 0, 0"
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.LamoishEffect" @文档 = "category = \"辅助类.滤镜\"">
+
+类 GSY滤镜分色效果 <公开 基础类 = GSY滤镜基础类 注释 = "在这种效果下,视频会被分成多个色彩通道,然后分别调整每个通道的亮度和对比度等方面."
+        注释 = "这种效果通常用于模拟老式电影或者黑白电影的效果，以达到一种复古、怀旧或者艺术的感觉." 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.PosterizeEffect"
+        @文档 = "category = \"辅助类.滤镜\"">
+
+类 GSY滤镜径向模糊 <公开 基础类 = GSY滤镜基础类 折叠 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.BarrelBlurEffect"
+        @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜径向模糊 @嵌入式方法 = "">
+    参数 值 <类型 = 整数>
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.BarrelBlurEffect(@<值>)
+    }
+}
+
+类 GSY滤镜饱和度 <公开 基础类 = GSY滤镜基础类 注释 = "色彩饱和度" 注释 = "" 折叠 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.SaturationEffect"
+        @禁止创建对象 = 真 @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜饱和度 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "介于-1和1之间, 0表示没有变化, -1表示完全去饱和,即灰度.">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.SaturationEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜复古棕褐色调 <公开 基础类 = GSY滤镜基础类 注释 = "它将图像的色彩调整为类似于老式胶片的颜色，具有温暖、柔和的感觉." 折叠2
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.SepiaEffect" @文档 = "category = \"辅助类.滤镜\"">
+
+类 GSY滤镜锐化 <公开 基础类 = GSY滤镜基础类 注释 = "它通过调整图像的亮度、对比度和细节等方面, 使画面更加清晰、明亮、鲜明." 折叠 折叠2
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.SharpnessEffect" @禁止创建对象 = 真 @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜锐化 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "范围0-1">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.SharpnessEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜色调 <公开 基础类 = GSY滤镜基础类 注释 = "调整色调(色温)" 折叠 折叠2 编辑时信息 = "18AFE7, 0, 0, 0"
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.TemperatureEffect" @禁止创建对象 = 真 @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜色调 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "介于0和1之间,0表示冷色调,1表示暖色调,值为0.5表示没有变化.">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.TemperatureEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜着色 <公开 基础类 = GSY滤镜基础类 注释 = "用指定的颜色对视频进行着色" 折叠 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.TintEffect"
+        @禁止创建对象 = 真 @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜着色 @嵌入式方法 = "">
+    参数 颜色值 <类型 = 整数>
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.TintEffect(@<颜色值>)
+    }
+}
+
+类 GSY滤镜虚化 <公开 基础类 = GSY滤镜基础类 注释 = "通常用于淡化图像的边缘,使画面看起来更加柔和." 折叠 折叠2
+        @别名 = "com.shuyu.gsyvideoplayer.render.effect.VignetteEffect" @禁止创建对象 = 真 @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜虚化 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "范围0-1">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.VignetteEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜取消 <公开 基础类 = GSY滤镜基础类 注释 = "无任何效果" 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.NoEffect"
+        @文档 = "category = \"辅助类.滤镜\"">
+
+类 GSY滤镜重叠 <公开 基础类 = GSY滤镜基础类 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.OverlayEffect" @文档 = "category = \"辅助类.滤镜\"">
+
+类 GSY滤镜简单模糊 <公开 基础类 = GSY滤镜基础类 折叠 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.SampleBlurEffect" @禁止创建对象 = 真
+        @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜简单模糊 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "数值越大越模糊">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.SampleBlurEffect((float)@<值>)
+    }
+}
+
+类 GSY滤镜高斯模糊 <公开 基础类 = GSY滤镜基础类 折叠 折叠2 @别名 = "com.shuyu.gsyvideoplayer.render.effect.GaussianBlurEffect" @禁止创建对象 = 真
+        @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜高斯模糊 @嵌入式方法 = "">
+    参数 模糊半径 <类型 = 小数 注释 = "数值越大越模糊">
+    参数 模糊类型 <类型 = 整数 注释 = "1 标准;" 注释 = "2 平滑;" 注释 = "3 多峰.">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.GaussianBlurEffect((float)@<模糊半径>,@<模糊类型>)
+    }
+}
+
+类 GSY滤镜亮度 <公开 基础类 = GSY滤镜基础类 折叠 @别名 = "com.shuyu.gsyvideoplayer.render.effect.BrightnessEffect" @禁止创建对象 = 真
+        @文档 = "category = \"辅助类.滤镜\"">
+{
+    方法 创建 <公开 静态 类型 = GSY滤镜亮度 @嵌入式方法 = "">
+    参数 值 <类型 = 小数 注释 = "范围0-2,提供1表示正常.">
+    {
+        @ new com.shuyu.gsyvideoplayer.render.effect.BrightnessEffect((float)@<值>)
+    }
+}
+
+# ==
+
+类 GSY视频旋转类 <公开 @文档 = "category = \"辅助类\"" @别名 = "com.shuyu.gsyvideoplayer.utils.OrientationUtils" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = GSY视频旋转类 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 播放器组件 <类型 = GSY播放器>
+    参数 旋转配置 <类型 = GSY视频旋转配置 注释 = "可空" @默认值 = 空对象>
+    {
+        @ new com.shuyu.gsyvideoplayer.utils.OrientationUtils(@<所处窗口>,@<播放器组件>.GetStandardGSYVideoPlayer(),@<旋转配置>)
+    }
+
+    方法 取消监听 <公开 静态 注释 = "取消旋转监听" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转类>
+    {
+        @ @<当前对象>.releaseListener()
+    }
+
+    方法 开始切换 <公开 静态 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转类>
+    {
+        @ @<当前对象>.resolveByClick()
+    }
+
+    方法 是否为竖屏 <公开 静态 类型 = 逻辑型 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = GSY视频旋转类>
+    {
+        @ return @<当前对象>.getIsLand() != 1;
+    }
+
+    方法 旋转配置 <公开 静态 属性读 类型 = GSY视频旋转配置 注释 = "读取当前设置的旋转配置" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = GSY视频旋转类>
+    {
+        @ return @<当前对象>.getOrientationOption();
+    }
+
+    方法 启用旋转 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转类>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setEnable(@<是否启用>)
+    }
+
+    方法 切换竖屏 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转类>
+    {
+        @ @<当前对象>.backToProtVideo()
+    }
+
+    方法 旋转时仅处理横屏 <公开 静态 注释 = "设置旋转时仅处理横屏" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转类>
+    参数 处理横屏 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setOnlyRotateLand(@<处理横屏>);
+    }
+}
+
+类 GSY视频旋转配置 <公开 注释 = "主要用于设置手机在旋转时的角度配置" 折叠 @文档 = "category = \"辅助类\""
+        @别名 = "com.shuyu.gsyvideoplayer.utils.OrientationOption">
+{
+    方法 横屏角度起始值 <公开 静态 属性写 注释 = "在视频播放控制的功能中, 通常会有横屏模式和竖屏模式两种显示方式." 注释 = "在横屏模式下, 可以通过该函数设置横屏角度的起始值."
+            注释 = "为了确保设备在正常横屏状态下可以正确显示和操作." 折叠>
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    参数 值 <类型 = 整数 注释 = "0-360" @默认值 = 230>
+    {
+        @ @<当前对象>.setNormalLandAngleStart(@<值>);
+    }
+
+    方法 横屏角度起始值 <公开 静态 属性读 类型 = 整数 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    {
+        @ @<当前对象>.getNormalLandAngleStart()
+    }
+
+    方法 横屏角度结束值 <公开 静态 属性写 注释 = "在视频播放控制的功能中, 通常会有横屏模式和竖屏模式两种显示方式." 注释 = "在横屏模式下, 可以通过该函数设置横屏角度的结束值."
+            注释 = "为了确保设备在正常横屏状态下可以正确显示和操作.">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    参数 值 <类型 = 整数 注释 = "0-360" @默认值 = 310>
+    {
+        @ @<当前对象>.setNormalLandAngleEnd(@<值>);
+    }
+
+    方法 横屏角度结束值 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    {
+        @ @<当前对象>.getNormalLandAngleEnd()
+    }
+
+    方法 竖屏角度起始值 <公开 静态 属性写 注释 = "在视频播放控制的功能中, 通常会有横屏模式和竖屏模式两种显示方式." 注释 = "在竖屏模式下, 可以通过该方法设置横屏角度的起始值."
+            注释 = "为了确保设备在正常竖屏状态下可以正确显示和操作.">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    参数 值 <类型 = 整数 注释 = "0-360" @默认值 = 30>
+    {
+        @ @<当前对象>.setNormalPortraitAngleStart(@<值>);
+    }
+
+    方法 竖屏角度起始值 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    {
+        @ @<当前对象>.getNormalPortraitAngleStart()
+    }
+
+    方法 竖屏角度结束值 <公开 静态 属性写 注释 = "在视频播放控制的功能中, 通常会有横屏模式和竖屏模式两种显示方式." 注释 = "在竖屏模式下, 可以通过该方法设置横屏角度的结束值."
+            注释 = "为了确保设备在正常竖屏状态下可以正确显示和操作.">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    参数 值 <类型 = 整数 注释 = "0-360" @默认值 = 330>
+    {
+        @ @<当前对象>.setNormalPortraitAngleEnd(@<值>);
+    }
+
+    方法 竖屏角度结束值 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    {
+        @ @<当前对象>.getNormalPortraitAngleEnd()
+    }
+
+    方法 反向横屏角度起始值 <公开 静态 属性写 注释 = "在视频播放控制的功能中, 通常会有横屏模式和竖屏模式两种显示方式." 注释 = "在横屏模式下, 可以通过该函数设置横屏角度的起始值."
+            注释 = "为了确保设备在正常横屏状态下可以正确显示和操作.">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    参数 值 <类型 = 整数 注释 = "0-360" @默认值 = 30>
+    {
+        @ @<当前对象>.setReverseLandAngleStart(@<值>);
+    }
+
+    方法 反向横屏角度起始值 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    {
+        @ @<当前对象>.getReverseLandAngleStart()
+    }
+
+    方法 反向横屏角度结束值 <公开 静态 属性写 注释 = "在视频播放控制的功能中, 通常会有横屏模式和竖屏模式两种显示方式." 注释 = "在横屏模式下, 可以通过该函数设置横屏角度的结束值."
+            注释 = "为了确保设备在正常横屏状态下可以正确显示和操作.">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    参数 值 <类型 = 整数 注释 = "0-360" @默认值 = 95>
+    {
+        @ @<当前对象>.setReverseLandAngleEnd(@<值>);
+    }
+
+    方法 反向横屏角度结束值 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频旋转配置>
+    {
+        @ @<当前对象>.getReverseLandAngleEnd()
+    }
+}
+
+类 GSY视频管理器基础类 <公开 注释 = "通过\"GSY播放器\"的\"取管理器\"方法可以获取本对象." @文档 = "category = \"辅助类\""
+        @别名 = "com.shuyu.gsyvideoplayer.GSYVideoBaseManager" @禁止创建对象 = 真>
+{
+    方法 播放标记 <公开 静态 属性写 注释 = "设置播放标记">
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    参数 标记 <类型 = 文本型>
+    {
+        @ @<当前对象>.setPlayTag(@<标记>);
+    }
+
+    方法 播放标记 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    {
+        @ @<当前对象>.getPlayTag()
+    }
+
+    方法 播放标记位置 <公开 静态 属性写 注释 = "设置播放标记位置防止错位,并不参与修改播放位置.">
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    参数 位置 <类型 = 整数>
+    {
+        @ @<当前对象>.setPlayPosition(@<位置>);
+    }
+
+    方法 播放标记位置 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    {
+        @ @<当前对象>.getPlayPosition()
+    }
+
+    方法 静音 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    参数 是否静音 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setNeedMute(@<是否静音>);
+    }
+
+    方法 静音 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    {
+        @ @<当前对象>.isNeedMute()
+    }
+
+    方法 视频宽度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    {
+        @ @<当前对象>.getVideoWidth()
+    }
+
+    方法 视频高度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    {
+        @ @<当前对象>.getVideoHeight()
+    }
+
+    方法 删除缓存文件 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    参数 缓存目录 <类型 = 文件名类 注释 = "为空是使用默认目录" @默认值 = 空对象>
+    参数 指定url缓存 <类型 = 文本型 注释 = "为空时清除所有" @默认值 = 空对象>
+    {
+        @ @<当前对象>.clearDefaultCache(@dt<应用程序>.sGetApp(),@<缓存目录>,@<指定url缓存>)
+    }
+
+    方法 是否已缓存 <公开 静态 类型 = 逻辑型 注释 = "播放中的url是否已经缓存" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    {
+        @ @<当前对象>.isCacheFile()
+    }
+
+    方法 打开raw播放支持 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频管理器基础类>
+    {
+        @ @<当前对象>.enableRawPlay(@dt<应用程序>.sGetApp())
+    }
+}
+
+类 GSY视频管理器 <公开 基础类 = GSY视频管理器基础类 注释 = "通过\"GSY播放器\"的\"取管理器\"方法可以获取本对象." 折叠 编辑时信息 = "1E8FE1, 0, 0, 0" @禁止创建对象 = 真
+        @别名 = "com.shuyu.gsyvideoplayer.GSYVideoManager">
+{
+    方法 创建 <公开 静态 类型 = GSY视频管理器 注释 = "创建当前对象" @嵌入式方法 = "">
+    {
+        @ com.shuyu.gsyvideoplayer.GSYVideoManager.instance()
+    }
+
+    方法 释放所有视频 <公开 静态 @嵌入式方法 = "">
+    {
+        @ com.shuyu.gsyvideoplayer.GSYVideoManager.releaseAllVideos()
+    }
+
+    方法 退出全屏 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    {
+        @ com.shuyu.gsyvideoplayer.GSYVideoManager.backFromWindowFull(@<所处窗口>)
+    }
+
+    方法 暂停播放 <公开 静态 @嵌入式方法 = "">
+    {
+        @ com.shuyu.gsyvideoplayer.GSYVideoManager.onPause()
+    }
+
+    方法 恢复播放 <公开 静态 @嵌入式方法 = "">
+    {
+        @ com.shuyu.gsyvideoplayer.GSYVideoManager.onResume()
+    }
+
+    方法 是否为全屏 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    {
+        @ com.shuyu.gsyvideoplayer.GSYVideoManager.isFullState(@<所处窗口>)
+    }
+}
+
+类 GSY全局配置类 <公开 注释 = "通过本类可以进行硬件加速或切换播放内核." 注释 = "注意:本类中的方法为静态方法,设置后全局有效." 编辑时信息 = "F2FF0, 0, 0, 0"
+        @java.导入 = "com.shuyu.gsyvideoplayer.player.PlayerFactory\ncom.shuyu.gsyvideoplayer.utils.GSYVideoType">
+{
+    方法 启用硬解码 <公开 静态 注释 = "设置硬件解码, 注意:需要再播放前设置." @嵌入式方法 = "">
+    {
+        @ com.shuyu.gsyvideoplayer.utils.GSYVideoType.enableMediaCodec()
+    }
+
+    方法 关闭硬解码 <公开 静态 @嵌入式方法 = "">
+    {
+        @ com.shuyu.gsyvideoplayer.utils.GSYVideoType.disableMediaCodec()
+    }
+
+    方法 启用硬解码渲染 <公开 静态 @嵌入式方法 = "">
+    {
+        @ com.shuyu.gsyvideoplayer.utils.GSYVideoType.enableMediaCodecTexture()
+    }
+
+    方法 关闭硬解码渲染 <公开 静态 @嵌入式方法 = "">
+    {
+        @ com.shuyu.gsyvideoplayer.utils.GSYVideoType.disableMediaCodecTexture()
+    }
+
+    方法 是否开启硬解码 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    {
+        @ com.shuyu.gsyvideoplayer.utils.GSYVideoType.isMediaCodec()
+    }
+
+    方法 是否开启硬解码渲染 <公开 静态 @嵌入式方法 = "">
+    {
+        @ com.shuyu.gsyvideoplayer.utils.GSYVideoType.isMediaCodecTexture()
+    }
+
+    方法 取渲染组件 <公开 类型 = GSY渲染组件模式 注释 = "获取当前视频渲染组件." 折叠 @嵌入式方法 = "">
+    {
+        @ (@dt<GSY渲染组件模式>)com.shuyu.gsyvideoplayer.utils.GSYVideoType.getRenderType()
+    }
+
+    方法 置渲染组件 <公开 静态 注释 = "设置当前视频渲染组件." 注释 = "请注意: 如果您需要播放时,支持添加滤镜效果,请使用GL画板组件." @嵌入式方法 = "">
+    参数 所欲设置渲染组件 <类型 = GSY渲染组件模式>
+    {
+        @ com.shuyu.gsyvideoplayer.utils.GSYVideoType.setRenderType((int)@<所欲设置渲染组件>)
+    }
+
+    方法 切换谷歌内核 <公开 静态 注释 = "谷歌开发的EXO播放器,本播放器需要在安卓X系统在才能使用." 编辑时信息 = "B3FF4, 0, 0, 0"
+            @安卓.外部库.安卓X = "libs\\exo\\androidx.media.media-1.7.0.aar\nlibs\\exo\\gsyvideoplayer-exo2-11.2.0.aar\nlibs\\exo\\media3-cast-1.8.0.aar\nlibs\\exo\\media3-common-1.8.0.aar\nlibs\\exo\\media3-container-1.8.0.aar\nlibs\\exo\\media3-database-1.8.0.aar\nlibs\\exo\\media3-datasource-1.8.0.aar\nlibs\\exo\\media3-datasource-rtmp-1.8.0.aar\nlibs\\exo\\media3-decoder-1.8.0.aar\nlibs\\exo\\media3-exoplayer-1.8.0.aar\nlibs\\exo\\media3-exoplayer-dash-1.8.0.aar\nlibs\\exo\\media3-exoplayer-hls-1.8.0.aar\nlibs\\exo\\media3-exoplayer-rtsp-1.8.0.aar\nlibs\\exo\\media3-exoplayer-smoothstreaming-1.8.0.aar\nlibs\\exo\\media3-extractor-1.8.0.aar\nlibs\\exo\\media3-session-1.8.0.aar\nlibs\\exo\\media3-ui-1.8.0.aar"
+            @安卓.外部库.安卓X = "libs\\guava-31.0.1-jre.jar"
+            @安卓.外部库.安卓X = "..\\..\\..\\shared\\extern_lib\\common\\androidx\\multidex-2.0.1.aar" @安卓.Gradle依赖 = "@androidx"
+            @安卓.编译时系统需求 = 35>
+    {
+        @ PlayerFactory.setPlayManager(tv.danmaku.ijk.media.exo2.Exo2PlayerManager.class);
+    }
+
+    方法 切换系统内核 <公开 静态 注释 = "安卓系统自带播放器内核">
+    {
+        @ PlayerFactory.setPlayManager(com.shuyu.gsyvideoplayer.player.SystemPlayerManager.class);
+    }
+
+    方法 切换IJK内核 <公开 静态 注释 = "IJK内核(bilibili播放器)" 编辑时信息 = "B5FF4, 0, 0, 0">
+    {
+        @ PlayerFactory.setPlayManager(com.shuyu.gsyvideoplayer.player.IjkPlayerManager.class);
+    }
+
+    方法 切换阿里内核 <公开 静态 注释 = "阿里开发的免费播放器,收费版请调用\"切换阿里内核_收费\"." 编辑时信息 = "D9FF2, 0, 0, 0" @独有标识 = "com.shuyu.aliplay"
+            @安卓.外部库 = "libs\\ali\\AliyunPlayer-5.4.6.0-full.aar\nlibs\\ali\\gsyvideoplayer-aliplay-11.2.0.aar">
+    {
+        @ PlayerFactory.setPlayManager(com.shuyu.aliplay.AliPlayerManager.class);
+    }
+
+    方法 切换阿里内核_收费 <公开 静态 注释 = "阿里开发的收费播放器,需要申请密钥."
+            注释 = "教程:https://help.aliyun.com/zh/vod/developer-reference/license-authorization-and-management?spm=a2c4g.11186623.0.i13"
+            编辑时信息 = "B4FF4, 0, 0, 0" @安卓.外部库 = "libs\\ali\\AliyunPlayer-7.9.0-full.aar\nlibs\\ali\\gsyvideoplayer-aliplay-11.2.0.aar"
+            @独有标识 = "com.shuyu.aliplay">
+    {
+        @ PlayerFactory.setPlayManager(com.shuyu.aliplay.AliPlayerManager.class);
+    }
+
+    方法 置视频填充方式 <公开 静态 注释 = "设置播放器视频填充方式" @嵌入式方法 = "">
+    参数 填充方式 <类型 = GSY填充方式>
+    {
+        @ com.shuyu.gsyvideoplayer.utils.GSYVideoType.setShowType((int)@<填充方式>)
+    }
+
+    方法 取视频填充方式 <公开 静态 类型 = GSY填充方式 注释 = "取出播放器的填充方式" @嵌入式方法 = "">
+    {
+        @ (@dt<GSY填充方式>)com.shuyu.gsyvideoplayer.utils.GSYVideoType.getShowType()
+    }
+}
+
+类 GSY填充方式 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 默认 <公开 值 = @com.shuyu.gsyvideoplayer.utils.GSYVideoType.SCREEN_TYPE_DEFAULT>
+    常量 十六比九 <公开 值 = @com.shuyu.gsyvideoplayer.utils.GSYVideoType.SCREEN_TYPE_16_9 注释 = "16:9比例">
+    常量 四比三 <公开 值 = @com.shuyu.gsyvideoplayer.utils.GSYVideoType.SCREEN_TYPE_4_3 注释 = "4:3比例">
+    常量 全屏裁剪 <公开 值 = @com.shuyu.gsyvideoplayer.utils.GSYVideoType.SCREEN_TYPE_FULL>
+    常量 全屏拉伸 <公开 值 = @com.shuyu.gsyvideoplayer.utils.GSYVideoType.SCREEN_MATCH_FULL>
+}
+
+类 GSY视频辅助类 <公开 注释 = "可通过\"创建\"方法创建本对象." @文档 = "category = \"辅助类\"" @禁止创建对象 = 真
+        @别名 = "com.shuyu.gsyvideoplayer.utils.GSYVideoHelper">
+{
+    方法 配置 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY视频辅助类>
+    参数 配置对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.setGsyVideoOptionBuilder(@<配置对象>);
+    }
+
+    方法 配置 <公开 静态 属性读 类型 = GSY辅助配置类 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = GSY视频辅助类>
+    {
+        @ return (@dt<GSY辅助配置类>)@<当前对象>.getGsyVideoOptionBuilder();
+    }
+
+    方法 标记 <公开 静态 属性读 类型 = 文本型 注释 = "获取视频标记" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    {
+        @ @<当前对象>.getPlayTAG()
+    }
+
+    方法 位置 <公开 静态 属性读 类型 = 整数 注释 = "获取视频位置" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    {
+        @ @<当前对象>.getPlayPosition()
+    }
+
+    方法 播放器 <公开 静态 属性读 类型 = GSY播放器 注释 = "获取当前播放器" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = GSY视频辅助类>
+    {
+        @ return @dt<GSY播放器>.GetToStandardGSYVideoPlayer(@<当前对象>.getGsyVideoPlayer());
+    }
+
+    # 方法--
+
+    方法 创建 <公开 静态 类型 = GSY视频辅助类 @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 播放器 <类型 = GSY播放器 @默认值 = 空对象>
+    {
+        @ return new com.shuyu.gsyvideoplayer.utils.GSYVideoHelper(@<所处窗口>,@<播放器>==null ? new com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer(@<所处窗口>) : @<播放器>.GetStandardGSYVideoPlayer());
+    }
+
+    方法 添加视频 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    参数 位置 <类型 = 整数>
+    参数 封面组件 <类型 = 窗口组件>
+    参数 标记 <类型 = 文本型>
+    参数 容器组件 <类型 = 窗口容器组件>
+    参数 播放按键 <类型 = 窗口组件>
+    {
+        @ @<当前对象>.addVideoPlayer(@<位置>,@<封面组件>.GetView(),@<标记>,@<容器组件>.GetViewGroup(),@<播放按键>.GetView())
+    }
+
+    方法 置位置和标记 <公开 静态 注释 = "设置列表播放中的位置和标记,防止错位." @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    参数 位置 <类型 = 整数>
+    参数 标记 <类型 = 文本型>
+    {
+        @ @<当前对象>.setPlayPositionAndTag(@<位置>,@<标记>)
+    }
+
+    方法 开始播放 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    {
+        @ @<当前对象>.startPlay()
+    }
+
+    方法 释放视频 <公开 静态 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    {
+        @ @<当前对象>.releaseVideoPlayer()
+    }
+
+    方法 显示小屏幕 <公开 静态 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    参数 尺寸 <类型 = 坐标类>
+    参数 显示标题栏 <类型 = 逻辑型 @默认值 = 假>
+    参数 显示状态栏 <类型 = 逻辑型 @默认值 = 假>
+    {
+        @ @<当前对象>.showSmallVideo(@<尺寸>,@<显示标题栏>,@<显示状态栏>)
+    }
+
+    方法 隐藏小屏幕 <公开 静态 注释 = "取消小屏幕恢复原状" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    {
+        @ @<当前对象>.smallVideoToNormal()
+    }
+
+    方法 置全屏显示的容器组件 <公开 静态 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    参数 欲显示的组件 <类型 = 窗口容器组件>
+    {
+        @ @<当前对象>.setFullViewContainer(@<欲显示的组件>.GetViewGroup())
+    }
+
+    方法 置旋转配置 <公开 静态 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    参数 旋转配置 <类型 = GSY视频旋转类>
+    {
+        @ @<当前对象>.setOrientationOption(@<旋转配置>)
+    }
+
+    方法 是否全屏 <公开 静态 类型 = 逻辑型 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    {
+        @ @<当前对象>.isFull()
+    }
+
+    方法 是否为小屏 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    {
+        @ @<当前对象>.isSmall()
+    }
+
+    方法 处理返回 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频辅助类>
+    {
+        @ @<当前对象>.backFromFull()
+    }
+}
+
+类 GSY辅助配置类 <公开 基础类 = GSY辅助配置基础类 @文档 = "category = \"辅助类\""
+        @别名 = "com.shuyu.gsyvideoplayer.utils.GSYVideoHelper.GSYVideoHelperBuilder">
+{
+    方法 隐藏标题栏 <公开 静态 属性读 类型 = 逻辑型 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.isHideActionBar()
+    }
+
+    方法 隐藏标题栏 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = GSY辅助配置类>
+    参数 是否隐藏 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setHideActionBar(@<是否隐藏>);
+    }
+
+    方法 隐藏状态栏 <公开 静态 属性读 类型 = 逻辑型 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.isHideStatusBar()
+    }
+
+    方法 隐藏状态栏 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY辅助配置类>
+    参数 是否隐藏 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setHideStatusBar(@<是否隐藏>);
+    }
+
+    方法 全屏播放锁定 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY辅助配置类>
+    参数 是否锁定 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setNeedLockFull(@<是否锁定>);
+    }
+
+    方法 缩小后分辨率 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.getShrinkImageRes()
+    }
+
+    方法 放大后分辨率 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.getEnlargeImageRes()
+    }
+
+    方法 位置标记 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.getPlayPosition()
+    }
+
+    方法 开始播放位置 <公开 静态 属性读 类型 = 长整数 注释 = "读取视频开始播放位置" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.getSeekOnStart()
+    }
+
+    方法 触摸定位条快进比例 <公开 静态 属性读 类型 = 小数 注释 = "读取快进比例" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ (double)@<当前对象>.getSeekRatio()
+    }
+
+    方法 倍速播放 <公开 静态 属性读 类型 = 单精度小数 注释 = "读取当前倍速播放数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.getSpeed()
+    }
+
+    方法 地址 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.getUrl()
+    }
+
+    方法 标记 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.getPlayTag()
+    }
+
+    方法 标题 <公开 静态 属性读 类型 = 文本型 注释 = "获取视频标题" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ @<当前对象>.getVideoTitle()
+    }
+
+    方法 缓存路径 <公开 静态 属性读 类型 = 文件名类 注释 = "获取缓存路径" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = GSY辅助配置类>
+    {
+        @ return @<当前对象>.getCachePath();
+    }
+}
+
+类 GSY辅助配置基础类 <公开 编辑时信息 = "182FE7, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "com.shuyu.gsyvideoplayer.builder.GSYVideoOptionBuilder" "//@禁止创建对象" = 真>
+{
+    方法 自动选择竖屏或横屏全屏 <公开 静态 属性写 注释 = "设置是否根据视频尺寸,自动选择竖屏全屏或者横屏全屏.">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 值 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setAutoFullWithSize(@<值>);
+    }
+
+    方法 使用全屏动画 <公开 静态 属性写 注释 = "是否使用全屏动画效果" 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否使用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setShowFullAnimation(@<是否使用>);
+    }
+
+    方法 循环播放 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否循环 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setLooping(@<是否循环>);
+    }
+
+    方法 开启自动旋转 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否开启 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setRotateViewAuto(@<是否开启>);
+    }
+
+    方法 锁定横屏 <公开 静态 属性写 注释 = "全屏后自动锁定横屏,可配合\"开启自动旋转\"属性使用.">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否开启 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setLockLand(@<是否开启>);
+    }
+
+    方法 倍速播放 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 倍速 <类型 = 单精度小数>
+    {
+        @ @<当前对象>.setSpeed(@<倍速>);//对6.0下开启变速不变调
+    }
+
+    方法 变声不变调 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setSoundTouch(@<是否启用>);
+    }
+
+    方法 全屏隐藏虚拟按键 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setHideKey(@<是否启用>);
+    }
+
+    方法 支持滑动改变 <公开 静态 属性写 注释 = "设置可以通过手指滑动改变声音、进度、明暗." 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setIsTouchWiget(@<是否支持>);
+    }
+
+    方法 支持全屏滑动改变 <公开 静态 属性写 注释 = "是否可以全屏滑动界面改变进度,声音等." 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setIsTouchWigetFull(@<是否支持>);
+    }
+
+    方法 显示流量提示 <公开 静态 属性写 注释 = "当使用流量时是否显示提示" 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setNeedShowWifiTip(@<是否支持>);
+    }
+
+    方法 全屏按钮图标 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setEnlargeImageRes(@<资源>);
+    }
+
+    方法 退出全屏按钮图标 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setShrinkImageRes(@<资源>);
+    }
+
+    方法 暂停显示封面 <公开 静态 属性写 注释 = "解决可能会出现黑屏的问题" 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setShowPauseCover(@<是否显示>);
+    }
+
+    方法 触摸定位条快进比例 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 值 <类型 = 小数>
+    {
+        @ @<当前对象>.setSeekRatio((float)@<值>);
+    }
+
+    方法 跟随系统旋转 <公开 静态 属性写 注释 = "如果设置为假,系统禁止旋转也会跟着旋转">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否跟随 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setRotateWithSystem(@<是否跟随>);
+    }
+
+    方法 标记 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 标记值 <类型 = 文本型 注释 = "保证唯一值即可,留空则取当前毫秒时间." @默认值 = "">
+    {
+        @ @<当前对象>.setPlayTag(@<文本型类.文本是否为空>(@<标记值>) ? String.valueOf (System.currentTimeMillis ()) : @<标记值>);
+    }
+
+    方法 播放标记位置 <公开 静态 属性写 注释 = "置播放位置防止错位,并不参与修改播放位置,只是一个标记." 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 位置 <类型 = 整数>
+    {
+        @ @<当前对象>.setPlayPosition(@<位置>);
+    }
+
+    方法 开始播放位置 <公开 静态 属性写 注释 = "设置开始播放位置,必须在\"播放\"方法前调用.">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 位置 <类型 = 长整数 注释 = "单位毫秒">
+    {
+        @ @<当前对象>.setSeekOnStart(@<位置>);
+    }
+
+    方法 地址 <公开 静态 属性写 注释 = "设置播放地址">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 值 <类型 = 文本型>
+    {
+        @ @<当前对象>.setUrl(@<值>);
+    }
+
+    方法 标题 <公开 静态 属性写 注释 = "设置播放视频标题">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<当前对象>.setVideoTitle(@<内容>);
+    }
+
+    方法 边播边缓存 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否设置 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setCacheWithPlay(@<是否设置>);
+    }
+
+    方法 失去音频暂停播放器 <公开 静态 属性写 注释 = "长时间失去音频焦点,暂停播放器.">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 暂停 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setReleaseWhenLossAudio(@<暂停>);
+    }
+
+    方法 缓存路径 <公开 静态 属性写 注释 = "自定义缓存路径" 折叠>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 路径 <类型 = 文件名类>
+    {
+        @ @<当前对象>.setCachePath(@<路径>);
+    }
+
+    方法 请求头 <公开 静态 属性写 注释 = "设置请求头信息">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 头信息 <类型 = 文本到文本键值对集合类>
+    {
+        @ @<当前对象>.setMapHeadData(@<头信息>);
+    }
+
+    方法 支持播放出错点击重试 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setSurfaceErrorPlay(@<是否支持>);
+    }
+
+    方法 封面 <公开 静态 属性写 注释 = "设置视频欲显示的封面组件">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 封面组件 <类型 = 窗口组件>
+    {
+        @ @<当前对象>.setThumbImageView(@<封面组件>.GetView());
+    }
+
+    方法 进度条图像 <公开 静态 属性写 注释 = "设置底部非弹出形式的进度条图像">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 进度背景图 <类型 = 可绘制对象类>
+    {
+        @ @<当前对象>.setBottomProgressBarDrawable(@<进度背景图>);
+    }
+
+    方法 声音进度条图像 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 进度背景图 <类型 = 可绘制对象类>
+    {
+        @ @<当前对象>.setDialogVolumeProgressBar(@<进度背景图>);
+    }
+
+    方法 中间进度条图像 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 进度背景图 <类型 = 可绘制对象类>
+    {
+        @ @<当前对象>.setDialogProgressBar(@<进度背景图>);
+    }
+
+    方法 支持点击封面播放 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setThumbPlay(@<是否支持>);
+    }
+
+    方法 覆盖扩展类型 <公开 静态 属性写 注释 = "是用于设置音频文件的扩展名." 注释 = "在安卓中音频文件的扩展名通常为 .mp3、.wav、.ogg 等,通过本方法,可以指定一个自定义的扩展名来处理音频文件."
+            注释 = "例如:如果要将所有以 .m4a 结尾的音频文件作为MP4格式进行处理." 注释 = "目前只针对exo内核模式有效.">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 覆盖类型 <类型 = 文本型>
+    {
+        @ @<当前对象>.setOverrideExtension(@<覆盖类型>);
+    }
+
+    方法 滤镜 <公开 静态 属性写 注释 = "设置视频滤镜">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 滤镜对象 <类型 = GSY滤镜基础类 注释 = "参考\"GSY滤镜XXX\"系列对象.">
+    {
+        @ @<当前对象>.setEffectFilter(@<滤镜对象>);
+    }
+
+    方法 全屏隐藏标题栏 <公开 静态 属性写 注释 = "设置全屏后隐藏标题栏">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否隐藏 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setFullHideActionBar(@<是否隐藏>);
+    }
+
+    方法 全屏隐藏状态栏 <公开 静态 属性写 注释 = "设置全屏后隐藏状态栏">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 是否隐藏 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setFullHideStatusBar(@<是否隐藏>);
+    }
+
+    # 方法--
+
+    方法 配置到播放器 <公开 静态 注释 = "将当前设置好的配置赋予给指定播放器" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 播放器 <类型 = GSY播放器>
+    {
+        @ @<当前对象>.build(@<播放器>.GetStandardGSYVideoPlayer())
+    }
+
+    方法 置定位条图像 <公开 静态 注释 = "设置底部弹出的定位条的图像" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 进度背景图 <类型 = 可绘制对象类>
+    参数 进度滑块 <类型 = 可绘制对象类>
+    {
+        @ @<当前对象>.setBottomShowProgressBarDrawable(@<进度背景图>,@<进度滑块>)
+    }
+
+    方法 置中间进度条文本颜色 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY辅助配置基础类>
+    参数 高亮颜色 <类型 = 整数>
+    参数 正常颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setDialogProgressColor(@<高亮颜色>,@<正常颜色>)
+    }
+}
+
+类 GSY广告视频地址类 <公开 基础类 = GSY视频地址类 折叠 @文档 = "category = \"辅助类\"" @禁止创建对象 = 真
+        @别名 = "com.shuyu.gsyvideoplayer.video.GSYSampleADVideoPlayer.GSYADVideoModel">
+{
+    方法 创建广告 <公开 静态 类型 = GSY广告视频地址类 @嵌入式方法 = "">
+    参数 地址 <类型 = 文本型>
+    参数 标题 <类型 = 文本型>
+    参数 标记 <类型 = 整数 注释 = "0表示正常,1表示广告">
+    参数 是否跳过 <类型 = 逻辑型 @默认值 = 假>
+    {
+        @ new @dt<GSY广告视频地址类>(@<地址>,@<标题>,@<标记>,@<是否跳过>)
+    }
+
+    方法 标记 <公开 静态 属性读 类型 = 整数 返回值注释 = "0表示正常,1表示广告" @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY广告视频地址类>
+    {
+        @ @<当前对象>.getType()
+    }
+
+    方法 标记 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY广告视频地址类>
+    参数 欲设置的标记 <类型 = 整数 注释 = "0表示正常,1表示广告">
+    {
+        @ @<当前对象>.setType(@<欲设置的标记>);
+    }
+
+    方法 跳过 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY广告视频地址类>
+    {
+        @ @<当前对象>.isSkip()
+    }
+
+    方法 跳过 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY广告视频地址类>
+    参数 是否跳过 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setSkip(@<是否跳过>);
+    }
+}
+
+类 GSY视频地址类 <公开 折叠 @文档 = "category = \"辅助类\"" @别名 = "com.shuyu.gsyvideoplayer.model.GSYVideoModel" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = GSY视频地址类 @嵌入式方法 = "">
+    参数 URL <类型 = 文本型>
+    参数 标题 <类型 = 文本型>
+    {
+        @ new @dt<GSY视频地址类>(@<URL>,@<标题>)
+    }
+
+    方法 地址 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频地址类>
+    {
+        @ @<当前对象>.getUrl()
+    }
+
+    方法 地址 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY视频地址类>
+    参数 欲设置的地址 <类型 = 文本型>
+    {
+        @ @<当前对象>.setUrl(@<欲设置的地址>);
+    }
+
+    方法 标题 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = GSY视频地址类>
+    {
+        @ @<当前对象>.getTitle()
+    }
+
+    方法 标题 <公开 静态 属性写>
+    参数 当前对象 <类型 = GSY视频地址类>
+    参数 欲设置的标题 <类型 = 文本型>
+    {
+        @ @<当前对象>.setTitle(@<欲设置的标题>);
+    }
+}
+
+# 列表类==
+
+类 GSY广告视频地址集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY广告视频地址类, GSY广告视频地址枚举器类">
+
+类 GSY广告视频地址数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY广告视频地址类, GSY广告视频地址集合类">
+
+类 GSY广告视频地址枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY广告视频地址类">
+
+类 GSY广告视频地址列表 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY广告视频地址类, GSY广告视频地址集合类, GSY广告视频地址列表枚举器类">
+
+类 GSY广告视频地址列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY广告视频地址类, GSY广告视频地址枚举器类">
+
+类 GSY广告视频地址数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY广告视频地址类, GSY广告视频地址列表">
+
+# --
+
+类 GSY视频地址集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY视频地址类, GSY视频地址枚举器类">
+
+类 GSY视频地址数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY视频地址类, GSY视频地址集合类">
+
+类 GSY视频地址枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY视频地址类">
+
+类 GSY视频地址列表 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY视频地址类, GSY视频地址集合类, GSY视频地址列表枚举器类">
+
+类 GSY视频地址列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY视频地址类, GSY视频地址枚举器类">
+
+类 GSY视频地址数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "GSY视频地址类, GSY视频地址列表">
+
+# 常量类==
+
+类 GSY渲染组件模式 <公开 注释 = "GSY播放器渲染组件模式常量" @常量类 = 整数 @文档 = "category = \"辅助类\"">
+{
+    常量 高级画板 <公开 值 = 1 注释 = "此组件为SurfaceView.">
+    常量 开发者画板 <公开 值 = 0 注释 = "此组件为TextureView.">
+    常量 GL画板 <公开 值 = 2 注释 = "此组件为GLSurfaceView.">
+}
+
+类 GSY播放状态 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 正常 <公开 值 = @com.shuyu.gsyvideoplayer.video.base.GSYVideoView.CURRENT_STATE_NORMAL>
+    常量 准备中 <公开 值 = @com.shuyu.gsyvideoplayer.video.base.GSYVideoView.CURRENT_STATE_PREPAREING>
+    常量 播放中 <公开 值 = @com.shuyu.gsyvideoplayer.video.base.GSYVideoView.CURRENT_STATE_PLAYING>
+    常量 开始缓冲 <公开 值 = @com.shuyu.gsyvideoplayer.video.base.GSYVideoView.CURRENT_STATE_PLAYING_BUFFERING_START>
+    常量 暂停 <公开 值 = @com.shuyu.gsyvideoplayer.video.base.GSYVideoView.CURRENT_STATE_PAUSE>
+    常量 自动播放结束 <公开 值 = @com.shuyu.gsyvideoplayer.video.base.GSYVideoView.CURRENT_STATE_AUTO_COMPLETE>
+    常量 错误 <公开 值 = @com.shuyu.gsyvideoplayer.video.base.GSYVideoView.CURRENT_STATE_ERROR>
+    常量 频繁设置 <公开 值 = @com.shuyu.gsyvideoplayer.video.base.GSYVideoView.CHANGE_DELAY_TIME 注释 = "避免切换时频繁设置">
+}

@@ -1,0 +1,443 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.网络.OKHTTP下载
+
+类 网络下载类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "封装自OkServer-2.0.5." 注释 = "本类是对网络访问类的上传/下载功能的一个扩展." 注释 = "支持批量上传/下载管理任务."
+        注释 = "支持断点下载,支持突然断网,强杀进程后,继续断点下载." 编辑时信息 = "5AAA5, 0, 0, 0" @强制依赖 = "网络访问类" @安卓.外部库 = "libs\\okserver-2.0.5.jar"
+        @禁止创建对象 = 真>
+{
+    方法 初始化 <公开 静态 注释 = "由于网络下载依赖网络访问框架,使用前必须先初始化网络访问框架,否则将出现异常." 注释 = "注意:如果同时使用了网络访问类,可不必调用此初始化方法.">
+    {
+        @ com.lzy.okgo.OkGo.getInstance().init(@dt<应用程序>.sGetApp()); //初始化Okgo,防止用户单独使用本类.
+    }
+
+    方法 置文件保存位置 <公开 静态 注释 = "设置所有下载文件的保存位置,如果不设置则默认保存在\"外部储存目录/download\"." @嵌入式方法 = "">
+    参数 文件夹 <类型 = 文本型 注释 = "提供所欲保存所有下载文件的保存位置.">
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().setFolder(@<文件夹>);
+    }
+
+    方法 置同时下载线程数 <公开 静态 注释 = "设置下载任务可以同时进行的数量." @嵌入式方法 = "">
+    参数 线程数 <类型 = 整数 注释 = "最低1个,最大5个.">
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().getThreadPool().setCorePoolSize(@<线程数>)
+    }
+
+    方法 取文件保存位置 <公开 静态 类型 = 文本型 注释 = "获取所有下载文件的保存位置." @嵌入式方法 = "">
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().getFolder()
+    }
+
+    方法 开始全部任务 <公开 静态 注释 = "开始下载(或开始处于所有暂停中的)所有任务." @嵌入式方法 = "">
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().startAll()
+    }
+
+    方法 暂停全部任务 <公开 静态 注释 = "暂停所有进行中的下载任务." @嵌入式方法 = "">
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().pauseAll()
+    }
+
+    方法 删除所有任务 <公开 静态 注释 = "删除当前所有已存在的任务." @嵌入式方法 = "">
+    参数 同时删除文件 <类型 = 逻辑型 注释 = "是否同时删除任务对应已下载的文件." @默认值 = 假>
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().removeAll(@<同时删除文件>)
+    }
+
+    方法 取当前任务集合 <公开 静态 类型 = 文本到网络下载任务键值对集合类 注释 = "获取当前网络下载对象中的所有任务." 返回值注释 = "键为任务的标记文本,值即为所对应的下载任务对象." @嵌入式方法 = "">
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().getTaskMap()
+    }
+
+    方法 取指定任务 <公开 静态 类型 = 网络下载任务类 注释 = "根据任务的标记文本获取指定下载任务." @嵌入式方法 = "">
+    参数 任务标记 <类型 = 文本型 注释 = "提供所欲获取任务的标记文本.">
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().getTask(@<任务标记>)
+    }
+
+    方法 是否包含指定任务 <公开 静态 类型 = 逻辑型 注释 = "根据任务的标记文本判断当前是否已存在指定任务." @嵌入式方法 = "">
+    参数 任务标记 <类型 = 文本型 注释 = "提供所欲获取任务是否存在的标记文本.">
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().hasTask(@<任务标记>)
+    }
+
+    方法 移除指定任务 <公开 静态 注释 = "删除指定的任务,不管任务处于何种状态." @嵌入式方法 = "">
+    参数 任务标记 <类型 = 文本型 注释 = "提供所欲删除任务的标记文本.">
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().removeTask(@<任务标记>)
+    }
+
+    方法 添加全部任务监听对象 <公开 静态 注释 = "为当前网络下载对象添加所有任务下载完成的监听." @嵌入式方法 = "">
+    参数 监听对象 <类型 = 网络下载监听类>
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().addOnAllTaskEndListener(@<监听对象>)
+    }
+
+    方法 移除全部任务监听对象 <公开 静态 注释 = "移除已添加的全部任务下载完成监听对象." @嵌入式方法 = "">
+    参数 监听对象 <类型 = 网络下载监听类 注释 = "提供所欲移除的监听对象.">
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().removeOnAllTaskEndListener(@<监听对象>)
+    }
+
+    方法 恢复任务 <公开 静态 类型 = 网络下载任务类 注释 = "根据指定的进度对象恢复所对应的下载任务." 返回值注释 = "返回所恢复的下载任务对象,此任务会同时添加至当前下载对象的任务列表中." @嵌入式方法 = "">
+    参数 进度对象 <类型 = 网络访问进度类>
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().restore(@<进度对象>)
+    }
+
+    方法 恢复任务列表 <公开 静态 类型 = 网络下载任务列表类 注释 = "根据指定的任务进度列表恢复所对应的下载任务列表." 返回值注释 = "返回所恢复的下载任务列表,此任务类别会同时添加至当前下载对象的任务列表中." @嵌入式方法 = "">
+    参数 进度列表 <类型 = 网络访问进度列表类>
+    {
+        @ com.lzy.okserver.OkDownload.getInstance().restore(@<进度列表>)
+    }
+
+    方法 取数据库所有任务进度 <公开 静态 类型 = 网络访问进度列表类 注释 = "获取下载管理数据库中所保存的所有任务的进度列表,可提供给\"恢复任务()\"方法以恢复所有下载任务." @嵌入式方法 = "">
+    {
+        @ com.lzy.okgo.db.DownloadManager.getInstance().getAll()
+    }
+
+    方法 取数据库已完成任务进度 <公开 静态 类型 = 网络访问进度列表类 注释 = "获取下载管理数据库中所保存的所有已下载完成的任务的进度列表,可提供给\"恢复任务()\"方法以恢复这些下载任务." @嵌入式方法 = "">
+    {
+        @ com.lzy.okgo.db.DownloadManager.getInstance().getFinished()
+    }
+
+    方法 取数据库正在下载任务进度 <公开 静态 类型 = 网络访问进度列表类 注释 = "获取下载管理数据库中所保存的所有正在下载状态中的任务的进度列表,可提供给\"恢复任务()\"方法以恢复这些下载任务." @嵌入式方法 = "">
+    {
+        @ com.lzy.okgo.db.DownloadManager.getInstance().getDownloading()
+    }
+
+    方法 取数据库指定任务进度 <公开 静态 类型 = 网络访问进度类 注释 = "从下载管理数据库中获取指定的任务进度,可用于恢复任务." @嵌入式方法 = "">
+    参数 任务标记 <类型 = 文本型>
+    {
+        @ com.lzy.okgo.db.DownloadManager.getInstance().get(@<任务标记>)
+    }
+
+    方法 清空数据库所有任务进度 <公开 静态 类型 = 逻辑型 注释 = "清空下载管理数据库所保存的所有任务进度." 返回值注释 = "返回是否清空成功." @嵌入式方法 = "">
+    {
+        @ com.lzy.okgo.db.DownloadManager.getInstance().clear()
+    }
+
+    方法 删除数据库指定任务进度 <公开 静态 注释 = "从下载管理数据库中删除指定的任务进度." @嵌入式方法 = "">
+    参数 任务标记 <类型 = 文本型>
+    {
+        @ com.lzy.okgo.db.DownloadManager.getInstance().delete(@<任务标记>)
+    }
+
+    方法 创建任务 <公开 静态 类型 = 网络下载任务类 注释 = "根据指定的请求属性创建一个下载任务." 注释 = "注意:所创建的下载任务必须先调用\"保存任务\"才可以开始下载,否则将出现异常."
+            返回值注释 = "返回所创建成功的下载任务对象." @禁止流程检查 = 真>
+    参数 任务标记 <类型 = 文本型 注释 = "提供所创建下载任务的标记文本,此标记文本将用于区分不同的下载任务,如果提供了相同的标记文本,则将会被认为是同一个任务,此时将会返回已有的任务对象.">
+    参数 文件地址 <类型 = 文本型 注释 = "提供所欲下载的文件远程地址,例如:\"http://speedtest.tokyo.linode.com/100MB-tokyo.bin\".">
+    参数 访问方式 <类型 = 网络访问方式 注释 = "提供本次请求所欲使用的访问方式." @默认值 = 网络访问方式.GET>
+    参数 提交参数 <类型 = 网络访问参数类 注释 = "提供所欲提交的参数信息,支持所有访问方式." @默认值 = 空对象>
+    参数 协议头 <类型 = 网络访问请求头类 注释 = "提供本次请求所欲使用的附加协议头." @默认值 = 空对象>
+    参数 拼接参数 <类型 = 逻辑型 注释 = "注意:此参数仅支持带请求体的请求方式使用,例如POST." 注释 = "是否将所提供的提交参数强制拼接到网址上进行请求,适用于某些需要将参数同时使用请求体和网址参数提交." @默认值 = 假>
+    参数 Multipart <类型 = 逻辑型 注释 = "注意:此参数仅支持带请求体的请求方式使用,例如POST."
+            注释 = "是否使本次请求强制使用multipart方式上传,即无文件上传时的请求可使用本参数强制使请求变为multipart." @默认值 = 假>
+    参数 上传文本 <类型 = 文本型 注释 = "注意:此参数仅支持带请求体的请求方式使用,例如POST,如使用了本参数则所定义的提交参数将会被丢弃(或可使用\"拼接参数到网址\"保留)."
+            注释 = "将此参数所提交的文本内容原封不动传递至服务器." @默认值 = 空对象>
+    参数 上传JSON <类型 = 文本型 注释 = "注意:此参数仅支持带请求体的请求方式使用,例如POST,如使用了本参数则所定义的提交参数将会被丢弃(或可使用\"拼接参数到网址\"保留)."
+            注释 = "将此参数所提交的JSON内容原封不动传递至服务器." @默认值 = 空对象>
+    参数 上传字节 <类型 = "字节 []" 注释 = "注意:此参数仅支持带请求体的请求方式使用,例如POST,如使用了本参数则所定义的提交参数将会被丢弃(或可使用\"拼接参数到网址\"保留)."
+            注释 = "将此参数所提交的字节数组数据原封不动传递至服务器." @默认值 = 空对象>
+    参数 上传文件 <类型 = 文件名类 注释 = "注意:此参数仅支持带请求体的请求方式使用,例如POST,如使用了本参数则所定义的提交参数将会被丢弃(或可使用\"拼接参数到网址\"保留)."
+            注释 = "将此参数所提交的文件原封不动传递至服务器." @默认值 = 空对象>
+    {
+        如果 (文本是否为空 (文件地址))
+        {
+            返回 (空对象)  // 网址为空?
+        }
+        如果 (访问方式 == 网络访问方式.GET)
+        {
+            @ com.lzy.okgo.request.GetRequest request = com.lzy.okgo.OkGo.<java.io.File>get(@<文件地址>);
+            @ if (@<提交参数> != null)
+            @     request.params(@<提交参数>);
+            @ if (@<协议头> != null)
+            @     request.headers(@<协议头>);
+            @ return com.lzy.okserver.OkDownload.request(@<任务标记>, request);
+        }
+        否则 (访问方式 == 网络访问方式.POST)
+        {
+            @ com.lzy.okgo.request.PostRequest request = com.lzy.okgo.OkGo.<java.io.File>post(@<文件地址>);
+            @ if (@<提交参数> != null)
+            @     request.params(@<提交参数>);
+            @ if (@<协议头> != null)
+            @     request.headers(@<协议头>);
+
+            @ if (@<上传文本> != null)
+            @     request.upString(@<上传文本>);
+            @ if (@<上传JSON> != null)
+            @     request.upJson(@<上传JSON>);
+            @ if (@<上传字节> != null)
+            @     request.upBytes(@<上传字节>);
+            @ if (@<上传文件> != null)
+            @     request.upFile(@<上传文件>);
+            @ request.isMultipart(@<Multipart>);
+            @ request.isSpliceUrl(@<拼接参数>);
+            @ return com.lzy.okserver.OkDownload.request(@<任务标记>, request);
+        }
+        否则 (访问方式 == 网络访问方式.TRACE)
+        {
+            @ com.lzy.okgo.request.TraceRequest request = com.lzy.okgo.OkGo.<java.io.File>trace(@<文件地址>);
+            @ if (@<提交参数> != null)
+            @     request.params(@<提交参数>);
+            @ if (@<协议头> != null)
+            @     request.headers(@<协议头>);
+            @ return com.lzy.okserver.OkDownload.request(@<任务标记>, request);
+        }
+        否则 (访问方式 == 网络访问方式.HEAD)
+        {
+            @ com.lzy.okgo.request.HeadRequest request = com.lzy.okgo.OkGo.<java.io.File>head(@<文件地址>);
+            @ if (@<提交参数> != null)
+            @     request.params(@<提交参数>);
+            @ if (@<协议头> != null)
+            @     request.headers(@<协议头>);
+            @ return com.lzy.okserver.OkDownload.request(@<任务标记>, request);
+        }
+        否则 (访问方式 == 网络访问方式.DELETE)
+        {
+            @ com.lzy.okgo.request.DeleteRequest request = com.lzy.okgo.OkGo.<java.io.File>delete(@<文件地址>);
+            @ if (@<提交参数> != null)
+            @     request.params(@<提交参数>);
+            @ if (@<协议头> != null)
+            @     request.headers(@<协议头>);
+
+            @ if (@<上传文本> != null)
+            @     request.upString(@<上传文本>);
+            @ if (@<上传JSON> != null)
+            @     request.upJson(@<上传JSON>);
+            @ if (@<上传字节> != null)
+            @     request.upBytes(@<上传字节>);
+            @ if (@<上传文件> != null)
+            @     request.upFile(@<上传文件>);
+            @ request.isMultipart(@<Multipart>);
+            @ request.isSpliceUrl(@<拼接参数>);
+            @ return com.lzy.okserver.OkDownload.request(@<任务标记>, request);
+        }
+        否则 (访问方式 == 网络访问方式.OPTIONS)
+        {
+            @ com.lzy.okgo.request.OptionsRequest request = com.lzy.okgo.OkGo.<java.io.File>options(@<文件地址>);
+            @ if (@<提交参数> != null)
+            @     request.params(@<提交参数>);
+            @ if (@<协议头> != null)
+            @     request.headers(@<协议头>);
+
+            @ if (@<上传文本> != null)
+            @     request.upString(@<上传文本>);
+            @ if (@<上传JSON> != null)
+            @     request.upJson(@<上传JSON>);
+            @ if (@<上传字节> != null)
+            @     request.upBytes(@<上传字节>);
+            @ if (@<上传文件> != null)
+            @     request.upFile(@<上传文件>);
+            @ request.isMultipart(@<Multipart>);
+            @ request.isSpliceUrl(@<拼接参数>);
+            @ return com.lzy.okserver.OkDownload.request(@<任务标记>, request);
+        }
+        否则 (访问方式 == 网络访问方式.PATCH)
+        {
+            @ com.lzy.okgo.request.PatchRequest request = com.lzy.okgo.OkGo.<java.io.File>patch(@<文件地址>);
+            @ if (@<提交参数> != null)
+            @     request.params(@<提交参数>);
+            @ if (@<协议头> != null)
+            @     request.headers(@<协议头>);
+
+            @ if (@<上传文本> != null)
+            @     request.upString(@<上传文本>);
+            @ if (@<上传JSON> != null)
+            @     request.upJson(@<上传JSON>);
+            @ if (@<上传字节> != null)
+            @     request.upBytes(@<上传字节>);
+            @ if (@<上传文件> != null)
+            @     request.upFile(@<上传文件>);
+            @ request.isMultipart(@<Multipart>);
+            @ request.isSpliceUrl(@<拼接参数>);
+            @ return com.lzy.okserver.OkDownload.request(@<任务标记>, request);
+        }
+        否则 (访问方式 == 网络访问方式.PUT)
+        {
+            @ com.lzy.okgo.request.PutRequest request = com.lzy.okgo.OkGo.<java.io.File>put(@<文件地址>);
+            @ if (@<提交参数> != null)
+            @     request.params(@<提交参数>);
+            @ if (@<协议头> != null)
+            @     request.headers(@<协议头>);
+
+            @ if (@<上传文本> != null)
+            @     request.upString(@<上传文本>);
+            @ if (@<上传JSON> != null)
+            @     request.upJson(@<上传JSON>);
+            @ if (@<上传字节> != null)
+            @     request.upBytes(@<上传字节>);
+            @ if (@<上传文件> != null)
+            @     request.upFile(@<上传文件>);
+            @ request.isMultipart(@<Multipart>);
+            @ request.isSpliceUrl(@<拼接参数>);
+            @ return com.lzy.okserver.OkDownload.request(@<任务标记>, request);
+        }
+        返回 (空对象)
+    }
+}
+
+类 网络下载任务类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实例用于表示一个下载任务." @别名 = "com.lzy.okserver.download.DownloadTask" @禁止创建对象 = 真>
+{
+    方法 置保存位置 <公开 静态 类型 = 网络下载任务类 注释 = "设置此任务下载的文件所欲储存的位置." 返回值注释 = "返回当前实例,便于链式调用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    参数 文件夹 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.folder(@<文件夹>)
+    }
+
+    方法 置保存文件名 <公开 静态 类型 = 网络下载任务类 注释 = "设置此任务下载的文件所欲保存的文件名称." 返回值注释 = "返回当前实例,便于链式调用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    参数 文件名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.fileName(@<文件名>)
+    }
+
+    方法 置优先级 <公开 静态 类型 = 网络下载任务类 注释 = "设置此下载任务的优先级,优先级越高越先下载." 返回值注释 = "返回当前实例,便于链式调用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    参数 优先级 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.priority(@<优先级>)
+    }
+
+    方法 保存任务 <公开 静态 类型 = 网络下载任务类 注释 = "将此下载任务同步保存到下载数据库中." 注释 = "注意:任务开始下载前必须先调用此命令保存,否则将出现异常." 返回值注释 = "返回当前实例,便于链式调用."
+            @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    {
+        @ @<欲操作本对象>.save()
+    }
+
+    方法 添加监听对象 <公开 静态 类型 = 网络下载任务类 注释 = "为此任务添加一个监听对象,用于实时获取此任务的进度状态." 返回值注释 = "返回当前实例,便于链式调用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    参数 监听对象 <类型 = 网络下载监听类 注释 = "提供监听此任务的监听对象.">
+    {
+        @ @<欲操作本对象>.register(@<监听对象>)
+    }
+
+    方法 移除监听对象 <公开 静态 类型 = 网络下载任务类 注释 = "移除此任务的监听对象." 注释 = "在任务未进行或不存在后移除已添加的监听对象,避免内存泄露." 返回值注释 = "返回当前实例,便于链式调用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    参数 监听对象 <类型 = 网络下载监听类 注释 = "提供所欲移除的监听对象.">
+    {
+        @ @<欲操作本对象>.unRegister(@<监听对象>)
+    }
+
+    方法 开始下载 <公开 静态 注释 = "开始执行此下载任务." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    {
+        @ @<欲操作本对象>.start()
+    }
+
+    方法 暂停下载 <公开 静态 注释 = "暂停执行此下载任务." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    {
+        @ @<欲操作本对象>.pause()
+    }
+
+    方法 重新下载 <公开 静态 注释 = "重新下载此任务,本操作将会先删除以前的任务,同时也会删除文件,然后从头开始重新下载该文件." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    {
+        @ @<欲操作本对象>.restart()
+    }
+
+    方法 移除任务 <公开 静态 注释 = "移除此下载任务." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    参数 同时删除文件 <类型 = 逻辑型 注释 = "是否同时删除此任务所下载的文件." @默认值 = 假>
+    {
+        @ @<欲操作本对象>.remove(@<同时删除文件>)
+    }
+
+    方法 取进度对象 <公开 静态 类型 = 网络访问进度类 注释 = "获取此任务所对应的进度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络下载任务类>
+    {
+        @ @<欲操作本对象>.progress
+    }
+}
+
+类 网络下载监听类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供一个事件监听对象用于监听下载任务的状态回传." 编辑时信息 = "16AA94, 0, 0, 0"
+        @文档 = "category = \"辅助类\"" @java.后缀文本 = "implements com.lzy.okserver.task.XExecutor.OnAllTaskEndListener"
+        @外部基础类 = "com.lzy.okserver.download.DownloadListener" @禁止创建对象 = 真>
+{
+
+    #
+    # @ public @dt<网络下载监听类>(Object tag) {
+    # @     super(tag);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onStart(com.lzy.okgo.model.Progress progress) {
+    # @     @<任务即将开始>(tag,progress);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onRemove(com.lzy.okgo.model.Progress progress) {
+    # @     @<任务已移除>(tag,progress);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onProgress(com.lzy.okgo.model.Progress progress) {
+    # @     @<任务进度改变>(tag,progress);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onError(com.lzy.okgo.model.Progress progress) {
+    # @     @<任务出现错误>(tag,progress);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onFinish(java.io.File file, com.lzy.okgo.model.Progress progress) {
+    # @     @<任务已完成>(tag,file, progress);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onAllTaskEnd() {
+    # @     @<已完成全部任务>(tag);
+    # @ }
+    #
+
+    方法 创建 <公开 静态 类型 = 网络下载监听类 注释 = "创建本类实例." @嵌入式方法 = "">
+    参数 用户对象 <类型 = 对象类 注释 = "提供一个自定义对象用于在事件中回传." @默认值 = 空对象>
+    {
+        @ new @dt<网络下载监听类>(@<用户对象>)
+    }
+
+    方法 任务即将开始 <公开 定义事件 类型 = 整数 注释 = "当所监听的下载任务即将开始下载时将响应本事件.">
+    参数 用户对象 <类型 = 对象类 注释 = "返回创建本类实例时所提供的对象.">
+    参数 任务进度 <类型 = 网络访问进度类>
+
+    方法 任务已移除 <公开 定义事件 类型 = 整数 注释 = "当所监听的下载任务被移除时将响应本事件.">
+    参数 用户对象 <类型 = 对象类 注释 = "返回创建本类实例时所提供的对象.">
+    参数 任务进度 <类型 = 网络访问进度类>
+
+    方法 任务进度改变 <公开 定义事件 类型 = 整数 注释 = "当所监听的下载任务进度发生变化时将响应本事件.">
+    参数 用户对象 <类型 = 对象类 注释 = "返回创建本类实例时所提供的对象.">
+    参数 任务进度 <类型 = 网络访问进度类>
+
+    方法 任务出现错误 <公开 定义事件 类型 = 整数 注释 = "当所监听的下载任务出现错误时将响应本事件.">
+    参数 用户对象 <类型 = 对象类 注释 = "返回创建本类实例时所提供的对象.">
+    参数 任务进度 <类型 = 网络访问进度类>
+
+    方法 任务已完成 <公开 定义事件 类型 = 整数 注释 = "当所监听的下载任务已完成时将响应本事件.">
+    参数 用户对象 <类型 = 对象类 注释 = "返回创建本类实例时所提供的对象.">
+    参数 文件 <类型 = 文件名类 注释 = "返回已下载成功的文件对象.">
+    参数 任务进度 <类型 = 网络访问进度类>
+
+    方法 已完成全部任务 <公开 定义事件 类型 = 整数 注释 = "如果为下载对象设置了全部任务完成监听,当全部任务完成时将响应本事件.">
+    参数 用户对象 <类型 = 对象类 注释 = "返回创建本类实例时所提供的对象.">
+}
+
+类 网络下载任务集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "网络下载任务类,网络下载任务枚举器类">
+
+类 网络下载任务数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "网络下载任务类,网络下载任务集合类">
+
+类 网络下载任务枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "网络下载任务类">
+
+类 网络下载任务列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "网络下载任务类, 网络下载任务集合类, 网络下载任务列表枚举器类">
+
+类 网络下载任务列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "网络下载任务类, 网络下载任务枚举器类">
+
+类 网络下载任务数组类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "网络下载任务类, 网络下载任务列表类">
+
+类 文本到网络下载任务键值对集合类 <公开 基础类 = 键值对集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\""
+        @模板实现类 = "文本型, 网络下载任务类, 文本到网络下载任务数据集类, 文本数据集类, 文本到网络下载任务键值对集合类">
+
+类 文本到网络下载任务数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "文本型, 网络下载任务类">

@@ -1,0 +1,307 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.找图找色 <注释 = "  本类由\"北京时间零点\"封装." 注释 = "" 注释 = "  请注意:本类库,提供了完整的opencv的so库,四种架构,如果在生成APK的时候,将四种架构的So"
+        注释 = "库一起打包到APK中,会造成APK体积庞大(四种SO库打包后大约56mb),如果您想要进行体积压缩," 注释 = "您可以只保留一种架构的SO库,目前安卓设备大部分都是7代或以上的ARM处理器,也就是说,您只需"
+        注释 = "保留\"armeabi-v7a\"文件夹中的so即可." 注释 = "" 注释 = "  方法:打开本类库所在目录后,进入libs文件夹,您可以将用不到的架构文件夹,例如\"x86_x64\"文件夹"
+        注释 = "移动出来,只要保证文件夹不在\"libs\"目录内,即可保证生成APK时,将不会把该构架的so库打包到APK中.">
+
+类 图色查找工具类 <公开 注释 = "本类实现了在指定的位图对象上面,查找指定的颜色." 注释 = "本工具将从指定的位图对象中,自上向下的方式寻找指定颜色." 编辑时信息 = "1BEA8E, 0, 0, 0"
+        @安卓.外部库 = "libs\\armeabi-v7a\\libopencv_java4.so" @安卓.外部库 = "libs\\opencv_java_3.0.2.jar"
+        @java.导入 = "org.opencv.core.Core\norg.opencv.core.Mat\norg.opencv.core.MatOfPoint\norg.opencv.core.Point\norg.opencv.core.Rect\norg.opencv.core.Scalar\nandroid.graphics.Color\norg.opencv.android.Utils\nandroid.util.Pair\nandroid.util.TimingLogger\norg.opencv.core.CvType\norg.opencv.core.Size\norg.opencv.imgproc.Imgproc">
+{
+    方法 类_初始化
+    {
+        @ wp = @<应用程序.取资源管理器> ().getDisplayMetrics ().widthPixels;
+        @ hp = @<应用程序.取资源管理器> ().getDisplayMetrics ().heightPixels;
+        @ sd = @<应用程序.取资源管理器> ().getDisplayMetrics ().densityDpi;
+    }
+
+    方法 取指定坐标颜色 <公开 类型 = 整数 注释 = "  在所指定的位图对象中,取得指定坐标处的颜色值."
+            注释 = "  注意: 本方法将从指定位图中查找颜色,如果您所提供的位图对象,为空对象或数据不合法(强制将一个非位图对象转为位图对象),本方法" 注释 = "都将执行失败,并且返回空对象." 折叠 @禁止流程检查 = 真>
+    参数 位图对象 <类型 = 位图类 注释 = "所欲查找颜色的位图对象,如果此对象为空,则本方法将返回空对象.">
+    参数 水平坐标位置 <类型 = 整数 注释 = "水平坐标位置.">
+    参数 纵向坐标位置 <类型 = 整数 注释 = "垂直坐标位置.">
+    {
+        @ if (@<位图对象> == null)
+        @     return -1;
+        @ return @<位图对象>.getPixel (@<水平坐标位置>, @<纵向坐标位置>);
+    }
+
+    方法 查找颜色坐标数组 <公开 类型 = "坐标类[]" 注释 = "  在所指定的位图对象中,取得所有包含指定颜色的坐标区域."
+            注释 = "  注意: 本方法将从指定位图中查找颜色,如果您所提供的位图对象,为空对象或数据不合法(强制将一个非位图对象转为位图对象),本方法" 注释 = "都将执行失败,并且返回空对象." 折叠 @禁止流程检查 = 真>
+    参数 位图对象 <类型 = 位图类 注释 = "所欲查找颜色的位图对象,如果此对象为空,则本方法将返回空对象.">
+    参数 所欲查找颜色 <类型 = 整数 注释 = "所欲查找的颜色,如果位图对象上存在多个所指定的颜色值,则本方法将返回所找到的第一个颜色的坐标.">
+    参数 颜色差系数 <类型 = 整数 注释 = "设置所查找颜色值与实际颜色值的最大颜色差,此值越大,查找到颜色的几率越大.设为非0的数字,为模糊查找,设置为0,则为精确查找." @默认值 = 1>
+    参数 所欲查找区域 <类型 = 矩形类 注释 = "所欲查找颜色的区域." @默认值 = 空对象>
+    {
+        @ if (@<位图对象> == null)
+        @     return  (null);
+        @ MatOfPoint cp = (MatOfPoint) @<内部_查找颜色> (@<位图对象>, @<所欲查找颜色>, @<所欲查找区域>, @<颜色差系数>);
+        @ if (cp == null) 
+        @     return null;
+        // 将Opencv的Point[]赋值给android Point[]
+        @ Point[] point;
+        @ try {
+        @     point = cp.toArray ();
+        @ } catch (@dt<基本异常类> e) {
+        @     return null;
+        @ }
+        @ if (point == null || point.length == 0)
+        @     return null;
+
+        @ android.graphics.Point [] p1 = new android.graphics.Point [point.length];
+        @ for (int i=0; i<point.length; i++) {
+        @     p1[i] = new android.graphics.Point ((int)point[i].x, (int)point[i].y);
+        @ }
+
+        @ if (@<所欲查找区域> != null) {
+        @     for (int i = 0; i < point.length; i++) {
+        @ p1[i].x = scaleX((int) (point[i].x + @<所欲查找区域>.left), wp);
+        @ p1[i].y = scaleX((int) (point[i].y + @<所欲查找区域>.top),  wp);
+        @     }
+        @ }
+        @ return p1;
+    }
+
+    方法 查找颜色 <公开 类型 = 坐标类 注释 = "  在指定位图上面查找指定颜色,如果找到,则返回该颜色坐标,如果未找到,则返回空对象."
+            注释 = "  注意: 本方法将从指定位图中查找颜色,如果您所提供的位图对象,为空对象或数据不合法(强制将一个非位图对象转为位图对象),本方法" 注释 = "都将执行失败,并且返回空对象." @禁止流程检查 = 真>
+    参数 位图对象 <类型 = 位图类 注释 = "所欲查找颜色的位图对象,如果此对象为空,则本方法将返回空对象.">
+    参数 所欲查找颜色 <类型 = 整数 注释 = "所欲查找的颜色,如果位图对象上存在多个所指定的颜色值,则本方法将返回所找到的第一个颜色的坐标.">
+    参数 颜色差系数 <类型 = 整数 注释 = "设置所查找颜色值与实际颜色值的最大颜色差,此值越大,查找到颜色的几率越大.设为非0的数字,为模糊查找,设置为0,则为精确查找." @默认值 = 1>
+    参数 所欲查找区域 <类型 = 矩形类 注释 = "所欲查找颜色的区域." @默认值 = 空对象>
+    {
+        @ if (@<位图对象> == null)
+        @     return  (null);
+        @ MatOfPoint cp = (MatOfPoint) @<内部_查找颜色> (@<位图对象>, @<所欲查找颜色>, @<所欲查找区域>, @<颜色差系数>);
+        @ if (cp == null) {
+        @     return null;
+        @ }
+        // 将Opencv的Point[]赋值给android Point[]
+        @ Point point;
+        @ try {
+        @     point = cp.toArray ()[0];
+        @ } catch (@dt<基本异常类> e) {
+        @     return null;
+        @ }
+        @ if (point == null)
+        @     return null;
+        @ android.graphics.Point p1 = new android.graphics.Point ((int)point.x, (int)point.y);
+        @ if (@<所欲查找区域> != null) {
+        @     p1.x = scaleX((int) (point.x + @<所欲查找区域>.left), wp);
+        @     p1.y = scaleX((int) (point.y + @<所欲查找区域>.top),  wp);
+        @ }
+        @ return p1;
+    }
+
+    方法 内部_查找颜色 <类型 = 对象类 注释 = "内部方法." 折叠 编辑时信息 = "42AA6, 0, 0, 0" @禁止流程检查 = 真>
+    参数 位图对象 <类型 = 位图类 编辑时信息 = "42AA6, 0, 0, 0">
+    参数 所欲查找颜色 <类型 = 整数 编辑时信息 = "42AA6, 0, 0, 0">
+    参数 所欲查找区域 <类型 = 矩形类 编辑时信息 = "42AA6, 0, 0, 0">
+    参数 所指定区别值 <类型 = 整数 编辑时信息 = "42AA6, 0, 0, 0">
+    {
+        @ if (@<位图对象> == null)
+        @     return null;
+        @ Mat mBitmapMat = new Mat ();
+        @ Utils.bitmapToMat (@<位图对象>, mBitmapMat);
+
+        @ Mat mat = new Mat ();
+        @ Scalar mScalar1 = new Scalar (Color.red(@<所欲查找颜色>) - @<所指定区别值>, Color.green(@<所欲查找颜色>) - @<所指定区别值>, 
+        @     Color.blue(@<所欲查找颜色>) - @<所指定区别值>, 255);
+        @ 
+        @ Scalar mScalar2 = new Scalar (Color.red(@<所欲查找颜色>) + @<所指定区别值>, Color.green(@<所欲查找颜色>) + @<所指定区别值>,
+        @     Color.blue(@<所欲查找颜色>) + @<所指定区别值>, 255);
+
+        @ if (@<所欲查找区域> != null) {
+        @     Rect rect = new Rect ();
+        @     rect.x = @<所欲查找区域>.left;
+        @     rect.y = @<所欲查找区域>.top;
+        @     rect.width = @<所欲查找区域>.right;
+        @     rect.height = @<所欲查找区域>.bottom;
+        @     Mat m = new Mat (mBitmapMat, rect);
+        @     Core.inRange(m, mScalar1, mScalar2, mat);
+        @     @m<RUN_E> (m.release())
+        @ } else {
+        @     Core.inRange(mBitmapMat, mScalar1, mScalar2, mat);
+        @ }
+
+        @ Mat mPos = new Mat();
+        @ Core.findNonZero(mat, mPos);
+        @ MatOfPoint result;
+        @ if (mPos.rows() == 0 || mPos.cols() == 0) {
+        @     result = null;
+        @ } else {
+        @     result = new MatOfPoint(mPos);
+        @ }
+
+        @ @m<RUN_E> (mat.release())
+        @ @m<RUN_E> (mPos.release())
+        @ return result;
+    }
+
+    # 找图------
+
+    方法 查找图像 <公开 类型 = 坐标类 注释 = "本方法可在位图中,查找指定小图." 注释 = "请注意; 请提供较为清晰的图像进行查找,图像越清晰,特征越强,则查找到几率越大." @禁止流程检查 = 真>
+    参数 位图对象 <类型 = 位图类 注释 = "所欲查找颜色的位图对象,如果此对象为空,则本方法将返回空对象.">
+    参数 所欲查找图像 <类型 = 位图类 注释 = "所欲查找的小图对象,如果此对象为空,则本方法将返回空对象.">
+    参数 图像相差系数 <类型 = 小数 注释 = "有效值范围 0.0-1.0,默认为0.9" 注释 = "设置所欲查找图像与源图中的图像相差系数,此值越大,查找越准确,此值越小,准确率也就越小." @默认值 = 0.9>
+    {
+        @ if (@<位图对象> == null || @<所欲查找图像> == null)
+        @     return null;
+        @ Mat source = new Mat();
+        @ Mat dest = new Mat();
+        @ Utils.bitmapToMat(@<位图对象>, source);
+        @ Utils.bitmapToMat(@<所欲查找图像>, dest);
+        @ org.opencv.core.Point p1 = matchImage (source, dest, (float) @<图像相差系数>, -1);
+        @ if (p1 == null) return null;
+        @ android.graphics.Point point = new android.graphics.Point ((int)p1.x, (int)p1.y);
+        @ return point;
+    }
+
+    #
+    # 本地代码------
+    # @begin
+    #     static { System.loadLibrary("opencv_java4"); }
+    #     int wp, hp, sd;
+    #
+    #     // 根据屏幕密度,计算坐标位置.
+    #     public int scaleX (int x, int width) {
+    #         if (width == 0)
+    #             return x;
+    #         return x * wp / width;
+    #     }
+    #     public int scaleY (int y, int height) {
+    #         if (height == 0)
+    #             return y;
+    #         return y * hp / height;
+    #     }
+    #     public int min(int... ints) {
+    #         int min = ints[0];
+    #         for (int i = 1; i < ints.length; i++) {
+    #             min = ints[i] < min ? ints[i] : min;
+    #         }
+    #         return min;
+    #     }
+    #     // 感谢autojs的开源算法
+    #     public Point matchImage(Mat img, Mat template, float strictThreshold, int maxLevel) {
+    #         if (maxLevel == -1) {
+    #             maxLevel = selectPyramidLevel(img, template);
+    #         }
+    #         Point p = null;
+    #         Mat matchResult = null;
+    #         double similarity = 0;
+    #         boolean isFirstMatching = true;
+    #         Pair<Point, Double> bestMatched = null;
+    #
+    #         for (int level = maxLevel; level >= 0; level--) {
+    #             Mat src = getPyramidDownAtLevel(img, level);
+    #             Mat currentTemplate = getPyramidDownAtLevel(template, level);
+    #             if (p == null) {
+    #                 if (!isFirstMatching && !shouldContinueMatching(level, maxLevel)) {
+    #                     break;
+    #                 }
+    #                 try { matchResult.release(); } catch (Exception e){ }
+    #                 matchResult = matchTemplate(src, currentTemplate, 5);
+    #                 bestMatched = getBestMatched(matchResult, 5, 0);
+    #                 p = bestMatched.first;
+    #                 similarity = bestMatched.second;
+    #             } else {
+    #                 Rect r = getROI (p, src, currentTemplate);
+    #                 try { matchResult.release(); } catch (Exception e){ }
+    #                 Mat m = new Mat(src, r);
+    #                 if (m== null)
+    #                     break;
+    #                 matchResult = matchTemplate(m, currentTemplate, 5);
+    #                 try { m.release(); } catch (Exception e){ }
+    #                 bestMatched = getBestMatched(matchResult, 5, 0);
+    #                 p = bestMatched.first;
+    #                 similarity = bestMatched.second;
+    #                 p.x += r.x;
+    #                 p.y += r.y;
+    #             }
+    #             if (isFirstMatching || similarity >= strictThreshold) {
+    #                 pyrUp(p, level);
+    #                 break;
+    #             }
+    #             if (src != img)
+    #                 src.release();
+    #             if (currentTemplate != template)
+    #                 currentTemplate.release();
+    #             isFirstMatching = false;
+    #         }
+    #         if (similarity < strictThreshold)
+    #             return null;
+    #         return p;
+    #     }
+    #     private Mat getPyramidDownAtLevel(Mat m, int level) {
+    #         if (level == 0) {
+    #             return m;
+    #         }
+    #         int cols = m.cols();
+    #         int rows = m.rows();
+    #         for (int i = 0; i < level; i++) {
+    #             cols = (cols + 1) / 2;
+    #             rows = (rows + 1) / 2;
+    #         }
+    #         Mat r = new Mat(rows, cols, m.type());
+    #         Imgproc.resize(m, r, new Size(cols, rows));
+    #         return r;
+    #     }
+    #     private void pyrUp(Point p, int level) {
+    #         for (int i = 0; i < level; i++) {
+    #             p.x *= 2;
+    #             p.y *= 2;
+    #         }
+    #     }
+    #     private boolean shouldContinueMatching(int level, int maxLevel) {
+    #         if (level == maxLevel && level != 0)
+    #             return true;
+    #         if (maxLevel <= 2)
+    #             return false;
+    #         return level == maxLevel - 1;
+    #     }
+    #     private Rect getROI(Point p, Mat src, Mat currentTemplate) {
+    #         int x = (int) (p.x * 2 - currentTemplate.cols() / 4);
+    #         x = Math.max(0, x);
+    #         int y = (int) (p.y * 2 - currentTemplate.rows() / 4);
+    #         y = Math.max(0, y);
+    #         int w = (int) (currentTemplate.cols() * 1.5);
+    #         int h = (int) (currentTemplate.rows() * 1.5);
+    #         if (x + w >= src.cols()) {
+    #             w = src.cols() - x - 1;
+    #         }
+    #         if (y + h >= src.rows()) {
+    #             h = src.rows() - y - 1;
+    #         }
+    #         return new Rect(x, y, w, h);
+    #     }
+    #     private int selectPyramidLevel(Mat img, Mat template) {
+    #         int minDim = min(img.rows(), img.cols(), template.rows(), template.cols());
+    #         int maxLevel = (int) (Math.log(minDim / 16) / Math.log(2));
+    #         if (maxLevel < 0) {
+    #             return 0;
+    #         }
+    #         return Math.min(6, maxLevel);
+    #     }
+    #     public Mat matchTemplate(Mat img, Mat temp, int match_method) {
+    #         int result_cols = img.cols() - temp.cols() + 1;
+    #         int result_rows = img.rows() - temp.rows() + 1;
+    #         Mat result = new Mat(result_rows, result_cols, CvType.CV_32FC1);
+    #         Imgproc.matchTemplate(img, temp, result, match_method);
+    #         return result;
+    #     }
+    #     public Pair<Point, Double> getBestMatched(Mat tmResult, int matchMethod, float threshold) {
+    #          Core.MinMaxLocResult mmr = null;
+    #         mmr = Core.minMaxLoc(tmResult);
+    #         double value;
+    #         Point pos;
+    #         if (matchMethod == Imgproc.TM_SQDIFF || matchMethod == Imgproc.TM_SQDIFF_NORMED) {
+    #             pos = mmr.minLoc;
+    #             value = -mmr.minVal;
+    #         } else {
+    #             pos = mmr.maxLoc;
+    #             value = mmr.maxVal;
+    #         }
+    #         return new Pair<Point, Double>(pos, value);
+    #     }
+    # @end
+}

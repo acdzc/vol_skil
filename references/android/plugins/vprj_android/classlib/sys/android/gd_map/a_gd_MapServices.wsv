@@ -1,0 +1,4473 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.第三方.高德地图服务 <注释 = "搜索高德服务包,提供兴趣点搜索、路径规划、公交查询、地理编码等功能" 编辑时信息 = "35A57, 0, 0, 0" "">
+
+类 高德经纬集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬坐标类,高德经纬枚举器类">
+
+类 高德经纬数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬坐标类,高德经纬集合类">
+
+类 高德经纬枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬坐标类">
+
+类 高德经纬列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬坐标类, 高德经纬集合类, 高德经纬列表枚举器类">
+{
+    方法 到范围 <公开 静态 类型 = 高德地图范围类 注释 = "将当前对象中存储的坐标数据转换成范围对象,以便于被\"置地图显示范围()\"方法使用." 返回值注释 = "失败返回空对象" 折叠>
+    参数 当前对象 <类型 = 高德经纬列表类>
+    {
+        如果 (当前对象 != 空对象)
+        {
+            变量 生成器 <类型 = 高德地图范围生成器>
+            计次循环 (当前对象.取成员数 ())
+            {
+                生成器.添加坐标2 (当前对象.取成员 (取循环索引 ()))
+            }
+            返回 (生成器.到范围 ())
+        }
+        否则
+        {
+            返回 (空对象)
+        }
+    }
+
+    方法 到高德地图经纬数组类 <公开 静态 类型 = 高德地图经纬数组类 注释 = "将当前对象中存储的坐标数据转换成\"高德地图经纬数组类\"对象." 返回值注释 = "失败返回空对象">
+    参数 当前对象 <类型 = 高德经纬列表类>
+    {
+        如果 (当前对象 != 空对象)
+        {
+            变量 经纬数组 <类型 = 高德地图经纬数组类>
+            计次循环 (当前对象.取成员数 ())
+            {
+                经纬数组.添加成员 (高德地图经纬度类.创建 (当前对象.取成员 (取循环索引 ()).纬度, 当前对象.取成员 (取循环索引 ()).经度))
+            }
+            返回 (经纬数组)
+        }
+        否则
+        {
+            返回 (空对象)
+        }
+    }
+}
+
+类 高德经纬列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬坐标类, 高德经纬枚举器类">
+
+类 高德经纬数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬坐标类, 高德经纬列表类">
+
+# --
+
+类 高德经纬列表_集合类 <公开 基础类 = 集合模板基础类 @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬列表类,高德经纬列表_枚举器类">
+
+类 高德经纬列表_数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬列表类,高德经纬列表_集合类">
+
+类 高德经纬列表_枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬列表类">
+
+类 高德经纬列表_列表类 <公开 基础类 = 列表模板类 注释 = "当前对象中每个成员都是一个\"高德经纬列表类\"" @文档 = "category = \"辅助类\""
+        @模板实现类 = "高德经纬列表类, 高德经纬列表_集合类, 高德经纬列表_列表枚举器类">
+
+类 高德经纬列表_列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬列表类, 高德经纬列表_枚举器类">
+
+类 高德经纬列表_数组类 <公开 基础类 = 数组列表模板基础类 注释 = "当前对象中每个成员都是一个\"高德经纬列表类\"" @文档 = "category = \"辅助类\"" @模板实现类 = "高德经纬列表类, 高德经纬列表_列表类">
+
+# --
+
+类 高德提示集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"输入提示.辅助类\"" @模板实现类 = "高德提示类,高德提示枚举器类">
+
+类 高德提示数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"输入提示.辅助类\"" @模板实现类 = "高德提示类,高德提示集合类">
+
+类 高德提示枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"输入提示.辅助类\"" @模板实现类 = "高德提示类">
+
+类 高德提示列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"输入提示.辅助类\"" @模板实现类 = "高德提示类, 高德提示集合类, 高德提示列表枚举器类">
+
+类 高德提示列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"输入提示.辅助类\"" @模板实现类 = "高德提示类, 高德提示枚举器类">
+
+类 高德提示数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"输入提示.辅助类\"" @模板实现类 = "高德提示类, 高德提示列表类">
+
+# --
+
+类 高德沿途兴趣点集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"沿途兴趣点.辅助类\"" @模板实现类 = "高德沿途兴趣点类,高德沿途兴趣点枚举器类">
+
+类 高德沿途兴趣点数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"沿途兴趣点.辅助类\"" @模板实现类 = "高德沿途兴趣点类,高德沿途兴趣点集合类">
+
+类 高德沿途兴趣点枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"沿途兴趣点.辅助类\"" @模板实现类 = "高德沿途兴趣点类">
+
+类 高德沿途兴趣点列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"沿途兴趣点.辅助类\"" @模板实现类 = "高德沿途兴趣点类, 高德沿途兴趣点集合类, 高德沿途兴趣点列表枚举器类">
+{
+    方法 到范围 <公开 静态 类型 = 高德地图范围类 注释 = "将当前对象中存储的兴趣点坐标转换成范围对象,以便于被\"置地图显示范围()\"方法使用.">
+    参数 当前对象 <类型 = 高德沿途兴趣点列表类>
+    {
+        如果 (当前对象 != 空对象)
+        {
+            变量 生成器 <类型 = 高德地图范围生成器>
+            计次循环 (当前对象.取成员数 ())
+            {
+                生成器.添加坐标2 (当前对象.取成员 (取循环索引 ()).取位置 ())
+            }
+            返回 (生成器.到范围 ())
+        }
+        否则
+        {
+            返回 (空对象)
+        }
+    }
+}
+
+类 高德沿途兴趣点列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"沿途兴趣点.辅助类\"" @模板实现类 = "高德沿途兴趣点类, 高德沿途兴趣点枚举器类">
+
+类 高德沿途兴趣点数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"沿途兴趣点.辅助类\"" @模板实现类 = "高德沿途兴趣点类, 高德沿途兴趣点列表类">
+
+# ---
+
+类 高德沿途兴趣点类 <公开 注释 = "定义一个沿途搜索兴趣点(POI)" @文档 = "category = \"沿途兴趣点\""
+        @别名 = "com.amap.api.services.routepoisearch.RoutePOIItem" @禁止创建对象 = 真>
+{
+    方法 取ID <公开 静态 类型 = 文本型 注释 = "取兴趣点ID,唯一标识." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点类>
+    {
+        @ @<当前对象>.getID()
+    }
+
+    方法 取名称 <公开 静态 类型 = 文本型 注释 = "取兴趣点名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点类>
+    {
+        @ @<当前对象>.getTitle()
+    }
+
+    方法 取位置 <公开 静态 类型 = 高德经纬坐标类 注释 = "取兴趣点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点类>
+    {
+        @ @<当前对象>.getPoint()
+    }
+
+    方法 取总距离 <公开 静态 类型 = 小数 注释 = "返回用户起点经过途经点POI再到终点的距离,单位是米." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点类>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取预计时间 <公开 静态 类型 = 小数 注释 = "返回用户起点经过途经点再到终点的时间,单位为秒." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点类>
+    {
+        @ @<当前对象>.getDuration()
+    }
+}
+
+类 高德沿途兴趣点查询类 <公开 注释 = "定义此类可以开始对沿途兴趣点进行查询." @文档 = "category = \"沿途兴趣点\""
+        @java.导入 = "com.amap.api.services.routepoisearch.RoutePOISearch" @禁止创建对象 = 真>
+{
+
+    # @begin 
+    #  public RoutePOISearch search;
+    #  public @sn<current_class> ( RoutePOISearch p1 ) { 
+    #     search = p1;
+    #     @m<NOT_NULL>(search,search.setPoiSearchListener(listener))
+    #  }
+    #  RoutePOISearch.OnRoutePOISearchListener listener = new RoutePOISearch.OnRoutePOISearchListener(){
+    #      @Override public void  onRoutePoiSearched(final com.amap.api.services.routepoisearch.RoutePOISearchResult result,final int resultID){
+    #          @m<RUN_UI_ACTION> (@<查询完毕>(result, resultID))
+    #      }   };
+    # @end
+
+    方法 创建 <公开 静态 类型 = 高德沿途兴趣点查询类 注释 = "创建当前对象" @禁止流程检查 = 真>
+    参数 参数对象 <类型 = 高德沿途兴趣点参数类 注释 = "提供查询参数">
+    {
+        @ @m<R_RUN_E>(null,new @dt<高德沿途兴趣点查询类>(new com.amap.api.services.routepoisearch.RoutePOISearch(@dt<应用程序>.sGetApp (),@<参数对象>)))
+    }
+
+    方法 查询参数 <公开 属性写 注释 = "设置查询参数对象,将覆盖创建时提供的参数对象." 折叠>
+    参数 参数对象 <类型 = 高德沿途兴趣点参数类>
+    {
+        @ @m<NOT_NULL>(search,search.setQuery (@<参数对象>))
+    }
+
+    方法 查询 <公开 类型 = 高德沿途兴趣点结果类 注释 = "进行同步查询,返回查询结果." 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null,search.searchRoutePOI())
+    }
+
+    方法 异步查询 <公开 注释 = "执行本方法进行异步查询,查询结束后触发\"查询完毕\"事件.">
+    {
+        @ @m<NOT_NULL>(search,search.searchRoutePOIAsyn ())
+    }
+
+    方法 查询完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询\"方法后将触发本事件">
+    参数 查询结果 <类型 = 高德沿途兴趣点结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+}
+
+类 沿途兴趣点类型 <公开 @文档 = "category = \"沿途兴趣点.辅助类\"" @常量类 = 整数>
+{
+    常量 自助银行 <公开 值 = 1>
+    常量 加气站 <公开 值 = 2>
+    常量 加油站 <公开 值 = 3>
+    常量 维修站 <公开 值 = 4>
+    常量 服务区 <公开 值 = 5>
+    常量 卫生间 <公开 值 = 6>
+}
+
+类 沿途兴趣点规划方式 <公开 @文档 = "category = \"沿途兴趣点.辅助类\"" @常量类 = 整数>
+{
+    常量 避免拥堵 <公开 值 = @com.amap.api.services.routepoisearch.RoutePOISearch.DrivingAvoidCongestion>
+    常量 速度优先 <公开 值 = @com.amap.api.services.routepoisearch.RoutePOISearch.DrivingDefault>
+    常量 不走快速路 <公开 值 = @com.amap.api.services.routepoisearch.RoutePOISearch.DrivingNoExpressways>
+    常量 不走高速且躲避收费和拥堵 <公开 值 = @com.amap.api.services.routepoisearch.RoutePOISearch.DrivingNoHighAvoidCongestionSaveMoney>
+    常量 不走高速 <公开 值 = @com.amap.api.services.routepoisearch.RoutePOISearch.DrivingNoHighWay>
+    常量 不走高速且避免收费 <公开 值 = @com.amap.api.services.routepoisearch.RoutePOISearch.DrivingNoHighWaySaveMoney>
+    常量 不走收费路的最快道路 <公开 值 = @com.amap.api.services.routepoisearch.RoutePOISearch.DrivingSaveMoney>
+    常量 避免收费与拥堵 <公开 值 = @com.amap.api.services.routepoisearch.RoutePOISearch.DrivingSaveMoneyAvoidCongestion>
+    常量 距离优先 <公开 值 = @com.amap.api.services.routepoisearch.RoutePOISearch.DrivingShortDistance>
+}
+
+类 高德沿途兴趣点参数类 <公开 注释 = "用于\"高德沿途兴趣点查询类\"提供查询参数." @禁止创建对象 = 真 @文档 = "category = \"沿途兴趣点\""
+        @别名 = "com.amap.api.services.routepoisearch.RoutePOISearchQuery">
+{
+    方法 创建 <公开 静态 类型 = 高德沿途兴趣点参数类 注释 = "从起点和终点坐标创建" @禁止流程检查 = 真>
+    参数 起点坐标 <类型 = 高德经纬坐标类 注释 = "应和路径规划的起点一致">
+    参数 终点坐标 <类型 = 高德经纬坐标类 注释 = "应和路径规划的终点一致">
+    参数 规划方式 <类型 = 沿途兴趣点规划方式 注释 = "提供路径规划方式,默认为速度优先." @默认值 = 沿途兴趣点规划方式.速度优先>
+    参数 搜索类型 <类型 = 沿途兴趣点类型 注释 = "提供搜索类型,默认为加油站." @默认值 = 沿途兴趣点类型.加油站>
+    参数 范围 <类型 = 整数 注释 = "道路周围搜索的范围(0-500)米,默认50米." @默认值 = 50>
+    {
+        如果 (搜索类型 == 沿途兴趣点类型.自助银行)
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<起点坐标>,@<终点坐标>,@<规划方式>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeATM,@<范围>);
+        }
+        否则 (搜索类型 == 沿途兴趣点类型.加气站)
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<起点坐标>,@<终点坐标>,@<规划方式>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeFillingStation,@<范围>);
+        }
+        否则 (搜索类型 == 沿途兴趣点类型.加油站)
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<起点坐标>,@<终点坐标>,@<规划方式>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeGasStation,@<范围>);
+        }
+        否则 (搜索类型 == 沿途兴趣点类型.维修站)
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<起点坐标>,@<终点坐标>,@<规划方式>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeMaintenanceStation,@<范围>);
+        }
+        否则 (搜索类型 == 沿途兴趣点类型.服务区)
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<起点坐标>,@<终点坐标>,@<规划方式>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeServiceArea,@<范围>);
+        }
+        否则
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<起点坐标>,@<终点坐标>,@<规划方式>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeToilet,@<范围>);
+        }
+    }
+
+    方法 创建2 <公开 静态 类型 = 高德沿途兴趣点参数类 注释 = "从沿途坐标数组创建当前对象." @禁止流程检查 = 真>
+    参数 沿途坐标 <类型 = 高德经纬数组类>
+    参数 搜索类型 <类型 = 沿途兴趣点类型 注释 = "提供搜索类型">
+    参数 范围 <类型 = 整数 注释 = "道路周围搜索的范围(0-500)米">
+    {
+        如果 (搜索类型 == 沿途兴趣点类型.自助银行)
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<沿途坐标>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeATM,@<范围>);
+        }
+        否则 (搜索类型 == 沿途兴趣点类型.加气站)
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<沿途坐标>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeFillingStation,@<范围>);
+        }
+        否则 (搜索类型 == 沿途兴趣点类型.加油站)
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<沿途坐标>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeGasStation,@<范围>);
+        }
+        否则 (搜索类型 == 沿途兴趣点类型.维修站)
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<沿途坐标>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeMaintenanceStation,@<范围>);
+        }
+        否则 (搜索类型 == 沿途兴趣点类型.服务区)
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<沿途坐标>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeServiceArea,@<范围>);
+        }
+        否则
+        {
+            @ return new com.amap.api.services.routepoisearch.RoutePOISearchQuery(@<沿途坐标>,com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeToilet,@<范围>);
+        }
+    }
+
+    方法 取起点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "取出规划路径的起点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点参数类>
+    {
+        @ @<当前对象>.getFrom()
+    }
+
+    方法 取终点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "取出规划路径的终点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点参数类>
+    {
+        @ @<当前对象>.getTo()
+    }
+
+    方法 取规划方式 <公开 静态 类型 = 沿途兴趣点规划方式 注释 = "取出规划路径的终点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点参数类>
+    {
+        @ (@dt<沿途兴趣点规划方式>)@<当前对象>.getMode()
+    }
+
+    方法 取类型 <公开 静态 类型 = 沿途兴趣点类型 注释 = "取出沿途兴趣点搜索类型" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高德沿途兴趣点参数类>
+    {
+        @ if(@<当前对象>.getSearchType() == com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeATM){ return @<沿途兴趣点类型.自助银行>;}
+        @ else if(@<当前对象>.getSearchType() == com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeFillingStation){ return @<沿途兴趣点类型.加气站>; }
+        @ else if(@<当前对象>.getSearchType() == com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeGasStation){ return @<沿途兴趣点类型.加油站>;}
+        @ else if(@<当前对象>.getSearchType() == com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeMaintenanceStation){return @<沿途兴趣点类型.维修站>; }
+        @ else if(@<当前对象>.getSearchType() == com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeServiceArea){ return @<沿途兴趣点类型.服务区>; }
+        @ else {return @<沿途兴趣点类型.卫生间>; } //(@<当前对象>.getSearchType() == com.amap.api.services.routepoisearch.RoutePOISearch.RoutePOISearchType.TypeToilet)
+    }
+
+    方法 取范围 <公开 静态 类型 = 整数 注释 = "返回道路周围搜索的范围,单位米." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点参数类>
+    {
+        @ @<当前对象>.getRange()
+    }
+
+    方法 取沿途坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回沿途搜索设置的坐标点集合" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点参数类>
+    {
+        @ @<当前对象>.getPolylines()
+    }
+}
+
+类 高德沿途兴趣点结果类 <公开 注释 = "记录沿途兴趣点的查询结果." @禁止创建对象 = 真 @文档 = "category = \"沿途兴趣点\""
+        @别名 = "com.amap.api.services.routepoisearch.RoutePOISearchResult">
+{
+    方法 取查询参数 <公开 静态 类型 = 高德沿途兴趣点参数类 注释 = "取出查询参数对象,失败返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点结果类>
+    {
+        @ @<当前对象>.getQuery()
+    }
+
+    方法 取沿途兴趣点 <公开 静态 类型 = 高德沿途兴趣点列表类 注释 = "取出沿途兴趣点,失败返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德沿途兴趣点结果类>
+    {
+        @ @<当前对象>.getRoutePois()
+    }
+}
+
+类 高德兴趣点查询范围类 <公开 注释 = "定义高德兴趣点(POI)查询范围类" @禁止创建对象 = 真 @文档 = "category = \"兴趣点\""
+        @别名 = "com.amap.api.services.poisearch.PoiSearch.SearchBound">
+{
+    方法 从圆心创建 <公开 静态 类型 = 高德兴趣点查询范围类 注释 = "创建搜索范围对象,默认由近到远排序" @嵌入式方法 = "">
+    参数 中心点坐标 <类型 = 高德经纬坐标类 注释 = "搜索范围的中心点">
+    参数 半径 <类型 = 整数 注释 = "单位米">
+    参数 是否按照距离排序 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ new com.amap.api.services.poisearch.PoiSearch.SearchBound(@<中心点坐标>,@<半径>, @<是否按照距离排序>)
+    }
+
+    方法 从矩形位置创建 <公开 静态 类型 = 高德兴趣点查询范围类 注释 = "从矩形位置创建" @嵌入式方法 = "">
+    参数 矩形的左下角 <类型 = 高德经纬坐标类>
+    参数 矩形的右上角 <类型 = 高德经纬坐标类>
+    {
+        @ new com.amap.api.services.poisearch.PoiSearch.SearchBound(@<矩形的左下角>, @<矩形的右上角>)
+    }
+
+    方法 从坐标数组创建 <公开 静态 类型 = 高德兴趣点查询范围类 注释 = "从多个坐标创建当前搜索范围,从而形成一个多边形搜索区域" @嵌入式方法 = "">
+    参数 经纬数组 <类型 = 高德经纬数组类 注释 = "提供经纬度数组">
+    {
+        @ new com.amap.api.services.poisearch.PoiSearch.SearchBound(@<经纬数组>)
+    }
+
+    方法 取矩形左下角坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回矩形左下角坐标" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点查询范围类>
+    {
+        @ @<欲操作本对象>.getLowerLeft()
+    }
+
+    方法 取矩形右上角坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回矩形右上角坐标" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点查询范围类>
+    {
+        @ @<欲操作本对象>.getUpperRight()
+    }
+
+    方法 取中心坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回中心坐标" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点查询范围类>
+    {
+        @ @<欲操作本对象>.getCenter()
+    }
+
+    方法 取查询半径 <公开 静态 类型 = 整数 注释 = "返回查询范围半径" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点查询范围类>
+    {
+        @ @<欲操作本对象>.getRange()
+    }
+
+    方法 取范围形状 <公开 静态 类型 = 高德兴趣点范围形状类 注释 = "返回查询范围的形状" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点查询范围类>
+    {
+        @ (@dt<高德兴趣点范围形状类>)@<欲操作本对象>.getShape()
+    }
+
+    方法 是否按距离排序 <公开 静态 类型 = 逻辑型 注释 = "返回是否按距离排序" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点查询范围类>
+    {
+        @ @<欲操作本对象>.isDistanceSort()
+    }
+
+    方法 取坐标数组 <公开 静态 类型 = 高德经纬数组类 注释 = "取出多边形的坐标数组" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点查询范围类>
+    {
+        @ @<欲操作本对象>.getPolyGonList()
+    }
+}
+
+类 高德兴趣点范围形状类 <公开 注释 = "记录兴趣点范围形状" @文档 = "category = \"兴趣点.辅助类\"" @常量类 = 文本型>
+{
+    常量 圆形 <公开 值 = @com.amap.api.services.poisearch.PoiSearch.SearchBound.BOUND_SHAPE>
+    常量 多边形 <公开 值 = @com.amap.api.services.poisearch.PoiSearch.SearchBound.POLYGON_SHAPE>
+    常量 矩形 <公开 值 = @com.amap.api.services.poisearch.PoiSearch.SearchBound.RECTANGLE_SHAPE>
+    常量 椭圆 <公开 值 = @com.amap.api.services.poisearch.PoiSearch.SearchBound.ELLIPSE_SHAPE>
+
+    # --
+}
+
+类 高德兴趣点结果类 <公开 注释 = "本类不能直接创建,需要通过\"高德兴趣点查询类\"返回查询结果." 折叠 @文档 = "category = \"兴趣点\""
+        @别名 = "com.amap.api.services.poisearch.PoiResult" @禁止创建对象 = 真>
+{
+    方法 取查询范围 <公开 静态 类型 = 高德兴趣点查询范围类 注释 = "取结果的搜索范围对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德兴趣点结果类>
+    {
+        @ @<当前对象>.getBound()
+    }
+
+    方法 取页数 <公开 静态 类型 = 整数 注释 = "取查询结果总页数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德兴趣点结果类>
+    {
+        @ @<当前对象>.getPageCount()
+    }
+
+    方法 取兴趣点 <公开 静态 类型 = 高德兴趣点列表类 注释 = "取所有查询到的兴趣点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德兴趣点结果类>
+    {
+        @ @<当前对象>.getPois()
+    }
+
+    方法 取查询对象 <公开 静态 类型 = 高德兴趣点参数类 注释 = "返回该结果对应的查询参数对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德兴趣点结果类>
+    {
+        @ @<当前对象>.getQuery()
+    }
+
+    方法 取建议城市 <公开 静态 类型 = 高德建议城市列表类 注释 = "返回搜索建议城市" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德兴趣点结果类>
+    {
+        @ @<当前对象>.getSearchSuggestionCitys()
+    }
+
+    方法 取搜索建议 <公开 静态 类型 = 文本列表类 注释 = "返回搜索建议内容列表,当找不到兴趣点时返回建议内容." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德兴趣点结果类>
+    {
+        @ @<当前对象>.getSearchSuggestionKeywords()
+    }
+}
+
+类 高德兴趣点查询类 <公开 注释 = "用于查询兴趣点(POI)" 注释 = "在创建之前首先调用\"新高德地图.同意隐私\"和\"新高德地图.显示隐私\"进行合规性检查,随后才能调用\"创建\"方法."
+        @文档 = "category = \"兴趣点\"" @java.导入 = "com.amap.api.services.poisearch.PoiSearch" @禁止创建对象 = 真 @强制依赖 = "新高德地图">
+{
+
+    # @begin 
+    #  public PoiSearch p;
+    #  public @sn<current_class> ( PoiSearch p1 ) { p=p1;}
+    #  com.amap.api.services.poisearch.PoiSearch.OnPoiSearchListener listener = new com.amap.api.services.poisearch.PoiSearch.OnPoiSearchListener(){
+    #      @Override public void onPoiSearched(final com.amap.api.services.poisearch.PoiResult p1,final int resultID){
+    #            @m<RUN_UI_ACTION> (@<查询完毕>(p1, resultID))
+    #      } 
+    #      @Override  public void onPoiItemSearched(final com.amap.api.services.core.PoiItem p2,final int resultID){
+    #            @m<RUN_UI_ACTION> (@<取兴趣点信息完毕>(p2, resultID))
+    #      } };
+    # @end
+
+    方法 创建 <公开 静态 类型 = 高德兴趣点查询类 注释 = "创建搜索对象,创建后通过\"异步查询\"或\"查询\"方法进行查询操作."
+            注释 = "在创建之前首先调用\"新高德地图.同意隐私\"和\"新高德地图.显示隐私\"进行合规性检查." @禁止流程检查 = 真>
+    参数 参数对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @m<R_RUN_E>(null,new @dt<高德兴趣点查询类>(new com.amap.api.services.poisearch.PoiSearch(@dt<应用程序>.sGetApp(), @<参数对象>)))
+    }
+
+    方法 查询范围 <公开 属性读 类型 = 高德兴趣点查询范围类 注释 = "取查询范围" 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null,p.getBound ())
+    }
+
+    方法 查询范围 <公开 属性写 注释 = "设置查询范围" 折叠>
+    参数 范围对象 <类型 = 高德兴趣点查询范围类>
+    {
+        @ @m<NOT_NULL>(p, p.setBound (@<范围对象>))
+    }
+
+    方法 查询参数 <公开 属性读 类型 = 高德兴趣点参数类 注释 = "取查询参数对象" 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null, p.getQuery ())
+    }
+
+    方法 查询参数 <公开 属性写 注释 = "设置查询参数对象" 折叠>
+    参数 参数对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @m<NOT_NULL>(p, p.setQuery (@<参数对象>))
+    }
+
+    方法 查询 <公开 类型 = 高德兴趣点结果类 注释 = "如果此时设置了\"查询范围\"属性,则搜索范围为该对象内的符合条件的POI."
+            注释 = "否则如果此时\"查询条件\"中的行政区划代码已定义,则搜索该城市（地区）内的所有符合条件的POI," 注释 = "如上述两个条件均未定义,则搜索范围为全国."
+            注释 = "为了性能及结果的清晰,强烈建议定义一个范围:矩形或行政区划代码均可." 返回值注释 = "失败返回空对象,成功返回查询POI的结果,结果是分页的,每页最多30个." 折叠2 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null, p.searchPOI ())
+    }
+
+    方法 异步查询 <公开 注释 = "执行本方法进行异步查询,查询结束后触发\"查询完毕\"事件." 折叠>
+    {
+        @  if(p != null){ 
+        @    p.setOnPoiSearchListener(listener);
+        @    p.searchPOIAsyn(); }
+    }
+
+    方法 取兴趣点信息 <公开 类型 = 高德兴趣点类 注释 = "通过已知兴趣点ID获取兴趣点对象." 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    参数 兴趣点ID <类型 = 文本型>
+    {
+        @ @m<R_RUN_E>(null, p.searchPOIId(@<兴趣点ID>))
+    }
+
+    方法 异步取兴趣点信息 <公开 注释 = "通过已知兴趣点ID异步获取兴趣点对象,本方法将触发\"取兴趣点信息完毕\"事件." 折叠>
+    参数 兴趣点ID <类型 = 文本型>
+    {
+        @ if(p != null){ 
+        @     p.setOnPoiSearchListener(listener);
+        @     p.searchPOIIdAsyn(@<兴趣点ID>);}
+    }
+
+    # 事件--
+
+    方法 查询完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询\"方法后将触发本事件" 折叠>
+    参数 查询结果 <类型 = 高德兴趣点结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+
+    方法 取兴趣点信息完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步取兴趣点信息\"方法后将触发本事件">
+    参数 兴趣点对象 <类型 = 高德兴趣点类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+}
+
+类 高德兴趣点参数类 <公开 注释 = "定义高德地图查询POI兴趣点参数对象,定义完成后利用\"高德兴趣点查询类\"进行搜索." @文档 = "category = \"兴趣点\""
+        @别名 = "com.amap.api.services.poisearch.PoiSearch.Query" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 高德兴趣点参数类 注释 = "创建当前对象" 返回值注释 = "返回当前对象" @嵌入式方法 = "">
+    参数 查询关键字 <类型 = 文本型 注释 = "譬如:肯德基">
+    参数 兴趣点类型 <类型 = 文本型 注释 = "设置POI查询类型" 注释 = "POI编码表下载地址:https://lbs.amap.com/api/android-sdk/download"
+            注释 = "备用下载地址:http://bbs.voldp.com/forum.php?mod=viewthread&tid=11891" @默认值 = "">
+    参数 兴趣点搜索区域 <类型 = 文本型 注释 = "可以是城市编码也可以是城市名称,留空则全国搜索" @默认值 = "">
+    {
+        @ new com.amap.api.services.poisearch.PoiSearch.Query(@<查询关键字>,@<兴趣点类型>,@<兴趣点搜索区域>)
+    }
+
+    方法 建筑物名称 <公开 静态 属性读 类型 = 文本型 注释 = "取兴趣点建筑物名称." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.getBuilding()
+    }
+
+    方法 建筑物名称 <公开 静态 属性写 注释 = "如果要进行室内搜索,需要添加该字段.">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    参数 名称 <类型 = 文本型 注释 = "待查询建筑物的名称">
+    {
+        @ @<欲操作本对象>.setBuilding(@<名称>);
+    }
+
+    方法 取查询关键字 <公开 静态 类型 = 文本型 注释 = "取查询的关键字" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.getQueryString()
+    }
+
+    方法 取类别 <公开 静态 类型 = 文本型 注释 = "取兴趣点类别" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.getCategory()
+    }
+
+    方法 取电话区号 <公开 静态 类型 = 文本型 注释 = "返回待查城市(地区)的电话区号" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.getCity()
+    }
+
+    方法 查询页 <公开 静态 属性读 类型 = 整数 注释 = "获取查询的是第几页,从1开始." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.getPageNum()
+    }
+
+    方法 查询页 <公开 静态 属性写 注释 = "设置查询第几页,从1开始">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    参数 要查询第几页 <类型 = 整数 注释 = "从1开始">
+    {
+        @ @<欲操作本对象>.setPageNum(@<要查询第几页>);
+    }
+
+    方法 每页结果数 <公开 静态 属性写 注释 = "设置查询返回的每页结果数量.">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    参数 结果数 <类型 = 整数 注释 = "默认值是20条,取值范围在1-30条.">
+    {
+        @ @<欲操作本对象>.setPageSize(@<结果数>);
+    }
+
+    方法 每页结果数 <公开 静态 属性读 类型 = 整数 注释 = "取查询返回的结果数量." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.getPageSize()
+    }
+
+    方法 城市搜索 <公开 静态 属性写 注释 = "在通过关键字搜索时严格按照设置城市搜索">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    参数 是否限制 <类型 = 逻辑型 注释 = "默认为假">
+    {
+        @ @<欲操作本对象>.setCityLimit(@<是否限制>);
+    }
+
+    方法 城市搜索 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回在通过关键字搜索时是否严格按照设置城市搜索" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.getCityLimit()
+    }
+
+    方法 子父关系返回 <公开 静态 属性写 注释 = "设置是否按照父子关系层级返回数据">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    参数 是否按子父返回 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.requireSubPois(@<是否按子父返回>);
+    }
+
+    方法 子父关系返回 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回是否按照父子关系层级返回数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.isRequireSubPois()
+    }
+
+    方法 距离排序 <公开 静态 属性写 注释 = "设置是否按距离排序">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    参数 是否排序 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setDistanceSort(@<是否排序>);
+    }
+
+    方法 距离排序 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回是否按照距离排序" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.isDistanceSort()
+    }
+
+    方法 经纬度 <公开 静态 属性写 注释 = "设置经纬度">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    参数 要设置的经纬度 <类型 = 高德经纬坐标类>
+    {
+        @ @<欲操作本对象>.setLocation(@<要设置的经纬度>);
+    }
+
+    方法 经纬度 <公开 静态 属性读 类型 = 高德经纬坐标类 注释 = "取设置的经纬度" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ return @<欲操作本对象>.getLocation();
+    }
+
+    方法 数据范围 <公开 静态 属性读 类型 = 文本型 注释 = "获取本次查询所欲返回的数据范围." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.getExtensions()
+    }
+
+    方法 数据范围 <公开 静态 属性写 注释 = "设置本次查询所欲返回的数据范围.">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    参数 范围 <类型 = 文本型 注释 = "\"base\"仅返回基础数据,默认为此选项." 注释 = "\"all\"返回所有数据.">
+    {
+        @ @<欲操作本对象>.setExtensions(@<范围>);
+    }
+
+    方法 条件是否相同 <公开 静态 类型 = 逻辑型 注释 = "比较两个查询条件是否相同（不包括查询第几页）" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德兴趣点参数类>
+    参数 待比较的对象 <类型 = 高德兴趣点参数类>
+    {
+        @ @<欲操作本对象>.queryEquals(@<待比较的对象>)
+    }
+}
+
+# 高德建议城市列表类---
+
+类 高德建议城市集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"建议城市.辅助类\"" @模板实现类 = "高德建议城市类,高德建议城市枚举器类">
+
+类 高德建议城市数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"建议城市.辅助类\"" @模板实现类 = "高德建议城市类,高德建议城市集合类">
+
+类 高德建议城市枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"建议城市.辅助类\"" @模板实现类 = "高德建议城市类">
+
+类 高德建议城市列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"建议城市.辅助类\"" @模板实现类 = "高德建议城市类, 高德建议城市集合类, 高德建议城市列表枚举器类">
+
+类 高德建议城市列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"建议城市.辅助类\"" @模板实现类 = "高德建议城市类, 高德建议城市枚举器类">
+
+类 高德建议城市数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"建议城市.辅助类\"" @模板实现类 = "高德建议城市类, 高德建议城市列表类">
+
+# --
+
+类 高德建议城市类 <公开 注释 = "搜索无结果时,引擎对于搜索的城市建议内容." @文档 = "category = \"建议城市\"" @别名 = "com.amap.api.services.core.SuggestionCity">
+{
+    方法 区域代码 <公开 静态 属性写 注释 = "设置城市区域代码">
+    参数 当前对象 <类型 = 高德建议城市类>
+    参数 代码内容 <类型 = 文本型>
+    {
+        @ @<当前对象>.setAdCode(@<代码内容>);
+    }
+
+    方法 区域代码 <公开 静态 属性读 类型 = 文本型 注释 = "读取城市区域代码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德建议城市类>
+    {
+        @ @<当前对象>.setAdCode()
+    }
+
+    方法 城市编码 <公开 静态 属性读 类型 = 文本型 注释 = "读取城市编码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德建议城市类>
+    {
+        @ @<当前对象>.getCityCode()
+    }
+
+    方法 城市编码 <公开 静态 属性写 注释 = "设置城市编码">
+    参数 当前对象 <类型 = 高德建议城市类>
+    参数 编码内容 <类型 = 文本型>
+    {
+        @ @<当前对象>.setCityCode(@<编码内容>);
+    }
+
+    方法 城市名称 <公开 静态 属性读 类型 = 文本型 注释 = "读取城市名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德建议城市类>
+    {
+        @ @<当前对象>.getCityName()
+    }
+
+    方法 城市名称 <公开 静态 属性写 注释 = "设置城市名称">
+    参数 当前对象 <类型 = 高德建议城市类>
+    参数 城市名 <类型 = 文本型>
+    {
+        @ @<当前对象>.setCityName(@<城市名>);
+    }
+
+    方法 数量 <公开 静态 属性写 注释 = "设置城市建议数量">
+    参数 当前对象 <类型 = 高德建议城市类>
+    参数 建议数量 <类型 = 整数>
+    {
+        @ @<当前对象>.setSuggestionNum(@<建议数量>);
+    }
+
+    方法 数量 <公开 静态 属性读 类型 = 整数 注释 = "读取城市建议数量" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德建议城市类>
+    {
+        @ @<当前对象>.getSuggestionNum()
+    }
+}
+
+# 输入搜索提示--
+
+类 高德提示类 <公开 注释 = "本对象不能直接创建,使用\"高德输入提示类\"进行查询数据时返回本对象." @文档 = "category = \"输入提示\"" @别名 = "com.amap.api.services.help.Tip"
+        @禁止创建对象 = 真>
+{
+    方法 取ID <公开 静态 类型 = 文本型 注释 = "获取兴趣点(Poi)ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德提示类>
+    {
+        @ @<当前对象>.getPoiID()
+    }
+
+    方法 取名称 <公开 静态 类型 = 文本型 注释 = "获取兴趣点(Poi)名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德提示类>
+    {
+        @ @<当前对象>.getName()
+    }
+
+    方法 取坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "获取兴趣点(Poi)的经纬度,如果不存在经纬度则为空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德提示类>
+    {
+        @ @<当前对象>.getPoint()
+    }
+
+    方法 取区县名称 <公开 静态 类型 = 文本型 注释 = "获取兴趣点(Poi)所在区(县)名称." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德提示类>
+    {
+        @ @<当前对象>.getDistrict()
+    }
+
+    方法 取区县编码 <公开 静态 类型 = 文本型 注释 = "获取兴趣点(Poi)所在区(县)的编码." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德提示类>
+    {
+        @ @<当前对象>.getAdCode()
+    }
+
+    方法 取地址 <公开 静态 类型 = 文本型 注释 = "获取兴趣点(Poi)所在详细地址." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德提示类>
+    {
+        @ @<当前对象>.getAddress()
+    }
+
+    方法 取类型编码 <公开 静态 类型 = 文本型 注释 = "获取兴趣点(Poi)类型编码." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德提示类>
+    {
+        @ @<当前对象>.getTypeCode()
+    }
+}
+
+类 高德输入提示类 <公开 注释 = "用于输入搜索提示" @文档 = "category = \"输入提示\"" @java.导入 = "com.amap.api.services.help.Inputtips" @禁止创建对象 = 真
+        @强制依赖 = "新高德地图" @禁止继承 = 真>
+{
+
+    # @begin
+    #  public Inputtips inp;
+    #  public @sn<current_class> ( Inputtips inp1 ) { inp=inp1;}
+    #  com.amap.api.services.help.Inputtips.InputtipsListener listener = new com.amap.api.services.help.Inputtips.InputtipsListener(){
+    #      @Override public void onGetInputtips(final java.util.List<com.amap.api.services.help.Tip> inputTips,final int resultID){
+    #            @m<RUN_UI_ACTION> (@<查询完毕>(inputTips, resultID))
+    #      }   };
+    # @end
+
+    方法 创建 <公开 静态 类型 = 高德输入提示类 注释 = "创建当前对象" @嵌入式方法 = "">
+    参数 查询参数对象 <类型 = 高德输入提示参数类>
+    {
+        @ new @dt<高德输入提示类>(new com.amap.api.services.help.Inputtips(@dt<应用程序>.sGetApp(),@<查询参数对象>))
+    }
+
+    方法 查询参数 <公开 属性读 类型 = 高德输入提示参数类 注释 = "返回设置的查询参数对象" @禁止流程检查 = 真>
+    {
+        @ return inp.getQuery();
+    }
+
+    方法 查询参数 <公开 属性写 注释 = "重新设置查询参数" "">
+    参数 参数对象 <类型 = 高德输入提示参数类>
+    {
+        @ inp.setQuery(@<参数对象>);
+    }
+
+    方法 查询 <公开 类型 = 高德提示列表类 注释 = "进行同步查询" 返回值注释 = "失败返回空对象" @嵌入式方法 = "">
+    {
+        @ inp.requestInputtips()
+    }
+
+    方法 异步查询 <公开 注释 = "执行异步查询,查询结果通过\"查询完毕\"事件返回." "">
+    {
+        @ inp.setInputtipsListener(listener);
+        @ inp.requestInputtipsAsyn();
+    }
+
+    方法 查询完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询\"方法后将触发本事件">
+    参数 查询结果 <类型 = 高德提示列表类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+}
+
+类 高德输入提示参数类 <公开 注释 = "本类用于为\"高德输入提示类\"提供查询条件." @禁止创建对象 = 真 @文档 = "category = \"输入提示\""
+        @别名 = "com.amap.api.services.help.InputtipsQuery">
+{
+    方法 创建 <公开 静态 类型 = 高德输入提示参数类 @嵌入式方法 = "">
+    参数 关键词 <类型 = 文本型 注释 = "输入要查询的关键词">
+    参数 城市名称 <类型 = 文本型 注释 = "可提供:城市编码、城市名称（中文或中文全拼）、行政区划代码,留空则全国查询" @默认值 = "">
+    {
+        @ new com.amap.api.services.help.InputtipsQuery(@<关键词>,@<城市名称>)
+    }
+
+    方法 取城市 <公开 静态 类型 = 文本型 注释 = "取当前查询的城市" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德输入提示参数类>
+    {
+        @ @<当前对象>.getCity()
+    }
+
+    方法 城市搜索 <公开 静态 属性写 注释 = "关键字查询时是否严格按照设置城市搜索">
+    参数 当前对象 <类型 = 高德输入提示参数类>
+    参数 是否限制 <类型 = 逻辑型 注释 = "默认为假">
+    {
+        @ @<当前对象>.setCityLimit(@<是否限制>);
+    }
+
+    方法 城市搜索 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回在通过关键字查询时是否严格按照设置城市搜索" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德输入提示参数类>
+    {
+        @ @<当前对象>.getCityLimit()
+    }
+
+    方法 经纬度 <公开 静态 属性写 注释 = "对获取结果进行经纬度位置限制">
+    参数 当前对象 <类型 = 高德输入提示参数类>
+    参数 要设置的经纬度 <类型 = 高德经纬坐标类>
+    {
+        @ @<当前对象>.setLocation(@<要设置的经纬度>);
+    }
+
+    方法 经纬度 <公开 静态 属性读 类型 = 高德经纬坐标类 注释 = "取设置经纬度" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高德输入提示参数类>
+    {
+        @ return @<当前对象>.getLocation();
+    }
+
+    方法 查询类型 <公开 静态 属性写 注释 = "对获取结果进行查询类型限制">
+    参数 当前对象 <类型 = 高德输入提示参数类>
+    参数 类型 <类型 = 文本型 注释 = "设置查询类型" 注释 = "POI编码表下载地址:https://lbs.amap.com/api/android-sdk/download"
+            注释 = "备用下载地址:http://bbs.voldp.com/forum.php?mod=viewthread&tid=11891">
+    {
+        @ @<当前对象>.setType(@<类型>);
+    }
+
+    方法 查询类型 <公开 静态 属性读 类型 = 文本型 注释 = "获取限制的类型" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德输入提示参数类>
+    {
+        @ @<当前对象>.getType()
+    }
+}
+
+# 公交搜索--
+
+类 高德公交查询类 <公开 注释 = "本类为公交站点搜索的入口类,定义此类开始搜索公交站." @java.导入 = "com.amap.api.services.busline.BusStationSearch"
+        @文档 = "category = \"公交查询\"" @强制依赖 = "新高德地图" @禁止创建对象 = 真>
+{
+
+    # @begin
+    #  public BusStationSearch bus;
+    #  public @sn<current_class> ( BusStationSearch bus1 ) { bus=bus1;}
+    #  com.amap.api.services.busline.BusStationSearch.OnBusStationSearchListener listener = new com.amap.api.services.busline.BusStationSearch.OnBusStationSearchListener(){
+    #      @Override public void onBusStationSearched(final com.amap.api.services.busline.BusStationResult b1,final int resultID){
+    #           @m<RUN_UI_ACTION> ( @<查询完毕>(b1, resultID))
+    #      } };
+    # @end
+
+    方法 创建 <公开 静态 类型 = 高德公交查询类 注释 = "创建当前对象" @禁止流程检查 = 真>
+    参数 参数对象 <类型 = 高德公交参数类>
+    {
+        @ @m<R_RUN_E>(null,new @dt<高德公交查询类>(new com.amap.api.services.busline.BusStationSearch(@dt<应用程序>.sGetApp(), @<参数对象>))) 
+    }
+
+    方法 查询参数 <公开 属性读 类型 = 高德公交参数类 注释 = "取查询参数对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null,bus.getQuery ())
+    }
+
+    方法 查询参数 <公开 属性写 注释 = "设置查询参数对象,设置后将覆盖创建时提供的参数对象.">
+    参数 参数对象 <类型 = 高德公交参数类>
+    {
+        @ @m<NOT_NULL>(bus,bus.setQuery (@<参数对象>))
+    }
+
+    方法 查询 <公开 类型 = 高德公交查询结果类 注释 = "进行同步查询搜索公交站点,如果此时查询参数（高德公交参数类）中的行政区划代码已定义," 注释 = "则查询为该城市（地区）内的所有符合条件的公交站点,否则范围为全国."
+            返回值注释 = "返回同步查询结果,结果是分页的." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null,bus.searchBusStation ())
+    }
+
+    方法 异步查询 <公开 注释 = "执行本方法进行异步查询,查询结束后触发\"查询完毕\"事件.">
+    {
+        @ if(bus!=null){ 
+        @ bus.setOnBusStationSearchListener(listener);
+        @ bus.searchBusStationAsyn();}
+    }
+
+    方法 查询完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询\"方法后将触发本事件">
+    参数 查询结果 <类型 = 高德公交查询结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+}
+
+类 高德公交参数类 <公开 注释 = "用于提供公交查询参数" @文档 = "category = \"公交查询\"" @别名 = "com.amap.api.services.busline.BusStationQuery"
+        @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 高德公交参数类 注释 = "创建当前参数对象,用于提供给高德公交进行搜索." @嵌入式方法 = "">
+    参数 关键词 <类型 = 文本型 注释 = "多个关键字用\"|\"分割,\"空格\"表示与,\"双引号\"表示不可分割.">
+    参数 城市名 <类型 = 文本型 注释 = "提供城市名称中文或中文全拼,留空则全国搜索" @默认值 = "">
+    {
+        @ new com.amap.api.services.busline.BusStationQuery(@<关键词>,@<城市名>)
+    }
+
+    方法 关键字 <公开 静态 属性写 注释 = "设置查询关键字,将覆盖创建时设置的关键字.">
+    参数 当前对象 <类型 = 高德公交参数类>
+    参数 关键字 <类型 = 文本型>
+    {
+        @ @<当前对象>.setQueryString(@<关键字>);
+    }
+
+    方法 关键字 <公开 静态 属性读 类型 = 文本型 注释 = "获取查询的关键字" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交参数类>
+    {
+        @ @<当前对象>.getQueryString()
+    }
+
+    方法 城市 <公开 静态 属性写 注释 = "取当前查询的城市,设置后将覆盖创建时提供的城市.">
+    参数 当前对象 <类型 = 高德公交参数类>
+    参数 城市名 <类型 = 文本型 注释 = "参数可以为城市编码/行政区划代码/城市名称,设置空文本则全国搜索">
+    {
+        @ @<当前对象>.setCity(@<城市名>);
+    }
+
+    方法 城市 <公开 静态 属性读 类型 = 文本型 注释 = "取当前查询的城市编码/行政区划代码/城市名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交参数类>
+    {
+        @ @<当前对象>.getCity()
+    }
+
+    方法 每页结果数 <公开 静态 属性写 注释 = "设置查询返回的每页结果数量.">
+    参数 当前对象 <类型 = 高德公交参数类>
+    参数 结果数 <类型 = 整数 注释 = "默认值是20条,取值范围在1-30条.">
+    {
+        @ @<当前对象>.setPageSize(@<结果数>);
+    }
+
+    方法 每页结果数 <公开 静态 属性读 类型 = 整数 注释 = "获得查询每页的结果数目." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交参数类>
+    {
+        @ @<当前对象>.getPageSize()
+    }
+
+    方法 查询页 <公开 静态 属性读 类型 = 整数 注释 = "获得查询第几页的数据,从1开始." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交参数类>
+    {
+        @ @<当前对象>.getPageNumber()
+    }
+
+    方法 查询页 <公开 静态 属性写 注释 = "设置查询第几页,从1开始">
+    参数 当前对象 <类型 = 高德公交参数类>
+    参数 要查询第几页 <类型 = 整数 注释 = "从1开始">
+    {
+        @ @<当前对象>.setPageNumber(@<要查询第几页>);
+    }
+}
+
+类 高德公交查询结果类 <公开 注释 = "用于存储公交查询结果" @别名 = "com.amap.api.services.busline.BusStationResult" @文档 = "category = \"公交查询\""
+        @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 取页数 <公开 静态 类型 = 整数 注释 = "取查询结果总页数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交查询结果类>
+    {
+        @ @<当前对象>.getPageCount()
+    }
+
+    方法 取参数 <公开 静态 类型 = 高德公交参数类 注释 = "返回该结果对应的查询参数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交查询结果类>
+    {
+        @ @<当前对象>.getQuery()
+    }
+
+    方法 取搜索建议 <公开 静态 类型 = 文本列表类 注释 = "返回搜索建议." 注释 = "如果搜索关键字明显为误输入,则通过此方法得到搜索关键词建议." 注释 = "如果有搜索结果则此方法必定返回空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交查询结果类>
+    {
+        @ @<当前对象>.getSearchSuggestionKeywords()
+    }
+
+    方法 取建议城市 <公开 静态 类型 = 高德建议城市列表类 注释 = "如果搜索关键字无返回结果时,返回建议城市." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交查询结果类>
+    {
+        @ @<当前对象>.getSearchSuggestionCities()
+    }
+
+    方法 取公交路线 <公开 静态 类型 = 高德公交站列表类 注释 = "返回公交站列表" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交查询结果类>
+    {
+        @ @<当前对象>.getBusStations()
+    }
+}
+
+类 高德公交站点类 <公开 注释 = "用于存储公交站点信息" @文档 = "category = \"公交查询\"" @别名 = "com.amap.api.services.busline.BusStationItem"
+        @禁止创建对象 = 真>
+{
+    方法 取ID <公开 静态 类型 = 文本型 注释 = "取站点ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交站点类>
+    {
+        @ @<当前对象>.getBusStationId()
+    }
+
+    方法 取名称 <公开 静态 类型 = 文本型 注释 = "取站点名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交站点类>
+    {
+        @ @<当前对象>.getBusStationName()
+    }
+
+    方法 取坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "取站点经纬坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交站点类>
+    {
+        @ @<当前对象>.getLatLonPoint()
+    }
+
+    方法 取城市编码 <公开 静态 类型 = 文本型 注释 = "取车站城市编码,城市编码下载地址:https://lbs.amap.com/api/android-sdk/download" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交站点类>
+    {
+        @ @<当前对象>.getCityCode()
+    }
+
+    方法 取区域编码 <公开 静态 类型 = 文本型 注释 = "取站点区域编码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交站点类>
+    {
+        @ @<当前对象>.getAdCode()
+    }
+
+    方法 取公交路线 <公开 静态 类型 = 高德公交路线列表类 注释 = "返回途经此公交站的公交路线" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交站点类>
+    {
+        @ @<当前对象>.getBusLineItems()
+    }
+}
+
+# ---
+
+类 高德公交路线查询类 <公开 注释 = "本类为公交线路搜索的入口类,定义此类开始搜索." @文档 = "category = \"公交路线\""
+        @java.导入 = "com.amap.api.services.busline.BusLineSearch" @强制依赖 = "新高德地图" @禁止创建对象 = 真>
+{
+
+    # @begin
+    #  public BusLineSearch bus;
+    #  public @sn<current_class> ( BusLineSearch bus1 ) { bus=bus1;}
+    #  com.amap.api.services.busline.BusLineSearch.OnBusLineSearchListener listener = new com.amap.api.services.busline.BusLineSearch.OnBusLineSearchListener(){
+    #      @Override public void  onBusLineSearched(final com.amap.api.services.busline.BusLineResult b1,final int resultID){
+    #           @m<RUN_UI_ACTION> ( @<查询完毕>(b1, resultID))
+    #      } };
+    # @end
+
+    方法 创建 <公开 静态 类型 = 高德公交路线查询类 注释 = "创建当前对象" 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    参数 参数对象 <类型 = 高德公交路线参数类 注释 = "提供要创建的参数对象">
+    {
+        @ @m<R_RUN_E>(null,new @dt<高德公交路线查询类>(new com.amap.api.services.busline.BusLineSearch(@dt<应用程序>.sGetApp(), @<参数对象>))) 
+    }
+
+    方法 查询参数 <公开 属性读 类型 = 高德公交路线参数类 注释 = "取查询参数对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null,bus.getQuery ())
+    }
+
+    方法 查询参数 <公开 属性写 注释 = "设置查询参数对象,设置后将覆盖创建时提供的参数对象.">
+    参数 参数对象 <类型 = 高德公交路线参数类>
+    {
+        @ @m<NOT_NULL>(bus,bus.setQuery (@<参数对象>))
+    }
+
+    方法 查询 <公开 类型 = 高德公交路线查询结果类 注释 = "进行同步查询公交线路,如果此时查询参数（高德公交路线参数类）中的行政区划代码已定义," 注释 = "则查询为该城市（地区）内的所有符合条件的公交站点,否则范围为全国."
+            返回值注释 = "返回同步查询结果,结果是分页的." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null,bus.searchBusLine ())
+    }
+
+    方法 异步查询 <公开 注释 = "执行本方法进行异步查询,查询结束后触发\"查询完毕\"事件.">
+    {
+        @ if(bus!=null){ 
+        @ bus.setOnBusLineSearchListener(listener);
+        @ bus.searchBusLineAsyn();}
+    }
+
+    方法 查询完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询\"方法后将触发本事件">
+    参数 查询结果 <类型 = 高德公交路线查询结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+}
+
+类 高德公交路线参数类 <公开 注释 = "此类定义了公交线路搜索的关键字、类别及城市." 注释 = "" @禁止创建对象 = 真 @文档 = "category = \"公交路线\""
+        @别名 = "com.amap.api.services.busline.BusLineQuery">
+{
+    方法 创建 <公开 静态 类型 = 高德公交路线参数类 注释 = "创建当前参数对象,用于提供给高德公交进行搜索." @嵌入式方法 = "">
+    参数 关键词 <类型 = 文本型 注释 = "多个关键字用\"|\"分割,\"空格\"表示与,\"双引号\"表示不可分割.">
+    参数 通过ID查询 <类型 = 逻辑型 注释 = "提供真则通过路线ID查询,否则为路线名称查询,默认为路线名称." @默认值 = 假>
+    参数 城市名 <类型 = 文本型 注释 = "提供城市名称中文或中文全拼,留空则全国搜索" @默认值 = "">
+    {
+        @ new com.amap.api.services.busline.BusLineQuery(@<关键词>,@<通过ID查询> ? com.amap.api.services.busline.BusLineQuery.SearchType.BY_LINE_ID : com.amap.api.services.busline.BusLineQuery.SearchType.BY_LINE_NAME ,@<城市名>)
+    }
+
+    方法 关键字 <公开 静态 属性写 注释 = "设置查询关键字,将覆盖创建时设置的关键字.">
+    参数 当前对象 <类型 = 高德公交路线参数类>
+    参数 关键字 <类型 = 文本型>
+    {
+        @ @<当前对象>.setQueryString(@<关键字>);
+    }
+
+    方法 关键字 <公开 静态 属性读 类型 = 文本型 注释 = "获取查询的关键字" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线参数类>
+    {
+        @ @<当前对象>.getQueryString()
+    }
+
+    方法 城市 <公开 静态 属性写 注释 = "取当前查询的城市,设置后将覆盖创建时提供的城市.">
+    参数 当前对象 <类型 = 高德公交路线参数类>
+    参数 城市名 <类型 = 文本型 注释 = "参数可以为城市编码/行政区划代码/城市名称,设置空文本则全国搜索">
+    {
+        @ @<当前对象>.setCity(@<城市名>);
+    }
+
+    方法 城市 <公开 静态 属性读 类型 = 文本型 注释 = "取当前查询的城市编码/行政区划代码/城市名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线参数类>
+    {
+        @ @<当前对象>.getCity()
+    }
+
+    方法 每页结果数 <公开 静态 属性写 注释 = "设置查询返回的每页结果数量.">
+    参数 当前对象 <类型 = 高德公交路线参数类>
+    参数 结果数 <类型 = 整数 注释 = "默认值是20条,数目大于100按默认值">
+    {
+        @ @<当前对象>.setPageSize(@<结果数>);
+    }
+
+    方法 每页结果数 <公开 静态 属性读 类型 = 整数 注释 = "获得查询每页的结果数目." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线参数类>
+    {
+        @ @<当前对象>.getPageSize()
+    }
+
+    方法 查询页 <公开 静态 属性读 类型 = 整数 注释 = "获得查询第几页的数据,从1开始." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线参数类>
+    {
+        @ @<当前对象>.getPageNumber()
+    }
+
+    方法 查询页 <公开 静态 属性写 注释 = "设置查询第几页,从1开始">
+    参数 当前对象 <类型 = 高德公交路线参数类>
+    参数 要查询第几页 <类型 = 整数 注释 = "从1开始">
+    {
+        @ @<当前对象>.setPageNumber(@<要查询第几页>);
+    }
+
+    方法 数据范围 <公开 静态 属性读 类型 = 文本型 注释 = "获取本次查询所欲返回的数据范围." 返回值注释 = "返回\"base\"表示只返回基础数据,返回\"all\"表示所有数据." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 高德公交路线参数类>
+    {
+        @ @<欲操作本对象>.getExtensions()
+    }
+
+    方法 数据范围 <公开 静态 属性写 注释 = "设置本次查询所欲返回的数据范围.">
+    参数 欲操作本对象 <类型 = 高德公交路线参数类>
+    参数 范围 <类型 = 文本型 注释 = "\"base\"仅返回基础数据,默认为此选项." 注释 = "\"all\"返回所有数据.">
+    {
+        @ @<欲操作本对象>.setExtensions(@<范围>);
+    }
+}
+
+类 高德公交路线查询结果类 <公开 注释 = "使用\"高德公交路线查询类\"搜索结束后返回本对象,每页默认20条结果." @文档 = "category = \"公交路线\""
+        @别名 = "com.amap.api.services.busline.BusLineResult" @禁止创建对象 = 真>
+{
+    方法 取页数 <公开 静态 类型 = 整数 注释 = "取查询结果总页数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线查询结果类>
+    {
+        @ @<当前对象>.getPageCount()
+    }
+
+    方法 取参数 <公开 静态 类型 = 高德公交路线参数类 注释 = "返回该结果对应的查询参数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线查询结果类>
+    {
+        @ @<当前对象>.getQuery()
+    }
+
+    方法 取搜索建议 <公开 静态 类型 = 文本列表类 注释 = "返回搜索建议." 注释 = "如果搜索关键字明显为误输入,则通过此方法得到搜索关键词建议." 注释 = "如果有搜索结果则此方法必定返回空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线查询结果类>
+    {
+        @ @<当前对象>.getSearchSuggestionKeywords()
+    }
+
+    方法 取建议城市 <公开 静态 类型 = 高德建议城市列表类 注释 = "如果搜索关键字无返回结果时,返回建议城市." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线查询结果类>
+    {
+        @ @<当前对象>.getSearchSuggestionCities()
+    }
+
+    方法 取公交路线 <公开 静态 类型 = 高德公交路线列表类 注释 = "返回当前页对应的结果" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线查询结果类>
+    {
+        @ @<当前对象>.getBusLines()
+    }
+}
+
+类 高德公交路线类 <公开 注释 = "此类定义了公交线路信息" @文档 = "category = \"公交路线\"" @禁止创建对象 = 真 @别名 = "com.amap.api.services.busline.BusLineItem">
+{
+    方法 取总里程 <公开 静态 类型 = 小数 注释 = "返回公交线路全程里程,单位千米." 返回值注释 = "单位千米" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取公交名称 <公开 静态 类型 = 文本型 注释 = "返回公交线路名称,比如:1路" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getBusLineName().replaceAll("\\(.*?\\)", "")
+    }
+
+    方法 取详情 <公开 静态 类型 = 文本型 注释 = "返回公交线路的详情,包含线路编号和文字名称、类型、首发站、终点站." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getBusLineName()
+    }
+
+    方法 取类型 <公开 静态 类型 = 文本型 注释 = "返回公交线路的类型,类型为中文名称."
+            注释 = "公交线路的类型有普通公交、地铁、轻轨、 有轨电车、无轨电车、 旅游专线、 机场大巴、 社区专车、 磁悬浮列车、 轮渡、 索道交通、 其他." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getBusLineType()
+    }
+
+    方法 取城市编码 <公开 静态 类型 = 文本型 注释 = "返回公交线路的城市编码." 注释 = "城市编码表下载地址:https://lbs.amap.com/api/android-sdk/download" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getCityCode()
+    }
+
+    方法 取沿途坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回公交线路的沿途坐标,包含首发站和终点站坐标." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getDirectionsCoordinates()
+    }
+
+    方法 取外包矩形坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回公交线路外包矩形的左下与右上顶点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getBounds()
+    }
+
+    方法 取ID <公开 静态 类型 = 文本型 注释 = "返回公交线路的唯一ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getBusLineId()
+    }
+
+    方法 取始发站 <公开 静态 类型 = 文本型 注释 = "返回公交线路的始发站名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getOriginatingStation()
+    }
+
+    方法 取终点站 <公开 静态 类型 = 文本型 注释 = "返回公交线路的终点站名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getTerminalStation()
+    }
+
+    方法 取首班车时间 <公开 静态 类型 = 时间类 注释 = "返回公交线路的首班车时间." 注释 = "格式为“HHMM”,时间为24小时制(0000--2359)."
+            返回值注释 = "无数据或失败返回空对象,可直接通过\"到文本()\"方法将其转换成时间." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getFirstBusTime()
+    }
+
+    方法 取末班车时间 <公开 静态 类型 = 时间类 注释 = "返回公交线路的末班车时间." 注释 = "格式为“HHMM”,时间为24小时制(0000--2359)."
+            返回值注释 = "无数据或失败返回空对象,可直接通过\"到文本()\"方法将其转换成时间." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getLastBusTime()
+    }
+
+    方法 取公司名 <公开 静态 类型 = 文本型 注释 = "返回公交线路所属的公交公司" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getBusCompany()
+    }
+
+    方法 取起步价 <公开 静态 类型 = 小数 注释 = "返回公交线路的起步价,单位元." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ (double)@<当前对象>.getBasicPrice()
+    }
+
+    方法 取全程票价 <公开 静态 类型 = 小数 注释 = "返回公交线路的全程票价,单位元." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getTotalPrice()
+    }
+
+    方法 取站点列表 <公开 静态 类型 = 高德公交站列表类 注释 = "返回公交线路的站点列表." 注释 = "此列表返回的公交站数据有ID、站名、经纬度、序号." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交路线类>
+    {
+        @ @<当前对象>.getBusStations()
+    }
+}
+
+# 高德公交路线列表类---
+
+类 高德公交路线集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"公交路线.辅助类\"" @模板实现类 = "高德公交路线类,高德公交路线枚举器类">
+
+类 高德公交路线数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"公交路线.辅助类\"" @模板实现类 = "高德公交路线类,高德公交路线集合类">
+
+类 高德公交路线枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"公交路线.辅助类\"" @模板实现类 = "高德公交路线类">
+
+类 高德公交路线列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"公交路线.辅助类\"" @模板实现类 = "高德公交路线类, 高德公交路线集合类, 高德公交路线列表枚举器类">
+
+类 高德公交路线列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"公交路线.辅助类\"" @模板实现类 = "高德公交路线类, 高德公交路线枚举器类">
+
+类 高德公交路线数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"公交路线.辅助类\"" @模板实现类 = "高德公交路线类, 高德公交路线列表类">
+
+# 高德公交站列表类---
+
+类 高德公交站集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"公交查询.辅助类\"" @模板实现类 = "高德公交站点类,高德公交站枚举器类">
+
+类 高德公交站数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"公交查询.辅助类\"" @模板实现类 = "高德公交站点类,高德公交站集合类">
+
+类 高德公交站枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"公交查询.辅助类\"" @模板实现类 = "高德公交站点类">
+
+类 高德公交站列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"公交查询.辅助类\"" @模板实现类 = "高德公交站点类, 高德公交站集合类, 高德公交站列表枚举器类">
+
+类 高德公交站列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"公交查询.辅助类\"" @模板实现类 = "高德公交站点类, 高德公交站枚举器类">
+
+类 高德公交站数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"公交查询.辅助类\"" @模板实现类 = "高德公交站点类, 高德公交站列表类">
+
+# 高德行政区列表---
+
+类 高德行政区集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"行政区.辅助类\"" @模板实现类 = "高德行政区类,高德行政区枚举器类">
+
+类 高德行政区数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"行政区.辅助类\"" @模板实现类 = "高德行政区类,高德行政区集合类">
+
+类 高德行政区枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"行政区.辅助类\"" @模板实现类 = "高德行政区类">
+
+类 高德行政区列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"行政区.辅助类\"" @模板实现类 = "高德行政区类, 高德行政区集合类, 高德行政区列表枚举器类">
+
+类 高德行政区列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"行政区.辅助类\"" @模板实现类 = "高德行政区类, 高德行政区枚举器类">
+
+类 高德行政区数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"行政区.辅助类\"" @模板实现类 = "高德行政区类, 高德行政区列表类">
+
+# --
+
+类 高德行政区类 <公开 注释 = "存储有行政区边界信息." 注释 = "本类可通过\"到文本\"转换成字符串,字符串内容返回行政区的城市编码、区域编码、行政区名称、中心点、行政区划级别" @文档 = "category = \"行政区\""
+        @别名 = "com.amap.api.services.district.DistrictItem" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 取边界 <公开 静态 类型 = "文本型[]" 注释 = "以字符串数组形式返回行政区划边界值."
+            注释 = "字符串拆分规则: 经纬度,经度和纬度之间用\",\"分隔,坐标点之间用\";\"分隔.例如:\"116.076498,40.115153;116.076603,40.115071;116.076333,40.115257;116.076498,40.115153\"."
+            注释 = "字符串数组由来: 如果行政区包括的是群岛,则每个成员坐标点是各个岛屿的边界.一个字符串数组可包含多个封闭区域,一个字符串表示一个封闭区域." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区类>
+    {
+        @ @<当前对象>.districtBoundary()
+    }
+
+    方法 取边界2 <公开 静态 类型 = "对象类[]" 注释 = "取边界经纬度数组类." 注释 = "在当前返回的数组中,如果行政区包括的是群岛,则每个成员都代表一个岛屿的坐标,非群岛(行政区)则返回值固定成员数为1."
+            返回值注释 = "返回的对象类数组,每个成员都是一个\"高德地图经纬数组类\",">
+    参数 当前对象 <类型 = 高德行政区类>
+    {
+        变量 边界数组 <类型 = "文本型 []">
+        变量 经纬数组类 <类型 = "对象类 []">
+        边界数组 = 当前对象.取边界 ()
+        经纬数组类 = 新建数组 (对象类, 取数组成员数 (边界数组))
+        计次循环 (取数组成员数 (边界数组))
+        {
+            变量 坐标组 <类型 = "文本型 []">
+            变量 计次 <类型 = 整数>
+            坐标组 = 正则文本分割 (边界数组 [取循环索引 ()], ";")
+            经纬数组类 [取循环索引 ()] = 新建对象 (高德地图经纬数组类)
+            循环 (, 取数组成员数 (坐标组), 计次)
+            {
+                变量 坐标 <类型 = "文本型 []">
+                坐标 = 正则文本分割 (坐标组 [计次], ",")
+                ((高德地图经纬数组类)经纬数组类 [取循环索引 ()]).添加成员 (高德地图经纬度类.创建 (文本到小数 (坐标 [1]), 文本到小数 (坐标 [0])))
+            }
+        }
+        返回 (经纬数组类)
+    }
+
+    方法 取城市编码 <公开 静态 类型 = 文本型 注释 = "返回城市编码." 注释 = "城市编码表下载地址:https://lbs.amap.com/api/android-sdk/download" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区类>
+    {
+        @ @<当前对象>.getCityCode()
+    }
+
+    方法 取区域编码 <公开 静态 类型 = 文本型 注释 = "取区域编码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区类>
+    {
+        @ @<当前对象>.getAdCode()
+    }
+
+    方法 取名称 <公开 静态 类型 = 文本型 注释 = "返回行政区域的名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区类>
+    {
+        @ @<当前对象>.getName()
+    }
+
+    方法 取中心坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回行政区域的中心点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区类>
+    {
+        @ @<当前对象>.getCenter()
+    }
+
+    方法 取等级 <公开 静态 类型 = 文本型 注释 = "返回当前行政区划的级别,匹配级别共有五个级别." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区类>
+    {
+        @ @<当前对象>.getLevel()
+    }
+
+    方法 取下级行政区 <公开 静态 类型 = 高德行政区列表类 注释 = "取下一级行政区划的结果,如果无下级行政区划,返回空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区类>
+    {
+        @ @<当前对象>.getSubDistrict()
+    }
+}
+
+类 高德行政区查询结果类 <公开 注释 = "存储高德行政区的搜索结果,可通过\"到文本()\"将本对象转换成字符串返回." @文档 = "category = \"行政区\""
+        @别名 = "com.amap.api.services.district.DistrictResult" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 取查询结果 <公开 静态 类型 = 高德行政区数组类 注释 = "返回查询行政区的结果" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区查询结果类>
+    {
+        @ @<当前对象>.getDistrict()
+    }
+
+    方法 取查询参数 <公开 静态 类型 = 高德行政区参数类 注释 = "返回查询结果对应的查询参数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区查询结果类>
+    {
+        @ @<当前对象>.getQuery()
+    }
+
+    方法 取页数 <公开 静态 类型 = 整数 注释 = "返回行政区划查询结果的页数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区查询结果类>
+    {
+        @ @<当前对象>.getPageCount()
+    }
+
+    方法 取异常 <公开 静态 类型 = 高德异常类 注释 = "当出错时,本方法可返回异常信息." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区查询结果类>
+    {
+        @ @<当前对象>.getAMapException()
+    }
+}
+
+类 高德行政区查询类 <公开 注释 = "存储高德行政区的搜索结果." 注释 = "必须调用\"初始化\"方法后才能正常使用." @文档 = "category = \"行政区\"" @强制依赖 = "新高德地图"
+        @java.导入 = "com.amap.api.services.district.DistrictSearch">
+{
+
+    # @begin
+    #  public DistrictSearch dis;
+    #  com.amap.api.services.district.DistrictSearch.OnDistrictSearchListener listener = new com.amap.api.services.district.DistrictSearch.OnDistrictSearchListener(){
+    #      @Override public void onDistrictSearched(final com.amap.api.services.district.DistrictResult result){
+    #           @m<RUN_UI_ACTION> ( @<查询完毕>(result,result.getAMapException().getErrorCode())) 
+    #      } };
+    # @end
+
+    方法 初始化 <公开>
+    {
+        开始俘获异常 ()
+        {
+            @ dis = new com.amap.api.services.district.DistrictSearch(@dt<应用程序>.sGetApp());
+            @ dis.setOnDistrictSearchListener(listener);
+        }
+        俘获所有异常 ()
+        {
+            初始化失败 (取被俘获异常对象 ().取异常文本 ())
+        }
+    }
+
+    方法 查询参数 <公开 属性读 类型 = 高德行政区参数类 注释 = "取查询参数对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null,dis.getQuery ())
+    }
+
+    方法 查询参数 <公开 属性写 注释 = "设置查询参数对象">
+    参数 参数对象 <类型 = 高德行政区参数类>
+    {
+        @ @m<NOT_NULL>(dis,dis.setQuery (@<参数对象>))
+    }
+
+    方法 查询 <公开 类型 = 高德行政区查询结果类 注释 = "同步查询" 返回值注释 = "返回同步查询结果,结果是分页的." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null,dis.searchDistrict ())
+    }
+
+    方法 异步查询 <公开 类型 = 逻辑型 注释 = "执行本方法进行异步查询,查询结束后触发\"查询完毕\"事件." 返回值注释 = "返回假表示当前对象为空对象,查询失败." @禁止流程检查 = 真>
+    {
+        @ @m<BOOL_RUN_E>(dis.searchDistrictAsyn ())
+    }
+
+    方法 初始化失败 <公开 定义事件 类型 = 整数 注释 = "对象初始化失败后触发本事件">
+    参数 失败原因 <类型 = 文本型>
+
+    方法 查询完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询\"方法后将触发本事件">
+    参数 查询结果 <类型 = 高德行政区查询结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+}
+
+类 高德行政区参数类 <公开 注释 = "存储高德行政区的搜索参数" @文档 = "category = \"行政区\"" @别名 = "com.amap.api.services.district.DistrictSearchQuery">
+{
+    方法 显示边界 <公开 静态 属性写 注释 = "设置行政区域搜索是否返回边界值,真为返回,假为不返回.">
+    参数 当前对象 <类型 = 高德行政区参数类>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setShowBoundary(@<是否显示>);
+    }
+
+    方法 显示边界 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回行政区域查询是否返回边界值" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区参数类>
+    {
+        @ @<当前对象>.isShowBoundary()
+    }
+
+    方法 查询页 <公开 静态 属性读 类型 = 整数 注释 = "获得查询第几页的数据,从1开始." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区参数类>
+    {
+        @ @<当前对象>.getPageNum()
+    }
+
+    方法 查询页 <公开 静态 属性写 注释 = "设置查询第几页,从1开始">
+    参数 当前对象 <类型 = 高德行政区参数类>
+    参数 要查询第几页 <类型 = 整数 注释 = "从1开始">
+    {
+        @ @<当前对象>.setPageNum(@<要查询第几页>);
+    }
+
+    方法 每页结果数 <公开 静态 属性写 注释 = "设置查询返回的每页结果数量,默认值是20条,取值范围在[1-50]" 编辑时信息 = "3FFFC, 0, 0, 0">
+    参数 当前对象 <类型 = 高德行政区参数类 编辑时信息 = "3FFFC, 0, 0, 0">
+    参数 结果数 <类型 = 整数 编辑时信息 = "3FFFC, 0, 0, 0">
+    {
+        @ @<当前对象>.setPageSize(@<结果数>);
+    }
+
+    方法 每页结果数 <公开 静态 属性读 类型 = 整数 注释 = "获得查询每页的结果数目." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区参数类>
+    {
+        @ @<当前对象>.getPageSize()
+    }
+
+    方法 关键字 <公开 静态 属性写 注释 = "设置查询关键字">
+    参数 当前对象 <类型 = 高德行政区参数类>
+    参数 欲设置的内容 <类型 = 文本型>
+    {
+        @ @<当前对象>.setKeywords(@<欲设置的内容>);
+    }
+
+    方法 关键字 <公开 静态 属性读 类型 = 文本型 注释 = "获取查询的关键字" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区参数类>
+    {
+        @ @<当前对象>.getKeywords()
+    }
+
+    方法 显示下级行政区级数 <公开 静态 属性写 注释 = "设置显示下级行政区级数（行政区级别包括:国家、省/直辖市、市、区/县、乡镇/街道多级数据）" 注释 = "级别如下:" 注释 = "  0:不返回下级行政区;"
+            注释 = "  1:返回下一级行政区;" 注释 = "  2:返回下两级行政区;" 注释 = "  3:返回下三级行政区.">
+    参数 当前对象 <类型 = 高德行政区参数类>
+    参数 级别 <类型 = 整数>
+    {
+        @ @<当前对象>.setSubDistrict(@<级别>);
+    }
+
+    方法 显示下级行政区级数 <公开 静态 属性读 类型 = 整数 注释 = "获取设置显示下级行政区级数" 返回值注释 = "返回级别如下:" 返回值注释 = "  0:不返回下级行政区;" 返回值注释 = "  1:返回下一级行政区;"
+            返回值注释 = "  2:返回下两级行政区;" 返回值注释 = "  3:返回下三级行政区." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区参数类>
+    {
+        @ @<当前对象>.getSubDistrict()
+    }
+}
+
+类 高德异常类 <公开 基础类 = 基本异常类 @文档 = "category = \"辅助类\"" @别名 = "com.amap.api.services.core.AMapException">
+{
+    方法 取响应码 <公开 静态 类型 = 整数 注释 = "成功时值为1000,其它码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德异常类>
+    {
+        @ @<当前对象>.getErrorCode()
+    }
+
+    方法 取错误信息 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德异常类>
+    {
+        @ @<当前对象>.getErrorMessage()
+    }
+}
+
+类 高德天气查询类 <公开 注释 = "本类为天气查询的入口类,定义此类可以开始搜索." 注释 = "天气查询分为实时天气查询和预报天气查询." 注释 = "必须调用\"初始化\"方法后才能正常使用."
+        @文档 = "category = \"天气查询\"" @java.导入 = "com.amap.api.services.weather.WeatherSearch" @强制依赖 = "新高德地图">
+{
+
+    # @begin
+    #  public WeatherSearch ws1;
+    #  public WeatherSearch ws2;
+    #  com.amap.api.services.weather.WeatherSearch.OnWeatherSearchListener listener = new com.amap.api.services.weather.WeatherSearch.OnWeatherSearchListener(){
+    #      @Override public void onWeatherForecastSearched(final com.amap.api.services.weather.LocalWeatherForecastResult result,final int rCode){
+    #            @m<RUN_UI_ACTION> (@<查询预报天气完毕>(result == null ? null : result.getForecastResult(),rCode))  }
+    #      @Override public void onWeatherLiveSearched(final com.amap.api.services.weather.LocalWeatherLiveResult result,final int rCode){
+    #            @m<RUN_UI_ACTION> (@<查询实时天气完毕>(result == null ? null : result.getLiveResult(),rCode)) 
+    #      } };
+    # @end
+
+    方法 初始化 <公开 注释 = "初始化天气对象">
+    {
+        开始俘获异常 ()
+        {
+            @ ws1 = new com.amap.api.services.weather.WeatherSearch(@dt<应用程序>.sGetApp());
+            @ ws2 = new com.amap.api.services.weather.WeatherSearch(@dt<应用程序>.sGetApp());
+        }
+        俘获所有异常 ()
+        {
+            初始化失败 (取被俘获异常对象 ().取异常文本 ())
+        }
+    }
+
+    方法 查询实时天气 <公开 类型 = 逻辑型 注释 = "进行异步查询,将触发\"查询实时天气完毕\"事件." 返回值注释 = "返回假表示当前对象为空对象查询失败" @禁止流程检查 = 真>
+    参数 要查询城市名 <类型 = 文本型 注释 = "提供城市名称或城市代码">
+    {
+        @ if(ws1 != null){
+        @     ws1.setQuery(new com.amap.api.services.weather.WeatherSearchQuery(@<要查询城市名>,1));
+        @     ws1.setOnWeatherSearchListener(listener);
+        @     ws1.searchWeatherAsyn();
+        @     return true;
+        @ }
+        @ return false;
+    }
+
+    方法 查询预报天气 <公开 类型 = 逻辑型 注释 = "进行异步查询,将触发\"查询预报天气完毕\"事件." 返回值注释 = "返回假表示当前对象为空对象查询失败" @禁止流程检查 = 真>
+    参数 要查询城市名 <类型 = 文本型 注释 = "提供城市名称或城市代码">
+    {
+        @ if(ws2 != null){
+        @     ws2.setQuery(new com.amap.api.services.weather.WeatherSearchQuery(@<要查询城市名>,2));
+        @     ws2.setOnWeatherSearchListener(listener);
+        @     ws2.searchWeatherAsyn();
+        @     return true;
+        @ }
+        @ return false;
+    }
+
+    方法 初始化失败 <公开 定义事件 类型 = 整数 注释 = "对象初始化失败触发本事件">
+    参数 失败原因 <类型 = 文本型>
+
+    方法 查询实时天气完毕 <公开 定义事件 类型 = 整数 注释 = "调用查询方法,当查询参数类型为1时,触发本事件.">
+    参数 实时天气 <类型 = 高德实时天气类 注释 = "失败返回空对象">
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+
+    方法 查询预报天气完毕 <公开 定义事件 类型 = 整数 注释 = "调用查询方法,当查询参数类型为2时,触发本事件.">
+    参数 天气预报 <类型 = 高德天气预报类 注释 = "失败返回空对象">
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+}
+
+类 高德实时天气类 <公开 注释 = "此类为实时天气类" @文档 = "category = \"天气查询\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.weather.LocalWeatherLive">
+{
+    方法 取行政区代码 <公开 静态 类型 = 文本型 注释 = "返回行政区代码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德实时天气类>
+    {
+        @ @<当前对象>.getAdCode()
+    }
+
+    方法 取城市 <公开 静态 类型 = 文本型 注释 = "返回城市名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德实时天气类>
+    {
+        @ @<当前对象>.getCity()
+    }
+
+    方法 取空气湿度 <公开 静态 类型 = 文本型 注释 = "返回空气湿度的百分比" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德实时天气类>
+    {
+        @ @<当前对象>.getHumidity()
+    }
+
+    方法 取省份 <公开 静态 类型 = 文本型 注释 = "返回省份名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德实时天气类>
+    {
+        @ @<当前对象>.getProvince()
+    }
+
+    方法 取发布时间 <公开 静态 类型 = 文本型 注释 = "返回实时数据发布时间" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德实时天气类>
+    {
+        @ @<当前对象>.getReportTime()
+    }
+
+    方法 取温度 <公开 静态 类型 = 文本型 注释 = "返回实时气温,单位:摄氏度." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德实时天气类>
+    {
+        @ @<当前对象>.getTemperature()
+    }
+
+    方法 取天气现象 <公开 静态 类型 = 文本型 注释 = "返回天气现象描述,如\"晴\"、\"多云\"等." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德实时天气类>
+    {
+        @ @<当前对象>.getWeather()
+    }
+
+    方法 取风向 <公开 静态 类型 = 文本型 注释 = "例如:东南风,东北风等." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德实时天气类>
+    {
+        @ @<当前对象>.getWindDirection()
+    }
+
+    方法 取风力 <公开 静态 类型 = 文本型 注释 = "返回风力,单位:级." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德实时天气类>
+    {
+        @ @<当前对象>. getWindPower()
+    }
+}
+
+类 高德天气预报类 <公开 注释 = "支持当前时间在内的4天的天气进行预报" @文档 = "category = \"天气查询\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.weather.LocalWeatherForecast">
+{
+    方法 取省份 <公开 静态 类型 = 文本型 注释 = "返回省份名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气预报类>
+    {
+        @ @<当前对象>.getProvince()
+    }
+
+    方法 取城市 <公开 静态 类型 = 文本型 注释 = "返回城市名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气预报类>
+    {
+        @ @<当前对象>.getCity()
+    }
+
+    方法 取区县编码 <公开 静态 类型 = 文本型 注释 = "返回行政区划代码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气预报类>
+    {
+        @ @<当前对象>.getAdCode()
+    }
+
+    方法 取发布时间 <公开 静态 类型 = 文本型 注释 = "返回天气预报发布时间" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气预报类>
+    {
+        @ @<当前对象>.getReportTime()
+    }
+
+    方法 取天气 <公开 静态 类型 = 高德天气数据列表类 注释 = "返回天气预报的数据的数组." 注释 = "数组中第一个成员为今天天气,第二个成员为明天天气以此类推,总共四个成员,可以显示四天的天气." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气预报类>
+    {
+        @ @<当前对象>.getWeatherForecast()
+    }
+}
+
+类 高德天气数据类 <公开 注释 = "存储有天气数据" @文档 = "category = \"天气查询\"" @别名 = "com.amap.api.services.weather.LocalDayWeatherForecast"
+        @禁止创建对象 = 真>
+{
+    方法 取时间 <公开 静态 类型 = 文本型 注释 = "返回预报天气的年月日" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气数据类>
+    {
+        @ @<当前对象>.getDate()
+    }
+
+    方法 取星期 <公开 静态 类型 = 文本型 注释 = "返回预报天气的星期,阿拉伯数字1-7." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气数据类>
+    {
+        @ @<当前对象>.getWeek()
+    }
+
+    方法 取白天天气现象 <公开 静态 类型 = 文本型 注释 = "返回白天的天气现象,如晴、多云."
+            注释 = "详细类型参见开发指南--天气对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/weather-code" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气数据类>
+    {
+        @ @<当前对象>.getDayWeather()
+    }
+
+    方法 取夜间天气现象 <公开 静态 类型 = 文本型 注释 = "返回夜间的天气现象,如晴、多云."
+            注释 = "详细类型参见开发指南--天气对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/weather-code" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气数据类>
+    {
+        @ @<当前对象>.getNightWeather()
+    }
+
+    方法 取白天温度 <公开 静态 类型 = 文本型 注释 = "返回白天天气温度,单位:摄氏度." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气数据类>
+    {
+        @ @<当前对象>.getDayTemp()
+    }
+
+    方法 取夜间温度 <公开 静态 类型 = 文本型 注释 = "返回夜间天气温度,单位:摄氏度." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气数据类>
+    {
+        @ @<当前对象>.getNightTemp()
+    }
+
+    方法 取白天风向 <公开 静态 类型 = 文本型 注释 = "返回白天天气风向."
+            注释 = "详细类型参见开发指南--天气对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/weather-code" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气数据类>
+    {
+        @ @<当前对象>.getDayWindDirection()
+    }
+
+    方法 取夜间风向 <公开 静态 属性读 类型 = 文本型 注释 = "返回夜间天气风向."
+            注释 = "详细类型参见开发指南--天气对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/weather-code" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气数据类>
+    {
+        @ @<当前对象>.getNightWindDirection()
+    }
+
+    方法 取白天风力 <公开 静态 类型 = 文本型 注释 = "返回白天天气风力,单位:级."
+            注释 = "详细类型参见开发指南--天气对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/weather-code" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气数据类>
+    {
+        @ @<当前对象>.getDayWindPower()
+    }
+
+    方法 取夜间风力 <公开 静态 类型 = 文本型 注释 = "返回夜间天气风力,单位:级."
+            注释 = "详细类型参见开发指南--天气对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/weather-code" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德天气数据类>
+    {
+        @ @<当前对象>.getNightWindPower()
+    }
+}
+
+# 高德天气数据列表---
+
+类 高德天气数据集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"天气查询.辅助类\"" @模板实现类 = "高德天气数据类,高德天气数据枚举器类">
+
+类 高德天气数据数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"天气查询.辅助类\"" @模板实现类 = "高德天气数据类,高德天气数据集合类">
+
+类 高德天气数据枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"天气查询.辅助类\"" @模板实现类 = "高德天气数据类">
+
+类 高德天气数据列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"天气查询.辅助类\"" @模板实现类 = "高德天气数据类, 高德天气数据集合类, 高德天气数据列表枚举器类">
+
+类 高德天气数据列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"天气查询.辅助类\"" @模板实现类 = "高德天气数据类, 高德天气数据枚举器类">
+
+类 高德天气数据数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"天气查询.辅助类\"" @模板实现类 = "高德天气数据类, 高德天气数据列表类">
+
+# ---
+
+类 高德路径规格结果基础类 <注释 = "路径规划结果基础类" @文档 = "category = \"路径规划\"" @禁止创建对象 = 真 @别名 = "com.amap.api.services.route.RouteResult">
+{
+    方法 取起点位置 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回路径规划起点的位置" 编辑时信息 = "2B4B2, 0, 0, 0" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规格结果基础类 编辑时信息 = "2B4B2, 0, 0, 0">
+    {
+        @ @<当前对象>.getStartPos()
+    }
+
+    方法 取终点位置 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回路径规划终点的位置" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规格结果基础类 编辑时信息 = "2B4B2, 0, 0, 0">
+    {
+        @ @<当前对象>.getTargetPos()
+    }
+}
+
+类 高德路径规划基础类 <注释 = "路径规划基础类" @文档 = "category = \"路径规划\"" @别名 = "com.amap.api.services.route.Path" @禁止创建对象 = 真>
+{
+    方法 取距离 <公开 静态 类型 = 小数 注释 = "返回此规划方案的距离,单位米." 注释 = "公交换乘路径规划时,此距离为方案的步行距离与公交距离之和." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划基础类>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取预计时间 <公开 静态 类型 = 长整数 注释 = "返回路径规划方案预计总耗时,单位秒." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划基础类>
+    {
+        @ @<当前对象>.getDuration()
+    }
+
+    方法 取沿途坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回路线的坐标点集合" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划基础类>
+    {
+        @ @<当前对象>.getPolyline()
+    }
+}
+
+类 高德驾车行驶路段 <公开 注释 = "定义了驾车路径规划的一个路段" @文档 = "category = \"驾车规划\"" @别名 = "com.amap.api.services.route.DriveStep" @禁止创建对象 = 真>
+{
+    方法 取导航主要操作 <公开 静态 类型 = 文本型 注释 = "返回驾车路段的导航主要操作."
+            注释 = "例如:左转、右转、 向左前方行驶、向右前方行驶、向左后方行驶、向右后方行驶、 直行、靠左、靠右、 进入环岛、离开环岛、 减速行驶、插入直行." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ @<当前对象>.getAction()
+    }
+
+    方法 取导航辅助操作 <公开 静态 类型 = 文本型 注释 = "返回驾车路段的导航辅助操作" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ @<当前对象>.getAssistantAction()
+    }
+
+    方法 取指示 <公开 静态 类型 = 文本型 注释 = "返回驾车路段的行驶指示,例如:沿火器营路向南行驶112米左转" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ @<当前对象>.getInstruction()
+    }
+
+    方法 取方向 <公开 静态 类型 = 文本型 注释 = "返回驾车路段的行驶方向." 注释 = "方向为中文名称,如东、西南等." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ @<当前对象>.getOrientation()
+    }
+
+    方法 取道路名称 <公开 静态 类型 = 文本型 注释 = "返回驾车路段的道路名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ @<当前对象>.getRoad()
+    }
+
+    方法 取路段距离 <公开 静态 类型 = 小数 注释 = "返回驾车路段的距离,单位米" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取收费价格 <公开 静态 类型 = 小数 注释 = "返回驾车路段的收费价格,单位元." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ (double)@<当前对象>.getTolls()
+    }
+
+    方法 取收费路段距离 <公开 静态 类型 = 小数 注释 = "返回驾车收费路段的距离,单位米" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ (double)@<当前对象>.getTollDistance()
+    }
+
+    方法 取收费道路 <公开 静态 类型 = 文本型 注释 = "返回驾车路段的主要收费道路" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ @<当前对象>.getTollRoad()
+    }
+
+    方法 取预计时间 <公开 静态 类型 = 小数 注释 = "返回驾车路段的预计时间,单位秒." 注释 = "时间根据当时路况估算." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ (double)@<当前对象>.getDuration()
+    }
+
+    方法 取沿途坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回驾车路段的坐标点集合" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ @<当前对象>.getPolyline()
+    }
+
+    方法 取沿途城市 <公开 静态 类型 = 高德沿途城市列表类 注释 = "得到搜索返回的路径规划途经城市和行政区" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ @<当前对象>.getRouteSearchCityList()
+    }
+
+    方法 取交通信息 <公开 静态 类型 = 高德交通信息列表类 注释 = "获取搜索返回的路径规划交通拥堵信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车行驶路段>
+    {
+        @ @<当前对象>.getTMCs()
+    }
+}
+
+# ---
+
+类 高德驾车行驶路段集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德驾车行驶路段,高德驾车行驶路段枚举器类">
+
+类 高德驾车行驶路段数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德驾车行驶路段,高德驾车行驶路段集合类">
+
+类 高德驾车行驶路段枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德驾车行驶路段">
+
+类 高德驾车行驶路段列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德驾车行驶路段, 高德驾车行驶路段集合类, 高德驾车行驶路段列表枚举器类">
+
+类 高德驾车行驶路段列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德驾车行驶路段, 高德驾车行驶路段枚举器类">
+
+类 高德驾车行驶路段数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德驾车行驶路段, 高德驾车行驶路段列表类">
+
+# ---
+
+类 高德未来行程步骤集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程步骤,高德未来行程步骤枚举器类">
+
+类 高德未来行程步骤数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程步骤,高德未来行程步骤集合类">
+
+类 高德未来行程步骤枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程步骤">
+
+类 高德未来行程步骤列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程步骤, 高德未来行程步骤集合类, 高德未来行程步骤列表枚举器类">
+
+类 高德未来行程步骤列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程步骤, 高德未来行程步骤枚举器类">
+
+类 高德未来行程步骤数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程步骤, 高德未来行程步骤列表类">
+
+# ---
+
+类 高德路径规划结果 <公开 注释 = "定义了路径规划的结果集" @文档 = "category = \"路径规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.RoutePlanResult">
+{
+    方法 取起点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回路径规划起点的位置" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划结果>
+    {
+        @ @<当前对象>.getStartPos()
+    }
+
+    方法 取终点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回路径规划终点的位置" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划结果>
+    {
+        @ @<当前对象>.getTargetPos()
+    }
+}
+
+类 高德汽车类型 <公开 @文档 = "category = \"驾车规划.辅助类\"" @常量类 = 整数>
+{
+    常量 普通汽车 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_NORMAL_CAR 编辑时信息 = "0, 156954, 0, 0">
+    常量 插电混动车 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_PLUGIN_HYBRID_CAR 编辑时信息 = "0, 156954, 0, 0">
+    常量 纯电动车 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_PURE_ELECTRIC_VEHICLE 编辑时信息 = "0, 156954, 0, 0">
+}
+
+类 未来行程规划 <公开 注释 = "定义有行程规划常量" @文档 = "category = \"未来驾车规划.辅助类\"" @常量类 = 整数>
+{
+    常量 避免拥堵收费_不走高速 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_AVOID_CONGESTION_SAVE_MONEY_NO_HIGHWAY
+            注释 = "返回的结果尽量躲避拥堵,规划收费较低甚至免费的路径结果,并且尽量不走高速路,与高德地图的\"避免拥堵&避免收费&不走高速\"策略一致">
+    常量 避免拥堵收费_速度优先 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_AVOID_CONGESTION_FASTEST_SAVE_MONEY
+            注释 = "避让拥堵&速度优先&避免收费">
+    常量 避免拥堵_高速优先 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_AVOID_CONGESTION_CHOICE_HIGHWAY
+            注释 = "返回的结果会优先考虑高速路,并且会考虑路况躲避拥堵,与高德地图的\"躲避拥堵&高速优先\"策略一致" 编辑时信息 = "29694, AB4AA, 0, 0">
+    常量 避免拥堵_不走高速 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_AVOID_CONGESTION_NO_HIGHWAY
+            注释 = "返回的结果考虑路况,尽量躲避拥堵而规划路径,并且不走高速,与高德地图的\"躲避拥堵&不走高速\"策略一致" 编辑时信息 = "29694, AB4AA, 0, 0">
+    常量 避免拥堵_避免收费 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_AVOID_CONGESTION_SAVE_MONEY
+            注释 = "返回路径规划结果会尽量的躲避拥堵,并且规划收费较低甚至免费的路径结果,与高德地图的\"躲避拥堵&避免收费\"策略一致" 编辑时信息 = "29694, AB4AA, 0, 0">
+    常量 高速优先 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_CHOICE_HIGHWAY
+            注释 = "返回的结果会优先选择高速路,与高德地图的\"高速优先\"策略一致" 编辑时信息 = "29694, AB4AA, 0, 0">
+    常量 避让拥堵 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_DEFAULT
+            注释 = "返回的结果考虑路况,尽量躲避拥堵而规划路径,与高德地图的\"躲避拥堵\"策略一致" 编辑时信息 = "29694, AB4AA, 0, 0">
+    常量 速度优先 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_FASTEST_SHORTEST 注释 = "不考虑路况,返回速度最优、耗时最短的路"
+            编辑时信息 = "29694, AB4AA, 0, 0">
+    常量 不走高速 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_NO_HIGHWAY 注释 = "返回的结果不走高速,与高德地图\"不走高速\"策略一致"
+            编辑时信息 = "29694, AB4AA, 0, 0">
+    常量 避免收费 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_SAVE_MONEY
+            注释 = "返回的结果尽可能规划收费较低甚至免费的路径,与高德地图\"避免收费\"策略一致" 编辑时信息 = "29694, AB4AA, 0, 0">
+    常量 避免收费_不走高速 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVEING_PLAN_SAVE_MONEY_NO_HIGHWAY
+            注释 = "返回的结果尽量不走高速,并且尽量规划收费较低甚至免费的路径结果,与高德地图的\"避免收费&不走高速\"策略一致" 编辑时信息 = "29694, AB4AA, 0, 0">
+}
+
+类 高德未来行程规划参数类 <公开 注释 = "此类定义了驾车未来路径查询规划,最大支持未来七天的规划." @文档 = "category = \"未来驾车规划\""
+        @别名 = "com.amap.api.services.route.RouteSearch.DrivePlanQuery">
+{
+    方法 创建 <公开 静态 类型 = 高德未来行程规划参数类 注释 = "创建当前对象" @嵌入式方法 = "">
+    参数 坐标对象 <类型 = 高德路径规划坐标类 注释 = "提供路径的起点终点坐标">
+    参数 出发时间戳 <类型 = 整数 注释 = "提供出发时间戳,unix时间戳,精确到秒">
+    参数 时间间隔 <类型 = 整数 注释 = "规划的时间间隔,单位为秒">
+    参数 时间点个数 <类型 = 整数 注释 = "规划时间点个数,最大48个">
+    {
+        @ new com.amap.api.services.route.RouteSearch.DrivePlanQuery(@<坐标对象>,@<出发时间戳>,@<时间间隔>,@<时间点个数>)
+    }
+
+    方法 汽车类型 <公开 静态 属性写 注释 = "设置车辆类型,默认为普通汽车">
+    参数 当前对象 <类型 = 高德未来行程规划参数类>
+    参数 欲设置的类型 <类型 = 高德汽车类型>
+    {
+        @ @<当前对象>.setCarType(@<欲设置的类型>);
+    }
+
+    方法 汽车类型 <公开 静态 属性读 类型 = 高德汽车类型 注释 = "读取车辆类型,默认为普通汽车" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划参数类>
+    {
+        @ (@dt<高德汽车类型>)@<当前对象>.getCarType()
+    }
+
+    方法 规划模式 <公开 静态 属性写 注释 = "设置路径规划模式">
+    参数 当前对象 <类型 = 高德未来行程规划参数类>
+    参数 欲设置的类型 <类型 = 未来行程规划>
+    {
+        @ @<当前对象>.setMode(@<欲设置的类型>);
+    }
+
+    方法 规划模式 <公开 静态 属性读 类型 = 未来行程规划 注释 = "返回计算路径的模式" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划参数类>
+    {
+        @ (@dt<未来行程规划>)@<当前对象>.getMode()
+    }
+
+    方法 兴趣点ID <公开 静态 属性写 注释 = "设置终点的父兴趣点ID,无父兴趣点的情况留空即可.">
+    参数 当前对象 <类型 = 高德未来行程规划参数类>
+    参数 ID <类型 = 文本型>
+    {
+        @ @<当前对象>.setDestParentPoiID(@<ID>);
+    }
+
+    方法 兴趣点ID <公开 静态 属性读 类型 = 文本型 注释 = "读取终点的兴趣点ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划参数类>
+    {
+        @ @<当前对象>.getDestParentPoiID()
+    }
+
+    方法 取时间点个数 <公开 静态 类型 = 整数 注释 = "返回规划的时间点个数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划参数类>
+    {
+        @ @<当前对象>.getCount()
+    }
+
+    方法 取第一次规划时间 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划参数类>
+    {
+        @ @<当前对象>.getFirstTime()
+    }
+
+    方法 取起点终点 <公开 静态 类型 = 高德路径规划坐标类 注释 = "返回查询路径的起终点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划参数类>
+    {
+        @ @<当前对象>.getFromAndTo()
+    }
+
+    方法 取时间间隔 <公开 静态 类型 = 整数 注释 = "返回规划的时间间隔" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划参数类>
+    {
+        @ @<当前对象>.getInterval()
+    }
+}
+
+类 高德未来行程规划结果类 <公开 基础类 = 高德路径规划结果 @文档 = "category = \"未来驾车规划\"" @别名 = "com.amap.api.services.route.DriveRoutePlanResult"
+        @禁止创建对象 = 真>
+{
+    方法 取未来行程规划 <公开 静态 类型 = 高德未来行程规划列表类 注释 = "读取保存的未来行程规划" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划结果类>
+    {
+        @ @<当前对象>.getPaths()
+    }
+
+    方法 取时间信息 <公开 静态 类型 = 高德未来行程时间信息列表类 注释 = "获取时间信息列表" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划结果类>
+    {
+        @ @<当前对象>.getTimeInfos()
+    }
+}
+
+类 高德未来行程时间信息类 <公开 注释 = "定义有高德行程时间信息" @文档 = "category = \"未来驾车规划\"" @禁止创建对象 = 真 @别名 = "com.amap.api.services.route.TimeInfo">
+{
+    方法 取行程信息 <公开 静态 类型 = 高德未来行程信息列表类 注释 = "返回驾车未来路径不同时间的规划以及信息列表" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程时间信息类>
+    {
+        @ @<当前对象>.getElements()
+    }
+
+    方法 取开始时间 <公开 静态 类型 = 长整数 注释 = "返回驾车未来路径规划开始时间,单位秒." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程时间信息类>
+    {
+        @ @<当前对象>.getStartTime()
+    }
+}
+
+# ---
+
+类 高德未来行程时间信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程时间信息类,高德未来行程时间信息枚举器类">
+
+类 高德未来行程时间信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程时间信息类,高德未来行程时间信息集合类">
+
+类 高德未来行程时间信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程时间信息类">
+
+类 高德未来行程时间信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程时间信息类, 高德未来行程时间信息集合类, 高德未来行程时间信息列表枚举器类">
+
+类 高德未来行程时间信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程时间信息类, 高德未来行程时间信息枚举器类">
+
+类 高德未来行程时间信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程时间信息类, 高德未来行程时间信息列表类">
+
+# ---
+
+类 高德未来行程信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程信息类,高德未来行程信息枚举器类">
+
+类 高德未来行程信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程信息类,高德未来行程信息集合类">
+
+类 高德未来行程信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程信息类">
+
+类 高德未来行程信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程信息类, 高德未来行程信息集合类, 高德未来行程信息列表枚举器类">
+
+类 高德未来行程信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程信息类, 高德未来行程信息枚举器类">
+
+类 高德未来行程信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程信息类, 高德未来行程信息列表类">
+
+# ---
+
+类 高德未来行程信息类 <公开 注释 = "定义有行程时间,路线索引,费用等行程元素." @文档 = "category = \"未来驾车规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.TimeInfosElement">
+{
+    方法 取预计时间 <公开 静态 类型 = 小数 注释 = "返回驾车未来路径规划路线总时长" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程信息类>
+    {
+        @ (double)@<当前对象>.getDuration()
+    }
+
+    方法 取路线索引 <公开 静态 类型 = 整数 注释 = "返回驾车未来路径规划路线索引" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程信息类>
+    {
+        @ @<当前对象>.getPathindex()
+    }
+
+    方法 取总费用 <公开 静态 类型 = 小数 注释 = "返回驾车未来路径规划路线总收费" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程信息类>
+    {
+        @ (double)@<当前对象>.getTolls()
+    }
+
+    方法 是否有限行路段 <公开 静态 类型 = 逻辑型 注释 = "路径规划路线是否有限行路段." 注释 = "假:代表限行已规避或未限行,即该路线没有限行路段." 注释 = "真:代表限行无法规避,即该线路有限行路段." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程信息类>
+    {
+        @ @<当前对象>.getRestriction() == 1
+    }
+
+    方法 取交通信息 <公开 静态 类型 = 高德交通信息列表类 注释 = "获取搜索返回的路径规划交通拥堵信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程信息类>
+    {
+        @ @<当前对象>.getTMCs()
+    }
+}
+
+类 高德未来行程步骤 <公开 注释 = "定义高德未来行程规划中的行程的一个步骤" @文档 = "category = \"未来驾车规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.DrivePlanStep">
+{
+    方法 取区域代码 <公开 静态 类型 = 文本型 注释 = "返回驾车路段的区域代码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程步骤>
+    {
+        @ @<当前对象>.getAdCode()
+    }
+
+    方法 取距离 <公开 静态 类型 = 小数 注释 = "返回驾车路段的距离,单位米" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程步骤>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取沿途坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回驾车路段的坐标点集合" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程步骤>
+    {
+        @ @<当前对象>.getPolyline()
+    }
+
+    方法 取道路名称 <公开 静态 类型 = 文本型 注释 = "返回驾车路段的道路名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程步骤>
+    {
+        @ @<当前对象>.getRoad()
+    }
+
+    方法 是否收费 <公开 静态 类型 = 逻辑型 注释 = "返回驾车路段是否收费" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程步骤>
+    {
+        @ @<当前对象>.getToll()
+    }
+}
+
+# ---
+
+类 高德未来行程规划集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程规划,高德未来行程规划枚举器类">
+
+类 高德未来行程规划数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程规划,高德未来行程规划集合类">
+
+类 高德未来行程规划枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程规划">
+
+类 高德未来行程规划列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程规划, 高德未来行程规划集合类, 高德未来行程规划列表枚举器类">
+
+类 高德未来行程规划列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程规划, 高德未来行程规划枚举器类">
+
+类 高德未来行程规划数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"未来驾车规划.辅助类\"" @模板实现类 = "高德未来行程规划, 高德未来行程规划列表类">
+
+类 高德未来行程规划 <公开 注释 = "定义了驾车未来行程路线规划" @文档 = "category = \"未来驾车规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.DrivePlanPath">
+{
+    方法 取行驶距离 <公开 静态 类型 = 小数 注释 = "返回行驶距离,单位:米." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取红绿灯数量 <公开 静态 类型 = 小数 注释 = "返回红绿灯个数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德未来行程规划>
+    {
+        @ (double)@<当前对象>.getTrafficLights()
+    }
+
+    方法 未来行程步骤 <公开 静态 属性读 类型 = 高德未来行程步骤列表类 注释 = "取未来行程步骤" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高德未来行程规划>
+    {
+        @ return @<当前对象>.getSteps();
+    }
+
+    方法 未来行程步骤 <公开 静态 属性写 注释 = "设置未来行程步骤">
+    参数 当前对象 <类型 = 高德未来行程规划>
+    参数 欲设置的步骤 <类型 = 高德未来行程步骤列表类>
+    {
+        @ @<当前对象>.setSteps(@<欲设置的步骤>);
+    }
+}
+
+# ---
+
+类 高德驾车规划集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"驾车规划.辅助类\"" @模板实现类 = "高德驾车规划,高德驾车规划枚举器类">
+
+类 高德驾车规划数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"驾车规划.辅助类\"" @模板实现类 = "高德驾车规划,高德驾车规划集合类">
+
+类 高德驾车规划枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"驾车规划.辅助类\"" @模板实现类 = "高德驾车规划">
+
+类 高德驾车规划列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"驾车规划.辅助类\"" @模板实现类 = "高德驾车规划, 高德驾车规划集合类, 高德驾车规划列表枚举器类">
+
+类 高德驾车规划列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"驾车规划.辅助类\"" @模板实现类 = "高德驾车规划, 高德驾车规划枚举器类">
+
+类 高德驾车规划数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"驾车规划.辅助类\"" @模板实现类 = "高德驾车规划, 高德驾车规划列表类">
+
+# ---
+
+类 高德驾车规划 <公开 基础类 = 高德路径规划基础类 注释 = "定义了驾车路径规划的一个方案" @文档 = "category = \"驾车规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.DrivePath">
+{
+    方法 取收费道路长度 <公开 静态 类型 = 小数 注释 = "返回此方案中的收费道路的总长度,单位米." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划>
+    {
+        @ (double)@<当前对象>.getTollDistance()
+    }
+
+    方法 取收费道路费用 <公开 静态 类型 = 小数 注释 = "返回此方案中的收费道路的总费用,单位元." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划>
+    {
+        @ (double)@<当前对象>.getTolls()
+    }
+
+    方法 取路段 <公开 静态 类型 = 高德驾车行驶路段列表类 注释 = "返回驾车规划方案的路段列表" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划>
+    {
+        @ @<当前对象>.getSteps()
+    }
+
+    方法 取导航策略 <公开 静态 类型 = 文本型 注释 = "返回导航策略,显示为中文,如返回\"速度最快\"" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划>
+    {
+        @ @<当前对象>.getStrategy()
+    }
+
+    方法 取红绿灯数量 <公开 静态 类型 = 整数 注释 = "返回此方案中的红绿灯个数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划>
+    {
+        @ @<当前对象>.getTotalTrafficlights()
+    }
+
+    方法 是否限行 <公开 静态 类型 = 逻辑型 注释 = "公交路径规划方案的路段列表." 注释 = "返回假代表限行已规避或未限行;" 注释 = "返回真代表限行无法规避." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划>
+    {
+        @ @<当前对象>.getRestriction() == 1 
+    }
+}
+
+类 高德公交规划 <公开 基础类 = 高德路径规划基础类 注释 = "定义了公交换乘路径规划的一个方案" @文档 = "category = \"公交规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.BusPath">
+{
+    方法 取总金额 <公开 静态 类型 = 小数 注释 = "返回公交换乘方案的花费,单位元." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划>
+    {
+        @ (double)@<当前对象>.getCost()
+    }
+
+    方法 是否包含夜班车 <公开 静态 类型 = 逻辑型 注释 = "返回真表示包含夜班车" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划>
+    {
+        @ @<当前对象>.isNightBus()
+    }
+
+    方法 取步行距离 <公开 静态 类型 = 小数 注释 = "返回此方案的总步行距离,单位米." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划>
+    {
+        @ (double)@<当前对象>.getWalkDistance()
+    }
+
+    方法 取行驶距离 <公开 静态 类型 = 小数 注释 = "返回此方案的公交行驶的总距离,单位米" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划>
+    {
+        @ (double)@<当前对象>.getBusDistance()
+    }
+
+    方法 行驶路段 <公开 静态 属性写 注释 = "设置公交路径规划方案的路段数组">
+    参数 当前对象 <类型 = 高德公交规划>
+    参数 路段数组 <类型 = 高德公交行驶路段数组类>
+    {
+        @ @<当前对象>.setSteps(@<路段数组>);
+    }
+
+    方法 行驶路段 <公开 静态 属性读 类型 = 高德公交行驶路段数组类 注释 = "返回公交路径规划方案的路段列表" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高德公交规划>
+    {
+        @ return (@dt<高德公交行驶路段数组类>)@<当前对象>.getSteps();
+    }
+}
+
+类 高德公交行驶路段 <公开 注释 = "定义了公交路径规划的一个路段." 注释 = "路段最多包含一段步行信息和公交导航信息,可能出现路段中没有步行信息的情况." @文档 = "category = \"公交规划\""
+        @别名 = "com.amap.api.services.route.BusStep" @禁止创建对象 = 真>
+{
+    方法 取步行信息 <公开 静态 类型 = 高德公交换乘步行信息类 注释 = "返回此路段的步行信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交行驶路段>
+    {
+        @ @<当前对象>.getWalk()
+    }
+
+    方法 取公交换乘信息 <公开 静态 类型 = 高德公交换乘段列表类 注释 = "返回此路段的公交导航信息,返回多条公交线路信息." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交行驶路段>
+    {
+        @ @<当前对象>.getBusLines()
+    }
+
+    方法 取入口信息 <公开 静态 类型 = 高德换乘出入口类 注释 = "返回此路段的入口信息,入口信息指换乘地铁时的进站口." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交行驶路段>
+    {
+        @ @<当前对象>.getEntrance()
+    }
+
+    方法 取出口信息 <公开 静态 类型 = 高德换乘出入口类 注释 = "返回此路段的出口信息,出口信息指换乘地铁时的进站口." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交行驶路段>
+    {
+        @ @<当前对象>.getExit()
+    }
+
+    方法 取火车换乘信息 <公开 静态 类型 = 高德火车乘坐信息类 注释 = "返回此路段的火车乘坐信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交行驶路段>
+    {
+        @ @<当前对象>.getRailway()
+    }
+
+    方法 取出租车换乘信息 <公开 静态 类型 = 高德出租车路段信息类 注释 = "返回此路段的出租车信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交行驶路段>
+    {
+        @ @<当前对象>.getTaxi()
+    }
+}
+
+类 高德出租车路段信息类 <公开 注释 = "此类定义了打车路段信息" @文档 = "category = \"出租车规划\"" @别名 = "com.amap.api.services.route.TaxiItem" @禁止创建对象 = 真>
+{
+    方法 取终点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "取出租车终点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德出租车路段信息类>
+    {
+        @ @<当前对象>.getDestination()
+    }
+
+    方法 取起点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "取出租车起点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德出租车路段信息类>
+    {
+        @ @<当前对象>.getOrigin()
+    }
+
+    方法 取总距离 <公开 静态 类型 = 小数 注释 = "获取方案总距离,单位米." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德出租车路段信息类>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取预计时间 <公开 静态 类型 = 小数 注释 = "获取方案耗时,单位秒" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德出租车路段信息类>
+    {
+        @ (double)@<当前对象>.getDuration()
+    }
+
+    方法 取起点名称 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德出租车路段信息类>
+    {
+        @ @<当前对象>.getmSname()
+    }
+
+    方法 取终点名称 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德出租车路段信息类>
+    {
+        @ @<当前对象>.getmTname()
+    }
+}
+
+类 高德火车乘坐信息类 <公开 基础类 = 高德火车信息基础类 注释 = "定义火车乘坐信息" @文档 = "category = \"火车规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.RouteRailwayItem">
+{
+    方法 取备选方案 <公开 静态 类型 = 高德火车信息列表类 注释 = "返回火车乘坐备选方案" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车乘坐信息类>
+    {
+        @ @<当前对象>.getAlters()
+    }
+
+    方法 取到站信息 <公开 静态 类型 = 高德火车站点信息类 注释 = "返回火车到站信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车乘坐信息类>
+    {
+        @ @<当前对象>.getArrivalstop()
+    }
+
+    方法 取出发站信息 <公开 静态 类型 = 高德火车站点信息类 注释 = "返回火车出发站信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车乘坐信息类>
+    {
+        @ @<当前对象>.getDeparturestop()
+    }
+
+    方法 取换乘总距离 <公开 静态 类型 = 小数 注释 = "返回该换乘段的行车总距离" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车乘坐信息类>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取舱位信息 <公开 静态 类型 = 高德火车舱位信息列表类 注释 = "返回舱位及价格信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车乘坐信息类>
+    {
+        @ @<当前对象>.getSpaces()
+    }
+
+    方法 取耗时 <公开 静态 类型 = 文本型 注释 = "返回该线路车段耗时" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车乘坐信息类>
+    {
+        @ @<当前对象>.getTime()
+    }
+
+    方法 取车次号 <公开 静态 类型 = 文本型 注释 = "返回线路车次号" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车乘坐信息类>
+    {
+        @ @<当前对象>.getTrip()
+    }
+
+    方法 取车次信息 <公开 静态 类型 = 文本型 注释 = "返回线路车次信息." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车乘坐信息类>
+    {
+        @ @<当前对象>.getType()
+    }
+
+    方法 取途经站点信息 <公开 静态 类型 = 高德火车站点信息列表类 注释 = "返回途经站信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车乘坐信息类>
+    {
+        @ @<当前对象>.getViastops()
+    }
+}
+
+类 高德火车站点信息类 <公开 注释 = "定义了火车站点信息" @文档 = "category = \"火车规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.RailwayStationItem">
+{
+    方法 取城市编码 <公开 静态 类型 = 文本型 注释 = "返回站点所在城市的城市编码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车站点信息类>
+    {
+        @ @<当前对象>.getAdcode()
+    }
+
+    方法 取ID <公开 静态 类型 = 文本型 注释 = "返回站点ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车站点信息类>
+    {
+        @ @<当前对象>.getID()
+    }
+
+    方法 取坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回站点经纬度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车站点信息类>
+    {
+        @ @<当前对象>.getLocation()
+    }
+
+    方法 取名称 <公开 静态 类型 = 文本型 注释 = "返回站点名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车站点信息类>
+    {
+        @ @<当前对象>.getName()
+    }
+
+    方法 取进站时间 <公开 静态 类型 = 文本型 注释 = "返回进站时间" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车站点信息类>
+    {
+        @ @<当前对象>.getTime()
+    }
+
+    方法 取停靠时间 <公开 静态 类型 = 小数 注释 = "返回途经站的站点停靠时间,单位:秒(途经站才有这个值)." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车站点信息类>
+    {
+        @ (double)@<当前对象>.getWait()
+    }
+
+    方法 是否为终点站 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车站点信息类>
+    {
+        @ @<当前对象>.isEnd()
+    }
+
+    方法 是否为始发站 <公开 静态 类型 = 逻辑型 注释 = "返回是否为始发站" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车站点信息类>
+    {
+        @ @<当前对象>.isStart()
+    }
+}
+
+类 高德火车舱位信息类 <公开 注释 = "定义列车的舱位及价格信息" 注释 = "舱位:动车分一般为一等软座和二等软座" @文档 = "category = \"火车规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.RailwaySpace">
+{
+    方法 取舱位编码 <公开 静态 类型 = 文本型 注释 = "返回舱位编码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车舱位信息类>
+    {
+        @ @<当前对象>.getCode()
+    }
+
+    方法 取舱位费用 <公开 静态 类型 = 小数 注释 = "返回对应舱位的费用信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车舱位信息类>
+    {
+        @ (double)@<当前对象>.getCode()
+    }
+}
+
+# ---
+
+类 高德火车站点信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车站点信息类,高德火车站点信息枚举器类">
+
+类 高德火车站点信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车站点信息类,高德火车站点信息集合类">
+
+类 高德火车站点信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车站点信息类">
+
+类 高德火车站点信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车站点信息类, 高德火车站点信息集合类, 高德火车站点信息列表枚举器类">
+
+类 高德火车站点信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车站点信息类, 高德火车站点信息枚举器类">
+
+类 高德火车站点信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车站点信息类, 高德火车站点信息列表类">
+
+# ---
+
+类 高德火车舱位信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车舱位信息类,高德火车舱位信息枚举器类">
+
+类 高德火车舱位信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车舱位信息类,高德火车舱位信息集合类">
+
+类 高德火车舱位信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车舱位信息类">
+
+类 高德火车舱位信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车舱位信息类, 高德火车舱位信息集合类, 高德火车舱位信息列表枚举器类">
+
+类 高德火车舱位信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车舱位信息类, 高德火车舱位信息枚举器类">
+
+类 高德火车舱位信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车舱位信息类, 高德火车舱位信息列表类">
+
+# ---
+
+类 高德火车信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车信息基础类,高德火车信息枚举器类">
+
+类 高德火车信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车信息基础类,高德火车信息集合类">
+
+类 高德火车信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车信息基础类">
+
+类 高德火车信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车信息基础类, 高德火车信息集合类, 高德火车信息列表枚举器类">
+
+类 高德火车信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车信息基础类, 高德火车信息枚举器类">
+
+类 高德火车信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"火车规划.辅助类\"" @模板实现类 = "高德火车信息基础类, 高德火车信息列表类">
+
+# ---
+
+类 高德火车信息基础类 <公开 注释 = "定义列车信息" @文档 = "category = \"火车规划\"" @别名 = "com.amap.api.services.route.Railway">
+{
+    方法 取ID <公开 静态 类型 = 文本型 注释 = "返回火车线路id编号" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车信息基础类>
+    {
+        @ @<当前对象>.getID()
+    }
+
+    方法 取名称 <公开 静态 类型 = 文本型 注释 = "返回火车线路名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德火车信息基础类>
+    {
+        @ @<当前对象>.getName()
+    }
+}
+
+类 高德换乘出入口类 <公开 注释 = "定义了公交换乘路径规划的一个换乘点的出入口信息,换乘点目前指换乘地铁." @文档 = "category = \"公交规划\""
+        @别名 = "com.amap.api.services.route.Doorway" @禁止创建对象 = 真>
+{
+    方法 取坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回公交换乘中换乘点的出（入）口坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德换乘出入口类>
+    {
+        @ @<当前对象>.getLatLonPoint()
+    }
+
+    方法 取名称 <公开 静态 类型 = 文本型 注释 = "返回公交换乘中换乘点的出（入）口名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德换乘出入口类>
+    {
+        @ @<当前对象>.getName()
+    }
+}
+
+类 驾车路径模式 <公开 @文档 = "category = \"驾车规划.辅助类\"" @常量类 = 整数>
+{
+    常量 避免拥堵 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_SINGLE_AVOID_CONGESTION>
+    常量 速度优先 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_SINGLE_DEFAULT>
+    常量 不走快速路 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_SINGLE_NO_EXPRESSWAYS>
+    常量 不走高速 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_SINGLE_NO_HIGHWAY>
+    常量 避免高速且避免收费 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_SINGLE_NO_HIGHWAY_SAVE_MONEY>
+    常量 避免高速且躲避收费和拥堵 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_SINGLE_NO_HIGHWAY_SAVE_MONEY_AVOID_CONGESTION>
+    常量 避免收费的最快道路 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_SINGLE_SAVE_MONEY>
+    常量 避免收费与拥堵 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_SINGLE_SAVE_MONEY_AVOID_CONGESTION>
+    常量 距离优先 <公开 值 = @com.amap.api.services.route.RouteSearch.DRIVING_SINGLE_SHORTEST>
+}
+
+类 高德驾车规划参数类 <公开 注释 = "定义驾车规划参数" @文档 = "category = \"驾车规划.辅助类\""
+        @别名 = "com.amap.api.services.route.RouteSearch.DriveRouteQuery">
+{
+    方法 创建 <公开 静态 类型 = 高德驾车规划参数类 注释 = "创建当前参数对象" @嵌入式方法 = "">
+    参数 路径起点终点 <类型 = 高德路径规划坐标类>
+    参数 路径模式 <类型 = 驾车路径模式>
+    参数 途经点 <类型 = 高德经纬坐标类 注释 = "最多支持6个途经点" @默认值 = 空对象>
+    参数 区域避让 <类型 = 高德经纬列表_列表类 注释 = "区域避让,支持32个避让区域,每个区域最多可有16个顶点." 注释 = "如果是四边形则有4个坐标点,如果是五边形则有5个坐标点.同时传入避让区域及避让道路,仅支持避让道路."
+            @默认值 = 空对象>
+    参数 避让道路名称 <类型 = 文本型 注释 = "目前只支持一条避让道路" @默认值 = 空对象>
+    {
+        @ new com.amap.api.services.route.RouteSearch.DriveRouteQuery(@<路径起点终点>,@<路径模式>,@<途经点>,@<区域避让>,@<避让道路名称>)
+    }
+
+    方法 从序列化创建 <公开 静态 类型 = 高德驾车规划参数类 注释 = "创建当前参数对象" @嵌入式方法 = "">
+    参数 序列化对象 <类型 = 序列化包装类>
+    {
+        @ new com.amap.api.services.route.RouteSearch.DriveRouteQuery(@<序列化对象>)
+    }
+
+    方法 取避让区域 <公开 静态 类型 = 高德经纬列表_列表类 注释 = "返回设定查询的避让区域" 返回值注释 = "失败返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    {
+        @ @<当前对象>.getAvoidpolygons()
+    }
+
+    方法 取避让区域文本 <公开 静态 类型 = 文本型 注释 = "将避让区域转换为字符串输出" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    {
+        @ @<当前对象>.getAvoidpolygonsStr()
+    }
+
+    方法 取避让道路 <公开 静态 类型 = 文本型 注释 = "返回设定查询的避让道路" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    {
+        @ @<当前对象>.getAvoidRoad()
+    }
+
+    方法 汽车类型 <公开 静态 属性写 注释 = "设置车辆类型,默认为普通汽车">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    参数 欲设置的类型 <类型 = 高德汽车类型>
+    {
+        @ @<当前对象>.setCarType(@<欲设置的类型>);
+    }
+
+    方法 汽车类型 <公开 静态 属性读 类型 = 高德汽车类型 注释 = "读取车辆类型,默认为普通汽车" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    {
+        @ (@dt<高德汽车类型>)@<当前对象>.getCarType()
+    }
+
+    方法 数据范围 <公开 静态 属性读 类型 = 文本型 注释 = "获取本次查询所欲返回的数据范围." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    {
+        @ @<当前对象>.getExtensions()
+    }
+
+    方法 数据范围 <公开 静态 属性写 注释 = "设置本次查询所欲返回的数据范围.">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    参数 范围 <类型 = 文本型 注释 = "\"base\"仅返回基础数据." 注释 = "\"all\"返回所有数据.">
+    {
+        @ @<当前对象>.setExtensions(@<范围>);
+    }
+
+    方法 使用轮渡 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回是否使用轮渡,默认使用" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    {
+        @ @<当前对象>.isUseFerry()
+    }
+
+    方法 使用轮渡 <公开 静态 属性写 注释 = "是否使用轮渡,默认使用.">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    参数 是否使用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setUseFerry(@<是否使用>);
+    }
+
+    方法 取起点终点 <公开 静态 类型 = 高德路径规划坐标类 注释 = "返回查询路径的起终点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    {
+        @ @<当前对象>.getFromAndTo()
+    }
+
+    方法 取路径计算模式 <公开 静态 类型 = 驾车路径模式 注释 = "返回计算路径的模式" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    {
+        @ @<当前对象>.getMode()
+    }
+
+    方法 取途径坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回设定查询的途经点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    {
+        @ @<当前对象>.getPassedByPoints()
+    }
+
+    方法 取途径坐标文本 <公开 静态 类型 = 文本型 注释 = "将途径点位置坐标转换为字符串输出" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划参数类>
+    {
+        @ @<当前对象>.getPassedPointStr()
+    }
+}
+
+类 高德驾车规划结果类 <公开 基础类 = 高德路径规格结果基础类 注释 = "定义了驾车路径规划的结果集" @文档 = "category = \"驾车规划.辅助类\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.DriveRouteResult">
+{
+    方法 取查询参数 <公开 静态 类型 = 高德驾车规划参数类 注释 = "返回该结果对应的查询参数,失败返回空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划结果类 编辑时信息 = "31E1B, 0, 0, 0">
+    {
+        @ @<当前对象>.getDriveQuery()
+    }
+
+    方法 取路径规划 <公开 静态 类型 = 高德驾车规划列表类 注释 = "返回驾车路径规划方案,失败返回空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划结果类>
+    {
+        @ @<当前对象>.getPaths()
+    }
+
+    方法 取打车费用 <公开 静态 类型 = 小数 注释 = "返回从起点到终点打车的费用,单位元." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德驾车规划结果类>
+    {
+        @ (double)@<当前对象>.getTaxiCost()
+    }
+}
+
+类 高德公交规划结果类 <公开 基础类 = 高德路径规格结果基础类 @文档 = "category = \"公交规划.辅助类\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.BusRouteResult">
+{
+    方法 取查询参数 <公开 静态 类型 = 高德公交规划参数类 注释 = "返回该结果对应的查询参数,失败返回空对象." 编辑时信息 = "31E1B, 0, 0, 0" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划结果类 编辑时信息 = "31E1B, 0, 0, 0">
+    {
+        @ @<当前对象>.getBusQuery()
+    }
+
+    方法 取路径规划 <公开 静态 类型 = 高德公交规划列表类 注释 = "返回公交路径规划方案,失败返回空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划结果类>
+    {
+        @ @<当前对象>.getPaths()
+    }
+
+    方法 取打车费用 <公开 静态 类型 = 小数 注释 = "返回规划的公交路线对应的打车费用,单位元." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划结果类>
+    {
+        @ (double)@<当前对象>.getTaxiCost()
+    }
+}
+
+# --
+
+类 高德测量信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"测量信息.辅助类\"" @模板实现类 = "高德测量信息类,高德测量信息枚举器类">
+
+类 高德测量信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"测量信息.辅助类\"" @模板实现类 = "高德测量信息类,高德测量信息集合类">
+
+类 高德测量信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"测量信息.辅助类\"" @模板实现类 = "高德测量信息类">
+
+类 高德测量信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"测量信息.辅助类\"" @模板实现类 = "高德测量信息类, 高德测量信息集合类, 高德测量信息列表枚举器类">
+
+类 高德测量信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"测量信息.辅助类\"" @模板实现类 = "高德测量信息类, 高德测量信息枚举器类">
+
+类 高德测量信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"测量信息.辅助类\"" @模板实现类 = "高德测量信息类, 高德测量信息列表类">
+
+# --
+
+类 高德测量信息类 <公开 注释 = "定义高德距离测量的结果信息" @文档 = "category = \"测量信息\"" @别名 = "com.amap.api.services.route.DistanceItem" @禁止创建对象 = 真>
+{
+    方法 取起点坐标序号 <公开 静态 类型 = 整数 注释 = "取出起点坐标序号,从1开始." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量信息类>
+    {
+        @ @<当前对象>.getOriginId()
+    }
+
+    方法 取终点坐标序号 <公开 静态 类型 = 整数 注释 = "取出终点坐标序号,从1开始." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量信息类>
+    {
+        @ @<当前对象>.getDestId()
+    }
+
+    方法 取路径距离 <公开 静态 类型 = 小数 注释 = "取路径距离,单位:米" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量信息类>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取预计时间 <公开 静态 类型 = 小数 注释 = "取预计行驶时间,单位:秒" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量信息类>
+    {
+        @ (double)@<当前对象>.getDuration()
+    }
+
+    方法 取错误信息 <公开 静态 类型 = 文本型 注释 = "当出错时,通过本方法获取出错信息." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量信息类>
+    {
+        @ @<当前对象>.getErrorInfo()
+    }
+
+    方法 取错误原因 <公开 静态 类型 = 高德测量错误原因 注释 = "当出错时,通过本方法获取出错原因." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量信息类>
+    {
+        @ (@dt<高德测量错误原因>)@<当前对象>.getErrorCode()
+    }
+}
+
+类 高德测量错误原因 <公开 注释 = "表示高德测量路径时的错误原因" @文档 = "category = \"测量信息.辅助类\"" @常量类 = 整数>
+{
+    常量 没有行车道 <公开 值 = 1 注释 = "指定地点之间没有可以行车的道路(ERROR_CODE_NO_DRIVE)">
+    常量 不在中国境内 <公开 值 = 3 注释 = "起点/终点不在中国境内(ERROR_CODE_NOT_IN_CHINA)">
+    常量 距离过远 <公开 值 = 2 注释 = "起点/终点 距离所有道路均距离过远,如在海洋/矿业.(ERROR_CODE_TOO_FAR)">
+}
+
+类 高德测量结果类 <公开 注释 = "存储有路径测量结果信息." @禁止创建对象 = 真 @别名 = "com.amap.api.services.route.DistanceResult"
+        @文档 = "category = \"测量信息\"">
+{
+    方法 取查询参数 <公开 静态 类型 = 高德测量参数类 注释 = "获取该次距离测量的查询参数数据." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量结果类>
+    {
+        @ @<当前对象>.getDistanceQuery()
+    }
+
+    方法 取结果 <公开 静态 类型 = 高德测量信息列表类 注释 = "获取该次距离测量结果信息列表" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量结果类>
+    {
+        @ @<当前对象>.getDistanceResults()
+    }
+}
+
+类 高德测量类 <公开 注释 = "用于距离测量,通过两点计算直线距离或者驾车导航距离,相比路径规划返回内容较少,适合频繁调用场景." 注释 = "必须调用\"初始化\"方法后才能正常使用."
+        @文档 = "category = \"测量信息\"" @java.导入 = "com.amap.api.services.route.DistanceSearch" @强制依赖 = "新高德地图">
+{
+
+    # @begin
+    #  public DistanceSearch search;
+    #  com.amap.api.services.route.DistanceSearch.OnDistanceSearchListener listener = new com.amap.api.services.route.DistanceSearch.OnDistanceSearchListener(){
+    #      @Override public void onDistanceSearched(final com.amap.api.services.route.DistanceResult result,final int rCode){
+    #            @m<RUN_UI_ACTION> (@<测量完毕>(result ,rCode))
+    #   } };
+    # @end
+
+    方法 初始化 <公开>
+    {
+        开始俘获异常 ()
+        {
+            @ search = new com.amap.api.services.route.DistanceSearch(@dt<应用程序>.sGetApp());
+            @ search.setDistanceSearchListener(listener);
+        }
+        俘获所有异常 ()
+        {
+            初始化失败 (取被俘获异常对象 ().取异常文本 ())
+        }
+    }
+
+    方法 测量 <公开 类型 = 高德测量结果类 注释 = "进行同步测量,返回测量结果." 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德测量参数类>
+    {
+        @ @m<R_RUN_E>(null,search.calculateRouteDistance(@<查询参数>))
+    }
+
+    方法 异步测量 <公开 类型 = 逻辑型 注释 = "进行异步测量,将触发\"测量完毕\"事件." 返回值注释 = "返回假表示当前对象是空对象,测量失败." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德测量参数类>
+    {
+        @ @m<BOOL_RUN_E>(search.calculateRouteDistanceAsyn(@<查询参数>))
+    }
+
+    方法 初始化失败 <公开 定义事件 类型 = 整数 注释 = "对象初始化失败将触发本事件">
+    参数 失败原因 <类型 = 文本型>
+
+    方法 测量完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步测量\",触发本事件返回测量结果">
+    参数 测量结果 <类型 = 高德测量结果类 注释 = "失败返回空对象">
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+}
+
+类 高德测量参数类 <公开 注释 = "为距离测量提供参数设置信息,其中包含起终点以及测量类型的设置." @别名 = "com.amap.api.services.route.DistanceSearch.DistanceQuery"
+        @文档 = "category = \"测量信息\"">
+{
+    方法 测量模式 <公开 静态 属性读 类型 = 驾车路径模式 注释 = "读取驾车距离测量模式,默认为\"驾车路径模式.避免拥堵\"" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量参数类>
+    {
+        @ (@dt<驾车路径模式>)@<当前对象>.getMode()
+    }
+
+    方法 测量模式 <公开 静态 属性写 注释 = "设置驾车距离测量模式,默认为\"驾车路径模式.避免拥堵\"">
+    参数 当前对象 <类型 = 高德测量参数类>
+    参数 模式 <类型 = 驾车路径模式>
+    {
+        @ @<当前对象>.setMode(@<模式>);
+    }
+
+    方法 测量方式 <公开 静态 属性读 类型 = 高德距离测量方式 注释 = "获取距离测量方式" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高德测量参数类>
+    {
+        @ return (@dt<高德距离测量方式>)@<当前对象>.getType();
+    }
+
+    方法 测量方式 <公开 静态 属性写 注释 = "设置距离测量方式" "">
+    参数 当前对象 <类型 = 高德测量参数类>
+    参数 欲设置的测量方式 <类型 = 高德距离测量方式>
+    {
+        @ @<当前对象>.setType(@<欲设置的测量方式>);
+    }
+
+    方法 途经坐标 <公开 静态 属性读 类型 = 高德经纬数组类 注释 = "获取距离测量起点的坐标列表" 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高德测量参数类>
+    {
+        @ return (@dt<高德经纬数组类>)@<当前对象>.getOrigins();
+    }
+
+    方法 途经坐标 <公开 静态 属性写 注释 = "设置距离测量起点数据集合,建议不超过100个坐标" "">
+    参数 当前对象 <类型 = 高德测量参数类>
+    参数 坐标数组 <类型 = 高德经纬数组类>
+    {
+        @ @<当前对象>.setOrigins(@<坐标数组>);
+    }
+
+    方法 终点坐标 <公开 静态 属性读 类型 = 高德经纬坐标类 注释 = "获取距离测量终点坐标" 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高德测量参数类>
+    {
+        @ return @<当前对象>.getDestination();
+    }
+
+    方法 终点坐标 <公开 静态 属性写 注释 = "设置距离测量终点" "">
+    参数 当前对象 <类型 = 高德测量参数类>
+    参数 坐标 <类型 = 高德经纬坐标类>
+    {
+        @ @<当前对象>.setDestination(@<坐标>);
+    }
+
+    方法 添加起点坐标 <公开 静态 注释 = "设置距离测量起点数据坐标点,建议不超过100个坐标." 注释 = "本方法可以批量添加." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量参数类>
+    参数 坐标点 <类型 = 高德经纬坐标类 @可扩展 = "">
+    {
+        @ @<当前对象>.addOrigins(@<坐标点>)
+    }
+
+    方法 数据范围 <公开 静态 属性读 类型 = 文本型 注释 = "获取本次查询所欲返回的数据范围." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德测量参数类>
+    {
+        @ @<当前对象>.getExtensions()
+    }
+
+    方法 数据范围 <公开 静态 属性写 注释 = "设置本次查询所欲返回的数据范围.">
+    参数 当前对象 <类型 = 高德测量参数类>
+    参数 范围 <类型 = 文本型 注释 = "\"base\"仅返回基础数据." 注释 = "\"all\"返回所有数据.">
+    {
+        @ @<当前对象>.setExtensions(@<范围>);
+    }
+}
+
+类 高德距离测量方式 <公开 @文档 = "category = \"测量信息.辅助类\"" @常量类 = 整数>
+{
+    常量 直线距离 <公开 值 = @com.amap.api.services.route.DistanceSearch.TYPE_DISTANCE 编辑时信息 = "0, 1FA586, 0, 0">
+    常量 驾车导航距离 <公开 值 = @com.amap.api.services.route.DistanceSearch.TYPE_DRIVING_DISTANCE 编辑时信息 = "0, 1FA586, 0, 0">
+    常量 步行导航距离 <公开 值 = @com.amap.api.services.route.DistanceSearch.TYPE_WALK_DISTANCE 编辑时信息 = "0, 1FA586, 0, 0">
+}
+
+# --
+
+类 高德沿途城市集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"沿途城市.辅助类\"" @模板实现类 = "高德沿途城市类,高德沿途城市枚举器类">
+
+类 高德沿途城市数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"沿途城市.辅助类\"" @模板实现类 = "高德沿途城市类,高德沿途城市集合类">
+
+类 高德沿途城市枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"沿途城市.辅助类\"" @模板实现类 = "高德沿途城市类">
+
+类 高德沿途城市列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"沿途城市.辅助类\"" @模板实现类 = "高德沿途城市类, 高德沿途城市集合类, 高德沿途城市列表枚举器类">
+
+类 高德沿途城市列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"沿途城市.辅助类\"" @模板实现类 = "高德沿途城市类, 高德沿途城市枚举器类">
+
+类 高德沿途城市数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"沿途城市.辅助类\"" @模板实现类 = "高德沿途城市类, 高德沿途城市列表类">
+
+# --
+
+类 高德沿途城市类 <公开 基础类 = 高德城市基础类 注释 = "此类定义路径规划返回的城市名称、编码和行政区的名称和编码" @文档 = "category = \"沿途城市\""
+        @别名 = "com.amap.api.services.route.RouteSearchCity">
+{
+    方法 沿途行政区 <公开 静态 属性读 类型 = 高德行政区信息数组类 注释 = "获取沿途的行政区" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高德沿途城市类>
+    {
+        @ return (@dt<高德行政区信息数组类>)@<当前对象>.getDistricts();
+    }
+
+    方法 沿途行政区 <公开 静态 属性写>
+    参数 当前对象 <类型 = 高德沿途城市类>
+    参数 欲设置的行政区 <类型 = 高德行政区信息数组类>
+    {
+        @ @<当前对象>.setDistricts(@<欲设置的行政区>);
+    }
+}
+
+类 高德城市基础类 <公开 注释 = "此类定义搜索返回城市的名称和编码" @文档 = "category = \"沿途城市.辅助类\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.SearchCity">
+{
+    方法 取行政编码 <公开 静态 类型 = 文本型 注释 = "得到城市的行政编码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德城市基础类>
+    {
+        @ @<当前对象>.getSearchCityAdCode()
+    }
+
+    方法 取城市编码 <公开 静态 类型 = 文本型 注释 = "得到城市的编码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德城市基础类>
+    {
+        @ @<当前对象>.getSearchCitycode()
+    }
+
+    方法 取城市名称 <公开 静态 类型 = 文本型 注释 = "得到城市的名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德城市基础类>
+    {
+        @ @<当前对象>.getSearchCityName()
+    }
+}
+
+类 高德行政区信息类 <公开 注释 = "此类定义搜索返回行政区的名称和编码" @文档 = "category = \"沿途城市.辅助类\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.District">
+{
+    方法 取编码 <公开 静态 类型 = 文本型 注释 = "获取行政区的编码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区信息类>
+    {
+        @ @<当前对象>.getDistrictAdcode()
+    }
+
+    方法 取名称 <公开 静态 类型 = 文本型 注释 = "得到行政区的名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德行政区信息类>
+    {
+        @ @<当前对象>.getDistrictName()
+    }
+}
+
+# --
+
+类 高德行政区信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德行政区信息类,高德行政区信息枚举器类">
+
+类 高德行政区信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德行政区信息类,高德行政区信息集合类">
+
+类 高德行政区信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德行政区信息类">
+
+类 高德行政区信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德行政区信息类, 高德行政区信息集合类, 高德行政区信息列表枚举器类">
+
+类 高德行政区信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德行政区信息类, 高德行政区信息枚举器类">
+
+类 高德行政区信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德行政区信息类, 高德行政区信息列表类">
+
+# --
+
+类 高德公交换乘段集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交换乘段信息类,高德公交换乘段枚举器类">
+
+类 高德公交换乘段数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交换乘段信息类,高德公交换乘段集合类">
+
+类 高德公交换乘段枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交换乘段信息类">
+
+类 高德公交换乘段列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交换乘段信息类, 高德公交换乘段集合类, 高德公交换乘段列表枚举器类">
+
+类 高德公交换乘段列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交换乘段信息类, 高德公交换乘段枚举器类">
+
+类 高德公交换乘段数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交换乘段信息类, 高德公交换乘段列表类">
+
+# --
+
+类 高德公交换乘步行信息类 <公开 基础类 = 高德步行规划 注释 = "定义了公交换乘路径规划的一个换乘段的步行信息" @别名 = "com.amap.api.services.route.RouteBusWalkItem"
+        @文档 = "category = \"公交规划\"" @禁止创建对象 = 真>
+{
+    方法 取起点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回此路段步行导航信息的起点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交换乘步行信息类>
+    {
+        @ @<当前对象>.getOrigin()
+    }
+
+    方法 取终点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回此路段步行导航信息的终点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交换乘步行信息类>
+    {
+        @ @<当前对象>.getDestination()
+    }
+}
+
+类 高德公交换乘段信息类 <公开 基础类 = 高德公交路线类 注释 = "定义了公交换乘路径规划的一个换乘段的公交信息" @文档 = "category = \"公交规划\""
+        @别名 = "com.amap.api.services.route.RouteBusLineItem" @禁止创建对象 = 真>
+{
+    方法 取到达站 <公开 静态 类型 = 高德公交站点类 注释 = "返回此公交换乘路段的到达站" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交换乘段信息类>
+    {
+        @ @<当前对象>.getArrivalBusStation()
+    }
+
+    方法 取出发站 <公开 静态 类型 = 高德公交站点类 注释 = "返回此公交换乘路段的出发站" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交换乘段信息类>
+    {
+        @ @<当前对象>.getDepartureBusStation()
+    }
+
+    方法 取预计时间 <公开 静态 类型 = 小数 注释 = "返回此公交换乘路段公交预计行驶时间,单位秒" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交换乘段信息类>
+    {
+        @ (double)@<当前对象>.getDuration()
+    }
+
+    方法 取途经站点数量 <公开 静态 类型 = 整数 注释 = "返回此公交换乘路段经过的站点数目（除出发站、到达站）" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交换乘段信息类>
+    {
+        @ @<当前对象>.getPassStationNum()
+    }
+
+    方法 取途经站点名称 <公开 静态 类型 = 高德公交站列表类 注释 = "返回此公交换乘路段经过的站点名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交换乘段信息类>
+    {
+        @ @<当前对象>.getPassStations()
+    }
+
+    方法 取换乘点坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回此公交换乘路段（出发站-到达站）的坐标点集合" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交换乘段信息类>
+    {
+        @ @<当前对象>.getPolyline()
+    }
+}
+
+类 公交路径计算模式 <公开 注释 = "提供公交路径计算模式" @文档 = "category = \"公交规划.辅助类\"" @常量类 = 整数>
+{
+    常量 最舒适 <公开 值 = @com.amap.api.services.route.RouteSearch.BUS_COMFORTABLE>
+    常量 最快捷模式 <公开 值 = @com.amap.api.services.route.RouteSearch.BUS_DEFAULT>
+    常量 最少换乘 <公开 值 = @com.amap.api.services.route.RouteSearch.BUS_LEASE_CHANGE>
+    常量 最少步行 <公开 值 = @com.amap.api.services.route.RouteSearch.BUS_LEASE_WALK>
+    常量 不乘地铁 <公开 值 = @com.amap.api.services.route.RouteSearch.BUS_NO_SUBWAY>
+    常量 最经济模式 <公开 值 = @com.amap.api.services.route.RouteSearch.BUS_SAVE_MONEY>
+}
+
+类 高德公交规划参数类 <公开 注释 = "此类定义了公交路径规划查询路径的起终点、计算路径的模式、城市和是否计算夜班车." @文档 = "category = \"公交规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.RouteSearch.BusRouteQuery">
+{
+    方法 创建 <公开 静态 类型 = 高德公交规划参数类 注释 = "创建当前对象" @嵌入式方法 = "">
+    参数 规划坐标 <类型 = 高德路径规划坐标类 注释 = "路径的起终点坐标">
+    参数 城市 <类型 = 文本型 注释 = "可提供:城市名称/城市区号/电话区号,不能为空">
+    参数 计算模式 <类型 = 公交路径计算模式 注释 = "默认为\"公交路径计算模式.最快捷模式\"." @默认值 = 公交路径计算模式.最快捷模式>
+    参数 是否有夜班车 <类型 = 逻辑型 注释 = "默认计算夜班车" @默认值 = 真>
+    {
+        @ new com.amap.api.services.route.RouteSearch.BusRouteQuery(@<规划坐标>,@<计算模式>,@<城市>,@<是否有夜班车> == true ? 1 : 0)
+    }
+
+    方法 取起点终点 <公开 静态 类型 = 高德路径规划坐标类 注释 = "返回查询路径的起终点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划参数类>
+    {
+        @ @<当前对象>.getFromAndTo()
+    }
+
+    方法 取路径计算模式 <公开 静态 类型 = 公交路径计算模式 注释 = "返回查询路径的起终点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划参数类>
+    {
+        @ (@dt<公交路径计算模式>)@<当前对象>.getMode()
+    }
+
+    方法 取查询城市 <公开 静态 类型 = 文本型 注释 = "返回查询的城市名称/城市区号/电话区号" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划参数类>
+    {
+        @ @<当前对象>.getCity()
+    }
+
+    方法 是否有夜班车 <公开 静态 类型 = 逻辑型 注释 = "返回是否计算夜班车" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划参数类>
+    {
+        @ @<当前对象>.getNightFlag() == 1
+    }
+
+    方法 目的城市 <公开 静态 属性读 类型 = 文本型 注释 = "返回目的地的城市（跨城公交路径规划）" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划参数类>
+    {
+        @ @<当前对象>.getCityd()
+    }
+
+    方法 目的城市 <公开 静态 属性写 注释 = "设置跨城公交规划的目的地城市,可以提供城市名称或城市编号.">
+    参数 当前对象 <类型 = 高德公交规划参数类>
+    参数 目的地城市 <类型 = 文本型>
+    {
+        @ @<当前对象>.setCityd(@<目的地城市>);
+    }
+
+    方法 数据范围 <公开 静态 属性读 类型 = 文本型 注释 = "获取本次查询所欲返回的数据范围." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德公交规划参数类>
+    {
+        @ @<当前对象>.getExtensions()
+    }
+
+    方法 数据范围 <公开 静态 属性写 注释 = "设置本次查询所欲返回的数据范围.">
+    参数 当前对象 <类型 = 高德公交规划参数类>
+    参数 范围 <类型 = 文本型 注释 = "\"base\"仅返回基础数据,默认为此选项." 注释 = "\"all\"返回所有数据.">
+    {
+        @ @<当前对象>.setExtensions(@<范围>);
+    }
+}
+
+# ---
+
+类 高德步行路段集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行路段,高德步行路段枚举器类">
+
+类 高德步行路段数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行路段,高德步行路段集合类">
+
+类 高德步行路段枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行路段">
+
+类 高德步行路段列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行路段, 高德步行路段集合类, 高德步行路段列表枚举器类">
+
+类 高德步行路段列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行路段, 高德步行路段枚举器类">
+
+类 高德步行路段数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行路段, 高德步行路段列表类">
+
+# ---
+
+类 高德步行路段 <公开 注释 = "定义了步行路径规划的一个路段" @文档 = "category = \"步行规划\"" @别名 = "com.amap.api.services.route.WalkStep" @禁止创建对象 = 真>
+{
+    方法 取导航主要操作 <公开 静态 类型 = 文本型 注释 = "返回步行路段的导航主要操作."
+            注释 = "例如:左转、右转、 向左前方行驶、向右前方行驶、向左后方行驶、向右后方行驶、 直行、靠左、靠右、 进入环岛、离开环岛、 减速行驶、插入直行." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行路段>
+    {
+        @ @<当前对象>.getAction()
+    }
+
+    方法 取导航辅助操作 <公开 静态 类型 = 文本型 注释 = "返回步行路段的导航辅助操作" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行路段>
+    {
+        @ @<当前对象>.getAssistantAction()
+    }
+
+    方法 取路段距离 <公开 静态 类型 = 小数 注释 = "返回步行路段的距离,单位米" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行路段>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取预计时间 <公开 静态 类型 = 小数 注释 = "返回步行路段的预计时间,单位秒." 注释 = "时间根据当时路况估算." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行路段>
+    {
+        @ (double)@<当前对象>.getDuration()
+    }
+
+    方法 取指示 <公开 静态 类型 = 文本型 注释 = "返回步行路段的行驶指示,例如:沿火器营路向南行驶112米左转" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行路段>
+    {
+        @ @<当前对象>.getInstruction()
+    }
+
+    方法 取方向 <公开 静态 类型 = 文本型 注释 = "返回步行路段的行驶方向." 注释 = "方向为中文名称,如东、西南等." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行路段>
+    {
+        @ @<当前对象>.getOrientation()
+    }
+
+    方法 取沿途坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回步行路段的坐标点集合" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行路段>
+    {
+        @ @<当前对象>.getPolyline()
+    }
+
+    方法 取道路名称 <公开 静态 类型 = 文本型 注释 = "返回步行路段的道路名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行路段>
+    {
+        @ @<当前对象>.getRoad()
+    }
+}
+
+类 高德步行规划参数类 <公开 注释 = "此类定义了步行路径的起终点和计算路径的模式" @禁止创建对象 = 真 @文档 = "category = \"步行规划.辅助类\""
+        @别名 = "com.amap.api.services.route.RouteSearch.WalkRouteQuery">
+{
+    方法 从坐标创建 <公开 静态 类型 = 高德步行规划参数类 @嵌入式方法 = "">
+    参数 坐标对象 <类型 = 高德路径规划坐标类>
+    {
+        @ new com.amap.api.services.route.RouteSearch.WalkRouteQuery(@<坐标对象>)
+    }
+
+    方法 从序列化创建 <公开 静态 类型 = 高德步行规划参数类 @嵌入式方法 = "">
+    参数 序列化对象 <类型 = 序列化包装类>
+    {
+        @ new com.amap.api.services.route.RouteSearch.WalkRouteQuery(@<序列化对象>)
+    }
+
+    方法 数据范围 <公开 静态 属性读 类型 = 文本型 注释 = "获取本次查询所欲返回的数据范围." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行规划参数类>
+    {
+        @ @<当前对象>.getExtensions()
+    }
+
+    方法 数据范围 <公开 静态 属性写 注释 = "设置本次查询所欲返回的数据范围.">
+    参数 当前对象 <类型 = 高德步行规划参数类>
+    参数 范围 <类型 = 文本型 注释 = "\"base\"仅返回基础数据,默认为此选项." 注释 = "\"all\"返回所有数据.">
+    {
+        @ @<当前对象>.setExtensions(@<范围>);
+    }
+
+    方法 取起点终点坐标 <公开 静态 类型 = 高德路径规划坐标类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行规划参数类>
+    {
+        @ @<当前对象>.getFromAndTo()
+    }
+}
+
+类 高德步行规划结果类 <公开 基础类 = 高德路径规格结果基础类 注释 = "定义了步行路径规划的结果集" @文档 = "category = \"步行规划.辅助类\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.WalkRouteResult">
+{
+    方法 取查询参数 <公开 静态 类型 = 高德步行规划参数类 注释 = "返回该结果对应的查询参数,失败返回空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行规划结果类 编辑时信息 = "31E1B, 0, 0, 0">
+    {
+        @ @<当前对象>.getDriveQuery()
+    }
+
+    方法 取路径规划 <公开 静态 类型 = 高德步行规划列表类 注释 = "返回驾车路径规划方案,失败返回空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行规划结果类>
+    {
+        @ @<当前对象>.getPaths()
+    }
+}
+
+# ---
+
+类 高德步行规划集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行规划,高德步行规划枚举器类">
+
+类 高德步行规划数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行规划,高德步行规划集合类">
+
+类 高德步行规划枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行规划">
+
+类 高德步行规划列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行规划, 高德步行规划集合类, 高德步行规划列表枚举器类">
+
+类 高德步行规划列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行规划, 高德步行规划枚举器类">
+
+类 高德步行规划数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德步行规划, 高德步行规划列表类">
+
+# ---
+
+类 高德步行规划 <公开 基础类 = 高德路径规划基础类 注释 = "定义了步行路径规划的一个方案" @文档 = "category = \"步行规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.WalkPath">
+{
+    方法 取路段 <公开 静态 类型 = 高德步行路段列表类 注释 = "返回步行方案的路段列表" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德步行规划>
+    {
+        @ @<当前对象>.getSteps()
+    }
+}
+
+类 高德交通信息类 <公开 注释 = "定义交通路况信息数据" @文档 = "category = \"交通信息\"" @别名 = "com.amap.api.services.route.TMC" @禁止创建对象 = 真>
+{
+    方法 取路况距离 <公开 静态 类型 = 整数 注释 = "返回路况距离" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德交通信息类>
+    {
+        @ @<当前对象>.getDistance()
+    }
+
+    方法 取路况沿途坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "获取本段路况的坐标点集合" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德交通信息类>
+    {
+        @ @<当前对象>.getPolyline()
+    }
+
+    方法 取路况情况 <公开 静态 类型 = 文本型 注释 = "返回路况情况" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德交通信息类>
+    {
+        @ @<当前对象>.getStatus()
+    }
+}
+
+# ---
+
+类 高德交通信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德交通信息类,高德交通信息枚举器类">
+
+类 高德交通信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德交通信息类,高德交通信息集合类">
+
+类 高德交通信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德交通信息类">
+
+类 高德交通信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德交通信息类, 高德交通信息集合类, 高德交通信息列表枚举器类">
+
+类 高德交通信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德交通信息类, 高德交通信息枚举器类">
+
+类 高德交通信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"交通信息.辅助类\"" @模板实现类 = "高德交通信息类, 高德交通信息列表类">
+
+# ---
+
+类 高德公交规划集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交规划,高德公交规划枚举器类">
+
+类 高德公交规划数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交规划,高德公交规划集合类">
+
+类 高德公交规划枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交规划">
+
+类 高德公交规划列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交规划, 高德公交规划集合类, 高德公交规划列表枚举器类">
+
+类 高德公交规划列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交规划, 高德公交规划枚举器类">
+
+类 高德公交规划数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交规划, 高德公交规划列表类">
+
+# ---
+
+类 高德公交行驶路段集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交行驶路段,高德公交行驶路段枚举器类">
+
+类 高德公交行驶路段数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交行驶路段,高德公交行驶路段集合类">
+
+类 高德公交行驶路段枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交行驶路段">
+
+类 高德公交行驶路段列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交行驶路段, 高德公交行驶路段集合类, 高德公交行驶路段列表枚举器类">
+
+类 高德公交行驶路段列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交行驶路段, 高德公交行驶路段枚举器类">
+
+类 高德公交行驶路段数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德公交行驶路段, 高德公交行驶路段列表类">
+
+# ---
+
+类 高德骑行规划 <公开 基础类 = 高德路径规划基础类 注释 = "定义了骑行路径规划的一个方案" @文档 = "category = \"骑行规划\"" @别名 = "com.amap.api.services.route.RidePath"
+        @禁止创建对象 = 真>
+{
+    方法 取路段 <公开 静态 类型 = 高德骑行路段列表类 注释 = "返回骑行方案的路段列表" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行规划>
+    {
+        @ @<当前对象>.getSteps()
+    }
+}
+
+# ---
+
+类 高德骑行规划集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行规划,高德骑行规划枚举器类">
+
+类 高德骑行规划数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行规划,高德骑行规划集合类">
+
+类 高德骑行规划枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行规划">
+
+类 高德骑行规划列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行规划, 高德骑行规划集合类, 高德骑行规划列表枚举器类">
+
+类 高德骑行规划列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行规划, 高德骑行规划枚举器类">
+
+类 高德骑行规划数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行规划, 高德骑行规划列表类">
+
+# ---
+
+类 高德骑行路段集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行路段,高德骑行路段枚举器类">
+
+类 高德骑行路段数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行路段,高德骑行路段集合类">
+
+类 高德骑行路段枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行路段">
+
+类 高德骑行路段列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行路段, 高德骑行路段集合类, 高德骑行路段列表枚举器类">
+
+类 高德骑行路段列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行路段, 高德骑行路段枚举器类">
+
+类 高德骑行路段数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"骑行规划.辅助类\"" @模板实现类 = "高德骑行路段, 高德骑行路段列表类">
+
+# ---
+
+类 高德骑行路段 <公开 注释 = "定义了骑行路径规划的一个路段" @文档 = "category = \"骑行规划\"" @别名 = "com.amap.api.services.route.RideStep" @禁止创建对象 = 真>
+{
+    方法 取导航主要操作 <公开 静态 类型 = 文本型 注释 = "返回骑行路段的导航主要操作."
+            注释 = "例如:左转、右转、 向左前方行驶、向右前方行驶、向左后方行驶、向右后方行驶、 直行、靠左、靠右、 进入环岛、离开环岛、 减速行驶、插入直行." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行路段>
+    {
+        @ @<当前对象>.getAction()
+    }
+
+    方法 取导航辅助操作 <公开 静态 类型 = 文本型 注释 = "返回骑行路段的导航辅助操作" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行路段>
+    {
+        @ @<当前对象>.getAssistantAction()
+    }
+
+    方法 取指示 <公开 静态 类型 = 文本型 注释 = "返回骑行路段的行驶指示,例如:沿火器营路向南行驶112米左转." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行路段>
+    {
+        @ @<当前对象>.getInstruction()
+    }
+
+    方法 取方向 <公开 静态 类型 = 文本型 注释 = "返回骑行路段的行驶方向." 注释 = "方向为中文名称,如东、西南等." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行路段>
+    {
+        @ @<当前对象>.getOrientation()
+    }
+
+    方法 取道路名称 <公开 静态 类型 = 文本型 注释 = "返回骑行路段的道路名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行路段>
+    {
+        @ @<当前对象>.getRoad()
+    }
+
+    方法 取路段距离 <公开 静态 类型 = 小数 注释 = "返回骑行路段的距离,单位米" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行路段>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取预计时间 <公开 静态 类型 = 小数 注释 = "返回骑行路段的预计时间,单位秒." 注释 = "时间根据当时路况估算." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行路段>
+    {
+        @ (double)@<当前对象>.getDuration()
+    }
+
+    方法 取沿途坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回骑行路段的坐标点集合" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行路段>
+    {
+        @ @<当前对象>.getPolyline()
+    }
+}
+
+类 高德骑行规划参数类 <公开 注释 = "此类定义了骑行路径的起终点和计算路径的模式" @文档 = "category = \"骑行规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.RouteSearch.RideRouteQuery">
+{
+    方法 创建 <公开 静态 类型 = 高德骑行规划参数类 注释 = "从路径规划的坐标对象创建当前对象." @嵌入式方法 = "">
+    参数 坐标对象 <类型 = 高德路径规划坐标类>
+    {
+        @ new com.amap.api.services.route.RouteSearch.RideRouteQuery(@<坐标对象>)
+    }
+
+    方法 数据范围 <公开 静态 属性读 类型 = 文本型 注释 = "获取本次查询所欲返回的数据范围." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行规划参数类>
+    {
+        @ @<当前对象>.getExtensions()
+    }
+
+    方法 数据范围 <公开 静态 属性写 注释 = "设置本次查询所欲返回的数据范围.">
+    参数 当前对象 <类型 = 高德骑行规划参数类>
+    参数 范围 <类型 = 文本型 注释 = "\"base\"仅返回基础数据,默认为此选项." 注释 = "\"all\"返回所有数据.">
+    {
+        @ @<当前对象>.setExtensions(@<范围>);
+    }
+
+    方法 取起点终点 <公开 静态 类型 = 高德路径规划坐标类 注释 = "返回查询路径的起终点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行规划参数类>
+    {
+        @ @<当前对象>.getFromAndTo()
+    }
+}
+
+类 高德骑行规划结果类 <公开 基础类 = 高德路径规格结果基础类 注释 = "定义了骑行路径规划的结果集" @文档 = "category = \"骑行规划\"" @禁止创建对象 = 真
+        @别名 = "com.amap.api.services.route.RideRouteResult">
+{
+    方法 取查询参数 <公开 静态 类型 = 高德骑行规划参数类 注释 = "返回该结果对应的查询参数,失败返回空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行规划结果类 编辑时信息 = "31E1B, 0, 0, 0">
+    {
+        @ @<当前对象>.getDriveQuery()
+    }
+
+    方法 取路径规划 <公开 静态 类型 = 高德骑行规划列表类 注释 = "返回骑行路径规划方案,失败返回空对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德骑行规划结果类>
+    {
+        @ @<当前对象>.getPaths()
+    }
+}
+
+类 高德路径规划坐标类 <公开 注释 = "构造路径规划的起点和终点坐标" @文档 = "category = \"路径规划\"" @别名 = "com.amap.api.services.route.RouteSearch.FromAndTo"
+        @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 高德路径规划坐标类 @嵌入式方法 = "">
+    参数 起点坐标 <类型 = 高德经纬坐标类>
+    参数 终点坐标 <类型 = 高德经纬坐标类>
+    {
+        @ new com.amap.api.services.route.RouteSearch.FromAndTo(@<起点坐标>,@<终点坐标>)
+    }
+
+    方法 终点兴趣点ID <公开 静态 属性读 类型 = 文本型 注释 = "返回路径规划目的地兴趣点(POI)的ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    {
+        @ @<当前对象>.getDestinationPoiID()
+    }
+
+    方法 终点兴趣点ID <公开 静态 属性写 注释 = "设置路径规划目的地POI的ID,仅驾车、货车支持." 注释 = "设置此值以后,会影响路径规划的结果,举例来说,当终点的经纬度在高架桥上面,"
+            注释 = "若设置了此值我们会以此POI的经纬度作为更高优的处理.">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    参数 兴趣点ID <类型 = 文本型>
+    {
+        @ @<当前对象>.setDestinationPoiID(@<兴趣点ID>);
+    }
+
+    方法 起点兴趣点ID <公开 静态 属性读 类型 = 文本型 注释 = "返回路径规划起点兴趣点（POI）的ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    {
+        @ @<当前对象>.getStartPoiID()
+    }
+
+    方法 起点兴趣点ID <公开 静态 属性写 注释 = "设置路径规划起点POI的ID,仅驾车、货车支持." 注释 = "设置此值以后,会影响路径规划的结果,举例来说,当起点的经纬度在高架桥上面,"
+            注释 = "若设置了此值我们会以此POI的经纬度作为更高优的处理.">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    参数 兴趣点ID <类型 = 文本型>
+    {
+        @ @<当前对象>.setStartPoiID(@<兴趣点ID>);
+    }
+
+    方法 车牌号 <公开 静态 属性读 类型 = 文本型 注释 = "获取车牌号" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    {
+        @ @<当前对象>.getPlateNumber()
+    }
+
+    方法 车牌号 <公开 静态 属性写 注释 = "填入除省份及标点之外的字母和数字（需大写）,用于判断限行相关.">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    参数 车牌号码 <类型 = 文本型>
+    {
+        @ @<当前对象>.setPlateNumber(@<车牌号码>.toUpperCase ());
+    }
+
+    方法 车牌省份 <公开 静态 属性读 类型 = 文本型 注释 = "获取车牌省份" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    {
+        @ @<当前对象>.getPlateProvince()
+    }
+
+    方法 车牌省份 <公开 静态 属性写 注释 = "用汉字填入车牌省份缩写,用于判断是否限行.">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    参数 车牌省份 <类型 = 文本型 注释 = "如:冀">
+    {
+        @ @<当前对象>.setPlateProvince(@<车牌省份>);
+    }
+
+    方法 取终点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回路径规划的终点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    {
+        @ @<当前对象>.getTo()
+    }
+
+    方法 取起点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回路径规划的起点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    {
+        @ @<当前对象>.getFrom()
+    }
+}
+
+# ---
+
+类 高德货车路段集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车路段,高德货车路段枚举器类">
+
+类 高德货车路段数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车路段,高德货车路段集合类">
+
+类 高德货车路段枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车路段">
+
+类 高德货车路段列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车路段, 高德货车路段集合类, 高德货车路段列表枚举器类">
+
+类 高德货车路段列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车路段, 高德货车路段枚举器类">
+
+类 高德货车路段数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车路段, 高德货车路段列表类">
+
+# ---
+
+类 高德货车规划集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车规划,高德货车规划枚举器类">
+
+类 高德货车规划数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车规划,高德货车规划集合类">
+
+类 高德货车规划枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车规划">
+
+类 高德货车规划列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车规划, 高德货车规划集合类, 高德货车规划列表枚举器类">
+
+类 高德货车规划列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车规划, 高德货车规划枚举器类">
+
+类 高德货车规划数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"公交规划.辅助类\"" @模板实现类 = "高德货车规划, 高德货车规划列表类">
+
+# ---
+
+类 高德货车路段 <公开 注释 = "定义了货车路径规划的一个路段" @文档 = "category = \"货车规划\"" @别名 = "com.amap.api.services.route.TruckStep" @禁止创建对象 = 真>
+{
+    方法 取导航主要操作 <公开 静态 类型 = 文本型 注释 = "返回货车规划路段的导航主要操作."
+            注释 = "例如:左转、右转、 向左前方行驶、向右前方行驶、向左后方行驶、向右后方行驶、 直行、靠左、靠右、 进入环岛、离开环岛、 减速行驶、插入直行." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ @<当前对象>.getAction()
+    }
+
+    方法 取导航辅助操作 <公开 静态 类型 = 文本型 注释 = "返回货车规划路段的导航辅助操作" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ @<当前对象>.getAssistantAction()
+    }
+
+    方法 取路段距离 <公开 静态 类型 = 小数 注释 = "返回货车规划路段的距离,单位米" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取预计时间 <公开 静态 类型 = 小数 注释 = "返回货车规划路段的预计时间,单位秒." 注释 = "时间根据当时路况估算." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ (double)@<当前对象>.getDuration()
+    }
+
+    方法 取指示 <公开 静态 类型 = 文本型 注释 = "返回货车规划路段的行驶指示,例如:沿火器营路向南行驶112米左转." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ @<当前对象>.getInstruction()
+    }
+
+    方法 取方向 <公开 静态 类型 = 文本型 注释 = "返回货车规划路段的行驶方向." 注释 = "方向为中文名称,如东、西南等." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ @<当前对象>.getOrientation()
+    }
+
+    方法 取沿途坐标 <公开 静态 类型 = 高德经纬列表类 注释 = "返回货车规划路段的坐标点集合" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ @<当前对象>.getPolyline()
+    }
+
+    方法 取道路名称 <公开 静态 类型 = 文本型 注释 = "返回货车规划路段的道路名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ @<当前对象>.getRoad()
+    }
+
+    方法 取沿途城市 <公开 静态 类型 = 高德沿途城市列表类 注释 = "获取沿途城市列表" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ @<当前对象>.getRouteSearchCityList()
+    }
+
+    方法 取交通信息 <公开 静态 类型 = 高德交通信息列表类 注释 = "获取沿途交通拥堵信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ @<当前对象>.getTMCs()
+    }
+
+    方法 取收费路距离 <公开 静态 类型 = 小数 注释 = "获取收费路段距离,单位:米." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ (double)@<当前对象>.getTollDistance()
+    }
+
+    方法 取收费路名称 <公开 静态 类型 = 文本型 注释 = "获取主要收费道路" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ @<当前对象>.getTollRoad()
+    }
+
+    方法 取收费路价格 <公开 静态 类型 = 小数 注释 = "获取此段收费,单位:元." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车路段>
+    {
+        @ (double)@<当前对象>.getTolls()
+    }
+}
+
+类 货车限行结果 <公开 注释 = "获取高德货车限行结果" @文档 = "category = \"货车规划.辅助类\"" @常量类 = 整数>
+{
+    常量 未知 <公开 值 = 0 注释 = "未输入完整/正确车牌号信息时候显示">
+    常量 已规避限行 <公开 值 = 1>
+    常量 起点限行 <公开 值 = 2>
+    常量 途径点在限行区域内 <公开 值 = 3 注释 = "设置途径点才出现此报错">
+    常量 途径限行区域 <公开 值 = 4>
+    常量 终点限行 <公开 值 = 5>
+}
+
+类 高德货车规划 <公开 注释 = "定义了货车路径规划的一个方案" @文档 = "category = \"货车规划\"" @禁止创建对象 = 真 @别名 = "com.amap.api.services.route.TruckPath">
+{
+    方法 取行驶距离 <公开 静态 类型 = 小数 注释 = "此方案的行驶距离,单位:米." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划>
+    {
+        @ (double)@<当前对象>.getDistance()
+    }
+
+    方法 取预计时间 <公开 静态 类型 = 长整数 注释 = "此方案的行驶耗时,单位:秒." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划>
+    {
+        @ @<当前对象>.getDuration()
+    }
+
+    方法 取限行结果 <公开 静态 类型 = 货车限行结果 注释 = "获取限行结果" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划>
+    {
+        @ (@dt<货车限行结果>)@<当前对象>.getRestriction()
+    }
+
+    方法 取行驶路段 <公开 静态 类型 = 高德货车路段列表类 注释 = "返回具体的方案行驶路段细节" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划>
+    {
+        @ @<当前对象>.getSteps()
+    }
+
+    方法 取规划模式 <公开 静态 类型 = 文本型 注释 = "返回此方案的路径规划模式" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划>
+    {
+        @ @<当前对象>.getStrategy()
+    }
+
+    方法 取收费距离长度 <公开 静态 类型 = 小数 注释 = "返回此导航方案道路收费距离长度,单位:米." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划>
+    {
+        @ (double)@<当前对象>.getTollDistance()
+    }
+
+    方法 取收费金额 <公开 静态 类型 = 小数 注释 = "返回此导航方案道路收费金额,单位:元." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划>
+    {
+        @ (double)@<当前对象>.getTolls()
+    }
+
+    方法 取红绿灯个数 <公开 静态 类型 = 整数 注释 = "返回此方案红绿灯总数,单位:个." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划>
+    {
+        @ @<当前对象>.getTotalTrafficlights()
+    }
+}
+
+类 高德货车规划结果类 <公开 注释 = "定义了货车路径规划的结果集" @文档 = "category = \"货车规划\"" @别名 = "com.amap.api.services.route.TruckRouteRestult"
+        @禁止创建对象 = 真>
+{
+    方法 取路径规划 <公开 静态 类型 = 高德货车规划列表类 注释 = "返回包含具体货车路线的方案" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划结果类>
+    {
+        @ @<当前对象>.getPaths()
+    }
+
+    方法 取起点坐标 <公开 静态 类型 = 高德经纬坐标类 注释 = "返回路线起点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划结果类>
+    {
+        @ @<当前对象>.getStartPos()
+    }
+
+    方法 取终点坐标 <公开 静态 注释 = "返回路线终点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划结果类>
+    {
+        @ @<当前对象>.getTargetPos()
+    }
+
+    方法 取查询参数 <公开 静态 类型 = 高德货车规划参数类 注释 = "返回包含具体货车路线的方案" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划结果类>
+    {
+        @ @<当前对象>.getTruckQuery()
+    }
+}
+
+类 货车规划模式 <公开 @文档 = "category = \"货车规划.辅助类\"" @常量类 = 整数>
+{
+    常量 避免拥堵 <公开 值 = @com.amap.api.services.route.RouteSearch.TRUCK_AVOID_CONGESTION 注释 = "结果考虑路况,尽量躲避拥堵而规划路径,与高德地图的“躲避拥堵”策略一致"
+            编辑时信息 = "0, 1A967C, 0, 0">
+    常量 避免拥堵和收费 <公开 值 = @com.amap.api.services.route.RouteSearch.TRUCK_AVOID_CONGESTION__SAVE_MONEY
+            注释 = "结果会尽量的躲避拥堵,并且规划收费较低甚至免费的路径结果,与高德地图的“躲避拥堵&避免收费”策略一致" 编辑时信息 = "0, 1A967C, 0, 0">
+    常量 避免拥堵和收费_不走高速 <公开 值 = @com.amap.api.services.route.RouteSearch.TRUCK_AVOID_CONGESTION__SAVE_MONEY_NO_HIGHWAY
+            注释 = "结果尽量躲避拥堵,规划收费较低甚至免费的路径结果,并且尽量不走高速路,与高德地图的“避免拥堵&避免收费&不走高速”策略一致" 编辑时信息 = "0, 1A967C, 0, 0">
+    常量 避免拥堵_高速优先 <公开 值 = @com.amap.api.services.route.RouteSearch.TRUCK_AVOID_CONGESTION_CHOICE_HIGHWAY
+            注释 = "结果会优先考虑高速路,并且会考虑路况躲避拥堵,与高德地图的“躲避拥堵&高速优先”策略一致" 编辑时信息 = "0, 1A967C, 0, 0">
+    常量 避免拥堵_不走高速 <公开 值 = @com.amap.api.services.route.RouteSearch.TRUCK_AVOID_CONGESTION_NO_HIGHWAY
+            注释 = "结果考虑路况,尽量躲避拥堵而规划路径,并且不走高速,与高德地图的“躲避拥堵&不走高速”策略一致" 编辑时信息 = "0, 1A967C, 0, 0">
+}
+
+类 货车类型 <公开 @文档 = "category = \"货车规划.辅助类\"" @常量类 = 整数>
+{
+    常量 重型车 <公开 值 = @com.amap.api.services.route.RouteSearch.TRUCK_SIZE_HEAVY 编辑时信息 = "0, 2C875B, 0, 0">
+    常量 轻型车 <公开 值 = @com.amap.api.services.route.RouteSearch.TRUCK_SIZE_LIGHT 编辑时信息 = "0, 2C875B, 0, 0">
+    常量 中型车 <公开 值 = @com.amap.api.services.route.RouteSearch.TRUCK_SIZE_MEDIUM 编辑时信息 = "0, 2C875B, 0, 0">
+    常量 微型车 <公开 值 = @com.amap.api.services.route.RouteSearch.TRUCK_SIZE_MINI 编辑时信息 = "0, 2C875B, 0, 0">
+}
+
+类 高德货车规划参数类 <公开 注释 = "此类定义了货车路径的起终点和计算路径的模式" @文档 = "category = \"货车规划\""
+        @别名 = "com.amap.api.services.route.RouteSearch.TruckRouteQuery" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 高德货车规划参数类 @嵌入式方法 = "">
+    参数 起点终点 <类型 = 高德路径规划坐标类 注释 = "路径的起点终点坐标">
+    参数 途经坐标 <类型 = 高德经纬数组类 注释 = "最多支持6个途经点">
+    参数 路径规划模式 <类型 = 货车规划模式 注释 = "默认为躲避拥堵" @默认值 = 货车规划模式.避免拥堵>
+    参数 欲设置的货车类型 <类型 = 货车类型 注释 = "默认为轻型车." 注释 = "根据新的汽车分类国家标准(GB9417-89)就可方便地区分车型." 注释 = "载货汽车依公路运行时厂定最大总质量（GA）划分为:"
+            注释 = "    货车类型.微型车（GA≤1．8吨）" 注释 = "    货车类型.轻型车（1．8吨＜GA≤6吨）" 注释 = "    货车类型.中型车（6．0吨＜GA≤14吨）" 注释 = "    货车类型.重型车（GA＞14吨）"
+            @默认值 = 货车类型.轻型车>
+    {
+        @ new com.amap.api.services.route.RouteSearch.TruckRouteQuery(@<起点终点>,@<路径规划模式>,@<途经坐标>,@<欲设置的货车类型>)
+    }
+
+    方法 取途径坐标文本 <公开 静态 类型 = 文本型 注释 = "将途径点位置坐标转换为字符串输出" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德路径规划坐标类>
+    {
+        @ @<当前对象>.getPassedPointStr()
+    }
+
+    方法 规划模式 <公开 静态 属性写 注释 = "设置路径规划模式,设置后将覆盖创建时提供的模式.">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    参数 欲设置的类型 <类型 = 货车规划模式>
+    {
+        @ @<当前对象>.setMode(@<欲设置的类型>);
+    }
+
+    方法 规划模式 <公开 静态 属性读 类型 = 货车规划模式 注释 = "返回计算路径的模式" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    {
+        @ (@dt<货车规划模式>)@<当前对象>.getMode()
+    }
+
+    方法 货车类型 <公开 静态 属性写 注释 = "设置货车类型,设置后将覆盖创建时提供的货车类型." 注释 = "根据新的汽车分类国家标准(GB9417-89)就可方便地区分车型."
+            注释 = "载货汽车依公路运行时厂定最大总质量（GA）划分为:" 注释 = "    货车类型.微型车（GA≤1．8吨）" 注释 = "    货车类型.轻型车（1．8吨＜GA≤6吨）"
+            注释 = "    货车类型.中型车（6．0吨＜GA≤14吨）" 注释 = "    货车类型.重型车（GA＞14吨）">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    参数 欲设置的类型 <类型 = 货车类型>
+    {
+        @ @<当前对象>.setTruckSize(@<欲设置的类型>);
+    }
+
+    方法 货车类型 <公开 静态 属性读 类型 = 货车类型 注释 = "返回设置的货车类型" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    {
+        @ (@dt<货车类型>)@<当前对象>.getTruckSize()
+    }
+
+    方法 货车高度 <公开 静态 属性写 注释 = "设置货车高度,单位米." 注释 = "取值[0–25.5]米,默认1.6米,会严格按照填写数字进行限行规避,请按照车辆真实信息合理填写.">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    参数 高度 <类型 = 小数>
+    {
+        @ @<当前对象>.setTruckHeight((float)@<高度>);
+    }
+
+    方法 货车高度 <公开 静态 属性读 类型 = 小数 注释 = "返回设置的货车高度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    {
+        @ (double)@<当前对象>.getTruckHeight()
+    }
+
+    方法 货车宽度 <公开 静态 属性写 注释 = "设置货车宽度,单位米." 注释 = "取值[0–25.5]米,默认2.5 米,会严格按照填写数字进行限行规避,请按照车辆真实信息合理填写.">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    参数 宽度 <类型 = 小数>
+    {
+        @ @<当前对象>.setTruckWidth((float)@<宽度>);
+    }
+
+    方法 货车宽度 <公开 静态 属性读 类型 = 小数 注释 = "返回货车宽度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    {
+        @ (double)@<当前对象>.getTruckWidth()
+    }
+
+    方法 货车总重 <公开 静态 属性写 注释 = "取值[0 – 6553.5]吨,默认 0.9 吨,会严格按照填写数字进行限行规避,请按照车辆真实信息合理填写.">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    参数 总重 <类型 = 小数>
+    {
+        @ @<当前对象>.setTruckLoad((float)@<总重>);
+    }
+
+    方法 货车总重 <公开 静态 属性读 类型 = 小数 注释 = "获取设置的货车总重" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    {
+        @ (double)@<当前对象>.getTruckLoad()
+    }
+
+    方法 货车核定载重 <公开 静态 属性写 注释 = "取值[0 – 6553.5]吨,默认 10 吨,会严格按照填写数字进行限行规避,请按照车辆真实信息合理填写.">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    参数 宽度 <类型 = 小数>
+    {
+        @ @<当前对象>.setTruckWeight((float)@<宽度>);
+    }
+
+    方法 货车核定载重 <公开 静态 属性读 类型 = 小数 注释 = "获取设置的货车核定载重" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    {
+        @ (double)@<当前对象>.getTruckWeight()
+    }
+
+    方法 货车轴数 <公开 静态 属性写 注释 = "取值[0 –255]个,默认 2个轴,会严格按照填写数字进行限行规避,请按照车辆真实信息合理填写.">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    参数 轴数 <类型 = 小数>
+    {
+        @ @<当前对象>.setTruckAxis((float)@<轴数>);
+    }
+
+    方法 货车轴数 <公开 静态 属性读 类型 = 小数 注释 = "获取设置的货车轴数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    {
+        @ (double)@<当前对象>.getTruckAxis()
+    }
+
+    方法 数据范围 <公开 静态 属性读 类型 = 文本型 注释 = "获取本次查询所欲返回的数据范围." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    {
+        @ @<当前对象>.getExtensions()
+    }
+
+    方法 数据范围 <公开 静态 属性写 注释 = "设置本次查询所欲返回的数据范围.">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    参数 范围 <类型 = 文本型 注释 = "\"base\"仅返回基础数据,默认为此选项." 注释 = "\"all\"返回所有数据.">
+    {
+        @ @<当前对象>.setExtensions(@<范围>);
+    }
+
+    方法 取起点终点 <公开 静态 类型 = 高德路径规划坐标类 注释 = "获取路径的起点终点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德货车规划参数类>
+    {
+        @ @<当前对象>.getFromAndTo()
+    }
+}
+
+类 高德路径规划查询类 <公开 注释 = "该类路径规划搜索的入口,定义此类开始路径规划搜索" 注释 = "必须调用\"初始化\"方法后才能使用." @文档 = "category = \"路径规划\""
+        @java.导入 = "com.amap.api.services.route.RouteSearch" @强制依赖 = "新高德地图">
+{
+
+    # @begin
+    #  public RouteSearch search;
+    #  RouteSearch.OnRoutePlanSearchListener listener2 = new RouteSearch.OnRoutePlanSearchListener(){
+    #      @Override public void  onDriveRoutePlanSearched(final com.amap.api.services.route.DriveRoutePlanResult result,final  int resultID){
+    #            @m<RUN_UI_ACTION> (@<未来规划完毕>(result, resultID)) 
+    #      }   };
+    #  RouteSearch.OnTruckRouteSearchListener listener3 = new RouteSearch.OnTruckRouteSearchListener(){
+    #      @Override public void  onTruckRouteSearched(final com.amap.api.services.route.TruckRouteRestult result,final  int resultID){
+    #            @m<RUN_UI_ACTION> (@<货车规划完毕>(result, resultID)) 
+    #      }   };
+    #  RouteSearch.OnRouteSearchListener listener = new RouteSearch.OnRouteSearchListener(){
+    #      @Override public void   onBusRouteSearched(final com.amap.api.services.route.BusRouteResult result,final  int resultID){
+    #            @m<RUN_UI_ACTION> (@<公交规划完毕>(result, resultID))
+    #      }  
+    #      @Override public void  onDriveRouteSearched(final com.amap.api.services.route.DriveRouteResult result,final  int resultID){
+    #            @m<RUN_UI_ACTION> (@<驾车规划完毕>(result, resultID))
+    #      }  
+    #      @Override public void  onRideRouteSearched(final com.amap.api.services.route.RideRouteResult result,final  int resultID){
+    #            @m<RUN_UI_ACTION> (@<骑行规划完毕>(result, resultID))
+    #      }  
+    #      @Override public void   onWalkRouteSearched(final com.amap.api.services.route.WalkRouteResult result,final  int resultID){
+    #           @m<RUN_UI_ACTION> ( @<步行规划完毕>(result, resultID))
+    #      }   };
+    # @end
+
+    方法 初始化 <公开>
+    {
+        开始俘获异常 ()
+        {
+            @ search = new com.amap.api.services.route.RouteSearch(@dt<应用程序>.sGetApp());
+        }
+        俘获所有异常 ()
+        {
+            初始化失败 (取被俘获异常对象 ().取异常文本 ())
+        }
+    }
+
+    方法 查询未来规划 <公开 类型 = 高德未来行程规划结果类 注释 = "根据指定的参数来查询驾车路径,同步返回查询结果." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德未来行程规划参数类>
+    {
+        @ @m<R_RUN_E>(null,search.calculateDrivePlan(@<查询参数>))
+    }
+
+    方法 异步查询未来规划 <公开 类型 = 逻辑型 注释 = "根据指定的参数来异步查询未来驾车路径,查询完毕将触发\"未来规划完毕\"事件." 返回值注释 = "返回假表示当前对象为空对象,查询失败." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德未来行程规划参数类>
+    {
+        @ if(search != null){ 
+        @     search.setOnRoutePlanSearchListener(listener2);
+        @     search.calculateDrivePlanAsyn(@<查询参数>);  
+        @    return true;
+        @ }
+        @ return false;
+    }
+
+    方法 查询货车规划 <公开 类型 = 高德货车规划结果类 注释 = "根据指定的参数来查询驾车路径,同步返回查询结果." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德货车规划参数类>
+    {
+        @ @m<R_RUN_E>(null,search.calculateTruckRoute(@<查询参数>))
+    }
+
+    方法 异步查询货车规划 <公开 类型 = 逻辑型 注释 = "根据指定的参数来异步查询未来驾车路径,查询完毕将触发\"未来规划完毕\"事件." 返回值注释 = "返回假表示当前对象为空对象,查询失败."
+            编辑时信息 = "20FFD, 0, 0, 0" @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德货车规划参数类 编辑时信息 = "20FFD, 0, 0, 0">
+    {
+        @ if(search != null){ 
+        @     search.setOnTruckRouteSearchListener(listener3);
+        @     search.calculateTruckRouteAsyn(@<查询参数>);
+        @    return true;
+        @ }
+        @ return false;
+    }
+
+    方法 查询驾车规划 <公开 类型 = 高德驾车规划结果类 注释 = "根据指定的参数来查询驾车路径,同步返回查询结果." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德驾车规划参数类>
+    {
+        @ @m<R_RUN_E>(null,search.calculateDriveRoute(@<查询参数>))
+    }
+
+    方法 异步查询驾车规划 <公开 类型 = 逻辑型 注释 = "根据指定的参数来异步查询驾车路径,查询完毕将触发\"驾车规划完毕\"事件." 返回值注释 = "返回假表示当前对象为空对象,查询失败." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德驾车规划参数类>
+    {
+        @ if(search != null){ 
+        @     search.setRouteSearchListener(listener);
+        @     search.calculateDriveRouteAsyn(@<查询参数>);
+        @    return true;
+        @ }
+        @ return false;
+    }
+
+    方法 查询公交规划 <公开 类型 = 高德公交规划结果类 注释 = "根据指定的参数来查询公交路径,同步返回查询结果." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德公交规划参数类>
+    {
+        @ @m<R_RUN_E>(null,search.calculateBusRoute(@<查询参数>))
+    }
+
+    方法 异步查询公交规划 <公开 类型 = 逻辑型 注释 = "根据指定的参数来异步查询公交路径,查询完毕将触发\"公交规划完毕\"事件." 返回值注释 = "返回假表示当前对象为空对象,查询失败." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德公交规划参数类>
+    {
+        @ if(search != null){ 
+        @     search.setRouteSearchListener(listener);
+        @     search.calculateBusRouteAsyn(@<查询参数>);
+        @    return true;
+        @ }
+        @ return false;
+    }
+
+    方法 查询骑行规划 <公开 类型 = 高德骑行规划结果类 注释 = "根据指定的参数来查询骑行路径,同步返回查询结果." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德骑行规划参数类>
+    {
+        @ @m<R_RUN_E>(null,search.calculateRideRoute(@<查询参数>))
+    }
+
+    方法 异步查询骑行规划 <公开 类型 = 逻辑型 注释 = "根据指定的参数来异步查询骑行路径,查询完毕将触发\"骑行规划完毕\"事件." 返回值注释 = "返回假表示当前对象为空对象,查询失败." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德骑行规划参数类>
+    {
+        @ if(search != null){ 
+        @     search.setRouteSearchListener(listener);
+        @     search.calculateRideRouteAsyn(@<查询参数>);
+        @    return true;
+        @ }
+        @ return false;
+    }
+
+    方法 查询步行规划 <公开 类型 = 高德步行规划结果类 注释 = "根据指定的参数来查询步行路径,同步返回查询结果." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德步行规划参数类>
+    {
+        @ @m<R_RUN_E>(null,search.calculateWalkRoute(@<查询参数>))
+    }
+
+    方法 异步查询步行规划 <公开 类型 = 逻辑型 注释 = "根据指定的参数来异步查询步行路径,查询完毕将触发\"步行规划完毕\"事件." 返回值注释 = "返回假表示当前对象为空对象,查询失败." @禁止流程检查 = 真>
+    参数 查询参数 <类型 = 高德步行规划参数类>
+    {
+        @ if(search != null){ 
+        @     search.setRouteSearchListener(listener);
+        @     search.calculateWalkRouteAsyn(@<查询参数>);
+        @    return true;
+        @ }
+        @ return false;
+    }
+
+    # 事件--
+
+    方法 初始化失败 <公开 定义事件 类型 = 整数 注释 = "初始化对象失败触发本事件">
+    参数 失败原因 <类型 = 文本型>
+
+    方法 未来规划完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询未来规划\"方法后将触发本事件" 折叠>
+    参数 查询结果 <类型 = 高德未来行程规划结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+
+    方法 货车规划完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询未来规划\"方法后将触发本事件" 折叠>
+    参数 查询结果 <类型 = 高德货车规划结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+
+    方法 公交规划完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询公交规划\"方法后将触发本事件" 折叠>
+    参数 查询结果 <类型 = 高德公交规划结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+
+    方法 驾车规划完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询驾车规划\"方法后将触发本事件" 折叠>
+    参数 查询结果 <类型 = 高德驾车规划结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+
+    方法 骑行规划完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询骑行规划\"方法后将触发本事件">
+    参数 查询结果 <类型 = 高德骑行规划结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+
+    方法 步行规划完毕 <公开 定义事件 类型 = 整数 注释 = "调用\"异步查询\"方法后将触发本事件">
+    参数 查询结果 <类型 = 高德步行规划结果类>
+    参数 响应码 <类型 = 整数 注释 = "查询成功时值为1000,其它错误码以及原因请参照高德官方网站."
+            注释 = "开发指南-错误码对照表:https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code">
+}
+
+类 高德外部坐标转换器 <公开 注释 = "用于各种地图坐标转换成高德地图坐标." @java.导入 = "com.amap.api.maps.CoordinateConverter" @文档 = "category = \"坐标操作\""
+        @强制依赖 = "新高德地图">
+{
+
+    # @ public CoordinateConverter mCoordinateConverter;
+
+    方法 类_初始化
+    {
+        @ mCoordinateConverter = new com.amap.api.maps.CoordinateConverter(@dt<应用程序>.sGetApp ());
+    }
+
+    方法 转换 <公开 静态 类型 = 高德地图经纬度类 注释 = "将设置的坐标,转换成高德地图坐标." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 高德外部坐标转换器>
+    {
+        @ @<当前对象>.mCoordinateConverter.convert()
+    }
+
+    方法 是否可用 <公开 静态 类型 = 逻辑型 注释 = "是否是高德地图可用数据." 折叠 @嵌入式方法 = "">
+    参数 纬度 <类型 = 小数>
+    参数 经度 <类型 = 小数>
+    {
+        @ com.amap.api.maps.CoordinateConverter.isAMapDataAvailable(@<纬度>, @<经度>)
+    }
+
+    方法 置坐标 <公开 注释 = "设置坐标以及坐标类型.">
+    参数 要转换的外部坐标 <类型 = 高德地图经纬度类>
+    参数 外部坐标类型 <类型 = 高德外部坐标类型>
+    {
+        如果 (外部坐标类型 == 高德外部坐标类型.阿里云)
+        {
+            @  mCoordinateConverter.coord(@<要转换的外部坐标>).from(com.amap.api.maps.CoordinateConverter.CoordType.ALIYUN);
+        }
+        否则 (外部坐标类型 == 高德外部坐标类型.百度)
+        {
+            @  mCoordinateConverter.coord(@<要转换的外部坐标>).from(com.amap.api.maps.CoordinateConverter.CoordType.BAIDU);
+        }
+        否则 (外部坐标类型 == 高德外部坐标类型.谷歌)
+        {
+            @  mCoordinateConverter.coord(@<要转换的外部坐标>).from(com.amap.api.maps.CoordinateConverter.CoordType.GOOGLE);
+        }
+        否则 (外部坐标类型 == 高德外部坐标类型.GPS)
+        {
+            @  mCoordinateConverter.coord(@<要转换的外部坐标>).from(com.amap.api.maps.CoordinateConverter.CoordType.GPS);
+        }
+        否则 (外部坐标类型 == 高德外部坐标类型.图盟)
+        {
+            @  mCoordinateConverter.coord(@<要转换的外部坐标>).from(com.amap.api.maps.CoordinateConverter.CoordType.MAPABC);
+        }
+        否则 (外部坐标类型 == 高德外部坐标类型.图吧)
+        {
+            @  mCoordinateConverter.coord(@<要转换的外部坐标>).from(com.amap.api.maps.CoordinateConverter.CoordType.MAPBAR);
+        }
+        否则
+        {
+            @  mCoordinateConverter.coord(@<要转换的外部坐标>).from(com.amap.api.maps.CoordinateConverter.CoordType.SOSOMAP);
+        }
+    }
+}
+
+类 高德外部坐标类型 <公开 @文档 = "category = \"坐标操作.辅助类\"" @常量类 = 整数>
+{
+    常量 阿里云 <公开 值 = 0 注释 = "阿里云坐标">
+    常量 百度 <公开 值 = 1 注释 = "百度地图坐标">
+    常量 谷歌 <公开 值 = 2 注释 = "谷歌地图坐标">
+    常量 GPS <公开 值 = 3 注释 = "GPS坐标">
+    常量 图盟 <公开 值 = 4 注释 = "图盟地图坐标">
+    常量 图吧 <公开 值 = 5 注释 = "图吧地图坐标">
+    常量 搜搜 <公开 值 = 6 注释 = "搜搜地图坐标">
+}
+
+类 高德地图工具类 <公开 注释 = "可用于计算矩形面积,多边形面积,计算直线距离,打开高德地图APP进行导航,路径规划等操作." @文档 = "category = \"工具类\"" @强制依赖 = "新高德地图">
+{
+    方法 计算矩形面积 <公开 静态 类型 = 小数 注释 = "计算由左上角和右下角围合起来矩形区域的面积,单位平方米." @嵌入式方法 = "">
+    参数 左上角坐标 <类型 = 高德地图经纬度类>
+    参数 右下角坐标 <类型 = 高德地图经纬度类>
+    {
+        @ (double)com.amap.api.maps.AMapUtils.calculateArea(@<左上角坐标>,@<右下角坐标>)
+    }
+
+    方法 计算多边形面积 <公开 静态 类型 = 小数 注释 = "计算由多个坐标围合起来的多边形面积,单位平方米." @嵌入式方法 = "">
+    参数 坐标数组 <类型 = 高德地图经纬数组类>
+    {
+        @ (double)com.amap.api.maps.AMapUtils.calculateArea(@<坐标数组>)
+    }
+
+    方法 计算直线距离 <公开 静态 类型 = 小数 注释 = "根据用户的起点和终点经纬度计算两点间距离,单位米." @嵌入式方法 = "">
+    参数 起点坐标 <类型 = 高德地图经纬度类>
+    参数 终点坐标 <类型 = 高德地图经纬度类>
+    {
+        @ (double)com.amap.api.maps.AMapUtils.calculateLineDistance(@<起点坐标>,@<终点坐标>)
+    }
+
+    方法 下载高德地图 <公开 静态 注释 = "跳转到高德地图APP最新版本下载页面" @嵌入式方法 = "">
+    {
+        @ com.amap.api.maps.AMapUtils.getLatestAMapApp(@dt<应用程序>.sGetApp())
+    }
+
+    方法 打开地图驾车规划 <公开 静态 注释 = "调起高德地图APP进行驾车路线规划" @安卓.附加清单 = 常用附加清单.权限_查询包信息 @安卓.权限需求 = 安卓权限.应用列表>
+    参数 参数对象 <类型 = 外部高德路径规划参数类>
+    {
+        @ @m<RUN_E>(com.amap.api.maps.AMapUtils.openAMapDrivingRoute(@<参数对象>, @dt<应用程序>.sGetApp()))
+    }
+
+    方法 打开地图导航 <公开 静态 注释 = "调起高德地图APP进行导航,起点为当前所在位置." @安卓.附加清单 = 常用附加清单.权限_查询包信息 @安卓.权限需求 = 安卓权限.应用列表>
+    参数 目的地坐标 <类型 = 高德地图经纬度类>
+    参数 导航类型 <类型 = 外部高德驾车规划 注释 = "默认为\"避免拥堵且不走高速\"." @默认值 = 外部高德驾车规划.避免拥堵且不走高速>
+    {
+        @ com.amap.api.maps.model.NaviPara np = new com.amap.api.maps.model.NaviPara();
+        @ np.setNaviStyle(@<导航类型>);
+        @ np.setTargetPoint(@<目的地坐标>);
+        @ @m<RUN_E>(com.amap.api.maps.AMapUtils.openAMapNavi(np,@dt<应用程序>.sGetApp()))
+    }
+
+    方法 打开地图兴趣点搜索 <公开 静态 注释 = "调起高德地图APP进行兴趣点周边检索" @安卓.附加清单 = 常用附加清单.权限_查询包信息 @安卓.权限需求 = 安卓权限.应用列表>
+    参数 中心点 <类型 = 高德地图经纬度类 注释 = "设置要检索的兴趣点中心点坐标.">
+    参数 关键词 <类型 = 文本型 注释 = "设置要检索的关键词,多个关键词用|分割.">
+    {
+        @ com.amap.api.maps.model.PoiPara poi = new com.amap.api.maps.model.PoiPara();
+        @ poi.setKeywords(@<关键词>);
+        @ poi.setCenter(@<中心点>);
+        @ @m<RUN_E>(com.amap.api.maps.AMapUtils.openAMapPoiNearbySearch(poi,@dt<应用程序>.sGetApp()))
+    }
+
+    方法 打开地图公交规划 <公开 静态 注释 = "调起高德地图APP进行公交路线规划" @安卓.附加清单 = 常用附加清单.权限_查询包信息 @安卓.权限需求 = 安卓权限.应用列表>
+    参数 参数对象 <类型 = 外部高德路径规划参数类>
+    {
+        @ @m<RUN_E>(com.amap.api.maps.AMapUtils.openAMapTransitRoute(@<参数对象>,@dt<应用程序>.sGetApp()))
+    }
+
+    方法 打开地图步行规划 <公开 静态 注释 = "调起高德地图APP进行步行路线规划" @安卓.附加清单 = 常用附加清单.权限_查询包信息 @安卓.权限需求 = 安卓权限.应用列表>
+    参数 参数对象 <类型 = 外部高德路径规划参数类>
+    {
+        @ @m<RUN_E>(com.amap.api.maps.AMapUtils.openAMapWalkingRoute(@<参数对象>,@dt<应用程序>.sGetApp()))
+    }
+}
+
+类 外部高德驾车规划 <公开 @文档 = "category = \"工具类.辅助类\"" @常量类 = 整数>
+{
+    常量 避免拥堵且不走高速 <公开 值 = @com.amap.api.maps.AMapUtils.DRIVING_NO_HIGHWAY_AVOID_CONGESTION>
+    常量 避免拥堵 <公开 值 = @com.amap.api.maps.AMapUtils.DRIVING_AVOID_CONGESTION>
+    常量 不走高速躲避收费和拥堵 <公开 值 = @com.amap.api.maps.AMapUtils.DRIVING_NO_HIGHWAY_SAVE_MONEY_AVOID_CONGESTION>
+    常量 不走高速 <公开 值 = @com.amap.api.maps.AMapUtils.DRIVING_NO_HIGHWAY>
+    常量 不走高速且避免收费 <公开 值 = @com.amap.api.maps.AMapUtils.DRIVING_NO_HIGHWAY_AVOID_SHORT_MONEY>
+    常量 速度优先 <公开 值 = @com.amap.api.maps.AMapUtils.DRIVING_DEFAULT>
+    常量 费用优先 <公开 值 = @com.amap.api.maps.AMapUtils.DRIVING_SAVE_MONEY>
+    常量 避免收费和拥堵 <公开 值 = @com.amap.api.maps.AMapUtils.DRIVING_SAVE_MONEY_AVOID_CONGESTION>
+    常量 距离优先 <公开 值 = @com.amap.api.maps.AMapUtils.DRIVING_SHORT_DISTANCE>
+}
+
+类 外部高德公交规划 <公开 @文档 = "category = \"工具类.辅助类\"" @常量类 = 整数>
+{
+    常量 最舒适 <公开 值 = @com.amap.api.maps.AMapUtils.BUS_COMFORT "">
+    常量 费用优先 <公开 值 = @com.amap.api.maps.AMapUtils.BUS_MONEY_LITTLE "">
+    常量 不乘地铁 <公开 值 = @com.amap.api.maps.AMapUtils.BUS_NO_SUBWAY "">
+    常量 最快捷 <公开 值 = @com.amap.api.maps.AMapUtils.BUS_TIME_FIRST "">
+    常量 最少换乘 <公开 值 = @com.amap.api.maps.AMapUtils.BUS_TRANSFER_LITTLE "">
+    常量 最少步行 <公开 值 = @com.amap.api.maps.AMapUtils.BUS_WALK_LITTLE "">
+}
+
+类 外部高德路径规划参数类 <公开 注释 = "唤起高德地图路径规划功能的参数类" @文档 = "category = \"工具类.辅助类\"" @别名 = "com.amap.api.maps.model.RoutePara">
+{
+    方法 置驾车路径规划 <公开 静态 注释 = "设置驾车路径规划的规划模式" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 外部高德路径规划参数类>
+    参数 规划模式 <类型 = 外部高德驾车规划>
+    {
+        @ @<当前对象>.setDrivingRouteStyle(@<规划模式>)
+    }
+
+    方法 置公交路径规划 <公开 静态 注释 = "设置公交路径规划的规划模式" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 外部高德路径规划参数类>
+    参数 规划模式 <类型 = 外部高德公交规划>
+    {
+        @ @<当前对象>.setTransitRouteStyle(@<规划模式>)
+    }
+
+    方法 置终点名称 <公开 静态 注释 = "设置路线检索终点名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 外部高德路径规划参数类>
+    参数 终点名称 <类型 = 文本型>
+    {
+        @ @<当前对象>.setEndName(@<终点名称>)
+    }
+
+    方法 置起点名称 <公开 静态 注释 = "设置路线检索起点地址名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 外部高德路径规划参数类>
+    参数 起点名称 <类型 = 文本型>
+    {
+        @ @<当前对象>.setStartName(@<起点名称>)
+    }
+
+    方法 置终点坐标 <公开 静态 注释 = "设置路线检索终点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 外部高德路径规划参数类>
+    参数 坐标 <类型 = 高德地图经纬度类>
+    {
+        @ @<当前对象>.setEndPoint(@<坐标>)
+    }
+
+    方法 置起点坐标 <公开 静态 注释 = "设置路线检索起点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 外部高德路径规划参数类>
+    参数 坐标 <类型 = 高德地图经纬度类>
+    {
+        @ @<当前对象>.setStartPoint(@<坐标>)
+    }
+}

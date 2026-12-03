@@ -1,0 +1,330 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.杂类2 <"">
+
+类 弹性布局器 <公开 基础类 = 窗口容器组件 注释 = "弹性布局(Flex)是web前端里面css领域的一种布局,可以简单、完整、响应式的实现各种页面布局。" 注释 = "谷歌将其引入以提高复杂布局的能力."
+        注释 = "开源地址:https://github.com/google/flexbox-layout;" 注释 = "当前版本:3.0.0;" 注释 = "注:因界面设计器无法预览本组件效果,具体效果可观看安卓自带的案例演示."
+        编辑时信息 = "DDFF2, 0, 0, 0" @文档 = "category = \"窗口组件\"" @安卓.外部库 = "flex_libs\\flexbox-3.0.0.aar"
+        @java.导入 = "com.google.android.flexbox.FlexboxLayout\nandroid.view.ViewGroup.LayoutParams"
+        @安卓.窗口组件.布局配置 = "native_class = com.google.android.flexbox.FlexboxLayout\nicon = \"icon\\FlexboxLayout.bmp\"\nadd_child_enabled = true\nhelper = \"layout_helper.LinearLayout.1\"\nself\n{\n attr\n    {\n        name = @orientation\n        shown_name = \"设计器显示方向\"\n        desc = \"指定设计器的显示方向,注意本属性并不等于最终效果.\"\n        data_type = string\n        detail_type = enum\n        default_value = vertical \n\n        item\n        {\n            name = @horizontal\n            shown_name = \"横向显示\"\n        }\n\n        item\n        {\n            name = @vertical\n            shown_name = \"纵向显示\"\n        }\n    }\n\n    attr\n    {\n        name = app.flexDirection\n        shown_name = \"主轴方向\"\n        desc = \"决定主轴的方向(即项目的排列方向)\\r\\n\"\n        data_type = string\n        detail_type = enum\n        default_value = row  ; 默认水平显示起点在左端.\n\n        item\n        {\n            name = row \n            shown_name = \"水平显示_左对齐\"\n            desc = \"指定布局主轴水平显示,起点在左侧.\\r\\n\"\n        }\n\n        item\n        {\n            name = row_reverse\n           shown_name = \"水平显示_右对齐\"\n           desc = \"指定布局主轴水平显示,起点在右侧.\\r\\n\"\n        }\n        item\n        {\n            name = column\n           shown_name = \"垂直显示_顶对齐\"\n           desc = \"指定布局主轴垂直显示,起点在顶部.\\r\\n\"\n        }\n        item\n        {\n           name = column_reverse\n           shown_name = \"垂直显示_底对齐\"\n           desc = \"指定布局主轴垂直显示,起点在底部.\"\n        }\n    }\n\t\n    attr\n    {\n        name = app.flexWrap\n        shown_name = \"换行模式\"\n        desc = \"设置子组件是否换行显示,默认不换行.\\r\\n\"\n        data_type = string\n        detail_type = enum\n        default_value = nowrap  ;默认不换行\n\n        item\n        {\n            name = nowrap\n            shown_name = \"不换行\"\n            desc = \"不进行换行排列\\r\\n\"\n        }\n\n        item\n        {\n            name = wrap\n           shown_name = \"换行\"\n           desc = \"设置子组件正常方向换行排列.\\r\\n\"\n        }\n     item\n        {\n            name = wrap_reverse\n           shown_name = \"反向换行\"\n           desc = \"设置子组件相反方向换行排列（下一行内容在当前行之上）\"\n        }\n\n    }\n\n   attr\n    {\n        name = app.justifyContent\n        shown_name = \"主轴对齐方式\"\n        desc = \"设置子组件沿主轴对齐,默认左对齐.\\r\\n\"\n        data_type = string\n        detail_type = enum\n        default_value = flex_start  ;默认不换行\n\n        item\n        {\n            name = flex_start\n            shown_name = \"左对齐\"\n            desc = \"设置为左对齐\\r\\n\"\n        }\n\n        item\n        {\n            name = flex_end\n           shown_name = \"右对齐\"\n           desc = \"设置子组件右对齐.\\r\\n\"\n        }\n     item\n        {\n            name = center\n           shown_name = \"居中\"\n           desc = \"设置子组件居中对齐.\\r\\n\"\n        }\n    item\n        {\n            name = space_between\n           shown_name = \"两端对齐\"\n           desc = \"设置子组件两端对齐,且项目之间的间隔都相等.\\r\\n\"\n        }\n    item\n        {\n            name = space_around\n           shown_name = \"均匀分布\"\n           desc = \"设置每个子组件两侧的间隔相等.\\r\\n请注意:视觉上的空间是不相等的,因为所有项目的两边都有相等的空间.\\r\\n第一个项目将在容器边缘有一个空间单位,但下一个项目之间有两个空间单位.\\r\\n\"\n        }\n    item\n        {\n            name = space_evenly\n            shown_name = \"平均分配\"\n           desc = \"均匀排列每个组件,每个组件之间的间隔相等.\"\n        }\n\n    }\n\n   attr\n    {\n        name = app.alignItems\n        shown_name = \"单行侧轴对齐方式\"\n        desc = \"设置子组件沿侧轴对齐,默认侧轴的起点对齐（单行模式下有效）.\\r\\n\"\n        data_type = string\n        detail_type = enum\n        default_value = flex_start \n\n        item\n        {\n            name = flex_start\n            shown_name = \"顶对齐\"\n            desc = \"设置子组件为顶对齐\\r\\n\"\n        }\n\n        item\n        {\n            name = flex_end\n           shown_name = \"底对齐\"\n           desc = \"设置子组件底对齐.\\r\\n\"\n        }\n     item\n        {\n            name = center\n           shown_name = \"居中\"\n           desc = \"设置子组件居中对齐.\\r\\n\"\n        }\n      item\n        {\n            name = baseline\n           shown_name = \"基线对齐\"\n           desc = \"项目的第一行文字的基线对齐.\\r\\n\"\n        }\n       item\n        {\n            name = stretch \n           shown_name = \"填满父组件\"\n           desc = \"设置每个子组件拉伸后填满父组件.\"\n         }\n     }\n   attr\n    {\n        name = app.alignContent\n        shown_name = \"多行侧轴对齐方式\"\n        desc = \"设置子组件沿侧轴对齐,默认侧轴的起点对齐（多行模式下有效）.\\r\\n\"\n        data_type = string\n        detail_type = enum\n        default_value = flex_start \n\n        item\n        {\n            name = flex_start\n            shown_name = \"顶对齐\"\n            desc = \"设置子组件为顶对齐\\r\\n\"\n        }\n\n        item\n        {\n            name = flex_end\n           shown_name = \"底对齐\"\n           desc = \"设置子组件底对齐.\\r\\n\"\n        }\n     item\n        {\n            name = center\n           shown_name = \"居中\"\n           desc = \"设置子组件居中对齐.\\r\\n\"\n        }\n      item\n        {\n            name = space_between\n           shown_name = \"两端对齐\"\n           desc = \"设置子组件两端对齐,且项目之间的间隔都相等.\\r\\n\"\n        }\n    item\n        {\n            name = space_around\n            shown_name = \"均匀分布\"\n           desc = \"设置每个子组件两侧的间隔相等.\\r\\n    请注意:视觉上的空间是不相等的,因为所有项目的两边都有相等的空间.\\r\\n第一个项目将在容器边缘有一个空间单位,但下一个项目之间有两个空间单位.\\r\\n\"\n        }\n       item\n        {\n            name = stretch \n           shown_name = \"填满父组件\"\n           desc = \"设置每个子组件拉伸后填满父组件.\"\n         }\n\n     }\n\n}\n\nchild\n{\n    attr\n    {\n        name = app.layout_order\n        shown_name = \"布局位置\"\n        desc = \"此属性可以更改组件的布局顺序.\\r\\n\"\n        data_type = int\n    }\n\n    attr\n    {\n        name = app.layout_flexGrow\n        shown_name = \"权重\"\n        desc = \"如果所有子组件的“权重”属性都为1，则它们将等分剩余空间（如果有的话）.\\r\\n如果一个组件的“权重”属性为2，其他项目都为1，则前者占据的剩余空间将比其他项多一倍.\\r\\n\"\n        data_type = double\n\n    }\n\n    attr\n    {\n        name = app.layout_flexShrink \n        shown_name = \"收缩\"\n        desc = \"定义了子组件的收缩值,默认为1.\\r\\n如果所有子项的“收缩”属性都为1,当空间不足时,都将等比例缩小.\\r\\n如果一个项目的“收缩”属性为0,其他项目都为1,则空间不足时,前者不缩小.\\r\\n\"\n        data_type = double\n     }\n\n   attr\n    {\n        name = app.layout_alignSelf\n        shown_name = \"子组件对齐方式\"\n        desc = \"设置单个子组件对齐方式,本属性会覆盖“单行侧轴对齐方式”\\r\\n\"\n        data_type = string\n        detail_type = enum\n        default_value = auto\n\n      item\n        {\n            name = auto \n            shown_name = \"继承父组件对齐方式\"\n            desc = \"设置子组件继承父组件的“单行侧轴对齐方式”\\r\\n\"\n        }\n        item\n        {\n            name = flex_start\n            shown_name = \"顶对齐\"\n            desc = \"设置子组件为顶对齐\\r\\n\"\n        }\n\n        item\n        {\n            name = flex_end\n           shown_name = \"底对齐\"\n           desc = \"设置子组件底对齐.\\r\\n\"\n        }\n      item\n        {\n            name = center\n           shown_name = \"居中\"\n           desc = \"设置子组件居中对齐.\\r\\n\"\n        }\n      item\n          {\n            name = baseline\n           shown_name = \"基线对齐\"\n           desc = \"项目的第一行文字的基线对齐.\\r\\n\"\n        }\n       item\n        {\n            name = stretch \n           shown_name = \"填满父组件\"\n           desc = \"设置每个子组件拉伸后填满父组件.\"\n         }\n     }\n\n   attr\n    {\n        name = app.layout_flexBasisPercent\n        shown_name = \"占用空间百分比\"\n        desc = \"定义了子组件的占用空间百分比,例如:80%.\\r\\n\"\n        data_type = string\n     }\n\n   attr\n    {\n        name = app.layout_maxWidth\n        shown_name = \"最大宽度\"\n        desc = \"定义了子组件的最大宽度\\r\\n\"\n        data_type = double\n        detail_type = dim\n     }\n  attr\n    {\n        name = lapp.ayout_maxHeight\n        shown_name = \"最大高度\"\n        desc = \"定义了子组件的最大高度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n     }\n\n  attr\n    {\n        name = app.layout_minWidth\n        shown_name = \"最小宽度\"\n        desc = \"定义了子组件的最小宽度\\r\\n\"\n        data_type = double\n        detail_type = dim\n     }\n\n  attr\n    {\n        name = app.layout_minHeight \n        shown_name = \"最小高度\"\n        desc = \"定义了子组件的最小高度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n     }\n\n attr\n    {\n        name = app.layout_wrapBefore \n        shown_name = \"强制换行\"\n        desc = \"定义了子组件强制换行.\\r\\n\"\n        data_type = boolean\n     }\n\n\n}"
+        @强制依赖 = "兼容系列基础类">
+{
+
+    # @ @m<DEFINE_CONTROL2> (弹性布局器, FlexboxLayout, com.google.android.flexbox.FlexboxLayout)
+
+    方法 主轴方向 <公开 属性写>
+    参数 欲设置的主轴方向 <类型 = 弹性主轴方向 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFlexboxLayout ().setFlexDirection((int)@<欲设置的主轴方向>))
+    }
+
+    方法 主轴方向 <公开 属性读 类型 = 弹性主轴方向 @禁止流程检查 = 真>
+    {
+        @ return (@dt<弹性主轴方向>)GetFlexboxLayout ().getFlexDirection();
+    }
+
+    方法 换行模式 <公开 属性写>
+    参数 欲设置的换行模式 <类型 = 弹性换行模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFlexboxLayout ().setFlexWrap((int)@<欲设置的换行模式>))
+    }
+
+    方法 换行模式 <公开 属性读 类型 = 弹性换行模式 折叠 @禁止流程检查 = 真>
+    {
+        @ return (@dt<弹性换行模式>)GetFlexboxLayout ().getFlexWrap();
+    }
+
+    方法 主轴对齐方式 <公开 属性写>
+    参数 欲设置的对齐方式 <类型 = 主轴对齐方式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFlexboxLayout ().setJustifyContent((int)@<欲设置的对齐方式>))
+    }
+
+    方法 主轴对齐方式 <公开 属性读 类型 = 主轴对齐方式 @禁止流程检查 = 真>
+    {
+        @ return (@dt<主轴对齐方式>)GetFlexboxLayout ().getJustifyContent();
+    }
+
+    方法 单行侧轴对齐方式 <公开 属性写 注释 = "仅单行模式下有效">
+    参数 欲设置的对齐方式 <类型 = 单行侧轴对齐方式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFlexboxLayout ().setAlignItems((int)@<欲设置的对齐方式>))
+    }
+
+    方法 单行侧轴对齐方式 <公开 属性读 类型 = 单行侧轴对齐方式 @禁止流程检查 = 真>
+    {
+        @ return (@dt<单行侧轴对齐方式>)GetFlexboxLayout ().getAlignItems();
+    }
+
+    方法 多行侧轴对齐方式 <公开 属性写 注释 = "多行模式下有效">
+    参数 欲设置的对齐方式 <类型 = 多行侧轴对齐方式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFlexboxLayout ().setAlignContent((int)@<欲设置的对齐方式>))
+    }
+
+    方法 多行侧轴对齐方式 <公开 属性读 类型 = 多行侧轴对齐方式 @禁止流程检查 = 真>
+    {
+        @ return (@dt<多行侧轴对齐方式>)GetFlexboxLayout ().getAlignContent();
+    }
+
+    方法 最大行数 <公开 属性写 注释 = "多行模式下有效">
+    参数 欲设置最大行数 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFlexboxLayout ().setMaxLine(@<欲设置最大行数>))
+    }
+
+    方法 最大行数 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ GetFlexboxLayout ().getMaxLine()
+    }
+
+    # 方法==
+
+    方法 取重新排列后子组件 <公开 类型 = 窗口组件 注释 = "获取经过重新排列后的子组件" @嵌入式方法 = "">
+    参数 子组件索引位置 <类型 = 整数 注释 = "提供所欲获取子组件在本容器组件内的索引位置">
+    {
+        @ GetFlexboxLayout ().getReorderedChildAt(@<子组件索引位置>)
+    }
+
+    方法 添加组件 <公开 注释 = "将所指定的子组件添加进本容器组件内">
+    参数 欲添加组件 <类型 = 窗口组件 注释 = "提供欲添加的组件,注意不能为空对象.">
+    参数 位置组件 <类型 = 窗口组件 注释 = "提供本容器内的一个已有组件,新的组件将添加在它前面.如果为空对象,则添加在最后." @默认值 = 空对象>
+    参数 欲设置宽度值 <类型 = 整数 注释 = "  指定所欲设置的需求宽度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"窗口组件.填满父组件\"或\"窗口组件.等于内容尺寸\"常量值." 折叠2
+            @默认值 = 窗口组件.等于内容尺寸>
+    参数 欲设置高度值 <类型 = 整数 注释 = "  指定所欲设置的需求高度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"窗口组件.填满父组件\"或\"窗口组件.等于内容尺寸\"常量值." 折叠2
+            @默认值 = 窗口组件.等于内容尺寸>
+    {
+        @ final FlexboxLayout vg = GetFlexboxLayout ();
+        @ final View viewAdd = @<欲添加组件>.GetView ();
+        @ final int nIndex = (@<位置组件> == null ? -1 : vg.indexOfChild (@<位置组件>.GetView ()));
+        @ final ViewGroup.LayoutParams lp = new ViewGroup.LayoutParams(@<欲设置宽度值>, @<欲设置高度值>);
+        @ @m<RUN_UI_ACTION> (
+        @     if (nIndex < 0)
+        @         vg.addView (viewAdd,-1,lp);
+        @     else
+        @         vg.addView (viewAdd, nIndex,lp))
+    }
+
+    方法 取主轴最大尺寸 <公开 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ GetFlexboxLayout ().getLargestMainSize()
+    }
+
+    方法 取侧轴最大尺寸 <公开 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ GetFlexboxLayout ().getSumOfCrossSize()
+    }
+
+    方法 是否为主轴水平方向 <公开 类型 = 逻辑型 @嵌入式方法 = "">
+    {
+        @ GetFlexboxLayout ().isMainAxisDirectionHorizontal()
+    }
+
+    方法 取弹性布局参数 <公开 类型 = 弹性布局参数 注释 = "取指定组件的布局参数." 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    参数 欲操作的组件 <类型 = 窗口组件 注释 = "务必保证组件存在">
+    {
+        @ @m<R_RUN_E>(null,(@dt<弹性布局参数>)@<欲操作的组件>.GetView().getLayoutParams()) 
+    }
+
+    方法 置子组件权重 <公开 注释 = "设置子组件权重." 注释 = "如果所有子组件的\"权重\"属性都为1,则它们将等分剩余空间（如果有的话）."
+            注释 = "如果一个组件的\"权重\"属性为2，其他项目都为1,则前者占据的剩余空间将比其他项多一倍.">
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 权重值 <类型 = 小数 @常量参数 = 真 @默认值 = 0>
+    {
+        @ @m<SetFlexboxLayoutParams>(@<欲操作的组件>,setFlexGrow,(float)@<权重值>)
+    }
+
+    方法 置子组件布局位置 <公开 注释 = "调整子组件布局顺序位置">
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 位置 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<SetFlexboxLayoutParams>(@<欲操作的组件>,setOrder,@<位置>)
+    }
+
+    方法 置子组件收缩值 <公开 注释 = "设置子组件收缩值." 注释 = "如果所有子组件的\"收缩\"属性都为1,当空间不足时,都将等比例缩小." 注释 = "如果一个组件的\"收缩\"属性为0,其他组件都为1,则空间不足时,前者不缩小.">
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 欲设置的收缩值 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<SetFlexboxLayoutParams>(@<欲操作的组件>,setFlexShrink,(float)@<欲设置的收缩值>)
+    }
+
+    方法 置子组件对齐方式 <公开 注释 = "设置单个子组件对齐方式,本属性会覆盖\"弹性布局器\"的\"单行侧轴对齐方式\"属性.">
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 对齐方式 <类型 = 弹性子组件对齐方式 @常量参数 = 真>
+    {
+        @ @m<SetFlexboxLayoutParams>(@<欲操作的组件>,setAlignSelf,(int)@<对齐方式>)
+    }
+
+    方法 置子组件占用空间比例 <公开 注释 = "范围0-1,数值越大占用空间越高.">
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 值 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<SetFlexboxLayoutParams>(@<欲操作的组件>,setFlexBasisPercent,(float)@<值>)
+    }
+
+    方法 置子组件最大宽度 <公开 注释 = "设置最大宽度">
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<SetFlexboxLayoutParams>(@<欲操作的组件>,setMaxWidth,@<尺寸>)
+    }
+
+    方法 置子组件最小宽度 <公开 注释 = "设置最小宽度">
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<SetFlexboxLayoutParams>(@<欲操作的组件>,setMinWidth,@<尺寸>)
+    }
+
+    方法 置子组件最小高度 <公开 注释 = "设置最小高度">
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<SetFlexboxLayoutParams>(@<欲操作的组件>,setMinHeight,@<尺寸>)
+    }
+
+    方法 置子组件最大高度 <公开 注释 = "设置最大高度">
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<SetFlexboxLayoutParams>(@<欲操作的组件>,setMaxHeight,@<尺寸>)
+    }
+
+    方法 置子组件强制换行 <公开 注释 = "当\"弹性布局器\"处于换行模式时,设置子组件是否强制换行." 注释 = "注:该属性在弹性布局器的\"换行模式\"属性值为\"不换行\"的时候是无效的.">
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 是否换行 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<SetFlexboxLayoutParams>(@<欲操作的组件>,setWrapBefore,@<是否换行>)
+    }
+}
+
+# @begin
+#   @def_macro SetFlexboxLayoutParams(view,method, cmd)  \
+#   @m<RUN_UI_ACTION> (                               \
+#   FlexboxLayout.LayoutParams lp = (@dt<弹性布局参数>)view.GetView().getLayoutParams();   \
+#   lp.method(cmd);                  \            
+#   @<欲操作的组件>.GetView().setLayoutParams (lp)     \  
+#   )      
+# @end
+
+类 弹性布局参数 <公开 编辑时信息 = "22AFDD, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "com.google.android.flexbox.FlexboxLayout.LayoutParams" @禁止创建对象 = 真>
+{
+    方法 布局位置 <公开 静态 属性读 类型 = 整数 注释 = "获取其子组件布局位置" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 弹性布局参数>
+    {
+        @ @<当前对象>.getOrder()
+    }
+
+    方法 权重 <公开 静态 属性读 类型 = 小数 注释 = "读取子组件权重" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 弹性布局参数>
+    {
+        @ (float)@<当前对象>.getFlexGrow()
+    }
+
+    方法 收缩 <公开 静态 属性读 类型 = 小数 注释 = "读取子组件收缩值" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 弹性布局参数>
+    {
+        @ (float)@<当前对象>.getFlexShrink()
+    }
+
+    方法 子组件对齐方式 <公开 静态 属性读 类型 = 弹性子组件对齐方式 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 弹性布局参数>
+    {
+        @ return (@dt<弹性子组件对齐方式>)@<当前对象>.getAlignSelf();
+    }
+
+    方法 占用空间比例 <公开 静态 属性读 类型 = 小数 注释 = "范围0-1" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 弹性布局参数>
+    {
+        @ (float)@<当前对象>.getFlexBasisPercent()
+    }
+
+    方法 最大宽度 <公开 静态 属性读 类型 = 整数 注释 = "获取最大宽度" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 弹性布局参数>
+    {
+        @ @<当前对象>.getMaxWidth()
+    }
+
+    方法 最小宽度 <公开 静态 属性读 类型 = 整数 注释 = "获取最小宽度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 弹性布局参数>
+    {
+        @ @<当前对象>.getMinWidth()
+    }
+
+    方法 最大高度 <公开 静态 属性读 类型 = 整数 注释 = "获取最大高度" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 弹性布局参数>
+    {
+        @ @<当前对象>.getMaxHeight()
+    }
+
+    方法 最小高度 <公开 静态 属性读 类型 = 整数 注释 = "获取最小高度" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 弹性布局参数>
+    {
+        @ @<当前对象>.getMinHeight()
+    }
+
+    方法 强制换行 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取子组件是否强制换行" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 弹性布局参数>
+    {
+        @ @<当前对象>.isWrapBefore()
+    }
+}
+
+类 弹性子组件对齐方式 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 继承父组件对齐方式 <公开 值 = -1 注释 = "继承父组件对齐方式(auto): 设置子组件继承\"弹性布局器\"的\"单行侧轴对齐方式\"属性.">
+    常量 顶对齐 <公开 值 = 0 注释 = "顶对齐(flex_start): 设置子组件为顶对齐.">
+    常量 底对齐 <公开 值 = 1 注释 = "底对齐(flex_end): 设置子组件底对齐.">
+    常量 居中 <公开 值 = 2 注释 = "居中(center): 设置子组件居中对齐.">
+    常量 基线对齐 <公开 值 = 3 注释 = "基线对齐(baseline): 项目的第一行文字的基线对齐.">
+    常量 填满父组件 <公开 值 = 4 注释 = "填满父组件(stretch): 设置每个子组件拉伸后填满父组件.">
+}
+
+类 多行侧轴对齐方式 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 顶对齐 <公开 值 = 0 注释 = "顶对齐(flex_start): 设置子组件为顶对齐">
+    常量 底对齐 <公开 值 = 1 注释 = "底对齐(flex_end): 设置子组件底对齐.">
+    常量 居中 <公开 值 = 2 注释 = "居中(center): 设置子组件居中对齐.">
+    常量 两端对齐 <公开 值 = 3 注释 = "两端对齐(space_between): 设置子组件两端对齐,且项目之间的间隔都相等.">
+    常量 均匀分布 <公开 值 = 4 注释 = "均匀分布(space_around): 设置每个子组件两侧的间隔相等." 注释 = "请注意:视觉上的空间是不相等的,因为所有项目的两边都有相等的空间."
+            注释 = "第一个项目将在容器边缘有一个空间单位,但下一个项目之间有两个空间单位.">
+    常量 填满父组件 <公开 值 = 5 注释 = "填满父组件(stretch): 设置每个子组件拉伸后填满父组件.">
+}
+
+类 单行侧轴对齐方式 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 顶对齐 <公开 值 = 0 注释 = "顶对齐(flex_start): 设置子组件为顶对齐">
+    常量 底对齐 <公开 值 = 1 注释 = "底对齐(flex_end): 设置子组件底对齐.">
+    常量 居中 <公开 值 = 2 注释 = "居中(center): 设置子组件居中对齐.">
+    常量 基线对齐 <公开 值 = 3 注释 = "基线对齐(baseline): 项目的第一行文字的基线对齐.">
+    常量 填满父组件 <公开 值 = 4 注释 = "填满父组件(stretch): 设置每个子组件拉伸后填满父组件.">
+}
+
+类 主轴对齐方式 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 左对齐 <公开 值 = 0 注释 = "设置为左对齐(flex_start).">
+    常量 右对齐 <公开 值 = 1 注释 = "设置子组件右对齐(flex_end).">
+    常量 居中 <公开 值 = 2 注释 = "设置子组件居中对齐(center).">
+    常量 两端对齐 <公开 值 = 3 注释 = "设置子组件两端对齐,且项目之间的间隔都相等(space_between).">
+    常量 均匀分布 <公开 值 = 4 注释 = "设置每个子组件两侧的间隔相等(space_around)." 注释 = "请注意:视觉上的空间是不相等的,因为所有项目的两边都有相等的空间."
+            注释 = "第一个项目将在容器边缘有一个空间单位,但下一个项目之间有两个空间单位.">
+    常量 平均分配 <公开 值 = 5 注释 = " 均匀排列每个组件,每个组件之间的间隔相等(space_evenly).">
+}
+
+类 弹性换行模式 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 不换行 <公开 值 = 0 注释 = "不进行换行排列(nowrap).">
+    常量 换行 <公开 值 = 1 注释 = "设置子组件正常方向换行排列(wrap).">
+    常量 反向换行 <公开 值 = 2 注释 = "设置子组件相反方向换行排列,下一行内容在当前行之上(wrap_reverse).">
+}
+
+类 弹性主轴方向 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 水平显示_左对齐 <公开 值 = 0 注释 = "指定布局主轴水平显示,起点在左侧(row).">
+    常量 水平显示_右对齐 <公开 值 = 1 注释 = "指定布局主轴水平显示,起点在右侧(row_reverse).">
+    常量 垂直显示_顶对齐 <公开 值 = 2 注释 = "指定布局主轴垂直显示,起点在顶部(column).">
+    常量 垂直显示_底对齐 <公开 值 = 3 注释 = "指定布局主轴垂直显示,起点在底部(column_reverse).">
+
+    #
+}

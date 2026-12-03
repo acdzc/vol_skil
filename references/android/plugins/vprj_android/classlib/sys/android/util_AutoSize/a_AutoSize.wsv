@@ -1,0 +1,47 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓
+
+类 界面自动适配类 <公开 注释 = "核心原理来自于\"今日头条官方适配方案\",提供一个设计图中的尺寸默认全局以屏幕宽度为基准进行适配,所有窗口都会自动适配."
+        注释 = "使用此框架可以轻松实现软件在任意分辨率的手机上物理尺寸一致,不会出现在2k屏幕上显示的组件偏小,1080p屏幕上偏大的情况." 注释 = "假设:"
+        注释 = "     设计图尺寸提供的为\"360 DP * 640 DP\"(如果设计师提供的尺寸为像素,需要提前将像素转换为DP单位)."
+        注释 = "     那么只需要将组件宽度设置为180 DP,就可以占屏幕的一半,无需设置权重,也不需要考虑高分屏所带来的差异问题,在任何手机上都会占屏幕一半尺寸."
+        注释 = "开源地址：https://github.com/JessYanCoding/AndroidAutoSize" 编辑时信息 = "E2FF1, 0, 0, 0"
+        @安卓.外部库 = "libs\\autosize-1.2.1.aar"
+        @java.导入 = "me.jessyan.autosize.AutoSize\nme.jessyan.autosize.AutoSizeConfig\nme.jessyan.autosize.external.ExternalAdaptManager\nme.jessyan.autosize.internal.CustomAdapt\nme.jessyan.autosize.onAdaptListener\nme.jessyan.autosize.utils.AutoSizeLog\nme.jessyan.autosize.utils.ScreenUtils"
+        @安卓.附加清单 = "<\\@manifest\\@application>\n <provider\n            android:name=\"me.jessyan.autosize.InitProvider\"\n            android:authorities=\"@sn<startup_package>.autosize-init-provider\"\n            android:exported=\"false\"\n            android:multiprocess=\"true\" />\n</@application>">
+{
+    方法 初始化 <公开 静态 注释 = "本方法需要再\"应用程序\"的\"通知_被创建\"虚拟方法下调用,如果不会使用看本类对应案例.">
+    参数 全局设计图宽度 <类型 = 整数 注释 = "提供全局设计图宽度,单位DP.">
+    参数 全局设计图高度 <类型 = 整数 注释 = "提供全局设计图高度,单位DP.">
+    参数 按照宽度适配 <类型 = 逻辑型 注释 = "是否全局按照宽度进行等比例适配,提供假则按照高度进行适配." @默认值 = 真>
+    参数 使用实际高度适配 <类型 = 逻辑型 注释 = "如果设置为假, 在以屏幕高度为基准进行适配时,会将屏幕总高度减去状态栏高度来做适配 ." 注释 = "设置为真则使用设备的实际屏幕高度进行适配."
+            注释 = "注:当\"按照宽度适配\"参数为假时,本参数才有效." @默认值 = 假>
+    参数 屏蔽系统字体大小 <类型 = 逻辑型 注释 = "如果为真, App内的字体的大小将不会跟随系统设置中字体大小的改变." @默认值 = 假>
+    参数 专用字体比例 <类型 = 单精度小数 注释 = "本参数允许APP拥有全局调节 APP 字体大小的能力(不受系统限制)." 注释 = "当然在 APP 内您必须使用 sp 来作为字体的单位,否则此功能无效."
+            注释 = "设为 0 则取消此功能." @默认值 = 0>
+    {
+        @ AutoSize.initCompatMultiProcess(@dt<应用程序>.sGetApp());
+        @ AutoSizeConfig.getInstance().setUseDeviceSize(@<使用实际高度适配>).setBaseOnWidth(@<按照宽度适配>).setExcludeFontScale(@<屏蔽系统字体大小>).setDesignWidthInDp(@<全局设计图宽度>).setDesignHeightInDp(@<全局设计图高度>).setPrivateFontScale(@<专用字体比例>)
+        @             .setOnAdaptListener(new onAdaptListener() {
+        @                     @Override
+        @                     public void onAdaptBefore(Object target, android.app.Activity activity) {
+        @                          AutoSizeConfig.getInstance().setScreenWidth(ScreenUtils.getScreenSize(activity)[0]);
+        @                          AutoSizeConfig.getInstance().setScreenHeight(ScreenUtils.getScreenSize(activity)[1]);
+        @                     }
+        @                     @Override
+        @                     public void onAdaptAfter(Object target, android.app.Activity activity) { }
+        @               });
+    }
+
+    方法 初始化第三方库 <公开 静态 注释 = "用于初始化第三方库窗口适配,前提是三方库页面的布局使用的是 dp 和 sp,如果布局全部使用的像素单位,本库也无能为力." @嵌入式方法 = "">
+    参数 基于宽度适配 <类型 = 逻辑型 @默认值 = 真>
+    参数 宽度设计尺寸 <类型 = 整数 注释 = "单位DP,默认为360dp,如果觉得适配出来结果不满意,可以自行修改." @默认值 = 360>
+    参数 需要适配的窗口 <类型 = 安卓窗口 注释 = "提供Activity窗口类名" @需求类型 = 数据类型>
+    {
+        @ me.jessyan.autosize.AutoSizeConfig.getInstance().getExternalAdaptManager().addExternalAdaptInfoOfActivity(@<需要适配的窗口>.class, new me.jessyan.autosize.external.ExternalAdaptInfo(@<基于宽度适配>, @<宽度设计尺寸>))
+
+    }
+
+    #
+}

@@ -1,0 +1,718 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓 <注释 = "★ 本库由\"创世魂\"封装." 注释 = "开源地址：https://github.com/florent37/ShapeOfView">
+
+类 外形框 <公开 基础类 = 帧布局器 注释 = "可以设置某个PNG图片为外形展示本组件,也可以自定义路径来绘制当前外形框." 注释 = "" 折叠 编辑时信息 = "C8FF3, 0, 0, 0"
+        @安卓.外部库 = "lib\\shapeofview-1.4.7.aar" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.ShapeOfView\nicon = \"icon\\ShapeOfView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n    attr{\n        name=app.shape_clip_drawable\n        shown_name = \"外形图片\"\n        desc = \"设置外形图片\\r\\n\"\n         data_type = string\n        detail_type = drawable_res_file\n    }\n}"
+        @强制依赖 = "兼容系列基础类">
+{
+
+    # @ @m<DEFINE_CONTROL2> (外形框, ShapeOfView, io.github.florent37.shapeofview.ShapeOfView)
+
+    方法 外形图片 <公开 属性写 折叠>
+    参数 图片资源 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetShapeOfView().setDrawable(@<图片资源>))
+    }
+
+    方法 置外形图片对象 <公开 折叠>
+    参数 图片对象 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetShapeOfView().setDrawable(@<图片对象>))
+    }
+
+    方法 置路径 <公开 注释 = "设置路径外形." 注释 = "本方法会触发\"设置路径\"事件,在事件下设置具体路径信息." 折叠>
+    {
+        @ GetShapeOfView().setClipPathCreator(new io.github.florent37.shapeofview.manager.ClipPathManager.ClipPathCreator() {
+        @        @Override public android.graphics.Path createClipPath(int width, int height) {
+        @            @dt<外形框路径类> path = new @dt<外形框路径类>();
+        @             @<设置路径>(width,height,path);
+        @            return path.mPath;
+        @        }
+        @        @Override public boolean requiresBitmap() { return true;}
+        @ });
+    }
+
+    方法 刷新外形 <公开 注释 = "刷新外形框形状">
+    {
+        @ @m<RUN_UI_ACTION> (GetShapeOfView().requiresShapeUpdate())
+    }
+
+    方法 设置路径 <公开 定义事件 类型 = 整数 注释 = "调用\"置路径\"方法触发本事件并设置路径外形.">
+    参数 返回宽度 <类型 = 整数>
+    参数 返回高度 <类型 = 整数>
+    参数 外形路径 <类型 = 外形框路径类>
+}
+
+类 外形框路径类 <公开 折叠 @文档 = "category = \"辅助类\"">
+{
+    变量 路径 <公开 类型 = 绘制路径类 @输出名 = "mPath">
+}
+
+类 弧形框 <公开 基础类 = 外形框 注释 = "可以设置弧形效果的容器." 编辑时信息 = "D4FF2, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.shapes.ArcView\nicon = \"icon\\ArcView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n     attr{\n        name=app.shape_arc_height\n        shown_name = \"弧形高度\"\n        desc = \"设置弧形高度\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name =app.shape_arc_position\n        shown_name = \"弧形位置\"\n        desc = \"设置弧形位置\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = bottom\n            shown_name = \"底边\"\n        }\n\n        item\n        {\n            name = top\n            shown_name = \"顶边\"\n        }\n   item\n        {\n            name = left\n            shown_name = \"左边\"\n        }\n   item\n        {\n            name = right\n            shown_name = \"右边\"\n        }\n    }\n\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (弧形框, ArcView, io.github.florent37.shapeofview.shapes.ArcView)
+
+    方法 弧形位置 <公开 属性写>
+    参数 位置 <类型 = 外形位置 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetArcView().setArcPosition((int)@<位置>))
+    }
+
+    方法 弧形位置 <公开 属性读 类型 = 外形位置 @禁止流程检查 = 真>
+    {
+        @ return (@dt<外形位置>)GetArcView().getArcPosition();
+    }
+
+    方法 弧形高度 <公开 属性写>
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetArcView().setArcHeight((float)@<尺寸>))
+    }
+
+    方法 弧形高度 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetArcView().getArcHeight();
+    }
+
+    方法 弧形高度DP <公开 属性写 注释 = "设置dp单位的弧度高度">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetArcView().setArcHeightDp((float)@<尺寸>))
+    }
+
+    方法 弧形高度DP <公开 属性读 类型 = 小数 注释 = "读取dp单位的弧度高度" @禁止流程检查 = 真>
+    {
+        @ return (double)GetArcView().getArcHeightDp();
+    }
+}
+
+类 外形位置 <公开 折叠 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 底边 <公开 值 = 1>
+    常量 顶边 <公开 值 = 2>
+    常量 左边 <公开 值 = 3>
+    常量 右边 <公开 值 = 4>
+}
+
+类 气泡框 <公开 基础类 = 外形框 注释 = "气泡形状容器" 编辑时信息 = "FCFF0, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.shapes.BubbleView\nicon = \"icon\\BubbleView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n     attr{\n        name=app.shape_bubble_arrowHeight\n        shown_name = \"箭头高度\"\n        desc = \"设置气泡箭头高度\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n  attr{\n        name=app.shape_bubble_arrowWidth\n        shown_name = \"箭头宽度\"\n        desc = \"设置气泡箭头宽度\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n  attr{\n        name=app.arrow_posititon_percent\n        shown_name = \"位置\"\n        desc = \"设置气泡箭头的位置,范围0到1\\r\\n\"\n        data_type = double\n        min_value = 0\n        max_value = 1\n    }\n   attr\n    {\n        name =app.shape_bubble_arrowPosition\n        shown_name = \"箭头位置\"\n        desc = \"设置气泡箭头的位置\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = bottom\n            shown_name = \"底边\"\n        }\n\n        item\n        {\n            name = top\n            shown_name = \"顶边\"\n        }\n   item\n        {\n            name = left\n            shown_name = \"左边\"\n        }\n   item\n        {\n            name = right\n            shown_name = \"右边\"\n        }\n    }\n\n  attr{\n        name=app.shape_bubble_borderRadius\n        shown_name = \"圆角度数\"\n        desc = \"设置气泡框四个角的圆角度数\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (气泡框, BubbleView, io.github.florent37.shapeofview.shapes.BubbleView)
+
+    方法 位置 <公开 属性写 注释 = "设置气泡箭头的位置,范围0到1.">
+    参数 欲设置的位置 <类型 = 单精度小数 注释 = "范围0到1" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetBubbleView().setPositionPer(@<欲设置的位置>))
+    }
+
+    方法 箭头位置 <公开 属性写>
+    参数 欲设置的位置 <类型 = 外形位置 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetBubbleView().setPosition((int)@<欲设置的位置>))
+    }
+
+    方法 箭头位置 <公开 属性读 类型 = 外形位置 @禁止流程检查 = 真>
+    {
+        @ return (@dt<外形位置>)GetBubbleView().getPosition();
+    }
+
+    方法 圆角度数 <公开 属性写 注释 = "设置四个角的圆角度数">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetBubbleView().setBorderRadius((float)@<度数>))
+    }
+
+    方法 圆角度数 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetBubbleView().getBorderRadius();
+    }
+
+    方法 圆角度数DP <公开 属性写 注释 = "设置圆角度数(DP单位)">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetBubbleView().setBorderRadiusDp((float)@<度数>))
+    }
+
+    方法 圆角度数DP <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetBubbleView().getBorderRadiusDp();
+    }
+
+    方法 箭头高度 <公开 属性写 注释 = "设置气泡的箭头高度">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetBubbleView().setArrowHeight((float)@<尺寸>))
+    }
+
+    方法 箭头高度 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetBubbleView().getArrowHeight();
+    }
+
+    方法 箭头高度DP <公开 属性写 注释 = "设置气泡的箭头高度(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetBubbleView().setArrowHeightDp((float)@<尺寸>))
+    }
+
+    方法 箭头高度DP <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetBubbleView().getArrowHeightDp();
+    }
+
+    方法 箭头宽度 <公开 属性写 注释 = "设置气泡的箭头宽度">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetBubbleView().setArrowWidth((float)@<尺寸>))
+    }
+
+    方法 箭头宽度 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetBubbleView().getArrowWidth();
+    }
+
+    方法 箭头宽度DP <公开 属性写 注释 = "设置气泡的箭头宽度(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetBubbleView().setArrowWidthDp((float)@<尺寸>))
+    }
+
+    方法 箭头宽度DP <公开 属性读 类型 = 小数>
+    {
+        返回 (像素到DP (箭头宽度))
+    }
+}
+
+类 圆形框 <公开 基础类 = 外形框 注释 = "正圆形状容器" 折叠 编辑时信息 = "104FEF, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.shapes.CircleView\nicon = \"icon\\CircleView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n     attr{\n        name=app.shape_circle_borderWidth\n        shown_name = \"边框宽度\"\n        desc = \"设置圆形框的边框宽度\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n  attr\n    {\n        name = app.shape_circle_borderColor\n        shown_name = \"边框颜色\"\n        desc = \"设置圆形框的边框颜色\\r\\n\"\n        data_type = string\n       detail_type = color\n    }\n\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (圆形框, CircleView, io.github.florent37.shapeofview.shapes.CircleView)
+
+    方法 边框宽度 <公开 属性写 注释 = "设置边框宽度">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCircleView().setBorderWidth((float)@<尺寸>))
+    }
+
+    方法 边框宽度 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetCircleView().getBorderWidth();
+    }
+
+    方法 边框宽度DP <公开 属性写 注释 = "设置边框宽度(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCircleView().setBorderWidthDp((float)@<尺寸>))
+    }
+
+    方法 边框宽度DP <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetCircleView().getBorderWidthDp();
+    }
+
+    方法 边框颜色 <公开 属性写 @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCircleView().setBorderColor(@<颜色>))
+    }
+
+    方法 边框颜色 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetCircleView().getBorderColor();
+    }
+}
+
+类 剪切角框 <公开 基础类 = 外形框 注释 = "本容器可以实现对矩形每个角进行裁切" 折叠 编辑时信息 = "B7FF4, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.shapes.CutCornerView\nicon = \"icon\\CutCornerView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n     attr{\n        name=app.shape_cutCorner_topLeftSize\n        shown_name = \"左上角尺寸\"\n        desc = \"设置矩形左上角的裁切尺寸\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr{\n        name=app.shape_cutCorner_topRightSize\n        shown_name = \"右上角尺寸\"\n        desc = \"设置矩形右上角的裁切尺寸\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr{\n        name=app.shape_cutCorner_bottomLeftSize\n        shown_name = \"左下角尺寸\"\n        desc = \"设置矩形左下角的裁切尺寸\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr{\n        name=app.shape_cutCorner_bottomRightSize\n        shown_name = \"右下角尺寸\"\n        desc = \"设置矩形右下角的裁切尺寸\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (剪切角框, CutCornerView, io.github.florent37.shapeofview.shapes.CutCornerView)
+
+    方法 左上角尺寸 <公开 属性写 注释 = "设置左上角裁切尺寸">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCutCornerView().setTopLeftCutSize((float)@<尺寸>))
+    }
+
+    方法 左上角尺寸 <公开 属性读 类型 = 小数 注释 = "读取左上角裁切的尺寸" @禁止流程检查 = 真>
+    {
+        @ return (double)GetCutCornerView().getTopLeftCutSize();
+    }
+
+    方法 左上角尺寸DP <公开 属性写 注释 = "设置左上角裁切尺寸(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCutCornerView().setTopLeftCutSizeDp((float)@<尺寸>))
+    }
+
+    方法 左上角尺寸DP <公开 属性读 类型 = 小数 注释 = "读取左上角裁切的尺寸(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetCutCornerView().getTopLeftCutSizeDp();
+    }
+
+    方法 右上角尺寸 <公开 属性写 注释 = "设置右上角裁切尺寸">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCutCornerView().setTopRightCutSize((float)@<尺寸>))
+    }
+
+    方法 右上角尺寸 <公开 属性读 类型 = 小数 注释 = "读取右上角裁切的尺寸" @禁止流程检查 = 真>
+    {
+        @ return (double)GetCutCornerView().getTopRightCutSize();
+    }
+
+    方法 右上角尺寸DP <公开 属性写 注释 = "设置右上角裁切尺寸(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCutCornerView().setTopRightCutSizeDp((float)@<尺寸>))
+    }
+
+    方法 右上角尺寸DP <公开 属性读 类型 = 小数 注释 = "读取右上角裁切的尺寸(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetCutCornerView().getTopRightCutSizeDp();
+    }
+
+    方法 右下角尺寸 <公开 属性写 注释 = "设置右下角裁切尺寸">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCutCornerView().setBottomRightCutSize((float)@<尺寸>))
+    }
+
+    方法 右下角尺寸 <公开 属性读 类型 = 小数 注释 = "读取右下角裁切的尺寸" @禁止流程检查 = 真>
+    {
+        @ return (double)GetCutCornerView().getBottomRightCutSize();
+    }
+
+    方法 右下角尺寸DP <公开 属性写 注释 = "设置右下角裁切尺寸(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCutCornerView().setBottomRightCutSizeDp((float)@<尺寸>))
+    }
+
+    方法 右下角尺寸DP <公开 属性读 类型 = 小数 注释 = "读取右下角裁切的尺寸(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetCutCornerView().getBottomRightCutSizeDp();
+    }
+
+    方法 左下角尺寸 <公开 属性写 注释 = "设置左下角裁切尺寸">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCutCornerView().setBottomLeftCutSize((float)@<尺寸>))
+    }
+
+    方法 左下角尺寸 <公开 属性读 类型 = 小数 注释 = "读取左下角裁切的尺寸" @禁止流程检查 = 真>
+    {
+        @ return (double)GetCutCornerView().getBottomLeftCutSize();
+    }
+
+    方法 左下角尺寸DP <公开 属性写 注释 = "设置左下角裁切尺寸(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCutCornerView().setBottomLeftCutSizeDp((float)@<尺寸>))
+    }
+
+    方法 左下角尺寸DP <公开 属性读 类型 = 小数 注释 = "读取左下角裁切的尺寸(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetCutCornerView().getBottomLeftCutSizeDp();
+    }
+}
+
+类 直角梯形框 <公开 基础类 = 外形框 注释 = "通过设置角度值可以裁切指定角度的内容,可以用于实现直角梯形效果." 注释 = "角度值设置的足够大就可以实现直角三角形效果." 编辑时信息 = "EDFF1, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.shapes.DiagonalView\nicon = \"icon\\DiagonalView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n     attr{\n        name=app.shape_diagonal_angle\n        shown_name = \"角度\"\n        desc = \"设置裁切角度\\r\\n\"\n        data_type = double\n    }\n    attr\n    {\n        name =app.shape_bubble_arrowPosition\n        shown_name = \"位置\"\n        desc = \"设置裁切的位置\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = bottom\n            shown_name = \"底边\"\n        }\n\n        item\n        {\n            name = top\n            shown_name = \"顶边\"\n        }\n   item\n        {\n            name = left\n            shown_name = \"左边\"\n        }\n   item\n        {\n            name = right\n            shown_name = \"右边\"\n        }\n    }\n\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (直角梯形框, DiagonalView, io.github.florent37.shapeofview.shapes.DiagonalView)
+
+    方法 位置 <公开 属性写 注释 = "设置裁切位置">
+    参数 欲设置的位置 <类型 = 外形位置 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiagonalView().setDiagonalPosition((int)@<欲设置的位置>))
+    }
+
+    方法 位置 <公开 属性读 类型 = 外形位置 @禁止流程检查 = 真>
+    {
+        @ return (@dt<外形位置>)GetDiagonalView().getDiagonalPosition();
+    }
+
+    方法 角度 <公开 属性写 注释 = "设置裁切角度">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiagonalView().setDiagonalAngle((float)@<度数>))
+    }
+
+    方法 角度 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetDiagonalView().getDiagonalAngle();
+    }
+}
+
+类 锯齿切角框 <公开 基础类 = 外形框 注释 = "本容器可以设置一边为锯齿形状,一边为切角状态." 注释 = "通常可用于制作领取优惠劵的容器." 折叠 编辑时信息 = "F5FF0, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.shapes.DottedEdgesCutCornerView\nicon = \"icon\\DottedEdgesCutCornerView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n   attr{\n        name=app.shape_dottedEdgesCutCorner_topLeftSize\n        shown_name = \"左上角尺寸\"\n        desc = \"设置矩形左上角的裁切尺寸\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n  attr{\n        name=app.shape_dottedEdgesCutCorner_topRightSize\n        shown_name = \"右上角尺寸\"\n        desc = \"设置矩形右上角的裁切尺寸\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n  attr{\n        name=app.shape_dottedEdgesCutCorner_bottomLeftSize\n        shown_name = \"左下角尺寸\"\n        desc = \"设置矩形左下角的裁切尺寸\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr{\n        name=app.shape_dottedEdgesCutCorner_bottomRightSize\n        shown_name = \"右下角尺寸\"\n        desc = \"设置矩形右下角的裁切尺寸\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr{\n        name=app.shape_dot_radius\n        shown_name = \"锯齿半径\"\n        desc = \"设置锯齿半径\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n attr{\n        name=app.shape_dot_spacing\n        shown_name = \"锯齿间距\"\n        desc = \"设置锯齿间距\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name =app.shape_edge_position\n        shown_name = \"锯齿位置\"\n        desc = \"设置锯齿的位置\\r\\n\"\n        data_type = string\n        detail_type = enum\n     item\n        {\n            name = none\n            shown_name = \"无\"\n         }\n      item\n        {\n            name = all\n            shown_name = \"全部\"\n        }\n        item\n        {\n            name = bottom\n            shown_name = \"底边\"\n        }\n\n        item\n        {\n            name = top\n            shown_name = \"顶边\"\n        }\n   item\n        {\n            name = left\n            shown_name = \"左边\"\n        }\n   item\n        {\n            name = right\n            shown_name = \"右边\"\n        }\n    }\n\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (锯齿切角框, DottedEdgesCutCornerView, io.github.florent37.shapeofview.shapes.DottedEdgesCutCornerView)
+
+    方法 左上角尺寸 <公开 属性写 注释 = "设置左上角裁切尺寸">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setTopLeftCutSize((float)@<尺寸>))
+    }
+
+    方法 左上角尺寸 <公开 属性读 类型 = 小数 注释 = "读取左上角裁切的尺寸" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getTopLeftCutSize();
+    }
+
+    方法 左上角尺寸DP <公开 属性写 注释 = "设置左上角裁切尺寸(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setTopLeftCutSizeDp((float)@<尺寸>))
+    }
+
+    方法 左上角尺寸DP <公开 属性读 类型 = 小数 注释 = "读取左上角裁切的尺寸(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getTopLeftCutSizeDp();
+    }
+
+    方法 右上角尺寸 <公开 属性写 注释 = "设置右上角裁切尺寸">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setTopRightCutSize((float)@<尺寸>))
+    }
+
+    方法 右上角尺寸 <公开 属性读 类型 = 小数 注释 = "读取右上角裁切的尺寸" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getTopRightCutSize();
+    }
+
+    方法 右上角尺寸DP <公开 属性写 注释 = "设置右上角裁切尺寸(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setTopRightCutSizeDp((float)@<尺寸>))
+    }
+
+    方法 右上角尺寸DP <公开 属性读 类型 = 小数 注释 = "读取右上角裁切的尺寸(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getTopRightCutSizeDp();
+    }
+
+    方法 右下角尺寸 <公开 属性写 注释 = "设置右下角裁切尺寸">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setBottomRightCutSize((float)@<尺寸>))
+    }
+
+    方法 右下角尺寸 <公开 属性读 类型 = 小数 注释 = "读取右下角裁切的尺寸" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getBottomRightCutSize();
+    }
+
+    方法 右下角尺寸DP <公开 属性写 注释 = "设置右下角裁切尺寸(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setBottomRightCutSizeDp((float)@<尺寸>))
+    }
+
+    方法 右下角尺寸DP <公开 属性读 类型 = 小数 注释 = "读取右下角裁切的尺寸(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getBottomRightCutSizeDp();
+    }
+
+    方法 左下角尺寸 <公开 属性写 注释 = "设置左下角裁切尺寸">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setBottomLeftCutSize((float)@<尺寸>))
+    }
+
+    方法 左下角尺寸 <公开 属性读 类型 = 小数 注释 = "读取左下角裁切的尺寸" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getBottomLeftCutSize();
+    }
+
+    方法 左下角尺寸DP <公开 属性写 注释 = "设置左下角裁切尺寸(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setBottomLeftCutSizeDp((float)@<尺寸>))
+    }
+
+    方法 左下角尺寸DP <公开 属性读 类型 = 小数 注释 = "读取左下角裁切的尺寸(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getBottomLeftCutSizeDp();
+    }
+
+    方法 位置 <公开 属性写 注释 = "设置锯齿位置">
+    参数 欲设置的位置 <类型 = 锯齿位置 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().addDotEdgePosition((int)@<欲设置的位置>))
+    }
+
+    方法 位置 <公开 属性读 类型 = 锯齿位置 @禁止流程检查 = 真>
+    {
+        @ return (@dt<锯齿位置>)GetDottedEdgesCutCornerView().getDotEdgePosition();
+    }
+
+    方法 锯齿半径 <公开 属性写 注释 = "设置锯齿半径,半径越大形状越明显.">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setDotRadius((float)@<尺寸>))
+    }
+
+    方法 锯齿半径 <公开 属性读 类型 = 小数 注释 = "读取设置的锯齿半径" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getDotRadius();
+    }
+
+    方法 锯齿半径DP <公开 属性写 注释 = "设置锯齿半径,半径越大形状越明显(DP单位).">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setDotRadiusDp((float)@<尺寸>))
+    }
+
+    方法 锯齿半径DP <公开 属性读 类型 = 小数 注释 = "读取设置的锯齿半径(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getDotRadiusDp();
+    }
+
+    方法 锯齿间距 <公开 属性写 注释 = "设置锯齿之间的间距">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setDotSpacing((float)@<尺寸>))
+    }
+
+    方法 锯齿间距 <公开 属性读 类型 = 小数 注释 = "读取锯齿之间的间距" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getDotSpacing();
+    }
+
+    方法 锯齿间距DP <公开 属性写 注释 = "设置锯齿之间的间距(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDottedEdgesCutCornerView().setDotSpacingDp((float)@<尺寸>))
+    }
+
+    方法 锯齿间距DP <公开 属性读 类型 = 小数 注释 = "读取锯齿之间的间距(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetDottedEdgesCutCornerView().getDotSpacingDp();
+    }
+}
+
+类 锯齿位置 <公开 折叠 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 无 <公开 值 = 0>
+    常量 底边 <公开 值 = 1>
+    常量 顶边 <公开 值 = 2>
+    常量 左边 <公开 值 = 4>
+    常量 右边 <公开 值 = 8>
+}
+
+类 多边形框 <公开 基础类 = 外形框 注释 = "本容器可以设置多边形" 折叠 编辑时信息 = "E3FF1, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.shapes.PolygonView\nicon = \"icon\\PolygonView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n   attr{\n        name=app.shape_polygon_noOfSides\n        shown_name = \"数量\"\n        desc = \"设置多边形数量\\r\\n\"\n        data_type = int\n    }\n \n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (多边形框, PolygonView, io.github.florent37.shapeofview.shapes.PolygonView)
+
+    方法 数量 <公开 属性写 注释 = "设置多边形数量">
+    参数 欲设置的数量 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetPolygonView().setNoOfSides(@<欲设置的数量>))
+    }
+
+    方法 数量 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetPolygonView().getNoOfSides();
+    }
+}
+
+类 圆角矩形框 <公开 基础类 = 外形框 注释 = "本容器可以设置圆角矩形框." 编辑时信息 = "5CFFA, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.shapes.RoundRectView\nicon = \"icon\\RoundRectView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n      attr{\n        name=app.shape_roundRect_topLeftRadius\n        shown_name = \"左上角度数\"\n        desc = \"设置矩形左上角的圆角度数\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n  attr{\n        name=app.shape_roundRect_topRightRadius\n        shown_name = \"右上角度数\"\n        desc = \"设置矩形右上角的圆角度数\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n  attr{\n        name=app.shape_roundRect_bottomLeftRadius\n        shown_name = \"左下角度数\"\n        desc = \"设置矩形左下角的圆角度数\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr{\n        name=app.shape_roundRect_bottomRightRadius\n        shown_name = \"右下角度数\"\n        desc = \"设置矩形右下角的圆角度数\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n    attr{\n        name=app.shape_roundRect_borderWidth\n        shown_name = \"边框宽度\"\n        desc = \"设置圆角矩形的边框宽度\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n  attr\n    {\n        name = app.shape_roundRect_borderColor\n        shown_name = \"边框颜色\"\n        desc = \"设置圆角矩形的边框颜色\\r\\n\"\n        data_type = string\n       detail_type = color\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (圆角矩形框, RoundRectView, io.github.florent37.shapeofview.shapes.RoundRectView)
+
+    方法 左上角度数 <公开 属性写 注释 = "设置左上角圆角度数">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setTopLeftRadius((float)@<度数>))
+    }
+
+    方法 左上角度数 <公开 属性读 类型 = 小数 注释 = "读取左上角圆角度数" @禁止流程检查 = 真>
+    {
+        @ return (double)GetRoundRectView().getTopLeftRadius();
+    }
+
+    方法 左上角度数DP <公开 属性写 注释 = "设置左上角圆角度数(DP单位)">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setTopLeftRadiusDp((float)@<度数>))
+    }
+
+    方法 左上角度数DP <公开 属性读 类型 = 小数 注释 = "读取左上角圆角度数(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetRoundRectView().getTopLeftRadiusDp();
+    }
+
+    方法 右上角度数 <公开 属性写 注释 = "设置右上角圆角度数">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setTopRightRadius((float)@<度数>))
+    }
+
+    方法 右上角度数 <公开 属性读 类型 = 小数 注释 = "读取右上角圆角度数" @禁止流程检查 = 真>
+    {
+        @ return (double)GetRoundRectView().getTopRightRadius();
+    }
+
+    方法 右上角度数DP <公开 属性写 注释 = "设置右上角圆角度数(DP单位)">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setTopRightRadiusDp((float)@<度数>))
+    }
+
+    方法 右上角度数DP <公开 属性读 类型 = 小数 注释 = "读取右上角圆角度数(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetRoundRectView().getTopRightRadiusDp();
+    }
+
+    方法 右下角度数 <公开 属性写 注释 = "设置右下角圆角度数">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setBottomRightRadius((float)@<度数>))
+    }
+
+    方法 右下角度数 <公开 属性读 类型 = 小数 注释 = "读取右下角圆角度数" @禁止流程检查 = 真>
+    {
+        @ return (double)GetRoundRectView().getBottomRightRadius();
+    }
+
+    方法 右下角度数DP <公开 属性写 注释 = "设置右下角圆角度数(DP单位)">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setBottomRightRadiusDp((float)@<度数>))
+    }
+
+    方法 右下角度数DP <公开 属性读 类型 = 小数 注释 = "读取右下角圆角度数(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetRoundRectView().getBottomRightRadiusDp();
+    }
+
+    方法 左下角度数 <公开 属性写 注释 = "设置左下角圆角度数">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setBottomLeftRadius((float)@<度数>))
+    }
+
+    方法 左下角度数 <公开 属性读 类型 = 小数 注释 = "读取左下角圆角度数" @禁止流程检查 = 真>
+    {
+        @ return (double)GetRoundRectView().getBottomLeftRadius();
+    }
+
+    方法 左下角度数DP <公开 属性写 注释 = "设置左下角圆角度数(DP单位)">
+    参数 度数 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setBottomLeftRadiusDp((float)@<度数>))
+    }
+
+    方法 左下角度数DP <公开 属性读 类型 = 小数 注释 = "读取左下角圆角度数(DP单位)" @禁止流程检查 = 真>
+    {
+        @ return (double)GetRoundRectView().getBottomLeftRadiusDp();
+    }
+
+    方法 边框宽度 <公开 属性写 注释 = "设置边框宽度">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setBorderWidth((float)@<尺寸>))
+    }
+
+    方法 边框宽度 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetRoundRectView().getBorderWidth();
+    }
+
+    方法 边框宽度DP <公开 属性写 注释 = "设置边框宽度(DP单位)">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setBorderWidthDp((float)@<尺寸>))
+    }
+
+    方法 边框宽度DP <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetRoundRectView().getBorderWidthDp();
+    }
+
+    方法 边框颜色 <公开 属性写 @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundRectView().setBorderColor(@<颜色>))
+    }
+
+    方法 边框颜色 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return (int)GetRoundRectView().getBorderColor();
+    }
+}
+
+类 星星框 <公开 基础类 = 外形框 注释 = "本容器可以设置为星星效果" 编辑时信息 = "146FEB, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.shapes.StarView\nicon = \"icon\\StarView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n   attr{\n        name=app.shape_star_noOfPoints\n        shown_name = \"数量\"\n        desc = \"设置星星角的数量\\r\\n\"\n        data_type = int\n    }\n \n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (星星框, StarView, io.github.florent37.shapeofview.shapes.StarView)
+
+    方法 数量 <公开 属性写 注释 = "设置星星角的数量">
+    参数 欲设置的数量 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetStarView().setNoOfPoints(@<欲设置的数量>))
+    }
+
+    方法 数量 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetStarView().getNoOfPoints();
+    }
+}
+
+类 三角形框 <公开 基础类 = 外形框 注释 = "本容器可以制作三角形效果" 编辑时信息 = "16DFE9, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = io.github.florent37.shapeofview.shapes.TriangleView\nicon = \"icon\\TriangleView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n   attr{\n        name=app.shape_triangle_percentLeft\n        shown_name = \"左角位置\"\n        desc = \"设置三角形的左侧角位置,范围0-1. \\r\\n\"\n        data_type = double\n        min_value = 0\n        max_value = 1\n    }\n  attr{\n        name=app.shape_triangle_percentRight\n        shown_name = \"右角位置\"\n        desc = \"设置三角形右侧角位置,范围0-1. \\r\\n\"\n        data_type = double\n        min_value = 0\n        max_value = 1\n    }\n    attr{\n        name=app.shape_triangle_percentBottom\n        shown_name = \"底角位置\"\n        desc = \"设置三角形底部角位置,范围0-1. \\r\\n\"\n        data_type = double\n        min_value = 0\n        max_value = 1\n    }\n \n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (三角形框, TriangleView, io.github.florent37.shapeofview.shapes.TriangleView)
+
+    方法 左角位置 <公开 属性写 注释 = "当位置设置为0时,三角形的其中一个角将位于矩形左上角顶点位置." 折叠>
+    参数 位置 <类型 = 小数 注释 = "范围0-1">
+    {
+        @ GetTriangleView().setPercentLeft((float)@<位置>);
+    }
+
+    方法 左角位置 <公开 属性读 类型 = 小数 折叠 @禁止流程检查 = 真>
+    {
+        @ return (double)GetTriangleView().getPercentLeft();
+    }
+
+    方法 右角位置 <公开 属性写 注释 = "当位置设置为0时,三角形的其中一个角将位于矩形右上角顶点位置." 折叠>
+    参数 位置 <类型 = 小数 注释 = "范围0-1">
+    {
+        @ GetTriangleView().setPercentRight((float)@<位置>);
+    }
+
+    方法 右角位置 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetTriangleView().getPercentRight();
+    }
+
+    方法 底角位置 <公开 属性写 注释 = "当位置设置为0.5时,三角形的其中一个角将位于矩形底边中间位置.">
+    参数 位置 <类型 = 小数 注释 = "范围0-1">
+    {
+        @ GetTriangleView().setPercentBottom((float)@<位置>);
+    }
+
+    方法 底角位置 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetTriangleView().getPercentBottom();
+    }
+}

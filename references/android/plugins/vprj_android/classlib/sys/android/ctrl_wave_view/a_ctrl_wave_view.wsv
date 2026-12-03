@@ -1,0 +1,127 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件
+
+类 水波纹容器 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "一个可以高度定制每个波形的水波控件."
+        注释 = "开源地址：https://github.com/scwang90/MultiWaveHeader" 编辑时信息 = "147FEB, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.外部库 = "lib\\waveView.aar"
+        @安卓.窗口组件.布局配置 = "native_class = com.scwang.wave.MultiWaveHeader\nicon = \"icon\\WaveView.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (水波纹容器, WaveView, com.scwang.wave.MultiWaveHeader)
+
+    方法 置波纹数据 <公开 注释 = "自定义显示水波纹数据.">
+    参数 水波纹 <类型 = "文本型 []" 注释 = "每个成员表示一条水波纹." 注释 = "每条水波纹有五个参数,依次为水平偏移(dp),垂直偏移(dp),水平拉伸,垂直拉伸,速度(dp/s)." @常量参数 = 真>
+    {
+        如果 (水波纹 == 空对象 || 取数组成员数 (水波纹) == 0)
+        {
+            返回
+        }
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().setWaves (android.text.TextUtils.join(" ", java.util.Arrays.asList(@<水波纹>))) )
+    }
+
+    方法 水波纹高度 <公开 属性读 类型 = 整数 注释 = "获取水波纹的高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWaveView ().getWaveHeight()
+    }
+
+    方法 水波纹高度 <公开 属性写 注释 = "设置水波纹的高度值.">
+    参数 高度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().setWaveHeight(@<高度>) )
+    }
+
+    方法 水波纹速度 <公开 属性读 类型 = 小数 注释 = "获取水波纹的速度." @禁止流程检查 = 真>
+    {
+        @ return (double)GetWaveView ().getVelocity();
+    }
+
+    方法 水波纹速度 <公开 属性写 注释 = "设置水波纹的速度值.">
+    参数 速度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().setVelocity((float)@<速度>) )
+    }
+
+    方法 水波纹进度 <公开 属性读 类型 = 小数 注释 = "获取水波纹的进度." @禁止流程检查 = 真>
+    {
+        @ return (double)GetWaveView ().getProgress();
+    }
+
+    方法 水波纹进度 <公开 属性写 注释 = "设置水波纹的进度值.">
+    参数 进度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().setProgress((float)@<进度>) )
+    }
+
+    方法 颜色渐变角度 <公开 属性读 类型 = 整数 注释 = "获取水波纹的颜色渐变角度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWaveView ().getGradientAngle()
+    }
+
+    方法 颜色渐变角度 <公开 属性写 注释 = "设置水波纹的颜色渐变角度.">
+    参数 角度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().setGradientAngle(@<角度>) )
+    }
+
+    方法 渐变起始颜色 <公开 属性读 类型 = 整数 注释 = "获取水波纹的起始渐变颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWaveView ().getStartColor()
+    }
+
+    方法 渐变起始颜色 <公开 属性写 注释 = "设置水波纹的起始渐变颜色." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().setStartColor(@<颜色>) )
+    }
+
+    方法 渐变结束颜色 <公开 属性读 类型 = 整数 注释 = "获取水波纹的结束渐变颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWaveView ().getCloseColor()
+    }
+
+    方法 渐变结束颜色 <公开 属性写 注释 = "设置水波纹的结束渐变颜色." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().setCloseColor(@<颜色>) )
+    }
+
+    方法 颜色透明度 <公开 属性读 类型 = 小数 注释 = "获取水波纹的颜色透明度." @禁止流程检查 = 真>
+    {
+        @ return (double)GetWaveView ().getColorAlpha();
+    }
+
+    方法 颜色透明度 <公开 属性写 注释 = "获取水波纹的颜色透明度.">
+    参数 透明度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().setColorAlpha((float)@<透明度>) )
+    }
+
+    方法 当前动画状态 <公开 属性读 类型 = 逻辑型 注释 = "获取水波纹当前的动画状态." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWaveView ().isRunning()
+    }
+
+    方法 全屏模式 <公开 属性读 类型 = 逻辑型 注释 = "获取水波纹是否启用了全屏模式." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWaveView ().isEnableFullScreen()
+    }
+
+    方法 全屏模式 <公开 属性写 注释 = "设置水波纹是否启用全屏模式.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().setEnableFullScreen(@<启用>) )
+    }
+
+    # 方法 ---
+
+    方法 开始动画 <公开 注释 = "开始执行水波纹的动画.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().start() )
+    }
+
+    方法 停止动画 <公开 注释 = "停止执行水波纹的动画.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetWaveView ().stop() )
+    }
+}

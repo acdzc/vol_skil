@@ -1,0 +1,426 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.第三方.网络推送 <注释 = "提供相关第三方网络推送支持" @安卓.不支持安卓X = "本库不支持安卓X系统,请使用\"极光推送类X\"">
+
+类 极光推送类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对极光推送SDK(v3.1.7)进行封装.(2022.12.3更新至v4.8.5)." 注释 = "使用前请注意设置APPKEY值."
+        注释 = "由于SDK所提供的SO库文件较大,对应用程序体积大小敏感的开发者,可根据项目需求自行删除一些无关紧要的平台库SO文件再进行打包." 注释 = "极光推送官方网站:https://www.jiguang.cn" 折叠
+        编辑时信息 = "176A93, 0, 0, 0"
+        @安卓.附加清单 = "<\\@manifest><permission android:name=\"@sn<startup_package>.permission.JPUSH_MESSAGE\" android:protectionLevel=\"signature\" /> <uses-permission android:name=\"@sn<startup_package>.permission.JPUSH_MESSAGE\" /> </@manifest>"
+        @安卓.附加清单 = "<\\@manifest\\@application><activity android:name=\"cn.jpush.android.ui.PopWinActivity\" android:theme=\"@style/MyDialogStyle\" android:exported=\"false\"></activity> <activity android:name=\"cn.jpush.android.ui.PushActivity\" android:configChanges=\"orientation|keyboardHidden\" android:theme=\"@android:style/Theme.NoTitleBar\" android:exported=\"false\"> <intent-filter> <action android:name=\"cn.jpush.android.ui.PushActivity\" /> <category android:name=\"android.intent.category.DEFAULT\" /> <category android:name=\"@sn<startup_package>\" /> </intent-filter> </activity><service android:name=\"cn.jpush.android.service.PushService\" android:process=\":pushcore\" android:exported=\"false\"> <intent-filter> <action android:name=\"cn.jpush.android.intent.REGISTER\" /> <action android:name=\"cn.jpush.android.intent.REPORT\" /> <action android:name=\"cn.jpush.android.intent.PushService\" /> <action android:name=\"cn.jpush.android.intent.PUSH_TIME\" /></intent-filter></service><provider android:authorities=\"@sn<startup_package>.DataProvider\" android:name=\"cn.jpush.android.service.DataProvider\" android:process=\":pushcore\" android:exported=\"false\"/><provider android:authorities=\"@sn<startup_package>.DownloadProvider\" android:name=\"cn.jpush.android.service.DownloadProvider\" android:exported=\"true\" /><receiver android:name=\"cn.jpush.android.service.PushReceiver\" android:enabled=\"true\" android:exported=\"false\"> <intent-filter android:priority=\"1000\"> <action android:name=\"cn.jpush.android.intent.NOTIFICATION_RECEIVED_PROXY\" /> <category android:name=\"@sn<startup_package>\" /> </intent-filter> <intent-filter> <action android:name=\"android.intent.action.USER_PRESENT\" /> <action android:name=\"android.net.conn.CONNECTIVITY_CHANGE\" /> </intent-filter> <intent-filter> <action android:name=\"android.intent.action.PACKAGE_ADDED\" /> <action android:name=\"android.intent.action.PACKAGE_REMOVED\" /> <data android:scheme=\"package\" /> </intent-filter> </receiver><receiver android:name=\"cn.jpush.android.service.AlarmReceiver\" android:exported=\"false\"/></@application>"
+        @安卓.权限需求 = "android.permission.RECEIVE_USER_PRESENT\nandroid.permission.INTERNET\nandroid.permission.READ_PHONE_STATE\nandroid.permission.WRITE_EXTERNAL_STORAGE\nandroid.permission.READ_EXTERNAL_STORAGE\nandroid.permission.WRITE_SETTINGS\nandroid.permission.MOUNT_UNMOUNT_FILESYSTEMS\nandroid.permission.ACCESS_NETWORK_STATE\nandroid.permission.ACCESS_WIFI_STATE"
+        @安卓.外部资源 = "jpush\\res"
+        @安卓.外部库 = "jpush\\libs\\armeabi\\libgtcore.so\njpush\\libs\\armeabi\\libjcore400.so\njpush\\libs\\armeabi\\libquicklogin.so"
+        @安卓.外部库 = "jpush\\libs\\com.heytap.msp-push-3.1.0.aar\njpush\\libs\\HiPushSDK-v7.0.1.103.aar\njpush\\libs\\jcore-android-4.0.0.jar\njpush\\libs\\jpush-android-4.8.5.jar\njpush\\libs\\MiPush_SDK_Client_5_1_0-C.jar"
+        @安卓.附加清单 = APPKEY @安卓.附加清单 = 自定义渠道号 @禁止创建对象 = 真 @安卓.使用D8生成DEX = 真 @独有标识 = "jpush.push" @文档 = "category = \"极光推送\""
+        @安卓.附加清单 = "<\\@manifest\\@application>\n <service android:name=\"cn.jpush.android.service.JCommonService\"\n         android:enabled=\"true\"\n         android:exported=\"false\"\n         android:process=\":pushcore\">\n         <intent-filter>\n             <action android:name=\"cn.jiguang.user.service.action\" />\n         </intent-filter>\n </service>\n</@application>">
+{
+    常量 支持其他应用互拉 <公开 类型 = 文本型
+            值 = "<\\@manifest\\@application ><service android:name=\"cn.jpush.android.service.DaemonService\" android:enabled=\"true\" android:exported=\"true\"> <intent-filter> <action android:name=\"cn.jpush.android.intent.DaemonService\" /> <category android:name=\"@sn<startup_package>\" /> </intent-filter></service></@application>"
+            注释 = "用于同一设备中不同应用的JPush服务相互拉起的功能." 注释 = "欲启用该功能请在程序任意地方使用\"附加清单\"属性添加本常量." 注释 = "若不启用该功能将不拉起其他应用同时也不能被其他应用拉起."
+            编辑时信息 = "0, 6AAA4, 0, 0">
+    常量 自定义渠道号 <类型 = 文本型
+            值 = "<\\@manifest\\@application ><meta-data android:name=\"JPUSH_CHANNEL\" android:value=\"developer-default\" /></@application>"
+            注释 = "请自行修改本常量中的\"android:value\"值为自定义的渠道号,如无要求可把保持默认." 编辑时信息 = "0, 6AAA4, 0, 0">
+    常量 APPKEY <类型 = 文本型
+            值 = "<\\@manifest\\@application ><meta-data android:name=\"JPUSH_APPKEY\" android:value=\"2578f25903c3f540351069ef\" /></@application>"
+            注释 = "请自行修改本常量中的\"android:value\"值为极光开发者平台上自己的APPKEY值." 编辑时信息 = "0, 6AAA4, 0, 0">
+
+    # 静态方法 ---
+
+    方法 初始化 <公开 静态 注释 = "在使用极光推送任何功能之前,必须调用本方法以初始化SDK,否则将无法正常工作."
+            注释 = "注:仅需在程序入口处初始化一次即可全局使用,如在程序的启动类下初始化后,即使启动类已关闭或销毁,在其他窗口也可正常使用.">
+    参数 调试日志 <类型 = 逻辑型 注释 = "是否开启调试输出日志." @默认值 = 真>
+    {
+        @ cn.jpush.android.api.JPushInterface.setDebugMode(@<调试日志>); //要在init()之前调用,否则无效.
+        @ cn.jpush.android.api.JPushInterface.init(@dt<应用程序>.sGetApp ());
+    }
+
+    方法 停止推送服务 <公开 静态 注释 = "通知SDK停止推送服务,此时将完全停止极光的推送服务,收不到任何推送信息,并且调用其他命令(包括\"初始化\"命令)将会无效."
+            注释 = "注意:停止服务后,只有调用\"恢复推送服务\"方法才可以再次启动推送接收." @嵌入式方法 = "">
+    {
+        @ cn.jpush.android.api.JPushInterface.stopPush(@dt<应用程序>.sGetApp ())
+    }
+
+    方法 是否已停止服务 <公开 静态 类型 = 逻辑型 注释 = "获取当前推送服务是否已经被停止." 返回值注释 = "如果已停止返回真,未停止返回假." @嵌入式方法 = "">
+    {
+        @ cn.jpush.android.api.JPushInterface.isPushStopped(@dt<应用程序>.sGetApp ())
+    }
+
+    方法 恢复推送服务 <公开 静态 注释 = "通知SDK恢复当前已停止的推送服务." @嵌入式方法 = "">
+    {
+        @ cn.jpush.android.api.JPushInterface.resumePush(@dt<应用程序>.sGetApp ())
+    }
+
+    方法 置渠道号 <公开 静态 注释 = "动态设置当前所欲使用的渠道号." 注释 = "注意:该设置命令优先级大于在\"附加清单\"中设置的渠道号." @嵌入式方法 = "">
+    参数 渠道号 <类型 = 文本型>
+    {
+        @ cn.jpush.android.api.JPushInterface.setChannel(@dt<应用程序>.sGetApp (), @<渠道号>)
+    }
+
+    方法 置别名 <公开 静态 注释 = "调用此方法来设置别名,本方法将会覆盖之前的别名设置,操作结果将会在\"别名操作结果\"中返回." @嵌入式方法 = "">
+    参数 序列号 <类型 = 整数 注释 = "提供一个类似于标记值的序列号,用于标识本次操作.">
+    参数 别名值 <类型 = 文本型 注释 = "有效的别名组成:字母(区分大小写);数字;下划线;汉字;特殊字符@!#$&*+=.|" 注释 = "最大长度为40字节.">
+    {
+        @ cn.jpush.android.api.JPushInterface.setAlias(@dt<应用程序>.sGetApp (), @<序列号>, @<别名值>)
+    }
+
+    方法 删除别名 <公开 静态 注释 = "调用此方法删除已设置的别名,操作结果将会在\"别名操作结果\"中返回." @嵌入式方法 = "">
+    参数 序列号 <类型 = 整数 注释 = "提供一个类似于标记值的序列号,用于标识本次操作.">
+    {
+        @ cn.jpush.android.api.JPushInterface.deleteAlias(@dt<应用程序>.sGetApp (), @<序列号>)
+    }
+
+    方法 查询别名 <公开 静态 注释 = "调用此方法查询当前已设置的别名,操作结果将会在\"别名操作结果\"中返回." @嵌入式方法 = "">
+    参数 序列号 <类型 = 整数 注释 = "提供一个类似于标记值的序列号,用于标识本次操作.">
+    {
+        @ cn.jpush.android.api.JPushInterface.getAlias(@dt<应用程序>.sGetApp (), @<序列号>)
+    }
+
+    方法 置标签 <公开 静态 注释 = "调用此方法来设置标签,本方法将会覆盖之前的标签设置,操作结果将会在\"标签操作结果\"中返回." @嵌入式方法 = "">
+    参数 序列号 <类型 = 整数 注释 = "提供一个类似于标记值的序列号,用于标识本次操作.">
+    参数 标签数据集 <类型 = 文本数据集类 注释 = "提供所欲设置的标签集合.">
+    {
+        @ cn.jpush.android.api.JPushInterface.setTags(@dt<应用程序>.sGetApp (), @<序列号>, @<标签数据集>)
+    }
+
+    方法 添加标签 <公开 静态 注释 = "调用此方法来增加标签,本方法不会覆盖之前的标签设置,操作结果将会在\"标签操作结果\"中返回." @嵌入式方法 = "">
+    参数 序列号 <类型 = 整数 注释 = "提供一个类似于标记值的序列号,用于标识本次操作.">
+    参数 标签数据集 <类型 = 文本数据集类 注释 = "提供所欲添加的标签集合.">
+    {
+        @ cn.jpush.android.api.JPushInterface.addTags(@dt<应用程序>.sGetApp (), @<序列号>, @<标签数据集>)
+    }
+
+    方法 删除标签 <公开 静态 注释 = "调用此方法来删除指定的标签数据集,操作结果将会在\"标签操作结果\"中返回." @嵌入式方法 = "">
+    参数 序列号 <类型 = 整数 注释 = "提供一个类似于标记值的序列号,用于标识本次操作.">
+    参数 标签数据集 <类型 = 文本数据集类 注释 = "提供所欲删除的标签集合.">
+    {
+        @ cn.jpush.android.api.JPushInterface.deleteTags(@dt<应用程序>.sGetApp (), @<序列号>, @<标签数据集>)
+    }
+
+    方法 清空标签 <公开 静态 注释 = "调用此方法来清空所有标签数据集,操作结果将会在\"标签操作结果\"中返回." @嵌入式方法 = "">
+    参数 序列号 <类型 = 整数 注释 = "提供一个类似于标记值的序列号,用于标识本次操作.">
+    {
+        @ cn.jpush.android.api.JPushInterface.cleanTags(@dt<应用程序>.sGetApp (), @<序列号>)
+    }
+
+    方法 取所有标签 <公开 静态 注释 = "调用此方法来获取所有标签数据集,操作结果将会在\"标签操作结果\"中返回." @嵌入式方法 = "">
+    参数 序列号 <类型 = 整数 注释 = "提供一个类似于标记值的序列号,用于标识本次操作.">
+    {
+        @ cn.jpush.android.api.JPushInterface.getAllTags(@dt<应用程序>.sGetApp (), @<序列号>)
+    }
+
+    方法 检查标签绑定状态 <公开 静态 注释 = "调用此方法来检测指定标签与当前用户的绑定状态,操作结果将会在\"标签查询结果\"中返回." @嵌入式方法 = "">
+    参数 序列号 <类型 = 整数>
+    参数 标签值 <类型 = 文本型>
+    {
+        @ cn.jpush.android.api.JPushInterface.checkTagBindState(@dt<应用程序>.sGetApp (), @<序列号>, @<标签值>)
+    }
+
+    方法 置手机号码 <公开 静态 注释 = "调用此方法来设置当前手机号码,操作结果将会在\"手机号码设置结果\"中返回." 注释 = "注意:本方法仅用于极光推送的\"短信补充功能\"."
+            注释 = "即在设备无法收到推送信息的情况下,向其发送手机短信,该功能如欲启用请联系极光官方人员进行开通并且需要向极光账户内存款." @嵌入式方法 = "">
+    参数 序列号 <类型 = 整数 注释 = "提供一个类似于标记值的序列号,用于标识本次操作.">
+    参数 号码 <类型 = 文本型 注释 = "提供所欲设置的手机号码.">
+    {
+        @ cn.jpush.android.api.JPushInterface.setMobileNumber(@dt<应用程序>.sGetApp (), @<序列号>, @<号码>)
+    }
+
+    方法 取注册ID <公开 静态 类型 = 文本型 注释 = "SDK注册(初始化)成功后,可调用本方法获取唯一注册ID(RegistrationID)." 注释 = "开发者可根据此ID进行设备的点对点推送." @嵌入式方法 = "">
+    {
+        @ cn.jpush.android.api.JPushInterface.getRegistrationID(@dt<应用程序>.sGetApp ())
+    }
+
+    方法 窗口被激活 <公开 静态 注释 = "本方法用于统计分析功能,请在欲统计的窗口类的\"通知_被激活\"方法下调用本方法." @嵌入式方法 = "">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    {
+        @ cn.jpush.android.api.JPushInterface.onResume(@<当前所处窗口>)
+    }
+
+    方法 窗口失去激活 <公开 静态 注释 = "本方法用于统计分析功能,请在欲统计的窗口类的\"通知_失去激活\"方法下调用本方法." @嵌入式方法 = "">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    {
+        @ cn.jpush.android.api.JPushInterface.onPause(@<当前所处窗口>)
+    }
+
+    方法 清除所有推送通知 <公开 静态 注释 = "调用本方法以清除当前所展示的所有推送通知." @嵌入式方法 = "">
+    {
+        @ cn.jpush.android.api.JPushInterface.clearAllNotifications(@dt<应用程序>.sGetApp ())
+    }
+
+    方法 清除指定推送通知 <公开 静态 注释 = "调用本方法以清除当前所展示的指定的推送通知." @嵌入式方法 = "">
+    参数 通知ID <类型 = 整数>
+    {
+        @ cn.jpush.android.api.JPushInterface.clearNotificationById(@dt<应用程序>.sGetApp (), @<通知ID>)
+    }
+
+    方法 置推送时间约束 <公开 静态 注释 = "调用本方法以约束当前客户端在何时接收推送信息." @嵌入式方法 = "">
+    参数 天数 <类型 = 整数数据集类 注释 = "所提供的数据集天数为七天制(周日-周六)." 注释 = "提供所欲接收推送的周日-周六时间段." 注释 = "如果所提供数据集为空对象,则表示周日-周六共七天,全都接收推送."
+            注释 = "如果所提供数据集为非空,但成员数为0,则表示任何时间都不接收推送." 注释 = "数据集中所提供天数规则:0表示周日,1表示周一,以此类推." @默认值 = 空对象>
+    参数 开始时 <类型 = 整数 注释 = "提供所欲开始接收推送的小时时间点,按24小数制计算,(0-23)." @默认值 = 0>
+    参数 结束时 <类型 = 整数 注释 = "提供所欲结束接收推送的小时时间点,按24小数制计算,(0-23)." @默认值 = 23>
+    {
+        @ cn.jpush.android.api.JPushInterface.setPushTime(@dt<应用程序>.sGetApp (), @<天数>, @<开始时>, @<结束时>)
+    }
+
+    方法 置推送静默时间 <公开 静态 注释 = "设置静默推送的时间段,即类似于开启了\"免打扰\"功能的时间段,处于该时间段内收到的推送不会有任何提醒(震动或铃声)." @嵌入式方法 = "">
+    参数 开始时 <类型 = 整数 注释 = "提供所欲开始静默接收推送的小时时间点,按24小数制计算,(0-23).">
+    参数 开始分 <类型 = 整数 注释 = "提供所欲开始静默接收推送的分钟时间点,(0-59).">
+    参数 结束时 <类型 = 整数 注释 = "提供所欲结束静默接收推送的小时时间点,按24小数制计算,(0-23).">
+    参数 结束分 <类型 = 整数 注释 = "提供所欲结束静默接收推送的分钟时间点,(0-59).">
+    {
+        @ cn.jpush.android.api.JPushInterface.setSilenceTime(@dt<应用程序>.sGetApp (), @<开始时>, @<开始分>, @<结束时>, @<结束分>)
+    }
+
+    方法 请求运行时权限 <公开 静态 注释 = "在Android 6.0及以上的系统上,需要去请求一些用到的权限." 注释 = "极光推送SDK用到的一些需要请求如下权限,因为需要这些权限使统计更加精准,功能更加丰富,建议开发者调用."
+            注释 = "读电话状态,写外部存储,读外部存储,获取精确位置." @嵌入式方法 = "">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    {
+        @ cn.jpush.android.api.JPushInterface.requestPermission(@<当前所处窗口>)
+    }
+
+    方法 置省电模式启用 <公开 静态 注释 = "设置推送SDK的省电模式." @嵌入式方法 = "">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    参数 启用 <类型 = 逻辑型 注释 = "是否启用省电模式.">
+    {
+        @ cn.jpush.android.api.JPushInterface.setPowerSaveMode(@<当前所处窗口>, @<启用>)
+    }
+
+    方法 置通知最大保留条数 <公开 静态 注释 = "设置推送通知的最大保留条数." @嵌入式方法 = "">
+    参数 条数 <类型 = 整数>
+    {
+        @ cn.jpush.android.api.JPushInterface.setLatestNotificationNumber(@dt<应用程序>.sGetApp (), @<条数>)
+    }
+
+    方法 置崩溃异常上报 <公开 静态 注释 = "设置是否手机当前应用程序的崩溃异常日志并上报统计.">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ if (@<是否启用>)
+        @     cn.jpush.android.api.JPushInterface.initCrashHandler(@dt<应用程序>.sGetApp ());
+        @ else
+        @     cn.jpush.android.api.JPushInterface.stopCrashHandler(@dt<应用程序>.sGetApp ());
+    }
+
+    方法 取推送服务连接状态 <公开 静态 类型 = 逻辑型 注释 = "获取当前推送服务的连接状态." @嵌入式方法 = "">
+    {
+        @ cn.jpush.android.api.JPushInterface.getConnectionState(@dt<应用程序>.sGetApp ())
+    }
+}
+
+类 极光推送操作广播接收器类 <基础类 = 安卓广播接收器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "仅供内部使用,请查看\"极光推送操作广播接收器\"." 编辑时信息 = "16AFE9, 0, 0, 0"
+        @文档 = "category = \"极光推送.辅助类\"" @别名 = "cn.jpush.android.service.JPushMessageReceiver" @强制依赖 = "极光推送类" @禁止创建对象 = 真
+        @安卓.附加清单 = "<intent-filter><action android:name=\"cn.jpush.android.intent.RECEIVE_MESSAGE\" /><category android:name=\"@sn<startup_package>\"></category></intent-filter>">
+
+类 极光推送操作广播接收器 <公开 基础类 = 极光推送操作广播接收器类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "请自行继承本类实现相应的虚拟方法以接收对极光SDK各种操作的回调结果." 折叠
+        @文档 = "category = \"极光推送.辅助类\"" @禁止创建对象 = 真>
+{
+    方法 标签操作结果 <公开 注释 = "对标签增删查改的操作会在此方法中回调结果." @输出名 = "onTagOperatorResult" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override">
+    参数 所处上下文 <类型 = 安卓环境>
+    参数 信息对象 <类型 = 极光推送信息类>
+
+    方法 标签查询结果 <公开 注释 = "查询某个标签与当前用户的绑定状态的操作会在此方法中回调结果." @输出名 = "onCheckTagOperatorResult" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override">
+    参数 所处上下文 <类型 = 安卓环境>
+    参数 信息对象 <类型 = 极光推送信息类>
+
+    方法 别名操作结果 <公开 注释 = "对别名的操作会在此方法中回调结果." @输出名 = "onAliasOperatorResult" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override">
+    参数 所处上下文 <类型 = 安卓环境>
+    参数 信息对象 <类型 = 极光推送信息类>
+
+    方法 手机号码设置结果 <公开 注释 = "设置手机号码会在此方法中回调结果." @输出名 = "onMobileNumberOperatorResult" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override">
+    参数 所处上下文 <类型 = 安卓环境>
+    参数 信息对象 <类型 = 极光推送信息类>
+}
+
+类 极光推送广播接收器 <公开 基础类 = 安卓广播接收器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "如果开发者欲自行接管推送收到后的逻辑,请以本类为基础类,自定义推送广播接收器类,进行处理."
+        注释 = "注意:如果自行实现了本类,SDK在收到推送或者收到其他事件时,将不会再进行默认处理." 注释 = "如果不需要进行一些深入自定义的推送开发,请不要使用本类,保持SDK的默认处理即可." 折叠
+        编辑时信息 = "13FFEC, 0, 0, 0" @文档 = "category = \"极光推送.辅助类\"" @强制依赖 = "极光推送类" @禁止创建对象 = 真
+        @安卓.附加清单 = "<. android:enabled=\"true\" android:exported=\"false\"><intent-filter><action android:name=\"cn.jpush.android.intent.REGISTRATION\" /> <action android:name=\"cn.jpush.android.intent.MESSAGE_RECEIVED\" /> <action android:name=\"cn.jpush.android.intent.NOTIFICATION_RECEIVED\" /> <action android:name=\"cn.jpush.android.intent.NOTIFICATION_OPENED\" /> <action android:name=\"cn.jpush.android.intent.NOTIFICATION_CLICK_ACTION\" /> <action android:name=\"cn.jpush.android.intent.CONNECTION\" /> <category android:name=\"@sn<startup_package>\" /> </intent-filter></.>">
+{
+
+    # @begin
+    #
+    # @Override
+    # public void onReceive(android.content.Context context, android.content.Intent intent) {
+    #     android.os.Bundle bundle = intent.getExtras();
+    #     if (cn.jpush.android.api.JPushInterface.ACTION_REGISTRATION_ID.equals(intent.getAction())) {
+    #         @<获取注册ID>(bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_REGISTRATION_ID));
+    #     } else if (cn.jpush.android.api.JPushInterface.ACTION_MESSAGE_RECEIVED.equals(intent.getAction())) {
+    #         @<收到自定义消息>(bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_TITLE), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_MESSAGE), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_EXTRA), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_MSG_ID));
+    #     } else if (cn.jpush.android.api.JPushInterface.ACTION_NOTIFICATION_RECEIVED.equals(intent.getAction())) {
+    #         @<收到推送通知>(bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_NOTIFICATION_TITLE), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_ALERT), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_EXTRA), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_NOTIFICATION_ID), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_RICHPUSH_HTML_PATH), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_RICHPUSH_HTML_RES), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_MSG_ID), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_BIG_TEXT), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_BIG_PIC_PATH), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_INBOX), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_NOTI_PRIORITY), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_NOTI_CATEGORY));
+    #     } else if (cn.jpush.android.api.JPushInterface.ACTION_NOTIFICATION_OPENED.equals(intent.getAction())) {
+    #         @<推送通知被点击>(bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_NOTIFICATION_TITLE), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_ALERT), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_EXTRA), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_NOTIFICATION_ID), bundle.getString(cn.jpush.android.api.JPushInterface.EXTRA_MSG_ID));
+    #     } else if (cn.jpush.android.api.JPushInterface.ACTION_CONNECTION_CHANGE.equals(intent.getAction())) {
+    #         @<推送服务连接状态改变>(bundle.getBoolean(cn.jpush.android.api.JPushInterface.EXTRA_CONNECTION_CHANGE, false));
+    #     }
+    # }
+    #
+    # @end
+
+    方法 获取注册ID <公开 注释 = "当前客户端向极光服务器注册成功时,本方法被调用,并且返回注册ID." @虚拟方法 = 可覆盖>
+    参数 注册ID <类型 = 文本型>
+
+    方法 收到自定义消息 <公开 注释 = "当收到自定义消息推送后,本方法被调用." @虚拟方法 = 可覆盖>
+    参数 消息标题 <类型 = 文本型 注释 = "对应API消息内容的title字段.">
+    参数 消息内容 <类型 = 文本型 注释 = "对应API消息内容的message字段,对应极光推送消息界面上的\"自定义消息内容\"字段.">
+    参数 附加字段 <类型 = 文本型 注释 = "对应API消息内容的extras字段,对应极光推送消息界面上的\"可选设置\"里的附加字段.">
+    参数 消息ID <类型 = 文本型 注释 = "返回唯一消息ID.">
+
+    方法 收到推送通知 <公开 注释 = "当收到推送通知后,本方法被调用." @虚拟方法 = 可覆盖>
+    参数 通知标题 <类型 = 文本型>
+    参数 通知内容 <类型 = 文本型>
+    参数 附加字段 <类型 = 文本型>
+    参数 通知ID <类型 = 文本型 注释 = "返回通知ID,可用于清除通知.">
+    参数 网页文件路径 <类型 = 文本型 注释 = "返回富媒体推送下载的HTML的文件路径,用于在浏览框展现.">
+    参数 图片资源文件路径 <类型 = 文本型 注释 = "返回富媒体推送下载的图片资源文件名,多个文件名用\",\"分开,与网页文件路径位于同一路径.">
+    参数 消息ID <类型 = 文本型 注释 = "返回唯一消息ID.">
+    参数 大文本内容 <类型 = 文本型 注释 = "返回大文本通知样式中大文本的内容.">
+    参数 大图片路径 <类型 = 文本型 注释 = "返回大图片通知样式中大图片的路径/地址.">
+    参数 收件箱内容 <类型 = 文本型 注释 = "返回收件箱通知样式中收件箱的内容.">
+    参数 通知优先级 <类型 = 文本型 注释 = "返回通知的优先级,默认为 0,范围为 -2～2,其他值将会被忽略而采用默认.">
+    参数 通知分类 <类型 = 文本型 注释 = "返回通知分类.">
+
+    方法 推送通知被点击 <公开 注释 = "当用户点击了收到的通知时,本方法被调用." @虚拟方法 = 可覆盖>
+    参数 通知标题 <类型 = 文本型>
+    参数 通知内容 <类型 = 文本型>
+    参数 附加字段 <类型 = 文本型>
+    参数 通知ID <类型 = 文本型 注释 = "返回通知ID,可用于清除通知.">
+    参数 消息ID <类型 = 文本型 注释 = "返回唯一消息ID.">
+
+    方法 推送服务连接状态改变 <公开 注释 = "当推送服务的连接状态被改变时本方法被调用." @虚拟方法 = 可覆盖>
+    参数 当前连接 <类型 = 逻辑型 注释 = "返回当前是否处于连接状态.">
+}
+
+类 极光推送信息类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"极光推送.辅助类\"" @别名 = "cn.jpush.android.api.JPushMessage"
+        @强制依赖 = "极光推送类" @禁止创建对象 = 真>
+{
+
+    # 错误码常量 ---
+
+    常量 设置无效 <公开 类型 = 整数 值 = 6001 注释 = "表示本次设置无效.">
+    常量 设置超时 <公开 类型 = 整数 值 = 6002 注释 = "表示本次设置超时.">
+    常量 别名不合法 <公开 类型 = 整数 值 = 6003 注释 = "表示设置的别名字符串不合法.">
+    常量 别名超出长度 <公开 类型 = 整数 值 = 6004 注释 = "表示设置的别名字符串已超出长度(40字节).">
+    常量 标签不合法 <公开 类型 = 整数 值 = 6005 注释 = "表示设置的标签不合法.">
+    常量 标签超出长度 <公开 类型 = 整数 值 = 6006 注释 = "表示设置的标签字符串已超出长度(40字节).">
+    常量 标签超出数量 <公开 类型 = 整数 值 = 6007 注释 = "表示设置的标签数量超出限制(1000个).">
+    常量 标签超出总长 <公开 类型 = 整数 值 = 6008 注释 = "表示设置的标签超出总长度限制(5000字节).">
+    常量 未知错误 <公开 类型 = 整数 值 = 6009 注释 = "表示由于权限问题导致推送服务启动异常,具体原因请查看日志输出信息.">
+    常量 操作频繁 <公开 类型 = 整数 值 = 6011 注释 = "表示短时间内操作过于频繁,10s内设置标签或别名大于10次,或10s内设置手机号码大于3次.">
+    常量 服务停用设置 <公开 类型 = 整数 值 = 6012 注释 = "表示在当前推送服务停用的状态下设置了标签或别名,将会返回该错误.">
+    常量 时间轴异常 <公开 类型 = 整数 值 = 6013 注释 = "表示用户的设备时间轴异常.">
+    常量 服务器繁忙 <公开 类型 = 整数 值 = 6014 注释 = "表示极光服务器繁忙,建议重试.">
+    常量 APPKEY黑名单 <公开 类型 = 整数 值 = 6015 注释 = "表示当前所使用的APPKEY处于极光黑名单中,请联系极光官方解除.">
+    常量 无效用户 <公开 类型 = 整数 值 = 6016>
+    常量 无效请求 <公开 类型 = 整数 值 = 6017>
+    常量 标签数量过多 <公开 类型 = 整数 值 = 6018 注释 = "标签数量过多.">
+    常量 查询请求已过期 <公开 类型 = 整数 值 = 6019 注释 = "查询请求已过期.">
+    常量 别名标签操作暂停 <公开 类型 = 整数 值 = 6020 注释 = "标签/别名的操作已暂停,建议过一段时间再进行操作.">
+    常量 标签操作繁忙 <公开 类型 = 整数 值 = 6021>
+    常量 别名操作繁忙 <公开 类型 = 整数 值 = 6022>
+    常量 手机号不合法 <公开 类型 = 整数 值 = 6023>
+    常量 服务器内部错误 <公开 类型 = 整数 值 = 6024>
+    常量 手机号太长 <公开 类型 = 整数 值 = 6025>
+    常量 数据包体太大 <公开 类型 = 整数 值 = 6026>
+    常量 注册失败 <公开 类型 = 整数 值 = -997 注释 = "(一般是由于没有网络造成的)如果确保设备网络正常,还是一直遇到此问题,则还有另外一个原因:极光服务器端拒绝注册."
+            注释 = "而这个的原因一般是:你当前App的应用包名以及AppKey,与你在极光上注册的应用的应用包名与AppKey不相同.">
+    常量 程序包名不匹配 <公开 类型 = 整数 值 = 1005 注释 = "请检查客户端配置的包名与极光官网对应Appkey应用下配置的包名是否一致.">
+    常量 APPKEY非法 <公开 类型 = 整数 值 = 1008 注释 = "请到极光官网检查此应用信息中的Appkey,确认无误.">
+    常量 SDK不匹配 <公开 类型 = 整数 值 = 1009 注释 = "所使用SDK版本太低.">
+    常量 网络连接断开 <公开 类型 = 整数 值 = -996 注释 = "网络连接断开">
+    常量 网络连接超时 <公开 类型 = 整数 值 = -994>
+
+    方法 别名 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前信息对象的别名字段." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    {
+        @ @<欲操作本对象>.getAlias()
+    }
+
+    方法 别名 <公开 静态 属性写 注释 = "设置当前信息对象的别名字段.">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    参数 欲设置别名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setAlias(@<欲设置别名>);
+    }
+
+    方法 查询标签 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前信息对象的查询标签." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    {
+        @ @<欲操作本对象>.getCheckTag()
+    }
+
+    方法 查询标签 <公开 静态 属性写 注释 = "设置当前信息对象的查询标签.">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    参数 标签 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setCheckTag(@<标签>);
+    }
+
+    方法 手机号码 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前信息对象包含的手机号码." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    {
+        @ @<欲操作本对象>.getMobileNumber()
+    }
+
+    方法 手机号码 <公开 静态 属性写 注释 = "设置当前信息对象包含的手机号码.">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    参数 号码 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setMobileNumber(@<号码>);
+    }
+
+    方法 错误码 <公开 静态 属性读 类型 = 整数 注释 = "获取当前信息对象的错误码." 返回值注释 = "0表示操作成功,其他错误码请参考本类提供的常量." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    {
+        @ @<欲操作本对象>.getErrorCode()
+    }
+
+    方法 错误码 <公开 静态 属性写 注释 = "设置当前信息对象的错误码.">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    参数 状态码 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setErrorCode(@<状态码>);
+    }
+
+    方法 序列号 <公开 静态 属性读 类型 = 整数 注释 = "获取当前信息对象的操作序列号." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    {
+        @ @<欲操作本对象>.getSequence()
+    }
+
+    方法 序列号 <公开 静态 属性写 注释 = "设置当前信息对象的操作序列号.">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    参数 参_序列号 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setSequence(@<参_序列号>);
+    }
+
+    方法 标签查询结果 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取所欲查询的标签与当前用户绑定的状态." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    {
+        @ @<欲操作本对象>.getTagCheckStateResult()
+    }
+
+    方法 标签查询结果 <公开 静态 属性写 注释 = "设置所欲查询的标签与当前用户绑定的状态.">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    参数 绑定结果 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setTagCheckStateResult(@<绑定结果>);
+    }
+
+    # 方法 ---
+
+    方法 取标签 <公开 静态 类型 = 文本数据集类 注释 = "获取当前信息对象包含的标签." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    {
+        @ @<欲操作本对象>.getTags()
+    }
+
+    方法 置标签 <公开 静态 注释 = "设置当前信息对象包含的标签." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 极光推送信息类>
+    参数 标签数据集 <类型 = 文本数据集类>
+    {
+        @ @<欲操作本对象>.setTags(@<标签数据集>)
+    }
+}
+
+#
+#

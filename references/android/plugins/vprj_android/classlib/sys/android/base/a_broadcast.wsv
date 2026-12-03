@@ -1,0 +1,1103 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "安卓广播接收器程序部件支持" @文档 = "category = \"广播接收\"">
+
+类 局部广播接收器 <公开 注释 = "  用作接收和发送本程序内部的广播信息,主要用作在本程序" 注释 = "内各个程序部件类之间传递消息/数据." 编辑时信息 = "105545, 0, 0, 0"
+        @java.外部源文件 = "lib\\java\\MyLocalBroadcastManager.java" @全局类 = 真>
+{
+
+    # 事件 ---
+
+    方法 接收到局部广播 <公开 定义事件 类型 = 整数 注释 = "当本对象接收到匹配的局部广播后,本事件被发送." 注释 = "注意: 本方法会在程序的UI主线程中执行,因此不要在其中进行长时间的操作;">
+    参数 启动信息 <类型 = 启动信息类 注释 = "  提供发送广播时所提供的启动信息,必定不为空对象..">
+    参数 载入参数 <类型 = "对象类 []" 注释 = "  提供发送此局部广播时所传递过来的所有参数(\"同步发送局部广播\"方法传递)" 注释 = "  注意: 发送此局部广播时所传递过来的所有基本数据类型参数均已经被自动转换为对应的"
+            注释 = "封装类对象,所以取用时需要使用对象类的对应\"对象到xxx\"方法将其转换回去.">
+    参数 参数数目 <类型 = 整数 注释 = "  提供\"载入参数\"数组的成员数目,如果为0,则\"载入参数\"可能为空对象.">
+
+    # 普通方法 ---
+
+    方法 发送局部广播 <公开 静态 注释 = "发送所指定的局部广播到本程序内部已登记的所有匹配局部广播接收器上." 注释 = "本方法发送广播后立即返回,并不等待所有匹配的局部广播接收器处理完毕." @嵌入式方法 = "">
+    参数 所需求动作文本 <类型 = 文本型 注释 = "  提供用作匹配具体广播接收器的动作文本,只有定义了该动作文本的广播接收器才会被启动.">
+    参数 附带数据包 <类型 = 数据包类 注释 = "  提供欲传递到被启动局部广播接收器的\"接收到局部广播\"事件的\"启动信息\"参数内的附带数" 注释 = "据包(可调用其\"取附带数据包\"方法取出),空对象表示无."
+            @默认值 = 空对象>
+    {
+        @ @dt<局部广播接收器>.sMySendLocalBroadcast (@<所需求动作文本>, @<附带数据包>, false)
+    }
+
+    方法 同步发送局部广播 <公开 静态 注释 = "发送所指定的局部广播到本程序内部已登记的所有匹配局部广播接收器上." 注释 = "本方法发送广播后会等待所有匹配的局部广播接收器处理完毕后才会返回." @嵌入式方法 = "">
+    参数 所需求动作文本 <类型 = 文本型 注释 = "  提供用作匹配具体广播接收器的动作文本,只有定义了该动作文本的广播接收器才会被启动.">
+    参数 欲传递参数 <注释 = "  提供欲传递到欲启动局部广播接收器的所有参数数据,该参数数据将在\"接收到局部广播\"事" 注释 = "件中传递给被启动局部广播接收器对象." @匹配类型 = 所有类型 @可扩展 = "">
+    {
+        @ @dt<局部广播接收器>.sMySendLocalBroadcast (@<所需求动作文本>, null, true, @<欲传递参数>)
+    }
+
+    方法 登记 <公开 注释 = "登记本局部广播接收器对象. 如果本对象先前已经调用本方法登记过,则先前的登记将被自动覆盖." 注释 = "注意:" 注释 = "  1. 局部广播接收器对象只有调用本方法登记后才能接收到局部广播;"
+            注释 = "  2. 不再使用本广播接收器后,必须调用\"取消登记\"方法取消其登记,否则将形成内存垃圾." @嵌入式方法 = "">
+    参数 所匹配动作文本 <类型 = 文本型 注释 = "  指定用来匹配所发送局部广播的所有动作文本,只要其中任一文本与所发送广播的动作文本内容相" 注释 = "同即表示匹配." @可扩展 = "">
+    {
+        @ @sn<this>.MyRegisterLocalReceiver (@<所匹配动作文本>)
+    }
+
+    方法 取消登记 <公开 注释 = "取消先前进行的登记,登记本局部广播接收器后必须调用本方法取消登记.">
+    {
+        @ if (m_receiver != null) {
+        @     MyLocalBroadcastManager.getInstance (@dt<应用程序>.sGetApp ()).unregisterReceiver (m_receiver);
+        @     m_receiver = null;
+        @ }
+    }
+
+    方法 是否已登记 <公开 类型 = 逻辑型 注释 = "返回本局部广播接收器对象是否已经登记" @禁止流程检查 = 真>
+    {
+        @ return (m_receiver != null);
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # android.content.BroadcastReceiver m_receiver;  // 记录当前所登记的局部广播接收器,为null表示未登记.
+    # static final String cs_strLocalBroadcastReceiverStartParams = "@lbr_start_params";  // 用作传递参数到被启动局部广播接收器
+    #
+    # // 发送局部广播消息
+    # public static void sMySendLocalBroadcast (String strAction, android.os.Bundle bundle, boolean blSync, Object... params) {
+    #     @dt<全局数据存储器类> objCache = @dt<应用程序>.sGetGlobalDataCache ();  // 获得全局缓冲区对象
+    #     int nParamDataIdentifier = 0;
+    #
+    #     @m<RUN_E> (
+    #         android.content.Intent objIntent = new android.content.Intent (strAction);
+    #         MyLocalBroadcastManager lbm = MyLocalBroadcastManager.getInstance (@dt<应用程序>.sGetApp ());
+    #
+    #         if (blSync) {  // 同步发送?
+    #             if (params != null && params.length > 0) {
+    #                 nParamDataIdentifier = objCache.Push (params);  // 压入待传递参数数据
+    #                 objIntent.putExtra (cs_strLocalBroadcastReceiverStartParams, nParamDataIdentifier);  // 传递服务启动参数数据
+    #             }
+    #
+    #             lbm.sendBroadcastSync (objIntent);
+    #         }
+    #         else {
+    #             if (bundle != null)
+    #                 objIntent.putExtras (bundle);
+    #
+    #             lbm.sendBroadcast (objIntent);
+    #         } )
+    #
+    #     objCache.Remove (nParamDataIdentifier);  // 清除可能被记录的所有全局数据
+    # }
+    #
+    # // 登记局部广播接收器
+    # public void MyRegisterLocalReceiver (String... saryActions) {
+    #     @<取消登记> ();  // 取消现有登记
+    #
+    #     if (saryActions == null || saryActions.length == 0)  // 没有提供任何动作文本?
+    #         return;
+    #
+    #     m_receiver = new android.content.BroadcastReceiver () {
+    #         public void onReceive (android.content.Context context, android.content.Intent intent) {
+    #             // 获得发送广播时所传递过来的参数
+    #             Object[] aryParams = @dt<应用程序>.sGetGlobalDataCache ().Pop (
+    #                 intent.getIntExtra (cs_strLocalBroadcastReceiverStartParams, 0));
+    #             @<接收到局部广播> (intent, aryParams, (aryParams == null ? 0 : aryParams.length));
+    #         }
+    #     };
+    #
+    #     android.content.IntentFilter filter = new android.content.IntentFilter ();
+    #     for (String strAction : saryActions)
+    #         filter.addAction (strAction);
+    #
+    #     MyLocalBroadcastManager.getInstance (@dt<应用程序>.sGetApp ()).registerReceiver (m_receiver, filter);
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 全局广播动态接收器 <公开 注释 = "用作动态登记接收来自安卓系统或者其它安卓程序的有序/无序广播通知" @全局类 = 真>
+{
+
+    # 事件 ---
+
+    方法 接收到全局广播 <公开 定义事件 类型 = 整数 注释 = "当本对象接收到匹配的安卓系统全局广播后,本事件被发送." 注释 = "注意:" 注释 = "  1. 本方法会在程序的UI主线程中执行,因此不要在其中进行长时间的操作;"
+            注释 = "  2. 如果需要在接收到广播后处理长时间的任务,最好的方法就是调用\"应用程序\"类的" 注释 = "\"启动服务\"/\"启动服务2\"方法启动一个\"异步服务\"来处理;"
+            注释 = "  3. 如果需要在其它类中执行相关操作,可以通过发送局部广播来启动其它类中的相关" 注释 = "处理代码.">
+    参数 接收器对象 <类型 = 安卓广播接收器 注释 = "提供所对应的具体安卓广播接收器对象">
+    参数 启动信息 <类型 = 启动信息类 注释 = "提供发送广播时所提供的启动信息,必定不为空对象.">
+
+    # 普通方法 ---
+    #
+    # 广播接收器的"启动信息"参数内"附带数据包"中相关字段的名称: --
+
+    常量 按键字段名 <公开 类型 = 文本型 值 = @android.content.Intent.EXTRA_KEY_EVENT 注释 = "用作记录按键信息,字段类型为\"按键信息类\".">
+    常量 电话号码字段名 <公开 类型 = 文本型 值 = @android.content.Intent.EXTRA_PHONE_NUMBER 注释 = "用作记录电话号码信息,字段类型为文本型.">
+    常量 底座状态字段名 <公开 类型 = 文本型 值 = @android.content.Intent.EXTRA_DOCK_STATE 注释 = "用作记录设备当前所处的底座状态,字段类型为整数. 具体值意义为:"
+            注释 = "  0: 未插入底座;" 注释 = "  1: 插入了一个桌面底座;" 注释 = "  2: 插入了一个车载底座;" 注释 = "  3: 插入了一个模拟信号(低端)底座;"
+            注释 = "  4: 插入了一个数字信号(高端)底座.">
+
+    # "登记"方法的"所匹配动作文本"参数可用常量值: --
+
+    常量 熄屏 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_SCREEN_OFF 注释 = "设备屏幕关闭" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 亮屏 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_SCREEN_ON 注释 = "设备屏幕点亮" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 停止睡眠 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_DREAMING_STOPPED 注释 = "设备退出睡眠状态" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 开始睡眠 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_DREAMING_STARTED 注释 = "设备进入睡眠状态" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 用户进入 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_USER_PRESENT 注释 = "用户解锁进入主界面" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 时钟广播 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_TIME_TICK 注释 = "系统时钟广播,每分钟发送一次." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 时间改变 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_TIME_CHANGED 注释 = "系统时间被改变" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 日期改变 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_DATE_CHANGED 注释 = "系统日期被改变" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 时区改变 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_TIMEZONE_CHANGED 注释 = "系统时区被改变"
+            注释 = "可以通过读取\"启动信息\"参数内\"附带数据包\"中的\"time-zone\"文本型字段获得当前时区ID" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 系统启动完毕 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_BOOT_COMPLETED
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供定义的动作文本用作对比." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 系统对话框关闭 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_CLOSE_SYSTEM_DIALOGS 注释 = "当用户操作导致一个临时的系统对话框将被关闭时发送"
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 应用程序被安装 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_PACKAGE_ADDED
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 应用程序被替换 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_PACKAGE_REPLACED
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 应用程序被卸载 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_PACKAGE_REMOVED
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 应用程序被完全卸载 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_PACKAGE_FULLY_REMOVED
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 应用程序被改变 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_PACKAGE_CHANGED
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 应用程序被重启 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_PACKAGE_RESTARTED
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 应用程序数据被清除 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_PACKAGE_DATA_CLEARED
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 应用程序被首次启动 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_PACKAGE_FIRST_LAUNCH
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 程序自身被替换 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MY_PACKAGE_REPLACED 注释 = "当前应用程序自身被新安装的版本替换"
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 设备配置被更改 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_CONFIGURATION_CHANGED 注释 = "设备的相关配置信息(譬如当前屏幕旋转方向,当前语言区域等)被改变"
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 设备区域被改变 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_LOCALE_CHANGED 注释 = "设备的当前所处区域被改变" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 电池电量改变 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_BATTERY_CHANGED 注释 = "设备电池的电量发生改变" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 电池电量太低 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_BATTERY_LOW 注释 = "设备电池的电量太低警报" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 电池电量恢复 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_BATTERY_OKAY 注释 = "设备电池的电量从太低恢复到了正常状态,前面必定发送过\"电池电量太低\"警报广播."
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 外部电源连接 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_POWER_CONNECTED 注释 = "外部电源已经连接到设备上" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 外部电源断开 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_POWER_DISCONNECTED 注释 = "先前连接的外部电源已经从设备上断开"
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 设备即将关闭 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_SHUTDOWN 注释 = "设备即将彻底关闭(不是进入睡眠状态)"
+            注释 = "一般情况下,用户程序不需要处理此广播,因为关闭前用户窗口将自动接收到被暂停通知." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 可用内存太少 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_DEVICE_STORAGE_LOW 注释 = "设备上的可用内存已经太少警报"
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 可用内存恢复 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_DEVICE_STORAGE_OK 注释 = "设备上的可用内存已经恢复到正常状态,前面必定发送过\"可用内存太少\"警报广播."
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 开始内存整理 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MANAGE_PACKAGE_STORAGE 注释 = "用户已经认可了设备上的可用内存太少警报,即将启动应用程序管理器."
+            注释 = "前面必定发送过\"可用内存太少\"警报广播." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 外部媒介被删除 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_REMOVED 注释 = "外部媒介存储设备被从本设备上移除"
+            注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介先前挂接到的磁盘目录位置." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 外部媒介取消挂接 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_UNMOUNTED 注释 = "外部媒介存储设备取消在本设备磁盘上的挂接"
+            注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介先前挂接到的磁盘目录位置." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 外部媒介正在挂接 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_CHECKING 注释 = "外部媒介存储设备已经连接到本设备上,正在对其进行磁盘检查."
+            注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 外部媒介格式不兼容 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_NOFS 注释 = "外部媒介存储设备已经连接到本设备上,但是其数据存储格式不兼容安卓系统或者尚未格式化."
+            注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 外部媒介已挂接 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_MOUNTED 注释 = "外部媒介存储设备已经连接到本设备上,并成功挂接到本设备的磁盘目录中."
+            注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 注释 = "可以通过读取\"启动信息\"参数内\"附带数据包\"中的\"read-only\"逻辑型字段获得该媒介存储设备是否为只读状态."
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 外部媒介被共享 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_SHARED
+            注释 = "外部媒介存储设备已经已经从本设备上取消挂接,因为其已经进入了\"大容量USB存储设备共享模式\"(譬如将本设备连接到了电脑)." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置."
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 错误移除外部媒介 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_BAD_REMOVAL 注释 = "外部媒介存储设备被从本设备上移除,但是没有事先取消其在本设备磁盘上的挂接."
+            注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 外部媒介无法挂接 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_UNMOUNTABLE 注释 = "外部媒介存储设备已经连接到本设备上,但是无法挂接到本设备的磁盘目录中."
+            注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 外部媒介被弹出 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_EJECT 注释 = "用户已经要求从本设备上移除该外部媒介存储设备."
+            注释 = "安卓系统将自动关闭所有在该外部媒介存储设备打开的文件" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 多媒体扫描开始 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_SCANNER_STARTED 注释 = "多媒体扫描器已经开始扫描一个磁盘目录"
+            注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该被扫描的磁盘目录" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 多媒体扫描结束 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_SCANNER_FINISHED 注释 = "多媒体扫描器已经结束对一个磁盘目录的扫描"
+            注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该被扫描的磁盘目录" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 扫描多媒体文件 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_SCANNER_SCAN_FILE 注释 = "要求多媒体扫描器扫描所指定文件并将其加入到系统的多媒体数据库中"
+            注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该被扫描的多媒体文件名" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 多媒体按钮被按下 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_MEDIA_BUTTON 注释 = "  多媒体按钮被按下."
+            注释 = "  多媒体按钮是安卓设备和其他外围设备上的硬件按钮,例如蓝牙耳机上的暂停/播放按钮等." 注释 = "  可以通过读取\"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.按键字段名\""
+            注释 = "常量的字段获得具体按键事件信息" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 照相按钮被按下 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_CAMERA_BUTTON 注释 = "  本设备上的照相按钮被按下"
+            注释 = "  可以通过读取\"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.按键字段名\"" 注释 = "常量的字段获得具体按键事件信息" 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 GTALK连接被建立 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_GTALK_SERVICE_CONNECTED
+            注释 = "已经建立了GTALK连接. GTALK是谷歌的一款聊天通讯类软件." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 GTALK连接被断开 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_GTALK_SERVICE_DISCONNECTED
+            注释 = "GTALK连接已经被断开. GTALK是谷歌的一款聊天通讯类软件." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 输入法被改变 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_INPUT_METHOD_CHANGED 注释 = "输入法已经被改变"
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 进入或退出飞行模式 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_AIRPLANE_MODE_CHANGED 注释 = "用户已经将设备进入或退出了飞行模式"
+            注释 = "设备进入飞行模式后,一些无线电功能(如蓝牙/无线局域网)将被关闭." 注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"state\"的逻辑型字段值为真表示进入飞行模式,否则为退出飞行模式."
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 头戴式设备插入或拔除 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_HEADSET_PLUG 注释 = "头戴式设备插入本设备或者从本设备拔除"
+            注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"state\"的整数型字段值为0表示拔出,为1表示插入."
+            注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"name\"的文本型字段值提供了该头戴式设备的可阅读名称."
+            注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"microphone\"的整数型字段值为1表示该设备中存在麦克风,为0表示不存在." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 电话拨出 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_NEW_OUTGOING_CALL
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 插入或拔出底座 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_DOCK_EVENT 注释 = "  设备从底座上插入或拔出"
+            注释 = "  可以通过读取\"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.底座状态字段名\"常量的整数字段获得" 注释 = "具体底座状态,具体状态值见该常量处的说明."
+            编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 用户切换到前台 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_USER_FOREGROUND 注释 = "设备的当前用户已经被切换.本广播将被发送到被切换到前台的新用户."
+            注释 = "本广播是前台广播,系统发送此广播时正在和用户进行可视化交互,因此广播接收器必须尽快处理完毕后返回." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 用户切换到后台 <公开 类型 = 文本型 值 = @android.content.Intent.ACTION_USER_BACKGROUND 注释 = "设备的当前用户已经被切换.本广播将被发送到被切换到后台的原用户."
+            注释 = "本广播是前台广播,系统发送此广播时正在和用户进行可视化交互,因此广播接收器必须尽快处理完毕后返回." 编辑时信息 = "2CCCA, 199980, 0, 0">
+    常量 接收到文字短信 <公开 类型 = 文本型 值 = "android.provider.Telephony.SMS_RECEIVED" 注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比."
+            编辑时信息 = "0, 199980, 0, 0">
+    常量 接收到数据短信 <公开 类型 = 文本型 值 = "android.intent.action.DATA_SMS_RECEIVED" 注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比."
+            编辑时信息 = "0, 199980, 0, 0">
+    常量 接收到彩信或WAP推送 <公开 类型 = 文本型 值 = "android.provider.Telephony.WAP_PUSH_RECEIVED"
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比." 编辑时信息 = "0, 199980, 0, 0">
+    常量 短信存储空间满 <公开 类型 = 文本型 值 = "android.provider.Telephony.SIM_FULL" 注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比."
+            编辑时信息 = "0, 199980, 0, 0">
+    常量 短信被拒绝 <公开 类型 = 文本型 值 = "android.provider.Telephony.SMS_REJECTED" 注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比."
+            编辑时信息 = "0, 199980, 0, 0">
+    常量 电话状态改变 <公开 类型 = 文本型 值 = @android.telephony.TelephonyManager.ACTION_PHONE_STATE_CHANGED
+            注释 = "* 本广播只能在\"全局广播静态接收器\"中接收,此处仅用作提供对应的动作文本用作对比.">
+
+    # --
+
+    方法 登记 <公开 注释 = "登记本全局广播接收器对象. 如果本对象先前已经调用本方法登记过,则先前的登记将被自动覆盖." 注释 = "注意:" 注释 = "  1. 全局广播接收器对象只有调用本方法登记后才能接收到全局广播;"
+            注释 = "  2. 不再使用本广播接收器后,必须调用\"取消登记\"方法取消其登记,否则将形成内存垃圾." @嵌入式方法 = "">
+    参数 所需要的优先级 <类型 = 整数 注释 = "  提供接收全局有序广播的优先级,优先级值越大就在所有匹配广播接收器中最先接收到广播,有效" 注释 = "值在 0 到 1000 之间." @默认值 = 0>
+    参数 所匹配动作文本 <类型 = 文本型 注释 = "  指定用来匹配所发送全局广播的所有动作文本,只要其中任一文本与所发送广播的动作文本内容" 注释 = "相同即表示匹配." 注释 = "  具体可用动作文本值见本方法前面定义的常量."
+            @可扩展 = "">
+    {
+        @ @sn<this>.MyRegisterGlobalReceiver (@<所需要的优先级>, @<所匹配动作文本>)
+    }
+
+    方法 取消登记 <公开 注释 = "取消先前进行的登记,登记本全局广播接收器后必须调用本方法取消登记.">
+    {
+        @ if (m_receiver != null) {
+        @     @dt<应用程序>.sGetApp ().unregisterReceiver (m_receiver);
+        @     m_receiver = null;
+        @ }
+    }
+
+    方法 是否已登记 <公开 类型 = 逻辑型 注释 = "返回本全局广播接收器对象是否已经登记" @禁止流程检查 = 真>
+    {
+        @ return (m_receiver != null);
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # android.content.BroadcastReceiver m_receiver;  // 记录当前所登记的全局广播接收器,为null表示未登记.
+    #
+    # // 登记全局广播接收器
+    # public void MyRegisterGlobalReceiver (int priority, String... saryActions) {
+    #     @<取消登记> ();  // 取消现有登记
+    #
+    #     if (saryActions == null || saryActions.length == 0)  // 没有提供任何动作文本?
+    #         return;
+    #
+    #     m_receiver = new android.content.BroadcastReceiver () {
+    #         public void onReceive (android.content.Context context, android.content.Intent intent) {
+    #             @<接收到全局广播> (this, intent);
+    #         }
+    #     };
+    #
+    #     android.content.IntentFilter filter = new android.content.IntentFilter ();
+    #     for (String strAction : saryActions)
+    #         filter.addAction (strAction);
+    #
+    #     // 设置优先级
+    #     // 本来最低优先级是-1000,但是小于0的优先级在某些广播中被安卓系统所保留使用(譬如"NEW_OUTGOING_CALL"),其文档中是这样说的:
+    #     //   Negative priorities are reserved for the system for this broadcast, using them may cause problems.
+    #     // 因此在此处统一规范最小值到0.
+    #     if (priority < 0)
+    #         priority = 0;
+    #     else if (priority > android.content.IntentFilter.SYSTEM_HIGH_PRIORITY)
+    #         priority = android.content.IntentFilter.SYSTEM_HIGH_PRIORITY;
+    #     filter.setPriority (priority);
+    #
+    #     @dt<应用程序>.sGetApp ().registerReceiver (m_receiver, filter);
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 全局广播静态接收器 <公开 基础类 = 安卓广播接收器 注释 = "用作静态登记接收来自安卓系统或者其它安卓程序的有序/无序广播通知" 注释 = "注意:"
+        注释 = "  1. 用户不能直接定义本类或其继承类的实例,本类实例由安卓系统根据需要自动创建;" 注释 = "  2. 本广播接收器的所有继承类的相关定义信息将被静态输出到用户程序的清单文件中;"
+        注释 = "  3. 广播监听方法: 在本类的继承类的属性表中加入类似\"安卓.附加清单 = 熄屏_高\"的属性项" 注释 = "即可监听对应的广播,如果需要同时监听多个广播,加入多个所需要的\"安卓.附加清单\"属性项即可;"
+        注释 = "  4. 在安卓系统3.1版本以后,为了加强了安全性控制,应用程序刚刚安装或被用户强行关闭后处" 注释 = "于停止状态,在这种状态下接收不到任何广播.也就是说,应用程序安装或被用户强行关闭后必须至"
+        注释 = "少再启动一次,才能接收到所监听的广播. 为了避免用户强行关闭应用程序而导致不能接收到广播," 注释 = "可以考虑基于服务在后台进行广播监听." 注释 = "  可用的属性值项见本类中定义的相关常量." @禁止创建对象 = 真>
+{
+
+    # 用作声明所接收广播的"安卓.附加清单"属性的常量值 ---
+    #
+    # 普通优先级(不要与对应最高优先级常量混用) --
+
+    常量 熄屏 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.SCREEN_OFF\" />\n</intent-filter>" 注释 = "设备屏幕关闭"
+            编辑时信息 = "0, C2216, 0, 0">
+    常量 亮屏 <公开 类型 = 文本型 值 = "<intent-filter>\n    <action android:name=\"android.intent.action.SCREEN_ON\" />\n</intent-filter>"
+            注释 = "设备屏幕点亮" 编辑时信息 = "0, C2216, 0, 0">
+    常量 用户进入 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.USER_PRESENT\" />\n</intent-filter>"
+            注释 = "用户解锁进入主界面" 编辑时信息 = "0, C2216, 0, 0">
+    常量 时间改变 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.TIME_SET\" />\n</intent-filter>" 注释 = "系统时间被改变"
+            编辑时信息 = "0, C2216, 0, 0">
+    常量 日期改变 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.DATE_CHANGED\" />\n</intent-filter>"
+            注释 = "系统日期被改变" 编辑时信息 = "0, C2216, 0, 0">
+    常量 时区改变 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.TIMEZONE_CHANGED\" />\n</intent-filter>"
+            注释 = "系统时区被改变" 注释 = "可以通过读取\"启动信息\"参数内\"附带数据包\"中的\"time-zone\"文本型字段获得当前时区ID" 编辑时信息 = "0, C2216, 0, 0">
+    常量 系统启动完毕 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.BOOT_COMPLETED\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_BOOT_COMPLETED\" />\n</@manifest>"
+            注释 = "当系统启动完毕后发送一次" 编辑时信息 = "0, C2216, 0, 0">
+    常量 系统对话框关闭 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.CLOSE_SYSTEM_DIALOGS\" />\n</intent-filter>"
+            注释 = "当用户操作导致一个临时的系统对话框将被关闭时发送" 编辑时信息 = "0, C2216, 0, 0">
+    常量 应用程序被安装 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.PACKAGE_ADDED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某新应用程序已经安装在设备上." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 注释 = "注意被安装的应用程序自身将不会收到此广播."
+            编辑时信息 = "0, C2216, 0, 0">
+    常量 应用程序被替换 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.PACKAGE_REPLACED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某已有应用程序的最新版本已经安装到设备上将其旧版本替换掉." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 编辑时信息 = "0, C2216, 0, 0">
+    常量 应用程序被卸载 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.PACKAGE_REMOVED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某已有应用程序被从设备上卸载,被卸载应用程序自身不会接收到本广播." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 编辑时信息 = "0, C2216, 0, 0">
+    常量 应用程序被完全卸载 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.PACKAGE_FULLY_REMOVED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某已有应用程序及其所有私有数据均被从设备上删除,被卸载应用程序自身不会接收到本广播." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 编辑时信息 = "0, C2216, 0, 0">
+    常量 应用程序被改变 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.PACKAGE_CHANGED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某已有应用程序的某些程序部件被允许/禁止" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 编辑时信息 = "0, C2216, 0, 0">
+    常量 应用程序被重启 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.PACKAGE_RESTARTED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某应用程序被用户重新启动,该应用程序的所有运行时状态(如闹钟/通知等)都将被清除." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名."
+            注释 = "注意该被重启的应用程序将不会收到此广播." 编辑时信息 = "0, C2216, 0, 0">
+    常量 应用程序数据被清除 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.PACKAGE_DATA_CLEARED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某应用程序的数据被用户清除" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 注释 = "注意该被清除数据的应用程序将不会收到此广播."
+            编辑时信息 = "0, C2216, 0, 0">
+    常量 应用程序被首次启动 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.PACKAGE_FIRST_LAUNCH\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "当应用程序被首次启动时发送到应用程序的安装包" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 编辑时信息 = "0, C2216, 0, 0">
+    常量 程序自身被替换 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MY_PACKAGE_REPLACED\" />\n</intent-filter>"
+            注释 = "当前应用程序自身被新安装的版本替换" 编辑时信息 = "0, C2216, 0, 0">
+    常量 设备区域被改变 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.LOCALE_CHANGED\" />\n</intent-filter>"
+            注释 = "设备的当前所处区域被改变" 编辑时信息 = "0, C2216, 0, 0">
+    常量 电池电量太低 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.BATTERY_LOW\" />\n</intent-filter>"
+            注释 = "设备电池的电量太低警报" 编辑时信息 = "0, C2216, 0, 0">
+    常量 电池电量恢复 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.BATTERY_OKAY\" />\n</intent-filter>"
+            注释 = "设备电池的电量从太低恢复到了正常状态,前面必定发送过\"电池电量太低\"警报广播." 编辑时信息 = "0, C2216, 0, 0">
+    常量 外部电源连接 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.ACTION_POWER_CONNECTED\" />\n</intent-filter>"
+            注释 = "外部电源已经连接到设备上" 编辑时信息 = "0, C2216, 0, 0">
+    常量 外部电源断开 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.ACTION_POWER_DISCONNECTED\" />\n</intent-filter>"
+            注释 = "先前连接的外部电源已经从设备上断开" 编辑时信息 = "0, C2216, 0, 0">
+    常量 设备即将关闭 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.ACTION_SHUTDOWN\" />\n</intent-filter>"
+            注释 = "设备即将彻底关闭(不是进入睡眠状态)" 注释 = "一般情况下,用户程序不需要处理此广播,因为关闭前用户窗口将自动接收到被暂停通知." 编辑时信息 = "0, C2216, 0, 0">
+    常量 可用内存太少 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.DEVICE_STORAGE_LOW\" />\n</intent-filter>"
+            注释 = "设备上的可用内存已经太少警报" 编辑时信息 = "0, C2216, 0, 0">
+    常量 可用内存恢复 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.DEVICE_STORAGE_OK\" />\n</intent-filter>"
+            注释 = "设备上的可用内存已经恢复到正常状态,前面必定发送过\"可用内存太少\"警报广播." 编辑时信息 = "0, C2216, 0, 0">
+    常量 开始内存整理 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MANAGE_PACKAGE_STORAGE\" />\n</intent-filter>"
+            注释 = "用户已经认可了设备上的可用内存太少警报,即将启动应用程序管理器." 注释 = "前面必定发送过\"可用内存太少\"警报广播." 编辑时信息 = "0, C2216, 0, 0">
+    常量 外部媒介被删除 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_REMOVED\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备被从本设备上移除" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介先前挂接到的磁盘目录位置." 编辑时信息 = "0, C2216, 0, 0">
+    常量 外部媒介取消挂接 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_UNMOUNTED\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备取消在本设备磁盘上的挂接" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介先前挂接到的磁盘目录位置." 编辑时信息 = "0, C2216, 0, 0">
+    常量 外部媒介正在挂接 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_CHECKING\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备已经连接到本设备上,正在对其进行磁盘检查." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "0, C2216, 0, 0">
+    常量 外部媒介格式不兼容 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_NOFS\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备已经连接到本设备上,但是其数据存储格式不兼容安卓系统或者尚未格式化." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置."
+            编辑时信息 = "0, C2216, 0, 0">
+    常量 外部媒介已挂接 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_MOUNTED\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备已经连接到本设备上,并成功挂接到本设备的磁盘目录中." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置."
+            注释 = "可以通过读取\"启动信息\"参数内\"附带数据包\"中的\"read-only\"逻辑型字段获得该媒介存储设备是否为只读状态." 编辑时信息 = "0, C2216, 0, 0">
+    常量 外部媒介被共享 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_SHARED\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备已经已经从本设备上取消挂接,因为其已经进入了\"大容量USB存储设备共享模式\"(譬如将本设备连接到了电脑)." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置."
+            编辑时信息 = "0, C2216, 0, 0">
+    常量 错误移除外部媒介 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_BAD_REMOVAL\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备被从本设备上移除,但是没有事先取消其在本设备磁盘上的挂接." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "0, C2216, 0, 0">
+    常量 外部媒介无法挂接 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_UNMOUNTABLE\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备已经连接到本设备上,但是无法挂接到本设备的磁盘目录中." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "0, C2216, 0, 0">
+    常量 外部媒介被弹出 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_EJECT\" />\n</intent-filter>"
+            注释 = "用户已经要求从本设备上移除该外部媒介存储设备." 注释 = "安卓系统将自动关闭所有在该外部媒介存储设备打开的文件" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置."
+            编辑时信息 = "0, C2216, 0, 0">
+    常量 多媒体扫描开始 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_SCANNER_STARTED\" />\n</intent-filter>"
+            注释 = "多媒体扫描器已经开始扫描一个磁盘目录" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该被扫描的磁盘目录" 编辑时信息 = "0, C2216, 0, 0">
+    常量 多媒体扫描结束 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_SCANNER_FINISHED\" />\n</intent-filter>"
+            注释 = "多媒体扫描器已经结束对一个磁盘目录的扫描" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该被扫描的磁盘目录" 编辑时信息 = "0, C2216, 0, 0">
+    常量 扫描多媒体文件 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_SCANNER_SCAN_FILE\" />\n</intent-filter>"
+            注释 = "要求多媒体扫描器扫描所指定文件并将其加入到系统的多媒体数据库中" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该被扫描的多媒体文件名" 编辑时信息 = "0, C2216, 0, 0">
+    常量 多媒体按钮被按下 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.MEDIA_BUTTON\" />\n</intent-filter>"
+            注释 = "多媒体按钮被按下." 注释 = "多媒体按钮是安卓设备和其他外围设备上的硬件按钮,例如蓝牙耳机上的暂停/播放按钮等."
+            注释 = "可以通过读取\"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.按键字段名\"常量的字段获得具体按键事件信息" 编辑时信息 = "0, C2216, 0, 0">
+    常量 照相按钮被按下 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.CAMERA_BUTTON\" />\n</intent-filter>"
+            注释 = "本设备上的照相按钮被按下" 注释 = "可以通过读取\"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.按键字段名\"常量的字段获得具体按键事件信息" 编辑时信息 = "0, C2216, 0, 0">
+    常量 GTALK连接被建立 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.GTALK_CONNECTED\" />\n</intent-filter>"
+            注释 = "已经建立了GTALK连接. GTALK是谷歌的一款聊天通讯类软件." 编辑时信息 = "0, C2216, 0, 0">
+    常量 GTALK连接被断开 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.GTALK_DISCONNECTED\" />\n</intent-filter>"
+            注释 = "GTALK连接已经被断开. GTALK是谷歌的一款聊天通讯类软件." 编辑时信息 = "0, C2216, 0, 0">
+    常量 输入法被改变 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.INPUT_METHOD_CHANGED\" />\n</intent-filter>"
+            注释 = "输入法已经被改变" 编辑时信息 = "0, C2216, 0, 0">
+    常量 进入或退出飞行模式 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.AIRPLANE_MODE\" />\n</intent-filter>"
+            注释 = "用户已经将设备进入或退出了飞行模式" 注释 = "设备进入飞行模式后,一些无线电功能(如蓝牙/无线局域网)将被关闭."
+            注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"state\"的逻辑型字段值为真表示进入飞行模式,否则为退出飞行模式." 编辑时信息 = "0, C2216, 0, 0">
+    常量 头戴式设备插入或拔除 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.HEADSET_PLUG\" />\n</intent-filter>"
+            注释 = "头戴式设备插入本设备或者从本设备拔除" 注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"state\"的整数型字段值为0表示拔出,为1表示插入."
+            注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"name\"的文本型字段值提供了该头戴式设备的可阅读名称."
+            注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"microphone\"的整数型字段值为1表示该设备中存在麦克风,为0表示不存在." 编辑时信息 = "0, C2216, 0, 0">
+    常量 电话拨出 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.NEW_OUTGOING_CALL\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.PROCESS_OUTGOING_CALLS\" />\n</@manifest>"
+            注释 = "  设备即将拨出电话" 注释 = "  \"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.电话号码字段名\"常量的文本型字段内保存了最初希望拨出的电话号码."
+            注释 = "  所欲拨出的电话号码已经被存放在\"安卓广播接收器\"对象的\"结果文本\"属性中,接收到该广播后,可以通过更改"
+            注释 = "此属性值来改变所最终实际拨出的电话号码,并可通过将\"结果文本\"属性值设置为空对象来取消该电话的拨出." 注释 = "  注意:"
+            注释 = "  1. 接收到广播后不能调用广播接收器的\"中止有序广播\"中止此广播的继续发送;" 注释 = "  2. 紧急电话号码的拨出不能被中止,并且接收到广播后不能将所拨出电话号码修改为紧急电话号码;"
+            注释 = "  3. 推荐任何想获得最终实际所拨出电话号码的广播接收器将其优先级设置为0,任何想要修改所拨出电话号码的" 注释 = "     广播接收器将其优先级设置为大于0." 编辑时信息 = "0, C2216, 0, 0">
+    常量 插入或拔出底座 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.DOCK_EVENT\" />\n</intent-filter>"
+            注释 = "  设备从底座上插入或拔出" 注释 = "  可以通过读取\"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.底座状态字段名\"常量的整数字段获得具体底座状态," 注释 = "具体状态值见该常量处的说明."
+            编辑时信息 = "0, C2216, 0, 0">
+    常量 接收到文字短信 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.provider.Telephony.SMS_RECEIVED\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_SMS\" />\n</@manifest>"
+            注释 = "接收到文字短信" 注释 = "可以将所接收到的\"启动信息类\"对象传递给\"短信息类\"的\"根据启动信息创建\"方法创建对应的对象来进行具体信息解析."
+            注释 = "注意: 在某些品牌的手机里面可能对此机制进行了限制,譬如小米手机,就必须在\"安全中心\"里面明确授权才可以监听.">
+    常量 接收到数据短信 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.DATA_SMS_RECEIVED\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_SMS\" />\n</@manifest>"
+            注释 = "接收到数据短信" 注释 = "可以将所接收到的\"启动信息类\"对象传递给\"短信息类\"的\"根据启动信息创建\"方法创建对应的对象来进行具体信息解析."
+            注释 = "注意: 在某些品牌的手机里面可能对此机制进行了限制,譬如小米手机,就必须在\"安全中心\"里面明确授权才可以监听.">
+    常量 接收到彩信或WAP推送 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.provider.Telephony.WAP_PUSH_RECEIVED\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_MMS\" />\n    <uses-permission android:name=\"android.permission.RECEIVE_WAP_PUSH\" />\n</@manifest>"
+            注释 = "接收到彩信或WAP推送信息" 注释 = "可以将所接收到的\"启动信息类\"对象传递给\"WAP推送信息类\"的\"根据启动信息填写\"方法来进行具体信息解析.">
+    常量 短信存储空间满 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.provider.Telephony.SIM_FULL\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_SMS\" />\n</@manifest>"
+            注释 = "通知用作存储短信数据的空间已经满了,后续短信可能不会被保存.">
+    常量 短信被拒绝 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.provider.Telephony.SMS_REJECTED\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_SMS\" />\n</@manifest>"
+            注释 = "通知所接收到的短信已经安卓的电话子系统拒绝(有可能是用作存储短信数据的空间已经满了)">
+    常量 电话状态改变 <公开 类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.intent.action.PHONE_STATE\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.READ_PHONE_STATE\" />\n</@manifest>"
+            注释 = "通知设备的当前电话状态发生改变" 注释 = "可以将所接收到的\"启动信息类\"对象传递给\"电话状态信息类\"的\"根据启动信息填写\"方法来进行具体信息解析.">
+    常量 USB设备插入 <类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.hardware.usb.action.USB_DEVICE_ATTACHED\" />\n</intent-filter>"
+            注释 = "通知设备当前有新的USB设备插入.">
+    常量 USB设备拔出 <类型 = 文本型
+            值 = "<intent-filter>\n    <action android:name=\"android.hardware.usb.action.USB_DEVICE_DETACHED\" />\n</intent-filter>"
+            注释 = "通知设备当前有已连接的USB设备拔出.">
+
+    # 最高优先级(不要与对应普通优先级常量混用) --
+    # 使用最高优先级方便在广播接收器中调用"中止有序广播"方法中止广播的继续向后传递
+
+    常量 熄屏_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.SCREEN_OFF\" />\n</intent-filter>"
+            注释 = "设备屏幕关闭" 编辑时信息 = "0, B998E, 0, 0">
+    常量 亮屏_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.SCREEN_ON\" />\n</intent-filter>"
+            注释 = "设备屏幕点亮" 编辑时信息 = "0, B998E, 0, 0">
+    常量 用户进入_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.USER_PRESENT\" />\n</intent-filter>"
+            注释 = "用户解锁进入主界面" 编辑时信息 = "0, B998E, 0, 0">
+    常量 时间改变_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.TIME_SET\" />\n</intent-filter>"
+            注释 = "系统时间被改变" 编辑时信息 = "0, B998E, 0, 0">
+    常量 日期改变_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.DATE_CHANGED\" />\n</intent-filter>"
+            注释 = "系统日期被改变" 编辑时信息 = "0, B998E, 0, 0">
+    常量 时区改变_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.TIMEZONE_CHANGED\" />\n</intent-filter>"
+            注释 = "系统时区被改变" 注释 = "可以通过读取\"启动信息\"参数内\"附带数据包\"中的\"time-zone\"文本型字段获得当前时区ID" 编辑时信息 = "0, B998E, 0, 0">
+    常量 系统启动完毕_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.BOOT_COMPLETED\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_BOOT_COMPLETED\" />\n</@manifest>"
+            注释 = "当系统启动完毕后发送一次" 编辑时信息 = "0, B998E, 0, 0">
+    常量 系统对话框关闭_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.CLOSE_SYSTEM_DIALOGS\" />\n</intent-filter>"
+            注释 = "当用户操作导致一个临时的系统对话框将被关闭时发送" 编辑时信息 = "0, B998E, 0, 0">
+    常量 应用程序被安装_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.PACKAGE_ADDED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某新应用程序已经安装在设备上." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 注释 = "注意被安装的应用程序自身将不会收到此广播."
+            编辑时信息 = "0, B998E, 0, 0">
+    常量 应用程序被替换_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.PACKAGE_REPLACED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某已有应用程序的最新版本已经安装到设备上将其旧版本替换掉." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 编辑时信息 = "0, B998E, 0, 0">
+    常量 应用程序被卸载_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.PACKAGE_REMOVED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某已有应用程序被从设备上卸载,被卸载应用程序自身不会接收到本广播." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 编辑时信息 = "0, B998E, 0, 0">
+    常量 应用程序被完全卸载_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.PACKAGE_FULLY_REMOVED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某已有应用程序及其所有私有数据均被从设备上删除,被卸载应用程序自身不会接收到本广播." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 编辑时信息 = "0, B998E, 0, 0">
+    常量 应用程序被改变_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.PACKAGE_CHANGED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某已有应用程序的某些程序部件被允许/禁止" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 编辑时信息 = "0, B998E, 0, 0">
+    常量 应用程序被重启_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.PACKAGE_RESTARTED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某应用程序被用户重新启动,该应用程序的所有运行时状态(如闹钟/通知等)都将被清除." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名."
+            注释 = "注意该被重启的应用程序将不会收到此广播." 编辑时信息 = "0, B998E, 0, 0">
+    常量 应用程序数据被清除_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.PACKAGE_DATA_CLEARED\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "某应用程序的数据被用户清除" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 注释 = "注意该被清除数据的应用程序将不会收到此广播."
+            编辑时信息 = "0, B998E, 0, 0">
+    常量 应用程序被首次启动_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.PACKAGE_FIRST_LAUNCH\" />\n    <data android:scheme=\"package\" />\n</intent-filter>"
+            注释 = "当应用程序被首次启动时发送到应用程序的安装包" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该应用程序的具体包名." 编辑时信息 = "0, B998E, 0, 0">
+    常量 程序自身被替换_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MY_PACKAGE_REPLACED\" />\n</intent-filter>"
+            注释 = "当前应用程序自身被新安装的版本替换" 编辑时信息 = "0, B998E, 0, 0">
+    常量 设备区域被改变_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.LOCALE_CHANGED\" />\n</intent-filter>"
+            注释 = "设备的当前所处区域被改变" 编辑时信息 = "0, B998E, 0, 0">
+    常量 电池电量太低_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.BATTERY_LOW\" />\n</intent-filter>"
+            注释 = "设备电池的电量太低警报" 编辑时信息 = "0, B998E, 0, 0">
+    常量 电池电量恢复_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.BATTERY_OKAY\" />\n</intent-filter>"
+            注释 = "设备电池的电量从太低恢复到了正常状态,前面必定发送过\"电池电量太低\"警报广播." 编辑时信息 = "0, B998E, 0, 0">
+    常量 外部电源连接_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.ACTION_POWER_CONNECTED\" />\n</intent-filter>"
+            注释 = "外部电源已经连接到设备上" 编辑时信息 = "0, B998E, 0, 0">
+    常量 外部电源断开_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.ACTION_POWER_DISCONNECTED\" />\n</intent-filter>"
+            注释 = "先前连接的外部电源已经从设备上断开" 编辑时信息 = "0, B998E, 0, 0">
+    常量 设备即将关闭_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.ACTION_SHUTDOWN\" />\n</intent-filter>"
+            注释 = "设备即将彻底关闭(不是进入睡眠状态)" 注释 = "一般情况下,用户程序不需要处理此广播,因为关闭前用户窗口将自动接收到被暂停通知." 编辑时信息 = "0, B998E, 0, 0">
+    常量 可用内存太少_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.DEVICE_STORAGE_LOW\" />\n</intent-filter>"
+            注释 = "设备上的可用内存已经太少警报" 编辑时信息 = "0, B998E, 0, 0">
+    常量 可用内存恢复_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.DEVICE_STORAGE_OK\" />\n</intent-filter>"
+            注释 = "设备上的可用内存已经恢复到正常状态,前面必定发送过\"可用内存太少\"警报广播." 编辑时信息 = "0, B998E, 0, 0">
+    常量 开始内存整理_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MANAGE_PACKAGE_STORAGE\" />\n</intent-filter>"
+            注释 = "用户已经认可了设备上的可用内存太少警报,即将启动应用程序管理器." 注释 = "前面必定发送过\"可用内存太少\"警报广播." 编辑时信息 = "0, B998E, 0, 0">
+    常量 外部媒介被删除_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_REMOVED\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备被从本设备上移除" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介先前挂接到的磁盘目录位置." 编辑时信息 = "0, B998E, 0, 0">
+    常量 外部媒介取消挂接_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_UNMOUNTED\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备取消在本设备磁盘上的挂接" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介先前挂接到的磁盘目录位置." 编辑时信息 = "0, B998E, 0, 0">
+    常量 外部媒介正在挂接_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_CHECKING\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备已经连接到本设备上,正在对其进行磁盘检查." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "0, B998E, 0, 0">
+    常量 外部媒介格式不兼容_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_NOFS\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备已经连接到本设备上,但是其数据存储格式不兼容安卓系统或者尚未格式化." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置."
+            编辑时信息 = "0, B998E, 0, 0">
+    常量 外部媒介已挂接_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_MOUNTED\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备已经连接到本设备上,并成功挂接到本设备的磁盘目录中." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置."
+            注释 = "可以通过读取\"启动信息\"参数内\"附带数据包\"中的\"read-only\"逻辑型字段获得该媒介存储设备是否为只读状态." 编辑时信息 = "0, B998E, 0, 0">
+    常量 外部媒介被共享_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_SHARED\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备已经已经从本设备上取消挂接,因为其已经进入了\"大容量USB存储设备共享模式\"(譬如将本设备连接到了电脑)." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置."
+            编辑时信息 = "0, B998E, 0, 0">
+    常量 错误移除外部媒介_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_BAD_REMOVAL\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备被从本设备上移除,但是没有事先取消其在本设备磁盘上的挂接." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "0, B998E, 0, 0">
+    常量 外部媒介无法挂接_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_UNMOUNTABLE\" />\n</intent-filter>"
+            注释 = "外部媒介存储设备已经连接到本设备上,但是无法挂接到本设备的磁盘目录中." 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置." 编辑时信息 = "0, B998E, 0, 0">
+    常量 外部媒介被弹出_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_EJECT\" />\n</intent-filter>"
+            注释 = "用户已经要求从本设备上移除该外部媒介存储设备." 注释 = "安卓系统将自动关闭所有在该外部媒介存储设备打开的文件" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该媒介挂接到的磁盘目录位置."
+            编辑时信息 = "0, B998E, 0, 0">
+    常量 多媒体扫描开始_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_SCANNER_STARTED\" />\n</intent-filter>"
+            注释 = "多媒体扫描器已经开始扫描一个磁盘目录" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该被扫描的磁盘目录" 编辑时信息 = "0, B998E, 0, 0">
+    常量 多媒体扫描结束_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_SCANNER_FINISHED\" />\n</intent-filter>"
+            注释 = "多媒体扫描器已经结束对一个磁盘目录的扫描" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该被扫描的磁盘目录" 编辑时信息 = "0, B998E, 0, 0">
+    常量 扫描多媒体文件_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_SCANNER_SCAN_FILE\" />\n</intent-filter>"
+            注释 = "要求多媒体扫描器扫描所指定文件并将其加入到系统的多媒体数据库中" 注释 = "调用\"启动信息\"参数的\"取资源数据\"方法可以获得该被扫描的多媒体文件名" 编辑时信息 = "0, B998E, 0, 0">
+    常量 多媒体按钮被按下_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.MEDIA_BUTTON\" />\n</intent-filter>"
+            注释 = "多媒体按钮被按下." 注释 = "多媒体按钮是安卓设备和其他外围设备上的硬件按钮,例如蓝牙耳机上的暂停/播放按钮等."
+            注释 = "可以通过读取\"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.按键字段名\"常量的字段获得具体按键事件信息" 编辑时信息 = "0, B998E, 0, 0">
+    常量 照相按钮被按下_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.CAMERA_BUTTON\" />\n</intent-filter>"
+            注释 = "本设备上的照相按钮被按下" 注释 = "可以通过读取\"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.按键字段名\"常量的字段获得具体按键事件信息" 编辑时信息 = "0, B998E, 0, 0">
+    常量 GTALK连接被建立_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.GTALK_CONNECTED\" />\n</intent-filter>"
+            注释 = "已经建立了GTALK连接. GTALK是谷歌的一款聊天通讯类软件." 编辑时信息 = "0, B998E, 0, 0">
+    常量 GTALK连接被断开_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.GTALK_DISCONNECTED\" />\n</intent-filter>"
+            注释 = "GTALK连接已经被断开. GTALK是谷歌的一款聊天通讯类软件." 编辑时信息 = "0, B998E, 0, 0">
+    常量 输入法被改变_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.INPUT_METHOD_CHANGED\" />\n</intent-filter>"
+            注释 = "输入法已经被改变" 编辑时信息 = "0, B998E, 0, 0">
+    常量 进入或退出飞行模式_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.AIRPLANE_MODE\" />\n</intent-filter>"
+            注释 = "用户已经将设备进入或退出了飞行模式" 注释 = "设备进入飞行模式后,一些无线电功能(如蓝牙/无线局域网)将被关闭."
+            注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"state\"的逻辑型字段值为真表示进入飞行模式,否则为退出飞行模式." 编辑时信息 = "0, B998E, 0, 0">
+    常量 头戴式设备插入或拔除_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.HEADSET_PLUG\" />\n</intent-filter>"
+            注释 = "头戴式设备插入本设备或者从本设备拔除" 注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"state\"的整数型字段值为0表示拔出,为1表示插入."
+            注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"name\"的文本型字段值提供了该头戴式设备的可阅读名称."
+            注释 = "\"启动信息\"参数内\"附带数据包\"中名为\"microphone\"的整数型字段值为1表示该设备中存在麦克风,为0表示不存在." 编辑时信息 = "0, B998E, 0, 0">
+    常量 电话拨出_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.NEW_OUTGOING_CALL\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.PROCESS_OUTGOING_CALLS\" />\n</@manifest>"
+            注释 = "  设备即将拨出电话" 注释 = "  \"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.电话号码字段名\"常量的文本型字段内保存了最初希望拨出的电话号码."
+            注释 = "  所欲拨出的电话号码已经被存放在\"安卓广播接收器\"对象的\"结果文本\"属性中,接收到该广播后,可以通过更改"
+            注释 = "此属性值来改变所最终实际拨出的电话号码,并可通过将\"结果文本\"属性值设置为空对象来取消该电话的拨出." 注释 = "  注意:"
+            注释 = "  1. 接收到广播后不能调用广播接收器的\"中止有序广播\"中止此广播的继续发送;" 注释 = "  2. 紧急电话号码的拨出不能被中止,并且接收到广播后不能将所拨出电话号码修改为紧急电话号码;"
+            注释 = "  3. 推荐任何想获得最终实际所拨出电话号码的广播接收器将其优先级设置为0,任何想要修改所拨出电话号码的" 注释 = "     广播接收器将其优先级设置为大于0." 编辑时信息 = "0, B998E, 0, 0">
+    常量 插入或拔出底座_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.DOCK_EVENT\" />\n</intent-filter>"
+            注释 = "  设备从底座上插入或拔出" 注释 = "  可以通过读取\"启动信息\"参数内\"附带数据包\"中名为\"全局广播动态接收器.底座状态字段名\"常量的整数字段获得具体底座状态," 注释 = "具体状态值见该常量处的说明."
+            编辑时信息 = "0, B998E, 0, 0">
+    常量 接收到文字短信_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.provider.Telephony.SMS_RECEIVED\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_SMS\" />\n</@manifest>"
+            注释 = "接收到文字短信" 注释 = "可以将所接收到的\"启动信息类\"对象传递给\"短信息类\"的\"根据启动信息创建\"方法创建对应的对象来进行具体信息解析."
+            注释 = "注意: 在某些品牌的手机里面可能对此机制进行了限制,譬如小米手机,就必须在\"安全中心\"里面明确授权才可以监听.">
+    常量 接收到数据短信_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.DATA_SMS_RECEIVED\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_SMS\" />\n</@manifest>"
+            注释 = "接收到数据短信" 注释 = "可以将所接收到的\"启动信息类\"对象传递给\"短信息类\"的\"根据启动信息创建\"方法创建对应的对象来进行具体信息解析."
+            注释 = "注意: 在某些品牌的手机里面可能对此机制进行了限制,譬如小米手机,就必须在\"安全中心\"里面明确授权才可以监听.">
+    常量 接收到彩信或WAP推送_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.provider.Telephony.WAP_PUSH_RECEIVED\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_MMS\" />\n    <uses-permission android:name=\"android.permission.RECEIVE_WAP_PUSH\" />\n</@manifest>"
+            注释 = "接收到彩信或WAP推送信息" 注释 = "可以将所接收到的\"启动信息类\"对象传递给\"WAP推送信息类\"的\"根据启动信息填写\"方法来进行具体信息解析.">
+    常量 短信存储空间满_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.provider.Telephony.SIM_FULL\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_SMS\" />\n</@manifest>"
+            注释 = "通知用作存储短信数据的空间已经满了,后续短信可能不会被保存.">
+    常量 短信被拒绝_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.provider.Telephony.SMS_REJECTED\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.RECEIVE_SMS\" />\n</@manifest>"
+            注释 = "通知所接收到的短信已经安卓的电话子系统拒绝(有可能是用作存储短信数据的空间已经满了)">
+    常量 电话状态改变_高 <公开 类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.intent.action.PHONE_STATE\" />\n</intent-filter>\n\n<\\@manifest>\n    <uses-permission android:name=\"android.permission.READ_PHONE_STATE\" />\n</@manifest>"
+            注释 = "通知设备的当前电话状态发生改变" 注释 = "可以将所接收到的\"启动信息类\"对象传递给\"电话状态信息类\"的\"根据启动信息填写\"方法来进行具体信息解析.">
+    常量 USB设备插入_高 <类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.hardware.usb.action.USB_DEVICE_ATTACHED\" />\n</intent-filter>"
+            注释 = "通知设备当前有新的USB设备插入.">
+    常量 USB设备拔出_高 <类型 = 文本型
+            值 = "<intent-filter android:priority=\"1000\">\n    <action android:name=\"android.hardware.usb.action.USB_DEVICE_DETACHED\" />\n</intent-filter>"
+            注释 = "通知设备当前有已连接的USB设备拔出.">
+
+    # 虚拟方法 ---
+
+    方法 通知_接收到广播 <公开 注释 = "当存在广播消息匹配本广播接收器时,本广播接收器对象将被安卓系统自动创建,然后自动调用本方法." 注释 = "注意:"
+            注释 = "  1. 本方法会在程序的UI主线程中执行,因此不要在其中进行长时间的操作;" 注释 = "  2. 一旦当本方法返回,安卓系统随时都会销毁掉本广播接收器对象,因此不要在广播接收器中启用"
+            注释 = "新的线程来处理任务(因为其宿主可能随时被销毁);" 注释 = "  3. 如果需要在接收到广播后处理长时间的任务,最好的方法就是调用\"应用程序\"类的\"启动服务\"/"
+            注释 = "\"启动服务2\"方法启动一个\"异步服务\"来处理;" 注释 = "  4. 如果需要在其它类中执行相关操作,可以通过发送局部广播来启动其它类中的相关处理代码." @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓环境>
+    参数 启动信息 <类型 = 启动信息类 注释 = "提供发送广播时所提供的启动信息,必定不为空对象.">
+
+    # 相关本地代码 ---
+    #
+    # @ public void onReceive (android.content.Context context, android.content.Intent intent) {
+    # @     @<通知_接收到广播> (context, intent);
+    # @ }
+}
+
+# ===
+
+类 短信息类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示短信息." @文档 = "category = \"广播接收.辅助类\"" @别名 = "android.telephony.SmsMessage"
+        @禁止创建对象 = 真>
+{
+    方法 根据启动信息创建 <公开 静态 类型 = "短信息类 []" 注释 = "根据所提供的启动信息创建并返回对应的本对象数组" @禁止流程检查 = 真>
+    参数 启动信息对象 <类型 = 启动信息类 注释 = "  必须为接收到\"接收到文字短信\"/\"接收到数据短信\"广播动作时" 注释 = "传递到广播接收器的启动信息对象">
+    {
+        @ Object[] pdus = (Object[])@<启动信息对象>.getExtras ().get ("pdus");
+        @ android.telephony.SmsMessage[] msgs = new android.telephony.SmsMessage [pdus.length];
+        @ for (int i = 0; i < pdus.length; i++)
+        @     msgs [i] = android.telephony.SmsMessage.createFromPdu ((byte [])pdus [i]);
+        @ return msgs;
+    }
+
+    方法 创建自数据单元 <公开 静态 类型 = 短信息类 注释 = "根据指定PDU(协议数据单元)数据创建本类实例对象." @嵌入式方法 = "">
+    参数 数据 <类型 = "字节 []">
+    {
+        @ android.telephony.SmsMessage.createFromPdu(@<数据>)
+    }
+
+    方法 创建自数据单元2 <公开 静态 类型 = 短信息类 注释 = "根据指定PDU(协议数据单元)数据创建本类实例对象." @嵌入式方法 = "" @安卓.系统需求 = 23>
+    参数 数据 <类型 = "字节 []">
+    参数 格式 <类型 = 文本型 注释 = "3GPP格式的GSM/UMTS/LTE消息为\"3gpp\";3GPP2格式的CDMA/LTE消息为\"3gpp2\".">
+    {
+        @ android.telephony.SmsMessage.createFromPdu(@<数据>, @<格式>)
+    }
+
+    # 属性 ---
+
+    方法 邮件内容 <公开 静态 属性读 类型 = 文本型 注释 = "返回当前短信对象的邮件正文内容." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getEmailBody()
+    }
+
+    方法 邮件发件人 <公开 静态 属性读 类型 = 文本型 注释 = "返回当前短信对象的邮件发件人信息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getEmailFrom()
+    }
+
+    方法 记录索引 <公开 静态 属性读 类型 = 整数 注释 = "返回ICC上消息的记录索引(该索引从1开始)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getIndexOnIcc()
+    }
+
+    方法 内容 <公开 静态 属性读 类型 = 文本型 注释 = "以文本形式返回消息体内容." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getMessageBody()
+    }
+
+    方法 原始发件人 <公开 静态 属性读 类型 = 文本型 注释 = "以文本形式返回当前短信对象的发送方原始地址." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getOriginatingAddress()
+    }
+
+    方法 主题文本 <公开 静态 属性读 类型 = 文本型 注释 = "获取消息的主题内容." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getPseudoSubject()
+    }
+
+    方法 服务中心号码 <公开 静态 属性读 类型 = 文本型 注释 = "返回中继此消息的短信中心号码." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getServiceCenterAddress()
+    }
+
+    方法 状态 <公开 静态 属性读 类型 = 整数 注释 = "返回状态报告中的状态字段." 返回值注释 = "0表示已收到先前发送的消息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getStatus()
+    }
+
+    方法 读取状态 <公开 静态 属性读 类型 = 短信状态类 注释 = "返回ICC上的消息状态." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getStatusOnIcc()
+    }
+
+    方法 中心时间 <公开 静态 属性读 类型 = 长整数 注释 = "返回服务中心时间戳." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getTimestampMillis()
+    }
+
+    方法 协议标识 <公开 静态 属性读 类型 = 整数 注释 = "获取协议标识符" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getProtocolIdentifier()
+    }
+
+    方法 是否为CPHS短信 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断该短信是否为CPHS MWI开关短信." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.isCphsMwiMessage()
+    }
+
+    方法 是否为CPHS清除短信 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断该短信是否为CPHS语音邮件/消息等待指示符(MWI)清除短信." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.isMWIClearMessage()
+    }
+
+    方法 是否为CPHS设置短信 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断该短信是否为CPHS语音邮件/消息等待指示符(MWI)设置短信." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.isMWISetMessage()
+    }
+
+    方法 是否为CPHS丢弃短信 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断该短信是否为CPHS语音邮件/消息等待指示符(MWI)丢弃短信." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.isMwiDontStore()
+    }
+
+    方法 是否为替换短信 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断该短信是否为\"替换短消息\"." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.isReplace()
+    }
+
+    方法 是否为状态报告短信 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断该短信是否为\"SMS-STATUS-REPORT\"消息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.isStatusReportMessage()
+    }
+
+    方法 回复路径是否设置 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断\"Tp_reply_path\"是否已经设置." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.isReplyPathPresent()
+    }
+
+    # 方法 ---
+
+    方法 取协议数据单元 <公开 静态 类型 = "字节[]" 注释 = "获取协议单元数据(PDU)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getPdu()
+    }
+
+    方法 取用户数据 <公开 静态 类型 = "字节[]" 注释 = "返回用户数据部分." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 短信息类>
+    {
+        @ @<欲操作本对象>.getUserData()
+    }
+
+    方法 取可显示信息体 <公开 静态 类型 = 文本型 注释 = "如果是短信息,返回短信息的信息体内容;" 注释 = "如果是电子邮件,返回该邮件的信息体内容;" 注释 = "如果信息体无效,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 短信息类 注释 = "提供欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getDisplayMessageBody ()
+    }
+
+    方法 取可显示来源地址 <公开 静态 类型 = 文本型 注释 = "如果是短信息,返回短信息的来源电话号码;" 注释 = "如果是电子邮件,返回该邮件的发送方邮件地址;" 注释 = "如果来源地址无效,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 短信息类 注释 = "提供欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getDisplayOriginatingAddress ()
+    }
+
+    方法 为电子邮件 <公开 静态 类型 = 逻辑型 注释 = "返回本对象内是否记录的是电子邮件信息" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 短信息类 注释 = "提供欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.isEmail ()
+    }
+
+    方法 取显示文本 <公开 静态 类型 = 文本型 注释 = "根据所指定短信息类对象数组的内容建立并返回可显示文本">
+    参数 短信息数组 <类型 = "短信息类 []" 注释 = "提供欲建立其显示文本的短信息类对象数组">
+    {
+        如果 (短信息数组 == 空对象)
+        {
+            返回 ("")
+        }
+        变量 结果文本 <类型 = 文本缓冲区>
+        变量 短信息数目 <类型 = 整数>
+        变量 索引变量 <类型 = 整数>
+        短信息数目 = 取数组成员数 (短信息数组)
+        循环 (, 短信息数目, 索引变量)
+        {
+            结果文本.添加 ("短信息 " + 到文本 (索引变量 + 1) + ":\r\n")
+            结果文本.添加 ("来源地址: " + 短信息数组 [索引变量].取可显示来源地址 () + "\r\n")
+            结果文本.添加 ("信息内容: " + 短信息数组 [索引变量].取可显示信息体 () + "\r\n")
+            结果文本.添加 ("\r\n")
+        }
+        返回 (到文本 (结果文本))
+    }
+
+    # 静态方法 ---
+
+    方法 计算短信长度 <公开 静态 类型 = "整数[]" 注释 = "计算指定短信内容所需要耗费短信的数量以及多出来短信之前剩余的字符数量." 返回值注释 = "将会返回包含四个成员的整数数组."
+            返回值注释 = "其中 整数[0]:为所需的短信数量;整数[1]:所使用的内容单元数;整数[2]:下一条短信之前剩余的内容单元数;整数[3]:编码内容单元大小的指示符." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型 注释 = "提供所欲计算短信的内容.">
+    参数 仅7位编码 <类型 = 逻辑型 注释 = "如果为真,则不属于特定于无线电的7位编码的字符将被计数为单个空格." 注释 = "如果为假,并且短信内容包含非7位可编码字符,则使用16位编码计算长度.">
+    {
+        @ android.telephony.SmsMessage.calculateLength(@<内容>, @<仅7位编码>)
+    }
+}
+
+类 短信状态类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类定义了短信在ICC卡上当前的状态." @文档 = "category = \"广播接收.辅助类\"" @常量类 = 整数>
+{
+    常量 未读 <公开 值 = @android.telephony.SmsManager.STATUS_ON_ICC_UNREAD>
+    常量 已发送 <公开 值 = @android.telephony.SmsManager.STATUS_ON_ICC_SENT>
+    常量 已读 <公开 值 = @android.telephony.SmsManager.STATUS_ON_ICC_READ>
+    常量 未发送 <公开 值 = @android.telephony.SmsManager.STATUS_ON_ICC_UNSENT>
+}
+
+# ===
+
+类 WAP推送信息类 <公开 注释 = "用作获取WAP或彩信推送信息" @文档 = "category = \"广播接收.辅助类\"">
+{
+    变量 是否已填写 <类型 = 逻辑型 注释 = "记录本对象的内容是否已经被填写">
+    变量 ""
+    变量 事务ID <公开 类型 = 整数>
+    变量 PDU类型 <公开 类型 = 整数>
+    变量 头部信息 <公开 参考 类型 = "字节 []">
+    变量 数据信息 <公开 参考 类型 = "字节 []">
+    变量 "// 参数表" <公开 参考 类型 = 文本到文本哈希表类>
+
+    方法 根据启动信息填写 <公开 注释 = "接收到\"接收到彩信或WAP推送\"广播后,根据广播接收器接收到的启动信息填写本对象的内容.">
+    参数 启动信息对象 <类型 = 启动信息类 注释 = "必须为接收到\"接收到彩信或WAP推送\"广播动作时传递到广播接收器的启动信息对象">
+    {
+        变量 数据包对象 <参考 类型 = 数据包类>
+        数据包对象 = 启动信息对象.取附带数据包 ()
+
+        事务ID = 数据包对象.读整数字段 ("transactionId")
+        PDU类型 = 数据包对象.读整数字段 ("pduType")
+        头部信息 = 数据包对象.读字段 ("header").对象到数组 (字节)
+        数据信息 = 数据包对象.读字段 ("data").对象到数组 (字节)
+        // 参数表 = (文本到文本哈希表类)数据包对象.读字段 ("contentTypeParameters")
+
+        是否已填写 = 真
+    }
+
+    方法 已填写 <公开 类型 = 逻辑型 注释 = "返回本对象的内容是否已经被填写">
+    {
+        返回 (是否已填写)
+    }
+
+    方法 取显示文本 <公开 类型 = 文本型 注释 = "根据填写后的结果获取对应的可显示文本">
+    {
+        如果 (是否已填写 == 假)
+        {
+            返回 ("")
+        }
+
+        变量 结果文本 <类型 = 文本缓冲区>
+        结果文本.添加 ("事务ID: " + 到文本 (事务ID) + "\r\n")
+        结果文本.添加 ("PDU类型: " + 到文本 (PDU类型) + "\r\n")
+
+        如果 (头部信息 != 空对象)
+        {
+            结果文本.添加 ("头部信息: " + 字节数组到文本 (头部信息) + "\r\n")
+        }
+
+        如果 (数据信息 != 空对象)
+        {
+            结果文本.添加 ("数据信息: " + 字节数组到文本 (数据信息) + "\r\n")
+        }
+
+        // 如果 (参数表 != 空对象)
+        {
+            // 结果文本.添加 ("参数表:\r\n")
+
+            变量 "// 数据集" <参考 类型 = 文本到文本哈希表项数据集类>
+            // 数据集 = 参数表.取数据集 ()
+
+            // 如果 (数据集 != 空对象)
+            {
+                变量 "// 数据集枚举器" <参考 类型 = 文本到文本哈希表项枚举器类>
+                变量 "// 哈希表项" <参考 类型 = 文本到文本哈希表项类>
+                // 数据集枚举器 = 数据集.创建枚举器 ()
+
+                // 判断循环 (数据集枚举器.是否有下一成员 ())
+                {
+                    // 哈希表项 = 数据集枚举器.到下一成员 ()
+                    // 结果文本.添加 (哈希表项.取关键字 () + " = " + 哈希表项.取值 () + "\r\n")
+                }
+            }
+        }
+
+        返回 (到文本 (结果文本))
+    }
+}
+
+# ===
+
+类 电话接听状态 <公开 注释 = "提供电话的当前接听状态" @文档 = "category = \"广播接收.辅助类\"" @常量类 = 整数>
+{
+    常量 空闲或挂断 <公开 值 = @android.telephony.TelephonyManager.CALL_STATE_IDLE 注释 = "电话处于空闲或挂断状态">
+    常量 响铃 <公开 值 = @android.telephony.TelephonyManager.CALL_STATE_RINGING 注释 = "电话处于响铃状态">
+    常量 接听 <公开 值 = @android.telephony.TelephonyManager.CALL_STATE_OFFHOOK 注释 = "电话处于被接听状态">
+}
+
+# --
+
+类 电话状态信息类 <公开 注释 = "用作获取电话状态信息" @文档 = "category = \"广播接收.辅助类\"">
+{
+    变量 是否已填写 <类型 = 逻辑型 注释 = "记录本对象的内容是否已经被填写">
+    变量 ""
+    变量 当前接听状态 <公开 类型 = 电话接听状态 值 = 电话接听状态.空闲或挂断 注释 = "记录电话的当前接听状态">
+    变量 拨入电话号码 <公开 类型 = 文本型 注释 = "如果电话的当前接听状态为\"响铃\",则提供具体的拨入电话号码.">
+
+    方法 根据启动信息填写 <公开 注释 = "接收到\"电话状态改变\"广播后,根据广播接收器接收到的启动信息填写本对象的内容.">
+    参数 启动信息对象 <类型 = 启动信息类 注释 = "必须为接收到\"电话状态改变\"广播动作时传递到广播接收器的启动信息对象">
+    {
+        变量 数据包对象 <参考 类型 = 数据包类>
+        数据包对象 = 启动信息对象.取附带数据包 ()
+
+        常量 状态字段名 <类型 = 文本型 值 = @android.telephony.TelephonyManager.EXTRA_STATE>
+        常量 拨入电话号码字段名 <类型 = 文本型 值 = @android.telephony.TelephonyManager.EXTRA_INCOMING_NUMBER>
+        常量 ""
+        常量 空闲状态文本 <类型 = 文本型 值 = @android.telephony.TelephonyManager.EXTRA_STATE_IDLE>
+        常量 响铃状态文本 <类型 = 文本型 值 = @android.telephony.TelephonyManager.EXTRA_STATE_RINGING>
+        常量 接听状态文本 <类型 = 文本型 值 = @android.telephony.TelephonyManager.EXTRA_STATE_OFFHOOK>
+
+        变量 当前状态 <类型 = 文本型>
+        当前状态 = 数据包对象.读文本字段 (状态字段名)
+
+        如果 (当前状态 != 空对象)
+        {
+            如果 (文本相等 (当前状态, 空闲状态文本))
+            {
+                当前接听状态 = 电话接听状态.空闲或挂断
+                拨入电话号码 = ""
+                是否已填写 = 真
+                返回
+
+            }
+            否则 (文本相等 (当前状态, 响铃状态文本))
+            {
+                当前接听状态 = 电话接听状态.响铃
+                拨入电话号码 = 数据包对象.读文本字段 (拨入电话号码字段名)
+                如果 (拨入电话号码 == 空对象)
+                {
+                    拨入电话号码 = ""
+                }
+                是否已填写 = 真
+                返回
+
+            }
+            否则 (文本相等 (当前状态, 接听状态文本))
+            {
+                当前接听状态 = 电话接听状态.接听
+                是否已填写 = 真
+                返回
+            }
+        }
+
+        是否已填写 = 假
+        当前接听状态 = 电话接听状态.空闲或挂断
+        拨入电话号码 = ""
+    }
+
+    方法 取显示文本 <公开 类型 = 文本型 注释 = "根据填写后的结果获取对应的可显示文本">
+    {
+        如果 (是否已填写 == 假)
+        {
+            返回 ("")
+        }
+
+        变量 结果文本 <类型 = 文本缓冲区>
+        如果 (当前接听状态 == 电话接听状态.响铃)
+        {
+            结果文本.添加 ("响铃,拨入电话号码: " + 拨入电话号码)
+        }
+        否则 (当前接听状态 == 电话接听状态.接听)
+        {
+            结果文本.添加 ("接听,拨入电话号码: " + 拨入电话号码)
+        }
+        否则
+        {
+            结果文本.添加 ("空闲或挂断")
+        }
+
+        结果文本.添加 ("\r\n")
+        返回 (到文本 (结果文本))
+    }
+
+    方法 已填写 <公开 类型 = 逻辑型 注释 = "返回本对象的内容是否已经被填写">
+    {
+        返回 (是否已填写)
+    }
+}

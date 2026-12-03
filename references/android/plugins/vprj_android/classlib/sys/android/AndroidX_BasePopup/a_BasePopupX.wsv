@@ -1,0 +1,608 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓X.弹窗容器
+
+类 高级弹窗容器X <公开 基础类 = 基础弹窗容器 注释 = "本类为安卓X版本的高级弹窗容器." 注释 = "1.背景与主体分离,无论是背景模糊,亦或是背景颜色,甚至把背景换成您的组件,都可以通过简单的设置完成;"
+        注释 = "2.无需头疼如何计算偏移来进行位置控制;" 注释 = "3.外部点击透传、点击外部是否消失都只需要您动动手指头完成配置即可."
+        注释 = "4.因为本类拥有很高的自由度,因此我们并不能实现诸如\"一句话完成xxx\"的需求,这需要您自己根据自己的需求进行二次封装." 注释 = "开源地址：https://github.com/razerdp/BasePopup"
+        编辑时信息 = "2889B0, 0, 0, 0" @强制依赖 = "兼容系列基础类\n高级兼容系列基础类" @禁止创建对象 = 真
+        "//@安卓.Gradle依赖" = "implementation \'io.github.razerdp:BasePopup:3.2.1\'" @安卓.外部库 = "libs\\BasePopup-3.2.1.aar"
+        @独有标识 = "Base.Popup" @java.导入.安卓X忽略 = "android.support.v4.app.Fragment" @java.导入.安卓X = "androidx.fragment.app.Fragment">
+{
+
+    # @begin
+    # public @sn<current_class>(android.content.Context context) { super(context); setKeyboardAdaptive(false); }
+    # public @sn<current_class>(android.content.Context context, int width, int height) {  super(context, width, height); setKeyboardAdaptive(false); }
+    # public @sn<current_class>(Fragment fragment) {super(fragment); }
+    # public @sn<current_class>(Fragment fragment, int width, int height) {super(fragment,  width,  height); }
+    # public @sn<current_class>(android.app.Dialog dialog) { super(dialog); }
+    # public @sn<current_class>(android.app.Dialog dialog, int width, int height) { super(dialog,  width,  height); }
+    # @Override public void onViewCreated (@dt<安卓窗口组件> contentView)    {  }
+    # @Override public void onPopupLayout (android.graphics.Rect popupRect,android.graphics.Rect anchorRect)    {  }
+    # @Override protected @dt<安卓插值器动画> onCreateShowAnimation ()  {     return @<开始动画> (); }
+    # @Override protected @dt<安卓插值器动画> onCreateDismissAnimation ()  {     return @<结束动画> ();}
+    # @Override protected android.animation.Animator onCreateShowAnimator ()  {    return null;}
+    # @Override protected android.animation.Animator onCreateDismissAnimator ()  {    return null; }
+    # @Override public boolean onBeforeShow ()  {  return @<即将显示> ()==0;  }
+    # @Override public boolean onBeforeDismiss ()    {  return @<即将关闭> ()==0;  }
+    # @Override protected void onShowError (@dt<基本异常类> e)  {  @<显示错误> (e);  }
+    # @Override public void onDestroy ()  {   super.onDestroy ();  @<被销毁> ();  }
+    # @Override  public boolean onDispatchKeyEvent(@dt<按键事件类> event) {  return @<按下某键>(event) != 0;   }
+    # @Override public boolean onInterceptTouchEvent(@dt<动作事件类> event) { return @<即将发送触摸事件>(event) != 0;   }
+    # @Override public boolean onTouchEvent(@dt<动作事件类> event) {  return @<被触摸>(event) != 0;   }
+    # @Override public boolean onBackPressed () {
+    #     if (@<回退键被按下> () != 0)
+    #         return true;
+    #     return super.onBackPressed ();
+    # }
+    # @Override public boolean onOutSideTouch(@dt<动作事件类> event, boolean touchInBackground, boolean isPressed) { 
+    #     if (@<界外被触摸> (event,touchInBackground,isPressed) != 0)
+    #         return false;
+    #     return super.onOutSideTouch (event,touchInBackground,isPressed);
+    # }
+    # @Override public void onDismiss() { @<被关闭>(); }
+    # @Override public void onShowing() {  @<被显示>();  }
+    # @end
+    # 属性--
+
+    方法 支持显示前监听 <公开 属性写 注释 = "设置弹窗显示前监听,可以触发\"被显示前\"事件" @禁止流程检查 = 真>
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        @ razerdp.basepopup.BasePopupWindow.OnBeforeShowCallback mOnBeforeShowCallback = new razerdp.basepopup.BasePopupWindow.OnBeforeShowCallback(){
+        @     @Override public boolean onBeforeShow(android.view.View contentView, android.view.View anchorView, boolean hasShowAnimate){ 
+        @        return @<被显示前>(@dt<窗口组件>.sSafeGetVolView (contentView),@dt<窗口组件>.sSafeGetVolView (anchorView), hasShowAnimate)==0;    
+        @    }  };
+        @  setOnBeforeShowCallback(@<是否监听>==true ? mOnBeforeShowCallback : null);
+    }
+
+    方法 支持输入法监听 <公开 属性写 注释 = "监听输入法是否显示,可以触发\"输入法状态\"事件">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ razerdp.util.KeyboardUtils.OnKeyboardChangeListener listener = new razerdp.util.KeyboardUtils.OnKeyboardChangeListener(){
+        @     @Override public void onKeyboardChange(@dt<矩形类> keyboardBounds, boolean isVisible){ 
+        @            @<输入法状态>(keyboardBounds,isVisible);
+        @    }  };
+        @ setOnKeyboardChangeListener(@<启用>==true ? listener : null);
+    }
+
+    方法 支持按键监听 <公开 属性写 注释 = "设置按键监听,将触发\"按键事件\"">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ razerdp.basepopup.BasePopupWindow.KeyEventListener keyEventListener = new razerdp.basepopup.BasePopupWindow.KeyEventListener(){
+        @     @Override public boolean onKey(@dt<按键事件类> keyEvent){ 
+        @        return @<按键事件>(keyEvent);
+        @     }  };
+        @ setKeyEventListener(@<启用>==true ? keyEventListener : null);
+
+    }
+
+    # 方法--
+
+    方法 创建 <公开 静态 类型 = 高级弹窗容器X @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口环境>
+    参数 宽度 <类型 = 整数 @默认值 = 0>
+    参数 高度 <类型 = 整数 @默认值 = 0>
+    {
+        @ return new @dt<高级弹窗容器X>(@<所处窗口>,@<宽度>,@<高度>);
+    }
+
+    方法 从对话框创建 <公开 静态 类型 = 高级弹窗容器X @禁止流程检查 = 真>
+    参数 对话框对象 <类型 = 对话框类>
+    参数 宽度 <类型 = 整数 @默认值 = 0>
+    参数 高度 <类型 = 整数 @默认值 = 0>
+    {
+        @ return new @dt<高级弹窗容器X>(@<对话框对象>.m_dlg,@<宽度>,@<高度>);
+    }
+
+    方法 添加组件 <公开 注释 = "添加组件到当前弹窗中,会覆盖已有组件.">
+    参数 欲添加的组件 <类型 = 窗口组件 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (setContentView(@<欲添加的组件>.GetView()))
+    }
+
+    方法 置淡入淡出 <公开 类型 = 高级弹窗容器X 注释 = "设置是否启用淡入淡出,启用后当前弹窗会进行淡入淡出显示." @嵌入式方法 = "">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setPopupFadeEnable(@<是否启用>)
+    }
+
+    方法 取淡入淡出 <公开 类型 = 逻辑型 @嵌入式方法 = "">
+    {
+        @ @sn<this>.isPopupFadeEnable()
+    }
+
+    方法 置动画资源 <公开 类型 = 高级弹窗容器X 注释 = "针对整个弹窗设置所需要的动画资源" @嵌入式方法 = "">
+    参数 动画资源 <类型 = 属性动画资源>
+    {
+        @ @sn<this>.setPopupAnimationStyle(@<动画资源>)
+    }
+
+    方法 自适应输入法 <公开 类型 = 高级弹窗容器X 注释 = "是否需要自适应输入法,为输入法弹出让出区域." 注释 = "本方法暂时有bug,暂停使用." @嵌入式方法 = "" @废弃 = 错误>
+    参数 是否启用 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @sn<this>.setKeyboardAdaptive(@<是否启用>)
+    }
+
+    方法 置输入法适配模式 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 目标组件 <类型 = 窗口组件 @默认值 = 空对象>
+    参数 适配模式 <类型 = 整数 注释 = "参考\"弹窗输入法适配模式\"中的常量值,也可以通过\"连续位或\"方法使用多个常量值." 注释 = "当本参数提供了\"弹窗输入法适配模式.对齐指定组件\",注意\"参数2\"需要提供组件.">
+    {
+        @ @sn<this>.setKeyboardAdaptionMode(@<目标组件>.GetView(),@<适配模式>)
+    }
+
+    方法 置输入法显示状态2 <公开 类型 = 高级弹窗容器X 注释 = "设置在弹窗显示时是否自动显示输入法." 注释 = "通过\"置输入法延时弹出\"可以设置延迟时间." @嵌入式方法 = "">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setAutoShowKeyboard(@<是否显示>)
+    }
+
+    方法 置输入法显示状态 <公开 类型 = 高级弹窗容器X 注释 = "在弹出显示时是否自动在指定编辑框组件上显示输入法." 注释 = "通过\"置输入法延时弹出\"可以设置延迟时间." @嵌入式方法 = "">
+    参数 欲显示的组件 <类型 = 编辑框>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setAutoShowKeyboard(@<欲显示的组件>.GetEditText (),@<是否显示>)
+    }
+
+    方法 置输入法延时弹出 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 毫秒时间 <类型 = 长整数 注释 = "单位：毫秒">
+    {
+        @ @sn<this>.setShowKeybaordDelay(@<毫秒时间>)
+    }
+
+    方法 置输入法显示后水平位移 <公开 类型 = 高级弹窗容器X 注释 = "设置输入法显示后在剩余空间内的水平位移" @嵌入式方法 = "">
+    参数 值 <类型 = 整数 "">
+    {
+        @ @sn<this>.setKeyboardOffsetX(@<值>)
+    }
+
+    方法 置输入法显示后垂直位移 <公开 类型 = 高级弹窗容器X 注释 = "设置输入法显示后在剩余空间内的垂直位移" @嵌入式方法 = "">
+    参数 值 <类型 = 整数 "">
+    {
+        @ @sn<this>.setKeyboardOffsetY(@<值>)
+    }
+
+    方法 更新键盘对齐 <公开 类型 = 高级弹窗容器X 注释 = "通知弹窗重新按照您的键盘设置策略进行对齐" @嵌入式方法 = "">
+    {
+        @ @sn<this>.updateKeyboardAlign()
+    }
+
+    方法 界外触摸关闭 <公开 类型 = 高级弹窗容器X 注释 = "设置点击弹窗外部时是否关闭弹窗." @嵌入式方法 = "">
+    参数 是否关闭 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setOutSideDismiss(@<是否关闭>)
+    }
+
+    方法 回退键关闭 <公开 类型 = 高级弹窗容器X 注释 = "设置按下返回键后是否关闭弹窗." @嵌入式方法 = "">
+    参数 是否关闭 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setBackPressEnable(@<是否关闭>)
+    }
+
+    方法 覆盖状态栏 <公开 类型 = 高级弹窗容器X 注释 = "是否允许弹窗覆盖状态栏" @嵌入式方法 = "">
+    参数 是否允许 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setOverlayStatusbar(@<是否允许>)
+    }
+
+    方法 覆盖导航栏 <公开 类型 = 高级弹窗容器X 注释 = "是否允许弹窗覆盖虚拟按键" @嵌入式方法 = "">
+    参数 是否允许 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setOverlayNavigationBar(@<是否允许>)
+    }
+
+    方法 置背景色 <公开 类型 = 高级弹窗容器X 注释 = "设置弹窗的背景色" @嵌入式方法 = "">
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @sn<this>.setBackgroundColor(@<颜色值>)
+    }
+
+    方法 置背景图 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 背景图 <类型 = 可绘制资源>
+    {
+        @ @sn<this>.setBackground(@<背景图>)
+    }
+
+    方法 置背景组件 <公开 类型 = 高级弹窗容器X 注释 = "将一个组件设置为背景图" @嵌入式方法 = "">
+    参数 背景组件 <类型 = 窗口组件>
+    {
+        @ @sn<this>.setBackgroundView(@<背景组件>.GetView())
+    }
+
+    方法 置背景图对象 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ @sn<this>.setBackground(@<背景图>)
+    }
+
+    方法 取背景图对象 <公开 类型 = 可绘制对象类 注释 = "取出设置的背景图对象" @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPopupBackground()
+    }
+
+    方法 置模糊配置 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 配置 <类型 = 高级弹窗模糊配置>
+    {
+        @ @sn<this>.setBlurOption(@<配置>)
+    }
+
+    方法 支持背景模糊 <公开 属性写 注释 = "设置弹窗是否启用背景模糊." @禁止流程检查 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "如果为真同时会监听\"模糊配置\"事件.">
+    {
+        @ razerdp.basepopup.BasePopupWindow.OnBlurOptionInitListener optionInitListener = new razerdp.basepopup.BasePopupWindow.OnBlurOptionInitListener (){
+        @     @Override public void onCreateBlurOption(@dt<高级弹窗模糊配置> option){ 
+        @        @<模糊配置>(option);
+        @     }  };
+        @ setBlurBackgroundEnable(@<是否启用>,@<是否启用>==true ? optionInitListener : null);
+    }
+
+    方法 置显示动画 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 动画 <类型 = 插值器动画>
+    {
+        @ @sn<this>.setShowAnimation(@<动画>.mAnimation)
+    }
+
+    方法 取显示动画 <公开 类型 = 插值器动画 @嵌入式方法 = "">
+    {
+        @ new @dt<插值器动画>(@sn<this>.getShowAnimation()) 
+    }
+
+    方法 置关闭动画 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 动画 <类型 = 插值器动画>
+    {
+        @ @sn<this>.setDismissAnimation(@<动画>.mAnimation)
+    }
+
+    方法 取关闭动画 <公开 类型 = 插值器动画 @嵌入式方法 = "">
+    {
+        @ new @dt<插值器动画>(@sn<this>.getDismissAnimation()) 
+    }
+
+    方法 置遮罩显示动画 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 动画 <类型 = 插值器动画>
+    {
+        @ @sn<this>.setMaskViewShowAnimation(@<动画>)
+    }
+
+    方法 置遮罩退出动画 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 动画 <类型 = 插值器动画>
+    {
+        @ @sn<this>.setMaskViewDismissAnimation(@<动画>)
+    }
+
+    方法 置横向偏移 <公开 类型 = 高级弹窗容器X 注释 = "设定x位置的偏移量(中心点在弹窗的左上角)" @嵌入式方法 = "">
+    参数 偏移值 <类型 = 整数>
+    {
+        @ @sn<this>.setOffsetX(@<偏移值>)
+    }
+
+    方法 取横向偏移 <公开 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.getOffsetX()
+    }
+
+    方法 置遮罩横向偏移 <公开 类型 = 高级弹窗容器X 注释 = "设定遮罩x位置的偏移量" @嵌入式方法 = "">
+    参数 偏移值 <类型 = 整数>
+    {
+        @ @sn<this>.setMaskOffsetX(@<偏移值>)
+    }
+
+    方法 取遮罩横向偏移 <公开 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.getMaskOffsetX()
+    }
+
+    方法 置纵向偏移 <公开 类型 = 高级弹窗容器X 注释 = "设定y位置的偏移量(中心点在弹窗的左上角)" @嵌入式方法 = "">
+    参数 偏移值 <类型 = 整数>
+    {
+        @ @sn<this>.setOffsetY(@<偏移值>)
+    }
+
+    方法 取纵向偏移 <公开 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.getOffsetY()
+    }
+
+    方法 置遮罩纵向偏移 <公开 类型 = 高级弹窗容器X 注释 = "设定遮罩y位置的偏移量" @嵌入式方法 = "">
+    参数 偏移值 <类型 = 整数>
+    {
+        @ @sn<this>.setMaskOffsetY(@<偏移值>)
+    }
+
+    方法 取遮罩纵向偏移 <公开 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.getMaskOffsetY()
+    }
+
+    方法 置对齐方式 <公开 类型 = 高级弹窗容器X 注释 = "不设置锚点组件的情况下,对齐方式和整个组件对齐,否则和锚点组件对齐." @嵌入式方法 = "">
+    参数 对齐方式 <类型 = 整数 注释 = "提供\"水平对齐方式\"或\"垂直对齐方式\"中的常量值." 注释 = "使用时注意强制转换,例如:置对齐方式((整数)水平对齐方式.居中)">
+    {
+        @ @sn<this>.setPopupGravity(@<对齐方式>)
+    }
+
+    方法 置锚点对齐方式 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 对齐模式 <类型 = 整数 注释 = "提供0:该模式将会以锚点组件作为参考点，表示弹窗处于该锚点的哪个位置." 注释 = "提供1: 该模式将会以锚点组件作为参考点，表示弹窗对齐锚点的哪条边." "">
+    参数 对齐方式 <类型 = 整数 注释 = "提供\"水平对齐方式\"或\"垂直对齐方式\"中的常量值." 注释 = "使用时注意强制转换,例如:置对齐方式((整数)水平对齐方式.居中)">
+    {
+        @ @sn<this>.setPopupGravity(@<对齐模式>==0 ? razerdp.basepopup.BasePopupWindow.GravityMode.RELATIVE_TO_ANCHOR : razerdp.basepopup.BasePopupWindow.GravityMode.ALIGN_TO_ANCHOR_SIDE,@<对齐方式>)
+    }
+
+    方法 置锚点对齐模式 <公开 类型 = 高级弹窗容器X 注释 = "分别设置水平和垂直对齐模式" @嵌入式方法 = "">
+    参数 水平对齐模式 <类型 = 整数 注释 = "提供0:该模式将会以锚点组件作为参考点，表示弹窗处于该锚点的哪个位置." 注释 = "提供1: 该模式将会以锚点组件作为参考点，表示弹窗对齐锚点的哪条边.">
+    参数 垂直对齐模式 <类型 = 整数 注释 = "提供0:该模式将会以锚点组件作为参考点，表示弹窗处于该锚点的哪个位置." 注释 = "提供1: 该模式将会以锚点组件作为参考点，表示弹窗对齐锚点的哪条边.">
+    {
+        @ @sn<this>.setPopupGravityMode(@<水平对齐模式>==0 ? razerdp.basepopup.BasePopupWindow.GravityMode.RELATIVE_TO_ANCHOR : razerdp.basepopup.BasePopupWindow.GravityMode.ALIGN_TO_ANCHOR_SIDE,@<垂直对齐模式>==0 ? razerdp.basepopup.BasePopupWindow.GravityMode.RELATIVE_TO_ANCHOR : razerdp.basepopup.BasePopupWindow.GravityMode.ALIGN_TO_ANCHOR_SIDE)
+    }
+
+    方法 自动调整位置 <公开 类型 = 高级弹窗容器X 注释 = "如果当前屏幕不足以完整显示您的弹窗,则弹窗会自行布置位置." @嵌入式方法 = "">
+    参数 是否自动调整 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setAutoLocatePopup(@<是否自动调整>)
+    }
+
+    方法 自动调整尺寸 <公开 类型 = 高级弹窗容器X 注释 = "如果当前不足以完整显示您的弹窗,则弹窗会自行调整尺寸." @嵌入式方法 = "">
+    参数 是否自动调整 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setFitSize(@<是否自动调整>)
+    }
+
+    方法 是否自动调整位置 <公开 类型 = 逻辑型 @嵌入式方法 = "">
+    {
+        @ @sn<this>.isAutoLocatePopup()
+    }
+
+    方法 拦截点击事件 <公开 类型 = 高级弹窗容器X 注释 = "设置是否允许拦截点击弹窗事件." 注释 = " 如果允许拦截事件,则弹窗外部无法响应事件." @嵌入式方法 = "">
+    参数 是否拦截 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setAllowInterceptTouchEvent(@<是否拦截>)
+    }
+
+    方法 置边界限制 <公开 类型 = 高级弹窗容器X 注释 = "设置为真弹窗将会被限制边界,其动画不可突破其边界." @嵌入式方法 = "">
+    参数 限制 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setClipChildren(@<限制>)
+    }
+
+    方法 置背景对齐弹窗顶边 <公开 类型 = 高级弹窗容器X 注释 = "默认情况下背景都是铺满整个屏幕的,某些时候并不需要展示背景." 注释 = "可通过此方式强制背景对齐,以实现隐藏背景的效果." @嵌入式方法 = "">
+    参数 是否对齐 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setAlignBackground(@<是否对齐>)
+    }
+
+    方法 置背景对齐方式 <公开 类型 = 高级弹窗容器X 注释 = "设置背景对齐方式" @嵌入式方法 = "">
+    参数 对齐方式 <类型 = 整数 注释 = "提供\"水平对齐方式\"或\"垂直对齐方式\"中的常量值." 注释 = "使用时注意强制转换,例如:置对齐方式((整数)水平对齐方式.居中)">
+    {
+        @ @sn<this>.setAlignBackgroundGravity(@<对齐方式>)
+    }
+
+    方法 关联组件 <公开 类型 = 高级弹窗容器X 注释 = "允许弹窗与某个锚点组件关联,弹窗的可视性将和组件同步." @嵌入式方法 = "">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ @sn<this>.linkTo(@<组件>)
+    }
+
+    方法 置高度 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @sn<this>.setHeight(@<尺寸>)
+    }
+
+    方法 置宽度 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @sn<this>.setWidth(@<尺寸>)
+    }
+
+    方法 置最大高度 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @sn<this>.setMaxHeight(@<尺寸>)
+    }
+
+    方法 置最大宽度 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @sn<this>.setMaxWidth(@<尺寸>)
+    }
+
+    方法 置最小高度 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @sn<this>.setMinHeight(@<尺寸>)
+    }
+
+    方法 置最小宽度 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @sn<this>.setMinWidth(@<尺寸>)
+    }
+
+    方法 置宽度跟随锚点组件 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 是否跟随 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setWidthAsAnchorView(@<是否跟随>)
+    }
+
+    方法 置高度跟随锚点组件 <公开 类型 = 高级弹窗容器X @嵌入式方法 = "">
+    参数 是否跟随 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setHeightAsAnchorView(@<是否跟随>)
+    }
+
+    方法 事件穿透 <公开 类型 = 高级弹窗容器X 注释 = "设置事件是否穿透." 注释 = "本方法设置为真,事件会穿透弹窗,否则会被弹窗拦截." @嵌入式方法 = "">
+    参数 是否穿透 <类型 = 逻辑型>
+    {
+        @ @sn<this>.setTouchable(!@<是否穿透>)
+    }
+
+    方法 事件是否穿透 <公开 类型 = 逻辑型 @嵌入式方法 = "">
+    {
+        @ !@sn<this>.isTouchable()
+    }
+
+    方法 显示 <公开 @嵌入式方法 = "">
+    {
+        @ @sn<this>.showPopupWindow()
+    }
+
+    方法 显示到组件下方 <公开 @嵌入式方法 = "">
+    参数 锚点组件 <类型 = 窗口组件>
+    {
+        @ @sn<this>.showPopupWindow(@<锚点组件>.GetView())
+    }
+
+    方法 显示到组件下方2 <公开 注释 = "显示到指定组件ID的下方." @嵌入式方法 = "">
+    参数 锚点组件ID <类型 = 整数 注释 = "提供锚点组件ID">
+    {
+        @ @sn<this>.showPopupWindow(@<锚点组件ID>)
+    }
+
+    方法 显示到坐标 <公开 注释 = "显示到指定坐标为止" @嵌入式方法 = "">
+    参数 横坐标 <类型 = 整数>
+    参数 纵坐标 <类型 = 整数>
+    {
+        @ @sn<this>.showPopupWindow(@<横坐标>,@<纵坐标>)
+    }
+
+    方法 关闭 <公开 注释 = "关闭弹窗">
+    参数 是否执行动画 <类型 = 逻辑型 @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (dismiss(@<是否执行动画>))
+    }
+
+    方法 更新 <公开 注释 = "更新弹窗所有设置">
+    参数 欲更新的组件 <类型 = 窗口组件 注释 = "提供欲更新的组件,可空." @默认值 = 空对象>
+    {
+        @ @m<RUN_UI_ACTION> (update(@<欲更新的组件>.GetView()))
+    }
+
+    方法 指定位置更新 <公开 注释 = "在指定位置更新弹窗所有设置">
+    参数 横坐标 <类型 = 整数>
+    参数 纵坐标 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (update(@<横坐标>,@<纵坐标>))
+    }
+
+    方法 更新尺寸 <公开 注释 = "更新弹窗宽高尺寸">
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (update(@<宽度>,@<高度>))
+    }
+
+    方法 指定位置更新尺寸 <公开 注释 = "在指定位置更新弹窗尺寸">
+    参数 横坐标 <类型 = 整数>
+    参数 纵坐标 <类型 = 整数>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (update(@<横坐标>,@<纵坐标>,@<宽度>,@<高度>))
+    }
+
+    方法 查找子组件 <公开 类型 = 窗口组件 注释 = "通过子组件ID查找子组件." @嵌入式方法 = "">
+    参数 组件ID <类型 = 整数>
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@sn<this>.findViewById(@<组件ID>))
+    }
+
+    方法 是否显示 <公开 类型 = 逻辑型 @嵌入式方法 = "">
+    {
+        @ @sn<this>.isShowing()
+    }
+
+    方法 取安卓窗口 <公开 类型 = 安卓窗口 注释 = "取弹窗容器所处安卓窗口" @嵌入式方法 = "">
+    {
+        @ @sn<this>.getContext()
+    }
+
+    方法 取根布局 <公开 类型 = 窗口组件 注释 = "取弹窗容器根布局" @嵌入式方法 = "">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@sn<this>.getContentView())
+    }
+
+    方法 取执行动画组件 <公开 类型 = 窗口组件 注释 = "取出被执行动画的组件" @嵌入式方法 = "">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@sn<this>.getDisplayAnimateView())
+    }
+
+    方法 取弹窗容器 <公开 类型 = 弹窗容器 注释 = "取出弹窗容器对象" @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPopupWindow()
+    }
+
+    方法 取高度 <公开 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.getHeight()
+    }
+
+    方法 取宽度 <公开 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.getWidth()
+    }
+
+    方法 外部可否点击 <公开 类型 = 逻辑型 注释 = "弹窗外部是否可以点击" @嵌入式方法 = "">
+    {
+        @ @sn<this>.isOutSideTouchable()
+    }
+
+    方法 释放 <公开 注释 = "释放资源" @嵌入式方法 = "">
+    {
+        @ @sn<this>.onDestroy()
+    }
+
+    # 事件---
+
+    方法 即将显示 <公开 定义事件 类型 = 整数 注释 = "本事件返回0继续显示,返回1可以取消显示.">
+
+    方法 即将关闭 <公开 定义事件 类型 = 整数 注释 = "本事件返回0继续关闭,返回1可以取消关闭.">
+
+    方法 被显示 <公开 定义事件 类型 = 整数 注释 = "当弹窗被显示触发本事件">
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "当弹窗被关闭触发本事件">
+
+    方法 被销毁 <公开 定义事件 类型 = 整数 注释 = "当弹窗容器被销毁触发本事件">
+
+    方法 界外被触摸 <公开 定义事件 类型 = 整数 注释 = "当用户触摸弹窗外部空白区域时,本事件被调用,同时弹出会关闭." 注释 = "本事件并返回1可以取消弹窗关闭."
+            返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理.">
+    参数 动作 <类型 = 动作事件类>
+    参数 是否触摸背景 <类型 = 逻辑型>
+    参数 被抬起 <类型 = 逻辑型>
+
+    方法 回退键被按下 <公开 定义事件 类型 = 整数 注释 = "当用户按下安卓系统回退键时,本方法被调用." 注释 = "如果在此事件下弹窗被关闭,可将本方法返回1即可取消弹窗关闭."
+            返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理.">
+
+    方法 被触摸 <公开 定义事件 类型 = 整数 返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理.">
+    参数 触摸动作事件 <类型 = 动作事件类 注释 = "提供具体的被触摸动作信息">
+
+    方法 即将发送触摸事件 <公开 定义事件 类型 = 整数 返回值注释 = "返回1表示本事件已经被截获处理且不再需要被发送到对应的组件,返回0表示未被处理.">
+    参数 触摸动作事件 <类型 = 动作事件类 注释 = "提供具体的被触摸动作信息">
+
+    方法 按下某键 <公开 定义事件 类型 = 整数 注释 = "当按下某键时调用本事件" 返回值注释 = "返回1表示本事件已经被截获处理且不再需要被发送到对应的组件,返回0表示未被处理.">
+    参数 按键事件 <类型 = 按键事件类>
+
+    方法 开始动画 <公开 定义事件 类型 = 安卓插值器动画 注释 = "该事件决定您的弹窗将会以怎样的动画展示出来."
+            返回值注释 = "例如: 返回(弹窗动画工具类.取插值器 ().置移动 (弹窗移动配置类.从底开始 ()).到显示动画 ().取安卓插值器动画())" 返回值注释 = "如果无动画返回空对象即可.">
+
+    方法 结束动画 <公开 定义事件 类型 = 安卓插值器动画 注释 = "该事件决定您的弹窗将会以怎样的动画结束."
+            返回值注释 = "例如: 返回(弹窗动画工具类.取插值器 ().置移动 (弹窗移动配置类.从底开始 ()).到显示动画 ().取安卓插值器动画())" 返回值注释 = "如果无动画返回空对象即可.">
+
+    方法 显示错误 <公开 定义事件 类型 = 整数 注释 = "当显示错误时调用本事件">
+    参数 异常对象 <类型 = 基本异常类 注释 = "返回显示异常的错误">
+
+    方法 模糊配置 <公开 定义事件 类型 = 整数>
+    参数 配置 <类型 = 高级弹窗模糊配置>
+
+    方法 被显示前 <公开 定义事件 类型 = 整数 注释 = "设置\"支持显示前监听=真\"可以触发本事件." 注释 = "本事件返回0继续显示,返回1可以取消显示."
+            返回值注释 = "返回1表示本事件已经被截获处理且不再需要被发送到对应的组件,返回0表示未被处理." 编辑时信息 = "30FFC, 0, 0, 0">
+    参数 根组件 <类型 = 窗口组件 编辑时信息 = "30FFC, 0, 0, 0">
+    参数 锚点组件 <类型 = 窗口组件 编辑时信息 = "30FFC, 0, 0, 0">
+    参数 是否有动画 <类型 = 逻辑型 编辑时信息 = "30FFC, 0, 0, 0">
+
+    方法 输入法状态 <公开 定义事件 类型 = 整数 注释 = "设置\"支持输入法监听=真\"可以触发本事件">
+    参数 输入法位置 <类型 = 矩形类>
+    参数 是否显示 <类型 = 逻辑型>
+
+    方法 按键事件 <公开 定义事件 类型 = 逻辑型 注释 = "设置\"支持按键监听=真\"可以触发本事件">
+    参数 按键事件 <类型 = 按键事件类>
+}
+
+#

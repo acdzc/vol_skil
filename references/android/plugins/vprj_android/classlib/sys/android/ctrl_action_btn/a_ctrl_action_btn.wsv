@@ -1,0 +1,480 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.浮动按钮 <注释 = "提供浮动按钮窗口组件支持">
+
+类 浮动按钮 <公开 基础类 = 图片按钮 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "开源地址:https://github.com/Clans/FloatingActionButton" 折叠
+        编辑时信息 = "10AFEF, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.github.clans.fab.FloatingActionButton\nself{\n  attr{\n         name = app.fab_label\n         shown_name = \"标签文本内容\"\n         desc = \"标签文本内容\"\n         data_type = string\n     }\n  attr\n    {\n        name = app.fab_colorNormal\n        shown_name = \"正常颜色\"\n        desc = \"设置按钮正常情况下的颜色\"\n        data_type = string\n         detail_type = color\n    }\n  attr\n    {\n        name = app.fab_colorPressed\n        shown_name = \"按下颜色\"\n        desc = \"设置按钮按下情况下的颜色\"\n        data_type = string\n         detail_type = color\n    }\n    attr\n    {\n        name = app.fab_colorRipple\n        shown_name = \"按下扩散颜色\"\n        desc = \"设置按钮按下扩散的波纹的颜色\"\n        data_type = string\n         detail_type = color\n    }\n\t attr\n    {\n        name = app.fab_showShadow\n        shown_name = \"显示阴影\"\n        desc = \"设置组件是否显示阴影\"\n        data_type = boolean\n    }\n\tattr\n    {\n        name = app.fab_shadowColor\n        shown_name = \"阴影颜色\"\n        desc = \"设置按钮所显示阴影的颜色\"\n        data_type = string\n         detail_type = color\n    }\n\tattr\n    {\n        name = app.fab_shadowRadius\n        shown_name = \"阴影半径\"\n        desc = \"设置组件所显示阴影的半径大小\"\n        data_type = double\n        detail_type = dim\n    }\n\tattr\n    {\n        name = app.fab_shadowXOffset\n        shown_name = \"阴影X偏移\"\n        desc = \"设置阴影横向偏移\"\n        data_type = double\n        detail_type = dim\n    }\n\tattr\n    {\n        name = app.fab_shadowYOffset\n        shown_name = \"阴影Y偏移\"\n        desc = \"设置阴影纵向偏移\"\n        data_type = double\n        detail_type = dim\n    }\n   \n\tattr\n    {\n        name = app.fab_progress_showBackground\n        shown_name = \"显示进度条\"\n        desc = \"设置按钮是否显示进度条\"\n        data_type = boolean\n    }\n\tattr\n    {\n        name = app.fab_progress_indeterminate\n        shown_name = \"进度模糊模式\"\n        desc = \"设置按钮是否启用进度模糊(没有明确的进度显示,类似于进度条无限滚动,不会显示精确的进度值)模式.\"\n        data_type = boolean\n    }\n\tattr\n    {\n        name = app.fab_progress_max\n        shown_name = \"进度最大值\"\n        desc = \"获取按钮当前的进度最大值\"\n        data_type = int\n    }\n\tattr\n    {\n        name = app.fab_progress\n        shown_name = \"当前进度值\"\n        desc = \"获取按钮当前的进度最大值\"\n        data_type = int\n    }\n\tattr\n    {\n        name = app.fab_progress_color\n        shown_name = \"进度条颜色\"\n        desc = \"设置按钮进度条颜色\"\n        data_type = string\n         detail_type = color\n    }\n\tattr\n    {\n        name = app.fab_progress_backgroundColor\n        shown_name = \"进度条背景色\"\n        desc = \"设置按钮进度条背景色\"\n        data_type = string\n         detail_type = color\n    }\n}\n"
+        "//@安卓.Gradle依赖" = "implementation \"com.github.clans:fab:1.6.4\"" @安卓.外部库 = "libs\\fab-1.6.4.aar">
+{
+
+    # @ @m<DEFINE_CONTROL2> (浮动按钮, FloatingActionButton, com.github.clans.fab.FloatingActionButton)
+
+    方法 初始化内容 <折叠 @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ @<支持单击> (true);  // 浮动按钮组件默认支持单击事件
+    }
+
+    # 属性 ---
+
+    方法 图像 <公开 属性写 注释 = "设置按钮所使用的图片." 折叠>
+    参数 按钮图像 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setImageResource (@<按钮图像>) )
+    }
+
+    方法 图像2 <公开 属性写 注释 = "设置按钮所使用的图片." 折叠>
+    参数 按钮图像 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setImageDrawable (@<按钮图像>) )
+    }
+
+    方法 缩小按钮 <公开 属性写 注释 = "设置组件是否启用小号按钮.">
+    参数 缩小 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setButtonSize (@<缩小> ? 1 : 0) )
+    }
+
+    方法 缩小按钮 <公开 属性读 类型 = 逻辑型 注释 = "获取当前组件是否已启用小号按钮." 折叠 @禁止流程检查 = 真>
+    {
+        @ return (GetFloatingActionButton().getButtonSize() == 1);
+    }
+
+    方法 显示阴影 <公开 属性写 注释 = "设置组件是否显示阴影.">
+    参数 显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setShowShadow (@<显示>) )
+    }
+
+    方法 显示阴影 <公开 属性读 类型 = 逻辑型 注释 = "获取组件是否显示阴影." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().hasShadow()
+    }
+
+    方法 当前隐藏状态 <公开 属性读 类型 = 逻辑型 注释 = "获取组件当前是否处于隐藏(界面不可见)状态." 返回值注释 = "处于隐藏状态则返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().isHidden()
+    }
+
+    方法 阴影半径 <公开 属性写 注释 = "设置组件所显示阴影的半径大小.">
+    参数 半径 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setShadowRadius (@<半径>) )
+    }
+
+    方法 阴影半径 <公开 属性读 类型 = 整数 注释 = "获取组件所显示阴影的半径大小." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().getShadowRadius()
+    }
+
+    方法 标签文本内容 <公开 属性写 注释 = "设置组件上标签的文本内容." 注释 = "注意:仅在设计器中指定了\"标签文本内容\"时,本方法才可用,如果未在设计器中指定\"标签文本内容\",本命令将无效.">
+    参数 内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setLabelText (@<内容>) )
+    }
+
+    方法 标签文本内容 <公开 属性读 类型 = 文本型 注释 = "获取组件所显示的标签文本内容." 注释 = "注意:仅在设计器中指定了\"标签文本内容\"时,本方法才可用,如果未在设计器中指定\"标签文本内容\",本命令将无效."
+            @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().getLabelText()
+    }
+
+    方法 标签文本颜色 <公开 属性写 注释 = "设置组件上标签的文本颜色." 注释 = "注意:仅在设计器中指定了\"标签文本内容\"时,本方法才可用,如果未在设计器中指定\"标签文本内容\",本命令将无效.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setLabelTextColor (@<颜色>) )
+    }
+
+    方法 标签文本颜色表 <公开 属性写 注释 = "设置组件上标签的文本颜色." 注释 = "注意:仅在设计器中指定了\"标签文本内容\"时,本方法才可用,如果未在设计器中指定\"标签文本内容\",本命令将无效.">
+    参数 颜色表 <类型 = 颜色表类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setLabelTextColor (@<颜色表>) )
+    }
+
+    方法 标签可视 <公开 属性读 类型 = 组件可视状态 注释 = "获取当前按钮上标签组件的可视状态." 注释 = "注意:仅在设计器中指定了\"标签文本内容\"时,本方法才可用,如果未在设计器中指定\"标签文本内容\",本命令将无效."
+            @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().getLabelVisibility()
+    }
+
+    方法 标签可视 <公开 属性写 注释 = "设置当前按钮上标签组件的可视状态." 注释 = "注意:仅在设计器中指定了\"标签文本内容\"时,本方法才可用,如果未在设计器中指定\"标签文本内容\",本命令将无效.">
+    参数 状态 <类型 = 组件可视状态 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setLabelVisibility (@<状态>) )
+    }
+
+    方法 阴影偏移 <公开 属性写 注释 = "设置组件所显示阴影的偏移量.">
+    参数 偏移 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setShadowYOffset ((float)@<偏移>) )
+    }
+
+    方法 阴影偏移 <公开 属性读 类型 = 小数 注释 = "获取组件所显示阴影的偏移量." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetFloatingActionButton().getShadowYOffset()
+    }
+
+    方法 阴影颜色 <公开 属性写 注释 = "设置按钮所显示阴影的颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setShadowColor (@<颜色>) )
+    }
+
+    方法 阴影颜色资源 <公开 属性写 注释 = "设置按钮所显示阴影的颜色.">
+    参数 颜色 <类型 = 颜色值资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setShadowColorResource (@<颜色>) )
+    }
+
+    方法 阴影颜色 <公开 属性读 类型 = 整数 注释 = "获取按钮所显示阴影的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().getShadowColor()
+    }
+
+    方法 正常颜色 <公开 属性写 注释 = "设置按钮正常情况下的颜色.">
+    参数 按钮颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setColorNormal (@<按钮颜色>) )
+    }
+
+    方法 正常颜色资源 <公开 属性写 注释 = "设置按钮正常情况下的颜色.">
+    参数 按钮颜色 <类型 = 颜色值资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setColorNormalResId (@<按钮颜色>) )
+    }
+
+    方法 正常颜色 <公开 属性读 类型 = 整数 注释 = "获取按钮正常情况下的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().getColorNormal()
+    }
+
+    方法 按下颜色 <公开 属性写 注释 = "设置按钮按下的颜色.">
+    参数 按钮颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setColorPressed (@<按钮颜色>) )
+    }
+
+    方法 按下颜色资源 <公开 属性写 注释 = "设置按钮按下的颜色.">
+    参数 按钮颜色 <类型 = 颜色值资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setColorPressedResId (@<按钮颜色>) )
+    }
+
+    方法 按下颜色 <公开 属性读 类型 = 整数 注释 = "获取按钮按下的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().getColorPressed()
+    }
+
+    方法 按下扩散颜色 <公开 属性写 注释 = "设置按钮按下扩散的波纹的颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setColorRipple (@<颜色>) )
+    }
+
+    方法 按下扩散颜色资源 <公开 属性写 注释 = "设置按钮按下扩散的波纹的颜色.">
+    参数 颜色 <类型 = 颜色值资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setColorRippleResId (@<颜色>) )
+    }
+
+    方法 按下扩散颜色 <公开 属性读 类型 = 整数 注释 = "获取按钮按下的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().getColorRipple()
+    }
+
+    方法 禁用时颜色 <公开 属性写 注释 = "设置按钮不可用时的颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setColorDisabled (@<颜色>) )
+    }
+
+    方法 禁用时颜色资源 <公开 属性写 注释 = "设置按钮不可用时的颜色.">
+    参数 颜色 <类型 = 颜色值资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setColorDisabledResId (@<颜色>) )
+    }
+
+    方法 禁用时颜色 <公开 属性读 类型 = 整数 注释 = "获取按钮按下的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().getColorDisabled()
+    }
+
+    方法 空间高度 <公开 属性写 注释 = "设置按钮当前所显示的空间高度." 注释 = "此高度是相对于屏幕平面的高度,突出于屏幕的视觉差高度.">
+    参数 高度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setElevation ((float)@<高度>) )
+    }
+
+    方法 空间高度2 <公开 属性写 注释 = "设置按钮当前所显示的空间高度,本方法会将空间高度显示的更加真实." 注释 = "此高度是相对于屏幕平面的高度,突出于屏幕的视觉差高度." @安卓.编译时系统需求 = 21>
+    参数 高度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setElevationCompat ((float)@<高度>) )
+    }
+
+    方法 进度模糊模式 <公开 属性写 注释 = "设置按钮是否启用进度模糊(没有明确的进度显示,类似于进度条无限滚动,不会显示精确的进度值)模式.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setIndeterminate (@<启用>) )
+    }
+
+    方法 进度最大值 <公开 属性写 注释 = "设置按钮的进度最大值.">
+    参数 最大值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setMax (@<最大值>) )
+    }
+
+    方法 进度最大值 <公开 属性读 类型 = 整数 注释 = "获取按钮当前的进度最大值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().getMax()
+    }
+
+    方法 显示进度条 <公开 属性写 注释 = "设置按钮是否显示进度条.">
+    参数 显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setShowProgressBackground (@<显示>) )
+    }
+
+    方法 显示进度条 <公开 属性读 类型 = 逻辑型 注释 = "获取按钮是否显示了进度条." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().isProgressBackgroundShown()
+    }
+
+    # 方法 ---
+
+    方法 显示 <公开 注释 = "将处于隐藏状态的按钮变为显示状态,并可以指定是否启用动画效果.">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用显示动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().show (@<动画>) )
+    }
+
+    方法 隐藏 <公开 注释 = "将处于隐藏状态的按钮变为隐藏状态,并可以指定是否启用动画效果.">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用隐藏动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().hide (@<动画>) )
+    }
+
+    方法 切换显示状态 <公开 注释 = "将处于隐藏或显示状态的按钮切换至相反状态." 注释 = "例如当前为隐藏状态,调用本方法即会将其切换至显示状态,反之亦然.">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用显示或隐藏的动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().toggle (@<动画>) )
+    }
+
+    方法 取当前进度值 <公开 类型 = 整数 注释 = "获取按钮当前的进度值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionButton().getProgress()
+    }
+
+    方法 置当前进度值 <公开 注释 = "设置按钮当前的进度值.">
+    参数 进度值 <类型 = 整数 @常量参数 = 真>
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setProgress (@<进度值>, @<动画>) )
+    }
+
+    方法 隐藏进度显示 <公开 注释 = "隐藏当前按钮的进度显示.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().hideProgress () )
+    }
+
+    方法 置标签颜色 <公开 注释 = "设置按钮上标签组件各种状态下的颜色.">
+    参数 正常颜色值 <类型 = 整数 @常量参数 = 真>
+    参数 按下颜色值 <类型 = 整数 @常量参数 = 真>
+    参数 按下扩散颜色值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionButton().setLabelColors (@<正常颜色值>, @<按下颜色值>, @<按下扩散颜色值>) )
+    }
+}
+
+类 浮动按钮菜单 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本组件仅用于配合\"浮动按钮\"同时使用,切勿加入非\"浮动按钮\"的组件至本容器内."
+        注释 = "如果加入其它非\"浮动按钮\"的组件,将会导致异常崩溃." 注释 = "开源地址:https://github.com/Clans/FloatingActionButton" 编辑时信息 = "F1FF0, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.github.clans.fab.FloatingActionMenu\nhelper = \"layout_helper.LinearLayout.1\"\nadd_child_enabled = true\nicon = \"icon\\FloatingActionMenu.bmp\""
+        @强制依赖 = "浮动按钮">
+{
+
+    # @ @m<DEFINE_CONTROL2> (浮动按钮菜单, FloatingActionMenu, com.github.clans.fab.FloatingActionMenu)
+    # 属性 ---
+
+    方法 展开状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前菜单组件是否已展开." 返回值注释 = "处于展开状态返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionMenu().isOpened()
+    }
+
+    方法 按钮动画启用 <公开 属性读 类型 = 逻辑型 注释 = "获取当前菜单组件是否启用动画效果展示其包含的按钮组件." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionMenu().isAnimated()
+    }
+
+    方法 按钮动画启用 <公开 属性写 注释 = "设置当前菜单组件是否启用动画效果展示其包含的按钮组件.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().setAnimated (@<启用>) )
+    }
+
+    方法 图标动画启用 <公开 属性写 注释 = "设置当前菜单组件是否启用图标显示动画.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().setIconAnimated (@<启用>) )
+    }
+
+    方法 图标动画启用 <公开 属性读 类型 = 逻辑型 注释 = "获取当前菜单组件是否启用图标显示动画." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionMenu().isIconAnimated()
+    }
+
+    方法 展开状态事件监听 <公开 属性写 注释 = "设置当前菜单组件是否监听状态切换(展开/关闭)的事件.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (@<启用>){
+        @     GetFloatingActionMenu().setOnMenuToggleListener(new com.github.clans.fab.FloatingActionMenu.OnMenuToggleListener(){
+        @         @Override public void onMenuToggle(boolean opened) { @<展开状态已改变>(opened); }
+        @     });
+        @ }else{
+        @     GetFloatingActionMenu().setOnMenuToggleListener(null);
+        @ }
+    }
+
+    方法 当前隐藏状态 <公开 属性读 类型 = 逻辑型 注释 = "获取菜单组件当前是否处于隐藏(界面不可见)状态." 返回值注释 = "处于隐藏状态则返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionMenu().isMenuHidden()
+    }
+
+    方法 正常颜色 <公开 属性写 注释 = "设置菜单按钮正常情况下的颜色.">
+    参数 按钮颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().setMenuButtonColorNormal (@<按钮颜色>) )
+    }
+
+    方法 正常颜色资源 <公开 属性写 注释 = "设置菜单按钮正常情况下的颜色.">
+    参数 按钮颜色 <类型 = 颜色值资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().setMenuButtonColorNormalResId (@<按钮颜色>) )
+    }
+
+    方法 正常颜色 <公开 属性读 类型 = 整数 注释 = "获取菜单按钮正常情况下的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionMenu().getMenuButtonColorNormal()
+    }
+
+    方法 按下颜色 <公开 属性写 注释 = "设置菜单按钮按下的颜色.">
+    参数 按钮颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().setMenuButtonColorPressed (@<按钮颜色>) )
+    }
+
+    方法 按下颜色资源 <公开 属性写 注释 = "设置菜单按钮按下的颜色.">
+    参数 按钮颜色 <类型 = 颜色值资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().setMenuButtonColorPressedResId (@<按钮颜色>) )
+    }
+
+    方法 按下颜色 <公开 属性读 类型 = 整数 注释 = "获取菜单按钮按下的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionMenu().getMenuButtonColorPressed()
+    }
+
+    方法 按下扩散颜色 <公开 属性写 注释 = "设置菜单按钮按下扩散的波纹的颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().setMenuButtonColorRipple (@<颜色>) )
+    }
+
+    方法 按下扩散颜色资源 <公开 属性写 注释 = "设置菜单按钮按下扩散的波纹的颜色.">
+    参数 颜色 <类型 = 颜色值资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().setMenuButtonColorRippleResId (@<颜色>) )
+    }
+
+    方法 按下扩散颜色 <公开 属性读 类型 = 整数 注释 = "获取菜单按钮按下的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFloatingActionMenu().getMenuButtonColorRipple()
+    }
+
+    # 方法 ---
+
+    方法 切换展开状态 <公开 注释 = "切换当前菜单组件的展开状态,如果当前为关闭状态,调用本方法将会展开,反之关闭.">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().toggle (@<动画>) )
+    }
+
+    方法 切换显示状态 <公开 注释 = "切换当前菜单组件的显示状态,如果当前为隐藏状态(界面上不可见),调用本方法将会显示,反之关闭.">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().toggleMenu (@<动画>) )
+    }
+
+    方法 切换菜单按钮显示状态 <公开 注释 = "切换当前菜单按钮的显示状态,如果当前为隐藏状态(界面上不可见),调用本方法将会显示,反之关闭.">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().toggleMenuButton (@<动画>) )
+    }
+
+    方法 显示菜单 <公开 注释 = "如果当前菜单组件处于隐藏状态(界面不可见),调用本方法以显示.">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().showMenu (@<动画>) )
+    }
+
+    方法 隐藏菜单 <公开 注释 = "如果当前菜单组件处于可见状态,调用本方法以隐藏(界面上不可见).">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().hideMenu (@<动画>) )
+    }
+
+    方法 显示菜单按钮 <公开 注释 = "如果当前菜单按钮处于隐藏状态(界面不可见),调用本方法以显示.">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().showMenuButton (@<动画>) )
+    }
+
+    方法 隐藏菜单按钮 <公开 注释 = "如果当前菜单按钮处于可见状态,调用本方法以隐藏(界面上不可见).">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().hideMenuButton (@<动画>) )
+    }
+
+    方法 展开 <公开 注释 = "展开当前菜单组件.">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().open (@<动画>) )
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前菜单组件.">
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用动画效果." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().close (@<动画>) )
+    }
+
+    方法 添加菜单项 <公开 注释 = "向当前菜单组件添加新的浮动按钮菜单项.">
+    参数 组件对象 <类型 = 浮动按钮 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().addMenuButton (@<组件对象>.GetFloatingActionButton()) )
+    }
+
+    方法 添加菜单项2 <公开 注释 = "向当前菜单组件添加新的浮动按钮菜单项到指定索引位置.">
+    参数 组件对象 <类型 = 浮动按钮 @常量参数 = 真>
+    参数 索引 <类型 = 整数 注释 = "欲添加到菜单中的索引位置." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().addMenuButton (@<组件对象>.GetFloatingActionButton(), @<索引>) )
+    }
+
+    方法 删除菜单项 <公开 注释 = "删除当前菜单中指定的浮动按钮菜单项.">
+    参数 组件对象 <类型 = 浮动按钮 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().removeMenuButton (@<组件对象>.GetFloatingActionButton()) )
+    }
+
+    方法 删除所有菜单项 <公开 注释 = "删除当前菜单中所有浮动按钮菜单项.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetFloatingActionMenu().removeAllMenuButtons () )
+    }
+
+    # 事件 ---
+
+    方法 展开状态已改变 <公开 定义事件 类型 = 整数 注释 = "当前菜单组件展开/关闭状态改变时将会响应本事件.">
+    参数 是否展开 <类型 = 逻辑型 注释 = "如果处于展开状态将为真,否则为假.">
+}

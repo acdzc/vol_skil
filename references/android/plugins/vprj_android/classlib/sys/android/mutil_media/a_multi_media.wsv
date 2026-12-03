@@ -1,0 +1,4659 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.功能.多媒体 <注释 = "提供多媒体方面的支持">
+
+类 照相机 <公开 基础类 = 帧布局器 注释 = "使用本组件可以轻松实现一个简易相机." 注释 = "开源地址：https://github.com/natario1/CameraView" 折叠
+        编辑时信息 = "26DFD9, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.外部库 = "libs\\cameraview-2.7.2.aar\nlibs\\egloo-0.6.1.aar\nlibs\\play-services-basement-17.6.0.aar\nlibs\\play-services-tasks-17.2.1.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-exifinterface-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\android-arch-lifecycle-common-1.1.1.jar"
+        @强制依赖 = "Kotlin基础类"
+        @java.导入 = "com.otaliastudios.cameraview.CameraListener\ncom.otaliastudios.cameraview.PictureResult\ncom.otaliastudios.cameraview.VideoResult\ncom.otaliastudios.cameraview.CameraException\ncom.otaliastudios.cameraview.CameraOptions\ncom.otaliastudios.cameraview.gesture.Gesture\ncom.otaliastudios.cameraview.gesture.GestureAction\ncom.otaliastudios.cameraview.controls.Grid\ncom.otaliastudios.cameraview.controls.WhiteBalance\ncom.otaliastudios.cameraview.controls.Flash\ncom.otaliastudios.cameraview.controls.Audio\ncom.otaliastudios.cameraview.controls.AudioCodec\ncom.otaliastudios.cameraview.controls.ControlParser\ncom.otaliastudios.cameraview.controls.Engine\ncom.otaliastudios.cameraview.controls.Facing\ncom.otaliastudios.cameraview.controls.Hdr\ncom.otaliastudios.cameraview.controls.Mode\ncom.otaliastudios.cameraview.controls.PictureFormat\ncom.otaliastudios.cameraview.controls.Preview\ncom.otaliastudios.cameraview.controls.VideoCodec\ncom.otaliastudios.cameraview.size.Size"
+        @安卓.窗口组件.布局配置 = "native_class = com.otaliastudios.cameraview.CameraView\nicon = \"icon\\SurfaceView.bmp\"\ndefault_event = \"拍照已结束\"\nself\n{\n    attr\n    {\n        name = app.cameraEngine\n        shown_name = \"相机引擎\"\n        desc = \"指定相机引擎,在安卓中存在两个相机引擎camera1和camera2,使用camera2可以拥有更好的性能.\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = camera1\n            shown_name = \"相机1\"\n        }\n\n        item\n        {\n            name = camera2\n            shown_name = \"相机2\"\n        }\n    }\n\n  attr\n    {\n        name = app.cameraPreview\n        shown_name = \"渲染组件\"\n        desc = \"指定相机的渲染组件.\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = surface\n            shown_name = \"高级画板\"\n        }\n\n        item\n        {\n            name = texture\n            shown_name = \"开发者画板\"\n        }\n\n      item\n        {\n            name = glSurface\n            shown_name = \"GL画板\"\n        }\n    }\n\n  attr\n    {\n        name = app.cameraGrid\n        shown_name = \"绘制网格\"\n        desc = \"在相机组件上绘制网格.\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = off\n            shown_name = \"取消\"\n        }\n\n        item\n        {\n            name = draw3x3\n            shown_name = \"三乘三\"\n        }\n\n      item\n        {\n            name = draw4x4\n            shown_name = \"四乘四\"\n        }\n     item\n        {\n            name = drawPhi\n            shown_name = \"黄金分割\"\n        }\n\n    }\n\n  attr\n    {\n        name = app.cameraAudio\n        shown_name = \"音频模式\"\n        desc = \"设置音频模式.\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = off\n            shown_name = \"关闭\"\n        }\n\n        item\n        {\n            name = on\n            shown_name = \"打开\"\n        }\n\n      item\n        {\n            name = mono\n            shown_name = \"单声道\"\n        }\n     item\n        {\n            name = stereo\n            shown_name = \"多声道\"\n        }\n\n    }\n  attr\n    {\n        name = app.cameraFacing\n        shown_name = \"使用前后相机\"\n        desc = \"设置使用前相机还是后相机,默认为后置相机.\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = back\n            shown_name = \"后置相机\"\n        }\n\n        item\n        {\n            name = front\n            shown_name = \"前置相机\"\n        }\n\n    }\n  attr\n    {\n        name = app.cameraMode\n        shown_name = \"相机模式\"\n        desc = \"设置当前组件的相机模式.\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = picture\n            shown_name = \"拍照模式\"\n        }\n\n        item\n        {\n            name = video\n            shown_name = \"录像模式\"\n        }\n\n    }\n    attr\n    {\n        name = app.cameraPlaySounds\n        shown_name = \"播放声音\"\n        desc = \"是否播放拍照,对焦声音.\"\n        data_type = boolean\n    }\n\n\n\n}"
+        @安卓.权限需求 = 安卓权限.访问摄像头 @安卓.权限需求 = 安卓权限.访问闪光灯 @安卓.使用D8生成DEX = 真 @强制依赖 = "兼容系列基础类\n高级兼容系列基础类"
+        @java.导入.安卓X忽略 = "android.arch.lifecycle.LifecycleOwner" @java.导入.安卓X = "androidx.lifecycle.LifecycleOwner">
+{
+
+    # @ @m<DEFINE_CONTROL2> (照相机, CameraView, com.otaliastudios.cameraview.CameraView)
+
+    方法 初始化内容 <注释 = "仅用作继承类初始化组件的内容" 注释 = "此时组件对象已经准备就绪,可以在其中进行譬如修改相关属性/加入子组件之类的工作." @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类 注释 = "提供用来初始化组件内容的数据对象,为空对象表示无.">
+    {
+        父对象.初始化内容 (环境对象, 数据对象)  // 调用基础类中的被覆盖虚拟方法
+        @ GetCameraView().setLifecycleOwner((LifecycleOwner)@<环境对象>);
+        @  GetCameraView().addCameraListener(new CameraListener() {
+        @     @Override public void onExposureCorrectionChanged(float newValue,float[] bounds,@dt<小数坐标类>[] fingers) {
+        @         @<曝光值被更改>(newValue,@<浮点小数数组.到小数数组>(bounds),fingers);     }
+        @     @Override public void onZoomChanged(float newValue,float[] bounds,@dt<小数坐标类>[] fingers) {
+        @         @<被缩放>(newValue,@<浮点小数数组.到小数数组>(bounds),fingers);   }
+        @      @Override public void onAutoFocusStart(@dt<小数坐标类> point) {                         @<自动对焦开始>(point);     }
+        @      @Override public void onAutoFocusEnd(boolean successful, @dt<小数坐标类> point) {        @<自动对焦完毕>(successful,point);   }
+        @    @Override public void onOrientationChanged(int orientation) {     @<方向被改变>(orientation);     }
+        @     @Override public void onPictureShutter() {                       @<拍照已开始>();    }
+        @     @Override public void onPictureTaken(PictureResult result) {     @<拍照已结束>(new @dt<拍照结果类>(result));    }
+        @     @Override public void onVideoRecordingStart() {                  @<录像已开始>();    }
+        @     @Override public void onVideoTaken(VideoResult result) {         @<录像已结束>(result);   } 
+        @     @Override public void onVideoRecordingEnd() {                    @<录像完毕>();   } 
+        @     @Override public void onCameraError(CameraException exception) { @<照相机错误>(exception);  }
+        @     @Override public void onCameraClosed() {                         @<照相机被关闭>();   }
+        @     @Override public void onCameraOpened(CameraOptions options) {    @<照相机已打开>(options); }
+        @ });
+    }
+
+    方法 照相机已打开 <公开 定义事件 类型 = 整数 折叠>
+    参数 相机参数 <类型 = 照相机参数类>
+
+    方法 照相机被关闭 <公开 定义事件 类型 = 整数 注释 = "照相机被关闭触发本事件">
+
+    方法 照相机错误 <公开 定义事件 类型 = 整数 注释 = "相机发生错误触发本事件." 折叠>
+    参数 错误对象 <类型 = 照相机异常类>
+
+    方法 录像已开始 <公开 定义事件 类型 = 整数 注释 = "录像已经开始,可以在此事件下处理一些简易的UI操作或播放录像声音.">
+
+    方法 录像完毕 <公开 定义事件 类型 = 整数 注释 = "录像文件处理完毕后触发本事件.">
+
+    方法 录像已结束 <公开 定义事件 类型 = 整数 注释 = "此时录像已经结束,但录像文件仍在处理中,文件处理完毕后将触发\"录像完毕\"事件.">
+    参数 结果 <类型 = 录像结果类>
+
+    方法 拍照已开始 <公开 定义事件 类型 = 整数 注释 = "拍照已经开始,可以在此事件下处理一些简易的UI操作或播放拍照声音.">
+
+    方法 拍照已结束 <公开 定义事件 类型 = 整数>
+    参数 结果 <类型 = 拍照结果类>
+
+    方法 照片拍摄完成 <公开 定义事件 类型 = 整数 注释 = "本事件废弃,请使用\"拍照已结束\"事件." 折叠 @废弃 = 错误>
+    参数 照片 <类型 = "字节 []">
+
+    方法 方向被改变 <公开 定义事件 类型 = 整数 注释 = "当相机方向发送改变触发本事件." 折叠>
+    参数 方向值 <类型 = 整数 注释 = "值为0、90、180或270">
+
+    方法 自动对焦开始 <公开 定义事件 类型 = 整数 折叠>
+    参数 对焦位置 <类型 = 小数坐标类 注释 = "返回对焦位置">
+
+    方法 自动对焦完毕 <公开 定义事件 类型 = 整数 注释 = "触摸组件后,摄像头对焦完毕将会响应本事件.">
+    参数 结果 <类型 = 逻辑型 注释 = "对焦成功返回真,否则为假.">
+    参数 坐标 <类型 = 小数坐标类 注释 = "返回对焦位置">
+
+    方法 被缩放 <公开 定义事件 类型 = 整数 注释 = "当用户在应用程序中调整缩放时,本事件将被触发.">
+    参数 新的值 <类型 = 小数 注释 = "新的缩放值">
+    参数 范围 <类型 = "小数 []" 注释 = "范围0-1">
+    参数 手指位置 <类型 = "小数坐标类 []" 注释 = "表示导致事件的手指位置,如果不是通过触摸引起的,则为空对象.">
+
+    方法 曝光值被更改 <公开 定义事件 类型 = 整数 注释 = "当用户在应用程序中调整曝光时,可以使用此方法来更新UI元素(如定位条).">
+    参数 新的值 <类型 = 小数>
+    参数 范围 <类型 = "小数 []" 注释 = "表示\"新的值\"的最小和最大边界值">
+    参数 手指位置 <类型 = "小数坐标类 []" 注释 = "表示导致事件的手指位置,如果不是通过触摸引起的,则为空对象.">
+
+    方法 预览帧开始处理 <公开 定义事件 类型 = 整数>
+    参数 处理器 <类型 = 照相机帧处理器>
+    {
+
+    }
+
+    # 属性---
+
+    方法 支持预览帧处理 <公开 属性写 注释 = "添加一个帧处理器,以便在每一帧图像处理完成后执行一些自定义操作." 注释 = "例如:对图像进行滤镜裁剪等操作." 注释 = "本属性设置为真将触发\"预览帧开始处理\"事件.">
+    参数 是否处理 <类型 = 逻辑型>
+    {
+        @ com.otaliastudios.cameraview.frame.FrameProcessor frame = new com.otaliastudios.cameraview.frame.FrameProcessor(){
+        @      @Override public void process(com.otaliastudios.cameraview.frame.Frame frame) { @<预览帧开始处理>(frame); }
+        @ };
+        @ if(@<是否处理>)
+        @    GetCameraView().addFrameProcessor(frame); 
+        @ else
+        @    GetCameraView().removeFrameProcessor(frame); 
+    }
+
+    方法 是否打开 <公开 属性读 类型 = 逻辑型 注释 = "返回相机是否打开" 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().isOpened();
+    }
+
+    方法 支持自动权限检查 <公开 属性写 注释 = "设置是否自动检查权限" 折叠>
+    参数 自动检查 <类型 = 逻辑型>
+    {
+        @ GetCameraView().setRequestPermissions(@<自动检查>);
+    }
+
+    方法 渲染组件 <公开 属性写 注释 = "本属性只能在组件未添加到任何窗口之前调用." 注释 = "用于设置渲染组件.">
+    参数 渲染组件 <类型 = 照相机渲染组件>
+    {
+        @ GetCameraView().setPreview(@dt<流程控制类>.choose((int)@<渲染组件>,Preview.SURFACE,Preview.TEXTURE,Preview.GL_SURFACE));
+    }
+
+    方法 相机引擎 <公开 属性写 注释 = "在安卓中存在两个相机引擎,分别是Camera1和Camera2,使用Camera2可以拥有更优秀的性能体验." 注释 = "注意:本属性必须在\"打开\"方法前调用." @安卓.编译时系统需求 = 21>
+    参数 使用1版 <类型 = 逻辑型 注释 = "提供真将使用Camera1否则使用Camera2." "">
+    {
+        @ GetCameraView().setEngine(@<使用1版> ? com.otaliastudios.cameraview.controls.Engine.CAMERA1 : com.otaliastudios.cameraview.controls.Engine.CAMERA2);
+    }
+
+    方法 曝光补偿 <公开 属性写 注释 = "曝光补偿是指通过调整相机的曝光时间来改变图像的亮度." 注释 = "该属性接受一个\"补偿值\"作为参数,\"补偿值\"越大则图像会更亮,反之则更暗."
+            注释 = "注意:如果相机未打开,则此属性将不起作用.">
+    参数 补偿值 <类型 = 小数 注释 = "范围值在\"照相机参数类\"返回的范围内.">
+    {
+        @ GetCameraView().setExposureCorrection((float)@<补偿值>);
+    }
+
+    方法 曝光补偿 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetCameraView().getExposureCorrection();
+    }
+
+    方法 缩放 <公开 属性写 注释 = "设置照相机画面进行缩放">
+    参数 值 <类型 = 小数 注释 = "范围0-1">
+    {
+        @ GetCameraView().setZoom((float)@<值>);
+    }
+
+    方法 缩放 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetCameraView().getZoom();
+    }
+
+    方法 绘制网格 <公开 属性写 注释 = "设置照相机画面网格">
+    参数 值 <类型 = 照相机渲染网格>
+    {
+        @ GetCameraView().setGrid(@dt<流程控制类>.choose((int)@<值>,Grid.OFF,Grid.DRAW_3X3,Grid.DRAW_4X4,Grid.DRAW_PHI));
+    }
+
+    方法 绘制网格 <公开 属性读 类型 = 照相机渲染网格 返回值注释 = "返回所使用的绘制网格" @禁止流程检查 = 真>
+    {
+        @ Grid grid = GetCameraView().getGrid();
+        @  if (grid == Grid.OFF){
+        @   return @<照相机渲染网格.取消>;
+        @  }else if(grid == Grid.DRAW_3X3){    
+        @   return @<照相机渲染网格.三乘三>;
+        @  }else if(grid == Grid.DRAW_4X4){    
+        @   return @<照相机渲染网格.四乘四>;
+        @  }else{ 
+        @    return @<照相机渲染网格.黄金分割>;
+        @  }
+    }
+
+    方法 绘制网格颜色 <公开 属性写 注释 = "设置网格的颜色值">
+    参数 颜色值 <类型 = 整数>
+    {
+        @ GetCameraView().setGridColor(@<颜色值>);
+    }
+
+    方法 绘制网格颜色 <公开 属性读 类型 = 整数 注释 = "读取网格的颜色值" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getGridColor();
+    }
+
+    方法 启用HDR <公开 属性写 注释 = "是否启用hdr">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ GetCameraView().setHdr(@<是否启用> ? Hdr.ON : Hdr.OFF);
+    }
+
+    方法 启用HDR <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getHdr() == Hdr.ON;
+    }
+
+    方法 白平衡 <公开 属性写>
+    参数 平衡模式 <类型 = 照相机白平衡>
+    {
+        @ GetCameraView().setWhiteBalance(@dt<流程控制类>.choose((int)@<平衡模式>,WhiteBalance.AUTO,WhiteBalance.INCANDESCENT,WhiteBalance.FLUORESCENT,WhiteBalance.DAYLIGHT,WhiteBalance.CLOUDY));
+    }
+
+    方法 白平衡 <公开 属性读 类型 = 照相机白平衡 @禁止流程检查 = 真>
+    {
+        @ WhiteBalance whiteBalance = GetCameraView().getWhiteBalance();
+        @  if (whiteBalance == WhiteBalance.AUTO){
+        @   return @<照相机白平衡.自动>;
+        @  }else if(whiteBalance == WhiteBalance.INCANDESCENT){    
+        @   return @<照相机白平衡.白炽灯>;
+        @  }else if(whiteBalance == WhiteBalance.FLUORESCENT){    
+        @   return @<照相机白平衡.荧光灯>;
+        @  }else if(whiteBalance == WhiteBalance.DAYLIGHT){  
+        @    return @<照相机白平衡.日光灯>;
+        @  }else{
+        @     return @<照相机白平衡.多云>;
+        @    }
+    }
+
+    方法 闪光灯 <公开 属性写 注释 = "设置闪光灯">
+    参数 灯模式 <类型 = 照相机闪光灯模式>
+    {
+        @ GetCameraView().setFlash(@dt<流程控制类>.choose((int)@<灯模式>,Flash.OFF,Flash.ON,Flash.AUTO,Flash.TORCH));
+    }
+
+    方法 闪光灯 <公开 属性读 类型 = 照相机闪光灯模式 折叠 @禁止流程检查 = 真>
+    {
+        @ Flash flash = GetCameraView().getFlash();
+        @  if (flash == Flash.OFF){
+        @   return @<照相机闪光灯模式.关闭>;
+        @  }else if(flash == Flash.ON){    
+        @   return @<照相机闪光灯模式.拍照时开启>;
+        @  }else if(flash == Flash.AUTO){     
+        @   return @<照相机闪光灯模式.自动>;
+        @   }else{
+        @   return @<照相机闪光灯模式.始终打开>;        
+        @   }
+    }
+
+    方法 音频模式 <公开 属性写 注释 = "设置照相机音频模式">
+    参数 模式 <类型 = 照相机音频模式>
+    {
+        @ GetCameraView().setAudio(@dt<流程控制类>.choose((int)@<模式>,Audio.OFF,Audio.ON,Audio.MONO,Audio.STEREO));
+    }
+
+    方法 音频模式 <公开 属性读 类型 = 照相机音频模式 折叠 @禁止流程检查 = 真>
+    {
+        @ Audio audio = GetCameraView().getAudio();
+        @  if (audio == Audio.OFF){
+        @   return @<照相机音频模式.关闭>;
+        @  }else if(audio == Audio.ON){    
+        @   return @<照相机音频模式.打开>;
+        @  }else if(audio == Audio.MONO){     
+        @   return @<照相机音频模式.单声道>;
+        @   }else{
+        @   return @<照相机音频模式.多声道>;        
+        @   }
+    }
+
+    方法 自动对焦延迟时间 <公开 属性写>
+    参数 时间 <类型 = 长整数>
+    {
+        @ GetCameraView().setAutoFocusResetDelay(@<时间>);
+    }
+
+    方法 自动对焦延迟时间 <公开 属性读 类型 = 长整数 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getAutoFocusResetDelay();
+    }
+
+    方法 相机模式 <公开 属性写 注释 = "设置相机是拍照模式还是录像模式" 折叠>
+    参数 拍照 <类型 = 逻辑型 注释 = "真为拍照,否则为录像">
+    {
+        @ GetCameraView().setMode(@<拍照> ? Mode.PICTURE : Mode.VIDEO);
+    }
+
+    方法 相机模式 <公开 属性读 类型 = 逻辑型 注释 = "返回是否为拍照模式" 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getMode() == Mode.PICTURE;
+    }
+
+    方法 启用测光 <公开 属性写 注释 = "在拍照片之前,引擎是否应执行测量序列." 注释 = "测光顺序包括调整焦点、曝光和白平衡,以确保结果的良好质量." 注释 = "当该属性值为真时,图片的质量会增加,但延迟也会增加."
+            注释 = "注意:当\"相机引擎\"为1版本时,本属性无法关闭.">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ GetCameraView().setPictureMetering(@<是否启用>);
+    }
+
+    方法 启用测光 <公开 属性读 类型 = 逻辑型 注释 = "返回当前是否开启了测光." @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getPictureMetering();
+    }
+
+    方法 JPEG格式 <公开 属性写 注释 = "设置拍照后的照片格式是否为jpg">
+    参数 格式 <类型 = 逻辑型 注释 = "提供真保存为jpg否则保存为DNG,注:DNG格式需要手机支持.">
+    {
+        @ GetCameraView().setPictureFormat(@<格式> ? PictureFormat.JPEG : PictureFormat.DNG);
+    }
+
+    方法 JPEG格式 <公开 属性读 类型 = 逻辑型 注释 = "取当前拍照格式是否为jpeg" 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getPictureFormat() == PictureFormat.JPEG;
+    }
+
+    方法 视频比特率 <公开 属性写 注释 = "设置视频比特率" 折叠>
+    参数 值 <类型 = 整数>
+    {
+        @ GetCameraView().setVideoBitRate(@<值>);
+    }
+
+    方法 视频比特率 <公开 属性读 类型 = 整数 注释 = "读取视频比特率" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getVideoBitRate();
+    }
+
+    方法 帧率 <公开 属性写 注释 = "设置视频帧率">
+    参数 值 <类型 = 单精度小数>
+    {
+        @ GetCameraView().setPreviewFrameRate(@<值>);
+    }
+
+    方法 帧率 <公开 属性读 类型 = 单精度小数 注释 = "读取视频帧率" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getPreviewFrameRate();
+    }
+
+    方法 音频比特率 <公开 属性写 注释 = "设置音频比特率" 折叠>
+    参数 值 <类型 = 整数>
+    {
+        @ GetCameraView().setAudioBitRate(@<值>);
+    }
+
+    方法 音频比特率 <公开 属性读 类型 = 整数 注释 = "读取音频比特率" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getAudioBitRate();
+    }
+
+    方法 音频编码 <公开 属性写 注释 = "设置音频编码">
+    参数 值 <类型 = 照相机音频编码>
+    {
+        @ GetCameraView().setAudioCodec(@dt<流程控制类>.choose((int)@<值>,AudioCodec.DEVICE_DEFAULT,AudioCodec.AAC,AudioCodec.HE_AAC,AudioCodec.AAC_ELD));
+    }
+
+    方法 音频编码 <公开 属性读 类型 = 照相机音频编码 注释 = "读取音频编码" @禁止流程检查 = 真>
+    {
+        @ AudioCodec audioCodec = GetCameraView().getAudioCodec();
+        @  if (audioCodec == AudioCodec.DEVICE_DEFAULT){
+        @   return @<照相机音频编码.其它>;
+        @  }else if(audioCodec == AudioCodec.AAC){    
+        @   return @<照相机音频编码.ACC>;
+        @  }else if(audioCodec == AudioCodec.HE_AAC){     
+        @   return @<照相机音频编码.HEACC>;
+        @   }else{
+        @   return @<照相机音频编码.AAC_ELD>;        
+        @   }
+    }
+
+    方法 快照最大宽度 <公开 属性写 注释 = "设置快照最大宽度,本属性将会限制\"快速拍照\"和\"快速录像\"两个方法所生成的文件分辨率.">
+    参数 值 <类型 = 整数>
+    {
+        @ GetCameraView().setSnapshotMaxWidth(@<值>);
+    }
+
+    方法 快照最大宽度 <公开 属性读 类型 = 整数 注释 = "读取快照最大宽度" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getSnapshotMaxWidth();
+    }
+
+    方法 快照最大高度 <公开 属性写 注释 = "设置快照最大宽度,本属性将会限制\"快速拍照\"和\"快速录像\"两个方法所生成的文件分辨率.">
+    参数 值 <类型 = 整数>
+    {
+        @ GetCameraView().setSnapshotMaxHeight(@<值>);
+    }
+
+    方法 快照最大高度 <公开 属性读 类型 = 整数 注释 = "读取快照最大高度" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getSnapshotMaxHeight();
+    }
+
+    方法 播放音效 <公开 属性写 注释 = "设置是否在拍照完毕后播放音效" 折叠>
+    参数 是否播放 <类型 = 逻辑型>
+    {
+        @ GetCameraView().setPlaySounds(@<是否播放>);
+    }
+
+    方法 播放音效 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getPlaySounds();
+    }
+
+    方法 视频编码 <公开 属性写 注释 = "设置视频编码">
+    参数 值 <类型 = 照相机视频编码>
+    {
+        @ GetCameraView().setVideoCodec(@dt<流程控制类>.choose((int)@<值>,VideoCodec.DEVICE_DEFAULT,VideoCodec.H_263,VideoCodec.H_264));
+    }
+
+    方法 视频编码 <公开 属性读 类型 = 照相机视频编码 注释 = "读取视频编码" @禁止流程检查 = 真>
+    {
+        @ VideoCodec videoCodec = GetCameraView().getVideoCodec();
+        @  if (videoCodec == VideoCodec.DEVICE_DEFAULT){
+        @   return @<照相机视频编码.其它>;
+        @  }else if(videoCodec == VideoCodec.H_263){    
+        @   return @<照相机视频编码.H263>; 
+        @  }else {     
+        @   return @<照相机视频编码.H264>;
+        @   }
+    }
+
+    方法 视频最大尺寸 <公开 属性写 注释 = "设置录制的视频文件的最大大小（以字节为单位）." 注释 = "一旦达到此大小,录制将自动停止." 注释 = "默认为无限制大小,使用0或负数禁用.">
+    参数 值 <类型 = 长整数>
+    {
+        @ GetCameraView().setVideoMaxSize(@<值>);
+    }
+
+    方法 视频最大尺寸 <公开 属性读 类型 = 长整数 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getVideoMaxSize();
+    }
+
+    方法 视频最大时长 <公开 属性写 注释 = "设置视频录制的最大持续时间（以毫秒为单位）." 注释 = "一旦达到此时间,录制将自动停止." 注释 = "默认为无限制大小,使用0或负数禁用.">
+    参数 值 <类型 = 整数>
+    {
+        @ GetCameraView().setVideoMaxDuration(@<值>);
+    }
+
+    方法 视频最大时长 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getVideoMaxDuration();
+    }
+
+    # 方法--
+
+    方法 置手势操作 <公开 注释 = "将手势映射到特定的手势操作." 注释 = "例如:可以将缩放控制分配给捏合手势." 折叠2 "">
+    参数 手势 <类型 = 照相机手势>
+    参数 操作 <类型 = 照相机动作>
+    {
+        @ GetCameraView().mapGesture(@dt<流程控制类>.choose((int)@<手势>,Gesture.PINCH,Gesture.TAP,Gesture.LONG_TAP,Gesture.SCROLL_HORIZONTAL,Gesture.SCROLL_VERTICAL),@dt<流程控制类>.choose((int)@<操作>,GestureAction.NONE,GestureAction.AUTO_FOCUS,GestureAction.TAKE_PICTURE,GestureAction.TAKE_PICTURE_SNAPSHOT,GestureAction.ZOOM,GestureAction.EXPOSURE_CORRECTION));
+    }
+
+    方法 清除手势 <公开 注释 = "清除指定手势操作">
+    参数 手势 <类型 = 照相机手势>
+    {
+        @ GetCameraView().clearGesture(@dt<流程控制类>.choose((int)@<手势>,Gesture.PINCH,Gesture.TAP,Gesture.LONG_TAP,Gesture.SCROLL_HORIZONTAL,Gesture.SCROLL_VERTICAL));
+    }
+
+    方法 打开 <公开 注释 = "打开相机开始预览" 折叠>
+    {
+        @ GetCameraView().open();
+    }
+
+    方法 关闭 <公开 注释 = "关闭相机" 折叠>
+    {
+        @ GetCameraView().close();
+    }
+
+    方法 释放 <公开 注释 = "释放相机">
+    {
+        @ GetCameraView().destroy();
+    }
+
+    方法 取参数 <公开 类型 = 照相机参数类 注释 = "取照相机参数数据" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getCameraOptions();
+    }
+
+    方法 置经纬度 <公开 注释 = "在照片信息中存储经纬度">
+    参数 纬度 <类型 = 小数>
+    参数 经度 <类型 = 小数>
+    {
+        @ GetCameraView().setLocation(@<纬度>,@<经度>);
+    }
+
+    方法 切换前后摄像头 <公开 类型 = 逻辑型 注释 = "本方法可切换当前摄像头,如当前为前置,则切换至后置." 返回值注释 = "返回真表示切换到了后置摄像头,否则切换到了前置摄像头." 编辑时信息 = "43FFB, 0, 0, 0"
+            @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().toggleFacing() == com.otaliastudios.cameraview.controls.Facing.BACK;
+    }
+
+    方法 开启闪光灯 <公开 类型 = 逻辑型 注释 = "本方法可打开当前设备闪光灯" 返回值注释 = "打开失败返回假" 折叠 @禁止流程检查 = 真>
+    {
+        闪光灯 = 照相机闪光灯模式.始终打开
+        返回 (闪光灯 == 照相机闪光灯模式.始终打开)
+    }
+
+    方法 关闭闪光灯 <公开 类型 = 逻辑型 注释 = "本方法可关闭当前设备闪光灯" 返回值注释 = "关闭成功返回真" 折叠 @禁止流程检查 = 真>
+    {
+        闪光灯 = 照相机闪光灯模式.关闭
+        返回 (闪光灯 == 照相机闪光灯模式.关闭)
+    }
+
+    方法 开始自动对焦 <公开 注释 = "本方法使摄像头开始对焦,将触发\"自动对焦开始\"和\"自动对焦完毕\"事件." 注释 = "可使用\"自动对焦延迟时间\"属性来控制多少毫秒后延时操作.">
+    参数 横坐标 <类型 = 小数 注释 = "相对于组件内坐标">
+    参数 纵坐标 <类型 = 小数 注释 = "相对于组件内坐标">
+    {
+        @  GetCameraView().setAutoFocusMarker(new com.otaliastudios.cameraview.markers.AutoFocusMarker() {
+        @      @Override public android.view.View onAttach(android.content.Context context, android.view.ViewGroup viewGroup){ return null; }
+        @      @Override public void onAutoFocusStart(com.otaliastudios.cameraview.markers.AutoFocusTrigger trigger,@dt<小数坐标类> point) { @<自动对焦开始>(point); }
+        @      @Override public void onAutoFocusEnd(com.otaliastudios.cameraview.markers.AutoFocusTrigger trigger,boolean successful, @dt<小数坐标类> point) { @<自动对焦完毕>(successful,point); }
+        @ });
+        @ GetCameraView().startAutoFocus((float)@<横坐标>,(float)@<纵坐标>);
+    }
+
+    # @begin
+    #   private com.otaliastudios.cameraview.size.SizeSelector setSize(final int w,final int h) {
+    #     com.otaliastudios.cameraview.size.SizeSelector sizeSelector = new com.otaliastudios.cameraview.size.SizeSelector(){
+    #         @Override public java.util.List<Size> select(java.util.List<Size> source){
+    #         java.util.List<Size> list = new java.util.ArrayList<Size>();
+    #         list.add(new Size(w,h));
+    #         return list;
+    #         }   };
+    #       return sizeSelector;  
+    #   }
+    # @end
+
+    方法 置图像分辨率 <公开 注释 = "设置所欲拍摄图像的分辨率." 注释 = "注:设置的尺寸并不保证有效,需要手机设备支持." 编辑时信息 = "CEFF3, 0, 0, 0">
+    参数 宽度 <类型 = 整数 编辑时信息 = "CEFF3, 0, 0, 0" @常量参数 = 真>
+    参数 高度 <类型 = 整数 编辑时信息 = "CEFF3, 0, 0, 0" @常量参数 = 真>
+    {
+        @ GetCameraView().setPictureSize(setSize(@<宽度>,@<高度>));
+    }
+
+    方法 置视频分辨率 <公开 注释 = "设置所欲拍摄视频的分辨率." 注释 = "注:设置的尺寸并不保证有效,需要手机设备支持.">
+    参数 宽度 <类型 = 整数 编辑时信息 = "CEFF3, 0, 0, 0" @常量参数 = 真>
+    参数 高度 <类型 = 整数 编辑时信息 = "CEFF3, 0, 0, 0" @常量参数 = 真>
+    {
+        @ GetCameraView().setVideoSize(setSize(@<宽度>,@<高度>));
+    }
+
+    方法 拍摄照片 <公开 注释 = "开始拍照." 注释 = "本方法将触发\"拍照已开始\"和\"拍照已结束\"" "">
+    {
+        @ GetCameraView().takePicture();
+    }
+
+    方法 快速拍照 <公开 注释 = "开始拍快照,使用本方法速度较快但是生成的照片质量不佳." 注释 = "本方法将触发\"拍照已开始\"和\"拍照已结束\"" "">
+    {
+        @ GetCameraView().takePictureSnapshot();
+    }
+
+    方法 录像 <公开 注释 = "开始录像,本方法将会依次触发\"录像已开始\"、\"录像已结束\"和\"录像完毕\"事件." 注释 = "调用\"停止录像\"可停止." 注释 = "通过\"音频模式\"属性可设置是否录制声音."
+            注释 = "注意:需要设置\"相机模式=假\"才可以进行录像." @安卓.权限需求 = 安卓权限.录音>
+    参数 保存位置 <类型 = 文本型>
+    参数 持续时间 <类型 = 整数 注释 = "多长时间后自动停止,提供-1则一直录制." @默认值 = -1>
+    {
+        如果 (持续时间 < 0)
+        {
+            @ GetCameraView().takeVideo(new @dt<文件名类>(@<保存位置>));
+        }
+        否则
+        {
+            @ GetCameraView().takeVideo(new @dt<文件名类>(@<保存位置>),@<持续时间>);
+        }
+    }
+
+    方法 快速录像 <公开 注释 = "快速录制低质量的视频,仅针对\"渲染组件\"为GL画板有效." 注释 = "通过\"音频模式\"属性可设置是否录制声音." @安卓.权限需求 = 安卓权限.录音>
+    参数 保存位置 <类型 = 文本型>
+    参数 持续时间 <类型 = 整数 注释 = "多长时间后自动停止,提供-1则一直录制." @默认值 = -1>
+    {
+        如果 (持续时间 < 0)
+        {
+            @ GetCameraView().takeVideoSnapshot(new @dt<文件名类>(@<保存位置>));
+        }
+        否则
+        {
+            @ GetCameraView().takeVideoSnapshot(new @dt<文件名类>(@<保存位置>),@<持续时间>);
+        }
+    }
+
+    方法 停止录像 <公开>
+    {
+        @ GetCameraView().stopVideo();
+    }
+
+    方法 取快照尺寸 <公开 类型 = 照相机尺寸 注释 = "取快速拍照的尺寸" 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getSnapshotSize();
+    }
+
+    方法 取照片尺寸 <公开 类型 = 照相机尺寸 注释 = "取正常拍照尺寸" 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getPictureSize();
+    }
+
+    方法 取视频尺寸 <公开 类型 = 照相机尺寸 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getVideoSize();
+    }
+
+    方法 置画面方向跟随系统 <公开 注释 = "控制图片和视频输出是否应考虑当前设备方向." 注释 = "如果用户在拍照前旋转设备,那么照片也会旋转.">
+    {
+        @ GetCameraView().setUseDeviceOrientation(true);
+    }
+
+    方法 是否正在录制 <公开 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().isTakingVideo();
+    }
+
+    方法 是否正在拍照 <公开 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().isTakingPicture();
+    }
+}
+
+类 照相机X <公开 基础类 = 帧布局器 注释 = "使用本组件可以轻松实现一个简易相机." 注释 = "开源地址：https://github.com/natario1/CameraView" 折叠
+        编辑时信息 = "212FDE, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.外部库 = "libs\\cameraview-2.7.2.aar\nlibs\\egloo-0.6.1.aar\nlibs\\play-services-basement-17.6.0.aar\nlibs\\play-services-tasks-17.2.1.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-exifinterface-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\android-arch-lifecycle-common-1.1.1.jar"
+        @强制依赖 = "Kotlin基础类"
+        @java.导入 = "com.otaliastudios.cameraview.CameraListener\ncom.otaliastudios.cameraview.PictureResult\ncom.otaliastudios.cameraview.VideoResult\ncom.otaliastudios.cameraview.CameraException\ncom.otaliastudios.cameraview.CameraOptions\ncom.otaliastudios.cameraview.gesture.Gesture\ncom.otaliastudios.cameraview.gesture.GestureAction\ncom.otaliastudios.cameraview.controls.Grid\ncom.otaliastudios.cameraview.controls.WhiteBalance\ncom.otaliastudios.cameraview.controls.Flash\ncom.otaliastudios.cameraview.controls.Audio\ncom.otaliastudios.cameraview.controls.AudioCodec\ncom.otaliastudios.cameraview.controls.ControlParser\ncom.otaliastudios.cameraview.controls.Engine\ncom.otaliastudios.cameraview.controls.Facing\ncom.otaliastudios.cameraview.controls.Hdr\ncom.otaliastudios.cameraview.controls.Mode\ncom.otaliastudios.cameraview.controls.PictureFormat\ncom.otaliastudios.cameraview.controls.Preview\ncom.otaliastudios.cameraview.controls.VideoCodec\ncom.otaliastudios.cameraview.size.Size"
+        @安卓.窗口组件.布局配置 = "native_class = com.otaliastudios.cameraview.CameraView\nicon = \"icon\\SurfaceView.bmp\"\ndefault_event = \"拍照已结束\"\nself\n{\n    attr\n    {\n        name = app.cameraEngine\n        shown_name = \"相机引擎\"\n        desc = \"指定相机引擎,在安卓中存在两个相机引擎camera1和camera2,使用camera2可以拥有更好的性能.\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = camera1\n            shown_name = \"相机1\"\n        }\n\n        item\n        {\n            name = camera2\n            shown_name = \"相机2\"\n        }\n    }\n\n  attr\n    {\n        name = app.cameraPreview\n        shown_name = \"渲染组件\"\n        desc = \"指定相机的渲染组件.\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = surface\n            shown_name = \"高级画板\"\n        }\n\n        item\n        {\n            name = texture\n            shown_name = \"开发者画板\"\n        }\n\n      item\n        {\n            name = glSurface\n            shown_name = \"GL画板\"\n        }\n    }\n\n  attr\n    {\n        name = app.cameraGrid\n        shown_name = \"绘制网格\"\n        desc = \"在相机组件上绘制网格.\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = off\n            shown_name = \"取消\"\n        }\n\n        item\n        {\n            name = draw3x3\n            shown_name = \"三乘三\"\n        }\n\n      item\n        {\n            name = draw4x4\n            shown_name = \"四乘四\"\n        }\n     item\n        {\n            name = drawPhi\n            shown_name = \"黄金分割\"\n        }\n\n    }\n\n  attr\n    {\n        name = app.cameraAudio\n        shown_name = \"音频模式\"\n        desc = \"设置音频模式.\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = off\n            shown_name = \"关闭\"\n        }\n\n        item\n        {\n            name = on\n            shown_name = \"打开\"\n        }\n\n      item\n        {\n            name = mono\n            shown_name = \"单声道\"\n        }\n     item\n        {\n            name = stereo\n            shown_name = \"多声道\"\n        }\n\n    }\n  attr\n    {\n        name = app.cameraFacing\n        shown_name = \"使用前后相机\"\n        desc = \"设置使用前相机还是后相机,默认为后置相机.\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = back\n            shown_name = \"后置相机\"\n        }\n\n        item\n        {\n            name = front\n            shown_name = \"前置相机\"\n        }\n\n    }\n  attr\n    {\n        name = app.cameraMode\n        shown_name = \"相机模式\"\n        desc = \"设置当前组件的相机模式.\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = picture\n            shown_name = \"拍照模式\"\n        }\n\n        item\n        {\n            name = video\n            shown_name = \"录像模式\"\n        }\n\n    }\n    attr\n    {\n        name = app.cameraPlaySounds\n        shown_name = \"播放声音\"\n        desc = \"是否播放拍照,对焦声音.\"\n        data_type = boolean\n    }\n\n\n\n}"
+        @安卓.权限需求 = 安卓权限.访问摄像头 @安卓.权限需求 = 安卓权限.访问闪光灯 @安卓.使用D8生成DEX = 真 @强制依赖 = "兼容系列基础类\n高级兼容系列基础类"
+        @java.导入.安卓X忽略 = "android.arch.lifecycle.LifecycleOwner" @java.导入.安卓X = "androidx.lifecycle.LifecycleOwner"
+        "//@安卓.Gradle依赖" = "implementation \"androidx.lifecycle:lifecycle-common-java8:2.9.2\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (照相机X, CameraView, com.otaliastudios.cameraview.CameraView)
+
+    方法 初始化内容 <注释 = "仅用作继承类初始化组件的内容" 注释 = "此时组件对象已经准备就绪,可以在其中进行譬如修改相关属性/加入子组件之类的工作." @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类 注释 = "提供用来初始化组件内容的数据对象,为空对象表示无.">
+    {
+        父对象.初始化内容 (环境对象, 数据对象)  // 调用基础类中的被覆盖虚拟方法
+        @ GetCameraView().setLifecycleOwner((LifecycleOwner)@<环境对象>);
+        @  GetCameraView().addCameraListener(new CameraListener() {
+        @     @Override public void onExposureCorrectionChanged(float newValue,float[] bounds,@dt<小数坐标类>[] fingers) {
+        @         @<曝光值被更改>(newValue,@<浮点小数数组.到小数数组>(bounds),fingers);     }
+        @     @Override public void onZoomChanged(float newValue,float[] bounds,@dt<小数坐标类>[] fingers) {
+        @         @<被缩放>(newValue,@<浮点小数数组.到小数数组>(bounds),fingers);   }
+        @      @Override public void onAutoFocusStart(@dt<小数坐标类> point) {                         @<自动对焦开始>(point);     }
+        @      @Override public void onAutoFocusEnd(boolean successful, @dt<小数坐标类> point) {        @<自动对焦完毕>(successful,point);   }
+        @    @Override public void onOrientationChanged(int orientation) {     @<方向被改变>(orientation);     }
+        @     @Override public void onPictureShutter() {                       @<拍照已开始>();    }
+        @     @Override public void onPictureTaken(PictureResult result) {     @<拍照已结束>(new @dt<拍照结果类>(result));    }
+        @     @Override public void onVideoRecordingStart() {                  @<录像已开始>();    }
+        @     @Override public void onVideoTaken(VideoResult result) {         @<录像已结束>(result);   } 
+        @     @Override public void onVideoRecordingEnd() {                    @<录像完毕>();   } 
+        @     @Override public void onCameraError(CameraException exception) { @<照相机错误>(exception);  }
+        @     @Override public void onCameraClosed() {                         @<照相机被关闭>();   }
+        @     @Override public void onCameraOpened(CameraOptions options) {    @<照相机已打开>(options); }
+        @ });
+    }
+
+    方法 照相机已打开 <公开 定义事件 类型 = 整数 折叠>
+    参数 相机参数 <类型 = 照相机参数类>
+
+    方法 照相机被关闭 <公开 定义事件 类型 = 整数 注释 = "照相机被关闭触发本事件">
+
+    方法 照相机错误 <公开 定义事件 类型 = 整数 注释 = "相机发生错误触发本事件." 折叠>
+    参数 错误对象 <类型 = 照相机异常类>
+
+    方法 录像已开始 <公开 定义事件 类型 = 整数 注释 = "录像已经开始,可以在此事件下处理一些简易的UI操作或播放录像声音.">
+
+    方法 录像完毕 <公开 定义事件 类型 = 整数 注释 = "录像文件处理完毕后触发本事件.">
+
+    方法 录像已结束 <公开 定义事件 类型 = 整数 注释 = "此时录像已经结束,但录像文件仍在处理中,文件处理完毕后将触发\"录像完毕\"事件.">
+    参数 结果 <类型 = 录像结果类>
+
+    方法 拍照已开始 <公开 定义事件 类型 = 整数 注释 = "拍照已经开始,可以在此事件下处理一些简易的UI操作或播放拍照声音.">
+
+    方法 拍照已结束 <公开 定义事件 类型 = 整数>
+    参数 结果 <类型 = 拍照结果类>
+
+    方法 照片拍摄完成 <公开 定义事件 类型 = 整数 注释 = "本事件废弃,请使用\"拍照已结束\"事件." 折叠 @废弃 = 错误>
+    参数 照片 <类型 = "字节 []">
+
+    方法 方向被改变 <公开 定义事件 类型 = 整数 注释 = "当相机方向发送改变触发本事件." 折叠>
+    参数 方向值 <类型 = 整数 注释 = "值为0、90、180或270">
+
+    方法 自动对焦开始 <公开 定义事件 类型 = 整数 折叠>
+    参数 对焦位置 <类型 = 小数坐标类 注释 = "返回对焦位置">
+
+    方法 自动对焦完毕 <公开 定义事件 类型 = 整数 注释 = "触摸组件后,摄像头对焦完毕将会响应本事件.">
+    参数 结果 <类型 = 逻辑型 注释 = "对焦成功返回真,否则为假.">
+    参数 坐标 <类型 = 小数坐标类 注释 = "返回对焦位置">
+
+    方法 被缩放 <公开 定义事件 类型 = 整数 注释 = "当用户在应用程序中调整缩放时,本事件将被触发.">
+    参数 新的值 <类型 = 小数 注释 = "新的缩放值">
+    参数 范围 <类型 = "小数 []" 注释 = "范围0-1">
+    参数 手指位置 <类型 = "小数坐标类 []" 注释 = "表示导致事件的手指位置,如果不是通过触摸引起的,则为空对象.">
+
+    方法 曝光值被更改 <公开 定义事件 类型 = 整数 注释 = "当用户在应用程序中调整曝光时,可以使用此方法来更新UI元素(如定位条).">
+    参数 新的值 <类型 = 小数>
+    参数 范围 <类型 = "小数 []" 注释 = "表示\"新的值\"的最小和最大边界值">
+    参数 手指位置 <类型 = "小数坐标类 []" 注释 = "表示导致事件的手指位置,如果不是通过触摸引起的,则为空对象.">
+
+    方法 预览帧开始处理 <公开 定义事件 类型 = 整数>
+    参数 处理器 <类型 = 照相机帧处理器>
+
+    # 属性---
+
+    方法 支持预览帧处理 <公开 属性写 注释 = "添加一个帧处理器,以便在每一帧图像处理完成后执行一些自定义操作." 注释 = "例如:对图像进行滤镜裁剪等操作." 注释 = "本属性设置为真将触发\"预览帧开始处理\"事件.">
+    参数 是否处理 <类型 = 逻辑型>
+    {
+        @ com.otaliastudios.cameraview.frame.FrameProcessor frame = new com.otaliastudios.cameraview.frame.FrameProcessor(){
+        @      @Override public void process(com.otaliastudios.cameraview.frame.Frame frame) { @<预览帧开始处理>(frame); }
+        @ };
+        @ if(@<是否处理>)
+        @    GetCameraView().addFrameProcessor(frame); 
+        @ else
+        @    GetCameraView().removeFrameProcessor(frame); 
+    }
+
+    方法 是否打开 <公开 属性读 类型 = 逻辑型 注释 = "返回相机是否打开" 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().isOpened();
+    }
+
+    方法 支持自动权限检查 <公开 属性写 注释 = "设置是否自动检查权限" 折叠>
+    参数 自动检查 <类型 = 逻辑型>
+    {
+        @ GetCameraView().setRequestPermissions(@<自动检查>);
+    }
+
+    方法 渲染组件 <公开 属性写 注释 = "本属性只能在组件未添加到任何窗口之前调用." 注释 = "用于设置渲染组件.">
+    参数 渲染组件 <类型 = 照相机渲染组件>
+    {
+        @ GetCameraView().setPreview(@dt<流程控制类>.choose((int)@<渲染组件>,Preview.SURFACE,Preview.TEXTURE,Preview.GL_SURFACE));
+    }
+
+    方法 相机引擎 <公开 属性写 注释 = "在安卓中存在两个相机引擎,分别是Camera1和Camera2,使用Camera2可以拥有更优秀的性能体验." 注释 = "注意:本属性必须在\"打开\"方法前调用." @安卓.编译时系统需求 = 21>
+    参数 使用1版 <类型 = 逻辑型 注释 = "提供真将使用Camera1否则使用Camera2." "">
+    {
+        @ GetCameraView().setEngine(@<使用1版> ? com.otaliastudios.cameraview.controls.Engine.CAMERA1 : com.otaliastudios.cameraview.controls.Engine.CAMERA2);
+    }
+
+    方法 曝光补偿 <公开 属性写 注释 = "曝光补偿是指通过调整相机的曝光时间来改变图像的亮度." 注释 = "该属性接受一个\"补偿值\"作为参数,\"补偿值\"越大则图像会更亮,反之则更暗."
+            注释 = "注意:如果相机未打开,则此属性将不起作用.">
+    参数 补偿值 <类型 = 小数 注释 = "范围值在\"照相机参数类\"返回的范围内.">
+    {
+        @ GetCameraView().setExposureCorrection((float)@<补偿值>);
+    }
+
+    方法 曝光补偿 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetCameraView().getExposureCorrection();
+    }
+
+    方法 缩放 <公开 属性写 注释 = "设置照相机画面进行缩放">
+    参数 值 <类型 = 小数 注释 = "范围0-1">
+    {
+        @ GetCameraView().setZoom((float)@<值>);
+    }
+
+    方法 缩放 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetCameraView().getZoom();
+    }
+
+    方法 绘制网格 <公开 属性写 注释 = "设置照相机画面网格">
+    参数 值 <类型 = 照相机渲染网格>
+    {
+        @ GetCameraView().setGrid(@dt<流程控制类>.choose((int)@<值>,Grid.OFF,Grid.DRAW_3X3,Grid.DRAW_4X4,Grid.DRAW_PHI));
+    }
+
+    方法 绘制网格 <公开 属性读 类型 = 照相机渲染网格 返回值注释 = "返回所使用的绘制网格" @禁止流程检查 = 真>
+    {
+        @ Grid grid = GetCameraView().getGrid();
+        @  if (grid == Grid.OFF){
+        @   return @<照相机渲染网格.取消>;
+        @  }else if(grid == Grid.DRAW_3X3){    
+        @   return @<照相机渲染网格.三乘三>;
+        @  }else if(grid == Grid.DRAW_4X4){    
+        @   return @<照相机渲染网格.四乘四>;
+        @  }else{ 
+        @    return @<照相机渲染网格.黄金分割>;
+        @  }
+    }
+
+    方法 绘制网格颜色 <公开 属性写 注释 = "设置网格的颜色值">
+    参数 颜色值 <类型 = 整数>
+    {
+        @ GetCameraView().setGridColor(@<颜色值>);
+    }
+
+    方法 绘制网格颜色 <公开 属性读 类型 = 整数 注释 = "读取网格的颜色值" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getGridColor();
+    }
+
+    方法 启用HDR <公开 属性写 注释 = "是否启用hdr">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ GetCameraView().setHdr(@<是否启用> ? Hdr.ON : Hdr.OFF);
+    }
+
+    方法 启用HDR <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getHdr() == Hdr.ON;
+    }
+
+    方法 白平衡 <公开 属性写>
+    参数 平衡模式 <类型 = 照相机白平衡>
+    {
+        @ GetCameraView().setWhiteBalance(@dt<流程控制类>.choose((int)@<平衡模式>,WhiteBalance.AUTO,WhiteBalance.INCANDESCENT,WhiteBalance.FLUORESCENT,WhiteBalance.DAYLIGHT,WhiteBalance.CLOUDY));
+    }
+
+    方法 白平衡 <公开 属性读 类型 = 照相机白平衡 @禁止流程检查 = 真>
+    {
+        @ WhiteBalance whiteBalance = GetCameraView().getWhiteBalance();
+        @  if (whiteBalance == WhiteBalance.AUTO){
+        @   return @<照相机白平衡.自动>;
+        @  }else if(whiteBalance == WhiteBalance.INCANDESCENT){    
+        @   return @<照相机白平衡.白炽灯>;
+        @  }else if(whiteBalance == WhiteBalance.FLUORESCENT){    
+        @   return @<照相机白平衡.荧光灯>;
+        @  }else if(whiteBalance == WhiteBalance.DAYLIGHT){  
+        @    return @<照相机白平衡.日光灯>;
+        @  }else{
+        @     return @<照相机白平衡.多云>;
+        @    }
+    }
+
+    方法 闪光灯 <公开 属性写 注释 = "设置闪光灯">
+    参数 灯模式 <类型 = 照相机闪光灯模式>
+    {
+        @ GetCameraView().setFlash(@dt<流程控制类>.choose((int)@<灯模式>,Flash.OFF,Flash.ON,Flash.AUTO,Flash.TORCH));
+    }
+
+    方法 闪光灯 <公开 属性读 类型 = 照相机闪光灯模式 折叠 @禁止流程检查 = 真>
+    {
+        @ Flash flash = GetCameraView().getFlash();
+        @  if (flash == Flash.OFF){
+        @   return @<照相机闪光灯模式.关闭>;
+        @  }else if(flash == Flash.ON){    
+        @   return @<照相机闪光灯模式.拍照时开启>;
+        @  }else if(flash == Flash.AUTO){     
+        @   return @<照相机闪光灯模式.自动>;
+        @   }else{
+        @   return @<照相机闪光灯模式.始终打开>;        
+        @   }
+    }
+
+    方法 音频模式 <公开 属性写 注释 = "设置照相机音频模式">
+    参数 模式 <类型 = 照相机音频模式>
+    {
+        @ GetCameraView().setAudio(@dt<流程控制类>.choose((int)@<模式>,Audio.OFF,Audio.ON,Audio.MONO,Audio.STEREO));
+    }
+
+    方法 音频模式 <公开 属性读 类型 = 照相机音频模式 折叠 @禁止流程检查 = 真>
+    {
+        @ Audio audio = GetCameraView().getAudio();
+        @  if (audio == Audio.OFF){
+        @   return @<照相机音频模式.关闭>;
+        @  }else if(audio == Audio.ON){    
+        @   return @<照相机音频模式.打开>;
+        @  }else if(audio == Audio.MONO){     
+        @   return @<照相机音频模式.单声道>;
+        @   }else{
+        @   return @<照相机音频模式.多声道>;        
+        @   }
+    }
+
+    方法 自动对焦延迟时间 <公开 属性写>
+    参数 时间 <类型 = 长整数>
+    {
+        @ GetCameraView().setAutoFocusResetDelay(@<时间>);
+    }
+
+    方法 自动对焦延迟时间 <公开 属性读 类型 = 长整数 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getAutoFocusResetDelay();
+    }
+
+    方法 相机模式 <公开 属性写 注释 = "设置相机是拍照模式还是录像模式" 折叠>
+    参数 拍照 <类型 = 逻辑型 注释 = "真为拍照,否则为录像">
+    {
+        @ GetCameraView().setMode(@<拍照> ? Mode.PICTURE : Mode.VIDEO);
+    }
+
+    方法 相机模式 <公开 属性读 类型 = 逻辑型 注释 = "返回是否为拍照模式" 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getMode() == Mode.PICTURE;
+    }
+
+    方法 启用测光 <公开 属性写 注释 = "在拍照片之前,引擎是否应执行测量序列." 注释 = "测光顺序包括调整焦点、曝光和白平衡,以确保结果的良好质量." 注释 = "当该属性值为真时,图片的质量会增加,但延迟也会增加."
+            注释 = "注意:当\"相机引擎\"为1版本时,本属性无法关闭.">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ GetCameraView().setPictureMetering(@<是否启用>);
+    }
+
+    方法 启用测光 <公开 属性读 类型 = 逻辑型 注释 = "返回当前是否开启了测光." @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getPictureMetering();
+    }
+
+    方法 JPEG格式 <公开 属性写 注释 = "设置拍照后的照片格式是否为jpg">
+    参数 格式 <类型 = 逻辑型 注释 = "提供真保存为jpg否则保存为DNG,注:DNG格式需要手机支持.">
+    {
+        @ GetCameraView().setPictureFormat(@<格式> ? PictureFormat.JPEG : PictureFormat.DNG);
+    }
+
+    方法 JPEG格式 <公开 属性读 类型 = 逻辑型 注释 = "取当前拍照格式是否为jpeg" 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getPictureFormat() == PictureFormat.JPEG;
+    }
+
+    方法 视频比特率 <公开 属性写 注释 = "设置视频比特率" 折叠>
+    参数 值 <类型 = 整数>
+    {
+        @ GetCameraView().setVideoBitRate(@<值>);
+    }
+
+    方法 视频比特率 <公开 属性读 类型 = 整数 注释 = "读取视频比特率" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getVideoBitRate();
+    }
+
+    方法 帧率 <公开 属性写 注释 = "设置视频帧率">
+    参数 值 <类型 = 单精度小数>
+    {
+        @ GetCameraView().setPreviewFrameRate(@<值>);
+    }
+
+    方法 帧率 <公开 属性读 类型 = 单精度小数 注释 = "读取视频帧率" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getPreviewFrameRate();
+    }
+
+    方法 音频比特率 <公开 属性写 注释 = "设置音频比特率" 折叠>
+    参数 值 <类型 = 整数>
+    {
+        @ GetCameraView().setAudioBitRate(@<值>);
+    }
+
+    方法 音频比特率 <公开 属性读 类型 = 整数 注释 = "读取音频比特率" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getAudioBitRate();
+    }
+
+    方法 音频编码 <公开 属性写 注释 = "设置音频编码">
+    参数 值 <类型 = 照相机音频编码>
+    {
+        @ GetCameraView().setAudioCodec(@dt<流程控制类>.choose((int)@<值>,AudioCodec.DEVICE_DEFAULT,AudioCodec.AAC,AudioCodec.HE_AAC,AudioCodec.AAC_ELD));
+    }
+
+    方法 音频编码 <公开 属性读 类型 = 照相机音频编码 注释 = "读取音频编码" @禁止流程检查 = 真>
+    {
+        @ AudioCodec audioCodec = GetCameraView().getAudioCodec();
+        @  if (audioCodec == AudioCodec.DEVICE_DEFAULT){
+        @   return @<照相机音频编码.其它>;
+        @  }else if(audioCodec == AudioCodec.AAC){    
+        @   return @<照相机音频编码.ACC>;
+        @  }else if(audioCodec == AudioCodec.HE_AAC){     
+        @   return @<照相机音频编码.HEACC>;
+        @   }else{
+        @   return @<照相机音频编码.AAC_ELD>;        
+        @   }
+    }
+
+    方法 快照最大宽度 <公开 属性写 注释 = "设置快照最大宽度,本属性将会限制\"快速拍照\"和\"快速录像\"两个方法所生成的文件分辨率.">
+    参数 值 <类型 = 整数>
+    {
+        @ GetCameraView().setSnapshotMaxWidth(@<值>);
+    }
+
+    方法 快照最大宽度 <公开 属性读 类型 = 整数 注释 = "读取快照最大宽度" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getSnapshotMaxWidth();
+    }
+
+    方法 快照最大高度 <公开 属性写 注释 = "设置快照最大宽度,本属性将会限制\"快速拍照\"和\"快速录像\"两个方法所生成的文件分辨率.">
+    参数 值 <类型 = 整数>
+    {
+        @ GetCameraView().setSnapshotMaxHeight(@<值>);
+    }
+
+    方法 快照最大高度 <公开 属性读 类型 = 整数 注释 = "读取快照最大高度" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getSnapshotMaxHeight();
+    }
+
+    方法 播放音效 <公开 属性写 注释 = "设置是否在拍照完毕后播放音效" 折叠>
+    参数 是否播放 <类型 = 逻辑型>
+    {
+        @ GetCameraView().setPlaySounds(@<是否播放>);
+    }
+
+    方法 播放音效 <公开 属性读 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getPlaySounds();
+    }
+
+    方法 视频编码 <公开 属性写 注释 = "设置视频编码">
+    参数 值 <类型 = 照相机视频编码>
+    {
+        @ GetCameraView().setVideoCodec(@dt<流程控制类>.choose((int)@<值>,VideoCodec.DEVICE_DEFAULT,VideoCodec.H_263,VideoCodec.H_264));
+    }
+
+    方法 视频编码 <公开 属性读 类型 = 照相机视频编码 注释 = "读取视频编码" @禁止流程检查 = 真>
+    {
+        @ VideoCodec videoCodec = GetCameraView().getVideoCodec();
+        @  if (videoCodec == VideoCodec.DEVICE_DEFAULT){
+        @   return @<照相机视频编码.其它>;
+        @  }else if(videoCodec == VideoCodec.H_263){    
+        @   return @<照相机视频编码.H263>; 
+        @  }else {     
+        @   return @<照相机视频编码.H264>;
+        @   }
+    }
+
+    方法 视频最大尺寸 <公开 属性写 注释 = "设置录制的视频文件的最大大小（以字节为单位）." 注释 = "一旦达到此大小,录制将自动停止." 注释 = "默认为无限制大小,使用0或负数禁用.">
+    参数 值 <类型 = 长整数>
+    {
+        @ GetCameraView().setVideoMaxSize(@<值>);
+    }
+
+    方法 视频最大尺寸 <公开 属性读 类型 = 长整数 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getVideoMaxSize();
+    }
+
+    方法 视频最大时长 <公开 属性写 注释 = "设置视频录制的最大持续时间（以毫秒为单位）." 注释 = "一旦达到此时间,录制将自动停止." 注释 = "默认为无限制大小,使用0或负数禁用.">
+    参数 值 <类型 = 整数>
+    {
+        @ GetCameraView().setVideoMaxDuration(@<值>);
+    }
+
+    方法 视频最大时长 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getVideoMaxDuration();
+    }
+
+    # 方法--
+
+    方法 置手势操作 <公开 注释 = "将手势映射到特定的手势操作." 注释 = "例如:可以将缩放控制分配给捏合手势." 折叠 折叠2 "">
+    参数 手势 <类型 = 照相机手势>
+    参数 操作 <类型 = 照相机动作>
+    {
+        @ GetCameraView().mapGesture(@dt<流程控制类>.choose((int)@<手势>,Gesture.PINCH,Gesture.TAP,Gesture.LONG_TAP,Gesture.SCROLL_HORIZONTAL,Gesture.SCROLL_VERTICAL),@dt<流程控制类>.choose((int)@<操作>,GestureAction.NONE,GestureAction.AUTO_FOCUS,GestureAction.TAKE_PICTURE,GestureAction.TAKE_PICTURE_SNAPSHOT,GestureAction.ZOOM,GestureAction.EXPOSURE_CORRECTION));
+    }
+
+    方法 清除手势 <公开 注释 = "清除指定手势操作">
+    参数 手势 <类型 = 照相机手势>
+    {
+        @ GetCameraView().clearGesture(@dt<流程控制类>.choose((int)@<手势>,Gesture.PINCH,Gesture.TAP,Gesture.LONG_TAP,Gesture.SCROLL_HORIZONTAL,Gesture.SCROLL_VERTICAL));
+    }
+
+    方法 打开 <公开 注释 = "打开相机开始预览">
+    {
+        @ GetCameraView().open();
+    }
+
+    方法 关闭 <公开 注释 = "关闭相机">
+    {
+        @ GetCameraView().close();
+    }
+
+    方法 释放 <公开 注释 = "释放相机">
+    {
+        @ GetCameraView().destroy();
+    }
+
+    方法 取参数 <公开 类型 = 照相机参数类 注释 = "取照相机参数数据" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getCameraOptions();
+    }
+
+    方法 置经纬度 <公开 注释 = "在照片信息中存储经纬度">
+    参数 纬度 <类型 = 小数>
+    参数 经度 <类型 = 小数>
+    {
+        @ GetCameraView().setLocation(@<纬度>,@<经度>);
+    }
+
+    方法 切换前后摄像头 <公开 类型 = 逻辑型 注释 = "本方法可切换当前摄像头,如当前为前置,则切换至后置." 返回值注释 = "返回真表示切换到了后置摄像头,否则切换到了前置摄像头." 编辑时信息 = "43FFB, 0, 0, 0"
+            @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().toggleFacing() == com.otaliastudios.cameraview.controls.Facing.BACK;
+    }
+
+    方法 开启闪光灯 <公开 类型 = 逻辑型 注释 = "本方法可打开当前设备闪光灯" 返回值注释 = "打开失败返回假" 折叠 @禁止流程检查 = 真>
+    {
+        闪光灯 = 照相机闪光灯模式.始终打开
+        返回 (闪光灯 == 照相机闪光灯模式.始终打开)
+    }
+
+    方法 关闭闪光灯 <公开 类型 = 逻辑型 注释 = "本方法可关闭当前设备闪光灯" 返回值注释 = "关闭成功返回真" 折叠 @禁止流程检查 = 真>
+    {
+        闪光灯 = 照相机闪光灯模式.关闭
+        返回 (闪光灯 == 照相机闪光灯模式.关闭)
+    }
+
+    方法 开始自动对焦 <公开 注释 = "本方法使摄像头开始对焦,将触发\"自动对焦开始\"和\"自动对焦完毕\"事件." 注释 = "可使用\"自动对焦延迟时间\"属性来控制多少毫秒后延时操作." 折叠>
+    参数 横坐标 <类型 = 小数 注释 = "相对于组件内坐标">
+    参数 纵坐标 <类型 = 小数 注释 = "相对于组件内坐标">
+    {
+        @  GetCameraView().setAutoFocusMarker(new com.otaliastudios.cameraview.markers.AutoFocusMarker() {
+        @      @Override public android.view.View onAttach(android.content.Context context, android.view.ViewGroup viewGroup){ return null; }
+        @      @Override public void onAutoFocusStart(com.otaliastudios.cameraview.markers.AutoFocusTrigger trigger,@dt<小数坐标类> point) { @<自动对焦开始>(point); }
+        @      @Override public void onAutoFocusEnd(com.otaliastudios.cameraview.markers.AutoFocusTrigger trigger,boolean successful, @dt<小数坐标类> point) { @<自动对焦完毕>(successful,point); }
+        @ });
+        @ GetCameraView().startAutoFocus((float)@<横坐标>,(float)@<纵坐标>);
+    }
+
+    # @begin
+    #   private com.otaliastudios.cameraview.size.SizeSelector setSize(final int w,final int h) {
+    #     com.otaliastudios.cameraview.size.SizeSelector sizeSelector = new com.otaliastudios.cameraview.size.SizeSelector(){
+    #         @Override public java.util.List<Size> select(java.util.List<Size> source){
+    #         java.util.List<Size> list = new java.util.ArrayList<Size>();
+    #         list.add(new Size(w,h));
+    #         return list;
+    #         }   };
+    #       return sizeSelector;  }
+    # @end
+
+    方法 置图像分辨率 <公开 注释 = "设置所欲拍摄图像的分辨率." 注释 = "注:设置的尺寸并不保证有效,需要手机设备支持." 编辑时信息 = "CEFF3, 0, 0, 0">
+    参数 宽度 <类型 = 整数 编辑时信息 = "CEFF3, 0, 0, 0" @常量参数 = 真>
+    参数 高度 <类型 = 整数 编辑时信息 = "CEFF3, 0, 0, 0" @常量参数 = 真>
+    {
+        @ GetCameraView().setPictureSize(setSize(@<宽度>,@<高度>));
+    }
+
+    方法 置视频分辨率 <公开 注释 = "设置所欲拍摄视频的分辨率." 注释 = "注:设置的尺寸并不保证有效,需要手机设备支持.">
+    参数 宽度 <类型 = 整数 编辑时信息 = "CEFF3, 0, 0, 0" @常量参数 = 真>
+    参数 高度 <类型 = 整数 编辑时信息 = "CEFF3, 0, 0, 0" @常量参数 = 真>
+    {
+        @ GetCameraView().setVideoSize(setSize(@<宽度>,@<高度>));
+    }
+
+    方法 拍摄照片 <公开 注释 = "开始拍照." 注释 = "本方法将触发\"拍照已开始\"和\"拍照已结束\"" "">
+    {
+        @ GetCameraView().takePicture();
+    }
+
+    方法 快速拍照 <公开 注释 = "开始拍快照,使用本方法速度较快但是生成的照片质量不佳." 注释 = "本方法将触发\"拍照已开始\"和\"拍照已结束\"" "">
+    {
+        @ GetCameraView().takePictureSnapshot();
+    }
+
+    方法 录像 <公开 注释 = "开始录像,本方法将会依次触发\"录像已开始\"、\"录像已结束\"和\"录像完毕\"事件." 注释 = "调用\"停止录像\"可停止." 注释 = "通过\"音频模式\"属性可设置是否录制声音."
+            注释 = "注意:需要设置\"相机模式=假\"才可以进行录像." @安卓.权限需求 = 安卓权限.录音>
+    参数 保存位置 <类型 = 文本型>
+    参数 持续时间 <类型 = 整数 注释 = "多长时间后自动停止,提供-1则一直录制." @默认值 = -1>
+    {
+        如果 (持续时间 < 0)
+        {
+            @ GetCameraView().takeVideo(new @dt<文件名类>(@<保存位置>));
+        }
+        否则
+        {
+            @ GetCameraView().takeVideo(new @dt<文件名类>(@<保存位置>),@<持续时间>);
+        }
+    }
+
+    方法 快速录像 <公开 注释 = "快速录制低质量的视频,仅针对\"渲染组件\"为GL画板有效." 注释 = "通过\"音频模式\"属性可设置是否录制声音." @安卓.权限需求 = 安卓权限.录音>
+    参数 保存位置 <类型 = 文本型>
+    参数 持续时间 <类型 = 整数 注释 = "多长时间后自动停止,提供-1则一直录制." @默认值 = -1>
+    {
+        如果 (持续时间 < 0)
+        {
+            @ GetCameraView().takeVideoSnapshot(new @dt<文件名类>(@<保存位置>));
+        }
+        否则
+        {
+            @ GetCameraView().takeVideoSnapshot(new @dt<文件名类>(@<保存位置>),@<持续时间>);
+        }
+    }
+
+    方法 停止录像 <公开>
+    {
+        @ GetCameraView().stopVideo();
+    }
+
+    方法 取快照尺寸 <公开 类型 = 照相机尺寸 注释 = "取快速拍照的尺寸" 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getSnapshotSize();
+    }
+
+    方法 取照片尺寸 <公开 类型 = 照相机尺寸 注释 = "取正常拍照尺寸" 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getPictureSize();
+    }
+
+    方法 取视频尺寸 <公开 类型 = 照相机尺寸 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().getVideoSize();
+    }
+
+    方法 置画面方向跟随系统 <公开 注释 = "控制图片和视频输出是否应考虑当前设备方向." 注释 = "如果用户在拍照前旋转设备,那么照片也会旋转.">
+    {
+        @ GetCameraView().setUseDeviceOrientation(true);
+    }
+
+    方法 是否正在录制 <公开 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().isTakingVideo();
+    }
+
+    方法 是否正在拍照 <公开 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return GetCameraView().isTakingPicture();
+    }
+}
+
+# 常量类--
+
+类 照相机视频编码 <公开 折叠 @文档 = "category = \"窗口组件.常量类\"" @常量类 = 整数>
+{
+    常量 其它 <公开 值 = 0>
+    常量 H263 <公开 值 = 1>
+    常量 H264 <公开 值 = 2>
+}
+
+类 照相机音频编码 <公开 折叠 @文档 = "category = \"窗口组件.常量类\"" @常量类 = 整数>
+{
+    常量 其它 <公开 值 = 0>
+    常量 ACC <公开 值 = 1>
+    常量 HEACC <公开 值 = 2>
+    常量 AAC_ELD <公开 值 = 3>
+}
+
+类 照相机音频模式 <公开 折叠 @文档 = "category = \"窗口组件.常量类\"" @常量类 = 整数>
+{
+    常量 关闭 <公开 值 = 0>
+    常量 打开 <公开 值 = 1 注释 = "频道的数量取决于视频配置,取决于设备功能和视频类型.">
+    常量 单声道 <公开 值 = 2>
+    常量 多声道 <公开 值 = 3>
+}
+
+类 照相机闪光灯模式 <公开 折叠 @文档 = "category = \"窗口组件.常量类\"" @常量类 = 整数>
+{
+    常量 关闭 <公开 值 = 0>
+    常量 拍照时开启 <公开 值 = 1>
+    常量 自动 <公开 值 = 2>
+    常量 始终打开 <公开 值 = 3>
+}
+
+类 照相机白平衡 <折叠 @文档 = "category = \"窗口组件.常量类\"" @常量类 = 整数>
+{
+    常量 自动 <公开 值 = 0>
+    常量 白炽灯 <公开 值 = 1>
+    常量 荧光灯 <公开 值 = 2>
+    常量 日光灯 <公开 值 = 3>
+    常量 多云 <公开 值 = 4>
+}
+
+类 照相机渲染网格 <公开 折叠 @文档 = "category = \"窗口组件.常量类\"" @常量类 = 整数>
+{
+    常量 取消 <公开 值 = 0>
+    常量 三乘三 <公开 值 = 1>
+    常量 四乘四 <公开 值 = 2>
+    常量 黄金分割 <公开 值 = 3>
+}
+
+类 照相机渲染组件 <公开 折叠 @文档 = "category = \"窗口组件.常量类\"" @常量类 = 整数>
+{
+    常量 高级画板 <公开 值 = 0 注释 = "SURFACE">
+    常量 开发者画板 <公开 值 = 1 注释 = "TEXTURE">
+    常量 GL画板 <公开 值 = 2 注释 = "GL_SURFACE">
+}
+
+类 照相机动作 <公开 折叠 @文档 = "category = \"窗口组件.常量类\"" @常量类 = 整数>
+{
+    常量 无 <公开 值 = 0>
+    常量 自动对焦 <公开 值 = 1>
+    常量 拍照 <公开 值 = 2>
+    常量 拍摄快照 <公开 值 = 3>
+    常量 缩放 <公开 值 = 4>
+    常量 曝光校正 <公开 值 = 5>
+}
+
+类 照相机错误原因 <公开 折叠 折叠2 @常量类 = 整数 @文档 = "category = \"窗口组件.常量类\"">
+{
+    常量 未知 <公开 值 = 0>
+    常量 无法连接 <公开 值 = 1 注释 = "可能有其它app正在使用相机">
+    常量 预览失败 <公开 值 = 2 注释 = "可能有其它app正在使用相机">
+    常量 被迫关闭 <公开 值 = 3 注释 = "Camera1相机引擎抛出异常">
+    常量 无法拍照 <公开 值 = 4>
+    常量 无法录像 <公开 值 = 5>
+    常量 找不到相机 <公开 值 = 6>
+}
+
+类 照相机手势 <公开 折叠 折叠2 @文档 = "category = \"窗口组件.常量类\"" @常量类 = 整数>
+{
+    常量 捏合 <公开 值 = 0 注释 = "通常用于照相机缩放">
+    常量 单击 <公开 值 = 1 注释 = "通常用于控制相机对焦">
+    常量 长按 <公开 值 = 2>
+    常量 水平滚动 <公开 值 = 3>
+    常量 垂直滚动 <公开 值 = 4>
+}
+
+# 其它辅助类---
+
+类 照相机帧处理器 <公开 折叠 @文档 = "category = \"窗口组件.辅助类\"" @别名 = "com.otaliastudios.cameraview.frame.Frame" @禁止创建对象 = 真>
+{
+    方法 克隆帧 <公开 静态 类型 = 照相机帧处理器 注释 = "克隆当前帧可以安全的传递给其它线程" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机帧处理器>
+    {
+        @ @<当前对象>.freeze()
+    }
+
+    方法 释放 <公开 静态 注释 = "释放不在使用的帧" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机帧处理器>
+    {
+        @ @<当前对象>.release()
+    }
+
+    方法 取帧数据 <公开 静态 类型 = "字节[]" 注释 = "获取NV21格式帧数据." 注释 = "如果需要转换成位图数据可使用\"摄像头类.预览数据到位图 ()\"方法转换." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 照相机帧处理器>
+    {
+        @  if (@<当前对象>.getDataClass() == byte[].class) {
+        @     byte[] data = @<当前对象>.getData();   
+        @     return data;  
+        @   } 
+        @  android.media.Image data = @<当前对象>.getData();
+        @  return @<媒体原始数据.到NV21字节数组>(data);          
+    }
+
+    方法 取帧时间 <公开 静态 类型 = 长整数 注释 = "取当前帧所处时间." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机帧处理器>
+    {
+        @ @<当前对象>.getTime()
+    }
+
+    方法 取帧尺寸 <公开 静态 类型 = 照相机尺寸 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机帧处理器>
+    {
+        @ @<当前对象>.getSize()
+    }
+}
+
+类 媒体原始数据 <公开 折叠 @文档 = "category = \"媒体播放\"" @别名 = "android.media.Image" @安卓.编译时系统需求 = 19 @禁止创建对象 = 真>
+{
+    方法 关闭 <公开 静态 注释 = "关闭图像并释放资源" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 媒体原始数据>
+    {
+        @ @<当前对象>.close()
+    }
+
+    方法 取裁剪矩形 <公开 静态 类型 = 矩形类 注释 = "取出像素有效区域" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 媒体原始数据>
+    {
+        @ @<当前对象>.getCropRect()
+    }
+
+    方法 置裁剪矩形 <公开 静态 注释 = "用于定义有效像素区域‌,超出该区域的像素无效." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 媒体原始数据>
+    参数 矩形 <类型 = 矩形类>
+    {
+        @ @<当前对象>.setCropRect(@<矩形>)
+    }
+
+    方法 取高度 <公开 静态 类型 = 整数 注释 = "取图像高度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 媒体原始数据>
+    {
+        @ @<当前对象>.getHeight()
+    }
+
+    方法 取宽度 <公开 静态 类型 = 整数 注释 = "取图像宽度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 媒体原始数据>
+    {
+        @ @<当前对象>.getWidth()
+    }
+
+    方法 取关联时间戳 <公开 静态 类型 = 长整数 注释 = "取当前帧关联时间戳" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 媒体原始数据>
+    {
+        @ @<当前对象>.getTimestamp()
+    }
+
+    方法 置关联时间戳 <公开 静态 类型 = 长整数 注释 = "设置当前帧关联时间戳" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 媒体原始数据>
+    参数 时间戳 <类型 = 长整数>
+    {
+        @ @<当前对象>.setTimestamp(@<时间戳>)
+    }
+
+    方法 到NV21字节数组 <公开 静态 类型 = "字节[]" 注释 = "Image对象转换为NV21格式的字节数组." 注释 = "如果需要转换成位图数据可进一步使用\"摄像头类.预览数据到位图 ()\"方法转换."
+            返回值注释 = "失败返回0成员的空数组" 折叠 @java.导入 = "android.media.Image\nandroid.media.Image.Plane\njava.nio.ByteBuffer" @禁止流程检查 = 真>
+    参数 欲转换的对象 <类型 = 媒体原始数据 编辑时信息 = "E1FF1, 0, 0, 0">
+    {
+        @ try {   
+        @     Plane[] planes = @<欲转换的对象>.getPlanes();
+        @     ByteBuffer yBuffer = planes[0].getBuffer();
+        @     byte[] yBytes = new byte[yBuffer.remaining()];
+        @     yBuffer.get(yBytes);
+        @     ByteBuffer uBuffer = planes[1].getBuffer();
+        @     byte[] uBytes = new byte[uBuffer.remaining()];
+        @     uBuffer.get(uBytes);
+        @     ByteBuffer vBuffer = planes[2].getBuffer();
+        @     byte[] vBytes = new byte[vBuffer.remaining()];
+        @     vBuffer.get(vBytes);
+        @     int width = @<欲转换的对象>.getWidth();
+        @     int height = @<欲转换的对象>.getHeight();
+        @     byte[] nv21 = new byte[width * height * 3 / 2];
+        @     System.arraycopy(yBytes, 0, nv21, 0, yBytes.length);
+        @     int frameSize = width * height;
+        @     for (int i = 0; i < frameSize / 4; i++) {
+        @         nv21[frameSize + i * 2] = vBytes[i];   
+        @         nv21[frameSize + i * 2 + 1] = uBytes[i]; 
+        @     }
+        @     return nv21;
+        @ } catch (Exception e) {  return new byte [0]; }
+    }
+
+    方法 "// 到NV21字节数组" <公开 静态 类型 = "字节[]" 注释 = "Image对象转换为NV21格式的字节数组" 返回值注释 = "失败返回0成员的空数组" 折叠 编辑时信息 = "E1FF1, 0, 0, 0"
+            @java.导入 = "android.media.Image\njava.nio.ByteBuffer\nandroid.graphics.ImageFormat\nandroid.graphics.Rect" @禁止流程检查 = 真>
+    参数 欲转换的对象 <类型 = 媒体原始数据 编辑时信息 = "E1FF1, 0, 0, 0">
+    {
+        开始俘获异常 ()
+        {
+            @     Rect crop = @<欲转换的对象>.getCropRect();
+            @     int format = @<欲转换的对象>.getFormat();
+            @     int width = crop.width();
+            @     int height = crop.height();
+            @     Image.Plane[] planes = @<欲转换的对象>.getPlanes();
+            @     byte[] data = new byte[width * height * ImageFormat.getBitsPerPixel(format) / 8];
+            @     byte[] rowData = new byte[planes[0].getRowStride()];
+            @     int channelOffset = 0;
+            @     int outputStride = 1;
+            @     for (int i = 0; i < planes.length; i++) {
+            @         switch (i) {
+            @             case 0:
+            @                 channelOffset = 0;
+            @                 outputStride = 1;
+            @                 break;
+            @             case 1:
+            @                 channelOffset = width * height + 1;
+            @                 outputStride = 2;
+            @                 break;
+            @             case 2:
+            @                 channelOffset = width * height;
+            @                 outputStride = 2;
+            @                 break;
+            @         }
+            @         ByteBuffer buffer = planes[i].getBuffer();
+            @         int rowStride = planes[i].getRowStride();
+            @         int pixelStride = planes[i].getPixelStride();
+            @         int shift = (i == 0) ? 0 : 1;
+            @         int w = width >> shift;
+            @         int h = height >> shift;
+            @         buffer.position(rowStride * (crop.top >> shift) + pixelStride * (crop.left >> shift));
+            @         for (int row = 0; row < h; row++) {
+            @             int length;
+            @             if (pixelStride == 1 && outputStride == 1) {
+            @                 length = w;
+            @                 buffer.get(data, channelOffset, length);
+            @                 channelOffset += length;
+            @             } else {
+            @                 length = (w - 1) * pixelStride + 1;
+            @                 buffer.get(rowData, 0, length);
+            @                 for (int col = 0; col < w; col++) {
+            @                     data[channelOffset] = rowData[col * pixelStride];
+            @                     channelOffset += outputStride;
+            @                 }
+            @             }
+            @             if (row < h - 1) {
+            @                 buffer.position(buffer.position() + rowStride - length);
+            @             }
+            @         }
+            @     }
+            @     return data;
+        }
+        俘获所有异常 ()
+        返回 (新建数组 (字节, 0))
+    }
+}
+
+类 照相机尺寸 <公开 折叠 折叠2 @文档 = "category = \"窗口组件.辅助类\"" @别名 = "com.otaliastudios.cameraview.size.Size" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 照相机尺寸 @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ new com.otaliastudios.cameraview.size.Size(@<宽度>,@<高度>)
+    }
+
+    方法 宽度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机尺寸>
+    {
+        @ @<当前对象>.getWidth()
+    }
+
+    方法 高度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机尺寸>
+    {
+        @ @<当前对象>.getHeight()
+    }
+}
+
+类 照相机异常类 <公开 基础类 = 运行时异常类 折叠 折叠2 @文档 = "category = \"窗口组件.辅助类\"" @禁止创建对象 = 真
+        @别名 = "com.otaliastudios.cameraview.CameraException">
+{
+    方法 取错误原因 <公开 静态 类型 = 照相机错误原因 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机异常类>
+    {
+        @ (@dt<照相机错误原因>)@<当前对象>.getReason()
+    }
+}
+
+类 拍照结果类 <公开 折叠 折叠2 @文档 = "category = \"窗口组件.辅助类\"" @禁止创建对象 = 真 @java.导入 = "com.otaliastudios.cameraview.PictureResult">
+{
+
+    # @ PictureResult mResult;
+    # @ public @sn<current_class> ( PictureResult result ) { mResult=result; }
+
+    方法 是否来自快照 <公开 类型 = 逻辑型 注释 = "返回此结果是否来自快照" 折叠 @禁止流程检查 = 真>
+    {
+        @ return mResult.isSnapshot();
+    }
+
+    方法 取经纬度 <公开 类型 = 地理位置类 返回值注释 = "没有返回空对象" 折叠 @禁止流程检查 = 真>
+    {
+        @ return mResult.getLocation();
+    }
+
+    方法 取旋转角度 <公开 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return mResult.getRotation();
+    }
+
+    方法 取尺寸 <公开 类型 = 照相机尺寸 @禁止流程检查 = 真>
+    {
+        @ return mResult.getSize();
+    }
+
+    方法 是否为前置拍摄 <公开 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ return mResult.getFacing() == com.otaliastudios.cameraview.controls.Facing.FRONT;
+    }
+
+    方法 取照片数据 <公开 类型 = "字节[]" @禁止流程检查 = 真>
+    {
+        @ return mResult.getData();
+    }
+
+    方法 是否为JPG格式 <公开 类型 = 逻辑型 注释 = "返回照片数据是否为jpg格式" 返回值注释 = "真表示jpg否则为DNG" @禁止流程检查 = 真>
+    {
+        @ return mResult.getFormat() == com.otaliastudios.cameraview.controls.PictureFormat.JPEG;
+    }
+
+    方法 到位图 <公开 注释 = "将当前拍摄的图片转换成位图,本方法将触发\"到位图成功\"事件." @禁止流程检查 = 真>
+    参数 最大宽度 <类型 = 整数 注释 = "可省略" @默认值 = -1>
+    参数 最大高度 <类型 = 整数 注释 = "可省略" @默认值 = -1>
+    {
+        @ mResult.toBitmap(@<最大宽度>,@<最大高度>,new com.otaliastudios.cameraview.BitmapCallback(){
+        @   @Override public void onBitmapReady(@dt<位图类> bitmap){ @<到位图成功>(bitmap); }
+        @ });
+    }
+
+    方法 保存到文件 <公开 注释 = "本方法将触发保存成功事件." @禁止流程检查 = 真>
+    参数 文件路径 <类型 = 文本型>
+    {
+        @ mResult.toFile(new java.io.File(@<文件路径>),new com.otaliastudios.cameraview.FileCallback(){
+        @   @Override public void onFileReady(java.io.File file){ @<保存成功>(file); }
+        @ });
+    }
+
+    方法 保存成功 <公开 定义事件 类型 = 整数>
+    参数 图片路径 <类型 = 文件名类>
+
+    方法 到位图成功 <公开 定义事件 类型 = 整数>
+    参数 图片数据 <类型 = 位图类>
+}
+
+类 录像结果类 <公开 折叠 @文档 = "category = \"窗口组件.辅助类\"" @禁止创建对象 = 真 @别名 = "com.otaliastudios.cameraview.VideoResult">
+{
+    方法 是否来自快速录像 <公开 静态 类型 = 逻辑型 注释 = "是否为快速录像录制的." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.isSnapshot()
+    }
+
+    方法 取经纬度 <公开 静态 类型 = 地理位置类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.getLocation()
+    }
+
+    方法 取旋转角度 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.getRotation()
+    }
+
+    方法 取尺寸 <公开 静态 类型 = 照相机尺寸 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.getSize()
+    }
+
+    方法 取保存路径 <公开 静态 类型 = 文件名类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.getFile() 
+    }
+
+    方法 是否为前置拍摄 <公开 静态 类型 = 逻辑型 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ return @<当前对象>.getFacing() == com.otaliastudios.cameraview.controls.Facing.FRONT;
+    }
+
+    方法 取视频编码 <公开 静态 类型 = 照相机视频编码 @禁止流程检查 = 真 @java.导入 = "com.otaliastudios.cameraview.controls.VideoCodec">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ VideoCodec videoCodec = @<当前对象>.getVideoCodec();
+        @  if (videoCodec == VideoCodec.DEVICE_DEFAULT){
+        @   return @<照相机视频编码.其它>;
+        @  }else if(videoCodec == VideoCodec.H_263){    
+        @   return @<照相机视频编码.H263>; 
+        @  }else {     
+        @   return @<照相机视频编码.H264>;
+        @   }
+    }
+
+    方法 取音频编码 <公开 静态 类型 = 照相机音频编码 @禁止流程检查 = 真 @java.导入 = "com.otaliastudios.cameraview.controls.AudioCodec">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ AudioCodec audioCodec = @<当前对象>.getAudioCodec();
+        @  if (audioCodec == AudioCodec.DEVICE_DEFAULT){
+        @   return @<照相机音频编码.其它>;
+        @  }else if(audioCodec == AudioCodec.AAC){    
+        @   return @<照相机音频编码.ACC>;
+        @  }else if(audioCodec == AudioCodec.HE_AAC){     
+        @   return @<照相机音频编码.HEACC>;
+        @   }else{
+        @   return @<照相机音频编码.AAC_ELD>;        
+        @   }
+    }
+
+    方法 取最大尺寸 <公开 静态 类型 = 长整数 注释 = "返回录制前设置的最大文件尺寸,如果没有返回0." 返回值注释 = "单位字节" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.getMaxSize()
+    }
+
+    方法 取最长时间 <公开 静态 类型 = 整数 注释 = "返回录制前设置的最长时间,如果没有返回0." 返回值注释 = "单位秒" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.getMaxDuration()
+    }
+
+    方法 取音频模式 <公开 静态 类型 = 照相机音频模式 @禁止流程检查 = 真 @java.导入 = "com.otaliastudios.cameraview.controls.Audio">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ Audio audio =@<当前对象>.getAudio();
+        @  if (audio == Audio.OFF){
+        @   return @<照相机音频模式.关闭>;
+        @  }else if(audio == Audio.ON){    
+        @   return @<照相机音频模式.打开>;
+        @  }else if(audio == Audio.MONO){     
+        @   return @<照相机音频模式.单声道>;
+        @   }else{
+        @   return @<照相机音频模式.多声道>;        
+        @   }
+    }
+
+    方法 取终止原因 <公开 静态 类型 = 整数 返回值注释 = "0 用户终止." 返回值注释 = "1 到达最大尺寸" 返回值注释 = "2 到达最长时间" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.getTerminationReason()
+    }
+
+    方法 取比特率 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.getVideoBitRate()
+    }
+
+    方法 取帧率 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.getVideoFrameRate()
+    }
+
+    方法 取音频比特率 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 录像结果类>
+    {
+        @ @<当前对象>.getAudioBitRate()
+    }
+}
+
+类 照相机参数类 <公开 折叠 @文档 = "category = \"窗口组件.辅助类\"" @禁止创建对象 = 真 @别名 = "com.otaliastudios.cameraview.CameraOptions">
+{
+    方法 取支持图片分辨率 <公开 静态 类型 = 照相机尺寸集合类 注释 = "返回的是支持的图片大小的列表." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ @<当前对象>.getSupportedPictureSizes()
+    }
+
+    方法 取支持视频分辨率 <公开 静态 类型 = 照相机尺寸集合类 注释 = "返回的是支持的图片大小的列表." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ @<当前对象>.getSupportedVideoSizes()
+    }
+
+    方法 取支持图片宽高比集 <公开 静态 类型 = 照相机画面比例集合类 注释 = "用于获取当前打开的摄像头支持的图片宽高比集合." 注释 = "这个方法通常用于相机应用程序中,以便用户可以选择合适的宽高比来拍摄照片." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ @<当前对象>.getSupportedPictureAspectRatios()
+    }
+
+    方法 取支持视频宽高比集 <公开 静态 类型 = 照相机画面比例集合类 注释 = "用于获取当前打开的摄像头支持的视频宽高比集合." 注释 = "这个方法通常用于相机应用程序中,以便用户可以选择合适的宽高比来拍摄视频." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ @<当前对象>.getSupportedVideoAspectRatios()
+    }
+
+    方法 是否支持缩放 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ @<当前对象>.isZoomSupported()
+    }
+
+    方法 是否支持自动对焦 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ @<当前对象>.isAutoFocusSupported()
+    }
+
+    方法 是否支持曝光矫正 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ @<当前对象>.isExposureCorrectionSupported()
+    }
+
+    方法 取曝光矫正最小值 <公开 静态 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ (double)@<当前对象>.getExposureCorrectionMinValue()
+    }
+
+    方法 取曝光矫正最大值 <公开 静态 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ (double)@<当前对象>.getExposureCorrectionMaxValue()
+    }
+
+    方法 取预览帧率最小值 <公开 静态 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ (double)@<当前对象>.getPreviewFrameRateMinValue()
+    }
+
+    方法 取预览帧率最大值 <公开 静态 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机参数类>
+    {
+        @ (double)@<当前对象>.getPreviewFrameRateMaxValue()
+    }
+}
+
+类 照相机画面比例 <公开 折叠 折叠2 @文档 = "category = \"窗口组件.辅助类\"" @别名 = "com.otaliastudios.cameraview.size.AspectRatio" @禁止创建对象 = 真>
+{
+    方法 从尺寸创建 <公开 静态 类型 = 照相机画面比例 @嵌入式方法 = "">
+    参数 尺寸对象 <类型 = 照相机尺寸>
+    {
+        @ com.otaliastudios.cameraview.size.AspectRatio.of(@<尺寸对象>)
+    }
+
+    方法 从宽高创建 <公开 静态 类型 = 照相机画面比例 @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ com.otaliastudios.cameraview.size.AspectRatio.of(@<宽度>,@<高度>)
+    }
+
+    方法 宽度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机画面比例>
+    {
+        @ @<当前对象>.getX()
+    }
+
+    方法 高度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机画面比例>
+    {
+        @ @<当前对象>.getY()
+    }
+
+    方法 是否相等 <公开 静态 类型 = 逻辑型 注释 = "比较尺寸对象和当前对象中的数据是否相等" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机画面比例>
+    参数 尺寸 <类型 = 照相机尺寸>
+    {
+        @ @<当前对象>.matches(@<尺寸>)
+    }
+
+    方法 翻转 <公开 静态 类型 = 照相机画面比例 注释 = "翻转宽高比中的尺寸" 返回值注释 = "返回翻转后的尺寸" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 照相机画面比例>
+    {
+        @ @<当前对象>.flip()
+    }
+}
+
+类 照相机画面比例枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"窗口组件.辅助类\"" @模板实现类 = "照相机画面比例">
+
+类 照相机画面比例集合类 <公开 基础类 = 集合模板类 @模板实现类 = "照相机画面比例, 照相机画面比例枚举器类" @文档 = "category = \"窗口组件.辅助类\"">
+
+类 照相机尺寸枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"功能.数据处理.枚举器\"" @模板实现类 = "照相机尺寸">
+
+类 照相机尺寸集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"窗口组件.辅助类\"" @模板实现类 = "照相机尺寸, 照相机尺寸枚举器类">
+
+# ===
+
+类 照相机图像尺寸类 <公开 注释 = "本类用于表示照相机所拍摄图像的尺寸信息." 折叠 @别名 = "android.hardware.Camera.Size" @禁止创建对象 = 真>
+{
+    方法 宽度 <公开 静态 属性读 类型 = 整数 注释 = "返回此尺寸信息中所包含的宽度值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 照相机图像尺寸类>
+    {
+        @ @<欲操作本对象>.width
+    }
+
+    方法 高度 <公开 静态 属性读 类型 = 整数 注释 = "返回此尺寸信息中所包含的高度值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 照相机图像尺寸类>
+    {
+        @ @<欲操作本对象>.height
+    }
+}
+
+类 照相机图像尺寸集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "照相机图像尺寸类,照相机图像尺寸枚举器类">
+
+类 照相机图像尺寸数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "照相机图像尺寸类,照相机图像尺寸集合类">
+
+类 照相机图像尺寸枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "照相机图像尺寸类">
+
+类 照相机图像尺寸列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "照相机图像尺寸类, 照相机图像尺寸集合类, 照相机图像尺寸列表枚举器类">
+
+类 照相机图像尺寸列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "" @文档 = "category = \"辅助类\"" @模板实现类 = "照相机图像尺寸类, 照相机图像尺寸枚举器类">
+
+类 照相机图像尺寸数组类 <公开 基础类 = 数组列表模板类 注释 = "" @文档 = "category = \"辅助类\"" @模板实现类 = "照相机图像尺寸类, 照相机图像尺寸列表类">
+
+类 系统相机类 <公开 注释 = "本类可直接调用系统相机进行拍照" 折叠 编辑时信息 = "BDFF4, 0, 0, 0" @文档 = "category = \"照相机\"" @安卓.权限需求 = 安卓权限.访问摄像头
+        @java.导入 = "android.content.Intent\nandroid.graphics.SurfaceTexture\nandroid.hardware.Camera\nandroid.hardware.Camera.Parameters\nandroid.content.Context\nandroid.provider.MediaStore\njava.io.File\nandroid.net.Uri\njava.io.IOException\nandroid.net.Uri\nandroid.database.Cursor\nandroid.os.Build\nandroid.content.pm.PackageManager">
+{
+    变量 当前窗口 <参考 类型 = 安卓窗口>
+
+    # 方法 ---
+
+    变量 成_浏览相册请求 <类型 = 整数>
+    变量 成_拍照请求码 <类型 = 整数>
+    变量 成_录像请求码 <类型 = 整数>
+    变量 成_裁剪请求 <类型 = 整数>
+
+    方法 开始拍照 <公开 类型 = 逻辑型 注释 = "本方法将开启系统相机页面" 折叠>
+    参数 保存路径 <类型 = 文本型 注释 = "提供照片保存位置,必须包含照片文件名." 注释 = "例如: /sdcard/123.jpg" 注释 = "或者:取外部存储空间根目录 ().取文件名 ()+ \"/123.jpg\""
+            编辑时信息 = "67FF9, 0, 0, 0">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前所处窗口" 编辑时信息 = "67FF9, 0, 0, 0">
+    参数 请求码 <类型 = 整数 注释 = "设置拍照请求码" @默认值 = 1>
+    {
+        开始俘获异常 ()
+        {
+            成_拍照请求码 = 请求码
+            @ photopath = @<保存路径>;
+            变量 路径 <参考 类型 = 资源标识符类>
+            路径 = 资源标识符类.从文件创建2 (当前所处窗口, 文件名类.创建 (保存路径))
+            @ Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            @ intent.putExtra(MediaStore.EXTRA_OUTPUT,@<路径>);
+            @ @<当前所处窗口>.startActivityForResult (intent,@<请求码>);
+            返回 (真)
+        }
+        俘获所有异常 ()
+        返回 (假)
+    }
+
+    方法 开始拍照X <公开 类型 = 逻辑型 注释 = "本方法将开启系统相机页面" 折叠>
+    参数 保存路径 <类型 = 文本型 注释 = "提供照片保存位置,必须包含照片文件名." 注释 = "例如: /sdcard/123.jpg" 注释 = "或者:取外部存储空间根目录 ().取文件名 ()+ \"/123.jpg\""
+            编辑时信息 = "67FF9, 0, 0, 0">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前所处窗口" 编辑时信息 = "67FF9, 0, 0, 0">
+    参数 请求码 <类型 = 整数 注释 = "设置拍照请求码" @默认值 = 1>
+    {
+        开始俘获异常 ()
+        {
+            成_拍照请求码 = 请求码
+            @ photopath = @<保存路径>;
+            变量 路径 <参考 类型 = 资源标识符类>
+            路径 = 资源标识符类.从文件创建X (当前所处窗口, 文件名类.创建 (保存路径))
+            @ Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            @ intent.putExtra(MediaStore.EXTRA_OUTPUT,@<路径>);
+            @ @<当前所处窗口>.startActivityForResult (intent,@<请求码>);
+            返回 (真)
+        }
+        俘获所有异常 ()
+        返回 (假)
+    }
+
+    方法 开始录像 <公开 类型 = 逻辑型 注释 = "本方法将开启系统录像页面" 折叠>
+    参数 保存路径 <类型 = 文本型 注释 = "提供录像保存位置,必须包含录像文件名." 注释 = "例如: /sdcard/123.mp4" 注释 = "或者:取外部存储空间根目录 ().取文件名 ()+ \"/123.mp4\"" "">
+    参数 品质 <类型 = 整数 注释 = "0为低品质,占用内存较低;1为高品质." "">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前所处窗口" "">
+    参数 请求码 <类型 = 整数 注释 = "设置录像请求码" @默认值 = 2>
+    {
+        开始俘获异常 ()
+        {
+            成_录像请求码 = 请求码
+            @ videopath = @<保存路径>;
+            变量 路径 <参考 类型 = 资源标识符类>
+            路径 = 资源标识符类.从文件创建2 (当前所处窗口, 文件名类.创建 (保存路径))
+            @ Intent intent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
+            @ intent.putExtra(MediaStore.EXTRA_OUTPUT, @<路径>);
+            @ intent.putExtra(MediaStore.EXTRA_VIDEO_QUALITY, @<品质>);
+            @ @<当前所处窗口>.startActivityForResult (intent,@<请求码>);
+            返回 (真)
+        }
+        俘获所有异常 ()
+        返回 (假)
+    }
+
+    方法 开始录像X <公开 类型 = 逻辑型 注释 = "本方法将开启系统录像页面" 折叠>
+    参数 保存路径 <类型 = 文本型 注释 = "提供录像保存位置,必须包含录像文件名." 注释 = "例如: /sdcard/123.mp4" 注释 = "或者:取外部存储空间根目录 ().取文件名 ()+ \"/123.mp4\"" "">
+    参数 品质 <类型 = 整数 注释 = "0为低品质,占用内存较低;1为高品质." "">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前所处窗口" "">
+    参数 请求码 <类型 = 整数 注释 = "设置录像请求码" @默认值 = 2>
+    {
+        开始俘获异常 ()
+        {
+            成_录像请求码 = 请求码
+            @ videopath = @<保存路径>;
+            变量 路径 <参考 类型 = 资源标识符类>
+            路径 = 资源标识符类.从文件创建X (当前所处窗口, 文件名类.创建 (保存路径))
+            @ Intent intent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
+            @ intent.putExtra(MediaStore.EXTRA_OUTPUT, @<路径>);
+            @ intent.putExtra(MediaStore.EXTRA_VIDEO_QUALITY, @<品质>);
+            @ @<当前所处窗口>.startActivityForResult (intent,@<请求码>);
+            返回 (真)
+        }
+        俘获所有异常 ()
+        返回 (假)
+    }
+
+    方法 获得返回数据 <公开 注释 = "  本方法必须在所处窗口虚拟方法\'通知_获得返回数据\'下调用,并传入返回参数," 注释 = "否则拍摄完毕事件将无法响应." 编辑时信息 = "39551, 0, 0, 0">
+    参数 请求码 <类型 = 整数 注释 = "提供通知_获得返回数据所返回的请求码" 编辑时信息 = "39551, 0, 0, 0">
+    参数 所返回结果码 <类型 = 整数 注释 = "提供通知_获得返回数据所返回的所返回结果码" 编辑时信息 = "39551, 0, 0, 0">
+    参数 所返回结果信息 <类型 = 启动信息类 注释 = "提供通知_获得返回数据所返回的所返回结果信息" 编辑时信息 = "39551, 0, 0, 0">
+    {
+        变量 资源 <参考 类型 = 资源标识符类>
+        资源 = 空对象
+        如果 (所返回结果信息 != 空对象)
+        {
+            资源 = 所返回结果信息.取资源数据 ()
+        }
+        @ if ((@<请求码> == @<成_拍照请求码>) && (@<所返回结果码> == -1)) { 
+        @         @<拍摄完毕>(photopath);
+        @         return;
+        @ }
+        @ if ((@<请求码> == @<成_录像请求码>) && (@<所返回结果码> == -1)) { 
+        @        @<录像完毕>(videopath);
+        @         return;
+        @ }
+        @ if ((@<请求码> == @<成_浏览相册请求>) && (@<所返回结果码> == -1) && (@<所返回结果信息> != null)) { 
+        @    if(@<浏览完毕2>(@<资源>)==0){
+        @            String[] filePathColumn = { "_data" };
+        @            Uri selected = @<资源>;
+        @            Cursor cursor = @dt<应用程序>.sGetApp().getContentResolver().query(selected, filePathColumn, null, null, null);
+        @            cursor.moveToFirst();
+        @            int columnIndex = cursor.getColumnIndex(filePathColumn[0]);
+        @            Path = cursor.getString(columnIndex);
+        @            cursor.close();
+        @             @<浏览完毕>(Path);
+        @             if (iscut) {
+        @                 @<私有_开始裁剪>(@<资源>,Uri.fromFile(new File(Path)));
+        @             }
+        @    }else{
+        @        if (iscut) {
+        @            @<私有_开始裁剪>(@<资源>,@<安卓共享文件类.创建临时共享文件>("Pictures","crop","JPEG_","",".jpg","image/jpeg"));
+        @        }
+        @    }
+        @   return;
+        @ }
+        @ if ((@<请求码> == @<成_裁剪请求>) && (@<所返回结果码> == -1)) { 
+        @    if(@<裁剪完毕2>(@<资源>)==0)
+        @        @<裁剪完毕>(Path);
+        @ }
+    }
+
+    方法 是否为裁剪模式 <公开 类型 = 逻辑型 注释 = "判断当前浏览相册是否为裁剪模式" 折叠 @禁止流程检查 = 真>
+    {
+        @ return iscut;
+    }
+
+    方法 私有_开始裁剪
+    参数 准备裁剪的图片 <类型 = 资源标识符类>
+    参数 裁剪保存位置 <类型 = 资源标识符类>
+    {
+        @ Intent intent = new Intent("com.android.camera.action.CROP");
+        @ intent.setDataAndType(@<准备裁剪的图片>, "image/*");
+        @ intent.putExtra("scale", true);
+        @ intent.putExtra("output", @<裁剪保存位置>);
+        @ @<当前窗口>.startActivityForResult(intent, @<成_裁剪请求>);
+    }
+
+    方法 是否支持闪光灯 <公开 类型 = 逻辑型 注释 = "本方法获取当前设备是否支持闪光灯" 返回值注释 = "支持返回真,否则返回假." 折叠 编辑时信息 = "5BFFA, 0, 0, 0" @禁止流程检查 = 真>
+    {
+        @ return @dt<应用程序>.sGetApp().getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH);
+    }
+
+    方法 开启闪光灯 <公开 类型 = 逻辑型 注释 = "本方法将开启当前设备的闪光灯" 返回值注释 = "开启成功返回真,否则为假." 折叠 编辑时信息 = "36AA7, 0, 0, 0" @禁止流程检查 = 真>
+    {
+        @ if (mCamera != null) {
+        @      return false;    }
+        @    try { mCamera = Camera.open();
+        @      try  {
+        @        if (Build.VERSION.SDK_INT >= 11) {
+        @          mCamera.setPreviewTexture(new SurfaceTexture(0));  }
+        @          mCamera.startPreview();  }  catch (Exception e) {}
+        @          mParameters = mCamera.getParameters();
+        @          mParameters.setFlashMode("torch");
+        @          mCamera.setParameters(mParameters);
+        @          return true;
+        @        }    catch (Exception e) {}
+        @          return false;
+    }
+
+    方法 关闭闪光灯 <公开 注释 = "本方法将关闭当前设备的闪光灯" 折叠>
+    {
+        @ if (this.mCamera != null)   {
+        @      mParameters = this.mCamera.getParameters();
+        @      mParameters.setFlashMode("off");
+        @      mCamera.setParameters(this.mParameters);
+        @      mCamera.stopPreview();
+        @      mCamera.release();
+        @      mCamera = null; }
+
+    }
+
+    方法 浏览相册 <公开 注释 = "本方法将打开系统相册,当用户选择图片时,将触发\"浏览完毕2\"事件.">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前所处窗口">
+    参数 请求码 <类型 = 整数 注释 = "设置请求码" @默认值 = 3>
+    {
+        当前窗口 = 当前所处窗口
+        成_浏览相册请求 = 请求码
+        @ iscut = false;
+        @ Intent intent = new Intent("android.intent.action.PICK", MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        @ @<当前所处窗口>.startActivityForResult(intent, @<请求码>);
+    }
+
+    方法 浏览相册并裁剪照片 <公开 注释 = "本方法将打开系统相册并且启用裁剪功能,当用户裁剪完成时,将触发\"裁剪完毕2\"事件." 注释 = "当裁剪完毕事件无法正常触发时,注意调整\"浏览请求码\"和\"裁剪请求码\"参数."
+            编辑时信息 = "FFFF, 0, 0, 0">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前所处窗口" 编辑时信息 = "FFFF, 0, 0, 0">
+    参数 浏览请求码 <类型 = 整数 注释 = "设置浏览相册请求码" @默认值 = 3>
+    参数 裁剪请求码 <类型 = 整数 注释 = "设置裁剪请求码" @默认值 = 4>
+    {
+        成_浏览相册请求 = 浏览请求码
+        成_裁剪请求 = 裁剪请求码
+        当前窗口 = 当前所处窗口
+        @ iscut = true;
+        @ Intent intent = new Intent("android.intent.action.PICK", MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        @ @<当前所处窗口>.startActivityForResult(intent,  @<浏览请求码>);
+    }
+
+    方法 取照片旋转角度 <公开 类型 = 整数 注释 = "本方法可获取某图片的旋转度数" 返回值注释 = "返回旋转角度 0代表没有旋转" 折叠 编辑时信息 = "9AAA1, 0, 0, 0"
+            @java.导入 = "android.media.ExifInterface\njava.io.IOException" @禁止流程检查 = 真>
+    参数 照片路径 <类型 = 文本型 注释 = "提供照片路径" 编辑时信息 = "9AAA1, 0, 0, 0">
+    {
+        @ try {
+        @      ExifInterface exifInterface = new ExifInterface(@<照片路径>);
+        @      int tag = exifInterface.getAttributeInt("Orientation", -1);
+        @      int rotate = 0;
+        @      switch (tag) {
+        @      case 6: 
+        @        rotate = 90;
+        @        break;
+        @      case 3: 
+        @        rotate = 180;
+        @        break;
+        @      case 8: 
+        @        rotate = 270;
+        @        break;
+        @      }
+        @      return rotate;
+        @    }
+        @    catch (IOException e) {}
+        @    return 0;
+
+    }
+
+    # 事件 ---
+
+    方法 浏览完毕2 <公开 定义事件 类型 = 整数 注释 = "当调用浏览相册后,选择文件将会响应本事件" 返回值注释 = "本事件返回0则继续触发\"浏览完毕\"事件,返回1则跳过\"浏览完毕\"事件.">
+    参数 文件资源 <类型 = 资源标识符类 注释 = "返回被选择文件的路径,通过\"文件资源.到字节数组()\"可以将\"资源标识符类\"转换为字节数组.">
+
+    方法 浏览完毕 <公开 定义事件 类型 = 整数 注释 = "当调用浏览相册后,选择文件将会响应本事件." 注释 = "注意: 仅当\"浏览完毕2\"事件未被处理或事件接收方法返回0时才会触发本事件.">
+    参数 文件路径 <类型 = 文本型 注释 = "返回被选择文件的路径">
+
+    方法 拍摄完毕 <公开 定义事件 类型 = 整数 注释 = "当调用系统相机开始拍摄后,拍摄完成后将会响应本事件." 折叠>
+    参数 照片路径 <类型 = 文本型 注释 = "拍摄完毕返回的照片路径">
+
+    方法 录像完毕 <公开 定义事件 类型 = 整数 注释 = "当调用系统相机开始录像后,录像完成后将会响应本事件." 折叠>
+    参数 录像路径 <类型 = 文本型 注释 = "录像完毕返回的录像路径">
+
+    方法 裁剪完毕2 <公开 定义事件 类型 = 整数 注释 = "当调用裁剪图片后,裁剪完成将会响应本事件" 返回值注释 = "本事件返回0则继续触发\"裁剪完毕\"事件,返回1则跳过\"裁剪完毕\"事件.">
+    参数 文件资源 <类型 = 资源标识符类 注释 = "返回被裁剪后的图片路径,通过\"文件资源.到字节数组()\"可以将\"资源标识符类\"转换为字节数组.">
+
+    方法 裁剪完毕 <公开 定义事件 类型 = 整数 注释 = "当调用裁剪图片后,裁剪完成将会响应本事件." 注释 = "注意: 只有当\"裁剪完毕2\"事件未被处理或事件处理方法返回0时才会触发本事件.">
+    参数 文件路径 <类型 = 文本型 注释 = "返回被裁剪后的图片路径">
+
+    # @ private String photopath;
+    # @ private String videopath;
+    # @ private Camera mCamera;
+    # @ private Camera.Parameters mParameters;
+    # @ private boolean iscut;
+    # @ private String Path;
+}
+
+# ===
+
+类 媒体播放基础类 <公开 注释 = "本类实现对\"媒体播放\"的支持" 注释 = "" @文档 = "category = \"媒体播放\"" @别名 = "android.media.MediaPlayer">
+{
+    方法 是否播放 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回当前是否正在播放媒体." @禁止流程检查 = 真>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ return @<媒体播放>.isPlaying ();
+    }
+
+    方法 视频高度 <公开 静态 属性读 类型 = 整数 注释 = "返回当前正在播放视频的高度." 注释 = "在以下情况之一将返回0:" 注释 = "  1. 当前所播放媒体不为视频;"
+            注释 = "  2. 未设置有效的\"展示组件\"属性值;" 注释 = "  3. 无法获得视频高度." @禁止流程检查 = 真>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ return @<媒体播放>.getVideoHeight ();
+    }
+
+    方法 视频宽度 <公开 静态 属性读 类型 = 整数 注释 = "返回当前正在播放视频的宽度." 注释 = "在以下情况之一将返回0:" 注释 = "  1. 当前所播放媒体不为视频;"
+            注释 = "  2. 未设置有效的\"展示组件\"属性值;" 注释 = "  3. 无法获得视频宽度." @禁止流程检查 = 真>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ return @<媒体播放>.getVideoWidth ();
+    }
+
+    方法 展示组件 <公开 静态 属性写 注释 = "绑定一个高级画板,用来播放视频媒体." 注释 = "如果您使用本类播放视频,且并未设置本属性,将会只播放媒体音频,不会显示视频图像." "" "">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 参_展示组件 <类型 = 高级画板 注释 = "要绑定的\"高级画板\"组件.">
+    {
+        @ @<媒体播放>.setDisplay (@<参_展示组件>.GetSurfaceView ().getHolder ());
+    }
+
+    方法 是否循环 <公开 静态 属性写 注释 = "设置当前媒体是否循环播放.">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 参_是否循环 <类型 = 逻辑型>
+    {
+        @ @<媒体播放>.setLooping (@<参_是否循环>);
+    }
+
+    方法 是否循环 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回当前是否循环播放媒体." @禁止流程检查 = 真>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ return @<媒体播放>.isLooping ();
+    }
+
+    方法 现行位置 <公开 静态 属性写 注释 = "设置当前正在播放媒体播放进度." "">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 欲设置进度位置 <类型 = 整数 注释 = "应小于等于\"长度\"属性的返回值,单位毫秒.">
+    {
+        @ @<媒体播放>.seekTo (@<欲设置进度位置>);
+    }
+
+    方法 现行位置 <公开 静态 属性读 类型 = 整数 注释 = "返回当前正在播放媒体的进度位置,单位毫秒." @禁止流程检查 = 真>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ return @<媒体播放>.getCurrentPosition ();
+    }
+
+    方法 长度 <公开 静态 属性读 类型 = 整数 注释 = "返回当前正在播放的媒体总时长,单位毫秒." @禁止流程检查 = 真>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ return @<媒体播放>.getDuration ();
+    }
+
+    方法 媒体 <公开 静态 属性写 注释 = "文件路径或\"http / rtsp \"媒体地址,媒体类型可以是音乐/视频." @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.读外部存储>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 媒体地址 <类型 = 文本型 注释 = "地址可以是\"file:///sdcard/\"或\"http://\"或\"rtsp://\"" 注释 = "加载本地媒体:取外部存储空间根目录 ().取文件名 ()+\"/123.mp3\"">
+    {
+        @ @m<RUN_E> (@<媒体播放>.setDataSource (@<媒体地址>))
+    }
+
+    方法 加载媒体 <公开 静态 注释 = "本方法可以加载本地/网络上的媒体资源进行播放,与\"媒体\"写属性不同的是本方法可以自定义请求头." 注释 = "例如设置不允许重定向:"
+            注释 = "  请求头    : \"android-allow-cross-domain-redirect\"" 注释 = "  请求头内容: \"0\"" @安卓.权限需求 = 安卓权限.访问网络
+            @安卓.权限需求 = 安卓权限.读外部存储>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 当前环境 <类型 = 安卓环境 注释 = "解析播放地址时使用的环境,此值不能为空,必须是有效的.">
+    参数 播放地址 <类型 = 文本型 注释 = "欲播放的媒体地址.可以使用\"本地/网络\"资源地址,如果输入的地址错误或无效.将会抛出找不到内容异常.">
+    参数 请求头标志 <类型 = 文本型 注释 = "请求头标志,默认为空." @默认值 = "" "">
+    参数 请求头内容 <类型 = 文本型 注释 = "请求头内容,默认为空." @默认值 = "">
+    {
+        @ java.util.Map headers = new java.util.HashMap<String,String>();
+        @ headers.put(@<请求头标志>, @<请求头内容>);
+        @ @m<RUN_E> (@<媒体播放>.setDataSource (@<当前环境>, android.net.Uri.parse(@<播放地址>), headers))
+    }
+
+    方法 加载媒体2 <公开 静态 注释 = "本方法可以加载本地/网络上的媒体资源进行播放,与\"媒体\"写属性不同的是本方法可以自定义请求头." @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.读外部存储>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 当前环境 <类型 = 安卓环境 注释 = "解析播放地址时使用的环境,此值不能为空,必须是有效的.">
+    参数 播放地址 <类型 = 文本型 注释 = "欲播放的媒体地址.可以使用\"本地/网络\"资源地址,如果输入的地址错误或无效.将会抛出找不到内容异常.">
+    参数 请求头 <类型 = 文本到文本哈希表类 注释 = "提供请求头信息">
+    {
+        @ @m<RUN_E> (@<媒体播放>.setDataSource (@<当前环境>, android.net.Uri.parse(@<播放地址>), @<请求头>))
+    }
+
+    方法 屏幕常亮 <公开 静态 属性写 注释 = "设置是否在播放视频过程保证屏幕(开启)常亮." 折叠>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 是否常亮 <类型 = 逻辑型 注释 = "如果为真,则保持屏幕(开启)常亮.">
+    {
+        @ @<媒体播放>.setScreenOnWhilePlaying (@<是否常亮>);
+    }
+
+    方法 缩放模式 <公开 静态 属性写 注释 = "设置视频缩放模式" 折叠>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 模式 <类型 = 视频缩放模式 注释 = "设置播放视频的显示模式,具体值可参考:视频缩放模式.xxx">
+    {
+        @ @<媒体播放>.setVideoScalingMode (@<模式>);
+    }
+
+    # 通用方法----
+
+    方法 加载资产媒体 <公开 静态 类型 = 逻辑型 注释 = "从资产文件加载音频" 返回值注释 = "加载成功返回真" 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 媒体播放基础类>
+    参数 资产文件路径 <类型 = 文本型 注释 = "提供资产文件路径">
+    {
+        @ @m<BOOL_RUN_E>(android.content.res.AssetFileDescriptor afd = @<应用程序.取资产管理器>().openFd(@<资产文件路径>);
+        @ @<当前对象>.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
+        @ afd.close())
+    }
+
+    方法 加载资源媒体 <公开 静态 类型 = 逻辑型 注释 = "从资源标识符加载音频" 返回值注释 = "加载成功返回真" 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 媒体播放基础类>
+    参数 资源 <类型 = 资源标识符类>
+    {
+        @ @m<BOOL_RUN_E>(@<当前对象>.setDataSource(@dt<应用程序>.sGetApp(), @<资源>))
+    }
+
+    方法 新建 <公开 静态 类型 = 媒体播放基础类 注释 = "创建返回用于播放\"网络/本地\"文件中媒体资源\"视频/音频\"的对象" 注释 = "此方法所返回的对象不需要执行\"准备\",可以直接执行\"播放\"进行媒体播放." 折叠
+            折叠2 @安卓.权限需求 = 安卓权限.读外部存储 @安卓.权限需求 = 安卓权限.访问网络 @禁止流程检查 = 真>
+    参数 媒体路径 <类型 = 文本型 注释 = "欲播放的媒体的路径">
+    {
+        @ return android.media.MediaPlayer.create(@dt<应用程序>.sGetApp(), android.net.Uri.parse(@<媒体路径>));
+    }
+
+    方法 新建2 <公开 静态 类型 = 媒体播放基础类 注释 = "创建返回用作播放资源中的媒体文件的对象." 注释 = "此方法所返回的对象不需要执行\"准备\",可以直接执行\"播放\"进行媒体播放." 折叠 @禁止流程检查 = 真>
+    参数 媒体资源ID <类型 = 原始数据资源 注释 = "欲播放的媒体资源ID." 注释 = "此值获取方式:" 注释 = "  在变量中加入一个\"原始数据资源\"类型变量,并且在初始化值中设置媒体资源路径,"
+            注释 = "其变量名就是火山分配的ID值,您只需要执行\"新建2(变量名)\"即可.">
+    {
+        @ return android.media.MediaPlayer.create(@dt<应用程序>.sGetApp(), @<媒体资源ID>);
+    }
+
+    方法 下一首 <公开 静态 注释 = "播放下一个媒体." 注释 = "本属性需要定义一个完整有效的\"媒体播放器\"对象作为下一个播放的对象." 注释 = "在播放完毕当前媒体之后,将会自动播放所提供的下一个媒体对象." 折叠>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 欲播放媒体对象 <类型 = 媒体播放基础类 注释 = "提供所欲播放的对象.该对象需要加载\"本地/网络\"媒体之后执行\"准备/异步准备\"方法.">
+    {
+        @ @<媒体播放>.setNextMediaPlayer (@<欲播放媒体对象>);
+    }
+
+    方法 取消轨道 <公开 静态 注释 = "取消执行\"选择轨道\"所选择的轨道." 注释 = "例如:取消之前添加并选择的字幕轨道." 注释 = "所取消的轨道只能是通过\"置字幕\"添加的字幕轨道."
+            注释 = "如果欲取消的索引大于\"轨道信息\"数组成员数.或被指定的索引之前未使用\"选择轨道\"选择,则会引发异常.">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 索引 <类型 = 整数 注释 = "索引值必须小于\"轨道信息\"数组成员数.">
+    {
+        @ @<媒体播放>.deselectTrack (@<索引>);
+    }
+
+    方法 选择轨道 <公开 静态 注释 = "为当前的媒体添加字幕后,需要使用选择轨道选中字幕所在轨道." 注释 = "例如:为播放的媒体添加字幕轨道.">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 索引 <类型 = 整数 注释 = "字幕轨道索引,必须大于等于0且小于\"轨道信息\"属性所返回数组的成员数.">
+    {
+        @ @<媒体播放>.selectTrack (@<索引>);
+    }
+
+    方法 轨道信息 <公开 静态 类型 = "轨道信息类[]" 注释 = "取得当前\"媒体播放基础类\"轨道信息数组.其中包括语言,类型." 返回值注释 = "返回\"轨道信息类\"数组." @禁止流程检查 = 真>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ return @<媒体播放>.getTrackInfo ();
+    }
+
+    方法 置字幕 <公开 静态 注释 = "为当前播放的媒体添加字幕.只支持\".srt\"格式字幕." @安卓.权限需求 = 安卓权限.读外部存储 @安卓.权限需求 = 安卓权限.访问网络>
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 窗口对象 <类型 = 安卓窗口 注释 = "传入一个窗口对象.">
+    参数 字幕地址 <类型 = 文本型 注释 = "字幕文件的路径,可以是\"http://\".注意:字幕格式只支持\".srt\"." 注释 = "也可以是本地路径:取外部存储空间根目录 ().取文件名 ()+\"/xxx.srt\"">
+    参数 文件类型 <类型 = 文本型 注释 = "字幕文件类型,如果为空,则使用默认值\"application/x-subrip\"" @默认值 = "application/x-subrip">
+    {
+        @ @m<RUN_E> (@<媒体播放>.addTimedTextSource (@<窗口对象>, android.net.Uri.parse(@<字幕地址>), @<文件类型>))
+    }
+
+    方法 播放 <公开 静态 注释 = "播放或继续播放." 注释 = "如果在(准备/异步准备)之后执行本方法,将会开始播放,如果暂停之后执行本方法,将从暂停点继续播放."
+            注释 = "注意:如果在执行\"停止\"方法后,必须先执行(准备/异步准备),再执行本方法开始播放媒体.">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ @<媒体播放>.start ();
+    }
+
+    方法 释放 <公开 静态 注释 = "停止播放音乐并且释放所占资源." 注释 = "请在退出/切换窗口的时候执行本方法以释放资源,不然退出本窗口之后还会继续播放媒体.">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ @<媒体播放>.release ();
+    }
+
+    方法 停止 <公开 静态 注释 = "停止播放媒体." 注释 = "如果欲播放停止后的媒体,请重新调用(准备/异步准备)">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ @<媒体播放>.stop ();
+    }
+
+    方法 准备 <公开 静态 注释 = "加载媒体之后,请使用本方法进行准备播放." 注释 = "必须先准备,执行准备之后再执行播放.">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ @m<RUN_E> (@<媒体播放>.prepare ())
+    }
+
+    方法 异步准备 <公开 静态 注释 = "加载媒体之后,请使用本方法进行准备播放." 注释 = "必须先准备,执行准备之后再执行播放." 注释 = "使用异步准备,可以避免在准备过程中UI卡住.">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ @m<RUN_E> (@<媒体播放>.prepareAsync ())
+    }
+
+    方法 暂停 <公开 静态 注释 = "暂停当前播放的媒体." 注释 = "可调用播放以继续播放.">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ @<媒体播放>.pause ();
+    }
+
+    方法 重置 <公开 静态 注释 = "将媒体播放设为初始化状态.">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    {
+        @ @<媒体播放>.reset ();
+    }
+
+    方法 置音量 <公开 静态 注释 = "设定当前播放媒体的音量.">
+    参数 媒体播放 <类型 = 媒体播放基础类>
+    参数 左音道 <类型 = 小数 注释 = "左音道音量">
+    参数 右音道 <类型 = 小数 注释 = "右音道音量">
+    {
+        @ @<媒体播放>.setVolume ((float)@<左音道>, (float)@<右音道>);
+    }
+}
+
+类 媒体播放类 <公开 基础类 = 媒体播放基础类 注释 = "  本类实现了对\"媒体播放器\"（MediaPlayer）的封装." 注释 = "  使用本类,可以加载\"本地/网络\"媒体(视频/音频)进行播放."
+        注释 = "  如果您要需要简单的播放\"本地/网络/资源\"中的媒体,请使用\"媒体播放基础类.新建\"加载(本地/网络)媒体或" 注释 = "\"媒体播放基础类.新建2\"加载资源中的媒体." 注释 = ""
+        注释 = "这两个方法将返回\"媒体播放基础类\"对象,您应该写成如下:" 注释 = "    变量类型: 媒体播放基础类,  变量名 基础播放"
+        注释 = "    基础播放 = 媒体播放类.新建2(ID资源),此ID资源您可以使用\"原始数据资源\"加入的资源," 注释 = "" 注释 = "或者可以如下:"
+        注释 = "    基础播放 = 媒体播放类.新建(\"http://******/****.mp3\")  加载网络媒体进行播放." 注释 = "    基础播放.播放/基础播放.暂停."
+        注释 = "  以上两种方法,您将不需要执行准备,执行\"新建\"之后即可执行\"播放\"进行播放媒体." 注释 = "" 注释 = " 读取本地媒体:取外部存储空间根目录 ().取文件名 () + \"/资源名.后缀名\""
+        @文档 = "category = \"媒体播放\"">
+{
+
+    # 事件----
+
+    方法 缓冲被更新 <公开 定义事件 类型 = 整数 注释 = "缓冲进度被改变时触发本事件.">
+    参数 百分比 <类型 = 整数 注释 = "当前缓冲百分比.">
+
+    方法 播放结束 <公开 定义事件 类型 = 整数 注释 = "媒体播放结束之后触发本事件." 注释 = "本事件之后用户可以再次进行播放.">
+
+    方法 播放出错 <公开 定义事件 类型 = 整数 注释 = "播放媒体时出现错误." 注释 = "">
+    参数 错误类型 <类型 = 播放错误类型 注释 = "错误类型,具体值可以参考: 播放错误类型.xxx">
+    参数 错误代码 <类型 = 播放错误代码 注释 = "错误代码,具体值可以参考: 播放错误代码.xxx.">
+
+    方法 得到信息 <公开 定义事件 类型 = 整数 注释 = "播放媒体开始/过程中接收的信息.">
+    参数 信息类型 <类型 = 播放信息类型 注释 = "消息类型,具体值可以参考: 播放信息类型.xxx">
+    参数 错误代码 <类型 = 整数 注释 = "消息类型,无特定代码.">
+
+    方法 准备完毕 <公开 定义事件 类型 = 整数 注释 = "执行(准备/异步准备)准备完毕之后,将会触发本事件." 注释 = "用户可以在本事件被触发后执行\"播放\"进行播放媒体.">
+
+    方法 用户移动位置完毕 <公开 定义事件 类型 = 整数 注释 = "用户手动改变当前媒体播放位置后触发本事件.">
+
+    方法 视频尺寸被改变 <公开 定义事件 类型 = 整数 注释 = "视频媒体尺寸/缩放模式被改变后触发本事件." 注释 = "注意: 必须已经调用\"置展示组件\"方法设置了有效的展示组件.">
+    参数 宽度 <类型 = 整数 注释 = "改变后的宽度">
+    参数 高度 <类型 = 整数 注释 = "改变后的高度">
+
+    方法 字幕被改变 <公开 定义事件 类型 = 整数 注释 = "当前媒体添加字幕之后,播放时将触发本事件." 注释 = "为媒体添加字幕并不会触发本事件,只有播放下一条字幕时才会触发本事件.">
+    参数 定时文本 <类型 = 定时文本类 注释 = "传递字幕信息,使用\"定时文本.文本\"可以获取当前时间字幕文本内容.">
+
+    # 本地代码----
+    # @begin
+    #     public @sn<current_class>() { super();   
+    #          // 监听缓冲进度改变事件...
+    #         this.setOnBufferingUpdateListener(new android.media.MediaPlayer.OnBufferingUpdateListener() {
+    #             @Override public void onBufferingUpdate(android.media.MediaPlayer mp, int percent) { @<缓冲被更新> (percent); } });
+    #         //  监听播放完毕事件
+    #         this.setOnCompletionListener(new android.media.MediaPlayer.OnCompletionListener() {
+    #             @Override public void onCompletion(android.media.MediaPlayer mp) { @<播放结束> (); } });
+    #         //  监听播放错误事件
+    #         this.setOnErrorListener(new android.media.MediaPlayer.OnErrorListener() {
+    #             @Override public boolean onError(android.media.MediaPlayer mp, int what, int extra) { return (@<播放出错> (what, extra)!=0); } });
+    #         //  监听播放过程中得到信息事件
+    #         this.setOnInfoListener(new android.media.MediaPlayer.OnInfoListener() {
+    #             @Override public boolean onInfo(android.media.MediaPlayer mp, int what, int extra) { return ( @<得到信息> (what, extra)!=0); } });
+    #         //  监听播放器准备事件,如果未执行“准备”或"异步准备"则进行播放,会崩溃.
+    #         this.setOnPreparedListener(new android.media.MediaPlayer.OnPreparedListener() {
+    #             @Override public void onPrepared(android.media.MediaPlayer mp) { @<准备完毕> (); } });
+    #         //  监听播放位置被改变, 被用户手动改变
+    #         this.setOnSeekCompleteListener(new android.media.MediaPlayer.OnSeekCompleteListener() {
+    #             @Override public void onSeekComplete(android.media.MediaPlayer mp) { @<用户移动位置完毕> (); } });
+    #         //  挂接字幕/歌词改变事件
+    #         this.setOnTimedTextListener(new android.media.MediaPlayer.OnTimedTextListener() {
+    #             @Override public void onTimedText(android.media.MediaPlayer mp, android.media.TimedText text) { @<字幕被改变> (text); } });
+    #         //  视频尺寸(缩放模式)被改变,触发本事件,并且提供视频调整后的高度和宽度
+    #         this.setOnVideoSizeChangedListener(new android.media.MediaPlayer.OnVideoSizeChangedListener() {
+    #             @Override public void onVideoSizeChanged(android.media.MediaPlayer mp, int width, int height) { @<视频尺寸被改变> (width, height); } });
+    #     }
+    # @end
+}
+
+类 定时文本类 <公开 注释 = "例如歌词/字幕" @文档 = "category = \"媒体播放.辅助类\"" @别名 = "android.media.TimedText">
+{
+    方法 文本 <公开 静态 属性读 类型 = 文本型 注释 = "读取当前将要显示字幕/歌词文本内容." @禁止流程检查 = 真>
+    参数 定时文本 <类型 = 定时文本类>
+    {
+        @ return @<定时文本>.getText ();
+    }
+
+    方法 矩形 <公开 静态 属性读 类型 = 矩形类 注释 = "返回指定的矩形区域,以渲染定时文本内容." 返回值注释 = "返回矩形类." @禁止流程检查 = 真>
+    参数 定时文本 <类型 = 定时文本类>
+    {
+        @ return @<定时文本>.getBounds ();
+    }
+}
+
+类 视频缩放模式 <公开 注释 = "视频缩放模式,可以用于属性\"媒体播放类.缩放模式\"" @文档 = "category = \"媒体播放.辅助类\"" @常量类 = 整数>
+{
+    常量 拉伸 <公开 值 = 1 注释 = "默认模式." 注释 = "视频被拉伸到组件(视频播放器)渲染区域(全屏效果)," 注释 = "当组件(视频播放器)具有与播放视频相同的纵横比时,视频的纵横比保持不变;">
+    常量 剪裁 <公开 值 = 2 注释 = "剪裁模式." 注释 = "视频被缩放,保持其宽高比.整个组件(视频播放器)区域总是被使用." 注释 = "当视频的纵横比与表面相同时,不剪裁视频; 否则,视频将被裁剪以适应组件(视频播放器).">
+}
+
+类 轨道信息类 <公开 注释 = "对\"媒体播放类\",返回每个音频/视频/字幕轨信息类." 折叠 @文档 = "category = \"媒体播放.辅助类\""
+        @别名 = "android.media.MediaPlayer.TrackInfo">
+{
+    方法 描述内容 <公开 静态 属性读 类型 = 整数 注释 = "返回编组中特殊对象的种类." @禁止流程检查 = 真>
+    参数 轨道信息 <类型 = 轨道信息类>
+    {
+        @ return @<轨道信息>.describeContents();
+    }
+
+    方法 类型 <公开 静态 属性读 类型 = 轨道信息类型 注释 = "取得当前轨道类型," @禁止流程检查 = 真>
+    参数 轨道信息 <类型 = 轨道信息类>
+    {
+        @ return @<轨道信息>.getTrackType();
+    }
+
+    方法 语言 <公开 静态 属性读 类型 = 文本型 注释 = "获取轨道语言代码." 注释 = "如果轨道语言可识别,将会返回其语言代码." 注释 = "如果未识别出语言,将会返回\"und\"" @禁止流程检查 = 真>
+    参数 轨道信息 <类型 = 轨道信息类>
+    {
+        @ return @<轨道信息>.getLanguage();
+    }
+
+    方法 "//格式" <公开 静态 类型 = 对象类 注释 = "获取其格式信息." 注释 = "本类应返回\"MediaFormat - 媒体格式类\"" 折叠 @禁止流程检查 = 真 @安卓.系统需求 = 19>
+    参数 轨道信息 <类型 = 轨道信息类>
+    {
+        // @ return (Object)@<轨道信息>.getFormat(); // 本方法需要MediaFormat类. 封装媒体格式类之后去掉屏蔽.
+    }
+}
+
+类 轨道信息类型 <公开 注释 = "本类提供了\"轨道信息\"的类型常量." 注释 = "选择轨道时可以依据本类常量进行区别." 折叠 @文档 = "category = \"媒体播放.辅助类\"" @常量类 = 整数>
+{
+    常量 未知 <公开 值 = 0 注释 = "未识别出轨道类型">
+    常量 视频 <公开 值 = 1 注释 = "视频类型">
+    常量 音频 <公开 值 = 2 注释 = "音频类型">
+    常量 同步文本 <公开 值 = 3 注释 = "同步定时文本(字幕/歌词时间)">
+    常量 字幕 <公开 值 = 4 注释 = "字幕类型">
+    常量 元数据 <公开 值 = 5 注释 = "元数据类型(mateData)">
+}
+
+类 播放信息类型 <公开 注释 = "视频从加载-道播放结束,其中出现的信息类型值." @文档 = "category = \"媒体播放.辅助类\"" @常量类 = 整数>
+{
+    常量 未知 <公开 值 = @android.media.MediaPlayer.MEDIA_INFO_UNKNOWN 注释 = "未知的信息" 编辑时信息 = "0, 114433, 0, 0">
+    常量 视频滞后 <公开 值 = @android.media.MediaPlayer.MEDIA_INFO_VIDEO_TRACK_LAGGING 注释 = "解码器不给力,不能快速的加码视频帧,在这个阶段可能只有音频播放正常."
+            编辑时信息 = "0, 114433, 0, 0">
+    常量 开始渲染 <公开 值 = @android.media.MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START 注释 = "播放器开始渲染视频第一帧" 编辑时信息 = "0, 114433, 0, 0">
+    常量 开始缓冲 <公开 值 = @android.media.MediaPlayer.MEDIA_INFO_BUFFERING_START 注释 = "播放器暂时停止视频播放,以缓冲更多数据." 编辑时信息 = "0, 114433, 0, 0">
+    常量 缓冲完毕 <公开 值 = @android.media.MediaPlayer.MEDIA_INFO_BUFFERING_END 注释 = "播放器在缓冲完毕后播放视频" 编辑时信息 = "0, 114433, 0, 0">
+    常量 错误交叉 <公开 值 = @android.media.MediaPlayer.MEDIA_INFO_BAD_INTERLEAVING 注释 = "错误的交错,意味着媒体已经被错误地交错或根本不交错."
+            注释 = "例如,首先是所有的视频样本,然后是所有的音频样本." 编辑时信息 = "0, 114433, 0, 0">
+    常量 无法查找 <公开 值 = @android.media.MediaPlayer.MEDIA_INFO_NOT_SEEKABLE 注释 = "媒体无法查找（例如直播）" 编辑时信息 = "0, 114433, 0, 0">
+    常量 数据更新 <公开 值 = @android.media.MediaPlayer.MEDIA_INFO_METADATA_UPDATE 注释 = "元数据更新" 编辑时信息 = "0, 114433, 0, 0">
+}
+
+类 播放错误代码 <公开 注释 = "播放媒体错误时将传递以下值作为错误代码" @文档 = "category = \"媒体播放.辅助类\"" @常量类 = 整数>
+{
+    常量 文件或网络错误 <公开 值 = @android.media.MediaPlayer.MEDIA_ERROR_IO 注释 = "文件或网络相关的操作错误" 编辑时信息 = "0, 14FFEB, 0, 0" "">
+    常量 编码错误 <公开 值 = @android.media.MediaPlayer.MEDIA_ERROR_MALFORMED 注释 = "比特流不符合相关的编码标准或文件规范." 编辑时信息 = "0, 14FFEB, 0, 0">
+    常量 格式不支持 <公开 值 = @android.media.MediaPlayer.MEDIA_ERROR_UNSUPPORTED 注释 = "比特流符合相关的编码标准或文件规范,但媒体框架不支持该功能."
+            编辑时信息 = "0, 14FFEB, 0, 0">
+    常量 操作超时 <公开 值 = @android.media.MediaPlayer.MEDIA_ERROR_TIMED_OUT 注释 = "某些操作需要很长时间才能完成,通常需要3-5秒以上."
+            编辑时信息 = "0, 14FFEB, 0, 0">
+}
+
+类 播放错误类型 <公开 注释 = "播放媒体错误时将传递以下值作为错误类型" @文档 = "category = \"媒体播放.辅助类\"" @常量类 = 整数>
+{
+    常量 未知 <公开 值 = @android.media.MediaPlayer.MEDIA_ERROR_UNKNOWN 注释 = "未指定(未知)的媒体播放器错误" 编辑时信息 = "0, 1AD53A, 0, 0">
+    常量 服务器出错 <公开 值 = @android.media.MediaPlayer.MEDIA_ERROR_SERVER_DIED 注释 = "媒体服务器发生错误." 编辑时信息 = "0, 1AD53A, 0, 0">
+}
+
+# ===
+
+类 视频播放器 <公开 基础类 = 窗口组件 注释 = "本类实现了对\"视频播放器\"的封装." 注释 = "可以加载来自各种来源（本地/网络/资源）的视频文件."
+        注释 = "注意:支持主流视频格式\"3gp、MP4、avi\"等,并非所有视频格式都支持播放." 注释 = "" 注释 = "如果欲要在\"视频播放器\"中显示\"媒体控制器\",请调用属性\"媒体控制器\"." 注释 = "例如下文:"
+        注释 = "    属性名: 视频播放器1.媒体控制器.显示时长     属性值:   200" 注释 = "也可以在代码中调用,如下文:" 注释 = "    媒体控制器1 = 视频播放器1.媒体控制器"
+        注释 = "    媒体控制器1.显示/隐藏/禁用.等操作." @文档 = "category = \"视频播放\""
+        @安卓.窗口组件.布局配置 = "native_class = VideoView\ndefault_event = \"得到信息\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (视频播放器, VideoView)
+    # 属性读写----
+
+    方法 可否暂停 <公开 属性读 类型 = 逻辑型 注释 = "取播放器当前是否可以暂停" 返回值注释 = "返回真则可以暂停,返回假则不可以暂停." @禁止流程检查 = 真>
+    {
+        @ return m_View.canPause();
+    }
+
+    方法 可否快退 <公开 属性读 类型 = 逻辑型 注释 = "取播放器是否可以快退" 返回值注释 = "返回真则可以快退,反着则不可以快退." @禁止流程检查 = 真>
+    {
+        @ return m_View.canSeekBackward();
+    }
+
+    方法 可否快进 <公开 属性读 类型 = 逻辑型 注释 = "取播放器是否可以快进" 返回值注释 = "返回真则可以快进,反着则不可以快进." @禁止流程检查 = 真>
+    {
+        @ return m_View.canSeekForward();
+    }
+
+    方法 缓冲百分比 <公开 属性读 类型 = 整数 注释 = "获取播放器当前正在播放视频的缓冲进度,单位百分比." @禁止流程检查 = 真>
+    {
+        @ return m_View.getBufferPercentage();
+    }
+
+    方法 长度 <公开 属性读 类型 = 整数 注释 = "返回播放器当前正在播放视频的总时长(时间/毫秒)" @禁止流程检查 = 真>
+    {
+        @ return m_View.getDuration();
+    }
+
+    方法 现行位置 <公开 属性读 类型 = 整数 注释 = "返回播放器当前正在播放视频的当前进度(时间/毫秒)" @禁止流程检查 = 真>
+    {
+        @ return m_View.getCurrentPosition();
+    }
+
+    方法 现行位置 <公开 属性写 注释 = "当前播放的视频跳转到指定播放进度.">
+    参数 进度 <类型 = 整数 注释 = "欲跳转进度,设置值应小于等于\"长度\"返回值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_View.seekTo(@<进度>))
+    }
+
+    方法 正在播放 <公开 属性读 类型 = 逻辑型 注释 = "返回播放器当前是否正在播放视频" @禁止流程检查 = 真>
+    {
+        @ return m_View.isPlaying();
+    }
+
+    方法 视频 <公开 属性写 注释 = "加载所指定视频." 注释 = "本方法可以加载本地/网络上的视频资源进行播放." @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.读外部存储>
+    参数 视频路径 <类型 = 文本型 注释 = "欲加载的视频地址,可以是本地/网络上的视频地址." 注释 = "网络地址如:\"http://****/***.mp4\""
+            注释 = "本地地址如:\"file:///sdcard/***.mp4\"" 注释 = "           \"/sdcard/***.mp4\""
+            注释 = "            取外部存储空间根目录().取文件名() + \"/***.mp4\"" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( m_View.setVideoURI (android.net.Uri.parse(@<视频路径>)))
+    }
+
+    方法 媒体控制器 <公开 属性读 类型 = 媒体控制器类 注释 = "为\"视频播放器\"添加并返回播放控制器.重复读取本属性将返回先前所添加的媒体控制器." 注释 = "该控制器包含\"前进\"\"后退\"\"播放进度\"等控制组件."
+            注释 = "  注意: 如欲挂接控制器中的\"上一首\"\"下一首\"点击事件,请使用\"挂接事件\",如下" 注释 = "  变量名 媒体播放器1    变量类型 媒体播放类" 注释 = "  挂接事件(媒体播放器1.媒体控制器)"
+            注释 = "只有执行以上操作之后,才会将\"媒体控制器\"的事件挂接到当前窗口." @禁止流程检查 = 真>
+    {
+        @ if(mediaContorll != null) { return mediaContorll;} // 如果已经创建过控制器,则返回"控制器"对象.
+        @ mediaContorll = new @dt<媒体控制器类> (m_View.getContext());   // 否则就new一个新的"控制器"
+        @ @m<RUN_UI_ACTION> (m_View.setMediaController (mediaContorll)) // 将"控制器"添加到"播放器"
+        @ return mediaContorll; // 返回"控制器"对象.
+    }
+
+    # 方法----
+
+    方法 暂停 <公开 注释 = "暂停播放视频">
+    {
+        @ @m<RUN_UI_ACTION> (m_View.pause())
+    }
+
+    方法 播放 <公开 注释 = "播放/继续播放视频">
+    {
+        @ @m<RUN_UI_ACTION> (m_View.start ())
+    }
+
+    方法 停止 <公开 注释 = "停止视频播放.">
+    {
+        @ @m<RUN_UI_ACTION> (m_View.stopPlayback ())
+    }
+
+    方法 释放 <公开 注释 = "停止视频播放,并释放资源." 注释 = "使用本方法之后,如果加载的是网络视频资源,将会释放掉缓冲内容." 注释 = "即使执行\"重新播放\",也是重新开始缓冲播放.">
+    {
+        @ @m<RUN_UI_ACTION> (m_View.suspend ())
+    }
+
+    方法 重新播放 <公开 注释 = "重新播放由\"释放\"或\"停止\"停止的视频.">
+    {
+        @ @m<RUN_UI_ACTION> (m_View.resume ())
+    }
+
+    # 事件----
+
+    方法 播放结束 <公开 定义事件 类型 = 整数 注释 = "当前视频播放完毕,到达文件尾是,将触发本事件.">
+
+    方法 播放出错 <公开 定义事件 类型 = 整数 注释 = "当播放视频失败时,触发本事件,并且提供错误类型与错误代码.">
+    参数 错误类型 <类型 = 播放错误类型 注释 = "错误类型,具体值可以参考: 播放错误类型.xxx">
+    参数 错误代码 <类型 = 播放错误代码 注释 = "错误代码,具体值可以参考: 播放错误代码.xxx.">
+
+    方法 得到信息 <公开 定义事件 类型 = 整数 注释 = "当开始播放视频时,会触发本事件,并且提供消息类型与消息代码.">
+    参数 信息类型 <类型 = 播放信息类型 注释 = "消息类型,具体值可以参考: 媒体播放类.播放信息类型.xxx">
+    参数 信息代码 <类型 = 整数 注释 = "消息类型,无特定代码.">
+
+    方法 加载完毕 <公开 定义事件 类型 = 整数 注释 = "当所指定视频加载完毕之后触发本事件">
+
+    # 本地代码----
+    # @begin 
+    #     private VideoView m_View;
+    #     private @dt<媒体控制器类> mediaContorll;
+    #
+    #     @Override protected void OnInitView (android.content.Context context, Object objInitData) {
+    #         super.OnInitView (context, objInitData);
+    #         m_View = GetVideoView();
+    #     // 播放完毕侦听器
+    #         m_View.setOnCompletionListener (new android.media.MediaPlayer.OnCompletionListener(){
+    #             @Override public void onCompletion(android.media.MediaPlayer mp) { @<播放结束> (); } });
+    #     // 错误侦听器
+    #         m_View.setOnErrorListener(new android.media.MediaPlayer.OnErrorListener() {
+    #             @Override public boolean onError(android.media.MediaPlayer mp, int what, int extra) { return (@<播放出错> (what, extra) != 0); } });
+    #     // 信息侦听器
+    #         m_View.setOnInfoListener(new android.media.MediaPlayer.OnInfoListener() {
+    #             @Override public boolean onInfo(android.media.MediaPlayer mp, int what, int extra) { return (@<得到信息> (what, extra) !=0); } });
+    #     // 准备完毕侦听器
+    #         m_View.setOnPreparedListener(new android.media.MediaPlayer.OnPreparedListener() {
+    #             @Override public void onPrepared(android.media.MediaPlayer mp) { @<加载完毕> (); } });    
+    #      }
+    # @end
+}
+
+类 媒体控制器类 <公开 注释 = "本类实现了对\"媒体播放控制器\"控件的封装." 注释 = "\"媒体播放控制器\"通常包含\"播放/暂停\",\"倒退\",\"快进\"和进度滑块等控制按钮." 折叠
+        @文档 = "category = \"视频播放\"" @外部基础类 = "android.widget.MediaController">
+{
+    方法 是否显示 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回当前控制器是否显示" 返回值注释 = "返回假为不显示,返回真为显示." @禁止流程检查 = 真>
+    参数 媒体控制器 <类型 = 媒体控制器类 @常量参数 = 真>
+    {
+        @ return @<媒体控制器>.isShowing ();
+    }
+
+    方法 锚点视图 <公开 静态 属性写 注释 = "设置组件视图锚点." 注释 = "设置充当控制视图锚点的视图,这可以是一个\"视频播放器\",或者您的窗口的主视图." 注释 = "">
+    参数 媒体控制器 <类型 = 媒体控制器类 @常量参数 = 真>
+    参数 视图组件 <类型 = 窗口组件 注释 = "传入欲设锚点的组件" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<媒体控制器>.setAnchorView (@<视图组件>.GetView()));
+    }
+
+    方法 显示时长 <公开 静态 属性写 注释 = "显示当前\"媒体控制器\",并且指定显示时间." 注释 = "本时长只是临时显示,真实视频时长加载后,本时长不可见.">
+    参数 媒体控制器 <类型 = 媒体控制器类 @常量参数 = 真>
+    参数 参_显示时长 <类型 = 整数 注释 = "毫秒,真实视频时长加载后,本时长不可见." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<媒体控制器>.show (@<参_显示时长>));
+    }
+
+    # 通用方法----
+
+    方法 隐藏 <公开 静态 注释 = "隐藏当前\"媒体控制器\"">
+    参数 媒体控制器 <类型 = 媒体控制器类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<媒体控制器>.hide ());
+    }
+
+    方法 显示 <公开 静态 注释 = "显示当前\"媒体控制器\"">
+    参数 媒体控制器 <类型 = 媒体控制器类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<媒体控制器>.show ());
+    }
+
+    方法 上一首被单击 <公开 定义事件 类型 = 整数 注释 = "媒体控制器上一首按钮被单击">
+
+    方法 下一首被单击 <公开 定义事件 类型 = 整数 注释 = "媒体控制器下一首按钮被单击">
+
+    # 本地代码----
+    # @begin
+    #         public @sn<current_class> (android.content.Context context) {
+    #             super(context);
+    #         this.setPrevNextListeners(new android.view.View.OnClickListener() {
+    #              @Override public void onClick(android.view.View v) { @<下一首被单击> (); }
+    #         },new android.view.View.OnClickListener(){
+    #              @Override public void onClick(android.view.View v) { @<上一首被单击> (); } });
+    #         }
+    # @end
+}
+
+# ===
+
+类 音频管理器类 <公开 注释 = "本类提供了对系统/应用的音频管理." 注释 = "" 注释 = " 安卓系统引用了一种\"音频焦点机制\",\"音频焦点机制\"并不负责控制音频的播放,它只负责通知应用是否获得音频焦点,"
+        注释 = "应用在得到\"失去/获得\"音频焦点通知之后,以合作方式进行处理." 注释 = "" 注释 = "例如:" 注释 = "\"程序1\"正在播放视频,\"程序2\"随后开始播放音乐,那么\"程序2\"就会获得音频焦点."
+        注释 = "此时,就可以控制\"程序1\"减低音量或者暂停等操作." 注释 = "如果您没有处理失去/获得音频焦点的通知,那么就会出现两个播放器同时播放音频的现象." 注释 = ""
+        注释 = "使用本类时,如果您需要接收音频焦点的失去和获得,您需要绑定 \"音频事件类\"," 注释 = "  具体如下:" 注释 = "  1.定义事件变量对象    变量类型 音频事件类       变量名 音频焦点事件"
+        注释 = "                        变量类型 音频管理器类     变量名 音频管理器1" 注释 = "  2.右键点击\"音频焦点事件\" 选择菜单中的\"添加事件接收方法\",火山会自动生成事件方法."
+        注释 = "  3.新建音频管理器      音频管理器1 = 音频管理器类.新建()" 注释 = "  4.绑定事件            音频管理器1.绑定事件(音频焦点事件)"
+        注释 = "通过以上操作,您即可获得在应用得到/失去音频焦点时的通知." 折叠 @文档 = "category = \"音频管理\"" @别名 = "android.media.AudioManager" @禁止创建对象 = 真>
+{
+
+    # 读写属性----
+
+    方法 音频模式 <公开 静态 属性读 类型 = 音频模式 注释 = "取得当前音频模式" 注释 = "例如您当前正在通话状态: 音频模式.通话模式" 返回值注释 = "返回值请参考: 音频模式.xxx" @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ return @<音频管理器>.getMode ();
+    }
+
+    方法 音频模式 <公开 静态 属性写 注释 = "为当前设备设置新的音频模式">
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 选用模式 <类型 = 音频模式 注释 = "欲设置的模式,具体值请参考: 音频模式.xxx">
+    {
+        @ @m<RUN_E>( @<音频管理器>.setMode (@<选用模式>) )
+    }
+
+    方法 铃声模式 <公开 静态 属性读 类型 = 音频铃声模式 注释 = "返回当前设备铃声模式." 返回值注释 = "返回值请参考: 音频铃声模式.xxx" @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ return @<音频管理器>.getRingerMode ();
+    }
+
+    方法 铃声模式 <公开 静态 属性写 注释 = "设置设备响铃模式">
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 参_铃声模式 <类型 = 音频铃声模式 注释 = "欲设置响铃模式, 如\"音频铃声模式.震动\" 只会震动,不会响铃.">
+    {
+        @ @m<RUN_E>( @<音频管理器>.setRingerMode (@<参_铃声模式>) )
+    }
+
+    方法 蓝牙通讯 <公开 静态 属性读 类型 = 逻辑型 注释 = "取得当前设备是否启用蓝牙通讯." 注释 = "双向模式,即收发语音,用于蓝牙通话." 返回值注释 = "返回真为支持,否则不支持." @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ return @<音频管理器>.isBluetoothScoOn ();
+    }
+
+    方法 蓝牙通讯 <公开 静态 属性写 注释 = "设置当前设备是否启用蓝牙进行通讯." 注释 = "双向模式,即收发语音,用于蓝牙通话.">
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 是否启用 <类型 = 逻辑型 注释 = "如果为真,则开启蓝牙通讯,如果为假,则关闭蓝牙通讯.">
+    {
+        @ @m<RUN_E>( @<音频管理器>.setBluetoothScoOn (@<是否启用>) )
+    }
+
+    方法 麦克风静音 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回当前设备麦克风是否可用." 返回值注释 = "返回假表示当前设备麦克风被静音,返回真则表示麦克风正常." @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ return @<音频管理器>.isMicrophoneMute ();
+    }
+
+    方法 麦克风静音 <公开 静态 属性写 注释 = "  设置麦克风(通话器)静音." 注释 = "  此方法为全局方法(即使退出当前应用也不会重置),使用本方法静音之后,请在退出时解除静音."
+            注释 = "否则手机上所有需要麦克风录音的应用都无法正常录音(通话时会自动解除麦克风静音)." @安卓.权限需求 = 安卓权限.修改声音设置>
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 是否静音 <类型 = 逻辑型 注释 = "真为静音,假为解除静音.">
+    {
+        @ @m<RUN_E>( @<音频管理器>.setMicrophoneMute (@<是否静音>) )
+    }
+
+    方法 扬声器 <公开 静态 属性读 类型 = 逻辑型 注释 = "取得当前设备扬声器是否可用" 返回值注释 = "如果返回真,则当前设备扬声器正常(非静音),如果返回假,则当前设备扬声器被禁用(静音)," @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ return @<音频管理器>.isSpeakerphoneOn ();
+    }
+
+    方法 扬声器 <公开 静态 属性写 注释 = "设置当前设备扬声器是否可用" @安卓.权限需求 = 安卓权限.修改声音设置>
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 是否启用 <类型 = 逻辑型 注释 = "如果为真,则开启扬声器(解除静音),如果为假,则会禁用扬声器(静音),">
+    {
+        @ @m<RUN_E>( @<音频管理器>.setSpeakerphoneOn (@<是否启用>) )
+    }
+
+    方法 支持蓝牙挂机 <公开 静态 属性读 类型 = 逻辑型 注释 = "取得当前设备是否支持蓝牙关闭通话." 返回值注释 = "返回真为支持,否则不支持." @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ return @<音频管理器>.isBluetoothScoAvailableOffCall ();
+    }
+
+    方法 正在播放媒体 <公开 静态 属性读 类型 = 逻辑型 注释 = "取得当前设备是否正在播放音乐." @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ return @<音频管理器>.isMusicActive ();
+    }
+
+    # 通用方法----
+
+    方法 新建 <公开 静态 类型 = 音频管理器类 注释 = "新建并返回一个\"音频管理器类\"对象." 注释 = "之后的操作都以本方法返回的象进行." @禁止流程检查 = 真>
+    {
+        @ return (@dt<音频管理器类>) @dt<应用程序>.sGetApp().getSystemService(android.app.Service.AUDIO_SERVICE);
+    }
+
+    方法 放弃焦点 <公开 静态 类型 = 整数 注释 = "  放弃当前音频焦点." 注释 = "  例如,\"应用A\"和\"应用B\"都是具有播放媒体(音频)功能的应用,您先打开\"应用A\"进行播放媒体,那么当"
+            注释 = "您再打开\"应用B\"的时候,\"应用B\"会从\"应用A\"那里把音频焦点抢夺(音频焦点竞争模式)过来,这时\"应用A\""
+            注释 = "将会暂停播放,如果在\"应用B\"里面执行放弃焦点的话,那么\"应用B\"将会把音频焦点返还给\"应用A\",\"应用A\"" 注释 = "继续播放媒体."
+            返回值注释 = "  返回当前请求放弃焦点是否成功,返回1为成功,0为失败." @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ return @<音频管理器>.abandonAudioFocus (MyEventClass);
+    }
+
+    方法 取得焦点 <公开 静态 类型 = 整数 注释 = "使当前应用得到音频焦点,其他音频输出者将根据本方法\"持续焦点\"进行不同的操作." 返回值注释 = "返回当前焦点请求是否成功,返回1为成功,0为失败."
+            编辑时信息 = "3EAA6, 0, 0, 0" @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类 编辑时信息 = "3EAA6, 0, 0, 0">
+    参数 焦点类型 <类型 = 音频类型 注释 = "指定当前需要获得音频焦点类型,如\"音频类型.系统\"" 编辑时信息 = "3EAA6, 0, 0, 0">
+    参数 持续焦点 <类型 = 音频焦点类型 注释 = "为欲获得音频焦点指定类型,例如 音频焦点类型.获得短期焦点,这将通知其他音频输出者暂停输出." 注释 = "注意: 可选值只能是 音频焦点类型.获得xxx"
+            编辑时信息 = "3EAA6, 0, 0, 0">
+    {
+        @ return @<音频管理器>.requestAudioFocus (MyEventClass, @<焦点类型>, @<持续焦点>);
+    }
+
+    方法 调整音频音量 <公开 静态 注释 = "调整指定音频类型的音量.">
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 音频类型 <类型 = 音频类型 注释 = "欲调整的音量的音频类型,具体值请参考: \"音频类型.xxx\"">
+    参数 调整动作 <类型 = 音频动作 注释 = "指定此次调整动作,具体值请参考: \"音频动作.xxx\".">
+    参数 标志 <类型 = 音频标志 注释 = "本次调整动作的附加标志,例如显示调整音量进度框 \"音频标志.音量框\".">
+    {
+        @ @m<RUN_E>( @<音频管理器>.adjustStreamVolume (@<音频类型>, @<调整动作>, @<标志>) )
+    }
+
+    方法 调整音量 <公开 静态 注释 = "调整当前音频音量." 注释 = "例如您当前正在通话状态,执行本方法将调整通话音量,否则将调整媒体播放音量." 注释 = "本方法不支持设置指定音频类型音量.">
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 调整动作 <类型 = 音频动作 注释 = "欲调整的音量的音频类型,具体值请参考: \"音频类型.xxx\"">
+    参数 标志 <类型 = 音频标志 注释 = "本次调整动作的附加标志,例如显示调整音量进度框 \"音频标志.音量框\".">
+    {
+        @ @m<RUN_E>( @<音频管理器>.adjustVolume (@<调整动作>, @<标志>) )
+    }
+
+    方法 "//取硬件参数" <公开 静态 类型 = 文本型 注释 = "取得硬件参数,本方法属于高级方法,不建议初学者使用." 返回值注释 = "返回类型\"key1=value1;key2=value2;...\"" 折叠 @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 参数类型 <类型 = 文本型>
+    {
+        @ return @<音频管理器>.getParameters (@<参数类型>);
+    }
+
+    方法 "//置硬件参数" <公开 静态 注释 = "设置硬件参数" 注释 = "本方法直接设置修改硬件的可变参数(可以更改的参数),操作不当可能会造成设备损坏." 注释 = "注意: 一定要搞清楚参数作用和正确的值之后再使用本方法." 折叠>
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 文本参数 <类型 = 文本型 注释 = "设置类型\"key1=value1;key2=value2;...\"">
+    {
+        @ @m<RUN_E>( @<音频管理器>.setParameters (@<文本参数>) )
+    }
+
+    方法 取属性 <公开 静态 类型 = 文本型 注释 = "使用指定的文本属性取得对应的属性值." 返回值注释 = "本方法所返回值皆是文本类型,如返回逻辑值\"false\",\"true\"." @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 参数类型 <类型 = 音频属性 注释 = "指定属性参数,具体值请参考: 音频属性.xxx" 注释 = "使用参数时请查看常量注释,注释有标注对应API级别(低版本设备用高版本的参数值不会引发崩溃异常,但是会返回\"null\").">
+    {
+        @ return @<音频管理器>.getProperty (@<参数类型>);
+    }
+
+    方法 取最大音量 <公开 静态 类型 = 整数 注释 = "取得当前设备指定音频类型的最大音量值" 返回值注释 = "返回指定类型音频的最大音量值" @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 音频类型 <类型 = 音频类型 注释 = "欲取最大音量值的音频类型.">
+    {
+        @ return @<音频管理器>.getStreamMaxVolume (@<音频类型>);
+    }
+
+    方法 取音频音量 <公开 静态 类型 = 整数 注释 = "取得当前设备指定音频类型的音量值" 返回值注释 = "返回指定类型音频的音量值" @禁止流程检查 = 真>
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 音频类型 <类型 = 音频类型 注释 = "欲取最大音量值的音频类型.">
+    {
+        @ return @<音频管理器>.getStreamVolume (@<音频类型>);
+    }
+
+    方法 置音频音量 <公开 静态 注释 = "设置当前设备指定音频类型的音量.">
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 音频类型 <类型 = 音频类型>
+    参数 音量值索引 <类型 = 整数 注释 = "新的音量等级值,此值应小于等于\"取最大音量\"方法返回值.">
+    参数 标志 <类型 = 音频标志 注释 = "为此次动作添加标志,例如显示音量调节进度框 \"音频标志.音量框\"">
+    {
+        @ @m<RUN_E>( @<音频管理器>.setStreamVolume (@<音频类型>, @<音量值索引>, @<标志>) )
+    }
+
+    常量 蓝牙连接广播 <公开 类型 = 文本型 值 = "android.media.ACTION_SCO_AUDIO_STATE_UPDATED" 注释 = "通过注册本常量值,在广播中监听蓝牙连接状态">
+    常量 蓝牙连接状态 <公开 类型 = 文本型 值 = "android.media.extra.SCO_AUDIO_STATE" 注释 = "在广播中读取本字段值,进行判断连接蓝牙设备.">
+
+    方法 开始蓝牙连接 <公开 静态 注释 = "开始连接蓝牙耳机." 注释 = "使用本方法连接蓝牙耳机之后,可以将音频发送到蓝牙耳机,也会从蓝牙耳机接收音频."
+            注释 = "由于与蓝牙建立连接需要一定的时间(几秒钟),所以用户应该注册\"蓝牙连接广播\"广播监听连接状态,"
+            注释 = "在广播中,您应该通过\" 启动信息.取附带数据包 ().读整数字段 (音频管理器类.蓝牙连接状态, -1)\" 来获得蓝牙连接状态." @安卓.权限需求 = 安卓权限.修改声音设置>
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ @m<RUN_E>( @<音频管理器>.startBluetoothSco () )
+    }
+
+    方法 停止蓝牙连接 <公开 静态 注释 = "停止连接蓝牙." @安卓.权限需求 = 安卓权限.修改声音设置>
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ @m<RUN_E>( @<音频管理器>.stopBluetoothSco () )
+    }
+
+    方法 加载音效 <公开 静态 注释 = "加载音效效果, 使用\"播放音效\"之前必须执行本方法.">
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ @m<RUN_E>( @<音频管理器>.loadSoundEffects () )
+    }
+
+    方法 播放音效 <公开 静态 注释 = "播放指定音效效果">
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 音效标志 <类型 = 音频效果标志 注释 = "欲播放的音效效果,具体值可查看 音频效果标志.xxx">
+    参数 音量 <类型 = 小数 注释 = "提供音效的播放音量比例值,如果为-1,则使用当前流媒体音量." @默认值 = -1>
+    {
+        @ @m<RUN_E>( @<音频管理器>.playSoundEffect (@<音效标志>, (float)@<音量>) )
+    }
+
+    方法 卸载音效 <公开 静态 注释 = "卸载由\"加载音效\"加载的音效.">
+    参数 音频管理器 <类型 = 音频管理器类>
+    {
+        @ @m<RUN_E>( @<音频管理器>.unloadSoundEffects () )
+    }
+
+    方法 绑定事件 <公开 静态 注释 = "使用本方法绑定获得和失去焦点事件." 注释 = "  使用本方法需要传入\"音频事件类\"对象,应用方法如下:"
+            注释 = "  1.新建一个 \"音频事件类\" 类型变量,右键变量名,选择\"添加事件接收方法\",火山会自动创建\"焦点被改变\"事件方法."
+            注释 = "  2.编写代码 \"音频管理器1.绑定事件()\",其中传入 第一步创建的变量即可.">
+    参数 音频管理器 <类型 = 音频管理器类>
+    参数 事件对象 <类型 = 音频事件类 注释 = "请传入定义的\"音频事件类\"变量对象.">
+    {
+        @ MyEventClass = @<事件对象>;
+    }
+
+    # @begin
+    #     private static @dt<音频事件类> MyEventClass = null;
+    # @end
+}
+
+类 音频效果标志 <公开 注释 = "本类定义了所有可用的音效效果常量值." 折叠 @文档 = "category = \"音频管理.辅助类\"" @常量类 = 整数>
+{
+    常量 键盘单击 <公开 值 = @android.media.AudioManager.FX_KEY_CLICK 注释 = "键盘和方向键点击声音">
+    常量 输入法按键 <公开 值 = @android.media.AudioManager.FX_KEYPRESS_STANDARD 注释 = "输入法标准按键声音">
+    常量 输入法空格 <公开 值 = @android.media.AudioManager.FX_KEYPRESS_SPACEBAR 注释 = "输入法空格键按键声音">
+    常量 输入法 <公开 值 = @android.media.AudioManager.FX_KEYPRESS_RETURN 注释 = "输入法返回声音">
+    常量 "// 无效" <公开 值 = @android.media.AudioManager.FX_KEYPRESS_INVALID 注释 = "无效的按键声音">
+    常量 输入法删除 <公开 值 = @android.media.AudioManager.FX_KEYPRESS_DELETE 注释 = "输入法删除按键声音">
+    常量 焦点上移 <公开 值 = @android.media.AudioManager.FX_FOCUS_NAVIGATION_UP 注释 = "焦点已经上升提示音">
+    常量 焦点右移 <公开 值 = @android.media.AudioManager.FX_FOCUS_NAVIGATION_RIGHT 注释 = "焦点已经向右移动">
+    常量 焦点左移 <公开 值 = @android.media.AudioManager.FX_FOCUS_NAVIGATION_LEFT 注释 = "焦点已经向左移动">
+    常量 焦点下移 <公开 值 = @android.media.AudioManager.FX_FOCUS_NAVIGATION_DOWN 注释 = "焦点已经下移">
+}
+
+类 音频属性 <公开 注释 = "本类定义了可用于\"取属性\"的参数值." 折叠 @文档 = "category = \"音频管理.辅助类\"" @常量类 = 文本型>
+{
+    常量 音频采样率 <公开 值 = @android.media.AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE 注释 = "取得本设备最佳采样率,对延迟敏感的应用程序应将此值作为默认值.">
+    常量 缓冲区大小 <公开 值 = @android.media.AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER 注释 = "取得本设备最佳缓冲区大小,对延迟敏感的应用程序应将此值作为最小值.">
+    常量 音频源是否可用 <公开 值 = "android.media.property.SUPPORT_AUDIO_SOURCE_UNPROCESSED" 注释 = "取得是否支持未经处理的音频源."
+            注释 = "需要API级别为24,在低于24的设备上执行将返回NULL." 注释 = "">
+    常量 麦克风支持超声频率 <公开 值 = "android.media.property.SUPPORT_MIC_NEAR_ULTRASOUND" 注释 = "取得默认麦克风音频源是否支持接近超声频率（范围为18 - 21 kHz）."
+            注释 = "需要API级别为23,在低于24的设备上执行将返回NULL." 注释 = "">
+    常量 扬声器支持超声频率 <公开 值 = "android.media.property.SUPPORT_SPEAKER_NEAR_ULTRASOUND" 注释 = "取得默认扬声器音频是否支持接近超声频率（范围为18 - 21 kHz）."
+            注释 = "需要API级别为23,在低于24的设备上执行将返回NULL.">
+}
+
+类 音频铃声模式 <公开 注释 = "本类定义了系统响铃模式常量." 折叠 @文档 = "category = \"音频管理.辅助类\"" @常量类 = 整数>
+{
+    常量 正常 <公开 值 = @android.media.AudioManager.RINGER_MODE_NORMAL 注释 = "正常模式,可能会响铃并可能振动">
+    常量 响铃 <公开 值 = @android.media.AudioManager.RINGER_MODE_SILENT 注释 = "响铃模式,可能会震动.">
+    常量 震动 <公开 值 = @android.media.AudioManager.RINGER_MODE_VIBRATE 注释 = "振动模式,不响铃,只震动.">
+}
+
+类 音频模式 <公开 注释 = "本类定义了设备音频模式常量." 折叠 @文档 = "category = \"音频管理.辅助类\"" @常量类 = 整数>
+{
+    常量 现行 <公开 值 = @android.media.AudioManager.MODE_CURRENT>
+    常量 无效 <公开 值 = @android.media.AudioManager.MODE_INVALID 注释 = "无效的音频模式">
+    常量 通话 <公开 值 = @android.media.AudioManager.MODE_IN_CALL 注释 = "通话音频模式">
+    常量 通信 <公开 值 = @android.media.AudioManager.MODE_IN_COMMUNICATION 注释 = "通信音频模式.例如 QQ音频/视频聊天等VoIP呼叫.">
+    常量 正常 <公开 值 = @android.media.AudioManager.MODE_NORMAL 注释 = "正常音频模式.不振铃,不建立呼叫.">
+    常量 震动 <公开 值 = @android.media.AudioManager.MODE_RINGTONE 注释 = "振铃模式,例如当前拨入电话或拨入QQ语音/视频通话请求.">
+}
+
+类 音频标志 <公开 注释 = "本类定义了在调整指定音频类型音量时所附加的动作" 折叠 @文档 = "category = \"音频管理.辅助类\"" @常量类 = 整数>
+{
+    常量 铃声 <公开 值 = @android.media.AudioManager.FLAG_ALLOW_RINGER_MODES 注释 = "在更改音量时是否包含铃声模式作为可能的选项."
+            注释 = "例如,真实音量级别为0,并且使用\"音频动作.降低\"调节音量,则响铃模式可以切换成静音或振动模式.">
+    常量 提示 <公开 值 = @android.media.AudioManager.FLAG_PLAY_SOUND 注释 = "调整音量时是否播放声音(调整音量时发出\"嘟\"提示音)."
+            注释 = "经过测试,只有android4.4.4 级别为19 的设备上才会实现.">
+    常量 正常 <公开 值 = @android.media.AudioManager.FLAG_REMOVE_SOUND_AND_VIBRATE 注释 = "调整音量时无振动无声音.">
+    常量 音量框 <公开 值 = @android.media.AudioManager.FLAG_SHOW_UI 注释 = "调整音量时的音量进度框.">
+    常量 震动 <公开 值 = @android.media.AudioManager.FLAG_VIBRATE 注释 = "如果进入震动模式,则会发出一声震动.">
+}
+
+类 音频动作 <公开 注释 = "本类定义了可以多音频类型操作的动作" 折叠 @文档 = "category = \"音频管理.辅助类\"" @常量类 = 整数>
+{
+    常量 降低 <公开 值 = @android.media.AudioManager.ADJUST_LOWER 注释 = "从当前音量基础上降低一个音量.">
+    常量 增加 <公开 值 = @android.media.AudioManager.ADJUST_RAISE 注释 = "从当前音量基础上增加一个音量.">
+    常量 保持 <公开 值 = @android.media.AudioManager.ADJUST_SAME 注释 = "保持当前音量,不增加也不降低.">
+}
+
+类 音频蓝牙状态 <公开 注释 = "本类定义了蓝牙连接状态" 折叠 @文档 = "category = \"音频管理.辅助类\"" @常量类 = 整数>
+{
+    常量 已连接 <公开 值 = @android.media.AudioManager.SCO_AUDIO_STATE_CONNECTED 注释 = "已经与蓝牙连接.">
+    常量 连接中 <公开 值 = @android.media.AudioManager.SCO_AUDIO_STATE_CONNECTING 注释 = "正在与蓝牙连接.">
+    常量 已断开 <公开 值 = @android.media.AudioManager.SCO_AUDIO_STATE_DISCONNECTED 注释 = "已经断开与蓝牙连接">
+    常量 出错 <公开 值 = @android.media.AudioManager.SCO_AUDIO_STATE_ERROR 注释 = "试获取状态时发生错误">
+}
+
+类 音频焦点类型 <公开 注释 = "本类定义了失去焦点和获得焦点类型." 注释 = "  注意,本类中定义的长期焦点和短期焦点都需要由编写者(实际代码编写人)自行编写处理过程.每个编写者的想法都不一样,"
+        注释 = "比如,在\"焦点被改变\"事件中,如果\"改变焦点\"类型 = \"长期失去焦点\",那么程序应该释放掉媒体资源,这样不仅可以达到减轻设备系统负担的效果,还不会因为突然发出声音"
+        注释 = "而让设备用户感到不适(手机突然发出声音)." 折叠 @文档 = "category = \"音频管理.辅助类\"" @常量类 = 整数>
+{
+    常量 长期失去焦点 <公开 值 = @android.media.AudioManager.AUDIOFOCUS_LOSS 注释 = "指定未知持续时长的音频焦点丢失."
+            注释 = "  本常量表示将会失去很长一段事件的音频焦点(也可能是无限期)," 注释 = "在此状态下,最好释放掉程序内部的媒体播放," 注释 = "第一,可以释放资源,减轻设备负担,第二,失去很长一段时间的音频焦点之后,突然获得"
+            注释 = "焦点开始播放媒体的话,可能会使用户感到不适(手机突然发出声音吓一跳)." 注释 = "" 编辑时信息 = "0, 13CCB9, 0, 0" "">
+    常量 短期失去焦点 <公开 值 = @android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT 注释 = "用于表示将短期内失去音频焦点."
+            注释 = "  本常量表示将会失去很短时间的焦点,这种情况下可以可以在得到音频焦点时继续播放." 注释 = "" 编辑时信息 = "0, 13CCB9, 0, 0">
+    常量 短期失去焦点_降低音量 <公开 值 = @android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK 注释 = "用于表示将短期内失去音频焦点."
+            注释 = "  本常量表示将会失去很短时间的焦点,这种情况下可以可以在得到音频焦点时继续播放." 注释 = "与\"短期失去焦点\"不同的是,本状态下可以继续播放音频媒体,但是需要降低音量处理."
+            编辑时信息 = "0, 13CCB9, 0, 0">
+    常量 "// 以下为申请焦点所用值" <编辑时信息 = "0, 13CCB9, 0, 0">
+    常量 获得短期焦点 <公开 值 = @android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT 注释 = "用于表示获得短期音频焦点" 注释 = "  本常量表示将获得一个很短时间的音频焦点,"
+            注释 = "例如语音播报.其他音频输出者将会暂停输出." 注释 = "" 编辑时信息 = "0, 13CCB9, 0, 0">
+    常量 获得短期焦点_独占 <公开 值 = 0x00000004 注释 = "用于表示获得短期音频焦点" 注释 = "  本常量表示将获得一个很短时间的音频焦点,并且停止其他音频输出者的输出." 注释 = "需要API级别为19." 注释 = ""
+            编辑时信息 = "0, 13CCB9, 0, 0">
+    常量 获得短期焦点_降低音量 <公开 值 = @android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK 注释 = "用于表示获得短期音频焦点"
+            注释 = "  本常量表示将获得一个很短时间的音频焦点," 注释 = "使用本值其他的音频输出者将会降低音量而不会暂停输出." 注释 = "" 编辑时信息 = "0, 13CCB9, 0, 0">
+    常量 获得长期焦点 <公开 值 = @android.media.AudioManager.AUDIOFOCUS_GAIN 注释 = "用于表示获得一个长期音频焦点." 注释 = "  本常量表示将获得一个很长时间的音频焦点,"
+            注释 = "使用本值其他音频输出者可能会释放媒体资源,等待用户重新点击播放." 注释 = "本常量可用于\"得到焦点\"中的\"改变焦点\",也可用于\"取得焦点\"中的\"持续焦点\"" 编辑时信息 = "0, 13CCB9, 0, 0"
+            "">
+}
+
+类 音频事件类 <公开 注释 = "用户需要使用本类来接收\"音频管理器类\"中的所有事件." 折叠 @文档 = "category = \"音频管理.辅助类\""
+        @java.后缀文本 = "implements android.media.AudioManager.OnAudioFocusChangeListener">
+{
+    方法 焦点被改变 <公开 定义事件 类型 = 整数 注释 = "得到音频焦点或失去音频焦点都将触发本事件">
+    参数 改变焦点 <类型 = 音频焦点类型 注释 = "音频焦点类型.xxx">
+
+    # @ @Override public void onAudioFocusChange(int focusChange) { @<焦点被改变> (focusChange); }
+}
+
+# ===
+
+类 声音池类 <公开 注释 = "\"声音池类\"类管理和播放应用程序的音频资源." 注释 = "  本类与\"媒体播放类\"不同的是,本类适合播放,声音短,文件小的音频文件,不需要进行复杂的操作,"
+        注释 = "加载之后即可播放,适合应用于播放游戏时的音效和其他提示短音效." 注释 = "" 注释 = "本类允许加载多个音频文件,根据用户给定的优先级进行排序播放."
+        注释 = "注意:本类不适合播放太大的文件资源,只适合播放短促的提示音效." 注释 = "注意:本类中ID分为两种" 注释 = "  1.声音ID,由\"加载音频\"或\"加载音频2\"所返回的声音ID."
+        注释 = "  2.声音流ID, 由\"播放\"返回的声音流ID,本类中除去\"播放\"之外,对声音的操作都是基于\"声音流ID\"." 注释 = "例如:" 注释 = "  声音池1 = 声音池类.新建(3, 音频类型.通知类型)"
+        注释 = "  声音流ID = 声音池1.播放(声音ID)" 注释 = "  声音池1.置速度(声音流ID, 2.0)" 折叠 @文档 = "category = \"短音频播放\"" @禁止创建对象 = 真>
+{
+
+    # @begin 
+    #  public android.media.SoundPool p;
+    #  public @sn<current_class> (android.media.SoundPool p1) { 
+    #    p = p1;
+    #    p.setOnLoadCompleteListener( new android.media.SoundPool.OnLoadCompleteListener(){
+    #                 @Override  public void onLoadComplete(final android.media.SoundPool sound,final int sampleId,final int status){
+    #                    @m<RUN_UI_ACTION> (@<加载完成>(sampleId, status == 0))
+    #               }
+    #           });  }
+    # @end
+
+    方法 加载完成 <公开 定义事件 类型 = 整数 注释 = "当音频加载完成时触发本事件">
+    参数 声音ID <类型 = 整数>
+    参数 是否成功 <类型 = 逻辑型>
+
+    方法 新建 <公开 静态 类型 = 声音池类 注释 = "新建一个\"声音池类\"对象,以此方法返回对象继续操作." @嵌入式方法 = "">
+    参数 最大声音数量 <类型 = 整数 注释 = "指定\"声音池\"池内最大声音数量." 注释 = "注意: 本参数并不是越大越好,数量越大,意味着andoird系统就要为该类分配越大的内存.">
+    参数 音频类型 <类型 = 音频类型 注释 = "具体值请参考:音频类型.xxx">
+    参数 声音品质 <类型 = 整数 注释 = "没有意义的参数,官方建议使用0." @默认值 = 0>
+    {
+        @ new @dt<声音池类>(new android.media.SoundPool(@<最大声音数量>, @<音频类型>, @<声音品质>))   
+    }
+
+    方法 加载音频 <公开 静态 类型 = 整数 注释 = "加载音频文件." 注释 = "本方法只能加载本地储存空间中的音频文件进行播放,如欲加载资源中的音频进行播放,请使用\"加载音频2\""
+            返回值注释 = "加载音频后将返回当前音频ID, 如果ID为0,则加载失败(请检查文件读写权限以及文件是否存在).如果非0,则加载成功." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 媒体路径 <类型 = 文本型 注释 = "音频文件路径,请指定音频文件的路径,例如: 取外部存储空间根目录 ().取文件名 () +\"/***.mp3\"">
+    参数 优先级别 <类型 = 整数 注释 = "设置该音频在声音池中的优先级别." 注释 = "官方: 目前本参数无作用,为了兼容未来的改变,请设为1." @默认值 = 1>
+    {
+        @ @<当前对象>.p.load (@<媒体路径>, @<优先级别>)
+    }
+
+    方法 加载音频2 <公开 静态 类型 = 整数 注释 = "加载音频文件." 注释 = "本方法只能加载本应用资源中的音频文件进行播放,如欲播放本地储存空间中的音频资源,请使用\"加载音频\""
+            返回值注释 = "加载音频后将返回当前音频ID, 如果ID为0,则加载失败(请检查音频资源命名).如果非0,则加载成功." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 媒体资源 <类型 = 原始数据资源 注释 = "该音频资源ID,用法如下:" 注释 = "  定义一个类型为 \"原始数据资源\" 的变量,在初始化值中加入音频内容,然后将变量名传递至此即可.">
+    参数 优先级别 <类型 = 整数 注释 = "设置该音频在声音池中的优先级别." 注释 = "官方: 目前本参数无作用,为了兼容未来的改变,请设为1." @默认值 = 1>
+    {
+        @ @<当前对象>.p.load (@dt<应用程序>.sGetApp(), (int)@<媒体资源>, @<优先级别>)
+    }
+
+    方法 播放 <公开 静态 类型 = 整数 注释 = "播放由\"加载音频\"或\"加载音频2\"返回的音频ID." 返回值注释 = "如果播放成功,返回非0声音流ID,如果播放失败,将返回0." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 声音ID <类型 = 整数 注释 = "由\"加载音频\"或\"加载音频2\"返回的音频ID.">
+    参数 左音量 <类型 = 小数 注释 = "左侧音量,值范围在0.0-1.0之间,默认为1.0." @默认值 = 1.0>
+    参数 右音量 <类型 = 小数 注释 = "右侧音量,值范围在0.0-1.0之间,默认为1.0." @默认值 = 1.0>
+    参数 优先级别 <类型 = 整数 注释 = "音频优先级别,0为最低级别,默认优先级别为1." @默认值 = 1>
+    参数 重复次数 <类型 = 整数 注释 = "循环模式,0为不循环,-1为无限循环,其他大于0的值则表示循环次数,默认只播放一次." @默认值 = 0>
+    参数 播放速度 <类型 = 小数 注释 = "音频播放速度,1.0正常速度,1.0以下为慢速,1.0以上为快速.最低0.5,最高2.0,默认为1.0" @默认值 = 1.0>
+    {
+        @ @<当前对象>.p.play (@<声音ID>, (float)@<左音量>, (float)@<右音量>, @<优先级别>, @<重复次数>, (float)@<播放速度>)
+    }
+
+    方法 全部暂停 <公开 静态 注释 = "暂停当前\"声音池类\"对象中所有播放的声音,并且设置暂停标志,可以使用\"全部恢复\"恢复播放." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    {
+        @ @<当前对象>.p.autoPause ()
+    }
+
+    方法 全部恢复 <公开 静态 注释 = "恢复由\"全部暂停\"所暂停的声音" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    {
+        @ @<当前对象>.p.autoResume ()
+    }
+
+    方法 暂停 <公开 静态 注释 = "暂停播放当前声音,如欲继续播放,请使用\"恢复\"方法." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 声音流ID <类型 = 整数 注释 = "请确保此\"声音流ID\"是由\"播放\"返回的整数值.">
+    {
+        @ @<当前对象>.p.pause (@<声音流ID>)
+    }
+
+    方法 恢复 <公开 静态 注释 = "恢复播放当前\"暂停\"的声音." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 声音流ID <类型 = 整数 注释 = "请确保此\"声音流ID\"是由\"播放\"返回的整数值.">
+    {
+        @ @<当前对象>.p.resume (@<声音流ID>)
+    }
+
+    方法 停止 <公开 静态 注释 = "停止播放当前正在播放的声音." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 声音流ID <类型 = 整数 注释 = "请确保此\"声音流ID\"是由\"播放\"返回的整数值.">
+    {
+        @ @<当前对象>.p.stop (@<声音流ID>)
+    }
+
+    方法 释放 <公开 静态 注释 = "释放当前\"声音池类\"对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    {
+        @ @<当前对象>.p.release ()
+    }
+
+    方法 置循环模式 <公开 静态 注释 = "为指定的声音流ID设置其循环播放模式" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 声音流ID <类型 = 整数 注释 = "请确保此\"声音流ID\"是由\"播放\"返回的整数值.">
+    参数 循环模式 <类型 = 整数 注释 = "0=不循环,-1=无限循环.大于0的数字为循环次数.">
+    {
+        @ @<当前对象>.p.setLoop (@<声音流ID>, @<循环模式>)
+    }
+
+    方法 置优先级 <公开 静态 注释 = "设置声音池中指定声音流ID的优先级别" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 声音流ID <类型 = 整数 注释 = "请确保此\"声音流ID\"是由\"播放\"返回的,且不为0.">
+    参数 优先级别 <类型 = 整数 注释 = "新的优先级别.">
+    {
+        @ @<当前对象>.p.setPriority (@<声音流ID>, @<优先级别>)
+    }
+
+    方法 置速度 <公开 静态 注释 = "为指定的声音流ID设置其播放速度(音调)" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 声音流ID <类型 = 整数 注释 = "请确保此\"声音流ID\"是由\"播放\"返回的,且不为0.">
+    参数 播放速度 <类型 = 小数 注释 = "播放速度,有效值返回 (1.0 = 正常模式,  0.5最慢,  2.0最快)">
+    {
+        @ @<当前对象>.p.setRate (@<声音流ID>, (float)@<播放速度>)
+    }
+
+    方法 置音量 <公开 静态 注释 = "为指定的声音流ID设置其播放音量." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 声音流ID <类型 = 整数 注释 = "请确保此\"声音流ID\"是由\"播放\"返回的,且不为0.">
+    参数 左音量 <类型 = 小数 注释 = "左侧音量,值范围在0.0-1.0之间,默认为1.0.">
+    参数 右音量 <类型 = 小数 注释 = "右侧音量,值范围在0.0-1.0之间,默认为1.0.">
+    {
+        @ @<当前对象>.p.setVolume (@<声音流ID>, (float)@<左音量>, (float)@<右音量>)
+    }
+
+    方法 卸载声音 <公开 静态 类型 = 逻辑型 注释 = "从声音池中卸载(删除)指定ID声音." 返回值注释 = "返回是否卸载成功" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 声音池类>
+    参数 声音ID <类型 = 整数 注释 = "请确保此\"声音ID\"是由\"加载音频\"或\"加载音频2\"返回的,且不为0.">
+    {
+        @ @<当前对象>.p.unload (@<声音ID>)
+    }
+}
+
+# ===
+
+类 摄像头闪光灯模式 <公开 折叠 @常量类 = 文本型>
+{
+    常量 关闭 <公开 值 = @android.hardware.Camera.Parameters.FLASH_MODE_OFF 注释 = "关闭闪光灯">
+    常量 自动 <公开 值 = @android.hardware.Camera.Parameters.FLASH_MODE_AUTO 注释 = "闪光灯自动打开,一般在拍照,聚焦时,将会自动打开闪光灯.">
+    常量 驱动开启 <公开 值 = @android.hardware.Camera.Parameters.FLASH_MODE_ON 注释 = "闪光灯自动打开,一般在拍照,聚焦时,将会自动打开闪光灯."
+            注释 = "请注意: 由于国内安卓碎片化太过严重,可能本值不会起作用,建议使用\"自动\".">
+    常量 开启 <公开 值 = @android.hardware.Camera.Parameters.FLASH_MODE_TORCH 注释 = "聚焦时自动打开闪光灯,聚焦完毕后,关闭闪光灯.">
+}
+
+类 摄像头类 <公开 注释 = "本类提供了对摄像头的访问" 注释 = "  如果您需要使用本类进行视频录制,那么请配合\"媒体录制类\"进行,需自行设置显示方向."
+        注释 = "  如果您需要访问指定的摄像头(如\"前置摄像头\"),那您需要使用\"打开\"方法,并且指定像头索引(如\"前置像头\"),"
+        注释 = "也可以使用0(后置摄像头)或1(前置摄像头)来指定,您设置的摄像头索引值不可大于属性\"摄像头数量\"返回值." 注释 = "  本类默认是访问 \"后置摄像头\"." 折叠 折叠2
+        @文档 = "category = \"摄像头\"" @java.导入 = "android.hardware.Camera">
+{
+    常量 后置摄像头 <公开 类型 = 整数 值 = @Camera.CameraInfo.CAMERA_FACING_BACK 注释 = "设备背面的摄像头(主摄像头)">
+    常量 前置摄像头 <公开 类型 = 整数 值 = @Camera.CameraInfo.CAMERA_FACING_FRONT 注释 = "设备正面的摄像头(前摄像头)">
+
+    # @ private Camera mCamera;
+    # @ public  Camera getCameraObj () { return mCamera; }
+    # 属性读写----
+
+    方法 摄像头数量 <公开 属性读 类型 = 整数 注释 = "取得当前设备上摄像头数量(前置摄像头+后置摄像头)" 折叠 @禁止流程检查 = 真>
+    {
+        @ return (mCamera == null ? 0 : mCamera.getNumberOfCameras ());
+    }
+
+    方法 显示角度 <公开 属性写 注释 = "设置预览图像时显示角度." 注释 = "注意: 此预览图像并非是最终生成的视频文件的方向,而是录制过程中预览图像方向.">
+    参数 角度 <类型 = 整数 注释 = "录制预览时显示角度,例如 0,90,180,270.">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.setDisplayOrientation (@<角度>) )
+    }
+
+    方法 快门声 <公开 属性写 注释 = "指定是否开启拍照/录像时的快门声音(部分设备强制开启).">
+    参数 是否启用 <类型 = 逻辑型 注释 = "是否启用快门声音.真为开启,假为关闭.">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.enableShutterSound (@<是否启用>))
+    }
+
+    方法 闪光灯模式 <公开 属性写 注释 = "设置闪光灯模式,例如, 打开,关闭,拍照时自动打开." 注释 = "请注意: 本属性必须在\"打开\"方法执行成功之后才有效.">
+    参数 所欲设置模式 <类型 = 摄像头闪光灯模式>
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(
+        @         if (mCamera.getParameters().getFlashMode ().equals (@<所欲设置模式>) ) return;
+        @         android.hardware.Camera.Parameters param = mCamera.getParameters();
+        @         param.setFlashMode (@<所欲设置模式>);
+        @         mCamera.setParameters (param);
+        @     )
+    }
+
+    方法 闪光灯模式 <公开 属性读 类型 = 摄像头闪光灯模式 注释 = "获取闪光灯模式." 注释 = "请注意: 本属性必须在\"打开\"方法执行成功之后才有效." @禁止流程检查 = 真>
+    {
+        @ if (mCamera != null)
+        @     return mCamera.getParameters ().getFlashMode ();
+        @ return @<摄像头闪光灯模式.开启>;
+    }
+
+    # 通常方法----
+
+    方法 自动对焦 <公开 注释 = "设置相机为自动对焦模式">
+    {
+        @ if (mCamera != null)
+        @   @m<RUN_E>(
+        @    Camera.Parameters param = mCamera.getParameters();
+        @    param.setFocusMode(Camera.Parameters.FOCUS_MODE_CONTINUOUS_PICTURE);
+        @     mCamera.setParameters(param)
+        @   )
+    }
+
+    方法 置照片格式 <公开 注释 = "设置照片格式">
+    参数 格式 <类型 = 图像格式>
+    {
+        @ if (mCamera != null)
+        @   @m<RUN_E>(
+        @    Camera.Parameters param = mCamera.getParameters();
+        @    param.setPictureFormat((int)@<格式>);
+        @    mCamera.setParameters(param)
+        @  )
+    }
+
+    方法 取最大缩放值 <公开 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ if (mCamera != null) { return  mCamera.getParameters().getMaxZoom();}    
+        @ return 0;
+    }
+
+    方法 线性缩放 <公开>
+    参数 缩放值 <类型 = 整数 注释 = "从0开始到\"取最大缩放值\".">
+    {
+        @ if (mCamera != null)
+        @   @m<RUN_E>(
+        @    Camera.Parameters param = mCamera.getParameters();
+        @    param.setZoom(@<缩放值>);
+        @     mCamera.setParameters(param)
+        @   )
+    }
+
+    方法 比例缩放 <公开>
+    参数 比例值 <类型 = 小数 注释 = "从1.0开始" @默认值 = 1>
+    {
+        线性缩放 (比例计算 (比例值))
+    }
+
+    方法 比例计算 <类型 = 整数 @禁止流程检查 = 真>
+    参数 值 <类型 = 小数>
+    {
+        @ if (mCamera != null) {
+        @     java.util.List<Integer> allZoomRatios = mCamera.getParameters().getZoomRatios();
+        @     float maxZoom = Math.round(allZoomRatios.get(allZoomRatios.size() - 1) / 100f);
+        @     if (@<值> >= maxZoom) {
+        @        return allZoomRatios.size() - 1;
+        @     }
+        @     for (int i = 1; i < allZoomRatios.size(); i++) {
+        @        if (allZoomRatios.get(i) >= (@<值>  * 100) && allZoomRatios.get(i - 1) <= (@<值>  * 100)) {
+        @            return i;
+        @         }
+        @      }
+        @     return 0;
+        @ }
+        @ return 0;
+    }
+
+    方法 是否支持缩放 <公开 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ if (mCamera != null) { return  mCamera.getParameters().isZoomSupported();}    
+        @ return false;
+    }
+
+    方法 取支持尺寸 <公开 类型 = "尺寸类[]" 注释 = "取得当前设备支持的所有摄像预览尺寸." 折叠 @禁止流程检查 = 真>
+    {
+        @ if (mCamera != null) {
+        @     android.hardware.Camera.Parameters params = mCamera.getParameters();
+        @     java.util.List<android.hardware.Camera.Size> sizeList = params.getSupportedPreviewSizes ();
+        @     @dt<尺寸类>[] sizes = new @dt<尺寸类>[sizeList.size ()];
+        @     for (int i=0; i < sizeList.size (); i++) {
+        @         sizes[i] = new @dt<尺寸类> ();
+        @         sizes[i].@n<尺寸类.宽度> = sizeList.get(i).width;
+        @         sizes[i].@n<尺寸类.高度> = sizeList.get(i).height;
+        @     }
+        @     return sizes;
+        @ }
+        @ return null;
+    }
+
+    方法 置预览尺寸 <公开 注释 = "  设置摄像头生成预览画面时的尺寸." 注释 = "  请注意: 所设置的宽度与高度,并非可随意设置,必须符合尺寸规则,可使用方法,取支持尺寸()," 注释 = "取得所支持的预览尺寸进行选择设置." 折叠
+            折叠2>
+    参数 宽度 <类型 = 整数 注释 = "所欲设置宽度.">
+    参数 高度 <类型 = 整数 注释 = "所欲设置高度.">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(
+        @         android.hardware.Camera.Parameters param = mCamera.getParameters();
+        @         param.setPreviewSize (@<宽度>, @<高度>);
+        @         mCamera.setParameters(param);
+        @ )
+    }
+
+    方法 取预览尺寸 <公开 类型 = 尺寸类 注释 = "获取摄像头生成预览画面时的尺寸." 折叠 @禁止流程检查 = 真>
+    {
+        变量 返回尺寸 <类型 = 尺寸类>
+        @ if (mCamera != null) {
+        @     android.hardware.Camera.Size mSize = mCamera.getParameters().getPreviewSize();
+        @     @<返回尺寸.宽度> = mSize.width;
+        @     @<返回尺寸.高度> = mSize.height;
+        @ }
+        @ return @<返回尺寸>;
+    }
+
+    # 通常方法 ----
+
+    方法 打开 <公开 类型 = 逻辑型 注释 = "打开指定摄像头,返回是否打开成功." 注释 = "  使用本方法打开指定摄像头(前摄/后摄),其摄像头索引不得大于\"摄像头数量\"属性返回值"
+            注释 = "您也可以用使用本类中的常量\"后置像头/前置像头\"来指定像头索引." 折叠 @禁止流程检查 = 真 @安卓.权限需求 = 安卓权限.访问摄像头>
+    参数 摄像头索引 <类型 = 整数 注释 = "默认打开后置摄像头,此值不应大于\"摄像头数量\"属性返回值." @默认值 = 0>
+    {
+        释放 ()
+        @ @m<RUN_E>(mCamera = Camera.open (@<摄像头索引>))
+        挂接回调事件 ()
+        @ return (mCamera != null);
+    }
+
+    方法 置展示组件 <公开 注释 = "指定在拍摄时显示图像的高级画板." 折叠 编辑时信息 = "71FF8, 0, 0, 0"
+            @安卓.附加清单 = "<\\@manifest>\n <uses-permission android:name=\"android.permission.CAMERA\" />\n <uses-feature android:name=\"camera\" />\n <uses-feature android:name=\"camera.autofocus\" />\n</@manifest>">
+    参数 展示组件 <类型 = 高级画板 注释 = "指定显示图像的高级画板." 编辑时信息 = "71FF8, 0, 0, 0">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.setPreviewDisplay (@<展示组件>.getHolder()))
+    }
+
+    方法 解锁 <公开 注释 = "解锁相机,让其他进程线程可以访问." 折叠>
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.unlock ())
+    }
+
+    方法 释放 <公开 注释 = "关闭摄像头并且释放所占资源." 折叠>
+    {
+        @ if (mCamera != null) {
+        @     @m<RUN_E>(mCamera.release ())
+        @     mCamera = null;
+        @ }
+    }
+
+    方法 取消聚焦 <公开 注释 = "本方法执行后将取消所有正在聚焦的动作." 折叠>
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.cancelAutoFocus ())
+    }
+
+    方法 "//取相机参数" <公开 类型 = 摄像头参数类 注释 = "取得相机参数对象,以此方法返回对象可以进一步操作像头参数." 返回值注释 = "返回\"摄像头参数类\"对象." 折叠 @禁止流程检查 = 真>
+    {
+        @ if (mCamera != null)
+        @     return mCamera.getParameters ();
+    }
+
+    方法 "//置相机参数" <公开 注释 = "本方法用于相机高级设置." 注释 = "//需要后续封装\"Camera.Parameters\"." 折叠>
+    参数 相机参数 <类型 = 摄像头参数类>
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>( mCamera.setParameters (@<相机参数>) )
+    }
+
+    方法 锁定 <公开 注释 = "锁定后将不允许其他进程访问摄像头." 注释 = "如欲在其他线程中访问摄像头,请执行\"解锁\"解除摄像头锁定.">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>( mCamera.lock () )
+    }
+
+    方法 重新连接 <公开 注释 = "在另外一个应用使用完相机之后,需要使用\"重新连接\"连接到相机服务.">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.reconnect ())
+    }
+
+    方法 开始检测脸部 <公开 注释 = "检测摄像头区域内的人脸." 注释 = " 请注意,当检测到人脸后将会不断的触发\"检测到人脸\"事件" 注释 = " 请注意,当您执行\"开始聚焦\"方法之后,将会暂停人脸检测,聚焦完毕之后将自动恢复.">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.startFaceDetection () )
+    }
+
+    方法 停止检测脸部 <公开 注释 = "停止检测人脸." 注释 = "  执行此方法后将不再检测摄像头区域内的人脸.">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.stopFaceDetection () )
+    }
+
+    方法 开始预览 <公开 注释 = "将图像显示到\"置展示组件\"的组件上.">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.startPreview ())
+    }
+
+    方法 置缩放比例 <公开 注释 = "为当前摄像头设置新的缩放比例." 注释 = "请注意,执行完本方法后将会触发\"被缩放\"事件" 注释 = "如果欲要停止缩放,请使用方法\"停止缩放\"">
+    参数 缩放值 <类型 = 整数>
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.startSmoothZoom (@<缩放值>) )
+    }
+
+    方法 停止缩放 <公开 注释 = "停止由方法\"置缩放比例\"设置的缩放过程." 注释 = "请注意,本方法只是在事件\"被缩放\"的\"缩放值\"还未达到\"置缩放比例\"所设置的缩放值之前有效."
+            注释 = "例如,执行\"置缩放比例\"方法,并且缩放值为3,此时,将会触发\"被缩放\"事件4次.只有在事件\"被缩放\"中的\"缩放数值\"还未达到4的时候,此方法属于有效.">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E>(mCamera.stopSmoothZoom () )
+    }
+
+    方法 停止预览 <公开 注释 = "停止在展示组件上显示图像">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E> ( mCamera.stopPreview(); mCamera.setPreviewCallback(null))
+    }
+
+    方法 开始聚焦 <公开 注释 = "执行本方法对\"摄像头\"正在面向的范围进行聚焦">
+    {
+        @ if (mCamera != null)
+        @     @m<RUN_E> (  mCamera.autoFocus (new Camera.AutoFocusCallback() {
+        @         @Override  public void onAutoFocus(boolean success, Camera camera) { @<聚焦完毕>(success); }
+        @     }))
+    }
+
+    方法 异步拍照 <公开 注释 = "异步拍摄照片" 注释 = "  使用此方法进行异步拍摄(UI线程不会阻塞)" 注释 = "  请注意,执行本方法后将会以事件通知的类型将数据提供给用户,执行本方法后首先将触发\"触发快门\"事件,"
+            注释 = "之后会触发\"得到图像数据\"事件.此事件将提供给用户未经压缩的原始数据." 注释 = "之后再次触发\"得到图像数据\"用作提供用于预览的数据."
+            注释 = "以及最后一次触发\"得到图像数据\"提供给用户经过压缩的JPEG图片数据." 折叠 折叠2>
+    {
+        @ if (mCamera == null)  return;
+        @ @m<RUN_E> (  mCamera.takePicture( new Camera.ShutterCallback() {
+        @           @Override public void onShutter() { @<触发快门>(); }
+        @               }, new Camera.PictureCallback() {
+        @           @Override  public void onPictureTaken(byte[] data, Camera camera) { @<得到图像数据>(0, data); }
+        @               }, new Camera.PictureCallback() {
+        @           @Override public void onPictureTaken(byte[] data, Camera camera)  { @<得到图像数据>(1, data); }
+        @               }, new Camera.PictureCallback() {
+        @           @Override  public void onPictureTaken(byte[] data, Camera camera) { @<得到图像数据>(2, data); } }))
+    }
+
+    方法 拍照 <公开 注释 = "拍照" 注释 = "  请注意,执行本方法后将会以事件通知的类型将数据提供给客户,执行本方法后首先将触发\"触发快门\"事件,"
+            注释 = "之后会触发\"得到图像数据\"事件.此事件将提供给用户未经压缩的原始数据." 注释 = "之后再次触发\"得到图像数据\"用作提供用于预览的数据."
+            注释 = "以及最后一次触发\"得到图像数据\"提供给用户经过压缩的JPEG图片数据." 注释 = "  注意,以上所提供的图像数据都是字节数组类型." 折叠 折叠2>
+    {
+        @ if (mCamera == null)  return;
+        @ @m<RUN_E> (  mCamera.takePicture( new Camera.ShutterCallback() {
+        @           @Override public void onShutter() { @<触发快门>(); }
+        @               }, new Camera.PictureCallback() {
+        @           @Override  public void onPictureTaken(byte[] data, Camera camera) { @<得到图像数据>(0, data); }
+        @               }, new Camera.PictureCallback() {
+        @           @Override  public void onPictureTaken(byte[] data, Camera camera) { @<得到图像数据>(2, data); } }))
+    }
+
+    方法 转换面部坐标 <公开 静态 类型 = 小数矩形类 注释 = "本方法将面部坐标,转换至组件坐标." 折叠>
+    参数 是否为前摄 <类型 = 逻辑型 注释 = "如果为前摄,则本参数需要为真,如果为后摄,则本参数需要为假.">
+    参数 当前显示方向 <类型 = 整数 注释 = "摄像头当前角度.">
+    参数 当前面部矩形 <类型 = 矩形类>
+    参数 组件宽度 <类型 = 整数 注释 = "摄像头所绑定的展示组件宽度.">
+    参数 组件高度 <类型 = 整数 注释 = "摄像头所绑定的展示组件高度.">
+    {
+        变量 人脸小数矩形 <参考 类型 = 小数矩形类>
+        变量 临时矩阵对象 <类型 = 矩阵类>
+        如果 (是否为前摄)
+        {
+            临时矩阵对象.建立缩放矩阵 (-1, 1)
+        }
+        否则
+        {
+            临时矩阵对象.建立缩放矩阵 (1, 1)
+        }
+        @ @<临时矩阵对象>.postRotate (@<当前显示方向>);
+        @ @<临时矩阵对象>.postScale (@<组件宽度> / 2000f, @<组件高度> / 2000f);
+        @ @<临时矩阵对象>.postTranslate (@<组件宽度> / 2f, @<组件高度> / 2f);
+        人脸小数矩形 = 新建对象2 (小数矩形类, 当前面部矩形.左, 当前面部矩形.上, 当前面部矩形.右, 当前面部矩形.下)
+        临时矩阵对象.转换矩形 (人脸小数矩形)
+        返回 (人脸小数矩形)
+    }
+
+    # 事件定义-----
+
+    方法 得到图像数据 <公开 定义事件 类型 = 整数 注释 = "在执行\"拍照/异步拍照\"之后会触发本事件,并且提供了图片数据.">
+    参数 触发标志 <类型 = 整数 注释 = "因为在拍照回调都将触发本事件,所以分为以下三种标志" 注释 = "   0 = 原始数据 未压缩." 注释 = "   1 = 预览数据,应该置于预览框的数据."
+            注释 = "   2 = JEPG数据,最终保存数据">
+    参数 图片数据 <类型 = "字节[]">
+
+    方法 触发快门 <公开 定义事件 类型 = 整数 注释 = "在执行\"拍照/异步拍照\"之后会触发本事件.">
+
+    方法 聚焦完毕 <公开 定义事件 类型 = 整数 注释 = "执行\"聚焦\"方法后将触发本事件,并且提供参数以供用户判断是否聚焦成功.">
+    参数 聚焦成功 <类型 = 逻辑型 注释 = "是否聚焦成功">
+
+    # 类内自动挂接事件,不对用户公开----
+
+    方法 挂接回调事件 <注释 = "初始化之后调用本方法,自动挂接事件以供用户接收通知.">
+    {
+        移动聚焦_事件 ()
+        错误回调_事件 ()
+        人脸检测_事件 ()
+        // 预览回调_事件 ()
+        预览缓存回调_事件 ()
+        缩放_事件 ()
+    }
+
+    方法 移动聚焦_事件 <注释 = "执行本方法对\"摄像头\"正在面向的范围进行聚焦(此方法无法对点进行聚焦)">
+    {
+        @ if (mCamera == null)  return;
+        @ @m<RUN_E> ( mCamera.setAutoFocusMoveCallback (new Camera.AutoFocusMoveCallback() {
+        @     @Override  public void onAutoFocusMoving(boolean start, Camera camera) { @<开始移动聚焦>(start); }
+        @ }))
+    }
+
+    方法 错误回调_事件
+    {
+        @ if (mCamera == null)  return;
+        @ @m<RUN_E> (  mCamera.setErrorCallback ( new Camera.ErrorCallback() { 
+        @      @Override  public void onError (int error,Camera camera) { @<发生错误> (error); }}))
+    }
+
+    方法 人脸检测_事件
+    {
+        @ if (mCamera == null)  return;
+        @ @m<RUN_E> ( mCamera.setFaceDetectionListener (new Camera.FaceDetectionListener() { 
+        @     @Override  public void onFaceDetection (Camera.Face[] faces,Camera camera) { @<检测到人脸> (faces); }}))
+    }
+
+    方法 "// 预览回调_事件" <注释 = "监听预览图生成事件.">
+    {
+        @ if (mCamera == null)  return;
+        @ @m<RUN_E> (  mCamera.setPreviewCallback (new Camera.PreviewCallback() { 
+        @      @Override  public void onPreviewFrame (byte[] data,Camera camera) { @<预览数据> (data); }}))
+    }
+
+    方法 预览缓存回调_事件 <注释 = "生成预览缓存事件" 注释 = "此方法在\"打开\"时自动挂接">
+    {
+        @ if (mCamera == null)  return;
+        @ @m<RUN_E> (  mCamera.setPreviewCallback (new Camera.PreviewCallback() { 
+        @      @Override  public void onPreviewFrame (byte[] data,Camera camera) { @<预览缓存数据> (data); }}))
+    }
+
+    方法 缩放_事件 <注释 = "监听缩放事件" 注释 = "此方法在\"打开\"时自动挂接">
+    {
+        @ if (mCamera == null)  return;
+        @ @m<RUN_E> (  mCamera.setZoomChangeListener (new Camera.OnZoomChangeListener() { 
+        @      @Override  public void onZoomChange (int zoomValue, boolean stopped, Camera camera) { @<被缩放> (zoomValue, stopped); }}))
+    }
+
+    方法 预览数据到位图 <公开 静态 类型 = "字节 []" 注释 = "将相机原始数据的预览数据转换为位图数据." 返回值注释 = "失败返回空字节数组" 编辑时信息 = "15FFEA, 0, 0, 0"
+            @java.导入 = "android.graphics.YuvImage\nandroid.graphics.ImageFormat\nandroid.graphics.Rect\njava.io.ByteArrayOutputStream\n"
+            @禁止流程检查 = 真>
+    参数 预览数据 <类型 = "字节 []" 注释 = "提供\"预览缓存数据\"事件中的\"预览数据\"参数." 编辑时信息 = "15FFEA, 0, 0, 0">
+    参数 位图宽度 <类型 = 整数 注释 = "可通过\"取预览尺寸\"获取尺寸信息." 编辑时信息 = "15FFEA, 0, 0, 0">
+    参数 位图高度 <类型 = 整数 注释 = "可通过\"取预览尺寸\"获取尺寸信息." 编辑时信息 = "15FFEA, 0, 0, 0">
+    参数 图像质量 <类型 = 整数 注释 = "范围0-100,数字越大质量越高,默认为100." @默认值 = 100>
+    {
+        @ try {     
+        @     YuvImage yuvImage = new YuvImage(@<预览数据>, ImageFormat.NV21, @<位图宽度>, @<位图高度>, null);
+        @     ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        @     yuvImage.compressToJpeg(new Rect(0, 0, yuvImage.getWidth(), yuvImage.getHeight()), @<图像质量>, baos);
+        @     byte[] b = baos.toByteArray();
+        @     baos.close();
+        @     return b;
+        @ } catch (Exception e) {  return new byte [0]; }
+    }
+
+    方法 被缩放 <公开 定义事件 类型 = 整数 注释 = "相机缩放时将触发本事件.">
+    参数 缩放数值 <类型 = 整数 注释 = "当前缩放值.">
+    参数 是否停止 <类型 = 逻辑型 注释 = "是否停止缩放. 如果该值为真,则这是应用程序的最后一次缩放.">
+
+    方法 预览缓存数据 <公开 定义事件 类型 = 整数 注释 = "得到预览缓存数据,这是相机的原始数据格式." 注释 = "如果想要转换为位图数据,请使用\"预览数据到位图\"方法实现.">
+    参数 预览数据 <类型 = "字节 []" 注释 = "预览缓存数据">
+
+    方法 预览数据 <公开 定义事件 类型 = 整数 注释 = "请使用\"预览缓存数据\"事件." @废弃 = 错误>
+    参数 预览数据 <类型 = "字节 []" 注释 = "预览数据">
+
+    方法 检测到人脸 <公开 定义事件 类型 = 整数 注释 = "当检测到人脸时将触发本事件">
+    参数 脸部数据 <类型 = "摄像头脸部类 []" 注释 = "提供脸部数据,其中包含了脸部可信度(是否为人脸),以及坐标等数据.">
+
+    方法 发生错误 <公开 定义事件 类型 = 整数 注释 = "当摄像头在使用过程中出现错误将触发本事件">
+    参数 错误代码 <类型 = 整数 注释 = "1   = 未知的错误" 注释 = "100 = 服务器错误">
+
+    方法 开始移动聚焦 <公开 定义事件 类型 = 整数 注释 = "当摄像头焦点移动时触发本事件.">
+    参数 是否移动 <类型 = 逻辑型 注释 = "如果焦点开始移动,则为真. 如果焦点停止移动,则为假">
+}
+
+类 摄像头脸部类 <公开 注释 = "本类实现了对摄像头类检测人脸的支持." 折叠 @文档 = "category = \"摄像头.辅助类\"" @别名 = "android.hardware.Camera.Face">
+{
+    方法 脸部ID <公开 静态 属性读 类型 = 整数 注释 = "取得脸部唯一ID" @禁止流程检查 = 真>
+    参数 摄像头脸部 <类型 = 摄像头脸部类>
+    {
+        @ return @<摄像头脸部>.id;
+    }
+
+    方法 左眼中心 <公开 静态 属性读 类型 = 坐标类 注释 = "取得以左眼为中心的坐标" @禁止流程检查 = 真>
+    参数 摄像头脸部 <类型 = 摄像头脸部类>
+    {
+        @ return @<摄像头脸部>.leftEye;
+    }
+
+    方法 嘴部中心 <公开 静态 属性读 类型 = 坐标类 注释 = "取得以嘴部为中心的坐标" @禁止流程检查 = 真>
+    参数 摄像头脸部 <类型 = 摄像头脸部类>
+    {
+        @ return @<摄像头脸部>.mouth;
+    }
+
+    方法 面部坐标 <公开 静态 属性读 类型 = 矩形类 注释 = "取得整个面部矩形区域" @禁止流程检查 = 真>
+    参数 摄像头脸部 <类型 = 摄像头脸部类>
+    {
+        @ return @<摄像头脸部>.rect;
+    }
+
+    方法 右眼中心 <公开 静态 属性读 类型 = 坐标类 注释 = "取得以右眼为中心的坐标" @禁止流程检查 = 真>
+    参数 摄像头脸部 <类型 = 摄像头脸部类 注释 = "">
+    {
+        @ return @<摄像头脸部>.rightEye;
+    }
+
+    方法 是否人脸 <公开 静态 属性读 类型 = 整数 注释 = "以0-100的范围表示当前疑似人脸程度.数值越高,越可以肯定为人脸." @禁止流程检查 = 真>
+    参数 摄像头脸部 <类型 = 摄像头脸部类>
+    {
+        @ return @<摄像头脸部>.score;
+    }
+}
+
+# ===
+
+类 媒体录制类 <公开 注释 = "本类提供了对媒体(视频/音频)录制的支持." 注释 = "使用本类时您应注意所有方法的应用顺序,请按照注释中的顺序编写代码." 注释 = "本类大概执行顺序如下:"
+        注释 = "   媒体录制1.置相机配置(xxx)" 注释 = "   媒体录制1.置视频源 (媒体录制视频来源.相机)" 注释 = "   ....." 注释 = "   媒体录制1.准备()" 注释 = "   媒体录制1.开始()"
+        注释 = "停止录制并且释放资源" 注释 = "   媒体录制1.停止()" 注释 = "   媒体录制1.重置()" 注释 = "   媒体录制1.释放()" 注释 = "详细顺序请查看方法中的注释." 折叠2
+        @文档 = "category = \"媒体录制\"" @外部基础类 = "android.media.MediaRecorder">
+{
+    方法 音频源最大值 <公开 静态 属性读 类型 = 整数 注释 = "取得音频源最大值." 折叠 @禁止流程检查 = 真>
+    参数 媒体录制 <类型 = 媒体录制类>
+    {
+        @ return @<媒体录制>.getAudioSourceMax (); 
+    }
+
+    方法 最大振幅 <公开 静态 属性读 类型 = 整数 注释 = "取得声音最大振幅" 注释 = "返回自上次调用本方法到本次调用本方法之间声音最大振幅." 折叠 @禁止流程检查 = 真>
+    参数 媒体录制 <类型 = 媒体录制类>
+    {
+        @ return @<媒体录制>.getMaxAmplitude (); 
+    }
+
+    # 通用方法-----
+
+    方法 置视频编码比特率 <公开 静态 注释 = "为当前\"媒体录制类\"设置每秒编码频率." 注释 = "本方法需在\"准备\"之前调用." 折叠>
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 编码比特率 <类型 = 整数 注释 = "视频编码比特率,以秒为单位.">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setVideoEncodingBitRate (@<编码比特率>) )
+    }
+
+    方法 置视频采样率 <公开 静态 注释 = "为当前\"媒体录制类\"设置每秒录制帧数." 注释 = "本方法需在\"置视频源\"\"置输出格式\"之后,\"准备\"之前调用." 折叠>
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 采样帧数 <类型 = 整数 注释 = "每秒要捕捉的视频帧数">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setVideoFrameRate (@<采样帧数>) )
+    }
+
+    方法 置视频源 <公开 静态 注释 = "为当前\"媒体录制类\"设置媒体录制视频来源,如 \"媒体录制视频来源.相机\"." 注释 = "本方法应该最先执行,在本类所有方法的最前面." 折叠>
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 视频来源 <类型 = 媒体录制视频来源 注释 = "指定视频来源,具体值可参考: 媒体录制视频来源.xxx">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setVideoSource (@<视频来源>) )
+    }
+
+    方法 置音频通道数 <公开 静态 注释 = "为当前\"媒体录制类\"指定音频通道数量" 注释 = "本方法需在\"准备\"之前调用." 折叠>
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 音频通道数量 <类型 = 整数 注释 = "1为单声道, 2为立体声道.">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setAudioChannels (@<音频通道数量>) )
+    }
+
+    方法 置音频编码比特率 <公开 静态 注释 = "为当前\"媒体录制类\"设置音频编码比特率." 注释 = "比特率: 指一秒内传输的bit数量." 注释 = "本方法需在\"准备\"之前调用." 折叠>
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 比特率 <类型 = 整数 注释 = "以秒为单位">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setAudioEncodingBitRate (@<比特率>) )
+    }
+
+    方法 置音频采样率 <公开 静态 注释 = "置每秒录制音频帧数." 注释 = "采样率实际上取决于录音的格式以及平台的功能."
+            注释 = "例如,AAC音频编码标准支持的采样率范围为8至96 kHz,AMRNB支持的采样率为8 kHz,AMRWB支持的采样率为16 kHz." 注释 = "有关支持的音频采样率,请参阅相关的音频编码标准."
+            注释 = "本方法需在\"准备\"之前调用.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 音频采样率 <类型 = 整数 注释 = "以秒为单位">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setAudioSamplingRate (@<音频采样率>) )
+    }
+
+    方法 置音频源 <公开 静态 注释 = "为当前\"媒体录制类\"指定音频来源." 注释 = "本方法需在\"准备\"之前调用此属性." 编辑时信息 = "B4439, 0, 0, 0" @安卓.权限需求 = 安卓权限.录音
+            @安卓.权限需求 = 安卓权限.捕获音频输出>
+    参数 媒体录制 <类型 = 媒体录制类 编辑时信息 = "B4439, 0, 0, 0">
+    参数 音频来源 <类型 = 媒体录制音频源 注释 = "参考值:媒体录制音频源.xxx" 编辑时信息 = "B4439, 0, 0, 0">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setAudioSource (@<音频来源>) )
+    }
+
+    方法 置最大时长 <公开 静态 注释 = "为当前\"媒体录制类\"设置最大可持续录制时长." 注释 = "本方法需在\"置输出格式\"之后,\"准备\"之前调用.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 持续时长 <类型 = 整数 注释 = "以毫秒为单位的最大持续时间（如果为零或负值,则禁用持续时间限制).">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setMaxDuration (@<持续时长>) )
+    }
+
+    方法 置录制方向 <公开 静态 注释 = "设置当前\"媒体录制类\"录制视频时视频方向." 注释 = "注意: 本方法不是设置录制时预览的视频方向.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 度数 <类型 = 整数 注释 = "要以度数顺时针旋转的角度. 支持的角度是0,90,180和270度.">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setOrientationHint (@<度数>) )
+    }
+
+    方法 置音频编码 <公开 静态 注释 = "为当前\"媒体录制类\"设置音频编码方式." 注释 = "本方法需在\"准备\"之前调用.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 音频编码 <类型 = 媒体录制音频编码 注释 = "指定录制音频的编码,具体值请参考: 媒体录制音频编码.xxx">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setAudioEncoder (@<音频编码>) )
+    }
+
+    方法 置输出文件名 <公开 静态 注释 = "为当前\"媒体录制类\"录制的媒体(视频/音频)设置输出文件名路径."
+            注释 = "如: 媒体录制1.置输出文件名(安卓外储文件类.取外部存储空间根目录 ().取绝对路径 ()+\"/test.mp4\")" 注释 = "" 注释 = "本方法需在\"置输出格式\"之后,\"准备\"之前调用.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 输出文件名 <类型 = 文本型 注释 = "要使用的路径 + 欲输出到文件名.">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setOutputFile (@<输出文件名>) )
+    }
+
+    方法 置输出文件最大尺寸 <公开 静态 注释 = "为当前\"媒体录制类\"设置最大可输出文件尺寸." 注释 = "本方法需在\"置输出格式\"之后,\"准备\"之前调用.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 最大尺寸 <类型 = 整数 注释 = "最大文件大小（以字节为单位）（如果为零或负值,则禁用限制）">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setMaxFileSize (@<最大尺寸>) )
+    }
+
+    方法 置输出格式 <公开 静态 注释 = "为当前\"媒体录制类\"指定输出文件的格式." 注释 = "本方法需在\"置音频源\"或\"置视频源\"之后,\"准备\"之前调用.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 输出格式 <类型 = 媒体录制输出格式 注释 = "要使用的输出格式,参考值: 媒体录制输出格式.xxx">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setOutputFormat (@<输出格式>) )
+    }
+
+    方法 置视频编码 <公开 静态 注释 = "为当前\"媒体录制类\"指定一个编码器对录制的视频编码." 注释 = "本方法需在\"置输出格式\"之后,\"准备\"之前调用.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 编码器 <类型 = 媒体录制视频编码 注释 = "指定编码类型,具体值可参考 : 媒体录制视频编码.xxx">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setVideoEncoder (@<编码器>) )
+    }
+
+    方法 置相机配置 <公开 静态 注释 = "为当前\"媒体录制类\"对象指定录制视频时相机配置." 注释 = "本方法一定要放在录制代码的最前面.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 相机配置 <类型 = 摄像头类 注释 = "指定\"摄像头类\"对象,请自行配置该类.例如 摄像头1.置显示角度 (90),将会调整预览时的显示角度.">
+    {
+        @  @m<RUN_E> ( @<媒体录制>.setCamera (@<相机配置>.getCameraObj())) //@ @m<RUN_E> ( @<媒体录制>.setCamera (@<相机配置>) )
+    }
+
+    方法 准备 <公开 静态 注释 = "准备方法,为当前对象设置完毕所有参数之后,执行本方法应用所有参数.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    {
+        @ @m<RUN_E> ( @<媒体录制>.prepare () ) 
+    }
+
+    方法 释放 <公开 静态 注释 = "释放与\"媒体录制类\"相关的所有资源.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    {
+        @ @m<RUN_E> (@<媒体录制>.release () )
+    }
+
+    方法 重置 <公开 静态 注释 = "重置当前\"媒体录制类\"所有设置的参数.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    {
+        @ @m<RUN_E> ( @<媒体录制>.reset () ) 
+    }
+
+    方法 置保存地理位置 <公开 静态 注释 = "在输出文件中保存地理位置(经纬度)." 注释 = "本方法需在\"准备\"之前调用,">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 纬度 <类型 = 小数 注释 = "纬度, 它的值必须在[-90,90]的范围内.">
+    参数 经度 <类型 = 小数 注释 = "经度, 它的值必须在[-180,180]的范围内.">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setLocation ((float)@<纬度>, (float)@<经度>) )
+    }
+
+    方法 置展示组件 <公开 静态 注释 = "为当前\"媒体录制类\"指定一个显示视频图像的组件." 编辑时信息 = "1BDFE4, 0, 0, 0" @安卓.权限需求 = 安卓权限.访问摄像头 @安卓.附加清单 = 常用附加清单.摄像头
+            @安卓.附加清单 = 常用附加清单.摄像头自动对焦>
+    参数 媒体录制 <类型 = 媒体录制类 编辑时信息 = "1BDFE4, 0, 0, 0">
+    参数 展示组件 <类型 = 高级画板 编辑时信息 = "1BDFE4, 0, 0, 0">
+    {
+        @ @m<RUN_E> ( @<媒体录制>.setPreviewDisplay (@<展示组件>.getHolder().getSurface()) )
+    }
+
+    方法 置视频尺寸 <公开 静态 注释 = "为当前\"媒体录制类\"设置录制视频的宽度和高度." 注释 = "本方法需在\"置视频源\"\"置输出格式\"之后,\"准备\"之前调用.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    参数 宽度 <类型 = 整数 注释 = "录制的宽度">
+    参数 高度 <类型 = 整数 注释 = "录制的高度">
+    {
+        @ @m<RUN_E>(@<媒体录制>.setVideoSize (@<宽度>, @<高度>))
+    }
+
+    方法 开始 <公开 静态 注释 = "开始录制媒体(视频/音频)." 注释 = "本方法需在\"准备\"之后调用.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    {
+        @ @m<RUN_E>(@<媒体录制>.start ())
+    }
+
+    方法 停止 <公开 静态 注释 = "停止当前的录制媒体(视频/音频)行为." 注释 = "注意,使用本方法停止录制之后,将会重置您设置的所有参数,如果您要重新录制媒体,请重新设置所有参数."
+            注释 = "本方法应在\"重置\"和\"释放\"之前执行.">
+    参数 媒体录制 <类型 = 媒体录制类>
+    {
+        @ @m<RUN_E> (  @<媒体录制>.stop () )
+    }
+
+    方法 发生错误 <公开 定义事件 类型 = 整数 注释 = "录制过程中发生错误触发本事件">
+    参数 错误类型 <类型 = 整数 注释 = "错误类型," 注释 = "1   为媒体记录器错误.">
+    参数 错误代码 <类型 = 整数 注释 = "错误代码,无特定值.">
+
+    方法 得到信息 <公开 定义事件 类型 = 整数 注释 = "录制过程中接收到信息触发本事件">
+    参数 信息类型 <类型 = 媒体录制信息类型 注释 = "信息类型,指出当前信息的类型,具体值请查看:媒体录制信息类型.xxx">
+    参数 信息代码 <类型 = 整数 注释 = "信息代码,无特定值.">
+
+    # 本地代码----
+    # @begin
+    #     public @sn<current_class> () {
+    #         super();
+    #         this.setOnErrorListener(new android.media.MediaRecorder.OnErrorListener() {
+    #             @Override  public void onError(android.media.MediaRecorder mr, int what, int extra) {
+    #                 @<发生错误> (what, extra);
+    #             }
+    #         });
+    #         this.setOnInfoListener(new android.media.MediaRecorder.OnInfoListener() {
+    #             @Override public void onInfo(android.media.MediaRecorder mr, int what, int extra) {
+    #                 @<得到信息> (what, extra);
+    #             } });
+    #     }
+    # @end
+}
+
+# 常量类----
+
+类 媒体录制信息类型 <公开 注释 = "提供了\"媒体录制类.得到信息\"事件的信息类型常量值." 折叠 @文档 = "category = \"媒体录制.辅助类\"" @常量类 = 整数>
+{
+    常量 到达最大持续时间 <公开 值 = @android.media.MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED 注释 = "已到达\"置最大时长\"中设置的长度">
+    常量 到达文件最大尺寸 <公开 值 = @android.media.MediaRecorder.MEDIA_RECORDER_INFO_MAX_FILESIZE_REACHED 注释 = "已达到\"置输出文件最大尺寸\"中设置的文件长度.">
+    常量 未知信息 <公开 值 = @android.media.MediaRecorder.MEDIA_RECORDER_INFO_UNKNOWN 注释 = "未知的信息">
+}
+
+类 媒体录制视频来源 <公开 注释 = "提供了录制视频时视频来源常量值." 折叠2 @文档 = "category = \"媒体录制.辅助类\"" @常量类 = 整数>
+{
+    常量 相机 <公开 值 = @android.media.MediaRecorder.VideoSource.CAMERA 注释 = "从摄像头加载图像" "">
+    常量 表面 <公开 值 = 2 注释 = "视频来源为设备屏幕. android.media.MediaRecorder.VideoSource.SURFACE">
+    常量 默认 <公开 值 = @android.media.MediaRecorder.VideoSource.DEFAULT>
+}
+
+类 媒体录制视频编码 <公开 注释 = "提供了录制视频时视频编码器常量." @文档 = "category = \"媒体录制.辅助类\"" @常量类 = 整数>
+{
+    常量 默认 <公开 值 = @android.media.MediaRecorder.VideoEncoder.DEFAULT>
+    常量 H263 <公开 值 = @android.media.MediaRecorder.VideoEncoder.H263>
+    常量 H264 <公开 值 = @android.media.MediaRecorder.VideoEncoder.H264 注释 = "这个是大部分手机默认录制视频时使用的编码.">
+    常量 MPEG_4_SP <公开 值 = @android.media.MediaRecorder.VideoEncoder.MPEG_4_SP>
+}
+
+类 媒体录制音频编码 <公开 注释 = "提供了录制音频时音频编码常量." @文档 = "category = \"媒体录制.辅助类\"" @常量类 = 整数>
+{
+    常量 ACC <公开 值 = @android.media.MediaRecorder.AudioEncoder.AAC 注释 = "全称: \"Advanced Audio Coding\"  即 \"高级音频编码\"."
+            注释 = "本编码器可以录制高压缩,较高品质的声音." 注释 = "可提供最多48个全音域声道,最高支持96KHz的采样频率,解码播放所占的资源更少." 注释 = "">
+    常量 AAC_ELD <公开 值 = @android.media.MediaRecorder.AudioEncoder.AAC_ELD
+            注释 = "全称: \"Enhanced Low Delay AAC\" 即 \"增强型低延迟高级音频编码\"." 注释 = "">
+    常量 AMR_NB <公开 值 = @android.media.MediaRecorder.AudioEncoder.AMR_NB
+            注释 = "全称: \"Adaptive Multi-rate - Narrowband\"  即 \"自适应多速率窄带编码\"." 注释 = "">
+    常量 AMR_WB <公开 值 = @android.media.MediaRecorder.AudioEncoder.AMR_WB
+            注释 = "全称: \"Adaptive Multi-rate - Wideband\"    即 \"自适应多速率宽带编码\"." 注释 = "">
+    常量 HE_AAC <公开 值 = @android.media.MediaRecorder.AudioEncoder.HE_AAC 注释 = "全称: \"High Efficiency ACC\"    即 \"高效率高级音频编码\"."
+            注释 = "">
+    常量 默认 <公开 值 = @android.media.MediaRecorder.AudioEncoder.DEFAULT 注释 = "使用默认编码器.">
+}
+
+类 媒体录制音频源 <公开 注释 = "提供了录制音频时音频来源常量." @文档 = "category = \"媒体录制.辅助类\"" @常量类 = 整数>
+{
+    常量 摄像机 <公开 值 = @android.media.MediaRecorder.AudioSource.CAMCORDER 注释 = "指定音频来源为与摄像头同方向的话筒.(比如后摄像头旁边的录音器,大部分手机没有该录音设备)"
+            注释 = "如果设备摄像头没有配置专用录音器,则默认使用设备(麦克风)话筒." 编辑时信息 = "0, 205535, 0, 0">
+    常量 默认 <公开 值 = @android.media.MediaRecorder.AudioSource.DEFAULT 注释 = "默认音频来源." 编辑时信息 = "0, 205535, 0, 0">
+    常量 麦克风 <公开 值 = @android.media.MediaRecorder.AudioSource.MIC 注释 = "麦克风(话筒)作为音频来源." 编辑时信息 = "0, 205535, 0, 0">
+    常量 语音识别 <公开 值 = @android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION 注释 = "本场量也是通过麦克风(话筒)进行录音."
+            编辑时信息 = "0, 205535, 0, 0">
+    常量 语音通信 <公开 值 = @android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION 注释 = "录制通信时的语音"
+            注释 = "使用本常量录制的语音将是系统处理过的语音,不是高清." 编辑时信息 = "0, 205535, 0, 0">
+    常量 内置声音 <公开 值 = @android.media.MediaRecorder.AudioSource.REMOTE_SUBMIX 注释 = "录制手机内置声音(高清)" 注释 = "本场量将不会录制系统铃声/通知音/闹钟铃声."
+            注释 = "需要将编译API版本改为19." 编辑时信息 = "0, 205535, 0, 0">
+    常量 通话录音 <公开 值 = @android.media.MediaRecorder.AudioSource.VOICE_CALL 注释 = "指定语音通话作为音频来源(电话录音)." 编辑时信息 = "0, 205535, 0, 0">
+    常量 语音下行 <公开 值 = @android.media.MediaRecorder.AudioSource.VOICE_DOWNLINK 注释 = "语音通话过程中接收到的语音." 编辑时信息 = "0, 205535, 0, 0">
+    常量 语音上行 <公开 值 = @android.media.MediaRecorder.AudioSource.VOICE_UPLINK 注释 = "语音通话过程中需要发送的语音." 编辑时信息 = "0, 205535, 0, 0">
+}
+
+类 媒体录制输出格式 <公开 注释 = "提供了录制音频/视频时格式常量." @文档 = "category = \"媒体录制.辅助类\"" @常量类 = 整数>
+{
+    常量 AAC_ADTS <公开 值 = @android.media.MediaRecorder.OutputFormat.AAC_ADTS 注释 = "带有ADTS头信息的ACC格式.ADTS中包含了ACC的采样率、声道数、帧长度.">
+    常量 AMR_NB <公开 值 = @android.media.MediaRecorder.OutputFormat.AMR_NB
+            注释 = "全称: \"Adaptive Multi-rate - Narrowband\"  即 \"自适应多速率窄带编码\".">
+    常量 AMR_WB <公开 值 = @android.media.MediaRecorder.OutputFormat.AMR_WB
+            注释 = "全称: \"Adaptive Multi-rate - Wideband\"    即 \"自适应多速率宽带编码\".">
+    常量 默认 <公开 值 = @android.media.MediaRecorder.OutputFormat.DEFAULT 注释 = "默认格式">
+    常量 MPEG_4 <公开 值 = @android.media.MediaRecorder.OutputFormat.MPEG_4 注释 = "MP4格式">
+    常量 THREE_GPP <公开 值 = @android.media.MediaRecorder.OutputFormat.THREE_GPP 注释 = "3GP格式">
+}
+
+# ===
+
+类 声道录制模式 <公开 注释 = "提供录制音频时所支持的声道模式" 折叠 @文档 = "category = \"媒体录制.辅助类\"" @常量类 = 整数>
+{
+    常量 单声道 <公开 值 = @android.media.AudioFormat.CHANNEL_IN_MONO 注释 = "单一声道模式,支持所有设备." 编辑时信息 = "0, B998E, 0, 0">
+    常量 立体声道 <公开 值 = @android.media.AudioFormat.CHANNEL_IN_STEREO 注释 = "立体声道模式,可能有一些设备不支持." 编辑时信息 = "0, B998E, 0, 0">
+}
+
+# --
+
+类 音频数据模式 <公开 注释 = "提供所支持的音频模式" 折叠 @文档 = "category = \"媒体录制.辅助类\"" @常量类 = 整数>
+{
+    常量 PCM16位 <公开 值 = @android.media.AudioFormat.ENCODING_PCM_16BIT 注释 = "16位PCM模式,此类型被所有设备支持." 编辑时信息 = "0, D5548, 0, 0">
+    常量 PCM8位 <公开 值 = @android.media.AudioFormat.ENCODING_PCM_8BIT 注释 = "8位PCM模式" 编辑时信息 = "0, D5548, 0, 0">
+}
+
+# --
+
+类 录制结果类型 <公开 注释 = "提供录制完毕后的具体结果状态" @文档 = "category = \"媒体录制.辅助类\"" @常量类 = 整数>
+{
+    常量 录制成功 <公开 值 = 0 注释 = "  成功录制完毕." 注释 = "  只有当录制过程中未发生错误且用户调用\"停止录制\"方法" 注释 = "结束录制,才会为此结果类型.">
+    常量 无效的参数 <公开 值 = -1 注释 = "所提供的录制参数无效">
+    常量 未找到有效设备 <公开 值 = -2 注释 = "未找到对应录制参数的设备">
+    常量 录制失败 <公开 值 = -3 注释 = "录制因为某种原因而失败">
+    常量 写到文件失败 <公开 值 = -4 注释 = "将所录制音频写到指定输出文件内时失败">
+    常量 未录制任何音频 <公开 值 = -5 注释 = "录制过程太短,未能录制到任何音频.">
+}
+
+# --
+
+类 音频录制器 <公开 注释 = "提供音频录制支持" 折叠 @文档 = "category = \"音频录制\"" @安卓.权限需求 = 安卓权限.录音 @安卓.权限需求 = 安卓权限.写外部存储>
+{
+
+    # 事件 ---
+
+    方法 录制已开始 <公开 定义事件 类型 = 整数 注释 = "通知用户本次录制已经开始." 注释 = "本事件在一次录制过程中必定会最先发送且仅发送一次.">
+
+    方法 得到数据 <公开 定义事件 类型 = 整数 注释 = "通知用户已经得到一部分所录制音频." 注释 = "本事件在录制过程中会不断地发送,用作即时提供所录制的音频数据.">
+    参数 音频数据 <类型 = "字节 []" 注释 = "提供本次所得到的音频数据" 注释 = "注意: 如果开始录制时指定了输出到文件,则本事件仅用作通知录制进程,参数值为空对象.">
+    参数 音频数据尺寸 <类型 = 整数 注释 = "提供本次所得到音频数据的尺寸." 注释 = "如果录制时未指定输出到文件,则本参数的值等于\"音频数据\"参数值的数据尺寸.">
+
+    方法 录制已结束 <公开 定义事件 类型 = 整数 注释 = "通知本次录制已经结束." 注释 = "当用户调用\"停止录制\"方法或者录制过程中发现了错误,将发送本事件." 注释 = "本事件在一次录制过程中必定会最后发送且仅发送一次.">
+    参数 结束原因 <类型 = 录制结果类型 注释 = "提供录制结束的具体原因">
+
+    # 方法 ---
+
+    方法 开始录制 <公开 类型 = 逻辑型 注释 = "开始录制音频" 注释 = "录制过程中将通过顺序发送以下事件来通知用户录制进程:"
+            注释 = "  一个\"录制已开始\"事件 -> 一系列\"获得数据\"事件 -> 一个\"录制已结束\"事件" 注释 = "具体请参见相关事件处的说明.." 返回值注释 = "如果当前已经正在录制,返回假,否则返回真."
+            @禁止流程检查 = 真>
+    参数 欲输出文件名 <类型 = 文本型 注释 = "  设置欲将所录制音频数据输出到的wav文件名." 注释 = "  如果此参数为空,则通过发送\"得到数据\"事件将所录制音频数据即时提交给用户自"
+            注释 = "行处理,否则将所录制的音频数据以\"wav\"格式保存到该名称文件中." 注释 = "  如果该文件已经存在,会将其覆盖." @默认值 = 空对象 @常量参数 = 真>
+    参数 音频来源 <类型 = 媒体录制音频源 注释 = "提供音频录制具体来源" @默认值 = 媒体录制音频源.默认 @常量参数 = 真>
+    参数 采样率 <类型 = 整数 注释 = "  设置录制时的音频采样率,44100为通用值,该采样率的音频可以在所有设备上正常" 注释 = "播放,其它值(如22050,16000和11025)可能有一些设备不支持." @默认值 = 44100
+            @常量参数 = 真>
+    参数 声道 <类型 = 声道录制模式 注释 = "指定录制音频时的声道模式." 注释 = "单声道支持所有设备,立体声可能有一些设备不支持." @默认值 = 声道录制模式.单声道 @常量参数 = 真>
+    参数 音频 <类型 = 音频数据模式 注释 = "提供所录制音频的数据模式." 注释 = "16位支持所有设备,8位可能有一些设备不支持." @默认值 = 音频数据模式.PCM16位 @常量参数 = 真>
+    {
+        @ synchronized (this) {
+        @     if (m_atomRecording.get () != 0)  // 正在录制
+        @         return false;
+        @     m_atomRecording.set (1);  // 进入正在录制状态
+        @ }
+
+        @ Runnable r = new Runnable () {
+        @     @Override public void run () {
+        @         @m<RUN_ON_UI_THREAD> (@<录制已开始> ())
+        @         final int nResultCode = RecordAudio ();
+        @         @m<RUN_ON_UI_THREAD> (@<录制已结束> (nResultCode))
+
+        @         synchronized (@dt<音频录制器>.this) {
+        @             m_atomRecording.set (0);
+        @             @dt<音频录制器>.this.notify ();
+        @         }
+        @     }
+
+        @     int RecordAudio () {
+        @         // 获得缓冲区尺寸
+        @         int nBuffSize = android.media.AudioRecord.getMinBufferSize (@<采样率>, @<声道>, @<音频>);
+        @         if (nBuffSize < 0) {
+        @             if (nBuffSize == android.media.AudioRecord.ERROR_BAD_VALUE)
+        @                 return @<录制结果类型.无效的参数>;
+        @             if (nBuffSize == android.media.AudioRecord.ERROR)
+        @                 return @<录制结果类型.未找到有效设备>;
+        @             return @<录制结果类型.录制失败>;
+        @         }
+        @         nBuffSize += 0x2000;
+
+        @         android.media.AudioRecord objAudioRecord = null;
+        @         java.io.RandomAccessFile fileWavOut = null;
+        @         int nTotalAudioDataSize = 0;
+        @         int nResultCode = @<录制结果类型.录制失败>;
+
+        @         try {
+        @             // 初始化录音对象
+        @             objAudioRecord = new android.media.AudioRecord (@<音频来源>, @<采样率>, @<声道>, @<音频>, nBuffSize);
+
+        @             // 初始化文件输出对象
+        @             if (@<欲输出文件名> != null && @<欲输出文件名>.isEmpty () == false) {
+        @                 java.io.File file = new java.io.File (@<欲输出文件名>);
+        @                 file.delete ();  // 防止其已经存在
+        @                 fileWavOut = new java.io.RandomAccessFile (file, "rw");
+        @                 fileWavOut.write (new byte [44]);  // 预留wav头信息尺寸
+        @             }
+
+        @             final byte[] buf = new byte [nBuffSize / 4];
+        @             objAudioRecord.startRecording ();
+
+        @             while (true) {
+        @                 if (m_atomRecording.get () == -1) {  // 被通知结束录制?
+        @                     if (nTotalAudioDataSize == 0) {  // 没有获得任何音频数据?
+        @                         nResultCode = @<录制结果类型.未录制任何音频>;
+        @                     }
+        @                     else {
+        @                         if (fileWavOut != null) {  // 写到文件?
+        @                             // 重写先前所保留的头部信息空间
+        @                             fileWavOut.seek (0);
+        @                             fileWavOut.write (@<取WAV头信息> (@<采样率>, @<声道>, @<音频>, nTotalAudioDataSize), 0, 44);
+        @                         }
+
+        @                         nResultCode = @<录制结果类型.录制成功>;
+        @                     }
+        @                     break;
+        @                 }
+
+        @                 final int nReadSize = objAudioRecord.read (buf, 0, buf.length);  
+        @                 if (nReadSize < 0)
+        @                     break;
+
+        @                 if (nReadSize > 0) {
+        @                     if (fileWavOut != null) {  // 写到文件?
+        @                         fileWavOut.seek (44 + nTotalAudioDataSize);
+        @                         fileWavOut.write (buf, 0, nReadSize);
+        @                         @m<RUN_ON_UI_THREAD> (@<得到数据> (null, nReadSize))
+        @                     }
+        @                     else {
+        @                         final byte[] received = new byte [nReadSize];
+        @                         System.arraycopy (buf, 0, received, 0, nReadSize);
+        @                         @m<RUN_ON_UI_THREAD> (@<得到数据> (received, nReadSize))
+        @                     }
+
+        @                     nTotalAudioDataSize += nReadSize;
+        @                 }
+        @             }
+        @         } catch (java.io.IOException ioe) {
+        @             if (fileWavOut != null)
+        @                 nResultCode = @<录制结果类型.写到文件失败>;
+        @         } catch (Exception e) {
+        @         }
+
+        @         if (objAudioRecord != null) {
+        @             @m<RUN_E> (objAudioRecord.stop ())
+        @             @m<RUN_E> (objAudioRecord.release ())
+        @         }
+
+        @         if (fileWavOut != null)
+        @             @m<RUN_E> (fileWavOut.close ())
+
+        @         return nResultCode;
+        @     }
+        @ };
+
+        @ new Thread (r).start ();
+        @ return true;
+    }
+
+    方法 停止录制 <公开 注释 = "  停止正在进行的音频录制工作." 注释 = "  调用\"开始录制\"方法后,必须调用本方法停止录制,如果尚未开始录制" 注释 = "或者录制过程在之前就因为发生错误而退出,将忽略本次调用." 折叠>
+    {
+        @ synchronized (this) {
+        @     if (m_atomRecording.get () != 0) {  // 正在录制
+        @         m_atomRecording.set (-1);  // 设置退出标志
+
+        @         while (m_atomRecording.get () != 0)
+        @             @m<RUN_E> (wait ())
+        @     }
+        @ }
+    }
+
+    方法 正在录制 <公开 属性读 类型 = 逻辑型 注释 = "返回是否正在录制过程中" 折叠 @禁止流程检查 = 真>
+    {
+        @ return (m_atomRecording.get () != 0);
+    }
+
+    方法 取WAV头信息 <公开 静态 类型 = "字节 []" 注释 = "根据指定PCM声音格式返回对应的wav头文件信息" 返回值注释 = "总共44个字节,用作提供对应的WAV头数据信息." 折叠 @禁止流程检查 = 真>
+    参数 采样率 <类型 = 整数 注释 = "提供录制时的音频采样率">
+    参数 声道 <类型 = 声道录制模式 注释 = "提供录制音频时的声道模式">
+    参数 音频 <类型 = 音频数据模式 注释 = "提供所录制音频的数据模式">
+    参数 音频数据尺寸 <类型 = 整数 注释 = "提供所录制音频的具体尺寸">
+    {
+        @ WaveHeader wavHeader = new WaveHeader ();
+        @ wavHeader.fileLength = @<音频数据尺寸> + (44 - 8); 
+        @ wavHeader.FmtHdrLeth = 16;
+        @ wavHeader.BitsPerSample = (@<音频> == @<音频数据模式.PCM16位> ? 16 : 8);
+        @ wavHeader.Channels = (@<声道> == @<声道录制模式.单声道> ? 1 : 2);
+        @ wavHeader.FormatTag = 1;
+        @ wavHeader.SamplesPerSec = @<采样率>;
+        @ wavHeader.BlockAlign = (short)(wavHeader.Channels * wavHeader.BitsPerSample / 8);
+        @ wavHeader.AvgBytesPerSec = wavHeader.BlockAlign * wavHeader.SamplesPerSec;
+        @ wavHeader.DataHdrLeth = @<音频数据尺寸>;
+
+        @ return wavHeader.getHeader ();
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # // 用作标记是否正在录制: 0:没有录制; 1:正在录制; -1:正在录制但是希望退出.
+    # final java.util.concurrent.atomic.AtomicInteger m_atomRecording = new java.util.concurrent.atomic.AtomicInteger ();
+    #
+    # // 以下方法用于生成WAV的信息头
+    # static class WaveHeader {
+    #    public final char fileID[] = { 'R', 'I', 'F', 'F' };
+    #    public int fileLength;
+    #    public final char wavStrTag[] = { 'W', 'A', 'V', 'E' }; // WAV标志
+    #    public final char FmtHdrID[] = { 'f', 'm', 't', ' ' };  // 波形格式标志
+    #    public int FmtHdrLeth;
+    #    public int FormatTag;
+    #    public int Channels;
+    #    public int SamplesPerSec;
+    #    public int AvgBytesPerSec;
+    #    public short BlockAlign;
+    #    public int BitsPerSample;
+    #    public final char DataHdrID [] = { 'd','a','t','a' };
+    #    public int DataHdrLeth;
+    # // 将指定的参数写到一个字节数组中,然后返回这个"头信息数组"
+    # public byte[] getHeader() {
+    #    byte[] header = new byte [44];
+    #
+    #    int nOffset = WriteChar (header, 0, fileID);
+    #    nOffset += WriteInt (header, nOffset, fileLength);
+    #    nOffset += WriteChar (header, nOffset, wavStrTag);
+    #    nOffset += WriteChar (header, nOffset, FmtHdrID);
+    #    nOffset += WriteInt (header, nOffset, FmtHdrLeth);
+    #    nOffset += WriteShort (header, nOffset, FormatTag);
+    #    nOffset += WriteShort (header, nOffset, Channels);
+    #    nOffset += WriteInt (header, nOffset, SamplesPerSec);
+    #    nOffset += WriteInt (header, nOffset, AvgBytesPerSec);
+    #    nOffset += WriteShort (header, nOffset, BlockAlign);
+    #    nOffset += WriteShort (header, nOffset, BitsPerSample);
+    #    nOffset += WriteChar (header, nOffset, DataHdrID);
+    #    WriteInt (header, nOffset, DataHdrLeth);
+    #
+    #    return header;
+    # }
+    #
+    # // 写入短整类型信息
+    # private int WriteShort (byte[] header, int nOffset, int s) {
+    #     header [nOffset + 1] = (byte)( (s << 16) >> 24 );
+    #     header [nOffset + 0] = (byte)( (s << 24) >> 24 );
+    #     return 2;
+    # }
+    #
+    # // 写入整数类型信息
+    # private int WriteInt (byte[] header, int nOffset, int n) {
+    #     header [nOffset + 3] = (byte)( n >> 24 );
+    #     header [nOffset + 2] = (byte)( (n << 8) >> 24 );
+    #     header [nOffset + 1] = (byte)( (n << 16) >> 24 );
+    #     header [nOffset + 0] = (byte)( (n << 24) >> 24 );
+    #     return 4;
+    # }
+    #
+    # // 写入字符串类型信息
+    # private int WriteChar (byte[] header, int nOffset, char[] id) {
+    #     for (int i = 0; i < id.length; i++)
+    #         header [nOffset + i] = (byte)id [i];
+    #
+    #     return id.length;
+    # } }
+    #
+    # @end
+}
+
+# ===
+
+类 Jet播放类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于播放交互式midi音乐(.jet)的类." 折叠 @文档 = "category = \"MIDI播放\"">
+{
+
+    # @ android.media.JetPlayer jetPlayer;
+
+    方法 类_初始化
+    {
+        @ jetPlayer = android.media.JetPlayer.getJetPlayer();
+    }
+
+    方法 事件监听 <公开 属性写 注释 = "指定当前播放对象是否接收相应的播放事件." 注释 = "如果未启用,本类对象的任何事件都不会被响应.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        如果 (启用)
+        {
+            @ android.media.JetPlayer.OnJetEventListener onJetEventListener = new android.media.JetPlayer.OnJetEventListener(){
+            @     @Override public void onJetEvent(android.media.JetPlayer player, short segment, byte track, byte channel, byte controller, byte value) {
+            @         @<生成新事件>(segment, track, channel, controller, value);
+            @     }
+            @     @Override public void onJetUserIdUpdate(android.media.JetPlayer player, int userId, int repeatCount) {
+            @         @<用户标识改变>(userId, repeatCount);
+            @     }
+            @     @Override public void onJetNumQueuedSegmentUpdate(android.media.JetPlayer player, int nbSegments) {
+            @         @<排队队列更新>(nbSegments);
+            @     }
+            @     @Override public void onJetPauseUpdate(android.media.JetPlayer player, int paused) {
+            @         @<播放状态暂停>(paused);
+            @     }
+            @ };
+            @ jetPlayer.setEventListener(onJetEventListener);
+        }
+        否则
+        {
+            @ jetPlayer.setEventListener(null);
+        }
+    }
+
+    方法 载入文件 <公开 类型 = 逻辑型 注释 = "从指定的文件路径加载.jet文件." 返回值注释 = "返回是否载入成功." @禁止流程检查 = 真>
+    参数 文件路径 <类型 = 文本型 注释 = "例如:\"/sdcard/mygame/music.jet\".">
+    {
+        @ return jetPlayer.loadJetFile(@<文件路径>);
+    }
+
+    方法 载入资产文件 <公开 类型 = 逻辑型 注释 = "从指定资产文件名载入.jet文件" 返回值注释 = "返回是否载入成功." @禁止流程检查 = 真>
+    参数 文件名 <类型 = 文本型 注释 = "例如:\"music.jet\".">
+    {
+        @ @m<R_RUN_E>( false, jetPlayer.loadJetFile(@dt<应用程序>.sGetApp ().getAssets().openFd(@<文件名>)) )
+    }
+
+    方法 暂停播放 <公开 类型 = 逻辑型 注释 = "暂停JET声音的播放." 返回值注释 = "返回是否暂停成功." @禁止流程检查 = 真>
+    {
+        @ return jetPlayer.pause();
+    }
+
+    方法 播放 <公开 类型 = 逻辑型 注释 = "开始JET声音的播放." 返回值注释 = "返回是否播放成功." @禁止流程检查 = 真>
+    {
+        @ return jetPlayer.play();
+    }
+
+    方法 关闭文件引用 <公开 类型 = 逻辑型 注释 = "关闭包含JET文件内容的资源." @禁止流程检查 = 真>
+    {
+        @ return jetPlayer.closeJetFile();
+    }
+
+    方法 清空队列 <公开 类型 = 逻辑型 注释 = "清空音乐段队列,并清除准备播放的所有剪辑." @禁止流程检查 = 真>
+    {
+        @ return jetPlayer.clearQueue();
+    }
+
+    方法 释放 <公开 注释 = "停止当前音乐的播放,并且释放所有与之关联的系统资源." 注释 = "注意:调用本方法后无法再使用其他方法,此时应将本对象置空.">
+    {
+        @ jetPlayer.release();
+    }
+
+    方法 置静音音轨 <公开 类型 = 逻辑型 注释 = "将单个轨道静音或取消静音." 返回值注释 = "返回是否设置成功." @禁止流程检查 = 真>
+    参数 音轨索引 <类型 = 整数 注释 = "要静音的轨道的索引.">
+    参数 是否静音 <类型 = 逻辑型>
+    参数 同步 <类型 = 逻辑型 注释 = "如果提供假,播放器将会尽快更新此设置,如果提供真将会在下一音乐段开始时更新.">
+    {
+        @ return jetPlayer.setMuteFlag(@<音轨索引>, @<是否静音>, @<同步>);
+    }
+
+    方法 置静音音轨2 <公开 类型 = 逻辑型 注释 = "修改当前音乐段的静音标识." 返回值注释 = "返回是否设置成功." @禁止流程检查 = 真>
+    参数 静音音轨 <类型 = "逻辑型 []" 注释 = "一个逻辑型数组,用于指定哪些音轨被静音." 注释 = "数组索引0处的值指定轨道0是否静音,索引1指定轨道1,以此类推.">
+    参数 同步 <类型 = 逻辑型 注释 = "如果提供假,播放器将会尽快更新此设置,如果提供真将会在下一音乐段开始时更新.">
+    {
+        @ return jetPlayer.setMuteArray(@<静音音轨>, @<同步>);
+    }
+
+    方法 剪辑播放 <公开 类型 = 逻辑型 注释 = "安排剪辑的播放." @禁止流程检查 = 真>
+    参数 剪辑ID <类型 = 整数>
+    {
+        @ return jetPlayer.triggerClip(@<剪辑ID>);
+    }
+
+    方法 请求队列 <公开 类型 = 逻辑型 注释 = "对JET队列中的指定段进行排队." 返回值注释 = "返回是否排队成功." @禁止流程检查 = 真>
+    参数 片段标识符 <类型 = 整数 注释 = "音乐段的标识符.">
+    参数 音库 <类型 = 整数 注释 = "与音乐段相关联的音库的索引,使用-1则表示使用通用MIDI库.">
+    参数 重复次数 <类型 = 整数 注释 = "音乐段重复播放的次数,0表示仅播放一次,-1则表示无限重复播放.">
+    参数 音调移位 <类型 = 整数 注释 = "音调移位量,正常播放则设置为0,范围:-12至12.">
+    参数 静音音轨 <类型 = "逻辑型 []" 注释 = "一个逻辑型数组,用于指定哪些音轨被静音." 注释 = "数组索引0处的值指定轨道0是否静音,索引1指定轨道1,以此类推.">
+    参数 ID <类型 = 字节 注释 = "指定用户标识符,该标识符将会在事件中返回.">
+    {
+        @ return jetPlayer.queueJetSegmentMuteArray(@<片段标识符>, @<音库>, @<重复次数>, @<音调移位>, @<静音音轨>, @<ID>);
+    }
+
+    # 事件 ---
+
+    方法 生成新事件 <公开 定义事件 类型 = 整数 注释 = "JET引擎生成新事件时本事件将会响应.">
+    参数 片段 <类型 = 短整数 注释 = "8位无符号值.">
+    参数 轨道 <类型 = 字节 注释 = "6位无符号值.">
+    参数 通道 <类型 = 字节 注释 = "4位无符号值.">
+    参数 控制器 <类型 = 字节 注释 = "7位无符号值.">
+    参数 值 <类型 = 字节 注释 = "7位无符号值.">
+
+    方法 排队队列更新 <公开 定义事件 类型 = 整数 注释 = "更新排队音乐段数时本事件将会响应.">
+    参数 音乐段数量 <类型 = 整数 注释 = "队列中的音乐段数量.">
+
+    方法 播放状态暂停 <公开 定义事件 类型 = 整数 注释 = "播放器的暂停状态改变时本事件将会响应.">
+    参数 当前状态 <类型 = 整数 注释 = "返回当前播放器暂停状态." 注释 = "0表示非暂停状态,1表示暂停状态.">
+
+    方法 用户标识改变 <公开 定义事件 类型 = 整数 注释 = "播放器的当前播放段的用户标识被更新时本事件将会响应.">
+    参数 ID <类型 = 整数 注释 = "当前所播放音乐段的ID.">
+    参数 重复计数 <类型 = 整数 注释 = "音乐段的重复播放计数.">
+
+    # 静态方法 ---
+
+    方法 取最大同步音轨数 <公开 静态 类型 = 整数 注释 = "返回当前设备播放器所支持的最大同步MIDI轨道数." @嵌入式方法 = "">
+    {
+        @ android.media.JetPlayer.getMaxTracks()
+    }
+}
+
+# ===
+
+类 屏幕截图类 <公开 注释 = "  注意本类存在以下问题已经被废弃: 截屏会导致横竖屏切换异常,连续截屏会导致内存溢出,请换用" 注释 = "\"高级屏幕截图类\"."
+        注释 = "  本类仅适用于21(Android5.0)或21(Android5.0)以上的安卓设备." 注释 = "  请注意: 本类您不可直接执行\"截图\"方法进行图像截取,您需要先执行\"申请权限\"方法进行截屏"
+        注释 = "权限申请,安卓设备会弹出一个是否允许的对话框,当您选择\"允许\"或\"拒绝\"时,\"申请权限\"方法将会以窗口事件"
+        注释 = "\"通知_获得返回数据\"通知您已经获得了或者未获得该权限,在\"通知_获得返回数据\"事件中,只有请求码为\"-1\"时" 注释 = "您才可以编写执行\"截图\"方法." 注释 = ""
+        注释 = "  如果您的安卓设备低于21(Android5.0),请您使用如下方法进行截屏:" 注释 = "    Root权限类.执行命令行 (\"screencap -p  /sdacrd/savename.png\")"
+        注释 = "  请注意,这种直接执行命令方式,会造成您的UI阻塞直到命令执行完毕(基本上会有一两秒)" 折叠 折叠2 @文档 = "category = \"图片截屏\""
+        @java.导入 = "android.media.projection.MediaProjectionManager\nandroid.media.projection.MediaProjection\nandroid.content.Context\nandroid.media.ImageReader\nandroid.hardware.display.VirtualDisplay\nandroid.os.Handler\nandroid.os.Looper\nandroid.graphics.PixelFormat\nandroid.hardware.display.DisplayManager\nandroid.media.Image\nandroid.graphics.Bitmap\njava.nio.ByteBuffer\nandroid.os.Handler\nandroid.view.Display\nandroid.view.WindowManager"
+        @安卓.系统需求 = 21>
+{
+    方法 申请权限 <公开 注释 = "  申请截图权限." 注释 = "  本方法仅用于在21(Android5.1)或高于21(Android5.1)的设备上申请截屏权限,"
+            注释 = "只有您同意权限之后,才可以继续使用本类方法\"截屏\"进行屏幕视图截取.">
+    参数 所请求截图窗口 <类型 = 安卓窗口 注释 = "所欲调用本方法的窗口">
+    参数 截屏请求码 <类型 = 整数 注释 = "自定义请求码,用于在返回数据中区分数据来源.">
+    {
+        @ mProjectionManager = (MediaProjectionManager) @<所请求截图窗口>.getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+        @ @<所请求截图窗口>.startActivityForResult (mProjectionManager.createScreenCaptureIntent(), @<截屏请求码>);
+        @ context = @<所请求截图窗口>;
+    }
+
+    方法 截图 <公开 注释 = "  执行截图." 注释 = "  本方法在截屏时,会自动计算屏幕宽度/高度/以及密度," 注释 = "您只需要提供在窗口事件\"通知_获得返回数据\"中的\"所返回结果信息\"即可.">
+    参数 返回数据 <类型 = 启动信息类 注释 = "窗口\"通知_获得返回数据\"中的\"所返回结果信息\".">
+    {
+        @ new Thread() {  
+        @     @Override public void run() {
+        @         Looper.prepare();
+        @         mHandler = new Handler();
+        @         Looper.loop();
+        @     }
+        @ }.start();
+        @ sMediaProjection = mProjectionManager.getMediaProjection(android.app.Activity.RESULT_OK, @<返回数据>);
+
+        @ WindowManager window = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
+        @ Display mDisplay = window.getDefaultDisplay();
+        @ android.util.DisplayMetrics metrics = new android.util.DisplayMetrics();
+        @ mDisplay.getRealMetrics(metrics);
+
+        @ screenWidth = metrics.widthPixels;
+        @ screenHeight = metrics.heightPixels;
+        @ screenDpi =  metrics.densityDpi;
+
+        @ imageReader = ImageReader.newInstance(screenWidth,screenHeight, PixelFormat.RGBA_8888, 2);
+        @ mVirtualDisplay = sMediaProjection.createVirtualDisplay("VolDevShot",screenWidth, screenHeight, screenDpi,
+        @                DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY | DisplayManager.VIRTUAL_DISPLAY_FLAG_PUBLIC,
+        @                imageReader.getSurface(), null, mHandler);
+
+        @ imageReader.setOnImageAvailableListener(new ImageReader.OnImageAvailableListener() {
+        @     @Override public void onImageAvailable(ImageReader reader) {
+        @        Image image = null;
+        @        Bitmap bitmap = null;
+        @        try {
+        @             image = reader.acquireLatestImage();
+        @             if (image != null) {
+        @                Image.Plane[] planes = image.getPlanes();
+        @                buffer = planes[0].getBuffer();
+        @                int pixelStride = planes[0].getPixelStride();
+        @                int rowStride = planes[0].getRowStride();
+        @                int rowPadding = rowStride - pixelStride * screenWidth; 
+        @                bitmap = Bitmap.createBitmap(screenWidth + rowPadding / pixelStride,screenHeight, Bitmap.Config.ARGB_8888);
+        @                bitmap.copyPixelsFromBuffer(buffer);
+        @                resultBitmap = bitmap.copy (Bitmap.Config.ARGB_8888, true);
+        @                exitProjection ();
+        @             }
+        @        } catch (@dt<基本异常类> e) {
+        @            @<截图完毕> (false, null, e.getMessage());
+        @        } finally {
+        @            if (bitmap != null) 
+        @                bitmap.recycle();
+        @            if (image != null)
+        @                image.close();
+        @        }
+        @     }
+        @ }, mHandler);
+        @ sMediaProjection.registerCallback(new MediaProjectionStopCallback(), mHandler);
+    }
+
+    方法 截图完毕 <公开 定义事件 类型 = 整数 注释 = "当截图成功/失败是,本类将通过本方法通知用户." "">
+    参数 是否成功 <类型 = 逻辑型 注释 = "当前截图操作是否成功,真为成功,假为失败.">
+    参数 截图数据 <类型 = 位图类 注释 = "此参数为当前截图操作所截取的图像位图数据.">
+    参数 失败原因 <类型 = 文本型 注释 = "如果发生截取失败,此值为为异常信息.">
+
+    # @begin
+    #     ByteBuffer buffer;
+    #     Context  context;
+    #     MediaProjectionManager mProjectionManager;
+    #     MediaProjection sMediaProjection;
+    #     ImageReader imageReader;
+    #     VirtualDisplay mVirtualDisplay;
+    #     int screenWidth, screenHeight, screenDpi;
+    #     Handler mHandler;
+    #     Bitmap resultBitmap = null;
+    #
+    #     private void exitProjection () {
+    #         mHandler.post(new Runnable() { 
+    #             @Override public void run() {
+    #                 if (sMediaProjection != null) {
+    #                     sMediaProjection.stop();
+    #                 }
+    #             }
+    #         });
+    #     }
+    #     class MediaProjectionStopCallback extends MediaProjection.Callback {//重写停止方法,释放对象和通知图像.
+    #         @Override
+    #         public void onStop() {
+    #             mHandler.post(new Runnable() {
+    #                 @Override
+    #                 public void run() {
+    #                     if (mVirtualDisplay != null) 
+    #                         mVirtualDisplay.release();
+    #                     if (imageReader != null)
+    #                         imageReader.setOnImageAvailableListener(null, null);
+    #                     sMediaProjection.unregisterCallback(MediaProjectionStopCallback.this);
+    #                     @<截图完毕> (true, resultBitmap, "截图成功");
+    #                     resultBitmap.recycle ();
+    #                 }
+    #             });
+    #         }
+    #     }
+    # @end
+}
+
+# ===
+
+类 高级屏幕截图类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 编辑时信息 = "100FEF, 0, 0, 0" @安卓.编译时系统需求 = 21
+        @安卓.权限需求 = "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" @安卓.权限需求 = "android.permission.FOREGROUND_SERVICE">
+{
+
+    # @ private android.media.projection.MediaProjectionManager mediaProjectionManager;
+    # @ private android.view.WindowManager mWindowManager;
+    # @ private int mWindowWidth;
+    # @ private int mWindowHeight;
+    # @ private int mScreenDensity;
+    # @ private android.media.ImageReader mImageReader;
+    # @ private android.media.projection.MediaProjection mediaProjection;
+    # @ private android.hardware.display.VirtualDisplay mVirtualDisplay;
+    # @ private android.graphics.Bitmap currentImage = null;
+
+    方法 申请权限 <公开 注释 = "在首次使用本类任何功能之前务必申请权限,否则功能无法正常使用." 折叠>
+    参数 当前窗口 <类型 = 安卓窗口>
+    参数 截取宽度 <类型 = 整数 注释 = "提供-1则默认使用当前屏幕方向上的屏幕宽度" @默认值 = -1>
+    参数 截取高度 <类型 = 整数 注释 = "提供-1则默认使用当前屏幕方向上的屏幕高度" @默认值 = -1>
+    参数 密度DPI <类型 = 整数 注释 = "提供-1则默认使用当前屏幕的DPI值" @默认值 = -1>
+    参数 请求码 <类型 = 整数 注释 = "提供本次申请的请求码,将会在\"通知_获得返回数据\"方法中返回." @默认值 = 1024>
+    {
+        @ mediaProjectionManager = (android.media.projection.MediaProjectionManager)@<当前窗口>.getSystemService(android.content.Context.MEDIA_PROJECTION_SERVICE);
+        @ mWindowManager = (android.view.WindowManager) @<当前窗口>.getSystemService(android.content.Context.WINDOW_SERVICE);
+        @ mWindowWidth = (@<截取宽度> == -1) ? mWindowManager.getDefaultDisplay().getWidth() : @<截取宽度>;
+        @ mWindowHeight = (@<截取高度> == -1) ? mWindowManager.getDefaultDisplay().getHeight() : @<截取高度>;
+        @ android.util.DisplayMetrics displayMetrics = new android.util.DisplayMetrics();
+        @ mWindowManager.getDefaultDisplay().getMetrics(displayMetrics);
+        @ mScreenDensity = (@<密度DPI> == -1) ? displayMetrics.densityDpi : @<密度DPI>;
+        @ @<当前窗口>.startActivityForResult(mediaProjectionManager.createScreenCaptureIntent(), @<请求码>);
+    }
+
+    方法 已获得权限 <公开 类型 = 逻辑型 注释 = "用于判断是否已经获得权限" @禁止流程检查 = 真>
+    {
+        @ return mediaProjection != null && mImageReader !=null && mVirtualDisplay!=null;
+    }
+
+    方法 通知获得返回数据 <公开 类型 = 逻辑型 注释 = "调用\"申请权限\"后,在所属窗口的\"通知_获得返回数据\"方法下调用本方法以初始化截屏相关信息,本方法调用后方可使用\"截屏\"方法."
+            返回值注释 = "返回真表示已经获得权限,返回假表示没有权限." @禁止流程检查 = 真>
+    参数 结果码 <类型 = 整数>
+    参数 数据 <类型 = 启动信息类>
+    {
+        @ if (mediaProjection == null) {
+        @     mediaProjection = mediaProjectionManager.getMediaProjection(@<结果码>, @<数据>);
+        @     if (mediaProjection == null)  return false;
+        @ }
+        @ mImageReader = android.media.ImageReader.newInstance(mWindowWidth, mWindowHeight, 1, 2);
+        @ if (mImageReader == null)  return false;
+        @ mVirtualDisplay = mediaProjection.createVirtualDisplay("screen-mirror", mWindowWidth, mWindowHeight, mScreenDensity, 16, mImageReader.getSurface(), null, null);
+        @ return (mVirtualDisplay != null);
+    }
+
+    方法 截屏 <公开 类型 = 位图类 注释 = "截取当前屏幕快照,注意本方法调用频率不应过快,如需循环截取请适当增加延迟时间." 返回值注释 = "截取失败时将返回空对象(此时可能是由于屏幕未发生任何变化)." @禁止流程检查 = 真>
+    {
+        @ if (mImageReader == null) return null;
+        @ android.media.Image image = mImageReader.acquireLatestImage();
+        @ if (image != null){
+        @     try{
+        @         if (currentImage != null){
+        @             currentImage.recycle();
+        @             currentImage = null;
+        @         }
+        @         int width = image.getWidth();
+        @         int height = image.getHeight();
+        @         android.media.Image.Plane[] planes = image.getPlanes();
+        @         java.nio.ByteBuffer buffer = planes[0].getBuffer();
+        @         int pixelStride = planes[0].getPixelStride();
+        @         int rowStride = planes[0].getRowStride();
+        @         int rowPadding = rowStride - pixelStride * width;
+        @         currentImage = android.graphics.Bitmap.createBitmap(width + rowPadding / pixelStride, height, android.graphics.Bitmap.Config.ARGB_8888);
+        @         currentImage.copyPixelsFromBuffer(buffer);
+        @         image.close();
+        @     }catch (Exception e){
+        @         image.close();
+        @     }
+        @     return currentImage;
+        @ }
+        @ return null;
+    }
+
+    方法 释放 <公开 注释 = "不再使用截屏功能时,可调用本方法以释放相关资源.">
+    {
+        @ if (mVirtualDisplay != null) {
+        @     mVirtualDisplay.release();
+        @     mVirtualDisplay = null;
+        @ }
+        @ if (mImageReader != null){
+        @     mImageReader.close();
+        @     mImageReader = null;
+        @ }
+    }
+}
+
+# ===
+
+类 屏幕录制类 <公开 注释 = "  火山屏幕录制类." 注释 = "  本类仅适用于21(Android5.0)或21(Android5.0)以上的安卓设备."
+        注释 = "  请注意: 本类您不可直接执行\"初始化\"或\"录制\"方法进行录制屏幕,您需要先执行\"申请权限\"方法进行录屏"
+        注释 = "权限申请,安卓设备会弹出一个是否允许的对话框,当您选择\"允许\"或\"拒绝\"时,\"申请权限\"方法将会以窗口事件"
+        注释 = "\"通知_获得返回数据\"通知您已经获得了或者未获得该权限,在\"通知_获得返回数据\"事件中,只有请求码为\"-1\"时" 注释 = "您才可以编写执行\"初始化\"方法."
+        @文档 = "category = \"视频截屏\"" @安卓.系统需求 = 21
+        @java.导入 = "android.media.projection.MediaProjectionManager\nandroid.media.projection.MediaProjection\nandroid.content.Context\nandroid.media.ImageReader\nandroid.hardware.display.VirtualDisplay\nandroid.os.Handler\nandroid.os.Looper\nandroid.graphics.PixelFormat\nandroid.hardware.display.DisplayManager\nandroid.media.Image\nandroid.graphics.Bitmap\njava.nio.ByteBuffer\nandroid.os.Handler\nandroid.view.Display\nandroid.view.WindowManager\nandroid.os.HandlerThread"
+        @安卓.权限需求 = 安卓权限.写外部存储 @安卓.权限需求 = 安卓权限.录音>
+{
+    变量 媒体录制器 <参考 类型 = 媒体录制类>
+
+    方法 申请权限 <公开 注释 = "  申请录屏权限." 注释 = "  本方法仅用于在21(Android5.1)或高于21(Android5.1)的设备上申请录屏权限,只有您"
+            注释 = "同意权限之后,才可以继续使用本类方法\"初始化\"对录制器进行初始化,然后进行录屏操作.">
+    参数 所请求截图窗口 <类型 = 安卓窗口 注释 = "所欲调用本方法的窗口">
+    参数 录屏请求码 <类型 = 整数 注释 = "自定义请求码,用于在返回数据中区分数据来源.">
+    {
+        @ mProjectionManager = (MediaProjectionManager) @<所请求截图窗口>.getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+        @ @<所请求截图窗口>.startActivityForResult (mProjectionManager.createScreenCaptureIntent(), @<录屏请求码>);
+        @ context = @<所请求截图窗口>;
+    }
+
+    方法 初始化 <公开 类型 = 逻辑型 注释 = "  初始化屏幕录制器" 注释 = "  请注意:在执行本方法之前,您必须先申请录屏权限,只有您同意" 注释 = "录屏权限之后,才可以使用本方法初始化录制器."
+            注释 = "  本方法具有返回值,返回值为逻辑型,代表着内部初始化录制器是否" 注释 = "成功,返回真为成功,返回假为失败,只有本方法返回真时,您才可以继续" 注释 = "执行方法\"录制\"进行屏幕录制." 注释 = ""
+            注释 = "  本方法执行失败可能:" 注释 = "    1.您所指定的参数不正确(所有公开的录制参数,错误的指定都有可能造成初始化失败)." 注释 = "    2.你的APP没有获得\"写外部储存\"和\"录音\"权限."
+            @禁止流程检查 = 真>
+    参数 返回数据 <类型 = 启动信息类 注释 = "窗口\"通知_获得返回数据\"中的\"所返回结果信息\".">
+    参数 录制保存路径 <类型 = 文本型 注释 = "设置视频保存到指定位置(路径/文件名)" "">
+    参数 录制视频方向 <类型 = 整数 注释 = "支持的角度是0,90,180和270度." @默认值 = 0>
+    参数 录制视频宽度 <类型 = 整数 注释 = "所生成视频宽度,-1为程序内使用默认宽度." @默认值 = -1>
+    参数 录制视频高度 <类型 = 整数 注释 = "所生成视频高度,-1为程序内使用默认高度." @默认值 = -1>
+    参数 录制像素密度 <类型 = 整数 注释 = "录制视频像素密度,-1为程序内使用默认密度." @默认值 = -1>
+    参数 录制音频来源 <类型 = 媒体录制音频源 注释 = "设置音频来源" @默认值 = 媒体录制音频源.麦克风>
+    参数 视频输出格式 <类型 = 媒体录制输出格式 注释 = "设置视频输出格式" @默认值 = 媒体录制输出格式.THREE_GPP>
+    参数 录制视频编码 <类型 = 媒体录制视频编码 注释 = "设置视频视频录制编码" @默认值 = 媒体录制视频编码.H264>
+    参数 录制音频编码 <类型 = 媒体录制音频编码 注释 = "设置音频录制编码" @默认值 = 媒体录制音频编码.ACC>
+    参数 录制视频比特率 <类型 = 整数 注释 = "设置录制比特率,默认为5 * 1024 * 1024" @默认值 = 5242880>
+    参数 录制视频采样率 <类型 = 整数 注释 = "设置视频采样率,可选值有25,30,40,60." @默认值 = 60>
+    {
+        @ WindowManager window = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
+        @ Display mDisplay = window.getDefaultDisplay();
+        @ android.util.DisplayMetrics metrics = new android.util.DisplayMetrics();
+        @ mDisplay.getRealMetrics(metrics);
+        @ @<录制视频宽度> = @<录制视频宽度> == -1 ? metrics.widthPixels  : @<录制视频宽度>;
+        @ @<录制视频高度> = @<录制视频高度> == -1 ? metrics.heightPixels : @<录制视频高度>;
+        @ @<录制像素密度> = @<录制像素密度> == -1 ? metrics.densityDpi   : @<录制像素密度>;
+
+        媒体录制器 = 新建对象 (媒体录制类)
+        媒体录制器.置录制方向 (录制视频方向)
+        媒体录制器.置音频源 (录制音频来源)
+        媒体录制器.置视频源 (媒体录制视频来源.表面)
+        媒体录制器.置输出文件名 (录制保存路径)
+        媒体录制器.置输出格式 (视频输出格式)  // // @ @<媒体录制器>.setProfile (android.media.CamcorderProfile.get(android.media.CamcorderProfile.QUALITY_HIGH));
+        媒体录制器.置视频尺寸 (录制视频宽度, 录制视频高度)
+        媒体录制器.置视频编码 (录制视频编码)
+        媒体录制器.置音频编码 (录制音频编码)
+        媒体录制器.置视频编码比特率 (录制视频比特率)
+        媒体录制器.置视频采样率 (录制视频采样率)
+        媒体录制器.准备 ()
+        @ try {
+        @     sMediaProjection = mProjectionManager.getMediaProjection(android.app.Activity.RESULT_OK, @<返回数据>);
+        @     mVirtualDisplay = sMediaProjection.createVirtualDisplay("MainScreen", @<录制视频宽度>, @<录制视频高度>, @<录制像素密度>, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, @<媒体录制器>.getSurface(), null, null);
+        @ } catch (@dt<基本异常类> e) {
+        @    @<停止> (); // 这种异常错误,基本上都是因为用户自己指定参数所导致,比如指定的宽度/高度大于设备的真实宽度/高度.
+        @    return false;
+        @ }
+        @ return true;
+    }
+
+    方法 录制 <公开 注释 = "  开始录制" 注释 = "  请注意:执行本方法之前,您必须先执行\"申请权限\"\"初始化\"这两个方法" 注释 = "只有这两个方法执行无误,您才可以执行本方法进行录制.">
+    {
+        媒体录制器.开始 ()
+    }
+
+    方法 停止 <公开 注释 = "  停止录制" 注释 = "  请注意: 执行本方法将会停止录制并且释放录制器,如果您在停止之" 注释 = "后想要重新录制,请重新执行\"申请权限\"\"初始化\"\"录制\"等方法.">
+    {
+        如果 (媒体录制器 != 空对象)
+        {
+            媒体录制器.停止 ()
+            媒体录制器.释放 ()
+        }
+        @ if (mVirtualDisplay != null)
+        @    mVirtualDisplay.release();
+        @ if (sMediaProjection != null)
+        @    sMediaProjection.stop();
+    }
+
+    # @begin
+    #     Context context;
+    #     MediaProjectionManager mProjectionManager;
+    #     MediaProjection sMediaProjection;
+    #     VirtualDisplay mVirtualDisplay;
+    # @end
+}
+
+类 蜂鸣器类 <公开 注释 = "调用系统蜂鸣器发出声音" 折叠 @别名 = "android.media.ToneGenerator" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 蜂鸣器类 @嵌入式方法 = "">
+    参数 声音类型 <类型 = 音频流类型 注释 = "默认为闹钟提示音" @默认值 = 音频流类型.闹钟>
+    参数 音量 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ new android.media.ToneGenerator((int)@<声音类型>,@<音量>)
+    }
+
+    方法 音频回话ID <公开 静态 属性读 类型 = 整数 返回值注释 = "返回音频会话 ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 蜂鸣器类>
+    {
+        @ @<当前对象>.getAudioSessionId()
+    }
+
+    方法 释放 <公开 静态 注释 = "释放蜂鸣器" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 蜂鸣器类>
+    {
+        @ @<当前对象>.release()
+    }
+
+    方法 播放 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 蜂鸣器类>
+    参数 声音类型 <类型 = 蜂鸣器声音类型 @默认值 = 蜂鸣器声音类型.通话保护警告音>
+    参数 持续时间 <类型 = 整数 注释 = "单位毫秒" @默认值 = 2000>
+    {
+        @ @<当前对象>.startTone((int)@<声音类型>, @<持续时间>)
+    }
+}
+
+类 蜂鸣器声音类型 <公开 折叠 @文档 = "category = \"音频管理.辅助类\"" @常量类 = 整数>
+{
+    常量 自动重拨警告音 <公开 值 = @android.media.ToneGenerator.TONE_CDMA_ALERT_AUTOREDIAL_LITE>
+    常量 通话保护警告音 <公开 值 = @android.media.ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD>
+    常量 通话警告音 <公开 值 = @android.media.ToneGenerator.TONE_CDMA_ALERT_INCALL_LITE>
+    常量 网络警告音 <公开 值 = @android.media.ToneGenerator.TONE_CDMA_ALERT_NETWORK_LITE>
+}
+
+类 音频流类型 <公开 注释 = "本类表示不同的音频流类型" @文档 = "category = \"音频管理.辅助类\"" @常量类 = 整数>
+{
+    常量 辅助音 <公开 值 = @android.media.AudioManager.STREAM_ACCESSIBILITY 注释 = "用于辅助功能相关的音频，例如屏幕阅读器或语音提示.">
+    常量 闹钟 <公开 值 = @android.media.AudioManager.STREAM_ALARM 注释 = "闹钟提示音">
+    常量 按键音 <公开 值 = @android.media.AudioManager.STREAM_DTMF 注释 = "用于发送电话按键信号的音频，例如拨号音或触摸屏键盘的按键声.">
+    常量 音乐声 <公开 值 = @android.media.AudioManager.STREAM_MUSIC 注释 = "用于播放媒体文件、音乐或其他音频内容.">
+    常量 通知音 <公开 值 = @android.media.AudioManager.STREAM_NOTIFICATION 注释 = "用于播放通知音，例如短信提示音或应用程序通知声.">
+    常量 电话铃声 <公开 值 = @android.media.AudioManager.STREAM_RING 注释 = "用于播放电话铃声">
+    常量 系统音效 <公开 值 = @android.media.AudioManager.STREAM_SYSTEM 注释 = "用于播放系统音效，例如按键声或开机音.">
+    常量 通话音效 <公开 值 = @android.media.AudioManager.STREAM_VOICE_CALL 注释 = "用于进行语音通话的音频流">
+}

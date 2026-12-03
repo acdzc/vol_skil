@@ -1,0 +1,624 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.功能.欢迎窗口 <注释 = "提供一个程序启动时可以使用的欢迎窗口类">
+
+类 欢迎窗口类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于快速实现一个软件启动欢迎页面." 注释 = "包括单图欢迎页,多图指引欢迎页." 编辑时信息 = "29552C, 0, 0, 0"
+        @外部基础类 = "android.app.Activity"
+        @安卓.附加清单 = "<\\@manifest\\@application ><activity android:name=\"@sn<current_class>\"/> </@application>"
+        @安卓.外部资源 = "splash_activity\\res" @强制依赖 = "视图容器"
+        @java.导入.安卓X忽略 = "android.support.v4.view.ViewPager\nandroid.support.v4.view.PagerAdapter"
+        @java.导入.安卓X = "androidx.viewpager.widget.ViewPager\nandroidx.viewpager.widget.PagerAdapter" @安卓.编译时系统需求 = 28>
+{
+    变量 跳过按钮背景 <类型 = 可绘制资源 值 = "splash_activity\\skipbackground.xml">
+    变量 跳过按钮状态背景 <静态 参考 类型 = 状态到图像表>
+    变量 开始按钮状态背景 <静态 参考 类型 = 状态到图像表>
+    变量 倒计时对象 <类型 = 时钟类 周期 = 1000>
+    变量 跳过位置 <静态 类型 = 整数 值 = 4>
+    变量 开始按钮模式 <静态 类型 = 整数 值 = 2>
+    变量 未结束标题 <静态 类型 = 文本型 值 = "下一页">
+    变量 指示器模式 <静态 类型 = 整数 值 = 1>
+
+    # @begin
+    #
+    # static boolean FULLSCREEN = false; //是否全屏.
+    # static boolean BACKKEY = false; //是否支持返回键退场.
+    # static int screen_mode = -1;
+    #
+    # static int[] idimglist = null; //id资源背景列表.
+    # static android.graphics.Bitmap[] bitimglist = null; //位图背景列表.
+    # static int backgroundmode = 2; //背景缩放方式.
+    # android.widget.ImageView.ScaleType s; //缩放枚举对象.
+    #
+    # static int timecount = 3; //倒计时.
+    # static boolean displaytime = false; //是否显示倒计时.
+    #
+    # static int idskip; //跳过按钮id资源背景.
+    # static String titleskip = "跳过"; //跳过按钮标题文本.
+    # static int titlesize = 0; //跳过按钮标题文本尺寸.
+    # static int titlecolor = 0; //跳过按钮标题颜色.
+    # android.widget.TextView skipbtn = null; //跳过按钮对象.
+    # static int skipbtnDisplay = 0; //是否显示跳过按钮,0显示(默认)
+    #
+    # static int idskip2; //开始按钮id资源背景.
+    # static String title2skip = "开始体验"; //开始按钮标题文本.
+    # static int title2size = 0; //开始按钮标题文本尺寸.
+    # static int title2color = 0; //开始按钮标题颜色.
+    #
+    # ViewPager vp = null; //滑动容器对象.
+    # java.util.List<android.widget.ImageView> imageViewList = null; //装载图片的组件列表.
+    #
+    # @Override protected void onCreate(android.os.Bundle savedInstanceState) {
+    #     super.onCreate(savedInstanceState); 
+    #     requestWindowFeature (android.view.Window.FEATURE_NO_TITLE); //隐藏标题.
+    #     if (FULLSCREEN)  //全屏?
+    #         getWindow ().setFlags (android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN, android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN);
+    #     setContentView(@<资源反射工具类.取布局器资源ID>("activity_splash")); //载入布局.
+    #     if (savedInstanceState != null && savedInstanceState.getBoolean("isSaveInstanceState")){    //从其他状态恢复过来?
+    #         idimglist = savedInstanceState.getIntArray("idimglist");
+    #         bitimglist = (android.graphics.Bitmap[])savedInstanceState.getParcelableArray("bitimglist");
+    #         FULLSCREEN = savedInstanceState.getBoolean("FULLSCREEN");
+    #         BACKKEY = savedInstanceState.getBoolean("BACKKEY");
+    #         backgroundmode = savedInstanceState.getInt("backgroundmode");
+    #         timecount = savedInstanceState.getInt("timecount");
+    #         displaytime = savedInstanceState.getBoolean("displaytime");
+    #         idskip = savedInstanceState.getInt("idskip");
+    #         titleskip = savedInstanceState.getString("titleskip");
+    #         titlesize = savedInstanceState.getInt("titlesize");
+    #         titlecolor = savedInstanceState.getInt("titlecolor");
+    #         skipbtnDisplay = savedInstanceState.getInt("skipbtnDisplay");
+    #         title2skip = savedInstanceState.getString("title2skip");
+    #         title2size = savedInstanceState.getInt("title2size");
+    #         title2color = savedInstanceState.getInt("title2color");
+    #         screen_mode = savedInstanceState.getInt("screen_mode");
+    #     }
+    #     //定义屏幕方向
+    #     if (screen_mode != -1)
+    #         setRequestedOrientation(screen_mode);
+    #     //初始化跳过按钮.
+    #     skipbtn = (android.widget.TextView)findViewById(@<资源反射工具类.取资源ID>("skip"));
+    #     //定义位置.
+    #     android.widget.RelativeLayout.LayoutParams skipparams = (android.widget.RelativeLayout.LayoutParams ) skipbtn.getLayoutParams();
+    #     if(@<跳过位置> == 1){
+    #         skipparams.removeRule(android.widget.RelativeLayout.ALIGN_PARENT_BOTTOM);
+    #         skipparams.removeRule(android.widget.RelativeLayout.ALIGN_PARENT_END);
+    #     }else if (@<跳过位置> == 2){
+    #         skipparams.removeRule(android.widget.RelativeLayout.ALIGN_PARENT_BOTTOM);
+    #         skipparams.removeRule(android.widget.RelativeLayout.ALIGN_PARENT_START);
+    #     }else if (@<跳过位置> == 3){
+    #         skipparams.removeRule(android.widget.RelativeLayout.ALIGN_PARENT_TOP);
+    #         skipparams.removeRule(android.widget.RelativeLayout.ALIGN_PARENT_END);
+    #     }else if (@<跳过位置> == 4){
+    #         skipparams.removeRule(android.widget.RelativeLayout.ALIGN_PARENT_TOP);
+    #         skipparams.removeRule(android.widget.RelativeLayout.ALIGN_PARENT_START);
+    #     }
+    #     skipbtn.setLayoutParams(skipparams);
+    #
+    #     skipbtn.setText(titleskip);
+    #     if (titlecolor != 0)
+    #         skipbtn.setTextColor(titlecolor); //置标题文本色.
+    #     if (idskip != 0)
+    #         skipbtn.setBackgroundResource(idskip);
+    #     else if(@<跳过按钮状态背景> != null)
+    #         skipbtn.setBackground(@<跳过按钮状态背景.创建>());
+    #     else
+    #         skipbtn.setBackgroundResource(@<跳过按钮背景>);
+    #     if (displaytime) //显示倒计时?
+    #         skipbtn.setText(titleskip + " "+ timecount); //中间补一空格.
+    #     if (titlesize != 0)
+    #         skipbtn.setTextSize(titlesize); //置标题文本大小.
+    #     skipbtn.setOnClickListener(new android.view.View.OnClickListener() { 
+    #         @Override public void onClick(android.view.View v) { 
+    #             finish();
+    #         }
+    #     });
+    #
+    #     skipbtn.setVisibility(skipbtnDisplay); //按钮可视模式
+    #
+    #     //初始化背景组件.
+    #     android.widget.ImageView imageview = (android.widget.ImageView)findViewById(@<资源反射工具类.取资源ID>("background"));
+    #     s = (backgroundmode == @<图片缩放方式.缩放> ? android.widget.ImageView.ScaleType.FIT_XY :
+    #     backgroundmode == @<图片缩放方式.缩放居左上> ? android.widget.ImageView.ScaleType.FIT_START :
+    #     backgroundmode == @<图片缩放方式.缩放居中> ? android.widget.ImageView.ScaleType.FIT_CENTER :
+    #     backgroundmode == @<图片缩放方式.缩放居右下> ? android.widget.ImageView.ScaleType.FIT_END :
+    #     backgroundmode == @<图片缩放方式.缩放剪切居中> ? android.widget.ImageView.ScaleType.CENTER_CROP :
+    #     backgroundmode == @<图片缩放方式.不缩放居中> ? android.widget.ImageView.ScaleType.CENTER :
+    #     backgroundmode == @<图片缩放方式.内置居中> ? android.widget.ImageView.ScaleType.CENTER_INSIDE :
+    #     android.widget.ImageView.ScaleType.FIT_CENTER);
+    #     imageview.setScaleType (s);
+    #     //初始化多图导航开始按钮.
+    #     final android.widget.TextView skipbtn2 = (android.widget.TextView)findViewById(@<资源反射工具类.取资源ID>("skip2"));
+    #     if (@<开始按钮模式> == 1 && (idimglist.length > 1 || bitimglist.length > 1)){
+    #         skipbtn2.setVisibility(0);
+    #         skipbtn2.setText(@<未结束标题>);
+    #     }else{
+    #         skipbtn2.setText(title2skip);
+    #     }
+    #     if (title2color != 0)
+    #         skipbtn2.setTextColor(title2color); //置标题文本色.
+    #     if (title2size != 0)
+    #         skipbtn2.setTextSize(title2size); //置标题文本大小.
+    #     if (idskip2 != 0)
+    #         skipbtn2.setBackgroundResource(idskip2);
+    #     else if(@<开始按钮状态背景> != null)
+    #         skipbtn2.setBackground(@<开始按钮状态背景.创建>());
+    #     else
+    #         skipbtn2.setBackgroundResource(@<跳过按钮背景>); //如果都为null或0即显示默认背景.
+    #
+    #     //初始化滑动容器.
+    #     vp = (ViewPager)findViewById(@<资源反射工具类.取资源ID>("splash_vp"));
+    #
+    #     if (idimglist != null){ //资源图片?
+    #         if (idimglist.length == 1){ //单张图,直接显示
+    #             imageview.setImageDrawable (@<位图可绘制对象类.从资源创建> (idimglist[0], 0));
+    #             imageview.setVisibility(0);
+    #             vp.setVisibility(8);
+    #             @<倒计时对象.启动>(); //启动倒计时.
+    #         }else if (idimglist.length > 1){ //多张图,初始化导航页.
+    #             if (@<指示器模式> == 1){
+    #                 skipbtn.setText("1/" + idimglist.length);
+    #                 skipbtn.setOnClickListener(null); //单击监听置空.
+    #             }else if (@<指示器模式> == 2){
+    #                 skipbtn.setText(titleskip + " " + "1/" + idimglist.length);
+    #             }else if (@<指示器模式> == 3){
+    #                 skipbtn.setText("1");
+    #                 skipbtn.setOnClickListener(null); //单击监听置空.
+    #             }else{ //默认模式
+    #                 skipbtn.setText("1/" + idimglist.length);
+    #                 skipbtn.setOnClickListener(null); //单击监听置空.
+    #             }
+    #             vp.setVisibility(0); //显示滑动组件并填充数据.
+    #             imageview.setVisibility(8);
+    #             imageViewList = new java.util.ArrayList<android.widget.ImageView>();
+    #             for (int i = 0; i< idimglist.length; i++){ //取出所有所设置的可绘制资源并给图片框设置.
+    #                 android.widget.ImageView iv = new android.widget.ImageView(this);
+    #                 iv.setScaleType (s); //设置缩放模式.
+    #                 iv.setImageDrawable (@<位图可绘制对象类.从资源创建> (idimglist[i], 0));
+    #                 imageViewList.add(iv);
+    #             }
+    #             vp.setAdapter(new SplashAdapter());
+    #             vp.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+    #                 @Override public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {} //滑动.
+    #                 @Override public void onPageSelected(int position) { 
+    #                     if (@<指示器模式> == 1){
+    #                         skipbtn.setText(position + 1 + "/" + idimglist.length);
+    #                     }else if (@<指示器模式> == 2){
+    #                         skipbtn.setText(titleskip + " " + (position + 1) + "/" + idimglist.length);
+    #                     }else if (@<指示器模式> == 3){
+    #                         skipbtn.setText(position + 1 +"");
+    #                     }
+    #                     if (@<开始按钮模式> == 1){
+    #                         if (position + 1 == idimglist.length)
+    #                             skipbtn2.setText(title2skip);
+    #                         else
+    #                             skipbtn2.setText(@<未结束标题>);
+    #                     }else{
+    #                         if (position + 1 == idimglist.length)
+    #                             skipbtn2.setVisibility(0);
+    #                         else
+    #                             skipbtn2.setVisibility(8);
+    #                     }
+    #                 }
+    #                 @Override public void onPageScrollStateChanged(int state) {}
+    #                 
+    #             });
+    #         }
+    #     }else if (bitimglist != null){
+    #         if (bitimglist.length == 1){ //单张图,直接显示
+    #             imageview.setImageBitmap (bitimglist[0]);
+    #             imageview.setVisibility(0);
+    #             vp.setVisibility(8);
+    #             @<倒计时对象.启动>(); //启动倒计时.
+    #         }else if (bitimglist.length > 1){ //多张图,初始化导航页.
+    #             if (@<指示器模式> == 1){
+    #                 skipbtn.setText("1/" + idimglist.length);
+    #                 skipbtn.setOnClickListener(null); //单击监听置空.
+    #             }else if (@<指示器模式> == 2){
+    #                 skipbtn.setText("跳过 " + "1/" + idimglist.length);
+    #             }else if (@<指示器模式> == 3){
+    #                 skipbtn.setText("1");
+    #                 skipbtn.setOnClickListener(null); //单击监听置空.
+    #             }else{ //默认模式
+    #                 skipbtn.setText("1/" + idimglist.length);
+    #                 skipbtn.setOnClickListener(null); //单击监听置空.
+    #             }
+    #             vp.setVisibility(0); //显示滑动组件并填充数据.
+    #             imageview.setVisibility(8);
+    #             imageViewList = new java.util.ArrayList<android.widget.ImageView>();
+    #             for (int i = 0; i< bitimglist.length; i++){ //取出所有所设置的位图数据并给图片框设置.
+    #                 android.widget.ImageView iv = new android.widget.ImageView(this);
+    #                 iv.setScaleType (s); //设置缩放模式.
+    #                 iv.setImageBitmap(bitimglist[i]);
+    #                 imageViewList.add(iv);
+    #             }
+    #             vp.setAdapter(new SplashAdapter());
+    #             vp.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+    #                 @Override public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {}
+    #                 @Override public void onPageSelected(int position) { 
+    #                     if (@<指示器模式> == 1){
+    #                         skipbtn.setText(position + 1 + "/" + bitimglist.length);
+    #                     }else if (@<指示器模式> == 2){
+    #                         skipbtn.setText(titleskip + " " + (position + 1) + "/" + bitimglist.length);
+    #                     }else if (@<指示器模式> == 3){
+    #                         skipbtn.setText(position + 1 +"");
+    #                     }
+    #                     if (@<开始按钮模式> == 1){
+    #                         if (position + 1 == idimglist.length)
+    #                             skipbtn2.setText(title2skip);
+    #                         else
+    #                             skipbtn2.setText(@<未结束标题>);
+    #                     }else{
+    #                         if (position + 1 == idimglist.length)
+    #                             skipbtn2.setVisibility(0);
+    #                         else
+    #                             skipbtn2.setVisibility(8);
+    #                     }
+    #                 }
+    #                 @Override public void onPageScrollStateChanged(int state) {}
+    #                 });
+    #             }
+    #         }
+    #     skipbtn2.setOnClickListener(new android.view.View.OnClickListener() {
+    #         @Override public void onClick(android.view.View v) { 
+    #             if (@<开始按钮模式> == 1){
+    #                 if (vp.getCurrentItem() + 1 < imageViewList.size()){
+    #                     vp.setCurrentItem(vp.getCurrentItem() + 1);
+    #                 }else{
+    #                     finish();
+    #                 }
+    #             }else{
+    #                 finish();
+    #             }
+    #         }
+    #     });
+    # }
+    #
+    # @Override protected void onDestroy() { //欢迎页退场
+    #     @<倒计时对象.周期> = 0;
+    #     @<倒计时对象.停止>(); //时钟置空停止.
+    #     @<恢复初始状态>();
+    #     super.onDestroy();
+    # }
+    #
+    # @Override public boolean onKeyDown(int keyCode, android.view.KeyEvent event) {
+    #     if (keyCode == android.view.KeyEvent.KEYCODE_BACK){ //是否回退键?
+    #         if (!BACKKEY)
+    #             return true;
+    #     }
+    #     return super.onKeyDown(keyCode, event);
+    # }
+    #
+    # //定义个滑动组件的适配器.
+    # class SplashAdapter extends PagerAdapter {
+    #     @Override public int getCount() { 
+    #         return imageViewList.size(); //页面数量.
+    #     }
+    #
+    #     @Override public boolean isViewFromObject(android.view.View view, Object object) {
+    #         return view == object;
+    #     }
+    #
+    #     @Override public void destroyItem(android.view.ViewGroup container, int position, Object object) {
+    #         container.removeView((android.view.View) object); //销毁.
+    #     }
+    #
+    #     @Override public Object instantiateItem(android.view.ViewGroup container, int position) {
+    #         android.widget.ImageView iv = imageViewList.get(position);
+    #         container.addView(iv);// 1.向ViewPager中添加一个图片框对象
+    #         return iv; // 2.返回当前添加的view对象
+    #     }
+    # }
+    #
+    # @Override
+    # protected void onSaveInstanceState(android.os.Bundle outState) {
+    #     super.onSaveInstanceState(outState);
+    #     outState.putIntArray("idimglist", idimglist);
+    #     outState.putParcelableArray("bitimglist", bitimglist);
+    #     outState.putBoolean("FULLSCREEN", FULLSCREEN);
+    #     outState.putBoolean("BACKKEY", BACKKEY);
+    #     outState.putInt("backgroundmode", backgroundmode);
+    #     outState.putInt("timecount", timecount);
+    #     outState.putBoolean("displaytime", displaytime);
+    #     outState.putInt("idskip", idskip);
+    #     outState.putString("titleskip", titleskip);
+    #     outState.putInt("titlesize", titlesize);
+    #     outState.putInt("titlecolor", titlecolor);
+    #     outState.putInt("skipbtnDisplay", skipbtnDisplay);
+    #     outState.putString("title2skip", title2skip);
+    #     outState.putInt("title2size", title2size);
+    #     outState.putInt("title2color", title2color);
+    #     outState.putInt("screen_mode", screen_mode);
+    #     outState.putBoolean("isSaveInstanceState", true);
+    # }
+    #
+    # @end
+
+    方法 屏幕方向 <公开 属性写 注释 = "设置欢迎窗口所欲使用屏幕前方向.">
+    参数 是否为纵向 <类型 = 逻辑型 注释 = "为真则设置为纵向,为假则设置为横向." @常量参数 = 真>
+    {
+        @ screen_mode = @<是否为纵向> ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE;
+    }
+
+    方法 跳过按钮标题 <公开 属性写 注释 = "为欢迎窗口对象的跳过按钮设置标题文本,例如: \"开始体验\"." 注释 = "注意:该按钮仅在单图模式下生效.">
+    参数 标题 <类型 = 文本型 注释 = "提供所欲设置的标题文本." @默认值 = "跳过">
+    {
+        @ titleskip = @<标题>;
+    }
+
+    方法 跳过按钮可视 <公开 属性写 注释 = "为欢迎窗口对象的跳过按钮设置可视状态.">
+    参数 可视状态 <类型 = 组件可视状态 @默认值 = 组件可视状态.可视>
+    {
+        @ skipbtnDisplay = @<可视状态>;
+    }
+
+    方法 跳过按钮标题字体大小 <公开 属性写 注释 = "为欢迎窗口对象的跳过按钮设置标题文本尺寸." 注释 = "注意:该按钮仅在单图导航模式下生效,如果处于多图模式,本方法将会设置数字指示器的文本大小.">
+    参数 字体大小 <类型 = 整数 注释 = "如提供0则表示使用默认字体大小." @默认值 = 0>
+    {
+        @ titlesize = @<字体大小>;
+    }
+
+    方法 跳过按钮标题 <公开 属性读 类型 = 文本型 注释 = "获取欢迎窗口对象的跳过按钮标题文本." @禁止流程检查 = 真>
+    {
+        @ return titleskip;
+    }
+
+    方法 跳过按钮可视 <公开 属性读 类型 = 组件可视状态 注释 = "获取欢迎窗口对象的跳过按钮的可视状态." @禁止流程检查 = 真>
+    {
+        @ return skipbtnDisplay;
+    }
+
+    方法 跳过按钮标题字体大小 <公开 属性读 类型 = 整数 注释 = "获取欢迎窗口对象的跳过按钮文本尺寸大小." 返回值注释 = "返回0表示使用的默认字体大小." @禁止流程检查 = 真>
+    {
+        @ return titlesize;
+    }
+
+    方法 开始按钮结束标题 <公开 属性写 注释 = "为欢迎窗口对象的开始按钮设置结束标题文本,例如: \"开始体验\"." 注释 = "注意:该按钮仅在多图导航模式下生效.">
+    参数 标题 <类型 = 文本型 注释 = "提供所欲设置的标题文本." @默认值 = "开始体验">
+    {
+        @ title2skip = @<标题>;
+    }
+
+    方法 开始按钮标题字体大小 <公开 属性写 注释 = "为欢迎窗口对象的开始按钮设置标题文本尺寸." 注释 = "注意:该按钮仅在多图导航模式下生效.">
+    参数 字体大小 <类型 = 整数 注释 = "如提供0则表示使用默认字体大小." @默认值 = 0>
+    {
+        @ title2size = @<字体大小>;
+    }
+
+    方法 开始按钮结束标题 <公开 属性读 类型 = 文本型 注释 = "获取欢迎窗口对象的开始按钮结束标题文本." @禁止流程检查 = 真>
+    {
+        @ return title2skip;
+    }
+
+    方法 开始按钮标题字体大小 <公开 属性读 类型 = 整数 注释 = "获取欢迎窗口对象的文本尺寸大小." 返回值注释 = "返回0表示使用的默认字体大小." @禁止流程检查 = 真>
+    {
+        @ return title2size;
+    }
+
+    方法 跳过按钮字体颜色 <公开 属性写 注释 = "为欢迎窗口对象的跳过按钮设置标题文本颜色." 注释 = "注意:如果欢迎页为多图导航页时,本方法将会设置数字指示器文字颜色.">
+    参数 颜色 <类型 = 整数 注释 = "如提供0则表示使用默认字体颜色." @默认值 = 0>
+    {
+        @ titlecolor = @<颜色>;
+    }
+
+    方法 跳过按钮字体颜色 <公开 属性读 类型 = 整数 注释 = "为欢迎窗口对象的跳过按钮设置标题文本颜色." 注释 = "注意:如果欢迎页为多图导航页时,本方法将会设置数字指示器文字颜色." 返回值注释 = "返回0表示默认颜色."
+            @禁止流程检查 = 真>
+    {
+        @ return titlecolor;
+    }
+
+    方法 开始按钮字体颜色 <公开 属性写 注释 = "为欢迎窗口对象的开始按钮设置标题文本颜色." 注释 = "注意:该按钮仅在多图导航模式下生效.">
+    参数 颜色 <类型 = 整数 注释 = "如提供0则表示使用默认字体颜色." @默认值 = 0>
+    {
+        @ title2color = @<颜色>;
+    }
+
+    方法 开始按钮字体颜色 <公开 属性读 类型 = 整数 注释 = "获取欢迎窗口对象的开始按钮标题文本颜色." 返回值注释 = "返回0表示默认颜色." @禁止流程检查 = 真>
+    {
+        @ return title2color;
+    }
+
+    方法 开始按钮状态背景图 <公开 属性写 注释 = "为欢迎窗口对象的开始按钮设置状态背景." 注释 = "注意:该按钮仅在多图导航模式下生效.">
+    参数 状态背景图对象 <类型 = 状态到图像表 注释 = "提供所欲设置的状态图像对象.">
+    {
+        开始按钮状态背景 = 状态背景图对象
+    }
+
+    方法 开始按钮状态背景图 <公开 属性读 类型 = 状态到图像表 注释 = "获取欢迎窗口对象的开始按钮状态背景.">
+    {
+        返回 (开始按钮状态背景)
+    }
+
+    方法 跳过按钮位置 <公开 属性写 注释 = "设置欢迎窗口对象的跳过按钮处于屏幕的位置,如不设置将默认位于屏幕右下角." 注释 = "如果处于多图导航模式,本方法将定义数字指示器的位置.">
+    参数 位置 <类型 = 整数 注释 = "提供所欲设置按钮的位置整数,以下为可选值." 注释 = "1,置跳过按钮于屏幕左上角." 注释 = "2,置跳过按钮于屏幕右上角." 注释 = "3,置跳过按钮于屏幕左下角."
+            注释 = "4,置跳过按钮于屏幕右下角.">
+    {
+        跳过位置 = 位置
+    }
+
+    方法 跳过按钮位置 <公开 属性读 类型 = 整数 注释 = "为欢迎窗口对象的跳过按钮设置状态背景." 注释 = "注意:如果欢迎页为多图导航页时,本方法将会设置数字指示器的状态背景图." 返回值注释 = "1,置跳过按钮于屏幕左上角."
+            返回值注释 = "2,置跳过按钮于屏幕右上角." 返回值注释 = "3,置跳过按钮于屏幕左下角." 返回值注释 = "4,置跳过按钮于屏幕右下角.">
+    {
+        返回 (跳过位置)
+    }
+
+    方法 跳过按钮状态背景图 <公开 属性写 注释 = "为欢迎窗口对象的跳过按钮设置状态背景." 注释 = "注意:如果欢迎页为多图导航页时,本方法将会设置数字指示器的状态背景图.">
+    参数 状态背景图对象 <类型 = 状态到图像表 注释 = "提供所欲设置的状态图像对象.">
+    {
+        跳过按钮状态背景 = 状态背景图对象
+    }
+
+    方法 跳过按钮状态背景图 <公开 属性读 类型 = 状态到图像表 注释 = "获取欢迎窗口对象的跳过按钮状态背景.">
+    {
+        返回 (跳过按钮状态背景)
+    }
+
+    方法 跳过按钮背景图 <公开 属性写 注释 = "为欢迎页的跳过按钮设置背景." 注释 = "注意:如果欢迎页为多图导航页时,本方法将会设置数字指示器的背景图.">
+    参数 背景 <类型 = 可绘制资源 注释 = "提供所欲设置的背景资源.">
+    {
+        @ idskip = @<背景>;
+    }
+
+    方法 跳过按钮背景图 <公开 属性读 类型 = 可绘制资源 注释 = "获取欢迎窗口对象的跳过按钮背景." @禁止流程检查 = 真>
+    {
+        @ return idskip;
+    }
+
+    方法 开始按钮背景图 <公开 属性写 注释 = "为欢迎窗口对象的开始按钮设置背景." 注释 = "注意:该按钮仅在多图导航模式下生效.">
+    参数 背景 <类型 = 可绘制资源 注释 = "提供所欲设置的背景资源.">
+    {
+        @ idskip2 = @<背景>;
+    }
+
+    方法 开始按钮背景图 <公开 属性读 类型 = 可绘制资源 注释 = "获取欢迎窗口对象的开始按钮背景." @禁止流程检查 = 真>
+    {
+        @ return idskip2;
+    }
+
+    方法 开始按钮显示模式 <公开 属性写 注释 = "为欢迎窗口对象的开始按钮设置显示模式">
+    参数 显示模式 <类型 = 整数 注释 = "提供所欲设置的显示模式,可选值如下." 注释 = "1,所有页面均显示,如到最后一页按钮标题则变为所设置的跳过按钮标题." 注释 = "2,仅在最后一页显示.">
+    {
+        开始按钮模式 = 显示模式
+    }
+
+    方法 开始按钮未结束标题 <公开 属性写 注释 = "为欢迎窗口对象的开始按钮设置未结束标题,例如:\"下一页\".">
+    参数 标题 <类型 = 文本型 注释 = "提供所欲设置的标题文本.">
+    {
+        未结束标题 = 标题
+    }
+
+    方法 开始按钮未结束标题 <公开 属性读 类型 = 文本型 注释 = "获取欢迎窗口对象的开始按钮未结束标题.">
+    {
+        返回 (未结束标题)
+    }
+
+    方法 图片缩放方式 <公开 属性写 注释 = "设置当前欢迎窗口对象的图片缩放方式." 注释 = "注意:本方法将同时设置单图模式以及多图模式的缩放方式.">
+    参数 缩放方式 <类型 = 图片缩放方式 注释 = "提供所欲设置图片的缩放方式." @默认值 = 图片缩放方式.缩放剪切居中>
+    {
+        @ backgroundmode = @<缩放方式>;
+    }
+
+    方法 显示倒计时 <公开 属性读 类型 = 逻辑型 注释 = "获取当前欢迎窗口对象是否显示倒计时文本." 返回值注释 = "如果显示返回真,否则返回假." @禁止流程检查 = 真>
+    {
+        @ return displaytime;
+    }
+
+    方法 显示倒计时 <公开 属性写 注释 = "设置当前欢迎窗口对象是否显示倒计时文本,如不设置默认不显示." 注释 = "注意:如果当前欢迎页面为多图导航形式,本方法设置将无效.">
+    参数 是否显示 <类型 = 逻辑型 注释 = "是否在跳过按钮上显示一个倒计时数字.">
+    {
+        @ displaytime = @<是否显示>;
+    }
+
+    方法 多图指示器模式 <公开 属性读 类型 = 整数 注释 = "获取当前欢迎窗口对象的数字指示器显示模式." 返回值注释 = "1,默认模式.即显示类似于 \"1/3\" 类型指示器."
+            返回值注释 = "2,可跳过模式.即显示类似于 \"跳过 1/3\" 类型指示器." 返回值注释 = "3,简约模式.即仅显示 \"1\" 类型指示器,表示处于第几页面.">
+    {
+        返回 (指示器模式)
+    }
+
+    方法 多图指示器模式 <公开 属性写 注释 = "设置当前欢迎窗口对象的多图导航页面下数字指示器的显示模式." 注释 = "注意:如果当前欢迎页面为单图模式,设置将无效.">
+    参数 显示模式 <类型 = 整数 注释 = "提供所欲设置的指示器模式,可选值如下." 注释 = "1,默认模式.即显示类似于 \"1/3\" 类型指示器." 注释 = "2,可跳过模式.即显示类似于 \"跳过 1/3\" 类型指示器."
+            注释 = "3,简约模式.即仅显示 \"1\" 类型指示器,表示处于第几页面.">
+    {
+        指示器模式 = 显示模式
+    }
+
+    方法 倒计时时间 <公开 属性读 类型 = 整数 注释 = "获取欢迎窗口对象的倒计时时间." 返回值注释 = "返回倒计时时间,单位:秒." @禁止流程检查 = 真>
+    {
+        @ return timecount;
+    }
+
+    方法 倒计时时间 <公开 属性写 注释 = "获取欢迎窗口对象的倒计时时间,如不设置默认倒计时3秒." 注释 = "注意:如果当前欢迎页面为多图导航形式,本方法设置将无效." 返回值注释 = "返回倒计时时间,单位:秒.">
+    参数 时间 <类型 = 整数 注释 = "提供所欲设置的倒计时时间,单位:秒.">
+    {
+        @ timecount = @<时间>;
+    }
+
+    方法 回退键退出 <公开 属性读 类型 = 逻辑型 注释 = "获取欢迎窗口对象是否响应回退键退出." @禁止流程检查 = 真>
+    {
+        @ return BACKKEY;
+    }
+
+    方法 回退键退出 <公开 属性写 注释 = "设置欢迎窗口对象是否响应回退键,如果不设置则默认为假.">
+    参数 是否响应回退键 <类型 = 逻辑型 注释 = "如果响应回退键请提供真.">
+    {
+        @ BACKKEY = @<是否响应回退键>;
+    }
+
+    方法 全屏显示 <公开 属性读 类型 = 逻辑型 注释 = "获取欢迎窗口对象是否以全屏显示." @禁止流程检查 = 真>
+    {
+        @ return FULLSCREEN;
+    }
+
+    方法 全屏显示 <公开 属性写 注释 = "设置欢迎窗口对象是否以全屏显示(隐藏状态栏)." 注释 = "本方法不设置则默认为假.">
+    参数 是否全屏 <类型 = 逻辑型 注释 = "如果全屏显示请提供真.">
+    {
+        @ FULLSCREEN = @<是否全屏>;
+    }
+
+    # 方法 ---
+
+    方法 置资源欢迎图 <公开 注释 = "为欢迎页设置可绘制资源图片." 注释 = "注意:如果所提供图片仅单成员,将自动载入普通的欢迎图页面." 注释 = "如果所提供图片为两成员或以上,将自动载入导航页形式的欢迎图页面.">
+    参数 图片列表 <类型 = "可绘制资源 []" 注释 = "提供所欲设置的可绘制资源图片数组.">
+    {
+        @ idimglist = @<图片列表>;
+    }
+
+    方法 置位图欢迎图 <公开 注释 = "为欢迎页设置位图类型的图片." 注释 = "注意:如果所提供图片仅单成员,将自动载入普通的欢迎图页面." 注释 = "如果所提供图片为两成员或以上,将自动载入导航页形式的欢迎图页面.">
+    参数 图片列表 <类型 = "位图类 []" 注释 = "提供所欲设置的位图图片数组.">
+    {
+        @ bitimglist = @<图片列表>;
+    }
+
+    方法 关闭 <公开 注释 = "调用本方法以关闭欢迎页." 注释 = "注意:只有在调用显示()方法后以及当前欢迎页正处于显示状态才有效.">
+    {
+        @ this.finish();
+    }
+
+    方法 显示 <公开 注释 = "调用本方法以载入欢迎页.">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前所处的窗口环境.">
+    {
+        @ @<当前所处窗口>.startActivity(new @dt<启动信息类>(@<当前所处窗口> ,@sn<current_class>.class));
+    }
+
+    方法 恢复初始状态 <注释 = "恢复静态变量,以备下一次调用显示()方法.">
+    {
+        跳过按钮状态背景 = 空对象
+        开始按钮状态背景 = 空对象
+        跳过位置 = 4
+        开始按钮模式 = 2
+        未结束标题 = "下一页"
+        多图指示器模式 = 1
+        @ FULLSCREEN = false;
+        @ BACKKEY = false; //是否支持返回键退场.
+        @ idimglist = null; //id资源背景列表.
+        @ bitimglist = null; //位图背景列表.
+        @ backgroundmode = 2; //背景缩放方式.
+        @ timecount = 3; //倒计时.
+        @ displaytime = false; //是否显示倒计时.
+        @ idskip = 0; //跳过按钮id资源背景.
+        @ titleskip = "跳过"; //跳过按钮标题文本.
+        @ titlesize = 0; //跳过按钮标题文本尺寸.
+        @ titlecolor = 0; //跳过按钮标题颜色.
+        @ idskip2 = 0; //开始按钮id资源背景.
+        @ title2skip = "开始体验"; //开始按钮标题文本.
+        @ title2size = 0; //开始按钮标题文本尺寸.
+        @ title2color = 0; //开始按钮标题颜色.
+    }
+
+    # ---
+
+    方法 时钟类_时钟事件 <接收事件 类型 = 整数 注释 = "所指定的时钟周期到达时将自动发送此事件" 注释 = "注意此事件的发送周期并不精确等于所指定的时钟周期" 返回值注释 = "返回1将停止时钟">
+    参数 来源对象 <类型 = 时钟类 注释 = "提供事件产生的具体来源对象">
+    参数 标记值 <类型 = 整数 注释 = "用户调用\"挂接事件\"命令时所提供的\"标记值\"参数值,非此方式挂接事件则本参数值固定为0.">
+    {
+        @ timecount = timecount - 1;
+        @ if (timecount > 0){
+        @     if (displaytime){ //显示?
+        @         if (skipbtn != null)
+        @         skipbtn.setText(titleskip + " " + timecount);
+        @     }
+        @ }else{
+        @     finish();  //计算到0直接退场.
+        @     return 1;
+        @ }
+        返回 (0)
+    }
+}

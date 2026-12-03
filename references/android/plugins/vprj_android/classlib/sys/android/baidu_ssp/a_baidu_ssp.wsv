@@ -1,0 +1,416 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.百度广告
+
+类 百度广告类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "广告基础类,提供初始化方法." 编辑时信息 = "153FEA, 0, 0, 0"
+        @安卓.外部库 = "libs\\Baidu_MobAds_SDK-release.aar"
+        @安卓.附加清单 = "<\\@manifest\\@application> <uses-library android:name=\"org.apache.http.legacy\" android:required=\"false\" /> <activity android:name=\"com.baidu.mobads.AppActivity\" android:configChanges=\"keyboard|keyboardHidden|orientation\" android:theme=\"@android:style/Theme.Translucent.NoTitleBar\"/> </@application>"
+        @安卓.权限需求 = "android.permission.INTERNET\nandroid.permission.ACCESS_NETWORK_STATE\nandroid.permission.ACCESS_WIFI_STATE\nandroid.permission.READ_PHONE_STATE\nandroid.permission.ACCESS_COARSE_LOCATION\nandroid.permissio.WRITE_EXTERNAL_STORAGE\nandroid.permission.REQUEST_INSTALL_PACKAGES">
+{
+    方法 强制HTTP <公开 静态 注释 = "注意:如果应用程序编译所使用的目标安卓平台API级别>=28,必须调用此方法,否则百度广告SDK无法正常请求网络." 编辑时信息 = "7BFF8, 0, 0, 0"
+            @安卓.附加清单 = "<\\@manifest\\@application android:usesCleartextTraffic=\"true\"></@application>" @安卓.编译时系统需求 = 28>
+
+    方法 强制HTTPS <公开 静态 注释 = "广告SDK默认使用HTTP请求,如欲使用HTTPS,请调用该方法." @嵌入式方法 = "">
+    {
+        @ com.baidu.mobads.AdSettings.setSupportHttps(true)
+    }
+
+    方法 文件提供者清单 <公开 静态 注释 = "注意:如果应用程序编译所使用的目标安卓平台API级别>=24,必须调用此方法,否则百度广告SDK无法正常运行." 编辑时信息 = "C1549, 0, 0, 0"
+            @安卓.附加清单 = "<\\@manifest\\@application><provider android:name=\"com.baidu.mobads.openad.FileProvider\" android:authorities=\"@sn<startup_package>.bd.provider\" android:exported=\"false\" android:grantUriPermissions=\"true\"> <meta-data android:name=\"android.support.FILE_PROVIDER_PATHS\" android:resource=\"@xml/bd_file_paths\" /></provider> </@application>"
+            @安卓.外部资源.XML数据 = "xml\\bd_file_paths.xml" @安卓.编译时系统需求 = 24>
+
+    方法 初始化 <公开 静态 注释 = "初始化广告SDK,在使用百度广告任何方法之前必须先调用该方法." 编辑时信息 = "35552, 0, 0, 0" @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    参数 APPSID <类型 = 文本型 注释 = "提供App Sid(应用ID)以初始化广告SDK,该信息可从移动联盟(http://mssp.baidu.com/)获得." 编辑时信息 = "35552, 0, 0, 0">
+    {
+        @ com.baidu.mobads.AdView.setAppSid(@<环境对象>, @<APPSID>)
+    }
+
+    方法 置落地页主题颜色 <公开 静态 注释 = "广告落地页即用户点击广告跳转的页面.">
+    参数 主题类型 <类型 = 整数 注释 = "0:白色主题(默认)" 注释 = "1:蓝色主题" 注释 = "2:咖啡色主题" 注释 = "3:绿色主题" 注释 = "4:藏青色主题" 注释 = "5:红色主题" 注释 = "6:黑色主题">
+    {
+        @ switch(@<主题类型>){
+        @     case 0:
+        @         com.baidu.mobads.AppActivity.setActionBarColorTheme(com.baidu.mobads.AppActivity.ActionBarColorTheme.ACTION_BAR_WHITE_THEME);
+        @         break;
+        @     case 1:
+        @         com.baidu.mobads.AppActivity.setActionBarColorTheme(com.baidu.mobads.AppActivity.ActionBarColorTheme.ACTION_BAR_BLUE_THEME);
+        @         break;
+        @     case 2:
+        @         com.baidu.mobads.AppActivity.setActionBarColorTheme(com.baidu.mobads.AppActivity.ActionBarColorTheme.ACTION_BAR_COFFEE_THEME);
+        @         break;
+        @     case 3:
+        @         com.baidu.mobads.AppActivity.setActionBarColorTheme(com.baidu.mobads.AppActivity.ActionBarColorTheme.ACTION_BAR_GREEN_THEME);
+        @         break;
+        @     case 4:
+        @         com.baidu.mobads.AppActivity.setActionBarColorTheme(com.baidu.mobads.AppActivity.ActionBarColorTheme.ACTION_BAR_NAVYBLUE_THEME);
+        @         break;
+        @     case 5:
+        @         com.baidu.mobads.AppActivity.setActionBarColorTheme(com.baidu.mobads.AppActivity.ActionBarColorTheme.ACTION_BAR_RED_THEME);
+        @         break;
+        @     case 6:
+        @         com.baidu.mobads.AppActivity.setActionBarColorTheme(com.baidu.mobads.AppActivity.ActionBarColorTheme.ACTION_BAR_BLACK_THEME);
+        @         break;
+        @ }
+    }
+
+    方法 置落地页动作栏背景色 <公开 静态 注释 = "广告落地页即用户点击广告跳转的页面,设置此页面顶部动作栏的背景色." @嵌入式方法 = "">
+    参数 颜色 <类型 = 整数>
+    {
+        @ com.baidu.mobads.AppActivity.getActionBarColorTheme.setBackgroundColor(@<颜色>)
+    }
+
+    方法 置落地页动作栏标题色 <公开 静态 注释 = "广告落地页即用户点击广告跳转的页面,设置此页面顶部动作栏的标题颜色." @嵌入式方法 = "">
+    参数 颜色 <类型 = 整数>
+    {
+        @ com.baidu.mobads.AppActivity.getActionBarColorTheme.setTitleColor(@<颜色>)
+    }
+
+    方法 置落地页动作栏进度条色 <公开 静态 注释 = "广告落地页即用户点击广告跳转的页面,设置此页面顶部动作栏的进度颜色." @嵌入式方法 = "">
+    参数 颜色 <类型 = 整数>
+    {
+        @ com.baidu.mobads.AppActivity.getActionBarColorTheme.setProgressColor(@<颜色>)
+    }
+
+    方法 置落地页动作栏回退颜色 <公开 静态 注释 = "广告落地页即用户点击广告跳转的页面,设置此页面顶部动作栏的回退按钮颜色." @嵌入式方法 = "">
+    参数 颜色 <类型 = 整数>
+    {
+        @ com.baidu.mobads.AppActivity.getActionBarColorTheme.setCloseColor(@<颜色>)
+    }
+}
+
+类 百度横幅广告 <公开 基础类 = 自定义窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "Banner 广告(横幅广告)位于一般位于app底部或顶部,Banner广告会停留在屏幕上,并可在一段时间后自动刷新."
+        编辑时信息 = "E9546, 0, 0, 0" @java.导入 = "com.baidu.mobads.AdView" @安卓.窗口组件.布局配置 = "native_class = \"@安卓自定义窗口容器组件\"">
+{
+
+    # @ private AdView mAdview;
+    # @ @m<DEFINE_CONTROL2> (百度横幅广告, AdView, @dt<安卓自定义窗口容器组件>)
+    #
+
+    方法 初始化 <公开 注释 = "初始化此横幅广告,如不调用该方法广告将无法正常展示." 注释 = "注意:多次初始化仅在首次有效.">
+    参数 广告位ID <类型 = 文本型>
+    {
+        @ if (mAdview == null){
+        @     mAdview = new AdView(@<布局器>().GetLinearLayout().getContext(), @<广告位ID>);
+        @     @<布局器>().GetLinearLayout().addView(mAdview);
+        @     mAdview.setListener(new com.baidu.mobads.AdViewListener(){
+        @         @Override
+        @         public void onAdSwitch() {
+        @             @<广告已切换>();
+        @         }
+        @         @Override
+        @         public void onAdShow(org.json.JSONObject info) {
+        @             @<广告已展示>();
+        @         }
+        @         @Override
+        @         public void onAdReady(AdView view) {
+        @             @<广告已就绪>();
+        @         }
+        @         @Override
+        @         public void onAdClick(org.json.JSONObject info) {
+        @             @<广告被点击>();
+        @         }
+        @         @Override
+        @         public void onAdFailed(String s) {
+        @             @<广告加载失败>(s);
+        @         }
+        @         @Override
+        @         public void onAdClose(org.json.JSONObject info) {
+        @             @<广告已关闭>();
+        @         }
+        @     });
+        @ }
+    }
+
+    方法 释放 <公开 注释 = "释放此广告组件所占用所有资源,调用后该对象禁止再次使用!">
+    {
+        @ if (mAdview != null){
+        @     mAdview.destroy();
+        @     @<布局器>().GetLinearLayout().removeView(mAdview);
+        @ }
+    }
+
+    方法 广告已切换 <公开 定义事件 类型 = 整数 注释 = "当横幅切换广告时本事件将被发送.">
+
+    方法 广告已展示 <公开 定义事件 类型 = 整数 注释 = "当广告已正常展示在界面上时本事件将被发送.">
+
+    方法 广告已就绪 <公开 定义事件 类型 = 整数 注释 = "当从广告服务器获取广告数据成功时本事件将被发送.">
+
+    方法 广告被点击 <公开 定义事件 类型 = 整数 注释 = "当广告被用户点击时本事件将被发送.">
+
+    方法 广告加载失败 <公开 定义事件 类型 = 整数 注释 = "当广告加载失败时本事件将被发送.">
+    参数 原因 <类型 = 文本型>
+
+    方法 广告已关闭 <公开 定义事件 类型 = 整数 注释 = "当广告被关闭(不可见)时本事件将被发送.">
+}
+
+类 百度开屏广告 <公开 基础类 = 自定义窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "开屏广告在App启动时展现.用户可以点击广告跳转到广告落地页,或者点击右上角的\"跳过\"按钮,跳转到app内容首页."
+        编辑时信息 = "7FFF8, 0, 0, 0" @java.导入 = "com.baidu.mobads.SplashAd" @安卓.窗口组件.布局配置 = "native_class = \"@安卓自定义窗口容器组件\"">
+{
+
+    # @ private SplashAd mSplashAd;
+    # @ @m<DEFINE_CONTROL2> (百度开屏广告, SplashAd, @dt<安卓自定义窗口容器组件>)
+    #
+
+    方法 初始化 <公开 注释 = "初始化此开屏广告,如不调用该方法广告将无法正常展示." 注释 = "注意:多次初始化仅在首次有效.">
+    参数 广告位ID <类型 = 文本型>
+    参数 支持点击 <类型 = 逻辑型 注释 = "是否支持开屏广告被单击,如果设置为假可能会影响广告填充率." @默认值 = 真>
+    {
+        @ if (mSplashAd == null){
+        @     com.baidu.mobads.SplashLpCloseListener listener = new com.baidu.mobads.SplashLpCloseListener(){
+        @         @Override
+        @         public void onAdClick() {
+        @             @<广告被点击>();
+        @         }
+        @         @Override
+        @         public void onAdDismissed() {
+        @             @<广告已关闭>();
+        @         }
+        @         @Override
+        @         public void onAdFailed(String s) {
+        @             @<广告加载失败>(s);
+        @         }
+        @         @Override
+        @         public void onAdPresent() {
+        @             @<广告已展示>();
+        @         }
+        @         @Override
+        @         public void onLpClosed() {
+        @             @<落地页已关闭>();
+        @         }
+        @     };
+        @     mSplashAd = new SplashAd(@<布局器>().GetLinearLayout().getContext(), @<布局器>().GetLinearLayout(), listener, @<广告位ID>);
+        @ }
+
+    }
+
+    方法 释放 <公开 注释 = "释放此广告组件所占用所有资源,调用后该对象禁止再次使用!">
+    {
+        @ if (mSplashAd == null) return;
+        @ mSplashAd.destroy();
+    }
+
+    方法 裁剪边缘显示 <公开 属性写 注释 = "设置广告是否裁剪边缘以适配当前屏幕显示,如不设置则默认使用等比缩小放大模式.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (mSplashAd == null) return;
+        @ mSplashAd.setBitmapDisplayMode(@<启用> ? com.baidu.mobads.BitmapDisplayMode.DISPLAY_MODE_CENTER_CROP : com.baidu.mobads.BitmapDisplayMode.DISPLAY_MODE_FIT_XY);
+    }
+
+    方法 视频广告缓存最大占用 <公开 属性写 注释 = "设置视频广告数据所允许占用的最大空间,如不设置则默认为30Mb.">
+    参数 大小 <类型 = 整数 注释 = "单位:Mb.">
+    {
+        @ if (mSplashAd == null) return;
+        @ mSplashAd.setMaxVideoCacheCapacityMb(@<大小>);
+    }
+
+    方法 广告加载失败 <公开 定义事件 类型 = 整数 注释 = "当广告加载失败时本事件将被发送.">
+    参数 原因 <类型 = 文本型>
+
+    方法 广告被点击 <公开 定义事件 类型 = 整数 注释 = "当广告被用户点击时本事件将被发送.">
+
+    方法 广告已展示 <公开 定义事件 类型 = 整数 注释 = "当广告已正常展示在界面上时本事件将被发送.">
+
+    方法 广告已关闭 <公开 定义事件 类型 = 整数 注释 = "当广告被关闭(不可见)时本事件将被发送.">
+
+    方法 落地页已关闭 <公开 定义事件 类型 = 整数 注释 = "当广告落地页退出时本事件将被发送.">
+}
+
+类 百度插屏广告 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "插屏广告是弹出式广告,用户点击广告前往广告落地页.可以选择点击关闭/倒计时关闭等多种形式.">
+{
+
+    # @ private com.baidu.mobads.InterstitialAd mInterstitialAd;
+    #
+
+    方法 初始化 <公开 注释 = "初始化此插屏广告,如不调用该方法广告将无法正常展示." 注释 = "注意:多次初始化仅在首次有效.">
+    参数 环境对象 <类型 = 安卓环境>
+    参数 广告位ID <类型 = 文本型>
+    参数 广告类型 <类型 = 整数 注释 = "0:视频播放前插屏" 注释 = "1:视频暂停时插屏" 注释 = "2:游戏暂停/失败时插屏" 注释 = "3:阅读章节切换时插屏" 注释 = "4:网络刷新场景时插屏" 注释 = "5:其他"
+            @默认值 = 2>
+    {
+        @ if (mInterstitialAd == null){
+        @     com.baidu.mobads.InterstitialAdListener listener = new com.baidu.mobads.InterstitialAdListener(){
+        @         @Override
+        @         public void onAdClick(com.baidu.mobads.InterstitialAd ad) {
+        @             @<广告被点击>();
+        @         }
+        @         @Override
+        @         public void onAdDismissed() {
+        @             @<广告已关闭>();
+        @         }
+        @         @Override
+        @         public void onAdFailed(String s) {
+        @             @<广告加载失败>(s);
+        @         }
+        @         @Override
+        @         public void onAdPresent() {
+        @             @<广告已展示>();
+        @         }
+        @         @Override
+        @         public void onAdReady() {
+        @             @<广告已加载完成>();
+        @         }
+        @     };
+        @     com.baidu.mobads.AdSize adSize = com.baidu.mobads.AdSize.InterstitialOther; 
+        @     if (@<广告类型> == 0) adSize = com.baidu.mobads.AdSize.InterstitialForVideoBeforePlay;
+        @     if (@<广告类型> == 1) adSize = com.baidu.mobads.AdSize.InterstitialForVideoPausePlay;
+        @     if (@<广告类型> == 2) adSize = com.baidu.mobads.AdSize.InterstitialGame;
+        @     if (@<广告类型> == 3) adSize = com.baidu.mobads.AdSize.InterstitialReader;
+        @     if (@<广告类型> == 4) adSize = com.baidu.mobads.AdSize.InterstitialRefresh;
+        @     if (@<广告类型> == 5) adSize = com.baidu.mobads.AdSize.InterstitialOther;
+        @     mInterstitialAd = new com.baidu.mobads.InterstitialAd(@<环境对象>, adSize, @<广告位ID>);
+        @     mInterstitialAd.setListener(listener);
+        @ }
+    }
+
+    方法 加载普通插屏 <公开 注释 = "在显示广告之前必须先调用此方法开始加载广告,加载结果将会在事件中返回.">
+    {
+        @ if (mInterstitialAd == null) return;
+        @ mInterstitialAd.loadAd();
+    }
+
+    方法 加载视频中插屏 <公开 注释 = "此加载方法仅适用于广告类型为0或1时使用.">
+    参数 期望宽度 <类型 = 整数 注释 = "期望请求到广告的宽度,单位:像素.">
+    参数 期望高度 <类型 = 整数 注释 = "期望请求到广告的高度,单位:像素.">
+    {
+        @ if (mInterstitialAd == null) return;
+        @ mInterstitialAd.loadAdForVideoApp(@<期望宽度>, @<期望高度>);
+    }
+
+    方法 显示普通插屏 <公开 注释 = "显示普通插屏广告,请确保在广告加载完成后调用.">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    {
+        @ if (mInterstitialAd == null) return;
+        @ mInterstitialAd.showAd(@<当前所处窗口>);
+    }
+
+    方法 显示视频中插屏 <公开 注释 = "此显示方法仅适用于广告类型为0或1时使用.">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    参数 显示组件 <类型 = 窗口容器组件 注释 = "承载广告的容器组件.">
+    {
+        @ if (mInterstitialAd == null) return;
+        @ android.widget.RelativeLayout layout = new android.widget.RelativeLayout(@<当前所处窗口>);
+        @ @<显示组件>.GetViewGroup().addView(layout);
+        @ mInterstitialAd.showAdInParentForVideoApp(@<当前所处窗口>, layout);
+    }
+
+    方法 广告是否加载完成 <公开 类型 = 逻辑型 注释 = "检查广告是否已经加载完成." @禁止流程检查 = 真>
+    {
+        @ if (mInterstitialAd == null) return false;
+        @ return mInterstitialAd.isAdReady();
+    }
+
+    方法 释放 <公开 注释 = "释放此广告组件所占用所有资源,调用后该对象禁止再次使用!">
+    {
+        @ if (mInterstitialAd == null) return;
+        @ mInterstitialAd.destroy();
+    }
+
+    方法 广告加载失败 <公开 定义事件 类型 = 整数 注释 = "当广告加载失败时本事件将被发送.">
+    参数 原因 <类型 = 文本型>
+
+    方法 广告被点击 <公开 定义事件 类型 = 整数 注释 = "当广告被用户点击时本事件将被发送.">
+
+    方法 广告已展示 <公开 定义事件 类型 = 整数 注释 = "当广告已正常展示在界面上时本事件将被发送.">
+
+    方法 广告已关闭 <公开 定义事件 类型 = 整数 注释 = "当广告被关闭(不可见)时本事件将被发送.">
+
+    方法 广告已加载完成 <公开 定义事件 类型 = 整数 注释 = "当广告数据加载完成后本事件将被发送.">
+}
+
+类 百度视频广告 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "激励视频广告是用户通过观看短视频,获取应用内奖励(免广告,任务奖励,游戏金币)等,支持横屏以及竖屏广告.">
+{
+
+    # @ private com.baidu.mobads.rewardvideo.RewardVideoAd mRewardVideoAd;
+    #
+
+    方法 初始化 <公开 注释 = "初始化此视频广告,如不调用该方法广告将无法正常展示." 注释 = "注意:多次初始化仅在首次有效.">
+    参数 环境对象 <类型 = 安卓环境>
+    参数 广告位ID <类型 = 文本型>
+    参数 高级画板渲染 <类型 = 逻辑型 注释 = "是否使用高级画板(SurfaceView)渲染显示广告,如果为假则使用TextureView." @默认值 = 假>
+    {
+        @ if (mRewardVideoAd == null){
+        @     com.baidu.mobads.rewardvideo.RewardVideoAd.RewardVideoAdListener listener = new com.baidu.mobads.rewardvideo.RewardVideoAd.RewardVideoAdListener(){
+        @         @Override
+        @         public void onAdClick() {
+        @             @<广告被点击>();
+        @         }
+        @         @Override
+        @         public void onAdClose(float f) {
+        @             @<广告已关闭>((double)f);
+        @         }
+        @         @Override
+        @         public void onAdFailed(String s) {
+        @             @<广告加载失败>(s);
+        @         }
+        @         @Override
+        @         public void onAdShow() {
+        @             @<广告已展示>();
+        @         }
+        @         @Override
+        @         public void onVideoDownloadFailed() {
+        @             @<广告视频下载失败>();
+        @         }
+        @         @Override
+        @         public void onVideoDownloadSuccess() {
+        @             @<广告视频下载成功>();
+        @         }
+        @         @Override
+        @         public void playCompletion() {
+        @             @<广告视频播放完成>();
+        @         }
+        @     };
+        @     mRewardVideoAd = new com.baidu.mobads.rewardvideo.RewardVideoAd(@<环境对象>, @<广告位ID>, listener, @<高级画板渲染>);
+        @ }
+    }
+
+    #
+
+    方法 加载广告 <公开 注释 = "开始请求一条广告视频数据,显示之前必须先调用本方法加载出广告数据.">
+    {
+        @ if (mRewardVideoAd == null) return;
+        @ mRewardVideoAd.load();
+    }
+
+    方法 显示广告 <公开 注释 = "开始显示视频广告.">
+    {
+        @ if (mRewardVideoAd == null) return;
+        @ mRewardVideoAd.show();
+    }
+
+    方法 暂停广告播放 <公开 注释 = "暂停显示视频广告.">
+    {
+        @ if (mRewardVideoAd == null) return;
+        @ mRewardVideoAd.pause();
+    }
+
+    方法 恢复广告播放 <公开 注释 = "在暂停视频播放后可调用本方法恢复播放.">
+    {
+        @ if (mRewardVideoAd == null) return;
+        @ mRewardVideoAd.resume();
+    }
+
+    方法 广告是否加载完成 <公开 类型 = 逻辑型 注释 = "检查广告是否已经加载完成." @禁止流程检查 = 真>
+    {
+        @ if (mRewardVideoAd == null) return false;
+        @ return mRewardVideoAd.isReady();
+    }
+
+    方法 广告加载失败 <公开 定义事件 类型 = 整数 注释 = "当广告加载失败时本事件将被发送.">
+    参数 原因 <类型 = 文本型>
+
+    方法 广告被点击 <公开 定义事件 类型 = 整数 注释 = "当广告被用户点击时本事件将被发送.">
+
+    方法 广告已展示 <公开 定义事件 类型 = 整数 注释 = "当广告已正常展示在界面上时本事件将被发送.">
+
+    方法 广告已关闭 <公开 定义事件 类型 = 整数 注释 = "当广告被关闭(不可见)时本事件将被发送.">
+    参数 当前进度 <类型 = 小数 注释 = "返回当前广告的播放进度.">
+
+    方法 广告视频下载失败 <公开 定义事件 类型 = 整数 注释 = "当广告视频下载失败时本事件将被发送.">
+
+    方法 广告视频下载成功 <公开 定义事件 类型 = 整数 注释 = "当广告视频下载成功时本事件将被发送.">
+
+    方法 广告视频播放完成 <公开 定义事件 类型 = 整数 注释 = "当用户已成功观看完广告时本事件将被发送.">
+
+    #
+}

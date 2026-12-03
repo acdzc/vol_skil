@@ -1,0 +1,958 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.窗口组件
+
+类 垂直定位条 <公开 基础类 = 增强定位条 注释 = "可以垂直显示的增强定位条" 编辑时信息 = "10EFEF, 0, 0, 0" @java.导入 = "com.jaygoo.widget.VerticalRangeSeekBar"
+        @安卓.窗口组件.布局配置 = "native_class = com.jaygoo.widget.VerticalRangeSeekBar\nicon = \"icon\\seekbar2.bmp\"\n\n\nself\n{\n\n     attr\n    {\n        name = app.rsb_orientation\n        shown_name = \"方向\"\n        desc = \"设置方向\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = left\n            shown_name = \"左边\"\n            desc = \"\"\n        }\n\n         item\n        {\n            name = right\n            shown_name = \"右边\"\n            desc = \"\"\n        }\n    }\n\n    attr\n    {\n        name = app.rsb_tick_mark_orientation\n        shown_name = \"刻度线文本方向\"\n        desc = \"设置刻度线的文本方向\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = vertical\n            shown_name = \"纵向\"\n            desc = \"\"\n        }\n\n         item\n        {\n            name = horizontal\n            shown_name = \"横向\"\n            desc = \"\"\n        }\n    }\n\n\n}"
+        @文档 = "category = \"窗口组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (垂直定位条, VerticalRangeSeekBar, com.jaygoo.widget.VerticalRangeSeekBar)
+
+    方法 刻度线文本尺寸2 <公开 属性写 注释 = "设置刻度线文本尺寸.">
+    参数 值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetVerticalRangeSeekBar ().setTickMarkTextSize (@<值>))
+    }
+
+    方法 顶定位元素 <公开 属性读 类型 = 垂直定位条元素 注释 = "返回本定位条顶边的定位元素" @禁止流程检查 = 真>
+    {
+        @ return GetVerticalRangeSeekBar ().getLeftSeekBar ();
+    }
+
+    方法 底定位元素 <公开 属性读 类型 = 垂直定位条元素 注释 = "返回本定位条底边的定位元素" @禁止流程检查 = 真>
+    {
+        @ return GetVerticalRangeSeekBar ().getRightSeekBar ();
+    }
+
+    方法 方向 <公开 属性写>
+    参数 是否为左边 <类型 = 逻辑型 注释 = "真 左边" 注释 = "假 右边">
+    {
+        @ @m<RUN_UI_ACTION> (GetVerticalRangeSeekBar ().setOrientation (@<是否为左边> ? 1 : 2))
+    }
+
+    方法 方向 <公开 属性读 类型 = 逻辑型 注释 = "返回真表示左边" @嵌入式方法 = "">
+    {
+        @ GetVerticalRangeSeekBar ().getOrientation () == 1
+    }
+
+    方法 刻度线文本方向 <公开 属性写>
+    参数 是否为纵向 <类型 = 逻辑型 注释 = "真 纵向" 注释 = "假 横向">
+    {
+        @ @m<RUN_UI_ACTION> (GetVerticalRangeSeekBar ().setTickMarkDirection (@<是否为纵向> ? 1 : 2))
+    }
+
+    方法 刻度线文本方向 <公开 属性读 类型 = 逻辑型 注释 = "返回真表示纵向" @嵌入式方法 = "">
+    {
+        @ GetVerticalRangeSeekBar ().getTickMarkDirection () == 1
+    }
+
+    # 方法--
+
+    方法 置刻度文本2 <公开 注释 = "设置刻度线上显示的文本">
+    参数 值 <类型 = "文本型 []" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetVerticalRangeSeekBar ().setTickMarkTextArray (@<值>))
+    }
+}
+
+类 增强定位条 <公开 基础类 = 窗口组件 注释 = "★ 本类由\"创世魂\"封装." 注释 = "本组件实现了一款美观强大的支持单向、双向范围选择、分步、垂直、高度自定义的定位条."
+        注释 = "开源地址：https://github.com/Jay-Goo/RangeSeekBar" 编辑时信息 = "267FD9, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.外部库 = "lib\\RangeSeekBar-v3.0.0.aar"
+        @安卓.窗口组件.布局配置 = "native_class = com.jaygoo.widget.RangeSeekBar\nicon = \"icon\\seekbar1.bmp\"\n\n\nself\n{\n  attr\n    {\n        name = app.rsb_max\n        shown_name = \"最大进度值\"\n        desc = \"指定进度条最大进度值.\\r\\n\"\n        data_type = double\n    }\n  attr\n    {\n        name = app.rsb_min\n        shown_name = \"最小进度值\"\n        desc = \"指定定位条最小进度值.\\r\\n\"\n        data_type = double\n    }\n     attr\n    {\n        name = app.rsb_mode\n        shown_name = \"滑块模式\"\n        desc = \"指定滑块为单滑块还是双滑块\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = single\n            shown_name = \"单滑块\"\n            desc = \"指定组件为单个滑块模式\"\n        }\n\n         item\n        {\n            name = range\n            shown_name = \"双滑块\"\n            desc = \"指定组件为双滑块模式\"\n        }\n    }\n\n    attr\n    {\n        name = app.rsb_gravity\n        shown_name = \"显示位置\"\n        desc = \"设置显示位置\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = top\n            shown_name = \"顶边\"\n            desc = \"\"\n        }\n\n         item\n        {\n            name = bottom\n            shown_name = \"底边\"\n            desc = \"\"\n        }\n        item\n        {\n            name = center\n            shown_name = \"居中\"\n            desc = \"\"\n        }\n    }\n\n    attr\n    {\n        name = app.rsb_min_interval\n        shown_name = \"最小间隔\"\n        desc = \"设置滑块最小间距.\\r\\n\"\n        data_type = double\n    }\n\t\n\n  attr\n    {\n        name = app.rsb_tick_mark_mode\n        shown_name = \"刻度线模式\"\n        desc = \"设置刻度线模式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = number\n            shown_name = \"数字\"\n            desc = \"根据数字比例排列.\\r\\n\"\n        }\n\n         item\n        {\n            name = other\n            shown_name = \"其它\"\n            desc = \"均匀排列.\\r\\n\"\n        }\n    }\n\n    attr\n    {\n        name = app.rsb_tick_mark_gravity\n        shown_name = \"刻度线对齐方式\"\n        desc = \"设置刻度线对齐方式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = left\n            shown_name = \"左对齐\"\n            desc = \"\"\n        }\n\n         item\n        {\n            name = right\n            shown_name = \"右对齐\"\n            desc = \"\"\n        }\n        item\n        {\n            name = center\n            shown_name = \"居中\"\n            desc = \"\"\n        }\n    }\n  attr\n    {\n        name = app.rsb_tick_mark_layout_gravity\n        shown_name = \"刻度线显示位置\"\n        desc = \"设置刻度线显示位置\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = top\n            shown_name = \"顶边\"\n            desc = \"显示在定位条顶边.\\r\\n\"\n        }\n\n         item\n        {\n            name = bottom\n            shown_name = \"底边\"\n            desc = \"显示在定位条底边.\\r\\n\"\n        }\n    }\n\n  attr\n    {\n        name = app.rsb_tick_mark_text_margin\n        shown_name = \"刻度线文本外边距\"\n        desc = \"指定定位条刻度线文本外边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n  attr\n    {\n        name = app.rsb_tick_mark_text_size\n        shown_name = \"刻度线文本尺寸\"\n        desc = \"指定定位条刻度线文本尺寸.\\r\\n\"\n        data_type = double\n        detail_type = font_size\n    }\n\n   attr\n    {\n        name = app.rsb_tick_mark_text_color\n        shown_name = \"刻度线文本颜色\"\n        desc = \"设置定位条的刻度线文本颜色\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\nattr\n    {\n        name = app.rsb_tick_mark_in_range_text_color\n        shown_name = \"刻度标记范围文本颜色\"\n        desc = \"设置刻度标记范围文本颜色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\n\n\n  attr\n    {\n        name = app.rsb_progress_height\n        shown_name = \"进度高度\"\n        desc = \"指定定位条进度高度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n  attr\n    {\n        name = app.rsb_progress_radius\n        shown_name = \"进度圆角半径\"\n        desc = \"指定定位条进度圆角半径.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\nattr\n    {\n        name = app.rsb_progress_color\n        shown_name = \"进度颜色\"\n        desc = \"设置滑块前的进度颜色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\nattr\n    {\n        name = app.rsb_progress_default_color\n        shown_name = \"进度背景颜色\"\n        desc = \"设置滑块后的进度背景颜色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\n   attr\n    {\n        name = app.rsb_progress_drawable\n        shown_name = \"进度图像\"\n        desc = \"设置滑块前的进度图像。注意：图像和颜色只能二选一。\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n   attr\n    {\n        name = app.rsb_progress_drawable_default\n        shown_name = \"进度背景图像\"\n        desc = \"设置滑块后的背景图像。注意：图像和颜色只能二选一。\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n  attr\n    {\n        name = app.rsb_indicator_show_mode\n        shown_name = \"指示器模式\"\n        desc = \"设置指示器显示模式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = showWhenTouch\n            shown_name = \"触摸时显示\"\n            desc = \"\"\n        }\n\n         item\n        {\n            name = alwaysHide\n            shown_name = \"始终隐藏\"\n            desc = \"\"\n        }\n     item\n        {\n            name = alwaysShowAfterTouch\n            shown_name = \"触摸后始终显示\"\n           desc = \"\"\n        }\n     item\n        {\n            name = alwaysShow\n            shown_name = \"始终显示\"\n           desc = \"\"\n        }\n    }\nattr\n    {\n        name = app.rsb_indicator_height\n        shown_name = \"指示器高度\"\n        desc = \"设置指示器高度\"\n        data_type = double\n        detail_type = dim\n\n    }\nattr\n    {\n        name = app.rsb_indicator_width\n        shown_name = \"指示器宽度\"\n        desc = \"设置指示器显示宽度\"\n         data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.rsb_indicator_margin\n        shown_name = \"指示器外边距\"\n        desc = \"设置指示器外边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.rsb_indicator_text_size\n        shown_name = \"指示器文本尺寸\"\n        desc = \"设置指示器文本尺寸.\\r\\n\"\n        data_type = double\n        detail_type = font_size\n    }\nattr\n    {\n        name = app.rsb_indicator_text_color\n        shown_name = \"指示器文本颜色\"\n        desc = \"设置指示器文本颜色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.rsb_indicator_arrow_size\n        shown_name = \"指示器箭头尺寸\"\n        desc = \"设置指示器箭头尺寸.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.rsb_indicator_drawable\n        shown_name = \"指示器图片资源\"\n        desc = \"设置指示器图片资源。\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\nattr\n    {\n        name = app.rsb_indicator_background_color\n        shown_name = \"指示器背景颜色\"\n        desc = \"设置指示器背景颜色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.rsb_indicator_padding_left\n        shown_name = \"指示器左内边距\"\n        desc = \"设置指示器左内边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.rsb_indicator_padding_right\n        shown_name = \"指示器右内边距\"\n        desc = \"设置指示器右内边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.rsb_indicator_padding_top\n        shown_name = \"指示器顶内边距\"\n        desc = \"设置指示器顶内边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.rsb_indicator_padding_bottom\n        shown_name = \"指示器底内边距\"\n        desc = \"设置指示器底内边距.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.rsb_indicator_radius\n        shown_name = \"指示器圆角度数\"\n        desc = \"设置指示器圆角度数.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n attr\n    {\n        name = app.rsb_thumb_drawable\n        shown_name = \"滑块图片\"\n        desc = \"设置滑块图片。\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n   attr\n    {\n        name = app.rsb_thumb_inactivated_drawable\n        shown_name = \"滑块默认图片\"\n        desc = \"设置滑块默认不活动状态下的图片。\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n   attr\n    {\n        name = app.rsb_thumb_width\n        shown_name = \"滑块宽度\"\n        desc = \"设置滑块宽度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.rsb_thumb_height\n        shown_name = \"滑块高度\"\n        desc = \"设置滑块高度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n attr\n    {\n        name = app.rsb_thumb_scale_ratio\n        shown_name = \"滑块缩放比例\"\n        desc = \"设置滑块缩放比例.\\r\\n\"\n        data_type = double\n    }\n\n    attr\n    {\n        name = app.rsb_steps\n        shown_name = \"步骤数量\"\n        desc = \"设置步骤数量.\\r\\n\"\n        data_type = int\n    }\n  attr\n    {\n        name = app.rsb_step_color\n        shown_name = \"步骤颜色\"\n        desc = \"设置步骤颜色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\n   attr\n    {\n        name = app.rsb_step_width\n        shown_name = \"步骤宽度\"\n        desc = \"设置步骤宽度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.rsb_step_height\n        shown_name = \"步骤高度\"\n        desc = \"设置步骤高度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.rsb_step_radius\n        shown_name = \"步骤圆角度数\"\n        desc = \"设置步骤圆角度数.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.rsb_step_auto_bonding\n        shown_name = \"步骤自动绑定\"\n        desc = \"自动绑定步骤后拖动滑块时会自动调节滑块位置.\\r\\n\"\n        data_type = boolean\n    }\n   attr\n    {\n        name = app.rsb_step_drawable\n        shown_name = \"步骤图片\"\n        desc = \"设置步骤图片。注意：步骤图片和步骤颜色只能二选一。\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n\n}"
+        @java.导入 = "com.jaygoo.widget.RangeSeekBar" @强制依赖 = "兼容系列基础类">
+{
+
+    # @ @m<DEFINE_CONTROL2> (增强定位条, RangeSeekBar, com.jaygoo.widget.RangeSeekBar)
+
+    方法 最大进度值 <公开 属性读 类型 = 单精度小数 注释 = "返回本定位条所允许的最大进度值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getMaxProgress ()
+    }
+
+    方法 最小进度值 <公开 属性读 类型 = 单精度小数 注释 = "返回本定位条所允许的最小进度值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getMinProgress ()
+    }
+
+    方法 当前进度值 <公开 属性写 注释 = "设置本定位条的左侧当前进度值." 注释 = "调用\"置进度\"方法可以设置两侧进度.">
+    参数 左侧进度值 <类型 = 单精度小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgress (@<左侧进度值>))
+    }
+
+    方法 指示器文本 <公开 属性写 注释 = "设置定位条指示器文本">
+    参数 文本 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setIndicatorText (@<文本>))
+    }
+
+    方法 格式化数字指示器文本 <公开 属性写 注释 = "设置定位条数字指示器文本." 注释 = "例如:提供\"0.00\"可以保留两位小数显示进度.">
+    参数 格式文本 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setIndicatorTextDecimalFormat (@<格式文本>))
+    }
+
+    方法 格式化指示器文本 <公开 属性写 注释 = "设置定位条指示器文本,提供如\"%s%%\"格式文本.">
+    参数 格式文本 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setIndicatorTextStringFormat (@<格式文本>))
+    }
+
+    方法 进度背景色 <公开 属性写 注释 = "设置滑块后的进度背景颜色" @值细节类型 = 颜色>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressDefaultColor (@<颜色值>))
+    }
+
+    方法 进度背景色 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getProgressDefaultColor ()
+    }
+
+    方法 进度背景图像 <公开 属性写 注释 = "设置滑块后的背景图像" @值细节类型 = 文件名>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressDefaultDrawableId (@<资源>))
+    }
+
+    方法 进度背景图像 <公开 属性读 类型 = 可绘制资源 @禁止流程检查 = 真>
+    {
+        @ return (@dt<可绘制资源>)GetRangeSeekBar ().getProgressDefaultDrawableId();
+    }
+
+    方法 进度颜色 <公开 属性写 注释 = "设置滑块前的进度颜色" @值细节类型 = 颜色>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressColor (@<颜色值>))
+    }
+
+    方法 进度颜色 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getProgressColor ()
+    }
+
+    方法 进度图像 <公开 属性写 注释 = "设置滑块前的进度图像" @值细节类型 = 文件名>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressDrawableId (@<资源>))
+    }
+
+    方法 进度图像 <公开 属性读 类型 = 可绘制资源 @禁止流程检查 = 真>
+    {
+        @ return (@dt<可绘制资源>)GetRangeSeekBar ().getProgressColor();
+    }
+
+    方法 进度宽度 <公开 属性写>
+    参数 值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressWidth (@<值>))
+    }
+
+    方法 进度宽度 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getProgressWidth ()
+    }
+
+    方法 左定位元素 <公开 属性读 类型 = 增强定位条元素 注释 = "返回本定位条左边的定位元素" @禁止流程检查 = 真>
+    {
+        @ return GetRangeSeekBar ().getLeftSeekBar ();
+    }
+
+    方法 右定位元素 <公开 属性读 类型 = 增强定位条元素 注释 = "返回本定位条右边的定位元素" @禁止流程检查 = 真>
+    {
+        @ return GetRangeSeekBar ().getRightSeekBar ();
+    }
+
+    方法 进度右内边距 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getProgressPaddingRight ()
+    }
+
+    方法 进度高度 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getProgressHeight ()
+    }
+
+    方法 进度高度 <公开 属性写>
+    参数 值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressHeight(@<值>))
+    }
+
+    方法 刻度线文本颜色 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getTickMarkTextColor ()
+    }
+
+    方法 刻度线文本颜色 <公开 属性写 注释 = "设置刻度线文本颜色" @值细节类型 = 颜色>
+    参数 值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setTickMarkTextColor (@<值>))
+    }
+
+    方法 刻度标记范围文本颜色 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getTickMarkInRangeTextColor ()
+    }
+
+    方法 刻度标记范围文本颜色 <公开 属性写 注释 = "设置刻度标记范围文本颜色" @值细节类型 = 颜色>
+    参数 值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setTickMarkInRangeTextColor (@<值>))
+    }
+
+    方法 滑块模式 <公开 属性读 类型 = 定位条滑块模式 @禁止流程检查 = 真>
+    {
+        @ return (@dt<定位条滑块模式>)GetRangeSeekBar ().getSeekBarMode ();
+    }
+
+    方法 滑块模式 <公开 属性写 注释 = "设置滑块显示模式">
+    参数 值 <类型 = 定位条滑块模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setSeekBarMode ((int)@<值>))
+    }
+
+    方法 刻度线模式 <公开 属性读 类型 = 定位条刻度模式 @禁止流程检查 = 真>
+    {
+        @ return (@dt<定位条刻度模式>)GetRangeSeekBar ().getTickMarkMode ();
+    }
+
+    方法 刻度线模式 <公开 属性写 注释 = "设置刻度显示模式">
+    参数 值 <类型 = 定位条刻度模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setTickMarkMode ((int)@<值>))
+    }
+
+    方法 刻度线文本外边距 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getTickMarkTextMargin ()
+    }
+
+    方法 刻度线文本外边距 <公开 属性写 注释 = "设置刻度线文本外边距">
+    参数 值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setTickMarkTextMargin (@<值>))
+    }
+
+    方法 刻度线文本尺寸 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getTickMarkTextSize ()
+    }
+
+    方法 刻度线文本尺寸 <公开 属性写 注释 = "设置刻度线文本尺寸">
+    参数 值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setTickMarkTextSize (@<值>))
+    }
+
+    方法 刻度线对齐方式 <公开 属性读 类型 = 刻度线对齐方式 @禁止流程检查 = 真>
+    {
+        @ return (@dt<刻度线对齐方式>)GetRangeSeekBar ().getTickMarkGravity ();
+    }
+
+    方法 刻度线对齐方式 <公开 属性写 注释 = "设置刻度线对齐方式">
+    参数 值 <类型 = 刻度线对齐方式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setTickMarkGravity ((int)@<值>))
+    }
+
+    方法 刻度线显示位置 <公开 属性写 注释 = "设置刻度线的显示位置">
+    参数 值 <类型 = 定位刻度线位置>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setTickMarkLayoutGravity ((int)@<值>))
+    }
+
+    方法 刻度线显示位置 <公开 属性读 类型 = 定位刻度线位置 注释 = "读取刻度线显示位置" @禁止流程检查 = 真>
+    {
+        @ return (@dt<定位刻度线位置>)GetRangeSeekBar ().getTickMarkLayoutGravity();
+    }
+
+    方法 显示位置 <公开 属性写>
+    参数 值 <类型 = 定位条显示位置>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setGravity ((int)@<值>))
+    }
+
+    方法 显示位置 <公开 属性读 类型 = 定位条显示位置 @禁止流程检查 = 真>
+    {
+        @ return (@dt<定位条显示位置>)GetRangeSeekBar ().getGravity();
+    }
+
+    方法 最小间隔 <公开 属性读 类型 = 单精度小数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getMinInterval ()
+    }
+
+    方法 进度圆角半径 <公开 属性读 类型 = 单精度小数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getProgressRadius ()
+    }
+
+    方法 进度圆角半径 <公开 属性写 注释 = "设置进度条两端圆角半径">
+    参数 值 <类型 = 单精度小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressRadius (@<值>))
+    }
+
+    方法 字体 <公开 属性写>
+    参数 值 <类型 = 字体类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setTypeface (@<值>))
+    }
+
+    方法 启用滑块重叠 <公开 属性写 注释 = "当存在两个滑块的时候是否允许滑块重叠">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setEnableThumbOverlap (@<启用>))
+    }
+
+    方法 启用滑块重叠 <公开 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().isEnableThumbOverlap ()
+    }
+
+    方法 步骤数量 <公开 属性写 注释 = "设置当前进度条有几个步骤">
+    参数 值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setSteps (@<值>))
+    }
+
+    方法 步骤数量 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getSteps ()
+    }
+
+    方法 步骤颜色 <公开 属性写 注释 = "设置当前进度条步骤颜色" @值细节类型 = 颜色>
+    参数 值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setStepsColor (@<值>))
+    }
+
+    方法 步骤颜色 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getStepsColor ()
+    }
+
+    方法 步骤宽度 <公开 属性写 注释 = "设置当前进度条步骤宽度">
+    参数 值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setStepsWidth (@<值>))
+    }
+
+    方法 步骤宽度 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getStepsWidth ()
+    }
+
+    方法 步骤高度 <公开 属性写 注释 = "设置当前进度条步骤高度">
+    参数 值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setStepsHeight (@<值>))
+    }
+
+    方法 步骤高度 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getStepsHeight ()
+    }
+
+    方法 步骤圆角度数 <公开 属性写 注释 = "设置当前进度条步骤圆角度数">
+    参数 值 <类型 = 单精度小数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setStepsRadius (@<值>))
+    }
+
+    方法 步骤圆角度数 <公开 属性读 类型 = 单精度小数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getStepsRadius ()
+    }
+
+    方法 步骤自动绑定 <公开 属性写 注释 = "自动绑定步骤后拖动滑块时会自动调节滑块位置.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setStepsAutoBonding (@<启用>))
+    }
+
+    方法 步骤自动绑定 <公开 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().isStepsAutoBonding ()
+    }
+
+    方法 步骤图片资源 <公开 属性写 注释 = "设置步骤图片资源" @值细节类型 = 文件名>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setStepsDrawableId (@<资源>))
+    }
+
+    方法 步骤图片资源 <公开 属性读 类型 = 可绘制资源 @禁止流程检查 = 真>
+    {
+        @ return (@dt<可绘制资源>)GetRangeSeekBar ().getStepsDrawableId();
+    }
+
+    方法 步骤图片列表 <公开 属性写 注释 = "设置步骤图片列表">
+    参数 图片ID列表 <类型 = 整数列表类>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setStepsDrawable (@<图片ID列表>))
+    }
+
+    方法 步骤位图列表 <公开 属性写 注释 = "设置步骤图片列表">
+    参数 位图列表 <类型 = 位图列表类>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setStepsBitmaps (@<位图列表>))
+    }
+
+    方法 步骤位图列表 <公开 属性读 类型 = 位图列表类 @禁止流程检查 = 真>
+    {
+        @ return GetRangeSeekBar ().getStepsBitmaps();
+    }
+
+    方法 进度顶边 <公开 属性写>
+    参数 值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressTop (@<值>))
+    }
+
+    方法 进度顶边 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getProgressTop ()
+    }
+
+    方法 进度底边 <公开 属性写>
+    参数 值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressBottom (@<值>))
+    }
+
+    方法 进度底边 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getProgressBottom ()
+    }
+
+    方法 进度左边 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getProgressLeft ()
+    }
+
+    方法 进度左边 <公开 属性写>
+    参数 值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressLeft (@<值>))
+    }
+
+    方法 进度右边 <公开 属性写>
+    参数 值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressRight (@<值>))
+    }
+
+    方法 进度右边 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getProgressRight ()
+    }
+
+    # 方法---
+
+    方法 取刻度文本 <公开 类型 = "文本型[]" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRangeSeekBar ().getTickMarkTextArray ()
+    }
+
+    方法 置刻度文本 <公开 注释 = "设置刻度线上显示的文本">
+    参数 值 <类型 = "文本型 []" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setTickMarkTextArray (@<值>))
+    }
+
+    方法 置进度颜色 <公开>
+    参数 进度背景色 <类型 = 整数 @常量参数 = 真>
+    参数 进度色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgressColor(@<进度背景色>,@<进度色>))
+    }
+
+    方法 置进度 <公开 注释 = "设置范围进度">
+    参数 左侧进度 <类型 = 单精度小数 @常量参数 = 真>
+    参数 右侧进度 <类型 = 单精度小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setProgress(@<左侧进度>,@<右侧进度>))
+    }
+
+    方法 置进度范围 <公开 注释 = "设置最大值和最小值">
+    参数 最小值 <类型 = 单精度小数 @常量参数 = 真>
+    参数 最大值 <类型 = 单精度小数 @常量参数 = 真>
+    参数 最小间隔 <类型 = 单精度小数 @常量参数 = 真 @默认值 = 0>
+    {
+        @ @m<RUN_UI_ACTION> (GetRangeSeekBar ().setRange(@<最小值>,@<最大值>,@<最小间隔>))
+    }
+
+    方法 取状态 <公开 类型 = "增强定位条状态[]" @禁止流程检查 = 真>
+    {
+        @ return GetRangeSeekBar().getRangeSeekBarState();
+    }
+
+    方法 初始化内容 <注释 = "仅用作继承类初始化组件的内容" 注释 = "此时组件对象已经准备就绪,可以在其中进行譬如修改相关属性/加入子组件之类的工作." @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境 注释 = "提供本窗口组件所处的安卓窗口环境对象,必定不为空对象.">
+    参数 数据对象 <类型 = 对象类 注释 = "提供用来初始化组件内容的数据对象,为空对象表示无.">
+    {
+        父对象.初始化内容 (环境对象, 数据对象)  // 调用基础类中的被覆盖虚拟方法
+        @    GetRangeSeekBar ().setOnRangeChangedListener (new com.jaygoo.widget.OnRangeChangedListener () {
+        @        @Override public void onRangeChanged (RangeSeekBar view, float leftValue, float rightValue, boolean isFromUser) {
+        @            @<定位位置改变> (leftValue, rightValue,isFromUser);
+        @        }
+        @        @Override public void onStartTrackingTouch (RangeSeekBar view, boolean isLeft) {
+        @            @<开始拖动> (isLeft);
+        @        }
+        @        @Override public void onStopTrackingTouch (RangeSeekBar view, boolean isLeft) {
+        @            @<结束拖动> (isLeft);
+        @        } } );
+    }
+
+    方法 定位位置改变 <公开 定义事件 类型 = 整数 注释 = "当定位条的当前滑块位置被改变后发送此事件">
+    参数 左侧进度 <类型 = 单精度小数 注释 = "返回定位条的左侧进度">
+    参数 右侧进度 <类型 = 单精度小数 注释 = "返回定位条的右侧进度">
+    参数 为用户拖动 <类型 = 逻辑型 注释 = "提供此改变事件是否是因为用户触摸拖动定位条滑块导致的(为假表示为程序所设置的)">
+
+    方法 开始拖动 <公开 定义事件 类型 = 整数 注释 = "当用户通过手指触摸开始拖动定位条的滑块时,发送本事件.">
+    参数 左侧滑块拖动 <类型 = 逻辑型 注释 = "返回真表示为左侧滑块拖动,否则为右侧.">
+
+    方法 结束拖动 <公开 定义事件 类型 = 整数 注释 = "当用户结束拖动定位条的滑块后,发送本事件.">
+    参数 左侧滑块拖动 <类型 = 逻辑型 注释 = "返回真表示为左侧滑块拖动,否则为右侧.">
+}
+
+类 增强定位条状态 <公开 @文档 = "category = \"辅助类\"" @别名 = "com.jaygoo.widget.SeekBarState">
+{
+    方法 指示器文本 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条状态>
+    {
+        @ @<当前对象>.indicatorText
+    }
+
+    方法 当前进度值 <公开 静态 属性读 类型 = 单精度小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条状态>
+    {
+        @ @<当前对象>.value
+    }
+
+    方法 最小值 <公开 静态 属性读 类型 = 逻辑型 注释 = "是否为最小值" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条状态>
+    {
+        @ @<当前对象>.isMin
+    }
+
+    方法 最大值 <公开 静态 属性读 类型 = 逻辑型 注释 = "是否为最大值" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条状态>
+    {
+        @ @<当前对象>.isMax
+    }
+}
+
+类 增强定位条元素 <公开 @文档 = "category = \"辅助类\"" @别名 = "com.jaygoo.widget.SeekBar">
+{
+    方法 高度 <公开 静态 属性读 类型 = 单精度小数 注释 = "获取定位条实际高度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getRawHeight()
+    }
+
+    方法 指示器实际高度 <公开 静态 属性读 类型 = 单精度小数 注释 = "获取指示器实际高度," @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorRawHeight()
+    }
+
+    方法 指示器高度 <公开 静态 属性读 类型 = 整数 注释 = "获取指示器高度,不包含边距尺寸." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorHeight()
+    }
+
+    方法 指示器高度 <公开 静态 属性写>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorHeight(@<尺寸>);
+    }
+
+    方法 指示器宽度 <公开 静态 属性读 类型 = 整数 注释 = "获取指示器宽度,不包含边距尺寸." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorWidth()
+    }
+
+    方法 指示器宽度 <公开 静态 属性写>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorWidth(@<尺寸>);
+    }
+
+    方法 指示器文本 <公开 静态 属性写>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setIndicatorText(@<文本>);
+    }
+
+    方法 格式化数字指示器文本 <公开 静态 属性写 注释 = "设置定位条数字指示器文本">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 格式文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setIndicatorTextDecimalFormat(@<格式文本>);
+    }
+
+    方法 格式化数字指示器文本 <公开 静态 属性读 类型 = 文本型 注释 = "取定位条数字指示器" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorTextDecimalFormat().toPattern()
+    }
+
+    方法 格式化指示器文本 <公开 静态 属性写 注释 = "设置定位条指示器文本">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 格式文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setIndicatorTextStringFormat(@<格式文本>);
+    }
+
+    方法 指示器图片资源 <公开 静态 属性读 类型 = 可绘制资源 注释 = "取指示器可绘制资源" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ return (@dt<可绘制资源>)@<当前对象>.getIndicatorDrawableId();
+    }
+
+    方法 指示器图片资源 <公开 静态 属性写 注释 = "设置指示器可绘制资源">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setIndicatorDrawableId(@<资源>);
+    }
+
+    方法 指示器箭头尺寸 <公开 静态 属性读 类型 = 整数 注释 = "取指示器箭头尺寸" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorArrowSize()
+    }
+
+    方法 指示器箭头尺寸 <公开 静态 属性写 注释 = "设置指示器箭头尺寸">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorArrowSize(@<尺寸>);
+    }
+
+    方法 指示器左内边距 <公开 静态 属性读 类型 = 整数 注释 = "取指示器左内边距" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorPaddingLeft()
+    }
+
+    方法 指示器左内边距 <公开 静态 属性写 注释 = "设置指示器左内边距">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 边距 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorPaddingLeft(@<边距>);
+    }
+
+    方法 指示器右内边距 <公开 静态 属性读 类型 = 整数 注释 = "取指示器右内边距" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorPaddingRight()
+    }
+
+    方法 指示器右内边距 <公开 静态 属性写 注释 = "设置指示器右内边距">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 边距 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorPaddingRight(@<边距>);
+    }
+
+    方法 指示器顶内边距 <公开 静态 属性读 类型 = 整数 注释 = "取指示器顶内边距" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorPaddingTop()
+    }
+
+    方法 指示器顶内边距 <公开 静态 属性写 注释 = "设置指示器顶内边距">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 边距 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorPaddingTop(@<边距>);
+    }
+
+    方法 指示器底内边距 <公开 静态 属性读 类型 = 整数 注释 = "取指示器底内边距" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorPaddingBottom()
+    }
+
+    方法 指示器底内边距 <公开 静态 属性写 注释 = "设置指示器底内边距">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 边距 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorPaddingBottom(@<边距>);
+    }
+
+    方法 指示器外边距 <公开 静态 属性读 类型 = 整数 注释 = "取指示器外边距" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorMargin()
+    }
+
+    方法 指示器外边距 <公开 静态 属性写 注释 = "设置指示器外边距">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 边距 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorMargin(@<边距>);
+    }
+
+    方法 指示器模式 <公开 静态 属性读 类型 = 指示器显示模式 注释 = "取指示器显示模式" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ return (@dt<指示器显示模式>)@<当前对象>.getIndicatorShowMode();
+    }
+
+    方法 指示器模式 <公开 静态 属性写 注释 = "设置指示器显示模式">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 模式 <类型 = 指示器显示模式>
+    {
+        @ @<当前对象>.setIndicatorShowMode((int)@<模式>);
+    }
+
+    方法 显示指示器 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.isShowIndicator()
+    }
+
+    方法 显示指示器 <公开 静态 属性写>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.showIndicator(@<是否显示>);
+    }
+
+    方法 指示器文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorTextSize()
+    }
+
+    方法 指示器文本尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorTextSize(@<尺寸>);
+    }
+
+    方法 指示器文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorTextColor()
+    }
+
+    方法 指示器文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorTextColor(@<颜色>);
+    }
+
+    方法 指示器背景颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorBackgroundColor()
+    }
+
+    方法 指示器背景颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setIndicatorBackgroundColor(@<颜色>);
+    }
+
+    方法 滑块图片 <公开 静态 属性读 类型 = 可绘制资源 注释 = "读取滑块图片" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ return (@dt<可绘制资源>)@<当前对象>.getThumbDrawableId();
+    }
+
+    方法 滑块图片 <公开 静态 属性写 注释 = "设置滑块图片">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setThumbDrawableId(@<资源>);
+    }
+
+    方法 滑块宽度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getThumbWidth()
+    }
+
+    方法 滑块宽度 <公开 静态 属性写>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 值 <类型 = 整数>
+    {
+        @ @<当前对象>.setThumbWidth(@<值>);
+    }
+
+    方法 滑块缩放宽度 <公开 静态 属性读 类型 = 整数 注释 = "取滑块缩放宽度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getThumbScaleWidth()
+    }
+
+    方法 滑块缩放高度 <公开 静态 属性读 类型 = 整数 注释 = "取滑块缩放高度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getThumbScaleHeight()
+    }
+
+    方法 滑块高度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getThumbHeight()
+    }
+
+    方法 滑块高度 <公开 静态 属性写>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 值 <类型 = 整数>
+    {
+        @ @<当前对象>.setThumbHeight(@<值>);
+    }
+
+    方法 指示器圆角度数 <公开 静态 属性读 类型 = 单精度小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getIndicatorRadius()
+    }
+
+    方法 指示器圆角度数 <公开 静态 属性写>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 值 <类型 = 单精度小数>
+    {
+        @ @<当前对象>.setIndicatorRadius(@<值>);
+    }
+
+    方法 字体 <公开 静态 属性写>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 值 <类型 = 字体类>
+    {
+        @ @<当前对象>.setTypeface(@<值>);
+    }
+
+    方法 可视 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.isVisible()
+    }
+
+    方法 可视 <公开 静态 属性写>
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 值 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setVisible(@<值>);
+    }
+
+    方法 当前进度值 <公开 静态 属性读 类型 = 单精度小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getProgress()
+    }
+
+    # 方法--
+
+    方法 取环境 <公开 静态 类型 = 安卓环境 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.getContext()
+    }
+
+    方法 缩放滑块 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.scaleThumb()
+    }
+
+    方法 重置滑块 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    {
+        @ @<当前对象>.resetThumb()
+    }
+
+    方法 置滑块默认图片 <公开 静态 注释 = "设置滑块默认状态下显示的图片" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 滑块图片 <类型 = 可绘制资源>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ @<当前对象>.setThumbInactivatedDrawableId(@<滑块图片>,@<宽度>,@<高度>)
+    }
+
+    方法 置滑块图片 <公开 静态 注释 = "设置滑块显示的图片" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 增强定位条元素>
+    参数 滑块图片 <类型 = 可绘制资源>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ @<当前对象>.setThumbDrawableId(@<滑块图片>,@<宽度>,@<高度>)
+    }
+}
+
+类 垂直定位条元素 <公开 基础类 = 增强定位条元素 @文档 = "category = \"辅助类\"" @别名 = "com.jaygoo.widget.VerticalSeekBar">
+{
+    方法 指示器文本垂直 <公开 静态 属性写 注释 = "设置指示器文本是否进行垂直显示">
+    参数 当前对象 <类型 = 垂直定位条元素>
+    参数 垂直显示 <类型 = 逻辑型 注释 = "真 垂直" 注释 = "假 水平">
+    {
+        @ @<当前对象>.setIndicatorTextOrientation (@<垂直显示> ? 1 : 2);
+    }
+
+    方法 指示器文本垂直 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回真表示垂直" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 垂直定位条元素>
+    {
+        @ @<当前对象>.getIndicatorTextOrientation () == 1
+    }
+}
+
+类 刻度线对齐方式 <公开 注释 = "设置增强定位条刻度对齐方式" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 左对齐 <公开 值 = 0>
+    常量 右对齐 <公开 值 = 1>
+    常量 居中 <公开 值 = 2>
+}
+
+类 定位条刻度模式 <公开 注释 = "设置增强定位条刻度模式" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 数字 <公开 值 = 0 注释 = "在这种模式下,拖动条上的刻度标记会按照数字进行排列,例如从1到10或从0到100等." 注释 = "这种模式适用于需要明确显示数值范围的场景,用户可以根据数字标记来选择特定的数值.">
+    常量 其它 <公开 值 = 1 注释 = "在这种模式下,拖动条上的刻度标记可以采用非数字的形式,比如文字、图标或自定义的符号等.这种模式适用于不仅仅需要显示数值范围,还需要额外的信息或视觉效果的场景."
+            注释 = "例如: 可以使用星星图标表示评分的范围,或者使用文本标签来表示特定选项.">
+}
+
+类 定位条滑块模式 <公开 注释 = "设置增强定位条滑块显示模式" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 单滑块 <公开 值 = 1>
+    常量 双滑块 <公开 值 = 2>
+}
+
+类 定位条显示位置 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 顶边 <公开 值 = 0>
+    常量 底边 <公开 值 = 1>
+    常量 居中 <公开 值 = 2>
+}
+
+类 定位刻度线位置 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 顶边 <公开 值 = 0>
+    常量 底边 <公开 值 = 1>
+}
+
+类 指示器显示模式 <公开 注释 = "设置增强定位条指示器显示模式" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 触摸时显示 <公开 值 = 0>
+    常量 始终隐藏 <公开 值 = 1>
+    常量 触摸后始终显示 <公开 值 = 2>
+    常量 始终显示 <公开 值 = 3>
+
+    #
+}

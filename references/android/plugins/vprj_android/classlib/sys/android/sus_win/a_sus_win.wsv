@@ -1,0 +1,216 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.功能.悬浮窗 <注释 = "提供对悬浮窗口的支持">
+
+类 悬浮窗口类 <公开 注释 = "  悬浮窗口实现类." 注释 = "  本类实现了通过用户指定的组件来创建悬浮窗口.本类提供了加入自定义组件和组件布局的方法\"添"
+        注释 = "加子组件\"和\"添加子布局\",如果您需要对悬浮窗口做出更多操作,您可以是用本类方法\"取根布局\"获得" 注释 = "悬浮窗口的最底层布局对象,进行背景色/背景图等设置操作."
+        注释 = "  请注意: 只有您使用本类属性\"是否支持触摸\"并且将属性值设为真,触摸悬浮窗口才会触发\"被触摸\"" 注释 = "事件."
+        注释 = "  请注意: 安卓6.0(23)之前,悬浮窗不需要单独申请权限,6.0(23)之后,为了系统安全着想,需要用户" 注释 = "手动申请以及手动同意悬浮窗权限,本类中集成了申请权限方法以及取是否有悬浮权限,您可以参考如"
+        注释 = "下代码进行权限申请:" 注释 = "    如果(悬浮窗口类.是否获得权限()  == 假)" 注释 = "        悬浮窗口类.申请权限(本对象, 1025)// 1025并非固定值,可以更改为其他."
+        注释 = "  然后,在您的窗口类中,添加通知\"通知_获得返回数据\",在此通知下进行判断是否得到悬浮窗权限" 注释 = "    如果 (请求码 == 1024) // 1025必须与申请权限时所指定的数值保持一致."
+        编辑时信息 = "1D7FE2, 0, 0, 0"
+        @java.导入 = "android.view.WindowManager\nandroid.view.Gravity\nandroid.view.LayoutInflater\nandroid.content.Context\nandroid.graphics.PixelFormat\nandroid.widget.LinearLayout\nandroid.view.View\nandroid.widget.ImageButton"
+        "//@安卓.权限需求" = 安卓权限.系统覆盖窗口 @安卓.权限需求 = 安卓权限.显示系统窗口 @禁止创建对象 = 真>
+{
+    常量 类型_禁止覆盖窗口 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+            注释 = "悬浮窗显示后,允许用户操作没有被悬浮窗所覆盖的窗口位置." 编辑时信息 = "4EAA5, 0, 0, 0">
+    常量 类型_禁止获得焦点 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+            注释 = "设置悬浮窗口禁止获得焦点,请注意,如果您设置的悬浮窗口没有本值,则会造成安卓设备无法响应返回键.">
+    常量 类型_强制全屏显示 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN 注释 = "设置悬浮窗口强制全屏显示,将会隐藏状态栏.">
+    常量 类型_强制全屏范围 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+            注释 = "设置悬浮窗口忽略屏幕中的状态栏高度限制,允许悬浮窗口全屏范围内移动.">
+    常量 类型_禁止触摸事件 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+            注释 = "设置悬浮窗口永远禁止获得触摸焦点,设置此参数,可使得悬浮窗口点击穿透.">
+    常量 类型_可见期间屏幕常亮 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON 注释 = "设置悬浮窗口显示期间,屏幕常亮.">
+    常量 类型_允许窗口移动边界外 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS 注释 = "设置悬浮窗口允许移动到屏幕外边.">
+    常量 类型_允许获得输入焦点 <公开 类型 = 整数 值 = @android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND 注释 = "设置悬浮窗口允许获得输入焦点">
+
+    # @ WindowManager.LayoutParams params;
+    # @ WindowManager   windowManager;
+    # @ @dt<线性布局器> m_linearLayout;
+    # @ @dt<安卓环境>   context;
+    # @ boolean  isTouch = false;
+
+    方法 是否获得权限 <公开 静态 类型 = 逻辑型 注释 = "取得当前APP是否具有显示悬浮窗的权限." 注释 = "本方法只可用于安卓6.0(23)以及以上的安卓设备."
+            注释 = "返回真为具有该权限,返回假为不具备该权限,如果本方法返回假,您应该使用\"申请权限\"方法申请悬浮窗口权限." @禁止流程检查 = 真 @安卓.系统需求 = 23>
+    {
+        @ return android.provider.Settings.canDrawOverlays (@dt<应用程序>.sGetApp());
+    }
+
+    方法 申请权限 <公开 静态 注释 = "  申请悬浮窗权限." 注释 = "  本方法只可用于安卓6.0(23)以及以上的安卓设备."
+            注释 = "  请注意: 在高于安卓6.0(23)的安卓设备上,您需要手动申请该权限,并且手动同意后才可以显示悬浮窗," 注释 = "本方法执行完毕后,将会通过当前窗口的\"通知_获得返回数据\"通知您." @安卓.系统需求 = 23>
+    参数 所欲申请权限窗口 <类型 = 安卓窗口 注释 = "当前申请悬浮窗权限的窗口.">
+    参数 请求码 <类型 = 整数 注释 = "所欲指定请求码.此码将在\"通知_获得返回数据\"通知中作为判断依据.">
+    {
+        @ android.content.Intent intent = new android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:" + @<所欲申请权限窗口>.getPackageName()));
+        @ @<所欲申请权限窗口>.startActivityForResult(intent, @<请求码>);
+    }
+
+    方法 新建 <公开 静态 类型 = 悬浮窗口类 注释 = "  新建悬浮窗口." 注释 = "  请注意: 本方法允许您自定义悬浮窗口参数,但是请您一定要确保参数的正确性,否则悬浮窗口"
+            注释 = "将无法正常的显示,本方法的\"所指定悬浮窗参数\"将指定悬浮窗口参数,您可通过查看本类常量\"类" 注释 = "型_xx\"进行选择或者进行组合使用,组合使用的过程中,您需要注意,如果您希望,在悬浮窗口显示后"
+            注释 = ",安卓设备还可以继续响应返回按键的事件,您必须在参数中指定\"类型_禁止获得焦点\"." @禁止流程检查 = 真>
+    参数 所处窗口环境 <类型 = 安卓环境 注释 = "当前调用本方法的窗口,您可以传入\"本对象\".">
+    参数 所指定悬浮窗参数 <类型 = 整数 注释 = "本参数将指定悬浮窗口的类型,可选类型请参考本类常量\"类型_xxx\",常量值可组合使用,例如:" 注释 = "  新建 (本对象, 位或(类型_禁止覆盖窗口, 类型_禁止获得焦点))."
+            @默认值 = -1>
+    {
+        @ final @dt<悬浮窗口类> FloaWind = new @dt<悬浮窗口类> ();
+        @ FloaWind.context = @<所处窗口环境>;
+        @ FloaWind.params = new WindowManager.LayoutParams();
+        @ FloaWind.windowManager = (WindowManager)  @dt<应用程序>.sGetApp ().getSystemService(Context.WINDOW_SERVICE);
+        @ if (android.os.Build.VERSION.SDK_INT >= 26) // 大于=6.0 android.os.Build.VERSION_CODES.M
+        @     FloaWind.params.type = 2038; // 应为"TYPE_APPLICATION_OVERLAY",但是考虑到编译时,低版本编译会报错,所以使用 FIRST_SYSTEM_WINDOW + 38.
+        @ else
+        @     FloaWind.params.type = WindowManager.LayoutParams.TYPE_SYSTEM_ALERT;
+        @ FloaWind.params.format = PixelFormat.RGBA_8888;
+        @ if (@<所指定悬浮窗参数> == -1)
+        @     FloaWind.params.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
+        @ else
+        @     FloaWind.params.flags = @<所指定悬浮窗参数>;
+
+        @ FloaWind.params.gravity = Gravity.LEFT | Gravity.TOP;
+        @ FloaWind.params.dimAmount = 0.0f;  // 用于支持悬浮窗允许输入后,悬浮窗不透明的问题.
+        @ LinearLayout viewLayout = new LinearLayout (FloaWind.context);
+        @ FloaWind.m_linearLayout = @dt<线性布局器>.@m<NEW_INSTANCE_AND_ATTACH_METHOD_NAME> (FloaWind.context, viewLayout);
+        @ FloaWind.windowManager.addView(FloaWind.m_linearLayout.GetView(), FloaWind.params);
+        @ return FloaWind;
+    }
+
+    # 读写方法------
+
+    方法 点击穿透 <公开 属性写 注释 = "将本属性设置为真可以实现点击悬浮窗穿透效果,设置为假将取消点击穿透.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ params.flags = (@<启用> ? WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE : WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        更新视图 ()
+    }
+
+    方法 是否支持触摸 <公开 属性读 类型 = 逻辑型 注释 = "返回当前悬浮窗口是否支持根布局触摸事件" 返回值注释 = "返回假为根布局禁止触摸,返回真为允许触摸." @禁止流程检查 = 真>
+    {
+        @ return isTouch ;
+    }
+
+    方法 是否支持触摸 <公开 属性写 注释 = "  设置当前悬浮窗口是否支持根布局触摸事件" 注释 = "  请注意: 如果您使用本属性并且设为假,悬浮" 注释 = "窗口中的根布局将不会触发\"被触摸\"事件.">
+    参数 是否允许触摸 <类型 = 逻辑型 注释 = "设为假为根布局禁止触摸,设为真为允许触摸.">
+    {
+        @ isTouch =@<是否允许触摸> ;
+        @ if (isTouch == false) 
+        @     m_linearLayout.GetView().setOnTouchListener (null);
+        @ else 
+        @     m_linearLayout.GetView().setOnTouchListener (new android.view.View.OnTouchListener() { 
+        @        @Override public boolean onTouch(android.view.View v, android.view.MotionEvent event) {
+        @            return @<被触摸> (event) == 0 ? false : true;
+        @     }});
+    }
+
+    方法 可视 <公开 属性读 类型 = 逻辑型 注释 = "取悬浮窗口是否为显示状态" 返回值注释 = "返回真为可视,返回假为不可视." @禁止流程检查 = 真>
+    {
+        @ return m_linearLayout.GetView().getVisibility () == android.view.View.VISIBLE ? true : false;
+    }
+
+    方法 可视 <公开 属性写 注释 = "指定悬浮窗口是否显示.">
+    参数 欲设是否可见 <类型 = 逻辑型 注释 = "设置真为可视,设置假为不可视.">
+    {
+        @ m_linearLayout.GetView().setVisibility ( @<欲设是否可见> == true ? android.view.View.VISIBLE  : android.view.View.INVISIBLE);
+    }
+
+    方法 宽度 <公开 属性写 注释 = "指定悬浮窗口宽度." 注释 = "请注意: 如果您在执行\"显示\"方法之后调用本方法,您还需要通过\"更新视图\"方法来更新悬浮窗口宽度.">
+    参数 所欲设置宽度 <类型 = 整数 注释 = "所欲设置窗口宽度">
+    {
+        @ params.width = @<所欲设置宽度>;
+    }
+
+    方法 宽度 <公开 属性读 类型 = 整数 注释 = "取得悬浮窗口宽度" @禁止流程检查 = 真>
+    {
+        @ return params.width;
+    }
+
+    方法 高度 <公开 属性写 注释 = "指定悬浮窗口高度." 注释 = "请注意: 如果您在执行\"显示\"方法之后调用本方法,您还需要通过\"更新视图\"方法来更新悬浮窗口高度.">
+    参数 所欲设置高度 <类型 = 整数>
+    {
+        @ params.height = @<所欲设置高度>;
+    }
+
+    方法 高度 <公开 属性读 类型 = 整数 注释 = "取得悬浮窗口高度" @禁止流程检查 = 真>
+    {
+        @ return params.height;
+    }
+
+    方法 左边 <公开 属性写 注释 = "指定悬浮窗口左边." 注释 = "请注意: 如果您在执行\"显示\"方法之后调用本方法,您还需要通过\"更新视图\"方法来更新悬浮窗口左边.">
+    参数 所欲设置左边 <类型 = 整数>
+    {
+        @ params.x = @<所欲设置左边>;
+    }
+
+    方法 左边 <公开 属性读 类型 = 整数 注释 = "取得悬浮窗口左边" @禁止流程检查 = 真>
+    {
+        @ return params.x;
+    }
+
+    方法 顶边 <公开 属性写 注释 = "指定悬浮窗口顶边." 注释 = "请注意: 如果您在执行\"显示\"方法之后调用本方法,您还需要通过\"更新视图\"方法来更新悬浮窗口顶边.">
+    参数 所欲设置顶边 <类型 = 整数>
+    {
+        @ params.y = @<所欲设置顶边>;
+    }
+
+    方法 顶边 <公开 属性读 类型 = 整数 注释 = "取得悬浮窗口顶边" @禁止流程检查 = 真>
+    {
+        @ return params.y;
+    }
+
+    方法 布局参数 <公开 属性读 类型 = 安卓布局参数 注释 = "新建当前对象后才可以取出布局参数,否则返回空对象."
+            注释 = "取出布局参数通过设置\"透明度\"属性可以解决\"类型_禁止触摸事件\"常量值在安卓12即以上系统中无效的问题." 注释 = "请注意: 如果您在执行\"显示\"方法之后调用本方法,您还需要通过\"更新视图\"方法来更新."
+            @禁止流程检查 = 真>
+    {
+        @ return params;
+    }
+
+    # 普通方法------
+
+    方法 添加子布局 <公开 注释 = "将指定组件布局添加到悬浮窗口." @嵌入式方法 = "">
+    参数 欲添加组件布局 <类型 = 组件布局类 注释 = "提供欲添加的组件布局类" @需求类型 = 数据类型>
+    参数 支持挂接状态监听 <类型 = 逻辑型 注释 = "指定创建子布局时是否支持其对挂接到窗口的状态进行监听" @默认值 = 假>
+    参数 位置组件 <类型 = 窗口组件 注释 = "提供本容器内的一个已有组件,新的组件将添加在它前面.如果为空对象,则添加在最后." @默认值 = 空对象>
+    参数 用户对象1 <类型 = 对象类 注释 = "提供欲传送到\"组件布局类.通知_初始化\"通知的第1个用户对象" @默认值 = 空对象>
+    参数 用户对象2 <类型 = 对象类 注释 = "提供欲传送到\"组件布局类.通知_初始化\"通知的第2个用户对象" @默认值 = 空对象>
+    {
+        @ @sn<this>.initAndAddIntoViewGroup (new @<欲添加组件布局> (), @<支持挂接状态监听>, @<位置组件>, @<用户对象1>, @<用户对象2>, false) // 根据"a_ctrl_layout.v"255行代码修改而来.
+    }
+
+    方法 添加子组件 <公开 注释 = "将指定组件添加到悬浮窗口.">
+    参数 所欲置入组件 <类型 = 窗口组件 注释 = "所欲置入的窗口组件." @常量参数 = 真>
+    参数 所欲置入位置 <类型 = 窗口组件 注释 = "提供本容器内的一个已有组件,新的组件将添加在它前面.如果为空对象,则添加在最后." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(m_linearLayout.@n<线性布局器.添加子组件> (@<所欲置入组件>, @<所欲置入位置>))
+    }
+
+    方法 更新视图 <公开 注释 = "更新子组件再悬浮窗口中的位置以及尺寸." 注释 = "请注意: 如果您在\"显示\"之后对悬浮窗口进行位置或尺寸调整,您需要通过本方法来更新数据.">
+    {
+        @ @m<RUN_UI_ACTION>(windowManager.updateViewLayout (m_linearLayout.GetView (), params))
+    }
+
+    方法 关闭 <公开 注释 = "  关闭当前正在显示的悬浮窗口." 注释 = "  请您在退出APP或想要退出悬浮窗口的时候,调用本方法." 注释 = "  请注意: 当您关闭悬浮窗口之后,您将不得继续操作该悬"
+            注释 = "浮窗口,如果想要继续使用悬浮窗口,您需要重新使用方法\"" 注释 = "新建\"创建悬浮窗口.">
+    {
+        @ @m<RUN_UI_ACTION>(windowManager.removeView(m_linearLayout.GetView()))
+    }
+
+    方法 取根布局 <公开 类型 = 窗口容器组件 注释 = "取得当前悬浮窗口中的根容器布局." @禁止流程检查 = 真>
+    {
+        @ return m_linearLayout;
+    }
+
+    # 悬浮窗口中最底层的线性布局触摸事件,用户应该使用手势类监听"当前触摸事件",以判断当前动作是移动窗口还是单击或双击.
+
+    方法 被触摸 <公开 定义事件 类型 = 整数 注释 = "  当用户触摸悬浮窗口时,将通过本事件通知用户." 注释 = "  请注意: 只有您使用本类属性\"是否支持触摸\"并且将属性值设为" 注释 = "真,触摸悬浮窗口才会触发本事件."
+            注释 = "  如果您要监听用户在悬浮窗口上的触摸动作事件,请添加本事件," 注释 = "并且在使用\"手势事件类.监听触摸事件\"监听本事件传入的参数\"当" 注释 = "前触摸事件\"."
+            注释 = "  请注意: 该事件只会监听悬浮窗口根布局的触摸事件,如果您使用" 注释 = "添加子布局或添加子组件占满了悬浮窗口的根布局,那么本事件将会" 注释 = "无效,您需要自行监听该组件或该布局的触摸事件."
+            返回值注释 = "返回0表示本事件已经被截获处理且不再需要被发送到对应的组件,返回1表示未被处理.">
+    参数 当前触摸事件 <类型 = 动作事件类 注释 = "当前用户在悬浮窗口上的操作动作事件">
+
+    # @begin
+    # public void initAndAddIntoViewGroup (@dt<组件布局类> parent, boolean blListenWindowAttachState, @dt<窗口组件> posControl, Object objUserData1, Object objUserData2, boolean blRemoveAllFirst) {
+    #      //修改添加方法,将首参数改成了悬浮窗口中的根布局.直接执行"组建布局类.initAndAddIntoViewGroup(悬浮窗口根布局, ...)"
+    #      parent.initAndAddIntoViewGroup (m_linearLayout, blListenWindowAttachState, posControl, objUserData1, objUserData2, blRemoveAllFirst);
+    # }
+    # @end
+}

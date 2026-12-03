@@ -1,0 +1,76 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.杂类2
+
+类 斜角文本框 <公开 基础类 = 窗口组件 注释 = "一个可以添加斜角内容的文本框,适用于给图片增加标签效果." 注释 = "开源地址:https://github.com/HeZaiJin/SlantedTextView ."
+        注释 = "注意:使用本组件务必保证组件的高度和宽度尺寸一致,否则组件将不能正常使用." 编辑时信息 = "5CFFA, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.外部库 = "SlantedText\\SlantedTextView-1.2.aar" @java.导入 = "com.haozhang.lib.SlantedTextView"
+        @安卓.窗口组件.布局配置 = "native_class = com.haozhang.lib.SlantedTextView\nicon = \"SlantedText\\SlantedTextView.bmp\"\n\nself\n{\n    attr\n    {\n        name = app.slantedBackgroundColor\n        shown_name = \"背景颜色\"\n        desc = \"设置倾斜文本框的背景颜色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.slantedTextColor\n        shown_name = \"文本颜色\"\n        desc = \"设置倾斜文本框的文本颜色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.slantedText\n        shown_name = \"内容\"\n        desc = \"指定组件中的内容文本\"\n        data_type = string\n    }\n  attr\n    {\n        name = textSize\n        shown_name = \"文本字体尺寸\"\n        desc = \"指定组件中内容文本所使用的字体尺寸\"\n        data_type = double\n        detail_type = font_size\n    }\n    attr\n    {\n        name = app.slantedLength\n        shown_name = \"倾斜长度\"\n        desc = \"设置倾斜长度,单位DP,默认为40DP.\\r\\n\"\n        data_type = double\n        detail_type = dim\n        default_value = 40\n    }\n\n   attr\n    {\n        name = app.slantedMode\n        shown_name = \"倾斜位置\"\n        desc = \"指定倾斜位置.\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = left\n            shown_name = \"左上\"\n            desc = \"设置在左上侧切斜.\\r\\n\"\n        }\n\n        item\n        {\n            name = right\n            shown_name = \"右上\"\n            desc = \"设置在右上侧倾斜.\\r\\n\"\n        }\n     item\n        {\n            name = left_bottom\n            shown_name = \"左下\"\n            desc = \"设置在左下倾斜.\\r\\n\"\n        }\n  item\n        {\n            name = right_bottom\n            shown_name = \"右下\"\n            desc = \"设置在右下倾斜.\\r\\n\"\n        }\n  item\n        {\n            name = left_triangle\n            shown_name = \"左上三角形\"\n            desc = \"设置在左上并以三角形呈现.\\r\\n\"\n        }\n  item\n        {\n            name = right_triangle\n            shown_name = \"右上三角形\"\n            desc = \"设置在右上并以三角形呈现.\\r\\n\"\n        }\n  item\n        {\n            name = left_bottom_triangle\n            shown_name = \"左下三角形\"\n            desc = \"设置在左下并以三角形呈现.\\r\\n\"\n        }\n  item\n        {\n            name = right_bottom_triangle\n            shown_name = \"右下三角形\"\n            desc = \"设置在右下并以三角形呈现.\\r\\n\"\n        }\n\n    }\n\n\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (斜角文本框, SlantedTextView, com.haozhang.lib.SlantedTextView)
+
+    方法 内容 <公开 属性写 注释 = "设置倾斜文本框内容">
+    参数 所欲设置内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSlantedTextView ().setText (@<所欲设置内容>))
+    }
+
+    方法 内容 <公开 属性读 类型 = 文本型 注释 = "读取倾斜文本框内容" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlantedTextView ().getText ()
+    }
+
+    方法 资源文本内容 <公开 属性写 注释 = "设置资源文本内容">
+    参数 所欲设置内容 <类型 = 文本资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSlantedTextView ().setText (@<所欲设置内容>))
+    }
+
+    方法 背景颜色 <公开 属性写 注释 = "设置倾斜背景颜色" @值细节类型 = 颜色>
+    参数 所欲设置颜色值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSlantedTextView ().setSlantedBackgroundColor (@<所欲设置颜色值>))
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置文本颜色" @值细节类型 = 颜色>
+    参数 所欲设置颜色值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSlantedTextView ().setTextColor (@<所欲设置颜色值>))
+    }
+
+    方法 文本字体尺寸 <公开 属性写 注释 = "设置文本字体尺寸">
+    参数 所欲设置尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSlantedTextView ().setTextSize (@<所欲设置尺寸>))
+    }
+
+    方法 倾斜长度 <公开 属性写 注释 = "设置倾斜长度" @值细节类型 = 颜色>
+    参数 所欲设置长度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSlantedTextView ().setSlantedLength (@<所欲设置长度>))
+    }
+
+    方法 倾斜位置 <公开 属性写 注释 = "设置倾斜位置">
+    参数 设置的位置 <类型 = 倾斜文本位置 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSlantedTextView ().setMode (@<设置的位置>))
+    }
+
+    方法 倾斜位置 <公开 属性读 类型 = 倾斜文本位置 注释 = "读取倾斜位置" @嵌入式方法 = "">
+    {
+        @ (@dt<倾斜文本位置>)@sn<this>.GetSlantedTextView ().getMode ()
+    }
+}
+
+类 倾斜文本位置 <公开 注释 = "设置倾斜文本框的倾斜位置" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 左上 <公开 值 = 0 注释 = "设置在左上侧切斜">
+    常量 右上 <公开 值 = 1 注释 = "设置在右上侧倾斜">
+    常量 左下 <公开 值 = 2 注释 = "设置在左下倾斜">
+    常量 右下 <公开 值 = 3 注释 = "设置在右下倾斜">
+    常量 左上三角形 <公开 值 = 4 注释 = "设置在左上并以三角形呈现">
+    常量 右上三角形 <公开 值 = 5 注释 = "设置在右上并以三角形呈现">
+    常量 左下三角形 <公开 值 = 6 注释 = "设置在左下并以三角形呈现">
+    常量 右下三角形 <公开 值 = 7 注释 = "设置在右下并以三角形呈现">
+}

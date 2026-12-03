@@ -1,0 +1,350 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.抖音 <编辑时信息 = "107FEF, 0, 0, 0" @输出名 = "@sn<startup_package>.douyinapi">
+
+类 抖音类 <公开 注释 = "抖音开发者官网:https://developer.open-douyin.com/" 编辑时信息 = "16FFE9, 0, 0, 0" @输出名 = "DouYinEntryActivity"
+        @安卓.附加清单 = "<\\@manifest>\n <queries>\n    <!--允许查询抖音和抖音极速版的软件包信息-->\n    <package android:name=\"com.ss.android.ugc.aweme\" />\n    <package android:name=\"com.ss.android.ugc.aweme.lite\" />\n    <package android:name=\"com.ss.android.ugc.live\" />\n  </queries>\n </@manifest>"
+        @安卓.附加清单 = "<\\@manifest\\@application > \n   <activity \n     android:name=\".douyinapi.DouYinEntryActivity\"\n     android:launchMode=\"singleTask\"\n     android:taskAffinity=\"@sn<startup_package>\"\n     android:exported=\"true\"\n    />\n </@application>"
+        @安卓.权限需求 = 安卓权限.访问网络
+        @安卓.外部库 = "dy_libs\\openevent-china-external-0.2.0.8.aar\ndy_libs\\opensdk-china-external-0.2.0.8.aar\ndy_libs\\opensdk-common-0.2.0.8.aar"
+        @安卓.外部库 = "..\\AndroidX_jpush\\libs\\gson-2.10.1.jar" @外部基础类 = "android.app.Activity"
+        @java.后缀文本 = "implements com.bytedance.sdk.open.aweme.common.handler.IApiEventHandler"
+        @java.导入 = "com.bytedance.sdk.open.douyin.DouYinOpenApiFactory\ncom.bytedance.sdk.open.douyin.DouYinOpenConfig\ncom.bytedance.sdk.open.douyin.api.DouYinOpenApi\ncom.bytedance.sdk.open.aweme.common.model.BaseReq\ncom.bytedance.sdk.open.aweme.authorize.model.Authorization\ncom.bytedance.sdk.open.aweme.CommonConstants\ncom.bytedance.sdk.open.aweme.common.model.BaseResp\ncom.bytedance.sdk.open.aweme.common.constants.ParamKeyConstants\ncom.bytedance.sdk.open.aweme.base.ImageObject\ncom.bytedance.sdk.open.aweme.base.MediaContent\ncom.bytedance.sdk.open.douyin.ShareToContact\ncom.bytedance.sdk.open.douyin.model.ContactHtmlObject\ncom.bytedance.sdk.open.aweme.share.Share\nandroid.content.Intent\njava.util.ArrayList">
+{
+
+    # @begin 
+    #     DouYinOpenApi douYinOpenApi;   
+    #     @Override   public void onCreate(android.os.Bundle savedInstanceState) {
+    #         super.onCreate(savedInstanceState);
+    #         douYinOpenApi = DouYinOpenApiFactory.create(this);
+    #         douYinOpenApi.handleIntent(getIntent(), this);  }
+    #     @Override  public void onReq(BaseReq req) {    }
+    #     @Override  public void onResp(BaseResp resp) {  //当外部基础类为窗口的时候,火山事件无法直接通过当前类转发出去,额外需要一个单独的事件类进行中转.          
+    #         if (resp instanceof ShareToContact.Response) {
+    #             @<事件.分享完毕>(resp.isSuccess(),resp.errorCode,resp.errorMsg,"");
+    #         }else if(resp instanceof Share.Response){
+    #             @<事件.分享完毕>(resp.isSuccess(),resp.errorCode,resp.errorMsg,((Share.Response)resp).state);
+    #         }else if(resp instanceof Authorization.Response) {
+    #             @<事件.授权完毕>(resp.isSuccess(),(Authorization.Response) resp); 
+    #         }
+    #       finish();
+    #     }
+    #     @Override public void onErrorIntent(android.content.Intent intent) {
+    #         @<事件.启动信息出错>(intent);
+    #         finish(); 
+    #     }
+    # @end
+
+    变量 事件 <静态 参考 类型 = 抖音事件类>
+
+    方法 初始化 <公开 静态 注释 = "初始化抖音服务,推荐在\"应用程序\"的\"通知_被创建\"下调用." 注释 = "调用一次即可." 折叠 @嵌入式方法 = "">
+    参数 key <类型 = 文本型 注释 = "抖音开发者官网:https://developer.open-douyin.com/ 注册账号申请key">
+    {
+        @ com.bytedance.sdk.open.douyin.DouYinOpenApiFactory.init(new com.bytedance.sdk.open.douyin.DouYinOpenConfig(@<key>))
+    }
+
+    方法 登陆 <公开 静态 类型 = 逻辑型 注释 = "开始进行抖音登陆" 返回值注释 = "返回是否唤醒抖音成功" 折叠 编辑时信息 = "44FFB, 0, 0, 0" @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口 编辑时信息 = "44FFB, 0, 0, 0">
+    参数 事件对象 <类型 = 抖音事件类>
+    参数 授权域配置 <类型 = 文本型 注释 = "(scope)多个配置直接用英文的逗号隔开,例如:\"user_info,mobile\"获取用户信息和电话,默认为\"user_info\"获取抖音用户公开信息."
+            注释 = "注意:如果是测试应用需要额外申请\"trial.whitelist\"权限,即需要提供\"user_info,trial.whitelist\"到本参数中."
+            注释 = "参考文档:https://developer.open-douyin.com/docs/resource/zh-CN/developer/introduction/type-and-permission/"
+            编辑时信息 = "44FFB, 0, 0, 0" @默认值 = "user_info">
+    参数 不勾选的授权域 <类型 = 文本型 注释 = "(optionalScope0)用户可选授权域,默认不勾选,多个配置直接用英文的逗号隔开." 注释 = "参考文档同上." 编辑时信息 = "44FFB, 0, 0, 0" @默认值 = "">
+    参数 勾选授权域 <类型 = 文本型 注释 = "(optionalScope1)用户可选授权域,默认勾选,多个配置直接用英文的逗号隔开." 注释 = "参考文档同上." 编辑时信息 = "44FFB, 0, 0, 0" @默认值 = "">
+    参数 标记文本 <类型 = 文本型 注释 = "用于保持请求和回调的状态,授权请求后原样带回给第三方." 编辑时信息 = "44FFB, 0, 0, 0" @默认值 = "voldp">
+    {
+        事件 = 事件对象
+        @ DouYinOpenApi douyinOpenApi = DouYinOpenApiFactory.create(@<所处窗口>);
+        @ Authorization.Request request = new Authorization.Request();
+        @ request.scope = @<授权域配置>;              // 用户授权时必选权限
+        @ request.state = @<标记文本>;                                 // 用于保持请求和回调的状态,授权请求后原样带回给第三方。
+        如果 (文本是否为空 (不勾选的授权域) == 假)
+        {
+            @ request.optionalScope0 = @<不勾选的授权域>;     // 用户授权时可选权限(默认选择)
+        }
+        如果 (文本是否为空 (勾选授权域) == 假)
+        {
+            @ request.optionalScope1 = @<勾选授权域>;    // 用户授权时可选权限(默认不选)
+        }
+        @ return douyinOpenApi.authorize(request);           // 优先使用抖音app进行授权,如果抖音app因版本或者其他原因无法授权,则使用web页授权
+    }
+
+    方法 分享网页到好友 <公开 静态 类型 = 逻辑型 注释 = "注意:如果想要分享HTML链接到抖音联系人,请先到官网管理中心的您应用下的\"im.share\"权限添加分享链接进行页面链接验证,才可以成功分享."
+            返回值注释 = "返回是否启动分享成功" 折叠 @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 事件对象 <类型 = 抖音事件类>
+    参数 网页地址 <类型 = 文本型 注释 = "例如\"https://www.voldp.com\",禁止为空.">
+    参数 网页标题 <类型 = 文本型 注释 = "例如\"递归火山软件开发平台官网\",禁止为空.">
+    参数 封面图地址 <类型 = 文本型 注释 = "需要提供远程图片地址,不支持本地图片,禁止为空.">
+    {
+        开始俘获异常 ()
+        {
+            事件 = 事件对象
+            @ DouYinOpenApi douyinOpenApi = DouYinOpenApiFactory.create(@<所处窗口>);
+            @ ContactHtmlObject htmlObject = new ContactHtmlObject();
+            @ htmlObject.setHtml(@<网页地址>);
+            @ htmlObject.setTitle(@<网页标题>);
+            @ htmlObject.setThumbUrl(@<封面图地址>);
+            @ ShareToContact.Request request = new ShareToContact.Request();
+            @ request.htmlObject = htmlObject;
+            @ if (douyinOpenApi.isAppSupportShareToContacts()) {
+            @     douyinOpenApi.shareToContacts(request);
+            @     return true;
+            @ }
+            @ return false;
+        }
+        俘获所有异常 ()
+        返回 (假)
+    }
+
+    方法 分享到抖音 <公开 静态 类型 = 逻辑型 注释 = "分享图片或视频到抖音好友或视频发布页面" 折叠 @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 事件对象 <类型 = 抖音事件类>
+    参数 分享到好友 <类型 = 逻辑型 注释 = "是否分享到好友." 注释 = "注意:分享到好友目前仅分享单张图片或视频." "">
+    参数 欲分享的资源 <类型 = 抖音媒体基础类 注释 = "提供欲分享的图片或视频">
+    参数 抖音发布请求 <类型 = 抖音发布请求类 注释 = "如果只是想分享给抖音好友,本参数提供空对象即可.">
+    {
+        事件 = 事件对象
+        开始俘获异常 ()
+        {
+            @ DouYinOpenApi douyinOpenApi = DouYinOpenApiFactory.create(@<所处窗口>);
+            @ MediaContent mediaContent = new MediaContent();
+            @ if(@<欲分享的资源> instanceof @dt<抖音图片视频类>){//判断是否支持混合内容分享
+            @    if (douyinOpenApi.isAppSupportMixShare() == false) {  return false; }
+            @ }
+            @ mediaContent.mMediaObject = @<欲分享的资源>;
+            @ if(@<分享到好友>){
+            @     ShareToContact.Request request = new ShareToContact.Request();
+            @     request.mMediaContent = mediaContent;
+            @     if (douyinOpenApi.isAppSupportShareToContacts()) {  // 判断是否可以分享到联系人 
+            @         douyinOpenApi.shareToContacts(request);  // 调起分享
+            @         return true;
+            @     }
+            @     return false;
+            @ }else{
+            @    if(@<抖音发布请求> != null){
+            @        @<抖音发布请求>.mMediaContent = mediaContent;
+            @        douyinOpenApi.share(@<抖音发布请求>);
+            @        return true;
+            @     }
+            @    return false;
+            @ }
+        }
+        俘获所有异常 ()
+        返回 (假)
+    }
+
+    方法 分享授权 <公开 静态 注释 = "对要分享的图片或视频进行授权,否则无法正常分享.">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 资源 <类型 = 资源标识符类>
+    {
+        @ @<所处窗口>.grantUriPermission(ParamKeyConstants.DOUYIN_PACKAGE_NAME, @<资源>, Intent.FLAG_GRANT_READ_URI_PERMISSION); 
+        @ @<所处窗口>.grantUriPermission(ParamKeyConstants.DOUYIN_LITE_PACKAGE_NAME, @<资源>, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        @ @<所处窗口>.grantUriPermission(ParamKeyConstants.DOUYIN_HOTSOON_PACKAGE_NAME, @<资源>, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    }
+}
+
+类 抖音发布请求类 <公开 折叠 编辑时信息 = "1D3C1F, 0, 0, 0" @文档 = "category = \"分享参数\""
+        @别名 = "com.bytedance.sdk.open.aweme.share.Share.Request">
+{
+    变量 启用分享到发布页 <公开 类型 = 逻辑型 注释 = "是否直接分享到发布页,目前直接到发布页仅支持单个视频." @属性变量 = 真 @输出名 = "shareToPublish">
+    变量 标记 <公开 类型 = 文本型 注释 = "所设置的标记将通过\"分享完毕\"事件返回." @属性变量 = 真 @输出名 = "mState">
+    变量 启用新版分享 <公开 类型 = 逻辑型 注释 = "开启新版分享界面（支持标签/贴纸）" @属性变量 = 真 @输出名 = "newShare">
+    变量 话题标签 <公开 类型 = 文本数组类 @输出名 = "mHashTagList">
+    变量 分享参数 <公开 类型 = 抖音分享参数类 @输出名 = "shareParam">
+    变量 分享类型 <公开 类型 = 整数 注释 = "提供0为发视频,1为发日常." @属性变量 = 真 @输出名 = "shareToType">
+}
+
+类 抖音分享参数类 <公开 折叠 @文档 = "category = \"分享参数\"" @别名 = "com.bytedance.sdk.open.aweme.base.ShareParam">
+{
+    变量 贴纸 <公开 类型 = 抖音分享贴纸类 注释 = "添加抖音贴纸,需要将\"抖音发布请求类\"中的\"启用新版分享\"设置为真." 编辑时信息 = "A5A50, 0, 0, 0" @输出名 = "stickersObject">
+    变量 标题 <公开 类型 = 抖音分享标题类 编辑时信息 = "A5A50, 0, 0, 0" @输出名 = "titleObject">
+    变量 H5地址 <公开 类型 = 文本型 注释 = "H5需要在开平aweme.share scope下配置" 编辑时信息 = "A5A50, 0, 0, 0" @属性变量 = 真 @输出名 = "shareDailyH5Path">
+    变量 日常背景的基准色 <公开 类型 = 整数 编辑时信息 = "A5A50, 0, 0, 0" @值细节类型 = 颜色 @属性变量 = 真 @输出名 = "shareDailyBGBaseColor">
+    变量 日常背景的渐变色 <公开 类型 = 整数 编辑时信息 = "A5A50, 0, 0, 0" @属性变量 = 真 @值细节类型 = 颜色 @输出名 = "shareDailyBGComplementaryColor">
+    变量 日常的背景图片地址 <公开 类型 = 文本型 编辑时信息 = "A5A50, 0, 0, 0" @属性变量 = 真 @输出名 = "shareDailyBGUrl">
+    变量 公开权限 <公开 类型 = 抖音分享公开权限 注释 = "抖音30.0.0版本开始支持该字段" 编辑时信息 = "A5A50, 0, 0, 0" @输出名 = "privateStatus">
+    变量 下载权限 <公开 类型 = 抖音分享下载权限 注释 = "抖音30.0.0版本开始支持该字段" 编辑时信息 = "A5A50, 0, 0, 0" @输出名 = "downloadType">
+}
+
+类 抖音分享公开权限 <公开 折叠 编辑时信息 = "D786B, 0, 0, 0" @文档 = "category = \"分享参数.辅助类\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.openentity.permission.PrivateStatus" @别名类型 = 本地值类型>
+{
+    常量 公开 <公开 类型 = 抖音分享公开权限 值 = @com.bytedance.sdk.open.aweme.base.openentity.permission.PrivateStatus.Public
+            编辑时信息 = "0, 9B4AB, 0, 0">
+    常量 私密 <公开 类型 = 抖音分享公开权限 值 = @com.bytedance.sdk.open.aweme.base.openentity.permission.PrivateStatus.Private
+            编辑时信息 = "0, 9B4AB, 0, 0">
+    常量 朋友可见 <公开 类型 = 抖音分享公开权限 值 = @com.bytedance.sdk.open.aweme.base.openentity.permission.PrivateStatus.Friends
+            编辑时信息 = "0, 9B4AB, 0, 0">
+}
+
+类 抖音分享下载权限 <公开 折叠 编辑时信息 = "11A594, 0, 0, 0" @文档 = "category = \"分享参数.辅助类\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.openentity.permission.DownloadType" @别名类型 = 本地值类型>
+{
+    常量 允许下载 <公开 类型 = 抖音分享下载权限 值 = @com.bytedance.sdk.open.aweme.base.openentity.permission.DownloadType.AllowDownload>
+    常量 不允许下载 <公开 类型 = 抖音分享下载权限 值 = @com.bytedance.sdk.open.aweme.base.openentity.permission.DownloadType.DenyDownload
+            编辑时信息 = "0, E8779, 0, 0">
+}
+
+类 抖音分享标题类 <公开 折叠 编辑时信息 = "B877C, 0, 0, 0" @文档 = "category = \"分享参数\"" @别名 = "com.bytedance.sdk.open.aweme.base.TitleObject">
+{
+    变量 短标题 <公开 类型 = 文本型 @输出名 = "shortTitle" @属性变量 = 真>
+    变量 标题 <公开 类型 = 文本型 @属性变量 = 真 @输出名 = "title">
+
+    方法 添加标记 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 抖音分享标题类>
+    参数 标记 <类型 = 抖音发布标题标记类>
+    {
+        @ @<当前对象>.addMarker(@<标记>)
+    }
+}
+
+类 抖音标签标题标记类 <公开 基础类 = 抖音发布标题标记类 折叠 编辑时信息 = "E8779, 0, 0, 0" @文档 = "category = \"分享参数\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.openentity.HashtagTitleMarker">
+{
+    变量 名称 <公开 类型 = 文本型 @属性变量 = 真 @输出名 = "name">
+}
+
+类 抖音发布标题标记类 <公开 折叠 编辑时信息 = "10C3B3, 0, 0, 0" @文档 = "category = \"分享参数\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.openentity.PublishTitleMarker">
+{
+    变量 位置索引 <公开 类型 = 整数 @输出名 = "start" @属性变量 = 真>
+}
+
+类 抖音分享贴纸类 <公开 折叠 @文档 = "category = \"分享参数\"" @别名 = "com.bytedance.sdk.open.aweme.base.StickersObject">
+{
+    方法 添加贴纸 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 抖音分享贴纸类>
+    参数 欲添加到贴纸 <类型 = 抖音贴纸基础类>
+    {
+        @ @<当前对象>.addSticker(@<欲添加到贴纸>)
+    }
+}
+
+类 抖音贴纸基础类 <公开 注释 = "本对象不支持直接使用,请使用\"抖音图片贴纸类\"或\"抖音话题贴纸类\"." 折叠 编辑时信息 = "18F0D8, 0, 0, 0" @文档 = "category = \"分享参数.辅助类\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.openentity.Sticker">
+{
+    变量 归一化横向尺寸 <公开 类型 = 单精度小数 注释 = "归一化尺寸,宽除以屏幕宽." 注释 = "范围从0到1." @属性变量 = 真 @输出名 = "normalizedSizeX">
+    变量 归一化纵向尺寸 <公开 类型 = 单精度小数 注释 = "归一化尺寸,高除以屏幕高." 注释 = "范围从0到1." @属性变量 = 真 @输出名 = "normalizedSizeY">
+    变量 缩放 <公开 类型 = 单精度小数 注释 = "范围从0到1." @属性变量 = 真 @输出名 = "scale">
+    变量 旋转 <公开 类型 = 单精度小数 注释 = "范围从0到1." @属性变量 = 真 @输出名 = "rotate">
+    变量 横向偏移 <公开 类型 = 单精度小数 注释 = "横纵向偏移,贴纸中心点在归一化屏幕中的位置." 注释 = "范围从0到1." @属性变量 = 真 @输出名 = "offsetX">
+    变量 纵向偏移 <公开 类型 = 单精度小数 注释 = "横纵向偏移,贴纸中心点在归一化屏幕中的位置." 注释 = "范围从0到1." @属性变量 = 真 @输出名 = "offsetY">
+}
+
+类 抖音图片贴纸类 <公开 基础类 = 抖音贴纸基础类 折叠 编辑时信息 = "13A592, 0, 0, 0" @文档 = "category = \"分享参数\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.openentity.CustomSticker">
+{
+    变量 图片路径 <公开 类型 = 文本型 注释 = "仅支持本地图片路径" @属性变量 = 真 @输出名 = "path">
+    变量 开始时间 <公开 类型 = 整数 @属性变量 = 真 @输出名 = "startTime">
+    变量 结束时间 <公开 类型 = 整数 @属性变量 = 真 @输出名 = "endTime">
+}
+
+类 抖音话题贴纸类 <公开 基础类 = 抖音贴纸基础类 折叠 编辑时信息 = "140EFB, 0, 0, 0" @文档 = "category = \"分享参数\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.openentity.HashtagSticker">
+{
+    变量 名称 <公开 类型 = 文本型 @输出名 = "name" @属性变量 = 真>
+}
+
+类 抖音媒体基础类 <公开 注释 = "本对象为基础类,请使用\"抖音视频类\"、\"抖音图片类\"或\"抖音图片视频类\"." 编辑时信息 = "CF0E4, 0, 0, 0" @文档 = "category = \"分享参数.辅助类\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.IMediaObject">
+
+类 抖音视频类 <公开 基础类 = 抖音媒体基础类 注释 = "用于创建欲分享到抖音的视频" 编辑时信息 = "B695E, 0, 0, 0" @文档 = "category = \"分享参数\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.VideoObject">
+{
+    变量 地址 <公开 类型 = 文本数组类 注释 = "提供欲分享的本地视频地址" @输出名 = "mVideoPaths">
+}
+
+类 抖音图片类 <公开 基础类 = 抖音媒体基础类 注释 = "用于创建欲分享到抖音的图片" 编辑时信息 = "CC3B7, 0, 0, 0" @文档 = "category = \"分享参数\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.ImageObject">
+{
+    变量 地址 <公开 类型 = 文本数组类 注释 = "提供欲分享的本地图片地址" @输出名 = "mImagePaths">
+}
+
+类 抖音图片视频类 <公开 基础类 = 抖音媒体基础类 注释 = "用于视频+图片混合分享" 编辑时信息 = "AFFF5, 0, 0, 0" @文档 = "category = \"分享参数\""
+        @别名 = "com.bytedance.sdk.open.aweme.base.MixObject">
+{
+    变量 地址 <公开 类型 = 文本数组类 注释 = "提供欲分享的本地图片/视频地址" @输出名 = "mMediaPaths">
+}
+
+类 抖音事件类 <公开 注释 = "本类用作提供抖音相关回调事件." @文档 = "category = \"辅助类\"">
+{
+    方法 启动信息出错 <公开 定义事件 类型 = 整数 注释 = "启动信息报错触发本事件">
+    参数 启动信息 <类型 = 启动信息类>
+
+    方法 分享完毕 <公开 定义事件 类型 = 整数 注释 = "当分享完毕后触发本事件">
+    参数 是否成功 <类型 = 逻辑型>
+    参数 错误代码 <类型 = 整数 注释 = "参考\"抖音授权错误码\"中的常量值.">
+    参数 错误信息 <类型 = 文本型>
+    参数 标记 <类型 = 文本型 注释 = "当分享给抖音好友时,本参数始终为空文本.">
+
+    方法 授权完毕 <公开 定义事件 类型 = 整数 注释 = "授权完毕后需要在服务器端获取唯一用户ID,参考火山视窗例程库中的\"抖音登陆服务器\"">
+    参数 是否成功 <类型 = 逻辑型>
+    参数 授权结果 <类型 = 抖音授权响应结果>
+}
+
+类 抖音授权响应结果 <公开 折叠 @文档 = "category = \"辅助类\"" @别名 = "com.bytedance.sdk.open.aweme.authorize.model.Authorization.Response">
+{
+    方法 错误代码 <公开 静态 属性读 类型 = 整数 注释 = "详情错误可看\"抖音授权错误码\"类中的常量值." 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 抖音授权响应结果>
+    {
+        @ @<当前对象>.errorCode
+    }
+
+    方法 临时授权码 <公开 静态 属性读 类型 = 文本型 注释 = "临时授权码,用来获取\"access_token\"" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 抖音授权响应结果>
+    {
+        @ @<当前对象>.authCode
+    }
+
+    方法 标记文本 <公开 静态 属性读 类型 = 文本型 注释 = "返回\"登陆\"方法提供的\"标记文本\"参数." 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 抖音授权响应结果>
+    {
+        @ @<当前对象>.state
+    }
+
+    方法 授权域 <公开 静态 属性读 类型 = 文本型 注释 = "返回获得的授权域" 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 抖音授权响应结果>
+    {
+        @ @<当前对象>.grantedPermissions
+    }
+
+    方法 授权方式 <公开 静态 属性读 类型 = 文本型 注释 = "如果是通过h5授权的将返回\"H5\",否则返回\"douyin\"表示通过抖音app授权." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 抖音授权响应结果>
+    {
+        @ @<当前对象>.extra.getString ("aweme_auth_host_app")
+    }
+}
+
+类 抖音授权错误码 <公开 @文档 = "category = \"辅助类\"">
+{
+    常量 成功 <公开 类型 = 整数 值 = 0>
+    常量 访问频繁 <公开 类型 = 整数 值 = 7 注释 = "访问频繁，命中风控">
+    常量 未知错误 <公开 类型 = 整数 值 = -1>
+    常量 用户取消 <公开 类型 = 整数 值 = -2>
+    常量 网络异常 <公开 类型 = 整数 值 = -3>
+    常量 网络未连接 <公开 类型 = 整数 值 = -12>
+    常量 网络连接超时 <公开 类型 = 整数 值 = -13>
+    常量 网络超时 <公开 类型 = 整数 值 = -14>
+    常量 网络io错误 <公开 类型 = 整数 值 = -15>
+    常量 网络未知host错误 <公开 类型 = 整数 值 = -16>
+    常量 网络ssl错误 <公开 类型 = 整数 值 = -21>
+    常量 系统异常 <公开 类型 = 整数 值 = 10001>
+    常量 参数错误 <公开 类型 = 整数 值 = 10002>
+    常量 非法配置 <公开 类型 = 整数 值 = 10003>
+    常量 授权域配置错误 <公开 类型 = 整数 值 = 10004>
+    常量 缺少参数 <公开 类型 = 整数 值 = 10005>
+    常量 非法重定向url <公开 类型 = 整数 值 = 10006>
+    常量 授权码失效 <公开 类型 = 整数 值 = 10007>
+    常量 令牌失效 <公开 类型 = 整数 值 = 10008>
+    常量 非法参数 <公开 类型 = 整数 值 = 10009>
+    常量 刷新令牌过期 <公开 类型 = 整数 值 = 10010>
+    常量 授权鉴权失败 <公开 类型 = 整数 值 = 10011>
+    常量 应用标识有误 <公开 类型 = 整数 值 = 10011 注释 = "应用标识有误，配置的包名和实际的包名不符">
+    常量 应用审核中 <公开 类型 = 整数 值 = 10012>
+    常量 客户端key错误 <公开 类型 = 整数 值 = 10013 注释 = "client_key或者client_secret错误">
+    常量 key不一致 <公开 类型 = 整数 值 = 10014 注释 = "客户端携带的client_key不一致">
+    常量 应用类型错误 <公开 类型 = 整数 值 = 10015 注释 = "检查是否混用APP/WEB 类型的client_key">
+    常量 补全签名信息 <公开 类型 = 整数 值 = 10017 注释 = "授权鉴权失败.需要补全签名信息." 注释 = "请将您的线上包（发布的应用市场的包）应用安装到手机上之后,再使用签名工具生成签名.">
+}

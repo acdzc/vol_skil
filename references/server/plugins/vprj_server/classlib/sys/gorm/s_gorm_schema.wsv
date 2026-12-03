@@ -1,0 +1,548 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.Gorm <@文档 = "category = \"数据库\"" @服务器.导入 = "gorm.io/gorm" @服务器.导入 = "gorm.io/gorm/clause"
+        @服务器.导入 = "gorm.io/gorm/schema" @服务器.导入 = "gorm.io/gorm/logger" @服务器.导入 = "database/sql/driver">
+
+类 Gorm结构操作类 <公开 @别名 = "schema" @别名类型 = 本地值类型>
+{
+    常量 默认自增量 <公开 类型 = 长整数 值 = @schema.DefaultAutoIncrementIncrement 注释 = "1">
+
+    变量 不支持的数据类型错误 <公开 静态 类型 = 错误接口 @输出名 = "ErrUnsupportedDataType">
+
+    方法 取序列化接口 <公开 静态 类型 = Gorm结构序列化接口 @嵌入式方法 = "">
+    参数 名称 <类型 = 文本型>
+    {
+        @ func() (r schema.SerializerInterface) {
+        @     r, _ = schema.GetSerializer(@<名称>)
+        @     return
+        @ }()
+    }
+}
+
+类 Gorm时间类型类 <公开 @别名 = "schema.TimeType" @别名类型 = 本地整数基本类型 @有效值范围 = "">
+{
+    常量 Uinx时间 <公开 类型 = Gorm时间类型类 值 = @schema.UnixTime>
+    常量 Unix秒数 <公开 类型 = Gorm时间类型类 值 = @schema.UnixSecond>
+    常量 Unix毫秒数 <公开 类型 = Gorm时间类型类 值 = @schema.UnixMillisecond>
+    常量 Unix纳秒数 <公开 类型 = Gorm时间类型类 值 = @schema.UnixNanosecond>
+}
+
+类 Gorm检查约束类 <公开 基础类 = Gorm约束接口 @别名 = "schema.CheckConstraint" @别名类型 = 本地类>
+{
+    变量 名称 <公开 类型 = 文本型 @输出名 = "Name">
+    变量 约束 <公开 类型 = 文本型 @输出名 = "Constraint">
+    变量 字段 <公开 类型 = Gorm结构字段类 @输出名 = "Field">
+}
+
+类 Gorm约束接口 <公开 基础类 = 基础接口 @别名 = "schema.ConstraintInterface" @别名类型 = 本地参考类型>
+{
+    方法 取名称 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm约束接口>
+    {
+        @ @<欲操作本对象>.GetName()
+    }
+
+    方法 构造 <公开 静态 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm约束接口>
+    参数 sql语句 <类型 = 文本型>
+    参数 参数 <类型 = "任意值 []">
+    {
+        @ @<欲操作本对象>.Build(@<sql语句>, @<参数>)
+    }
+}
+
+类 Gorm结构约束类 <公开 基础类 = Gorm约束接口 @别名 = "schema.Constraint" @别名类型 = 本地类>
+{
+    变量 名称 <公开 类型 = 文本型 @输出名 = "Name">
+    变量 字段 <公开 类型 = Gorm结构字段类 @输出名 = "Field">
+    变量 结构 <公开 类型 = Gorm结构类 @输出名 = "Schema">
+    变量 外键 <公开 类型 = "Gorm结构字段类 []" @输出名 = "ForeignKeys">
+    变量 引用结构 <公开 类型 = Gorm结构类 @输出名 = "ReferenceSchema">
+    变量 引用 <公开 类型 = "Gorm结构字段类 []" @输出名 = "References">
+    变量 删除事件 <公开 类型 = 文本型 @输出名 = "OnDelete">
+    变量 更新事件 <公开 类型 = 文本型 @输出名 = "OnUpdate">
+}
+
+类 Gorm创建子句接口 <公开 基础类 = 基础接口 @别名 = "schema.CreateClausesInterface" @别名类型 = 本地参考类型>
+{
+    方法 创建创建子句 <公开 静态 类型 = "Gorm子句接口[]" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm创建子句接口>
+    参数 字段 <类型 = Gorm结构字段类>
+    {
+        @ @<欲操作本对象>.CreateClauses(@<字段>)
+    }
+}
+
+类 Gorm结构数据类型类 <公开 @别名 = "schema.DataType" @别名类型 = 本地值类型>
+{
+    常量 逻辑类型 <公开 类型 = Gorm结构数据类型类 值 = @schema.Bool>
+    常量 整数类型 <公开 类型 = Gorm结构数据类型类 值 = @schema.Int>
+    常量 无符号整数类型 <公开 类型 = Gorm结构数据类型类 值 = @schema.Uint>
+    常量 单精度小数类型 <公开 类型 = Gorm结构数据类型类 值 = @schema.Float>
+    常量 文本类型 <公开 类型 = Gorm结构数据类型类 值 = @schema.String>
+    常量 时间类型 <公开 类型 = Gorm结构数据类型类 值 = @schema.Time>
+    常量 字节集类型 <公开 类型 = Gorm结构数据类型类 值 = @schema.Bytes>
+}
+
+类 Gorm删除子句接口 <公开 基础类 = 基础接口 @别名 = "schema.DeleteClausesInterface" @别名类型 = 本地参考类型>
+{
+    方法 创建删除子句 <公开 静态 类型 = Gorm子句接口 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm删除子句接口>
+    参数 字段 <类型 = Gorm结构字段类>
+    {
+        @ @<欲操作本对象>.DeleteClauses(@<字段>)
+    }
+}
+
+类 Gorm结构类 <公开 @别名 = "schema.Schema" @别名类型 = 本地类>
+{
+    变量 名称 <公开 类型 = 文本型 @输出名 = "Name">
+    变量 模型类型 <公开 类型 = 反射类型接口 @输出名 = "ModelType">
+    变量 表名 <公开 类型 = 文本型 @输出名 = "Table">
+    变量 优先主字段 <公开 类型 = Gorm结构字段类 @输出名 = "PrioritizedPrimaryField">
+    变量 数据库名称 <公开 类型 = "文本型 []" @输出名 = "DBNames">
+    变量 主字段 <公开 类型 = "Gorm结构字段类 []" @输出名 = "PrimaryFields">
+    变量 主字段数据库名 <公开 类型 = "文本型 []" @输出名 = "PrimaryFieldDBNames">
+    变量 字段 <公开 类型 = "Gorm结构字段类 []" @输出名 = "Fields">
+    变量 名称到字段 <公开 类型 = 文本到Gorm结构字段哈希表 @输出名 = "FieldsByName">
+    变量 绑定名称到字段 <公开 类型 = 文本到Gorm结构字段哈希表 注释 = "嵌入字段为\"Embed.Field\"." @输出名 = "FieldsByBindName">
+    变量 数据库名到字段 <公开 类型 = 文本到Gorm结构字段哈希表 @输出名 = "FieldsByDBName">
+    变量 带默认值字段 <公开 类型 = "Gorm结构字段类 []" @输出名 = "FieldsWithDefaultDBValue">
+    变量 创建子句 <公开 类型 = "Gorm子句接口 []" @输出名 = "CreateClauses">
+    变量 查询子句 <公开 类型 = "Gorm子句接口 []" @输出名 = "QueryClauses">
+    变量 更新子句 <公开 类型 = "Gorm子句接口 []" @输出名 = "UpdateClauses">
+    变量 删除子句 <公开 类型 = "Gorm子句接口 []" @输出名 = "DeleteClauses">
+    变量 启用创建前钩子 <公开 类型 = 逻辑型 @输出名 = "BeforeCreate">
+    变量 启用创建后钩子 <公开 类型 = 逻辑型 @输出名 = "AfterCreate">
+    变量 启用更新前钩子 <公开 类型 = 逻辑型 @输出名 = "BeforeUpdate">
+    变量 启用更新后钩子 <公开 类型 = 逻辑型 @输出名 = "AfterUpdate">
+    变量 启用删除前钩子 <公开 类型 = 逻辑型 @输出名 = "BeforeDelete">
+    变量 启用删除后钩子 <公开 类型 = 逻辑型 @输出名 = "AfterDelete">
+    变量 启用保存前钩子 <公开 类型 = 逻辑型 @输出名 = "BeforeSave">
+    变量 启用保存后钩子 <公开 类型 = 逻辑型 @输出名 = "AfterSave">
+    变量 启用查找后钩子 <公开 类型 = 逻辑型 @输出名 = "AfterFind">
+
+    方法 取关系集 <公开 静态 类型 = Gorm结构关系集类 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构类>
+    {
+        @ func() *schema.Relationships {
+        @     r:= @<欲操作本对象>.Relationships
+        @     return &r
+        @ }()
+    }
+
+    方法 置关系集 <公开 静态 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构类>
+    参数 关系集 <类型 = Gorm结构关系集类>
+    {
+        @ @<欲操作本对象>.Relationships = *@<关系集>
+    }
+
+    方法 解析 <公开 静态 类型 = Gorm结构类 @嵌入式方法 = "">
+    参数 目的地 <@匹配类型 = 所有类型>
+    参数 缓存 <类型 = 同步哈希表类>
+    参数 命名接口 <类型 = Gorm结构命名接口>
+    参数 错误信息 <类型 = 错误接口地址 @默认值 = 空对象>
+    {
+        @ @m<CALL_RET_V_ERR>(*schema.Schema, @<错误信息>, schema.Parse(@<目的地>, @<缓存>, @<命名接口>))
+    }
+
+    方法 使用特殊表名解析 <公开 静态 类型 = Gorm结构类 @嵌入式方法 = "">
+    参数 目的地 <@匹配类型 = 所有类型>
+    参数 缓存 <类型 = 同步哈希表类>
+    参数 命名接口 <类型 = Gorm结构命名接口>
+    参数 特殊表名 <类型 = 文本型>
+    参数 错误信息 <类型 = 错误接口地址 @默认值 = 空对象>
+    {
+        @ @m<CALL_RET_V_ERR>(*schema.Schema, @<错误信息>, schema.ParseWithSpecialTableName(@<目的地>, @<缓存>, @<命名接口>, @<特殊表名>))
+    }
+
+    方法 查找索引 <公开 静态 类型 = Gorm结构索引类 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构类>
+    参数 名称参数 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.LookIndex(@<名称参数>)
+    }
+
+    方法 查找字段 <公开 静态 类型 = Gorm结构字段类 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构类>
+    参数 名称参数 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.LookUpField(@<名称参数>)
+    }
+
+    方法 通过绑定名称查找字段 <公开 静态 类型 = Gorm结构字段类 注释 = "查找嵌入结构中最近的字段." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构类>
+    参数 绑定名称 <类型 = "文本型[]">
+    参数 名称参数 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.LookUpFieldByBindName(@<绑定名称>, @<名称参数>)
+    }
+
+    方法 解析检查约束 <公开 静态 类型 = 文本到Gorm检查约束哈希表 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构类>
+    {
+        @ func() map[string]*schema.CheckConstraint {
+        @     r:=make(map[string]*schema.CheckConstraint)
+        @     for k,v := range @<欲操作本对象>.ParseCheckConstraints() {
+        @         r[k] = &v
+        @     }
+        @     return r
+        @ }()
+    }
+
+    方法 解析字段 <公开 静态 类型 = Gorm结构字段类 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构类>
+    参数 成员 <类型 = 反射结构体成员类>
+    {
+        @ @<欲操作本对象>.ParseField(@<成员>)
+    }
+
+    方法 解析索引 <公开 静态 类型 = 文本到Gorm结构索引哈希表 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构类>
+    {
+        @ func() map[string]*schema.Index {
+        @     r:=make(map[string]*schema.Index)
+        @     for k,v := range @<欲操作本对象>.ParseIndexes() {
+        @         r[k] = &v
+        @     }
+        @     return r
+        @ }()
+    }
+
+    方法 解析唯一约束 <公开 静态 类型 = 文本到Gorm唯一约束哈希表 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构类>
+    {
+        @ func() map[string]*schema.UniqueConstraint {
+        @     r:=make(map[string]*schema.UniqueConstraint)
+        @     for k,v := range @<欲操作本对象>.ParseUniqueConstraints() {
+        @         r[k] = &v
+        @     }
+        @     return r
+        @ }()
+    }
+
+    方法 到文本 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构类>
+    {
+        @ @<欲操作本对象>.String()
+    }
+}
+
+类 文本到Gorm唯一约束哈希表 <公开 基础类 = 哈希表模板类 @模板实现类 = "文本型,Gorm唯一约束类">
+
+类 Gorm唯一约束类 <公开 基础类 = Gorm约束接口 @别名 = "schema.UniqueConstraint" @别名类型 = 本地类>
+{
+    变量 名称 <公开 类型 = 文本型 @输出名 = "Name">
+    变量 字段 <公开 类型 = Gorm结构字段类 @输出名 = "Field">
+}
+
+类 文本到Gorm结构索引哈希表 <公开 基础类 = 哈希表模板类 @模板实现类 = "文本型,Gorm结构索引类">
+
+类 文本到Gorm检查约束哈希表 <公开 基础类 = 哈希表模板类 @模板实现类 = "文本型,Gorm检查约束类">
+
+类 文本到Gorm结构字段哈希表 <公开 基础类 = 哈希表模板类 @模板实现类 = "文本型,Gorm结构字段类">
+
+类 Gorm结构命名接口 <公开 基础类 = 基础接口 @别名 = "schema.Namer" @别名类型 = 本地参考类型>
+{
+    方法 取表名 <公开 静态 类型 = 文本型 注释 = "把参数转换为表名." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构命名接口>
+    参数 参数 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.TableName(@<参数>)
+    }
+
+    方法 取结构名 <公开 静态 类型 = 文本型 注释 = "通过表名生成结构名." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构命名接口>
+    参数 表名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.SchemaName(@<表名>)
+    }
+
+    方法 取字段名 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构命名接口>
+    参数 表名 <类型 = 文本型>
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.ColumnName(@<表名>, @<字段名>)
+    }
+
+    方法 取联合表名 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构命名接口>
+    参数 表名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.JoinTableName(@<表名>)
+    }
+
+    方法 取关系外键名 <公开 静态 类型 = 文本型 注释 = "生成关系的外键名称." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构命名接口>
+    参数 关系 <类型 = Gorm结构关系类>
+    {
+        @ @<欲操作本对象>.RelationshipFKName(*@<关系>)
+    }
+
+    方法 取检查器名 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构命名接口>
+    参数 表名 <类型 = 文本型>
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.CheckerName(@<表名>, @<字段名>)
+    }
+
+    方法 取索引名 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构命名接口>
+    参数 表名 <类型 = 文本型>
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.IndexName(@<表名>, @<字段名>)
+    }
+
+    方法 取Unique约束名 <公开 静态 类型 = 文本型 注释 = "生成 unique 约束名称" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构命名接口>
+    参数 表名 <类型 = 文本型>
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.UniqueName(@<表名>, @<字段名>)
+    }
+}
+
+类 Gorm结构命名策略类 <公开 基础类 = Gorm结构命名接口 @别名 = "schema.NamingStrategy" @别名类型 = 本地值类型>
+{
+    变量 表前缀 <公开 类型 = 文本型 @输出名 = "TablePrefix">
+    变量 单数表 <公开 类型 = 逻辑型 @输出名 = "SingularTable">
+    变量 名称替换器 <公开 类型 = Gorm名称替换接口 @输出名 = "NameReplacer">
+    变量 不小写 <公开 类型 = 逻辑型 @输出名 = "NoLowerCase">
+    变量 标识符最大长度 <公开 类型 = 整数 @输出名 = "IdentifierMaxLength">
+}
+
+类 Gorm多态类 <公开 @别名 = "schema.Polymorphic" @别名类型 = 本地类>
+{
+    变量 多态ID <公开 类型 = Gorm结构字段类 @输出名 = "PolymorphicID">
+    变量 多态类型 <公开 类型 = Gorm结构字段类 @输出名 = "PolymorphicType">
+    变量 值 <公开 类型 = 文本型 @输出名 = "Value">
+}
+
+类 Gorm查询子句接口 <公开 基础类 = 基础接口 @别名 = "schema.QueryClausesInterface" @别名类型 = 本地参考类型>
+{
+    方法 生成查询子句 <公开 静态 类型 = "Gorm子句接口[]" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm查询子句接口>
+    参数 字段 <类型 = Gorm结构字段类>
+    {
+        @ @<欲操作本对象>.QueryClauses(@<字段>)
+    }
+}
+
+类 Gorm引用类 <公开 @别名 = "schema.Reference" @别名类型 = 本地类>
+{
+    变量 主键 <公开 类型 = Gorm结构字段类 @输出名 = "PrimaryKey">
+    变量 主键值 <公开 类型 = 文本型 @输出名 = "PrimaryValue">
+    变量 外键 <公开 类型 = Gorm结构字段类 @输出名 = "ForeignKey">
+    变量 拥有外键 <公开 类型 = 逻辑型 @输出名 = "OwnPrimaryKey">
+}
+
+类 Gorm名称替换接口 <公开 基础类 = 基础接口 @别名 = "schema.Replacer" @别名类型 = 本地参考类型>
+{
+    方法 替换 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm名称替换接口>
+    参数 名称 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.Replace(@<名称>)
+    }
+}
+
+类 Gorm结构字段类 <公开 注释 = "代表模型结构的字段." @别名 = "schema.Field" @别名类型 = 本地类>
+{
+    变量 名称 <公开 类型 = 文本型 @输出名 = "Name">
+    变量 数据库名称 <公开 类型 = 文本型 @输出名 = "DBName">
+    变量 已绑定的名称 <公开 类型 = "文本型 []" @输出名 = "BindNames">
+    变量 嵌入绑定名称 <公开 类型 = "文本型 []" @输出名 = "EmbeddedBindNames">
+    变量 时间类型 <公开 类型 = Gorm结构数据类型类 @输出名 = "DataType">
+    变量 GORM数据类型 <公开 类型 = Gorm结构数据类型类 @输出名 = "GORMDataType">
+    变量 为主键 <公开 类型 = 逻辑型 @输出名 = "PrimaryKey">
+    变量 自增 <公开 类型 = 逻辑型 @输出名 = "AutoIncrement">
+    变量 自增量 <公开 类型 = 长整数 @输出名 = "AutoIncrementIncrement">
+    变量 创建表 <公开 类型 = 逻辑型 @输出名 = "Creatable">
+    变量 更新表 <公开 类型 = 逻辑型 @输出名 = "Updatable">
+    变量 可读 <公开 类型 = 逻辑型 @输出名 = "Readable">
+    变量 自动创建时间 <公开 类型 = Gorm时间类型类 @输出名 = "AutoCreateTime">
+    变量 自动更新时间 <公开 类型 = Gorm时间类型类 @输出名 = "AutoUpdateTime">
+    变量 有默认值 <公开 类型 = 逻辑型 @输出名 = "HasDefaultValue">
+    变量 默认值 <公开 类型 = 文本型 @输出名 = "DefaultValue">
+    变量 默认值接口 <公开 类型 = 任意值 @输出名 = "DefaultValueInterface">
+    变量 不为空 <公开 类型 = 逻辑型 @输出名 = "NotNull">
+    变量 独有 <公开 类型 = 逻辑型 注释 = "Unique" @输出名 = "Unique">
+    变量 备注 <公开 类型 = 文本型 @输出名 = "Comment">
+    变量 大小 <公开 类型 = 整数 @输出名 = "Size">
+    变量 精度 <公开 类型 = 整数 @输出名 = "Precision">
+    变量 标度 <公开 类型 = 整数 @输出名 = "Scale">
+    变量 忽略迁移 <公开 类型 = 逻辑型 @输出名 = "IgnoreMigration">
+    变量 字段类型 <公开 类型 = 反射类型接口 @输出名 = "FieldType">
+    变量 间接字段类型 <公开 类型 = 反射类型接口 @输出名 = "IndirectFieldType">
+    变量 结构成员 <公开 类型 = 反射结构体成员类 @输出名 = "StructField">
+    变量 标签 <公开 类型 = 反射结构体标签类 @输出名 = "Tag">
+    变量 标签设置 <公开 类型 = 文本到文本哈希表 @输出名 = "TagSettings">
+    变量 结构 <公开 参考 类型 = Gorm结构类 @输出名 = "Schema">
+    变量 嵌入结构 <公开 参考 类型 = Gorm结构类 @输出名 = "EmbeddedSchema">
+    变量 拥有者结构 <公开 参考 类型 = Gorm结构类 @输出名 = "OwnerSchema">
+    变量 序列化 <公开 类型 = Gorm结构序列化接口 @输出名 = "Serializer">
+    变量 分配池 <公开 类型 = GORM结构字段池接口 @输出名 = "NewValuePool">
+    变量 独特索引 <公开 类型 = 文本型 注释 = "某些数据库(比如 MySQL),Unique 和 UinqueIndex 无法区分. 此字段用于记录 UniqueIndex." @输出名 = "UniqueIndex">
+
+    方法 绑定名称 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构字段类>
+    {
+        @ @<欲操作本对象>.BindName()
+    }
+}
+
+类 Gorm结构序列化接口 <公开 基础类 = Gorm结构值序列化接口 @别名 = "schema.SerializerInterface" @别名类型 = 本地参考类型>
+{
+    方法 取值 <公开 静态 类型 = 错误接口 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构序列化接口>
+    参数 环境 <类型 = 协程环境>
+    参数 字段 <类型 = Gorm结构字段类>
+    参数 目的地 <类型 = 反射值类>
+    参数 数据库值 <@匹配类型 = 所有类型>
+    {
+        @ @<欲操作本对象>.Scan(@<环境>, @<字段>, @<目的地>, @<数据库值>)
+    }
+}
+
+类 Gorm结构值序列化接口 <公开 基础类 = 基础接口 @别名 = "schema.SerializerValuerInterface" @别名类型 = 本地参考类型>
+{
+    方法 到任意值 <公开 静态 类型 = 任意值 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构值序列化接口>
+    参数 环境 <类型 = 协程环境>
+    参数 字段 <类型 = Gorm结构字段类>
+    参数 目的地 <类型 = 反射值类>
+    参数 字段值 <@匹配类型 = 所有类型>
+    参数 错误信息 <类型 = 错误接口地址 @默认值 = 空对象>
+    {
+        @ @m<CALL_RET_V_ERR>(any, @<错误信息>, @<欲操作本对象>.Value(@<环境>, @<字段>, @<目的地>, @<字段值>))
+    }
+}
+
+类 GormGob序列化类 <公开 基础类 = Gorm结构序列化接口 @别名 = "schema.GobSerializer" @别名类型 = 本地值类型>
+
+类 GormJSON序列化类 <公开 基础类 = Gorm结构序列化接口 @别名 = "schema.JSONSerializer" @别名类型 = 本地值类型>
+
+类 GormUnix秒数序列化类 <公开 基础类 = Gorm结构序列化接口 @别名 = "schema.UnixSecondSerializer" @别名类型 = 本地值类型>
+
+类 GORM结构字段池接口 <公开 基础类 = 基础接口 @别名 = "schema.FieldNewValuePool" @别名类型 = 本地参考类型>
+{
+    方法 取 <公开 静态 类型 = 任意值 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = GORM结构字段池接口>
+    {
+        @ @<欲操作本对象>.Get()
+    }
+
+    方法 置 <公开 静态 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = GORM结构字段池接口>
+    参数 值 <类型 = 任意值>
+    {
+        @ @<欲操作本对象>.Put(@<值>)
+    }
+}
+
+类 Gorm结构索引类 <公开 @别名 = "schema.Index" @别名类型 = 本地类>
+{
+    变量 名称 <公开 类型 = 文本型 @输出名 = "Name">
+    变量 类型 <公开 类型 = 文本型 注释 = "UNIQUE | FULLTEXT | SPATIAL" @输出名 = "Class">
+    变量 Where <公开 类型 = 文本型 @输出名 = "Where">
+    变量 注释 <公开 类型 = 文本型 @输出名 = "Comment">
+    变量 选项 <公开 类型 = 文本型 注释 = "WITH PARSER parser_name" @输出名 = "Option">
+    变量 字段 <公开 类型 = "Gorm结构索引选项类 []" @输出名 = "Fields">
+}
+
+类 Gorm结构索引选项类 <公开 @别名 = "schema.IndexOption" @别名类型 = 本地值类型>
+
+类 Gorm结构关系类 <公开 @别名 = "schema.Relationship" @别名类型 = 本地类>
+{
+    变量 名称 <公开 类型 = 文本型 @输出名 = "Name">
+    变量 类型 <公开 类型 = Gorm关系类型类 @输出名 = "Type">
+    变量 字段 <公开 类型 = Gorm结构字段类 @输出名 = "Field">
+    变量 多态 <公开 类型 = Gorm多态类 @输出名 = "Polymorphic">
+    变量 引用 <公开 类型 = "Gorm引用类 []" @输出名 = "References">
+    变量 结构 <公开 类型 = Gorm结构类 @输出名 = "Schema">
+    变量 字段结构 <公开 类型 = Gorm结构类 @输出名 = "FieldSchema">
+    变量 联合表 <公开 类型 = Gorm结构类 @输出名 = "JoinTable">
+
+    方法 解析约束 <公开 静态 类型 = Gorm结构约束类 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构关系类>
+    {
+        @ @<欲操作本对象>.ParseConstraint()
+    }
+
+    方法 到查询条件 <公开 静态 类型 = "Gorm子句表达式接口[]" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm结构关系类>
+    参数 环境 <类型 = 协程环境>
+    参数 反射值 <类型 = 反射值类>
+    {
+        @ @<欲操作本对象>.ToQueryConditions(@<环境>, @<反射值>)
+    }
+}
+
+类 Gorm关系类型类 <公开 @别名 = "schema.RelationshipType" @别名类型 = 本地值类型>
+{
+    常量 有一个 <公开 类型 = Gorm关系类型类 值 = @schema.HasOne 注释 = "Has one.">
+    常量 有多个 <公开 类型 = Gorm关系类型类 值 = @schema.HasMany 注释 = "Has many.">
+    常量 属于关系 <公开 类型 = Gorm关系类型类 值 = @schema.BelongsTo 注释 = "Belong to.">
+    常量 多对多 <公开 类型 = Gorm关系类型类 值 = @schema.Many2Many 注释 = "Many to many.">
+}
+
+类 Gorm结构关系集类 <公开 @别名 = "schema.Relationships" @别名类型 = 本地类>
+{
+    变量 有一个 <公开 类型 = "Gorm结构关系类 []" @输出名 = "HasOne">
+    变量 属于关系 <公开 类型 = "Gorm结构关系类 []" @输出名 = "BelongsTo">
+    变量 有多个 <公开 类型 = "Gorm结构关系类 []" @输出名 = "HasMany">
+    变量 多对多 <公开 类型 = "Gorm结构关系类 []" @输出名 = "Many2Many">
+    变量 关系集 <公开 类型 = 文本到Gorm结构关系哈希表 @输出名 = "Relations">
+    变量 嵌入关系集 <公开 类型 = 文本到Gorm结构关系集哈希表 @输出名 = "EmbeddedRelations">
+}
+
+类 文本到Gorm结构关系哈希表 <公开 基础类 = 哈希表模板类 @模板实现类 = "文本型,Gorm结构关系类">
+
+类 文本到Gorm结构关系集哈希表 <公开 基础类 = 哈希表模板类 @模板实现类 = "文本型,Gorm结构关系集类">
+
+类 Gorm数据类型接口 <公开 基础类 = 基础接口 @别名 = "schema.GormDataTypeInterface" @别名类型 = 本地参考类型>
+{
+    方法 取Gorm数据类型 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = Gorm数据类型接口>
+    {
+        @ @<欲操作本对象>.GormDataType()
+    }
+}
+
+类 Gorm数据类型接口片段类 <公开 注释 = "本片段类用作在当前类中加入\"Gorm数据类型接口\"的实现代码,用户只需要填写片段代码中所指定的部分即可."
+        注释 = "片段类中的代码可以通过\"编辑->插入->插入特定内容->代码片段\"菜单项功能插入到当前类中."
+        @可插入程序类 = "type = embeddable_class\nshown_name = \Gorm数据类型接口实现代码\"">
+{
+    变量 数据类型接口 <公开 类型 = Gorm数据类型接口 @接口 = 真>
+
+    # @ func(@an<pobjThis> @sn<current_class,n>)GormDataType() string {
+    # @     return @<Gorm数据类型接口_取数据类型>()
+    # @ }
+
+    方法 Gorm数据类型接口_取数据类型 <公开 类型 = 文本型 "">
+    {
+        // 请在此处填入对应的代码
+        返回 ("")  // 本语句需要修改为返回实际的返回值.
+    }
+}
+
+类 Gorm取值接口片段类 <公开 注释 = "本片段类用作在当前类中加入\"Gorm数据类型接口\"的实现代码,用户只需要填写片段代码中所指定的部分即可."
+        注释 = "片段类中的代码可以通过\"编辑->插入->插入特定内容->代码片段\"菜单项功能插入到当前类中."
+        @可插入程序类 = "type = embeddable_class\nshown_name = \Gorm数据类型接口实现代码\"">
+{
+    变量 数据类型接口 <公开 类型 = Gorm数据类型接口 @接口 = 真>
+
+    # @ func(@an<pobjThis> @sn<current_class,n>)GormDataType() string {
+    # @     return @<Gorm数据类型接口_取数据类型>()
+    # @ }
+
+    方法 Gorm数据类型接口_取数据类型 <公开 类型 = 文本型 "">
+    {
+        // 请在此处填入对应的代码
+        返回 ("")  // 本语句需要修改为返回实际的返回值.
+    }
+}

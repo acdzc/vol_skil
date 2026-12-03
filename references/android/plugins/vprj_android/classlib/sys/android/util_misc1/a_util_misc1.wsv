@@ -1,0 +1,630 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.功能.杂类1 <注释 = "提供一系列功能类库的相关封装类" 编辑时信息 = "F8879, 0, 0, 0">
+
+类 二维码类 <公开 注释 = "本类支持相机扫码,解析本地二维码图片,以及生成二维码." 注释 = "开源地址：https://github.com/xuyisheng/ZXingLib/" 注释 = "注意:本库经过修改,禁止直接升级."
+        折叠 编辑时信息 = "1F2203, 0, 0, 0"
+        @java.导入 = "java.util.Hashtable\nandroid.graphics.Bitmap\nandroid.graphics.BitmapFactory\nandroid.text.TextUtils\ncom.google.zxing.BinaryBitmap\ncom.google.zxing.ChecksumException\ncom.google.zxing.DecodeHintType\ncom.google.zxing.FormatException\ncom.google.zxing.NotFoundException\ncom.google.zxing.RGBLuminanceSource\ncom.google.zxing.Result\ncom.google.zxing.common.HybridBinarizer\ncom.google.zxing.qrcode.QRCodeReader\ncom.google.zxing.BarcodeFormat\ncom.google.zxing.PlanarYUVLuminanceSource\nandroid.content.Intent\ncom.xys.libzxing.zxing.activity.CaptureActivity\ncom.xys.libzxing.zxing.encoding.EncodingUtils\njava.io.ByteArrayOutputStream"
+        @安卓.外部库 = "qrcode\\libs\\libzxing-release.aar" @安卓.外部库 = "..\\adv_qrcode\\libs\\zxing-core-3.4.1.jar" @强制依赖 = "兼容系列基础类"
+        @文档 = "category = \"二维码操作\"">
+{
+    方法 类_初始化 <公开>
+    {
+        @ intent = new Intent (@dt<应用程序>.sGetApp(), CaptureActivity.class);
+    }
+
+    # 方法 ---
+
+    方法 开始扫码 <公开 注释 = "本方法将打开扫码窗口,并开始扫码." @安卓.权限需求 = 安卓权限.访问闪光灯 @安卓.权限需求 = 安卓权限.访问摄像头 @安卓.权限需求 = 安卓权限.访问振动器>
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供程序当前所处窗口">
+    {
+        @ if (intent != null)
+        @     @<当前所处窗口>.startActivityForResult(intent,111);
+    }
+
+    方法 置扫码页面标题 <公开 注释 = "  本方法可设置扫码页面的标题文字" 注释 = "  注意:本方法必须在打开扫码页面之前调用,否则无效.">
+    参数 标题 <类型 = 文本型 注释 = "标题文字内容">
+    {
+        @ if (intent != null)
+        @     intent.putExtra("title",@<标题>);
+    }
+
+    方法 显示闪光灯按钮 <公开 注释 = "  本方法可设置扫码页面闪光灯开启按钮是否显示" 注释 = "  注意:本方法必须在打开扫码页面之前调用,否则无效.">
+    参数 显示 <类型 = 逻辑型 注释 = "是否显示按钮">
+    {
+        @ if (intent != null) {
+        @     if (@<显示>) {
+        @        intent.putExtra("lightbtn","2");
+        @     } else { intent.putExtra("lightbtn","1"); }
+        @ }
+    }
+
+    方法 生成二维码 <公开 类型 = "字节[]" 注释 = "本方法可生成二维码" 返回值注释 = "返回二维码生成的图片" @禁止流程检查 = 真>
+    参数 内容 <类型 = 文本型 注释 = "提供二维码的内容">
+    参数 宽度 <类型 = 整数 注释 = "提供生成图片的宽度">
+    参数 高度 <类型 = 整数 注释 = "提供生成图片的高度">
+    {
+        @ Bitmap qrCodeBitmap = EncodingUtils.createQRCode(@<内容>, @<宽度>, @<高度>, null);
+        @ ByteArrayOutputStream qrcode = new ByteArrayOutputStream();
+        @ qrCodeBitmap.compress(Bitmap.CompressFormat.PNG, 100, qrcode);
+        @ return qrcode.toByteArray();
+    }
+
+    方法 生成图标二维码 <公开 类型 = "字节[]" 注释 = "本方法可生成带图标的二维码" 返回值注释 = "返回二维码生成的图片" @禁止流程检查 = 真>
+    参数 图标 <类型 = 可绘制资源 注释 = "本参数将跟随二维码同时生成图片" "">
+    参数 内容 <类型 = 文本型 注释 = "提供二维码的内容">
+    参数 宽度 <类型 = 整数 注释 = "提供生成图片的宽度">
+    参数 高度 <类型 = 整数 注释 = "提供生成图片的高度">
+    {
+        @ Bitmap qrCodeBitmap = EncodingUtils.createQRCode(@<内容>, @<宽度>, @<高度>, BitmapFactory.decodeResource(@dt<应用程序>.sGetApp().getResources(), @<图标>));
+        @ ByteArrayOutputStream qrcode = new ByteArrayOutputStream();
+        @ qrCodeBitmap.compress(Bitmap.CompressFormat.PNG, 100, qrcode);
+        @ return qrcode.toByteArray();
+    }
+
+    方法 解析图片 <公开 注释 = "本方法直接解析设备本地的二维码图片">
+    参数 图片文件 <类型 = 文本型 注释 = "提供二维码图片完整文件地址,例如 \"/sdcard/123.png\"">
+    {
+        @ decode(@<图片文件>);
+    }
+
+    方法 获得返回数据 <公开 注释 = "  本方法必须在所处窗口虚拟方法\'通知_获得返回数据\'下调用,并传入返回参数" 注释 = "  否则扫码完毕事件将无法响应.">
+    参数 请求码 <类型 = 整数 注释 = "提供通知_获得返回数据所返回的请求码" 编辑时信息 = "39551, 0, 0, 0">
+    参数 所返回结果码 <类型 = 整数 注释 = "提供通知_获得返回数据所返回的所返回结果码" 编辑时信息 = "39551, 0, 0, 0">
+    参数 所返回结果信息 <类型 = 启动信息类 注释 = "提供通知_获得返回数据所返回的所返回结果信息" 编辑时信息 = "39551, 0, 0, 0">
+    {
+        变量 扫码结果 <类型 = 文本型>
+        如果 (所返回结果信息 != 空对象 && 请求码 == 111 && 所返回结果码 == -1)
+        {
+            变量 资源 <参考 类型 = 数据包类>
+            资源 = 所返回结果信息.取附带数据包 ()
+            如果 (资源 != 空对象)
+            {
+                扫码结果 = 资源.读文本字段 ("result")
+                如果 (扫码结果 == 空对象)
+                {
+                    扫码结果 = ""
+                }
+            }
+        }
+
+        扫码完毕 (扫码结果)
+    }
+
+    # 事件 ---
+
+    方法 扫码完毕 <公开 定义事件 类型 = 整数 注释 = "调用开始扫码后,扫码完成后会响应本事件.">
+    参数 扫码结果 <类型 = 文本型 注释 = "本参数返回扫码结果,为空文本表示扫码失败.">
+
+    方法 解析完毕 <公开 定义事件 类型 = 整数 注释 = "调用解析图片后,解析完毕会响应本事件">
+    参数 解析结果 <类型 = 文本型 注释 = "本参数返回扫码解析的结果,为空文本表示解析失败.">
+
+    # @begin
+    #
+    # private Intent intent;
+    # private Bitmap scanBitmap;
+    # private Result result;
+    # protected Result scanningImage (String path) {
+    #         if (TextUtils.isEmpty (path)) {
+    #             return null;
+    #         }
+    #         Hashtable<DecodeHintType, String> hints = new Hashtable ();
+    #         hints.put(DecodeHintType.CHARACTER_SET, "UTF-8"); // 设置二维码内容的编码
+    #         BitmapFactory.Options options = new BitmapFactory.Options ();
+    #         options.inJustDecodeBounds = true; // 先获取原大小
+    #         scanBitmap = BitmapFactory.decodeFile (path,options);
+    #         options.inJustDecodeBounds = false;
+    #         int sampleSize = (int) (options.outHeight / (float) 200);
+    #         if (sampleSize <= 0)
+    #             sampleSize = 1;
+    #         options.inSampleSize = sampleSize;
+    #         scanBitmap = BitmapFactory.decodeFile(path, options);
+    #         int[] data = new int[scanBitmap.getWidth() * scanBitmap.getHeight()];
+    #         scanBitmap.getPixels(data, 0, scanBitmap.getWidth(), 0, 0, scanBitmap.getWidth (), scanBitmap.getHeight ());
+    #         RGBLuminanceSource rgbLuminanceSource = new RGBLuminanceSource (scanBitmap.getWidth (),scanBitmap.getHeight (),data);
+    #         BinaryBitmap binaryBitmap = new BinaryBitmap (new HybridBinarizer (rgbLuminanceSource));
+    #         QRCodeReader reader = new QRCodeReader ();
+    #         Result result = null;
+    #         try {
+    #             result = reader.decode(binaryBitmap, hints);
+    #         } catch (Exception e) { }
+    #         return result;
+    #     }
+    #
+    # private void decode (final String pic){
+    #     new Thread (new Runnable () {
+    #         @Override
+    #         public void run () {
+    #             String strResult = "";
+    #
+    #             try {
+    #                 result = scanningImage2 (pic);
+    #                 if (result != null)
+    #                     strResult = result.getText ();
+    #
+    #                 if (strResult == null || strResult.isEmpty ()) {
+    #                     result = scanningImage (pic);
+    #                     if (result != null)
+    #                         strResult = result.getText ();
+    #                 }
+    #             } catch (Exception e) { }
+    #
+    #             final String strResult2 = (strResult == null ? "" : strResult);
+    #             @dt<应用程序>.sRunOnUiThread (new Runnable() {  @Override public void run () {  @<解析完毕> (strResult2); } });  
+    #         } }).start ();
+    # }
+    #
+    # protected Result scanningImage2 (String path) {
+    #         if (TextUtils.isEmpty (path)) {
+    #             return null;
+    #         }
+    #         BitmapFactory.Options options = new BitmapFactory.Options ();
+    #         options.inJustDecodeBounds = true; // 先获取原大小
+    #         scanBitmap = BitmapFactory.decodeFile (path,options);
+    #         options.inJustDecodeBounds = false;
+    #         int sampleSize = (int) (options.outHeight / (float) 200);
+    #         if (sampleSize <= 0)
+    #             sampleSize = 1;
+    #         options.inSampleSize = sampleSize;
+    #         scanBitmap = BitmapFactory.decodeFile (path, options);
+    #         byte[] data = getYUV420sp (scanBitmap.getWidth(), scanBitmap.getHeight(), scanBitmap);
+    #         Hashtable<DecodeHintType, Object> hints = new Hashtable ();
+    #         hints.put (DecodeHintType.CHARACTER_SET, "UTF-8"); // 设置二维码内容的编码
+    #         hints.put (DecodeHintType.TRY_HARDER,Boolean.TRUE);
+    #         hints.put (DecodeHintType.POSSIBLE_FORMATS, BarcodeFormat.QR_CODE);
+    #         PlanarYUVLuminanceSource source = new PlanarYUVLuminanceSource (data, scanBitmap.getWidth (), scanBitmap.getHeight (), 0, 0, scanBitmap.getWidth (), scanBitmap.getHeight (), false);                              
+    #         BinaryBitmap bitmap1 = new BinaryBitmap (new HybridBinarizer(source));
+    #         QRCodeReader reader2= new QRCodeReader ();
+    #         Result result = null;
+    #         try {
+    #             result = reader2.decode (bitmap1, hints);
+    #         } catch (Exception e) { }
+    #         return result;
+    # }
+    #
+    # private  byte[] getYUV420sp (int inputWidth, int inputHeight, Bitmap scaled) {
+    #         int[] argb = new int[inputWidth * inputHeight];
+    #         scaled.getPixels (argb, 0, inputWidth, 0, 0, inputWidth, inputHeight);
+    #         byte[] yuv = new byte[inputWidth * inputHeight * 3 / 2];
+    #         encodeYUV420SP (yuv, argb, inputWidth, inputHeight);
+    #         scaled.recycle ();
+    #         return yuv;
+    #     }
+    #
+    # private void encodeYUV420SP (byte[] yuv420sp, int[] argb, int width, int height) {
+    #         final int frameSize = width * height;
+    #         int Y, U, V;
+    #         int yIndex = 0;
+    #         int uvIndex = frameSize;
+    #         int R, G, B;
+    #         int argbIndex = 0;
+    #         for (int j = 0; j < height; j++) {
+    #             for (int i = 0; i < width; i++) {
+    #                 R = (argb[argbIndex] & 0xff0000) >> 16;
+    #                 G = (argb[argbIndex] & 0xff00) >> 8;
+    #                 B = (argb[argbIndex] & 0xff);
+    #                 argbIndex++;
+    #                 Y = ((66 * R + 129 * G + 25 * B + 128) >> 8) + 16;
+    #                 U = ((-38 * R - 74 * G + 112 * B + 128) >> 8) + 128;
+    #                 V = ((112 * R - 94 * G - 18 * B + 128) >> 8) + 128;
+    #                 Y = Math.max (0, Math.min(Y, 255));
+    #                 U = Math.max (0, Math.min(U, 255));
+    #                 V = Math.max (0, Math.min(V, 255));
+    #                 yuv420sp[yIndex++] = (byte) Y;
+    #             }
+    #         }
+    #     }
+    #
+    # @end
+}
+
+# ===
+
+类 拼音转换工具类 <公开 注释 = "拼音转换工具类." 注释 = "请注意: 通过本类,可快速将汉字转换为拼音,但是对于0-9以及其他标点符号,本工具类将不会进行处理." 折叠 编辑时信息 = "1B553A, 0, 0, 0"
+        @java.导入 = "net.sourceforge.pinyin4j.PinyinHelper\nnet.sourceforge.pinyin4j.format.HanyuPinyinCaseType\nnet.sourceforge.pinyin4j.format.HanyuPinyinOutputFormat\nnet.sourceforge.pinyin4j.format.HanyuPinyinToneType"
+        @安卓.外部库 = "libs\\pinyin4j-2.5.1.jar" @文档 = "category = \"拼音转换\"">
+{
+
+    # @ public static StringBuffer sb = new StringBuffer();
+
+    方法 取拼音 <公开 静态 类型 = 文本型 注释 = "取得文本内容拼音." 注释 = "请注意: 本方法只可取出汉字拼音,对于0-9以及标点符号,将会直接返回原内容." @禁止流程检查 = 真>
+    参数 文本内容 <类型 = 文本型 注释 = "所欲取拼音的汉字.">
+    参数 分隔符文本 <类型 = 文本型 注释 = "设置拼音与拼音之间的分隔符,默认为空文本." @默认值 = "">
+    {
+        @ sb.setLength(0);
+        @ char[] nameChar = @<文本内容>.toCharArray();
+        @ HanyuPinyinOutputFormat defaultFormat = new HanyuPinyinOutputFormat();
+        @ defaultFormat.setCaseType(HanyuPinyinCaseType.LOWERCASE);
+        @ defaultFormat.setToneType(HanyuPinyinToneType.WITHOUT_TONE);
+        @ for (int i = 0; i < nameChar.length; i++) {
+        @     if (nameChar[i] > 128) {
+        @         try {
+        @             sb.append(PinyinHelper.toHanyuPinyinStringArray(nameChar[i], defaultFormat)[0] + @<分隔符文本>);
+        @         } catch (Exception e) {
+        @             e.printStackTrace();
+        @         }
+        @     } else {
+        @         sb.append(nameChar[i]);
+        @     }
+        @ }
+        @ return sb.toString();
+    }
+
+    方法 取文本首拼 <公开 静态 类型 = 文本型 注释 = "取得所指定文本中所有汉字的首拼." 注释 = "请注意: 本方法只可取出汉字拼音,对于0-9以及标点符号,将会直接返回原内容." @禁止流程检查 = 真>
+    参数 文本内容 <类型 = 文本型 注释 = "所欲取拼音的汉字.">
+    参数 分隔符文本 <类型 = 文本型 注释 = "设置拼音与拼音之间的分隔符,默认为空文本." @默认值 = "">
+    {
+        @ sb.setLength(0);
+        @ char[] chars = @<文本内容>.toCharArray();
+        @ HanyuPinyinOutputFormat defaultFormat = new HanyuPinyinOutputFormat();
+        @ defaultFormat.setCaseType(HanyuPinyinCaseType.LOWERCASE);
+        @ defaultFormat.setToneType(HanyuPinyinToneType.WITHOUT_TONE);
+        @ for (int i = 0; i < chars.length; i++) {
+        @     if (chars[i] > 128) {
+        @         try {
+        @             sb.append(PinyinHelper.toHanyuPinyinStringArray(chars[i], defaultFormat)[0].charAt(0) + @<分隔符文本>);
+        @         } catch (Exception e) {
+        @             e.printStackTrace();
+        @         }
+        @     } else {
+        @         sb.append(chars[i]);
+        @     }
+        @ }
+        @ return sb.toString();
+    }
+
+    方法 取文本首字母 <公开 静态 类型 = 文本型 注释 = "取得所指定文本中第一个汉字的首拼." 注释 = "请注意: 本方法只可取出汉字拼音,对于0-9以及标点符号,将会直接返回原内容." @禁止流程检查 = 真>
+    参数 文本内容 <类型 = 文本型 注释 = "所欲取拼音的汉字.">
+    {
+        @ sb.setLength(0);
+        @ char c = @<文本内容>.charAt(0);
+        @ String[] pinyinArray = PinyinHelper.toHanyuPinyinStringArray(c);
+        @ if (pinyinArray != null) {
+        @     sb.append(pinyinArray[0].charAt(0));
+        @ } else {
+        @     sb.append(c);
+        @ }
+        @ return sb.toString();
+    }
+}
+
+类 高级菜单类 <公开 注释 = " 可以在指定组件下方弹出一个菜单项目." 注释 = "  1、定义类型为\"高级菜单类\"的变量,起名\"菜单1\";"
+        注释 = "  2、调用\"菜单1.初始化()\"可以初始化菜单,使用之前必须首先进行初始化菜单;" 注释 = "  3、随后调用\"菜单1.添加菜单()\"方法可以进行菜单项目添加;"
+        注释 = "  4、最后在需要弹出菜单的地方调用\"菜单1.弹出()\"既可." 折叠 @文档 = "category = \"高级菜单\"">
+{
+    变量 菜单宽度 <公开 类型 = 整数 值 = 150 注释 = "设置菜单宽度，" 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真>
+    变量 菜单图标宽度 <公开 类型 = 整数 值 = 30 注释 = "设置菜单图标的宽度,单位像素." 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真>
+    变量 菜单图标高度 <公开 类型 = 整数 值 = 30 注释 = "设置菜单图标的高度,单位像素." 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真>
+    变量 菜单图标外边距 <公开 类型 = 矩形类 注释 = "设置菜单图标外边距,单位像素" @属性变量 = 真 上 = 20 下 = 20 左 = 10 右 = 10>
+    变量 菜单标题字号 <公开 类型 = 小数 值 = 14 注释 = "设置菜单标题字号,单位SP." 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真>
+    变量 菜单背景色 <公开 类型 = 整数 值 = 0 注释 = "设置菜单背景色" 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真 @值细节类型 = 颜色支持透明>
+    变量 显示遮罩层 <公开 类型 = 逻辑型 值 = 真 注释 = "用于是否显示菜单遮罩效果，必须在弹出方法前调用。" 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真>
+    变量 菜单右侧箭头宽度 <公开 类型 = 整数 值 = 30 注释 = "设置菜单右侧箭头的宽度,单位像素." @属性变量 = 真>
+    变量 菜单右侧箭头高度 <公开 类型 = 整数 值 = 30 注释 = "设置菜单右侧箭头的高度,单位像素." @属性变量 = 真>
+    变量 菜单右侧箭头颜色 <公开 类型 = 整数 值 = 颜色类.黑色 @属性变量 = 真 @值细节类型 = 颜色支持透明>
+    变量 成_弹窗容器对象 <类型 = 弹窗容器 编辑时信息 = "43FFB, 0, 0, 0" 可获得焦点 = 真>
+    变量 成_列表框 <参考 类型 = 自定义列表框 编辑时信息 = "43FFB, 0, 0, 0">
+    变量 成_容器事件 <类型 = 弹窗容器事件类 编辑时信息 = "43FFB, 0, 0, 0">
+    变量 成_初始亮度 <类型 = 小数 编辑时信息 = "43FFB, 0, 0, 0">
+
+    方法 初始化 <公开 类型 = 逻辑型 注释 = "使用之前必须首先进行初始化菜单" 返回值注释 = "初始化失败返回假">
+    参数 所处窗口 <类型 = 安卓窗口 注释 = "提供菜单所在窗口,不能为空对象">
+    {
+        如果 (所处窗口 == 空对象)
+        {
+            返回 (假)
+        }
+        成_列表框 = 所处窗口.创建窗口组件 (自定义列表框)
+        成_列表框.硬件加速 = 假
+        挂接事件 (成_列表框)
+        成_列表框.颜色分隔条 = 颜色类.透明色
+        成_初始亮度 = 所处窗口.亮度
+        成_弹窗容器对象.置事件响应对象 (成_容器事件)
+        成_列表框.背景色 = 菜单背景色
+        成_弹窗容器对象.内容组件 = 成_列表框
+        成_弹窗容器对象.宽度 = 窗口组件.等于内容尺寸
+        成_弹窗容器对象.高度 = 窗口组件.等于内容尺寸
+        成_弹窗容器对象.背景图 = 新建对象2 (颜色可绘制对象类, 0)
+        成_弹窗容器对象.更新 ()
+        返回 (真)
+    }
+
+    方法 弹出2 <公开 注释 = "基于父组件弹出菜单.">
+    参数 锚点组件 <类型 = 窗口组件 注释 = "提供所欲挂接的父组件对象." @常量参数 = 真>
+    参数 弹出位置 <类型 = 整数 注释 = "提供所欲弹出的位置,相对于父组件." 注释 = "使用方法:通常需配合\"垂直对齐方式\"以及\"水平对齐方式\"通过\"位或\"运算后使用."
+            注释 = "例如:需要显示在屏幕正中间,则使用\"弹出2(父组件,位或((整数)垂直对齐方式.居中,(整数)水平对齐方式.居中))\"." @常量参数 = 真 @默认值 = 0>
+    参数 横向偏移 <类型 = 整数 注释 = "横向偏移量." @常量参数 = 真 @默认值 = 0>
+    参数 纵向偏移 <类型 = 整数 注释 = "纵向偏移量." @常量参数 = 真 @默认值 = 0>
+    {
+        如果 (成_弹窗容器对象 != 空对象 && 锚点组件 != 空对象)
+        {
+            成_弹窗容器对象.显示3 (锚点组件, 弹出位置, 横向偏移, 纵向偏移)
+            成_列表框.置需求宽度 (菜单宽度)
+            如果 (显示遮罩层)
+            {
+                锚点组件.取所处安卓窗口 ().置亮度 (成_初始亮度, 0.5, 300)
+            }
+        }
+    }
+
+    方法 弹出 <公开 注释 = " 调用本方法可以在某个组件下面弹出菜单.">
+    参数 锚点组件 <类型 = 窗口组件 注释 = "弹出窗口所基于的根组件,用于锚定弹出窗口的位置及范围." @常量参数 = 真>
+    参数 弹出位置 <类型 = 整数 注释 = " 提供所欲弹出的位置,相对于锚点组件，默认在锚点组件的底部弹出。" 注释 = " 使用方法:通常需配合\"垂直对齐方式\"以及\"水平对齐方式\"通过\"位或\"运算后使用."
+            注释 = " 例如:需要显示在锚点组件的下方,则使用\"弹出(锚点组件,(整数)垂直对齐方式.底对齐)\"." 折叠2 @常量参数 = 真 @默认值 = 0x50>
+    参数 横向偏移 <类型 = 整数 注释 = "横向偏移量,单位像素" 折叠2 @常量参数 = 真 @默认值 = 0>
+    参数 纵向偏移 <类型 = 整数 注释 = "纵向偏移量,单位像素" @常量参数 = 真 @默认值 = 0>
+    {
+        如果 (成_弹窗容器对象 != 空对象 && 锚点组件 != 空对象)
+        {
+            成_弹窗容器对象.显示 (锚点组件, 弹出位置, 横向偏移, 纵向偏移)
+            成_列表框.置需求宽度 (菜单宽度)
+            如果 (显示遮罩层)
+            {
+                锚点组件.取所处安卓窗口 ().置亮度 (成_初始亮度, 0.5, 300)
+            }
+        }
+    }
+
+    方法 添加菜单 <公开 注释 = "添加菜单项目，添加菜单后才可以进行\"弹出\"操作.">
+    参数 菜单图标 <类型 = 可绘制对象类 注释 = "留空不显示图标" @默认值 = 空对象>
+    参数 菜单标题 <类型 = 文本型>
+    参数 菜单标题颜色 <类型 = 整数 @默认值 = 颜色类.黑色>
+    参数 菜单附加数据 <类型 = 对象类 @默认值 = 空对象>
+    参数 菜单右侧箭头显示 <类型 = 逻辑型 注释 = "默认显示右侧箭头" @默认值 = 真>
+    {
+        如果 (成_列表框 != 空对象)
+        {
+            变量 数据 <类型 = 高级菜单列表数据类>
+            数据.菜单图标 = 菜单图标
+            数据.菜单标题 = 菜单标题
+            数据.菜单标题颜色 = 菜单标题颜色
+            数据.菜单附加数据 = 菜单附加数据
+            数据.右侧箭头显示 = 菜单右侧箭头显示
+            成_列表框.适配器.插入项目 (数据)
+        }
+    }
+
+    方法 菜单被点击 <公开 定义事件 类型 = 整数 注释 = "菜单被点击触发本事件">
+    参数 菜单索引 <类型 = 整数 注释 = "返回菜单索引从0开始">
+    参数 菜单标题 <类型 = 文本型 注释 = "返回菜单标题">
+    参数 菜单附加数据 <类型 = 对象类 注释 = "返回菜单附加数据">
+
+    方法 弹窗容器事件类_被关闭 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 弹窗容器事件类>
+    参数 标记值 <类型 = 整数>
+    {
+        如果 (显示遮罩层)
+        {
+            成_列表框.取所处安卓窗口 ().置亮度 (0.5, 成_初始亮度, 300)
+        }
+        返回 (0)
+    }
+
+    常量 箭头图标 <类型 = 可绘制资源 值 = "menu\\menu_right.png">
+
+    方法 自定义列表框_取对象项目视图 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 自定义列表框>
+    参数 标记值 <类型 = 整数>
+    参数 项目信息 <类型 = 对象数据适配信息>
+    {
+        变量 根布局 <参考 类型 = 线性布局器>
+        变量 图片框_图标 <参考 类型 = 图片框>
+        变量 文本框_标题 <参考 类型 = 文本框>
+        变量 图片框_箭头 <参考 类型 = 图片框>
+        根布局 = 来源对象.取所处安卓窗口 ().创建窗口组件 (线性布局器)
+        图片框_图标 = 来源对象.取所处安卓窗口 ().创建窗口组件 (图片框)
+        文本框_标题 = 来源对象.取所处安卓窗口 ().创建窗口组件 (文本框)
+        根布局.布局方向 = 线性布局方向.横向
+        根布局.内容垂直对齐方式 = 垂直对齐方式.居中
+        根布局.添加子组件 (图片框_图标)
+        根布局.添加子组件 (文本框_标题)
+        根布局.置子组件剩余空间权重 (文本框_标题, 100)
+        图片框_图标.置需求尺寸 (菜单图标宽度, 菜单图标高度)
+        图片框_图标.置外边距 (菜单图标外边距)
+        文本框_标题.文本字体尺寸 = 菜单标题字号
+        项目信息.所返回组件 = 根布局
+        变量 菜单数据 <类型 = 高级菜单列表数据类>
+        菜单数据 = (高级菜单列表数据类)项目信息.项目数据对象
+        如果 (菜单数据.右侧箭头显示)
+        {
+            图片框_箭头 = 来源对象.取所处安卓窗口 ().创建窗口组件 (图片框)
+            根布局.添加子组件 (图片框_箭头)
+            图片框_箭头.置图片 (载入可绘制资源 (箭头图标).修改颜色 (菜单右侧箭头颜色))
+            图片框_箭头.置需求尺寸 (菜单右侧箭头宽度, 菜单右侧箭头高度)
+        }
+        如果真 (菜单数据.菜单图标 != 空对象)
+        {
+            图片框_图标.置图片 (菜单数据.菜单图标)
+        }
+        文本框_标题.内容 = 菜单数据.菜单标题
+        文本框_标题.文本颜色 = 菜单数据.菜单标题颜色
+        返回 (0)
+    }
+
+    方法 自定义列表框_项目被单击 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 自定义列表框>
+    参数 标记值 <类型 = 整数>
+    参数 被单击项目索引 <类型 = 整数>
+    {
+        成_弹窗容器对象.关闭 ()
+        变量 菜单数据 <参考 类型 = 高级菜单列表数据类>
+        菜单数据 = (高级菜单列表数据类)来源对象.适配器.取项目 (被单击项目索引)
+        菜单被点击 (被单击项目索引, 菜单数据.菜单标题, 菜单数据.菜单附加数据)
+        返回 (0)
+    }
+}
+
+类 高级菜单类X <公开 注释 = " 可以在指定组件下方弹出一个菜单项目." 注释 = "  1、定义类型为\"高级菜单类\"的变量,起名\"菜单1\";"
+        注释 = "  2、调用\"菜单1.初始化()\"可以初始化菜单,使用之前必须首先进行初始化菜单;" 注释 = "  3、随后调用\"菜单1.添加菜单()\"方法可以进行菜单项目添加;"
+        注释 = "  4、最后在需要弹出菜单的地方调用\"菜单1.弹出()\"既可." 折叠 @文档 = "category = \"高级菜单\"">
+{
+    变量 菜单宽度 <公开 类型 = 整数 值 = 150 注释 = "设置菜单宽度，" 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真>
+    变量 菜单图标宽度 <公开 类型 = 整数 值 = 30 注释 = "设置菜单图标的宽度,单位像素." 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真>
+    变量 菜单图标高度 <公开 类型 = 整数 值 = 30 注释 = "设置菜单图标的高度,单位像素." 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真>
+    变量 菜单图标外边距 <公开 类型 = 矩形类 注释 = "设置菜单图标外边距,单位像素" @属性变量 = 真 上 = 20 下 = 20 左 = 10 右 = 10>
+    变量 菜单标题字号 <公开 类型 = 小数 值 = 14 注释 = "设置菜单标题字号,单位SP." 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真>
+    变量 菜单背景色 <公开 类型 = 整数 值 = 0 注释 = "设置菜单背景色" 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真 @值细节类型 = 颜色支持透明>
+    变量 显示遮罩层 <公开 类型 = 逻辑型 值 = 真 注释 = "用于是否显示菜单遮罩效果，必须在弹出方法前调用。" 编辑时信息 = "43FFB, 0, 0, 0" @属性变量 = 真>
+    变量 菜单右侧箭头宽度 <公开 类型 = 整数 值 = 30 注释 = "设置菜单右侧箭头的宽度,单位像素." @属性变量 = 真>
+    变量 菜单右侧箭头高度 <公开 类型 = 整数 值 = 30 注释 = "设置菜单右侧箭头的高度,单位像素." @属性变量 = 真>
+    变量 菜单右侧箭头颜色 <公开 类型 = 整数 值 = 颜色类.黑色 @属性变量 = 真 @值细节类型 = 颜色支持透明>
+    变量 成_弹窗容器对象 <类型 = 弹窗容器 编辑时信息 = "43FFB, 0, 0, 0" 可获得焦点 = 真>
+    变量 成_列表框 <参考 类型 = 自定义列表框 编辑时信息 = "43FFB, 0, 0, 0">
+    变量 成_容器事件 <类型 = 弹窗容器事件类 编辑时信息 = "43FFB, 0, 0, 0">
+    变量 成_初始亮度 <类型 = 小数 编辑时信息 = "43FFB, 0, 0, 0">
+
+    方法 初始化 <公开 类型 = 逻辑型 注释 = "使用之前必须首先进行初始化菜单" 返回值注释 = "初始化失败返回假">
+    参数 所处窗口 <类型 = 安卓窗口 注释 = "提供菜单所在窗口,不能为空对象">
+    {
+        如果 (所处窗口 == 空对象)
+        {
+            返回 (假)
+        }
+        成_列表框 = 所处窗口.创建窗口组件 (自定义列表框)
+        成_列表框.硬件加速 = 假
+        挂接事件 (成_列表框)
+        成_列表框.颜色分隔条 = 颜色类.透明色
+        成_初始亮度 = 所处窗口.亮度
+        成_弹窗容器对象.置事件响应对象 (成_容器事件)
+        成_列表框.背景色 = 菜单背景色
+        成_弹窗容器对象.内容组件 = 成_列表框
+        成_弹窗容器对象.宽度 = 窗口组件.等于内容尺寸
+        成_弹窗容器对象.高度 = 窗口组件.等于内容尺寸
+        成_弹窗容器对象.背景图 = 新建对象2 (颜色可绘制对象类, 0)
+        成_弹窗容器对象.更新 ()
+        返回 (真)
+    }
+
+    方法 弹出2 <公开 注释 = "基于父组件弹出菜单.">
+    参数 锚点组件 <类型 = 窗口组件 注释 = "提供所欲挂接的父组件对象." @常量参数 = 真>
+    参数 弹出位置 <类型 = 整数 注释 = "提供所欲弹出的位置,相对于父组件." 注释 = "使用方法:通常需配合\"垂直对齐方式\"以及\"水平对齐方式\"通过\"位或\"运算后使用."
+            注释 = "例如:需要显示在屏幕正中间,则使用\"弹出2(父组件,位或((整数)垂直对齐方式.居中,(整数)水平对齐方式.居中))\"." @常量参数 = 真 @默认值 = 0>
+    参数 横向偏移 <类型 = 整数 注释 = "横向偏移量." @常量参数 = 真 @默认值 = 0>
+    参数 纵向偏移 <类型 = 整数 注释 = "纵向偏移量." @常量参数 = 真 @默认值 = 0>
+    {
+        如果 (成_弹窗容器对象 != 空对象 && 锚点组件 != 空对象)
+        {
+            成_弹窗容器对象.显示3 (锚点组件, 弹出位置, 横向偏移, 纵向偏移)
+            成_列表框.置需求宽度 (菜单宽度)
+            如果 (显示遮罩层)
+            {
+                锚点组件.取所处安卓窗口 ().置亮度 (成_初始亮度, 0.5, 300)
+            }
+        }
+    }
+
+    方法 弹出 <公开 注释 = " 调用本方法可以在某个组件下面弹出菜单.">
+    参数 锚点组件 <类型 = 窗口组件 注释 = "弹出窗口所基于的根组件,用于锚定弹出窗口的位置及范围." @常量参数 = 真>
+    参数 弹出位置 <类型 = 整数 注释 = " 提供所欲弹出的位置,相对于锚点组件，默认在锚点组件的底部弹出。" 注释 = " 使用方法:通常需配合\"垂直对齐方式\"以及\"水平对齐方式\"通过\"位或\"运算后使用."
+            注释 = " 例如:需要显示在锚点组件的下方,则使用\"弹出(锚点组件,(整数)垂直对齐方式.底对齐)\"." 折叠2 @常量参数 = 真 @默认值 = 0x50>
+    参数 横向偏移 <类型 = 整数 注释 = "横向偏移量,单位像素" 折叠2 @常量参数 = 真 @默认值 = 0>
+    参数 纵向偏移 <类型 = 整数 注释 = "纵向偏移量,单位像素" @常量参数 = 真 @默认值 = 0>
+    {
+        如果 (成_弹窗容器对象 != 空对象 && 锚点组件 != 空对象)
+        {
+            成_弹窗容器对象.显示 (锚点组件, 弹出位置, 横向偏移, 纵向偏移)
+            成_列表框.置需求宽度 (菜单宽度)
+            如果 (显示遮罩层)
+            {
+                锚点组件.取所处安卓窗口 ().置亮度 (成_初始亮度, 0.5, 300)
+            }
+        }
+    }
+
+    方法 添加菜单 <公开 注释 = "添加菜单项目，添加菜单后才可以进行\"弹出\"操作.">
+    参数 菜单图标 <类型 = 可绘制对象类 注释 = "留空不显示图标" @默认值 = 空对象>
+    参数 菜单标题 <类型 = 文本型>
+    参数 菜单标题颜色 <类型 = 整数 @默认值 = 颜色类.黑色>
+    参数 菜单附加数据 <类型 = 对象类 @默认值 = 空对象>
+    参数 菜单右侧箭头显示 <类型 = 逻辑型 注释 = "默认显示右侧箭头" @默认值 = 真>
+    {
+        如果 (成_列表框 != 空对象)
+        {
+            变量 数据 <类型 = 高级菜单列表数据类>
+            数据.菜单图标 = 菜单图标
+            数据.菜单标题 = 菜单标题
+            数据.菜单标题颜色 = 菜单标题颜色
+            数据.菜单附加数据 = 菜单附加数据
+            数据.右侧箭头显示 = 菜单右侧箭头显示
+            成_列表框.适配器.插入项目 (数据)
+        }
+    }
+
+    方法 菜单被点击 <公开 定义事件 类型 = 整数 注释 = "菜单被点击触发本事件">
+    参数 菜单索引 <类型 = 整数 注释 = "返回菜单索引从0开始">
+    参数 菜单标题 <类型 = 文本型 注释 = "返回菜单标题">
+    参数 菜单附加数据 <类型 = 对象类 注释 = "返回菜单附加数据">
+
+    方法 弹窗容器事件类_被关闭 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 弹窗容器事件类>
+    参数 标记值 <类型 = 整数>
+    {
+        如果 (显示遮罩层)
+        {
+            成_列表框.取所处安卓窗口 ().置亮度 (0.5, 成_初始亮度, 300)
+        }
+        返回 (0)
+    }
+
+    常量 箭头图标 <类型 = 可绘制资源 值 = "menu\\menu_right.png">
+
+    方法 自定义列表框_取对象项目视图 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 自定义列表框>
+    参数 标记值 <类型 = 整数>
+    参数 项目信息 <类型 = 对象数据适配信息>
+    {
+        变量 根布局 <参考 类型 = 线性布局器>
+        变量 图片框_图标 <参考 类型 = 图片框>
+        变量 文本框_标题 <参考 类型 = 文本框>
+        变量 图片框_箭头 <参考 类型 = 图片框>
+        根布局 = 来源对象.取所处安卓窗口 ().创建窗口组件 (线性布局器)
+        图片框_图标 = 来源对象.取所处安卓窗口 ().创建窗口组件 (图片框)
+        文本框_标题 = 来源对象.取所处安卓窗口 ().创建窗口组件 (文本框)
+        根布局.布局方向 = 线性布局方向.横向
+        根布局.内容垂直对齐方式 = 垂直对齐方式.居中
+        根布局.添加子组件 (图片框_图标)
+        根布局.添加子组件 (文本框_标题)
+        根布局.置子组件剩余空间权重 (文本框_标题, 100)
+        图片框_图标.置需求尺寸 (菜单图标宽度, 菜单图标高度)
+        图片框_图标.置外边距 (菜单图标外边距)
+        文本框_标题.文本字体尺寸 = 菜单标题字号
+        项目信息.所返回组件 = 根布局
+        变量 菜单数据 <类型 = 高级菜单列表数据类>
+        菜单数据 = (高级菜单列表数据类)项目信息.项目数据对象
+        如果 (菜单数据.右侧箭头显示)
+        {
+            图片框_箭头 = 来源对象.取所处安卓窗口 ().创建窗口组件 (图片框)
+            根布局.添加子组件 (图片框_箭头)
+            图片框_箭头.置图片 (载入可绘制资源 (箭头图标).修改颜色X (菜单右侧箭头颜色))
+            图片框_箭头.置需求尺寸 (菜单右侧箭头宽度, 菜单右侧箭头高度)
+        }
+        如果真 (菜单数据.菜单图标 != 空对象)
+        {
+            图片框_图标.置图片 (菜单数据.菜单图标)
+        }
+        文本框_标题.内容 = 菜单数据.菜单标题
+        文本框_标题.文本颜色 = 菜单数据.菜单标题颜色
+        返回 (0)
+    }
+
+    方法 自定义列表框_项目被单击 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 自定义列表框>
+    参数 标记值 <类型 = 整数>
+    参数 被单击项目索引 <类型 = 整数>
+    {
+        成_弹窗容器对象.关闭 ()
+        变量 菜单数据 <参考 类型 = 高级菜单列表数据类>
+        菜单数据 = (高级菜单列表数据类)来源对象.适配器.取项目 (被单击项目索引)
+        菜单被点击 (被单击项目索引, 菜单数据.菜单标题, 菜单数据.菜单附加数据)
+        返回 (0)
+    }
+}
+
+类 高级菜单列表数据类 <@文档 = "category = \"高级菜单.辅助类\"">
+{
+    变量 菜单图标 <公开 参考 类型 = 可绘制对象类>
+    变量 菜单标题 <公开 类型 = 文本型>
+    变量 菜单标题颜色 <公开 类型 = 整数>
+    变量 菜单附加数据 <公开 参考 类型 = 对象类>
+    变量 右侧箭头显示 <公开 类型 = 逻辑型>
+}

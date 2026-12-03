@@ -1,0 +1,253 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.窗口组件
+
+类 内部_时间轴实现类 <公开 注释 = "本类为核心库内部使用,用户程序调用请使用\"时间轴\"." 折叠 折叠2 @外部基础类 = "com.github.vipulasri.timelineview.TimelineView"
+        @文档 = "category = \"辅助类\"" @强制依赖 = "时间轴">
+{
+
+    # @begin
+    # public @dt<内部_时间轴实现类>(android.content.Context context) {
+    #     this(context, null);
+    # }
+    # public @dt<内部_时间轴实现类>(android.content.Context context, android.util.AttributeSet attrs) {
+    #     super(context, attrs);
+    # }
+    # @end 
+}
+
+类 时间轴 <公开 基础类 = 窗口组件 注释 = "★ 本类由\"创世魂\"封装." 注释 = "本组件需要配合高级列表框组件使用,具体使用方式看例程."
+        注释 = "开源地址：https://github.com/vipulasri/Timeline-View" 编辑时信息 = "156FEA, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.外部库.安卓X忽略 = "lib\\timelineview-1.1.5.aar"
+        @安卓.窗口组件.布局配置 = "native_class = \"@内部_时间轴实现类\"\nicon = \"icon\\Timeline.bmp\"\n\nself\n{\n\n  attr\n    {\n        name = app.marker\n        shown_name = \"标记图像\"\n        desc = \"用于设置时间轴标记图像.\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = app.markerSize\n        shown_name = \"标记尺寸\"\n        desc = \"设置时间轴标记尺寸,单位DP\\r\\n\"\n        data_type = double\n        detail_type = dim\n     }\n\n   attr\n    {\n        name = app.markerPaddingLeft\n        shown_name = \"标记左内边距\"\n        desc = \"设置时间轴标记左侧内边距,单位DP\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.markerPaddingRight\n        shown_name = \"标记右内边距\"\n        desc = \"设置时间轴标记右侧内边距,单位DP\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.markerPaddingTop\n        shown_name = \"标记顶内边距\"\n        desc = \"设置时间轴标记顶边内边距,单位DP\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.markerPaddingBottom\n        shown_name = \"标记底内边距\"\n        desc = \"设置时间轴标记底部内边距,单位DP\\r\\n\"\n        data_type = double\n        detail_type = dim\n     }\n    attr\n    {\n        name = app.markerInCenter\n        shown_name = \"标记居中\"\n        desc = \"指定时间轴组件标记是否居中显示.\"\n        data_type = boolean\n     }\n\n    attr\n    {\n        name = app.startLineColor\n        shown_name = \"标记前轴线颜色\"\n        desc = \"设置时间轴标记前的轴线颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.endLineColor\n        shown_name = \"标记后轴线颜色\"\n        desc = \"设置时间轴标记后的轴线颜色\"\n        data_type = string\n        detail_type = color\n    }\n   attr\n    {\n        name = app.lineWidth\n        shown_name = \"轴线宽度\"\n        desc = \"设置时间轴轴线宽度,单位DP\\r\\n\"\n        data_type = double\n        detail_type = dim\n     }\n    attr\n    {\n        name = app.lineStyle\n        shown_name = \"轴线样式\"\n        desc = \"设置轴线样式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = normal\n            shown_name = \"实线\"\n        }\n\n        item\n        {\n            name = dash\n            shown_name = \"虚线\"\n        }\n\n    }\n\n   attr\n    {\n        name = app.lineStyleDashGap\n        shown_name = \"轴线段间距\"\n        desc = \"当轴线样式为虚线时,通过本属性设置线段间距,单位DP\\r\\n\"\n        data_type = double\n        detail_type = dim\n     }\n\n   attr\n    {\n        name = app.lineStyleDashLength\n        shown_name = \"轴线段长度\"\n        desc = \"当轴线样式为虚线时,通过本属性设置线段长度,单位DP\\r\\n\"\n        data_type = double\n        detail_type = dim\n     }\n\n    attr\n    {\n        name = app.lineOrientation\n        shown_name = \"轴线方向\"\n        desc = \"设置轴线方向\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = horizontal\n            shown_name = \"横向\"\n        }\n\n        item\n        {\n            name = vertical\n            shown_name = \"纵向\"\n        }\n\n    }\n   attr\n    {\n        name = app.linePadding\n        shown_name = \"轴线内边距\"\n        desc = \"设置轴线开始和结束位置的内边距,设置边距后可以让轴线和标记之间存在空隙,单位DP\\r\\n\"\n        data_type = double\n        detail_type = dim\n     }\n\n\n  \n}"
+        @强制依赖 = "高级兼容系列基础类" @安卓.外部库.安卓X = "AndroidX_libs\\timelineview-1.2.2.aar"
+        @java.导入 = "com.github.vipulasri.timelineview.TimelineView">
+{
+
+    # @ @m<DEFINE_CONTROL2> (时间轴, TimelineView, @dt<内部_时间轴实现类>)
+
+    方法 置标记图像 <公开 注释 = "用于设置时间轴标记图像.">
+    参数 标记图像 <类型 = 可绘制对象类 @常量参数 = 真>
+    参数 欲设置的颜色 <类型 = 整数 注释 = "-1表示不设置." 注释 = "如果设置颜色将使用\"图像混合方式.目标图像居上\"的模式对图像设置颜色." @常量参数 = 真 @默认值 = -1>
+    {
+        @ if (@<欲设置的颜色> == -1){
+        @     @m<RUN_UI_ACTION> (GetTimelineView ().setMarker (@<标记图像>))
+        @ }else{
+        @     @m<RUN_UI_ACTION> (GetTimelineView ().setMarker (@<标记图像>,@<欲设置的颜色>))
+        @ } 
+    }
+
+    方法 取标记图像 <公开 类型 = 可绘制对象类 注释 = "取出时间轴的标记图像" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getMarker ()
+    }
+
+    方法 置标记颜色 <公开 注释 = "设置时间轴标记颜色">
+    参数 欲设置的颜色 <类型 = 整数 注释 = "颜色将使用\"图像混合方式.目标图像居上\"的模式对图像设置颜色." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setMarkerColor (@<欲设置的颜色>))
+    }
+
+    方法 置标记前轴线颜色 <公开 注释 = "设置标记的前轴线颜色">
+    参数 欲设置的颜色 <类型 = 整数 @常量参数 = 真>
+    参数 显示类型 <类型 = 时间轴线显示类型 @常量参数 = 真 @默认值 = 时间轴线显示类型.全部显示>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setStartLineColor (@<欲设置的颜色>,(int)@<显示类型>))
+    }
+
+    方法 取标记前轴线颜色 <公开 类型 = 整数 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getStartLineColor ()
+    }
+
+    方法 置标记后轴线颜色 <公开>
+    参数 欲设置的颜色 <类型 = 整数 @常量参数 = 真>
+    参数 显示类型 <类型 = 时间轴线显示类型 @默认值 = 时间轴线显示类型.全部显示 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setEndLineColor (@<欲设置的颜色>,(int)@<显示类型>))
+    }
+
+    方法 取标记后轴线颜色 <公开 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getEndLineColor ()
+    }
+
+    # 属性-
+
+    方法 标记尺寸 <公开 属性写 注释 = "设置时间轴标记尺寸">
+    参数 欲设置的尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setMarkerSize (@<欲设置的尺寸>))
+    }
+
+    方法 标记尺寸 <公开 属性读 类型 = 整数 注释 = "读取时间轴标记尺寸" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getMarkerSize ()
+    }
+
+    方法 标记左内边距 <公开 属性写 注释 = "设置时间轴标记左侧内边距">
+    参数 欲设置的尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setMarkerPaddingLeft (@<欲设置的尺寸>))
+    }
+
+    方法 标记左内边距 <公开 属性读 类型 = 整数 注释 = "读取左侧内边距" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getMarkerPaddingLeft ()
+    }
+
+    方法 标记右内边距 <公开 属性写 注释 = "设置时间轴标记右侧内边距" 折叠>
+    参数 欲设置的尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setMarkerPaddingRight (@<欲设置的尺寸>))
+    }
+
+    方法 标记右内边距 <公开 属性读 类型 = 整数 注释 = "读取右侧内边距" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getMarkerPaddingRight ()
+    }
+
+    方法 标记顶内边距 <公开 属性写 注释 = "设置时间轴标记顶边内边距">
+    参数 欲设置的尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setMarkerPaddingTop (@<欲设置的尺寸>))
+    }
+
+    方法 标记顶内边距 <公开 属性读 类型 = 整数 注释 = "读取顶边内边距" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getMarkerPaddingTop ()
+    }
+
+    方法 标记底内边距 <公开 属性写 注释 = "设置时间轴标记底边内边距">
+    参数 欲设置的尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setMarkerPaddingBottom (@<欲设置的尺寸>))
+    }
+
+    方法 标记底内边距 <公开 属性读 类型 = 整数 注释 = "读取底边内边距" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getMarkerPaddingBottom ()
+    }
+
+    方法 标记居中 <公开 属性写 注释 = "设置时间轴标记居中">
+    参数 是否居中 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setMarkerInCenter (@<是否居中>))
+    }
+
+    方法 标记居中 <公开 属性读 类型 = 逻辑型 注释 = "读取标记是否居中" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().isMarkerInCenter ()
+    }
+
+    方法 轴线宽度 <公开 属性写 注释 = "设置轴线宽度">
+    参数 欲设置的尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setLineWidth (@<欲设置的尺寸>))
+    }
+
+    方法 轴线宽度 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getLineWidth ()
+    }
+
+    方法 轴线内边距 <公开 属性写 注释 = "设置轴线开始和结束位置的内边距,设置边距后可以让轴线和标记之间存在空隙.">
+    参数 欲设置的尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setLinePadding (@<欲设置的尺寸>))
+    }
+
+    方法 轴线内边距 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getLinePadding ()
+    }
+
+    方法 轴线方向 <公开 属性写 注释 = "设置轴线显示方向" 折叠>
+    参数 欲设置的方向 <类型 = 整数 注释 = "0 横向;1 纵向." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setLineOrientation (@<欲设置的方向>))
+    }
+
+    方法 轴线方向 <公开 属性读 类型 = 整数 返回值注释 = "0 横向;1 纵向." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getLineOrientation ()
+    }
+
+    方法 轴线样式 <公开 属性写 注释 = "设置轴线样式" 折叠>
+    参数 样式 <类型 = 整数 注释 = "1 实线显示; 2 虚线显示." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setLineStyle (@<样式>))
+    }
+
+    方法 轴线样式 <公开 属性读 类型 = 整数 返回值注释 = "1 实线显示; 2 虚线显示." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getLineStyle ()
+    }
+
+    方法 轴线段长度 <公开 属性写 注释 = "当\"轴线样式\"属性为虚线时,通过本属性设置线段长度.">
+    参数 欲设置的尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setLineStyleDashLength (@<欲设置的尺寸>))
+    }
+
+    方法 轴线段长度 <公开 属性读 类型 = 整数 注释 = "当\"轴线样式\"属性为虚线时,通过本属性读取线段长度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getLineStyleDashLength ()
+    }
+
+    方法 轴线段间距 <公开 属性写 注释 = "当\"轴线样式\"属性为虚线时,通过本属性设置线段间距.">
+    参数 欲设置的尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setLineStyleDashGap (@<欲设置的尺寸>))
+    }
+
+    方法 轴线段间距 <公开 属性读 类型 = 整数 注释 = "当\"轴线样式\"属性为虚线时,通过本属性读取线段间距." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getLineStyleDashGap ()
+    }
+
+    # 以下需要调用"安卓X"才能运行--
+
+    方法 使用安卓X <公开 静态 注释 = "本方法不再需要调用" @废弃 = 警告>
+    {
+
+    }
+
+    方法 初始化轴线类型 <公开 属性写 注释 = "本属性需要\"高级兼容窗口\"才能运行." 折叠>
+    参数 显示类型 <类型 = 时间轴线显示类型>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().initLine ((int)@<显示类型>))
+    }
+
+    方法 开始轴线样式 <公开 属性写 注释 = "本属性需要\"高级兼容窗口\"才能运行." 折叠>
+    参数 样式 <类型 = 整数 注释 = "1 实线显示; 2 虚线显示." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setStartLineStyle (@<样式>))
+    }
+
+    方法 开始轴线样式 <公开 属性读 类型 = 整数 注释 = "本属性需要\"高级兼容窗口\"才能运行." 返回值注释 = "1 实线显示; 2 虚线显示." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getStartLineStyle ()
+    }
+
+    方法 结束轴线样式 <公开 属性写 注释 = "本属性需要\"高级兼容窗口\"才能运行." 折叠>
+    参数 样式 <类型 = 整数 注释 = "1 实线显示; 2 虚线显示." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimelineView ().setEndLineStyle (@<样式>))
+    }
+
+    方法 结束轴线样式 <公开 属性读 类型 = 整数 注释 = "本属性需要\"高级兼容窗口\"才能运行." 返回值注释 = "1 实线显示; 2 虚线显示." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimelineView ().getEndLineStyle ()
+    }
+}
+
+类 时间轴线显示类型 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 全部显示 <公开 值 = 0>
+    常量 仅显示结束轴线 <公开 值 = 1 注释 = "显示结束轴线不显示开始轴线">
+    常量 仅显示开始轴线 <公开 值 = 2 注释 = "显示开始轴线不显示结束轴线">
+    常量 不显示轴线 <公开 值 = 3>
+
+    #
+}

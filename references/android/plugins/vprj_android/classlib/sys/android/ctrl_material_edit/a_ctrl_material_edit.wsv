@@ -1,0 +1,333 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件
+
+类 高级兼容编辑框 <公开 基础类 = 编辑框 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "相比普通编辑框,该兼容编辑框组件支持浮动提示/辅助提示/错误验证."
+        注释 = "注意:该组件仅允许在使用\"兼容窗口\"作为窗口的前提下使用,在普通窗口类下使用可能会导致某些不可预料的问题." 注释 = "开源地址：https://github.com/rengwuxian/MaterialEditText"
+        编辑时信息 = "102A9A, 0, 0, 0" @文档 = "category = \"窗口组件\"" @强制依赖 = "兼容系列基础类"
+        @安卓.外部库 = "libs\\MaterialEditText-2.1.4.aar\nlibs\\nineoldandroids-2.4.0.jar"
+        @安卓.窗口组件.布局配置 = "native_class = com.rengwuxian.materialedittext.MaterialEditText">
+{
+
+    # @ @m<DEFINE_CONTROL2> (高级兼容编辑框, MaterialEditText, com.rengwuxian.materialedittext.MaterialEditText)
+    #
+    # 属性 ---
+
+    方法 启用清除按钮 <公开 属性写 注释 = "设置编辑框如果有内容输入时,是否在右侧显示一个清除内容的按钮.">
+    参数 显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setShowClearButton (@<显示>) )
+    }
+
+    方法 启用清除按钮 <公开 属性读 类型 = 逻辑型 注释 = "获取编辑框是否启用了显示清除按钮" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().isShowClearButton ()
+    }
+
+    方法 始终显示浮动提示 <公开 属性写 注释 = "设置编辑框是否始终显示浮动标签.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setFloatingLabelAlwaysShown (@<启用>) )
+    }
+
+    方法 始终显示浮动提示 <公开 属性读 类型 = 逻辑型 注释 = "获取编辑框是否始终显示浮动标签" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().isFloatingLabelAlwaysShown ()
+    }
+
+    方法 始终显示辅助内容 <公开 属性写 注释 = "设置编辑框是否始终显示辅助提示文本内容.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setHelperTextAlwaysShown (@<启用>) )
+    }
+
+    方法 始终显示辅助内容 <公开 属性读 类型 = 逻辑型 注释 = "获取编辑框是否始终显示辅助提示文本内容." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().isHelperTextAlwaysShown ()
+    }
+
+    方法 自定义字体 <公开 属性读 类型 = 字体类 注释 = "获取编辑框上所有文本内容所使用的自定义字体对象." @禁止流程检查 = 真>
+    {
+        @ return GetMaterialEditText ().getAccentTypeface ();
+    }
+
+    方法 自定义字体 <公开 属性写 注释 = "设置编辑框上所有文本内容所使用的自定义字体对象.">
+    参数 字体 <类型 = 字体类 注释 = "提供所欲设置的字体对象." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setAccentTypeface (@<字体>) )
+    }
+
+    方法 隐藏下划线 <公开 属性写 注释 = "设置编辑框是否隐藏下划线.">
+    参数 是否隐藏 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setHideUnderline (@<是否隐藏>) )
+    }
+
+    方法 隐藏下划线 <公开 属性读 类型 = 逻辑型 注释 = "获取编辑框是否隐藏下划线." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().isHideUnderline ()
+    }
+
+    方法 下划线颜色 <公开 属性写 注释 = "设置编辑框下划线所欲使用的颜色." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setUnderlineColor (@<颜色>) )
+    }
+
+    方法 下划线颜色 <公开 属性读 类型 = 整数 注释 = "获取编辑框下划线所使用的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getUnderlineColor ()
+    }
+
+    方法 浮动提示内容 <公开 属性写 注释 = "设置编辑框浮动提示的文本内容.">
+    参数 内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setFloatingLabelText (@<内容>) )
+    }
+
+    方法 浮动提示内容 <公开 属性读 类型 = 文本型 注释 = "获取编辑框浮动提示的文本内容." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getFloatingLabelText ()
+    }
+
+    方法 浮动提示文本尺寸 <公开 属性写 注释 = "设置编辑框浮动提示文本的尺寸.">
+    参数 尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setFloatingLabelTextSize (@<尺寸>) )
+    }
+
+    方法 浮动提示文本尺寸 <公开 属性读 类型 = 整数 注释 = "获取编辑框浮动提示文本的尺寸." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getFloatingLabelTextSize ()
+    }
+
+    方法 浮动提示文本颜色 <公开 属性写 注释 = "设置编辑框浮动提示文本的颜色." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setFloatingLabelTextColor (@<颜色>) )
+    }
+
+    方法 浮动提示文本颜色 <公开 属性读 类型 = 整数 注释 = "获取编辑框浮动提示文本的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getFloatingLabelTextColor ()
+    }
+
+    方法 底部文本尺寸 <公开 属性写 注释 = "获取编辑框底部文本内容的字体尺寸.">
+    参数 尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setBottomTextSize (@<尺寸>) )
+    }
+
+    方法 底部文本尺寸 <公开 属性读 类型 = 整数 注释 = "获取编辑框底部文本内容的字体尺寸." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getBottomTextSize ()
+    }
+
+    方法 丢失焦点自动验证 <公开 属性写 注释 = "在编辑框丢失焦点后是否自动验证输入内容是否符合规则(如果有).">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setValidateOnFocusLost (@<启用>) )
+    }
+
+    方法 丢失焦点自动验证 <公开 属性读 类型 = 逻辑型 注释 = "在编辑框丢失焦点后是否自动验证输入内容是否符合规则(如果有)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().isValidateOnFocusLost ()
+    }
+
+    方法 基本颜色 <公开 属性写 注释 = "设置编辑框的基本颜色,即在没有焦点时文本内容/浮动提示内容的颜色,默认为黑色." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setBaseColor (@<颜色>) )
+    }
+
+    方法 焦点颜色 <公开 属性写 注释 = "设置编辑框的基本颜色,即在没有焦点时文本内容/浮动提示内容的颜色,默认为黑色." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setPrimaryColor (@<颜色>) )
+    }
+
+    方法 内容颜色 <公开 属性写 注释 = "设置编辑框当前所使用的文本颜色,请勿使用父类的\"文本颜色\"属性." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setMetTextColor (@<颜色>) )
+    }
+
+    方法 内容颜色表 <公开 属性写 注释 = "设置编辑框当前所使用的文本颜色表." @值细节类型 = 颜色>
+    参数 颜色表 <类型 = 颜色表类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setMetTextColor (@<颜色表>) )
+    }
+
+    方法 提示内容颜色 <公开 属性写 注释 = "设置编辑框内部提示文本的颜色,请勿使用父类的\"提示文本颜色\"属性." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setMetHintTextColor (@<颜色>) )
+    }
+
+    方法 提示内容颜色表 <公开 属性写 注释 = "设置编辑框内部提示文本的颜色,请勿使用父类的\"提示文本颜色表\"属性." @值细节类型 = 颜色>
+    参数 颜色表 <类型 = 颜色表类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setMetHintTextColor (@<颜色表>) )
+    }
+
+    方法 浮动标签类型 <公开 属性写 注释 = "设置编辑框浮动标签的类型.">
+    参数 类型 <类型 = 高级编辑框浮动标签类型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setFloatingLabel (@<类型>) )
+    }
+
+    方法 浮动标签内边距 <公开 属性写 注释 = "设置编辑框上方浮动标签的内边距.">
+    参数 内边距 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setFloatingLabelPadding (@<内边距>) )
+    }
+
+    方法 浮动标签内边距 <公开 属性读 类型 = 整数 注释 = "获取编辑框上方浮动标签的内边距(如果有)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getFloatingLabelPadding ()
+    }
+
+    方法 启用浮动标签动画 <公开 属性写 注释 = "设置编辑框上方浮动标签在显示/隐藏时是否启用动画效果.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setFloatingLabelAnimating (@<启用>) )
+    }
+
+    方法 启用浮动标签动画 <公开 属性读 类型 = 逻辑型 注释 = "获取编辑框上方浮动标签在显示/隐藏时是否启用了动画效果." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().isFloatingLabelAnimating ()
+    }
+
+    方法 启用单行省略显示 <公开 属性写 注释 = "设置编辑框在启用了单行模式时,如果内容超出是否在底部显示一个省略号.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setSingleLineEllipsis (@<启用>) )
+    }
+
+    方法 最大字符数 <公开 属性写 注释 = "设置编辑框所支持输入的最大字符数量,超出该数量的字符将被丢弃.">
+    参数 最大数量 <类型 = 整数 注释 = "设置为0表示不限制." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setMaxCharacters (@<最大数量>) )
+    }
+
+    方法 最大字符数 <公开 属性读 类型 = 整数 注释 = "获取编辑框所支持输入的最大字符数量." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getMaxCharacters ()
+    }
+
+    方法 最小字符数 <公开 属性写 注释 = "设置编辑框所支持输入的最小字符数量.">
+    参数 最小数量 <类型 = 整数 注释 = "设置为0表示不限制." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setMinCharacters (@<最小数量>) )
+    }
+
+    方法 最小字符数 <公开 属性读 类型 = 整数 注释 = "获取编辑框所支持输入的最小字符数量." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getMinCharacters ()
+    }
+
+    方法 最小底部文本行 <公开 属性写 注释 = "设置编辑框底部文本内容的最小文本行.">
+    参数 最小行数 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setMinBottomTextLines (@<最小行数>) )
+    }
+
+    方法 最小底部文本行 <公开 属性读 类型 = 整数 注释 = "获取编辑框底部文本内容的最小文本行." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getMinBottomTextLines ()
+    }
+
+    方法 启用实时验证 <公开 属性写 注释 = "设置编辑框是否启用实时验证内容输入规则(如果有)是否合法.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setAutoValidate (@<启用>) )
+    }
+
+    方法 启用实时验证 <公开 属性读 类型 = 逻辑型 注释 = "获取编辑框是否启用实时验证内容输入规则(如果有)是否合法." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().isAutoValidate ()
+    }
+
+    方法 错误颜色 <公开 属性写 注释 = "设置编辑框验证到输入内容不合法时所欲显示的颜色." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setErrorColor (@<颜色>) )
+    }
+
+    方法 错误颜色 <公开 属性读 类型 = 整数 注释 = "获取编辑框验证到输入内容不合法时所显示的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getErrorColor ()
+    }
+
+    方法 辅助文本内容 <公开 属性写 注释 = "设置编辑框底部所欲显示的辅助提示文本内容.">
+    参数 内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setHelperText (@<内容>) )
+    }
+
+    方法 辅助文本内容 <公开 属性读 类型 = 文本型 注释 = "获取编辑框底部所欲显示的辅助提示文本内容." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getHelperText ()
+    }
+
+    方法 辅助文本颜色 <公开 属性写 注释 = "设置编辑框底部所欲显示的辅助提示文本颜色." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetMaterialEditText ().setHelperTextColor (@<颜色>) )
+    }
+
+    方法 辅助文本颜色 <公开 属性读 类型 = 整数 注释 = "获取编辑框底部所欲显示的辅助提示文本颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().getHelperTextColor ()
+    }
+
+    # 方法 ---
+
+    方法 验证内容 <公开 类型 = 逻辑型 注释 = "在编辑框未启动实时验证内容的情况下,可调用本方法主动进行验证." 返回值注释 = "返回内容是否验证合法." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().validate ()
+    }
+
+    方法 添加验证规则 <公开 注释 = "为此编辑框添加一个内容验证器,如果内容验证不通过编辑框将会显示对应的错误内容." @嵌入式方法 = "">
+    参数 验证器 <类型 = 高级编辑框验证基础类>
+    {
+        @ @sn<this>.GetMaterialEditText ().addValidator (@<验证器>)
+    }
+
+    方法 清除验证规则 <公开 注释 = "清除所有已添加的验证规则." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetMaterialEditText ().clearValidators ()
+    }
+}
+
+类 高级编辑框浮动标签类型 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @常量类 = 整数>
+{
+    常量 无浮动标签 <公开 值 = 0>
+    常量 高亮类型 <公开 值 = 1>
+    常量 正常类型 <公开 值 = 2>
+}
+
+类 高级编辑框验证基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "继承本类以自定义高级编辑框组件的内容验证器." 编辑时信息 = "77FF8, 0, 0, 0"
+        @外部基础类 = "com.rengwuxian.materialedittext.validation.METValidator" @禁止创建对象 = 真>
+{
+
+    #
+    # @ @Override
+    # @ public boolean isValid(CharSequence text, boolean isEmpty) {
+    # @     return @<验证是否合法>(text != null ? text.toString() : null, isEmpty);
+    # @ }
+    #
+
+    方法 置错误提示内容 <公开 注释 = "设置在验证输入的内容不符合规则时,编辑框所欲显示的错误提示内容." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ @sn<this>.setErrorMessage(@<内容>)
+    }
+
+    方法 验证是否合法 <公开 类型 = 逻辑型 注释 = "在高级编辑框开始验证时本方法被调用,在本方法下编写验证逻辑并返回内容是否合法." 编辑时信息 = "6D54E, 0, 0, 0" @虚拟方法 = 可覆盖>
+    参数 内容 <类型 = 文本型 注释 = "编辑框中当前的文本内容.">
+    参数 是否为空 <类型 = 逻辑型 注释 = "编辑框中当前内容是否为空.">
+    {
+        返回 (真)
+    }
+}

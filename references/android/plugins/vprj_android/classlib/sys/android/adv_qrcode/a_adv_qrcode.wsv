@@ -1,0 +1,172 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓
+
+类 二维及条形码类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类封装于Zxing 3.4.1版本,提供条形码/二维码的生成与扫描方法."
+        注释 = "开源地址：https://github.com/yuzhiqiang1993/zxing" 注释 = "注意:本库经过修改,禁止直接升级." 编辑时信息 = "153FEA, 0, 0, 0"
+        @java.导入 = "android.content.Context\nandroid.graphics.Bitmap\nandroid.graphics.Bitmap.Config\nandroid.graphics.Canvas\nandroid.graphics.Matrix\nandroid.graphics.PointF\nandroid.text.TextUtils\nandroid.view.View.MeasureSpec\nandroid.widget.LinearLayout.LayoutParams\nandroid.widget.TextView\ncom.google.zxing.EncodeHintType\ncom.google.zxing.MultiFormatWriter\ncom.google.zxing.WriterException\ncom.google.zxing.common.BitMatrix\ncom.google.zxing.qrcode.decoder.ErrorCorrectionLevel"
+        @安卓.权限需求 = "android.permission.VIBRATE" @安卓.外部库 = "libs\\zxinglibrary-2.2.9.aar" @安卓.外部库 = "libs\\zxing-core-3.4.1.jar"
+        @强制依赖 = "兼容系列基础类" @安卓.系统需求 = 21>
+{
+    常量 扫码结果 <公开 类型 = 文本型 值 = "codedContent">
+
+    方法 启动扫描 <公开 静态 注释 = "启动扫描窗口." 编辑时信息 = "FBFF0, 0, 0, 0"
+            @安卓.权限需求 = "android.permission.CAMERA\nandroid.permission.FLASHLIGHT\nandroid.hardware.camera\nandroid.hardware.camera.autofocus\nandroid.permission.WAKE_LOCK">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "扫描结果将会在此窗口的\"通知_获得返回数据\"中返回." 编辑时信息 = "FBFF0, 0, 0, 0">
+    参数 请求码 <类型 = 整数 注释 = "定义\"通知_获得返回数据\"方法中的请求码." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = 999>
+    参数 扫描完毕声音 <类型 = 逻辑型 注释 = "是否在扫描完毕时播放声音." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = 真>
+    参数 扫描完毕震动 <类型 = 逻辑型 注释 = "是否在扫描完毕时震动设备." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = 真>
+    参数 扫描条形码 <类型 = 逻辑型 注释 = "是否支持扫描条形码,如果为假则仅支持识别二维码." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = 真>
+    参数 边框角颜色 <类型 = 整数 注释 = "设置扫描框四个角的颜色." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = 颜色类.白色>
+    参数 边框颜色 <类型 = 整数 注释 = "设置扫描框边框的颜色." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = 颜色类.透明色>
+    参数 扫描线色 <类型 = 整数 注释 = "设置扫描框中扫描线的颜色." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = 颜色类.白色>
+    参数 标题文本 <类型 = 文本型 注释 = "设置扫描窗口的标题文本." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = "扫一扫">
+    参数 全屏识别 <类型 = 逻辑型 注释 = "是否启用全屏扫描识别,如果为假,则仅在扫描框中识别." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = 假>
+    参数 显示图库按钮 <类型 = 逻辑型 注释 = "是否显示打开系统图库的按钮." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = 真>
+    参数 显示闪光灯按钮 <类型 = 逻辑型 注释 = "是否显示打开闪光灯的按钮." 注释 = "注意:如果所运行设备不支持闪光灯将会自动隐藏." 编辑时信息 = "FBFF0, 0, 0, 0" @默认值 = 真>
+    {
+        @ android.content.Intent intent = new android.content.Intent(@<当前所处窗口>, com.yzq.zxinglibrary.android.CaptureActivity.class);
+        @ com.yzq.zxinglibrary.bean.ZxingConfig config = new com.yzq.zxinglibrary.bean.ZxingConfig();
+        @ config.setPlayBeep(@<扫描完毕声音>);
+        @ config.setShake(@<扫描完毕震动>);
+        @ config.setDecodeBarCode(@<扫描条形码>);
+        @ config.setReactColor(@<边框角颜色>);
+        @ config.setFrameLineColor(@<边框颜色>);
+        @ config.setScanLineColor(@<扫描线色>);
+        @ config.setTitle(@<标题文本>);
+        @ config.setShowAlbum(@<显示图库按钮>);
+        @ config.setShowFlashLight(@<显示闪光灯按钮>);
+        @ config.setFullScreenScan(@<全屏识别>);
+        @ intent.putExtra("zxingConfig", config);
+        @ @<当前所处窗口>.startActivityForResult(intent, @<请求码>);
+    }
+
+    方法 生成二维码 <公开 静态 类型 = 位图类 注释 = "根据指定二维码内容生成二维码图像." 返回值注释 = "返回所生成的二维码图像." 折叠 @嵌入式方法 = "">
+    参数 数据 <类型 = 文本型 注释 = "所欲生成二维码图像中所含的数据.">
+    参数 宽度 <类型 = 整数 注释 = "所欲生成二维码图像的宽度." @默认值 = 400>
+    参数 高度 <类型 = 整数 注释 = "所欲生成二维码图像的高度." @默认值 = 400>
+    参数 Logo图像 <类型 = 位图类 注释 = "提供所欲生成二维码中的Logo图像." @默认值 = 空对象>
+    {
+        @ com.yzq.zxinglibrary.encode.CodeCreator.createQRCode(@<数据>, @<宽度>, @<高度>, @<Logo图像>)
+    }
+
+    方法 生成条形码 <公开 静态 类型 = 位图类 注释 = "根据指定内容生成无透明通道的条码图像." 返回值注释 = "成功返回所生成的位图,失败返回空对象." 折叠 编辑时信息 = "1BEA8E, 0, 0, 0" @禁止流程检查 = 真>
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "当前所处的窗口环境." 编辑时信息 = "1BEA8E, 0, 0, 0">
+    参数 数据 <类型 = 文本型 注释 = "所欲生成条形码图像中所含的数据." 注释 = "注意:条码不支持中文数据,最大支持128数据." 编辑时信息 = "1BEA8E, 0, 0, 0">
+    参数 宽度 <类型 = 整数 注释 = "所欲生成条形码图像的宽度." 编辑时信息 = "1BEA8E, 0, 0, 0" @默认值 = 600>
+    参数 高度 <类型 = 整数 注释 = "所欲生成条形码图像的高度." 编辑时信息 = "1BEA8E, 0, 0, 0" @默认值 = 400>
+    参数 显示数据 <类型 = 逻辑型 注释 = "是否在所生成的图像下方显示条形码的内容." 编辑时信息 = "1BEA8E, 0, 0, 0" @默认值 = 真>
+    参数 数据文本颜色 <类型 = 整数 注释 = "在图像下方所显示的条形码内容文本颜色,仅在启用\"显示数据\"时有效." 编辑时信息 = "1BEA8E, 0, 0, 0" @默认值 = 颜色类.白色>
+    参数 数据文本大小 <类型 = 整数 注释 = "在图像下方所显示的条形码内容文本大小,仅在启用\"显示数据\"时有效,提供-1则使用默认值.单位为SP." 编辑时信息 = "1BEA8E, 0, 0, 0" @默认值 = 14>
+    {
+        开始俘获异常 ()
+        {
+            @ com.google.zxing.BarcodeFormat barcodeFormat = com.google.zxing.BarcodeFormat.CODE_128; // 代码参考自 "生成条形码"java实现部分.
+            @ if (!@<显示数据>)
+            @     return encodeAsBitmap (@<数据>, barcodeFormat, @<宽度>, @<高度>);
+            变量 画笔 <类型 = 画笔类>
+            变量 矩形 <类型 = 矩形类>
+            变量 临时位图 <参考 类型 = 位图类>
+            画笔.字体像素尺寸 = 数据文本大小
+            画笔.取文本边界矩形 (数据, 矩形)
+            临时位图 = 私_创建数据位图 (数据, 宽度, 矩形.高度, 数据文本颜色, 数据文本大小)
+            @ return mixtureBitmap (encodeAsBitmap (@<数据>, barcodeFormat, @<宽度>, @<高度>), @<临时位图>, new PointF(0.0f, (float) @<高度>));
+        }
+        俘获所有异常 ()
+        {
+            返回 (空对象)
+        }
+    }
+
+    方法 私_创建数据位图 <静态 类型 = 位图类 注释 = "将条码图像与说明文本进行合并." 折叠>
+    参数 数据文本 <类型 = 文本型>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    参数 文本颜色 <类型 = 整数>
+    参数 文本尺寸 <类型 = 整数>
+    {
+        变量 画笔 <类型 = 画笔类 笔划类型 = 填充 笔划宽度 = 1 "">
+        变量 临时画布 <参考 类型 = 画板类>
+        变量 临时位图 <参考 类型 = 位图类>
+        画笔.字体像素尺寸 = 文本尺寸
+        画笔.颜色 = 文本颜色
+        画笔.反锯齿 = 真
+        画笔.文本对齐方式 = 文本绘制水平对齐方式.居中
+        临时位图 = 位图类.从尺寸创建 (宽度, 高度 + 20, 位图配置格式.ARGB8888)  // 透明通道
+        临时画布 = 画板类.从位图创建 (临时位图)
+        @ android.graphics.Paint.FontMetricsInt fontMetrics = @<画笔>.getFontMetricsInt();
+        @ @dt<矩形类> targetRect = new @dt<矩形类> (0, 0, @<宽度>, @<高度> + 20);
+        @ int baseline = (targetRect.bottom + targetRect.top - fontMetrics.bottom - fontMetrics.top) / 2;
+        临时画布.填充颜色 (0xFFFFFFFF)
+        @ @<临时画布>.drawText (@<数据文本>, targetRect.centerX (), baseline, @<画笔>);
+        返回 (临时位图)
+    }
+
+    # @begin // 使用ZXING库,重新生成条形码
+    #     private static Bitmap encodeAsBitmap(String contents, com.google.zxing.BarcodeFormat format, int desiredWidth, int desiredHeight) {
+    #         BitMatrix result = null;
+    #         try {
+    #             result = new MultiFormatWriter().encode(contents, format, desiredWidth, desiredHeight, null);
+    #         } catch (WriterException e) {
+    #             e.printStackTrace();
+    #         }
+    #         int width = result.getWidth();
+    #         int height = result.getHeight();
+    #         int[] pixels = new int[(width * height)];
+    #         for (int y = 0; y < height; y++) {
+    #             int offset = y * width;
+    #             for (int x = 0; x < width; x++)
+    #                 pixels[offset + x] = result.get(x, y) ? -16777216 : -1;
+    #         }
+    #         Bitmap bitmap = Bitmap.createBitmap(width, height, Config.ARGB_8888);
+    #         bitmap.setPixels(pixels, 0, width, 0, 0, width, height);
+    #         return bitmap;        
+    #     }
+    #
+    #     private static Bitmap mixtureBitmap(Bitmap first, Bitmap second, PointF fromPoint) {
+    #         if (first == null || second == null || fromPoint == null)
+    #             return null;
+    #         Bitmap newBitmap = Bitmap.createBitmap(first.getWidth(), first.getHeight() + second.getHeight(), Config.ARGB_4444);
+    #         Canvas cv = new Canvas(newBitmap);
+    #         cv.drawBitmap(first, (float) 0.0F, 0.0f, null);
+    #         cv.drawBitmap(second, fromPoint.x, fromPoint.y, null);
+    #         cv.save();
+    #         cv.restore();
+    #         return newBitmap;
+    #     }
+    # @end
+
+    方法 扫描指定位图 <公开 注释 = "开始扫描指定二维码位图对象,扫描结果将会在\"扫描图像完毕\"事件中返回.">
+    参数 图像 <类型 = 位图类 注释 = "提供所欲扫描的二维码图像.">
+    {
+        @ new com.yzq.zxinglibrary.decode.DecodeImgThread(@<图像>, new com.yzq.zxinglibrary.decode.DecodeImgCallback() {
+        @     @Override
+        @     public void onImageDecodeSuccess(final com.google.zxing.Result result) {
+        @         @m<RUN_UI_ACTION> ( @<扫描图像完毕>(true, result.getText()) )
+        @     }
+        @     @Override
+        @     public void onImageDecodeFailed() {
+        @         @m<RUN_UI_ACTION> ( @<扫描图像完毕>(false, null) )
+        @     }
+        @ }).run();
+    }
+
+    方法 扫描指定图像 <公开 注释 = "开始扫描指定二维码位图对象,扫描结果将会在\"扫描位图完毕\"事件中返回.">
+    参数 图片路径 <类型 = 文本型 注释 = "提供所欲扫描的二维码图像路径,例如:\"sdcard/qrcode.jpg\".">
+    {
+        @ new com.yzq.zxinglibrary.decode.DecodeImgThread(@<图片路径>, new com.yzq.zxinglibrary.decode.DecodeImgCallback() {
+        @     @Override
+        @     public void onImageDecodeSuccess(final com.google.zxing.Result result) {
+        @         @m<RUN_UI_ACTION> ( @<扫描图像完毕>(true, result.getText()) )
+        @     }
+        @     @Override
+        @     public void onImageDecodeFailed() {
+        @         @m<RUN_UI_ACTION> ( @<扫描图像完毕>(false, null) )
+        @     }
+        @ }).run();
+    }
+
+    方法 扫描图像完毕 <公开 定义事件 类型 = 整数 注释 = "扫描二维码图像完毕后将响应本事件.">
+    参数 是否扫描成功 <类型 = 逻辑型 注释 = "返回扫描是否成功.">
+    参数 扫描结果 <类型 = 文本型 注释 = "返回扫描二维码的内容,仅在扫描成功时返回,如扫描失败将返回空对象.">
+}

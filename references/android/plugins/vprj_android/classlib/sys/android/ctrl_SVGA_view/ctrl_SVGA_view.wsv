@@ -1,0 +1,392 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件 <注释 = "SVGA 是一种同时兼容 iOS / Android / Flutter / Web 多个平台的动画格式."
+        注释 = "你可以使用 After Effects 或是 Animate(Flash) 进行动画设计，SVGA 可以支持其中的大部分效果，设计师使用导出工具即可生成动画文件."
+        注释 = " 设计师工具地址：https://svga.io/designer.html" 注释 = " 官网地址：https://svga.io/" 注释 = " 开源地址：https://github.com/svga"
+        编辑时信息 = "159FEA, 0, 0, 0">
+
+类 SVGA动画框 <公开 基础类 = 图片框 注释 = "在使用之前务必调用\"SVGA动画框.初始化_全局()\"方法进行初始化操作." 注释 = "设置\"支持动画监听=真\"才可以触发动画播放状态相关事件." 折叠
+        编辑时信息 = "F0CBD, 0, 0, 0" @安卓.外部库 = "libs\\SVGA-release.aar\nlibs\\wire-runtime-jvm-4.4.1.jar" @强制依赖 = "Kotlin基础类"
+        "//@安卓.外部库" = "..\\..\\..\\shared\\extern_lib\\common\\kotlin\\kotlin-stdlib-1.6.20.jar\n..\\..\\..\\shared\\extern_lib\\common\\kotlin\\kotlin-stdlib-common-1.6.20.jar"
+        @安卓.外部库 = "..\\okgo\\libs\\okhttp-3.11.0.jar\n..\\okgo\\libs\\okio-1.17.6.jar" @文档 = "category = \"窗口组件\""
+        @java.导入 = "com.opensource.svgaplayer.SVGAParser" @java.导入 = "com.opensource.svgaplayer.SVGAImageView" @安卓.使用D8生成DEX = 真
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n-keep class com.squareup.wire.** { *; }\n-keep class com.opensource.svgaplayer.proto.** { *; }"
+        @安卓.窗口组件.布局配置 = "native_class = com.opensource.svgaplayer.SVGAImageView\ndefault_event = \"解析完毕\"\n\nself\n{\n    attr\n    {\n        name = app.source\n        shown_name = \"文件路径\"\n        desc = \"可以提供svga资产文件路径或url地址.\\r\\n\"\n        data_type = string\n    }\n\n    attr\n    {\n        name = app.autoPlay\n        shown_name = \"自动播放\"\n        desc = \"设置加载完毕后是否自动播放动画\\r\\n\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.loopCount\n        shown_name = \"动画循环次数\"\n        desc = \"设置循环次数,0表示无限循环\\r\\n\"\n        data_type = int\n    }\n\n\n\n}">
+{
+
+    # @begin
+    #  @m<DEFINE_CONTROL2> (SVGA动画框, SVGAImageView, com.opensource.svgaplayer.SVGAImageView)
+    # public SVGAParser svgaParser;
+    # SVGAParser.ParseCompletion mParseCompletion = new SVGAParser.ParseCompletion(){
+    #       @Override public void onComplete(final com.opensource.svgaplayer.SVGAVideoEntity videoItem) {
+    #           @m<RUN_UI_ACTION> (@<解析完毕>(videoItem)) }
+    #        @Override public void onError() {
+    #            @m<RUN_UI_ACTION> (@<解析失败>())
+    #        } };
+    # SVGAParser.PlayCallback mPlaycallback = new SVGAParser.PlayCallback(){
+    #       @Override public void onPlay(final java.util.List<? extends java.io.File> list) {
+    #           @m<RUN_UI_ACTION> (@<得到音频路径>((java.util.List<java.io.File>)list)) 
+    # } };
+    # @end
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ svgaParser = SVGAParser.Companion.shareParser();
+    }
+
+    方法 初始化_全局 <公开 静态 注释 = "调用一次即可" @嵌入式方法 = "">
+    {
+        @ com.opensource.svgaplayer.SVGAParser.Companion.shareParser().init(@dt<应用程序>.sGetApp())
+    }
+
+    方法 播放 <公开 注释 = "播放指定svga视频">
+    参数 准备播放的内容 <类型 = SVGA视频内容 @常量参数 = 真>
+    参数 视频元素 <类型 = SVGA视频元素 注释 = "可用于控制视频帧内容,可空." @常量参数 = 真 @默认值 = 空对象>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @ GetSVGAImageView ().setVideoItem(@<准备播放的内容>,@<视频元素> == null ? new @dt<SVGA视频元素>() : @<视频元素>);
+        @ GetSVGAImageView ().stepToFrame(0,true) )
+    }
+
+    方法 置播放帧 <公开 注释 = "用于调整播放帧位置." 注释 = "注:如果所播放的动画带有声音,将不能播放声音.">
+    参数 帧位置 <类型 = 整数 @默认值 = 0>
+    参数 是否播放 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSVGAImageView ().stepToFrame(@<帧位置>,@<是否播放>))
+    }
+
+    方法 置播放进度 <公开 注释 = "用于调整播放帧位置." 注释 = "注:如果所播放的动画带有声音,将不能播放声音.">
+    参数 进度位置 <类型 = 小数 注释 = "0.0 - 1.0" @默认值 = 0>
+    参数 是否播放 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSVGAImageView ().stepToPercentage(@<进度位置>,@<是否播放>))
+    }
+
+    方法 从资产文件解析 <公开 注释 = "加载成功触发\"解析完毕\"事件">
+    参数 资产文件名 <类型 = 文本型>
+    参数 是否播放声音 <类型 = 逻辑型 注释 = "如果参数提供假,则会触发\"得到音频路径\"事件,(如果有声音)可用于自行控制音频播放." @默认值 = 真>
+    {
+        @ svgaParser.decodeFromAssets(@<资产文件名>,mParseCompletion,@<是否播放声音>==true ? null : mPlaycallback);
+    }
+
+    方法 从输入流解析 <公开 注释 = "加载成功触发\"解析完毕\"事件">
+    参数 动画流对象 <类型 = 输入流>
+    参数 缓存键 <类型 = 文本型 注释 = "缓存到本地的名字" @默认值 = "voldp">
+    参数 完毕后关闭流 <类型 = 逻辑型 注释 = "默认直接关闭流对象" @默认值 = 真>
+    参数 是否播放声音 <类型 = 逻辑型 注释 = "如果参数提供假,则会触发\"得到音频路径\"事件,(如果有声音)可用于自行控制音频播放." @默认值 = 真>
+    {
+        @ svgaParser.decodeFromInputStream(@<动画流对象>,@<缓存键>,mParseCompletion,@<完毕后关闭流>,@<是否播放声音>==true ? null : mPlaycallback,null);
+    }
+
+    方法 从本地缓存解析 <公开 注释 = "加载成功触发\"解析完毕\"事件">
+    参数 缓存键 <类型 = 文本型 注释 = "提供缓存到本地的名字">
+    参数 是否播放声音 <类型 = 逻辑型 注释 = "如果参数提供假,则会触发\"得到音频路径\"事件,(如果有声音)可用于自行控制音频播放." @默认值 = 真>
+    {
+        @ svgaParser.decodeFromSVGAFileCacheKey(@<缓存键>,mParseCompletion,@<是否播放声音>==true ? null : mPlaycallback,null);
+    }
+
+    方法 从URL解析 <公开 类型 = 逻辑型 注释 = "加载成功触发\"解析完毕\"事件" @禁止流程检查 = 真>
+    参数 URL地址 <类型 = 文本型 注释 = "提供缓存到本地的名字">
+    参数 是否播放声音 <类型 = 逻辑型 注释 = "如果参数提供假,则会触发\"得到音频路径\"事件,(如果有声音)可用于自行控制音频播放." @默认值 = 真>
+    {
+        @ @m<BOOL_RUN_E>(svgaParser.decodeFromURL(new java.net.URL(@<URL地址>),mParseCompletion,@<是否播放声音>==true ? null : mPlaycallback))
+    }
+
+    方法 是否正在播放 <公开 类型 = 逻辑型 注释 = "返回当前动画播放状态" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSVGAImageView ().isAnimating()
+    }
+
+    方法 支持动画监听 <公开 属性写 注释 = "设置当前动画框中动画的执行状态事件监听.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ com.opensource.svgaplayer.SVGACallback callback = new com.opensource.svgaplayer.SVGACallback(){
+        @     @Override public void onFinished() { 
+        @         @m<RUN_UI_ACTION> (@<动画已完成>())
+        @     }
+        @     @Override  public void onPause() {  }
+        @     @Override  public void onRepeat() { 
+        @         @m<RUN_UI_ACTION> (@<动画开始重复>())
+        @     }
+        @     @Override  public void onStep(final int i, final double d) { 
+        @         @m<RUN_UI_ACTION> (@<动画已开始>(i,d))
+        @     }
+        @ };
+        @  GetSVGAImageView ().setCallback (@<启用> == true ? callback : null);
+    }
+
+    方法 支持动画帧单击监听 <公开 属性写 注释 = "设置当前动画框中动画帧单击监听,可以触发\"动画帧被单击\"事件.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ com.opensource.svgaplayer.SVGAClickAreaListener listener = new com.opensource.svgaplayer.SVGAClickAreaListener(){
+        @     @Override public void onClick(final String clickKey) { 
+        @         @m<RUN_UI_ACTION> (@<动画帧被单击>(clickKey))
+        @     } };
+        @  GetSVGAImageView ().setOnAnimKeyClickListener (@<启用> == true ? listener : null);
+    }
+
+    方法 循环次数 <公开 属性写 注释 = "设置动画播放次数,默认循环播放.">
+    参数 次数 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetSVGAImageView ().setLoops (@<次数>))
+    }
+
+    方法 循环次数 <公开 属性读 类型 = 整数 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSVGAImageView ().getLoops()
+    }
+
+    方法 清空 <公开>
+    {
+        @ @m<RUN_UI_ACTION> (GetSVGAImageView ().clear ())
+    }
+
+    方法 停止动画 <公开 注释 = "停止当前正在播放的动画">
+    {
+        @ @m<RUN_UI_ACTION> (GetSVGAImageView ().stopAnimation ())
+    }
+
+    方法 动画结束清理画布 <公开 属性写 注释 = "设置动画结束后是否清理画布">
+    参数 是否清理画布 <类型 = 逻辑型>
+    {
+        @ @m<RUN_UI_ACTION> (GetSVGAImageView ().setClearsAfterStop (@<是否清理画布>))
+    }
+
+    方法 开始动画 <公开 注释 = "开始动画">
+    {
+        @ @m<RUN_UI_ACTION> (GetSVGAImageView ().startAnimation ())
+    }
+
+    方法 得到音频路径 <公开 定义事件 类型 = 整数 注释 = "可用于自行控制音频的播放与停止">
+    参数 音频路径 <类型 = 文件名列表类>
+
+    方法 动画帧被单击 <公开 定义事件 类型 = 整数 注释 = "必须设置\"支持动画帧单击监听=真\"后,本事件才会被触发." 注释 = "具体使用方式看自带例程.">
+    参数 图层名称 <类型 = 文本型 注释 = "返回被单击的图层名称">
+
+    方法 动画已完成 <公开 定义事件 类型 = 整数 注释 = "需要设置\"支持动画监听=真\"本事件才有效.">
+
+    方法 动画已开始 <公开 定义事件 类型 = 整数 注释 = "需要设置\"支持动画监听=真\"本事件才有效.">
+    参数 当前帧 <类型 = 整数>
+    参数 播放进度 <类型 = 小数 注释 = "进度0-1">
+
+    方法 动画开始重复 <公开 定义事件 类型 = 整数 注释 = "需要设置\"支持动画监听=真\"本事件才有效.">
+
+    方法 解析完毕 <公开 定义事件 类型 = 整数 注释 = "解析成功触发本事件,调用\"播放()\"方法播放参数内容即可显示动画.">
+    参数 视频内容 <类型 = SVGA视频内容>
+
+    方法 解析失败 <公开 定义事件 类型 = 整数 注释 = "解析失败后触发本事件">
+}
+
+类 SVGA视频内容 <公开 折叠 @别名 = "com.opensource.svgaplayer.SVGAVideoEntity" @强制依赖 = "SVGA动画框" @文档 = "category = \"辅助类\""
+        @禁止创建对象 = 真>
+{
+    方法 取FPS <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频内容>
+    {
+        @ @<当前对象>.getFPS()
+    }
+
+    方法 取总帧数 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频内容>
+    {
+        @ @<当前对象>.getFrames()
+    }
+
+    方法 取视频尺寸 <公开 静态 类型 = SVGA尺寸类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频内容>
+    {
+        @ @<当前对象>.getVideoSize()
+    }
+
+    方法 取视频图层 <公开 静态 类型 = SVGA视频图层列表类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频内容>
+    {
+        @ @<当前对象>.getSpriteList$com_opensource_svgaplayer()
+    }
+}
+
+类 SVGA尺寸类 <公开 折叠 @强制依赖 = "SVGA动画框" @别名 = "com.opensource.svgaplayer.utils.SVGARect" @禁止创建对象 = 真 @文档 = "category = \"辅助类\"">
+{
+    方法 创建 <公开 静态 类型 = SVGA尺寸类 @嵌入式方法 = "">
+    参数 x <类型 = 小数>
+    参数 y <类型 = 小数>
+    参数 宽度 <类型 = 小数>
+    参数 高度 <类型 = 小数>
+    {
+        @ new com.opensource.svgaplayer.utils.SVGARect(@<x>,@<y>,@<宽度>,@<高度>)
+    }
+
+    方法 宽度 <公开 静态 属性读 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA尺寸类>
+    {
+        @ @<当前对象>.getWidth()
+    }
+
+    方法 高度 <公开 静态 属性读 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA尺寸类>
+    {
+        @ @<当前对象>.getHeight()
+    }
+
+    方法 横向位置 <公开 静态 属性读 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA尺寸类>
+    {
+        @ @<当前对象>.getX()
+    }
+
+    方法 纵向位置 <公开 静态 属性读 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA尺寸类>
+    {
+        @ @<当前对象>.getY()
+    }
+}
+
+类 SVGA视频元素 <公开 注释 = "可以对svga视频元素内容进行控制,例如替换帧内容等." 折叠 编辑时信息 = "178CB5, 0, 0, 0" @强制依赖 = "SVGA动画框" @文档 = "category = \"辅助类\""
+        @别名 = "com.opensource.svgaplayer.SVGADynamicEntity">
+{
+    方法 清空 <公开 静态 注释 = "清空所有设置的效果" @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频元素>
+    {
+        @ @<当前对象>.clearDynamicObjects()
+    }
+
+    方法 图层可单击 <公开 静态 注释 = "设置后的图层可执行单击操作" @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频元素>
+    参数 图层名称 <类型 = 文本型 注释 = "指png文件的名称." 注释 = "例如:图层 png 图片文件名是xxx.png,本参数提供xxx即可." 注释 = "注:文件名应始终使用英文名或数字,不要使用中文.">
+    {
+        @ @<当前对象>.setClickArea(@<图层名称>)
+    }
+
+    方法 隐藏图层 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频元素>
+    参数 图层名称 <类型 = 文本型 注释 = "指png文件的名称." 注释 = "例如:图层 png 图片文件名是xxx.png,本参数提供xxx即可." 注释 = "注:文件名应始终使用英文名或数字,不要使用中文.">
+    参数 是否隐藏 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @<当前对象>.setHidden(@<是否隐藏>,@<图层名称>)
+    }
+
+    方法 替换图层 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频元素>
+    参数 被替换的位图 <类型 = 位图类>
+    参数 图层名称 <类型 = 文本型 注释 = "指png文件的名称." 注释 = "例如:图层 png 图片文件名是xxx.png,本参数提供xxx即可." 注释 = "注:文件名应始终使用英文名或数字,不要使用中文.">
+    {
+        @ @<当前对象>.setDynamicImage(@<被替换的位图>,@<图层名称>)
+    }
+
+    方法 从URL替换图层 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频元素>
+    参数 被替换位图URL地址 <类型 = 文本型 注释 = "必须保证url地址指向的数据为位图,将自动下载并替换.">
+    参数 图层名称 <类型 = 文本型 注释 = "指png文件的名称." 注释 = "例如:图层 png 图片文件名是xxx.png,本参数提供xxx即可." 注释 = "注:文件名应始终使用英文名或数字,不要使用中文.">
+    {
+        @ @<当前对象>.setDynamicImage(@<被替换位图URL地址>,@<图层名称>)
+    }
+
+    方法 绘制文本 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频元素>
+    参数 绘制内容 <类型 = 文本型>
+    参数 绘制画笔 <类型 = 文本画笔类>
+    参数 图层名称 <类型 = 文本型 注释 = "指png文件的名称." 注释 = "例如:图层 png 图片文件名是xxx.png,本参数提供xxx即可." 注释 = "注:文件名应始终使用英文名或数字,不要使用中文.">
+    {
+        @ @<当前对象>.setDynamicText(@<绘制内容>,@<绘制画笔>,@<图层名称>)
+    }
+
+    方法 从静态布局绘制文本 <公开 静态 注释 = "通过图层上方的静态布局添加文本" @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频元素>
+    参数 文本布局 <类型 = 文本静态布局类>
+    参数 图层名称 <类型 = 文本型 注释 = "指png文件的名称." 注释 = "例如:图层 png 图片文件名是xxx.png,本参数提供xxx即可." 注释 = "注:文件名应始终使用英文名或数字,不要使用中文.">
+    {
+        @ @<当前对象>.setDynamicText(@<文本布局>,@<图层名称>)
+    }
+}
+
+类 SVGA可绘制对象类 <公开 基础类 = 可绘制对象类 折叠 @强制依赖 = "SVGA动画框" @文档 = "category = \"辅助类\""
+        @别名 = "com.opensource.svgaplayer.SVGADrawable">
+{
+    方法 创建 <公开 静态 类型 = SVGA可绘制对象类 折叠 @禁止流程检查 = 真>
+    参数 视频内容 <类型 = SVGA视频内容>
+    参数 视频元素 <类型 = SVGA视频元素 注释 = "可空" @默认值 = 空对象>
+    {
+        如果 (视频元素 == 空对象)
+        {
+            @ return new com.opensource.svgaplayer.SVGADrawable(@<视频内容>);
+        }
+        否则
+        {
+            @ return new com.opensource.svgaplayer.SVGADrawable(@<视频内容>,@<视频元素>);
+        }
+    }
+
+    方法 取视频元素 <公开 静态 类型 = SVGA视频元素 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA可绘制对象类>
+    {
+        @ @<当前对象>.getDynamicItem()
+    }
+
+    方法 取视频内容 <公开 静态 类型 = SVGA视频内容 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA可绘制对象类>
+    {
+        @ @<当前对象>.getVideoItem()
+    }
+
+    方法 缩放方式 <公开 静态 属性读 类型 = 图片缩放方式 注释 = "返回显示时的缩放方式" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = SVGA可绘制对象类>
+    {
+        @ final android.widget.ImageView.ScaleType s = @<当前对象>.getScaleType ();
+        @ if (s != null) {
+        @     switch (s) {
+        @         case FIT_XY:  return @<图片缩放方式.缩放>;
+        @         case FIT_START:  return @<图片缩放方式.缩放居左上>;
+        @         case FIT_CENTER:  return @<图片缩放方式.缩放居中>;
+        @         case FIT_END:  return @<图片缩放方式.缩放居右下>;
+        @         case CENTER_CROP:  return @<图片缩放方式.缩放剪切居中>;
+        @         case CENTER:  return @<图片缩放方式.不缩放居中>;
+        @         case CENTER_INSIDE:  return @<图片缩放方式.内置居中>;
+        @     } }
+        @ return @<图片缩放方式.缩放居中>;
+    }
+
+    方法 缩放方式 <公开 静态 属性写 注释 = "设置显示时的缩放方式" 折叠>
+    参数 当前对象 <类型 = SVGA可绘制对象类>
+    参数 所欲设置缩放方式 <类型 = 图片缩放方式 "">
+    {
+        @ final android.widget.ImageView.ScaleType s =
+        @     (@<所欲设置缩放方式> == @<图片缩放方式.缩放> ? android.widget.ImageView.ScaleType.FIT_XY :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居左上> ? android.widget.ImageView.ScaleType.FIT_START :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居中> ? android.widget.ImageView.ScaleType.FIT_CENTER :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居右下> ? android.widget.ImageView.ScaleType.FIT_END :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放剪切居中> ? android.widget.ImageView.ScaleType.CENTER_CROP :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.不缩放居中> ? android.widget.ImageView.ScaleType.CENTER :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.内置居中> ? android.widget.ImageView.ScaleType.CENTER_INSIDE :
+        @     android.widget.ImageView.ScaleType.FIT_CENTER);
+        @ @<当前对象>.setScaleType (s);
+    }
+
+    方法 清空 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA可绘制对象类>
+    {
+        @ @<当前对象>.clear()
+    }
+}
+
+类 SVGA视频图层类 <公开 折叠 @强制依赖 = "SVGA动画框" @别名 = "com.opensource.svgaplayer.entities.SVGAVideoSpriteEntity"
+        @文档 = "category = \"辅助类\"" @禁止创建对象 = 真>
+{
+    方法 取图层名称 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = SVGA视频图层类>
+    {
+        @ @<当前对象>.getImageKey() 
+    }
+}
+
+类 SVGA视频图层列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "SVGA视频图层类,SVGA视频图层集合类,SVGA视频图层列表枚举器类">
+
+类 SVGA视频图层数组列表类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "SVGA视频图层类,SVGA视频图层列表类">
+
+类 SVGA视频图层集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "SVGA视频图层类, SVGA视频图层枚举器类">
+
+类 SVGA视频图层枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "SVGA视频图层类">
+
+类 SVGA视频图层列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "SVGA视频图层类, SVGA视频图层枚举器类">

@@ -1,0 +1,271 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "提供图片框及其所有继承类窗口组件">
+
+类 图片缩放方式 <公开 注释 = "提供图片框中图片的各种缩放方式" @文档 = "category = \"窗口组件.辅助类.图片框类组件\"" @常量类 = 整数>
+{
+    常量 缩放 <公开 值 = 0 注释 = "对图片横纵向均进行缩放,使其横纵尺寸均等于图片框的对应边尺寸,图片的原有纵横比可能会被改变.">
+    常量 缩放居左上 <公开 值 = 1 注释 = "保持纵横比缩放图片,直到图片中较长的边与图片框的对应边尺寸相等,然后将其放在图片框左上角显示.">
+    常量 缩放居中 <公开 值 = 2 注释 = "保持纵横比缩放图片,直到图片中较长的边与图片框的对应边尺寸相等,然后将其放在图片框中间显示." 注释 = "此方式为图片框的默认图片缩放方式.">
+    常量 缩放居右下 <公开 值 = 3 注释 = "保持纵横比缩放图片,直到图片中较长的边与图片框的对应边尺寸相等,然后将其放在图片框右下角显示.">
+    常量 缩放剪切居中 <公开 值 = 4 注释 = "保持纵横比缩放图片,直到图片中较短的边与图片框的对应边尺寸相等,然后将其放在图片框中间显示.">
+    常量 不缩放居中 <公开 值 = 5 注释 = "把图片放在图片框的中间,不进行任何缩放.如果图片尺寸超过图片框尺寸,则截取其中间部分显示.">
+    常量 内置居中 <公开 值 = 6 注释 = "将图片的内容完整居中显示,如果图片宽度/高度大于图片框的宽度/高度,则保持纵横比缩放图片,否则不缩放.">
+}
+
+# ---
+
+类 图片框 <公开 基础类 = 窗口组件 编辑时信息 = "2389B5, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = ImageView\n\nself\n{  \n    attr\n    {\n        name = src\n        shown_name = \"图片\"\n        desc = \"设置图片框所显示图片资源\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n    attr\n    {\n        name = maxWidth\n        shown_name = \"最大扩展宽度\"\n        desc = \"指定组件最大宽度,单位DP.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = maxHeight\n        shown_name = \"最大扩展高度\"\n        desc = \"指定组件最大高度单位DP.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = adjustViewBounds\n        shown_name = \"边界自适应\"\n        desc = \"设置图片框是否自动调整边界来确保所显示图片的纵横比不变\\r\\n\"\n        data_type = boolean\n    }\n    attr\n    {\n        name = baseline\n        shown_name = \"文本基线偏移\"\n        desc = \"设置本组件的基线相对组件顶部的纵向偏移量,单位SP\\r\\n\"\n        data_type = double\n        detail_type = font_size\n    }\n  attr\n    {\n        name = cropToPadding\n        shown_name = \"内边距剪切\"\n        desc = \"设置图片框是否在所设置的内边距处剪切掉所显示的图片,从而避免图片覆盖掉组件内边距所保留的空白空间.\\r\\n\"\n        data_type = boolean\n    }\n  attr\n    {\n        name = scaleType\n        shown_name = \"缩放方式\"\n        desc = \"设置图片显示时的缩放方式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = center\n            shown_name = \"不缩放居中\"\n            desc = \"保持纵横比缩放图片,直到图片中较短的边与图片框的对应边尺寸相等,然后将其放在图片框中间显示.\\r\\n\"\n        }\n        item\n        {\n            name = centerCrop\n            shown_name = \"缩放剪切居中\"\n            desc = \"保持纵横比缩放图片,直到图片中较短的边与图片框的对应边尺寸相等,然后将其放在图片框中间显示.\\r\\n\"\n        }\n        item\n        {\n            name = centerInside\n            shown_name = \"内置居中\"\n            desc = \"将图片的内容完整居中显示,如果图片宽度/高度大于图片框的宽度/高度,则保持纵横比缩放图片,否则不缩放.\\r\\n\"\n        }\n        item\n        {\n            name = fitCenter\n            shown_name = \"缩放居中\"\n            desc = \"保持纵横比缩放图片,直到图片中较长的边与图片框的对应边尺寸相等,然后将其放在图片框中间显示.\\r\\n\"\n        }\n       item\n        {\n            name = fitEnd\n            shown_name = \"缩放居右下\"\n            desc = \"保持纵横比缩放图片,直到图片中较长的边与图片框的对应边尺寸相等,然后将其放在图片框右下角显示.\\r\\n\"\n        }\n       item\n        {\n            name = fitStart\n            shown_name = \"缩放居左上\"\n            desc = \"保持纵横比缩放图片,直到图片中较长的边与图片框的对应边尺寸相等,然后将其放在图片框左上角显示.\\r\\n\"\n        }\n      item\n        {\n            name = fitXY\n            shown_name = \"缩放\"\n            desc = \"对图片横纵向均进行缩放,使其横纵尺寸均等于图片框的对应边尺寸,图片的原有纵横比可能会被改变.\\r\\n\"\n        }\n    }\n}"
+        @java.导入 = "android.graphics.Bitmap\nandroid.graphics.BitmapFactory">
+{
+
+    # @ @m<DEFINE_CONTROL> (图片框, ImageView)
+    # @ public static @dt<图片框> GetToImageView (android.widget.ImageView view) { @m<ToVolview>(view,@dt<图片框>) }
+    #
+    # 属性 ---
+
+    方法 边界自适应 <公开 属性读 类型 = 逻辑型 注释 = "返回图片框是否自动调整边界来确保所显示图片的纵横比不变" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetImageView ().getAdjustViewBounds ()
+    }
+
+    方法 边界自适应 <公开 属性写 注释 = "设置图片框是否自动调整边界来确保所显示图片的纵横比不变">
+    参数 边界是否自适应图片 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setAdjustViewBounds (@<边界是否自适应图片>))
+    }
+
+    方法 文本基线位于底部 <公开 属性读 类型 = 逻辑型 注释 = "返回本组件的文本基线是否位于其底部" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetImageView ().getBaselineAlignBottom ()
+    }
+
+    方法 文本基线位于底部 <公开 属性写 注释 = "设置本组件的文本基线是否位于其底部." 注释 = "设置本属性值将覆盖\"文本基线偏移\"属性值">
+    参数 是否位于底部 <类型 = 逻辑型 注释 = "指定基线是否位于组件底部" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setBaselineAlignBottom (@<是否位于底部>))
+    }
+
+    方法 文本基线偏移 <公开 属性写 注释 = "设置本组件的基线相对组件顶部的纵向偏移量,单位像素.">
+    参数 偏移量 <类型 = 整数 注释 = "指定所欲设置的具体文本基线纵向偏移量,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setBaseline (@<偏移量>))
+    }
+
+    方法 颜色过滤器 <公开 属性读 类型 = 颜色过滤器类 注释 = "返回本组件中当前所设置的颜色过滤器,如无则返回空对象." @禁止流程检查 = 真>
+    {
+        @ return GetImageView ().getColorFilter ();
+    }
+
+    方法 颜色过滤器 <公开 属性写 注释 = "设置本组件中的当前颜色过滤器." 注释 = "注意: 本属性值将被\"置颜色过滤器\"方法调用覆盖">
+    参数 所欲设置的颜色过滤器 <类型 = 颜色过滤器类 注释 = "提供所欲设置的颜色过滤器对象,如果为空对象,则取消当前颜色过滤器." 注释 = "注: 颜色过滤器类对象可以使用\"颜色过滤器类\"中的相关静态方法创建." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setColorFilter (@<所欲设置的颜色过滤器>))
+    }
+
+    方法 最大扩展宽度 <公开 属性读 类型 = 整数 注释 = "返回\"边界自适应\"属性为真时最大允许图片框扩展到的宽度" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetImageView ().getMaxWidth ()
+    }
+
+    方法 最大扩展宽度 <公开 属性写 注释 = "设置\"边界自适应\"属性为真时最大允许图片框扩展到的宽度." 注释 = "注意: 要想本属性起作用,必须满足以下要求:" 注释 = "  1. \"边界自适应\"属性为真;"
+            注释 = "  2. 组件的需求宽度为\"窗口组件.等于内容尺寸\",见\"窗口组件.置需求宽度\"方法.">
+    参数 所欲设置的宽度 <类型 = 整数 注释 = "指定所欲设置的最大允许扩展宽度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setMaxWidth (@<所欲设置的宽度>))
+    }
+
+    方法 最大扩展高度 <公开 属性读 类型 = 整数 注释 = "返回\"边界自适应\"属性为真时最大允许图片框扩展到的高度" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetImageView ().getMaxHeight ()
+    }
+
+    方法 最大扩展高度 <公开 属性写 注释 = "设置\"边界自适应\"属性为真时最大允许图片框扩展到的高度." 注释 = "注意: 要想本属性起作用,必须满足以下要求:" 注释 = "  1. \"边界自适应\"属性为真;"
+            注释 = "  2. 组件的需求高度为\"窗口组件.等于内容尺寸\",见\"窗口组件.置需求高度\"方法.">
+    参数 所欲设置的高度 <类型 = 整数 注释 = "指定所欲设置的最大允许扩展高度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setMaxHeight (@<所欲设置的高度>))
+    }
+
+    方法 内边距剪切 <公开 属性读 类型 = 逻辑型 注释 = "返回图片框是否在所设置的内边距处剪切掉所显示的图片" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetImageView ().getCropToPadding ()
+    }
+
+    方法 内边距剪切 <公开 属性写 注释 = "  设置图片框是否在所设置的内边距处剪切掉所显示的图片," 注释 = "从而避免图片覆盖掉组件内边距所保留的空白空间.">
+    参数 是否保留内边距 <类型 = 逻辑型 注释 = "指定是否保留内边距不受图片显示的影响" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setCropToPadding (@<是否保留内边距>))
+    }
+
+    方法 图片 <公开 属性写 注释 = "设置图片框中所显示的图片">
+    参数 欲设置的图片资源 <类型 = 可绘制资源 注释 = "提供所欲设置的图片资源" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setImageResource (@<欲设置的图片资源>))
+    }
+
+    方法 图片透明度 <公开 属性读 类型 = 整数 注释 = "返回图片显示时所使用的Alpha通道透明度,0表示完全透明,255表示完全不透明." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetImageView ().getImageAlpha ()
+    }
+
+    方法 图片透明度 <公开 属性写 注释 = "设置图片显示时所使用的Alpha通道透明度">
+    参数 所欲设置透明度 <类型 = 整数 注释 = "提供所欲设置的Alpha值,0表示完全透明,255表示完全不透明." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setImageAlpha (@<所欲设置透明度>))
+    }
+
+    方法 缩放方式 <公开 属性读 类型 = 图片缩放方式 注释 = "返回图片显示时的缩放方式" @禁止流程检查 = 真>
+    {
+        @ final ImageView.ScaleType s = GetImageView ().getScaleType ();
+        @ if (s != null) {
+        @     switch (s) {
+        @         case FIT_XY:  return @<图片缩放方式.缩放>;
+        @         case FIT_START:  return @<图片缩放方式.缩放居左上>;
+        @         case FIT_CENTER:  return @<图片缩放方式.缩放居中>;
+        @         case FIT_END:  return @<图片缩放方式.缩放居右下>;
+        @         case CENTER_CROP:  return @<图片缩放方式.缩放剪切居中>;
+        @         case CENTER:  return @<图片缩放方式.不缩放居中>;
+        @         case CENTER_INSIDE:  return @<图片缩放方式.内置居中>;
+        @     } }
+        @ return @<图片缩放方式.缩放居中>;
+    }
+
+    方法 缩放方式 <公开 属性写 注释 = "设置图片显示时的缩放方式">
+    参数 所欲设置缩放方式 <类型 = 图片缩放方式 "">
+    {
+        @ final ImageView.ScaleType s =
+        @     (@<所欲设置缩放方式> == @<图片缩放方式.缩放> ? ImageView.ScaleType.FIT_XY :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居左上> ? ImageView.ScaleType.FIT_START :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居中> ? ImageView.ScaleType.FIT_CENTER :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居右下> ? ImageView.ScaleType.FIT_END :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放剪切居中> ? ImageView.ScaleType.CENTER_CROP :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.不缩放居中> ? ImageView.ScaleType.CENTER :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.内置居中> ? ImageView.ScaleType.CENTER_INSIDE :
+        @     ImageView.ScaleType.FIT_CENTER);
+        @ @m<RUN_UI_ACTION> (GetImageView ().setScaleType (s))
+    }
+
+    方法 绘制矩阵 <公开 属性读 类型 = 矩阵类 注释 = "返回绘制图片时所使用的矩阵数据" @禁止流程检查 = 真>
+    {
+        @ return GetImageView ().getImageMatrix ();
+    }
+
+    方法 绘制矩阵 <公开 属性写 注释 = "设置绘制图片时所使用的矩阵数据">
+    参数 所欲设置的矩阵 <类型 = 矩阵类 注释 = "提供所欲设置进去的矩阵对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setImageMatrix (@<所欲设置的矩阵>))
+    }
+
+    方法 图像级别 <公开 属性写 注释 = "设置本组件中图片当前所使用的图像级别." 注释 = "\"级别\"用作支持本组件中的图片在不同的级别时动态显示不同的图像">
+    参数 所欲设置的级别 <类型 = 整数 注释 = "提供所欲设置的当前图像级别,有效值从0到10000." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setImageLevel (Math.max (0, Math.min (10000, @<所欲设置的级别>))))
+    }
+
+    # 方法 ---
+
+    方法 清除颜色过滤器 <公开 注释 = "清除本组件所已经设置的颜色过滤器">
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().clearColorFilter ())
+    }
+
+    方法 置颜色过滤器 <公开 注释 = "设置本组件的颜色过滤器." 注释 = "注意: 本方法所设置值将被\"颜色过滤器\"属性值所覆盖">
+    参数 着色颜色 <类型 = 整数 注释 = "提供用作着色的颜色" @常量参数 = 真>
+    参数 混合方式 <类型 = 图像混合方式 注释 = "提供具体的图像颜色混合方式" @默认值 = 图像混合方式.源图像居上 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setColorFilter (@<着色颜色>, @dt<着色器类>.sGetPorterDuffMode (@<混合方式>)))
+    }
+
+    方法 置图片 <公开 注释 = "设置图片框中所显示的图片对象">
+    参数 欲设置的图像 <类型 = 可绘制对象类 注释 = "提供所欲设置的图像对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setImageDrawable (@<欲设置的图像>))
+    }
+
+    方法 取图片 <公开 类型 = 可绘制对象类 注释 = "返回图片框中所显示的图片对象" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetImageView ().getDrawable ()
+    }
+
+    方法 置图片位图 <公开 注释 = "将所指定的位图对象置入本图片框中">
+    参数 位图对象 <类型 = 位图类 注释 = "提供所欲设置的位图对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setImageBitmap (@<位图对象>))
+    }
+
+    方法 置图片数据 <公开 注释 = "载入所指定的图片数据,置入本图片框中.">
+    参数 图片数据 <类型 = "字节 []" 注释 = "欲置入的图片数据,为空对象表示清除图片框内容." "">
+    {
+        @ if (@<图片数据> != null && @<图片数据>.length > 0) { 
+        @     final Bitmap bitmap = BitmapFactory.decodeByteArray (@<图片数据>, 0, @<图片数据>.length);
+        @     @m<RUN_UI_ACTION> (GetImageView ().setImageBitmap (bitmap))
+        @ }
+        @ else {
+        @     @m<RUN_UI_ACTION> (GetImageView ().setImageBitmap (null))
+        @ }
+    }
+
+    方法 置图片资源 <公开 注释 = "设置图片资源标识符">
+    参数 图片资源 <类型 = 资源标识符类>
+    {
+        @ @m<RUN_UI_ACTION> (GetImageView ().setImageURI (@<图片资源>))
+    }
+}
+
+# ===
+
+类 图片按钮 <公开 基础类 = 图片框 注释 = "提供图片按钮支持" 注释 = "注意: 必须使用\"置状态背景图\"方法提供对应按钮各种状态的图像,本按钮才能正常工作;" 编辑时信息 = "13FFEC, 0, 0, 0"
+        @文档 = "category = \"窗口组件\"" @安卓.窗口组件.布局配置 = "native_class = ImageButton">
+{
+
+    # @ @m<DEFINE_CONTROL> (图片按钮, ImageButton)
+    #
+    # @ protected void OnInitView (android.content.Context context, Object objInitData) {
+    # @     super.OnInitView (context, objInitData);
+    # @     @<支持单击> (true);  // 图片按钮组件默认支持单击事件
+    # @ }
+}
+
+# ===
+
+类 联系人按钮 <公开 基础类 = 图片框 注释 = "提供单击后能打开所指定联系人的图片按钮" 注释 = "注意: 必须使用\"置状态背景图\"方法提供对应按钮各种状态的图像,本按钮才能正常工作."
+        编辑时信息 = "114433, 0, 0, 0" @文档 = "category = \"窗口组件\"" @安卓.窗口组件.布局配置 = "native_class = QuickContactBadge">
+{
+
+    # @ @m<DEFINE_CONTROL> (联系人按钮, QuickContactBadge)
+    #
+    # 属性 ---
+
+    方法 联系人URI <公开 属性写 注释 = "设置单击后用作匹配所查找联系人的URI(统一资源标识符)" 注释 = "如果设置了本属性,则\"联系人邮件\"和\"联系人电话\"属性将被清除.">
+    参数 URI文本 <类型 = 文本型 注释 = "提供用作匹配联系人的URI文本" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetQuickContactBadge ().assignContactUri (android.net.Uri.parse (@<URI文本>)))
+    }
+
+    方法 联系人邮件 <公开 属性写 注释 = "设置单击后用作匹配所查找联系人的邮件地址" 注释 = "如果设置了本属性,则\"联系人URI\"属性将被清除." 注释 = "如果同时设置了\"联系人电话\"属性,则本属性优先于该属性.">
+    参数 邮件地址文本 <类型 = 文本型 注释 = "提供用作匹配联系人的邮件地址文本" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetQuickContactBadge ().assignContactFromEmail (@<邮件地址文本>, false))
+    }
+
+    方法 联系人电话 <公开 属性写 注释 = "设置单击后用作匹配所查找联系人的电话号码" 注释 = "如果设置了本属性,则\"联系人URI\"属性将被清除." 注释 = "如果同时设置了\"联系人邮件\"属性,则本属性将不被使用.">
+    参数 电话号码文本 <类型 = 文本型 注释 = "提供用作匹配联系人的电话号码文本" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetQuickContactBadge ().assignContactFromPhone (@<电话号码文本>, false))
+    }
+
+    方法 重置联系图片 <公开 注释 = "重置联系图片到默认状态">
+    {
+        @ @m<RUN_UI_ACTION> (GetQuickContactBadge ().setImageToDefault ())
+    }
+
+    方法 排除媒体类型 <公开 注释 = "排除所指定的所有媒体MIME类型不显示">
+    参数 所排除类型 <类型 = "文本型 []" 注释 = "提供所欲排除不显示的所有媒体MIME类型" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetQuickContactBadge ().setExcludeMimes (@<所排除类型>))
+    }
+}
+
+#

@@ -1,0 +1,94 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.功能.应用崩溃处理 <注释 = "安卓应用程序崩溃自动处理">
+
+类 应用崩溃处理类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于捕获APP全局的崩溃异常,可自定义崩溃后的动作." 注释 = "注意:在编码过程中不需要多次去调用本类的任何方法."
+        注释 = "只需在程序入口(如 启动类)下调用其各种设置方法并注册启用一次即可全局生效(无论任何窗口下)." 编辑时信息 = "127FED, 0, 0, 0" @强制依赖 = "兼容系列基础类\n高级兼容系列基础类"
+        @安卓.外部库.安卓X忽略 = "libs\\customactivityoncrash-2.2.0.aar"
+        @安卓.外部库.安卓X = "..\\AndroidX_custom_crash\\libs\\customactivityoncrash-2.4.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-annotations-28.0.0.jar"
+        @安卓.外部资源.值 = "..\\AndroidX_custom_crash\\res\\strings.xml" @禁止创建对象 = 真 @安卓.编译时系统需求 = 21>
+{
+    方法 注册并启用 <公开 静态 注释 = "调用本方法以确保崩溃管理服务在当前应用进行注册." 注释 = "如果有任何设置方法,请确保在本方法之前调用." @嵌入式方法 = "">
+    {
+        @ cat.ereza.customactivityoncrash.CustomActivityOnCrash.install(@dt<应用程序>.sGetApp ())
+    }
+
+    方法 置崩溃捕获可用 <公开 静态 注释 = "可使用本方法禁用当前应用崩溃处理程序." @嵌入式方法 = "">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ cat.ereza.customactivityoncrash.config.CaocConfig.Builder.create().enabled(@<是否启用>).apply()
+    }
+
+    方法 置后台崩溃处理方式 <公开 静态 注释 = "设置应用程序在后台运行发生崩溃时的处理方式." @嵌入式方法 = "">
+    参数 方式 <类型 = 应用后台崩溃处理方式>
+    {
+        @ cat.ereza.customactivityoncrash.config.CaocConfig.Builder.create().backgroundMode(@<方式>).apply()
+    }
+
+    方法 置错误详情按钮显示 <公开 静态 注释 = "设置当前崩溃处理程序的默认错误窗口的\"错误详情\"按钮是否显示." 注释 = "如果自定义了崩溃错误窗口,本方法将无效." @嵌入式方法 = "">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ cat.ereza.customactivityoncrash.config.CaocConfig.Builder.create().showErrorDetails(@<是否显示>).apply()
+    }
+
+    方法 置重启应用按钮显示 <公开 静态 注释 = "设置当前崩溃处理程序的默认错误窗口的\"重启应用\"按钮是否显示." 注释 = "如果自定义了崩溃错误窗口,本方法将无效." @嵌入式方法 = "">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ cat.ereza.customactivityoncrash.config.CaocConfig.Builder.create().showRestartButton(@<是否显示>).apply()
+    }
+
+    方法 置崩溃处理间隔 <公开 静态 注释 = "设置当前崩溃处理程序的崩溃处理时间间隔." 注释 = "例如设置为10秒,如果应用在10秒内发生2次或以上次数的崩溃,此时崩溃处理程序将会将错误交由系统处理." @嵌入式方法 = "">
+    参数 间隔时间 <类型 = 整数 注释 = "单位:毫秒.">
+    {
+        @ cat.ereza.customactivityoncrash.config.CaocConfig.Builder.create().minTimeBetweenCrashesMs(@<间隔时间>).apply()
+    }
+
+    方法 置错误图像 <公开 静态 注释 = "设置当前崩溃处理程序的默认错误窗口中的错误图像,如不设置将默认为一个\"甲壳虫\"(bug)图像." @嵌入式方法 = "">
+    参数 图像 <类型 = 可绘制资源>
+    {
+        @ cat.ereza.customactivityoncrash.config.CaocConfig.Builder.create().errorDrawable(@<图像>).apply()
+    }
+
+    方法 置崩溃管理窗口 <公开 静态 注释 = "设置崩溃后所欲载入的窗口类." @嵌入式方法 = "">
+    参数 管理窗口类 <类型 = 崩溃管理窗口类 注释 = "提供欲使用的崩溃管理窗口类" @需求类型 = 数据类型>
+    {
+        @ cat.ereza.customactivityoncrash.config.CaocConfig.Builder.create().errorActivity(@<管理窗口类>.class).apply()
+    }
+
+    方法 置崩溃重启窗口 <公开 静态 注释 = "设置崩溃后所欲重启的窗口类." @嵌入式方法 = "">
+    参数 重启窗口类 <类型 = 崩溃管理窗口类 注释 = "提供欲使用的崩溃管理窗口类" @需求类型 = 数据类型>
+    {
+        @ cat.ereza.customactivityoncrash.config.CaocConfig.Builder.create().restartActivity(@<重启窗口类>.class).apply()
+    }
+
+    方法 取回所有信息 <公开 静态 类型 = 文本型 注释 = "此命令请在自定义错误窗口下使用,用于取回所有信息(包括程序版本,程序构建日期,当前日期以及堆栈跟踪信息)." @禁止流程检查 = 真>
+    参数 错误窗口对象 <类型 = 崩溃管理窗口类 注释 = "提供欲使用的崩溃管理窗口类对象">
+    {
+        @ return cat.ereza.customactivityoncrash.CustomActivityOnCrash.getAllErrorDetailsFromIntent(@<错误窗口对象>, @<错误窗口对象>.getIntent());
+    }
+
+    方法 取回堆栈信息 <公开 静态 类型 = 文本型 注释 = "此命令请在自定义错误窗口下使用,用于取回堆栈跟踪信息." @嵌入式方法 = "">
+    参数 错误窗口对象 <类型 = 崩溃管理窗口类 注释 = "提供欲使用的崩溃管理窗口类对象">
+    {
+        @ cat.ereza.customactivityoncrash.CustomActivityOnCrash.getStackTraceFromIntent(@<错误窗口对象>.getIntent())
+
+    }
+}
+
+类 应用后台崩溃处理方式 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @常量类 = 整数 @文档 = "category = \"辅助类\"">
+{
+    常量 启动错误窗口 <公开 值 = 1 注释 = "当应用在后台运行时发生崩溃错误,将会像前台崩溃一样展示错误窗口.">
+    常量 显示系统提示 <公开 值 = 2 注释 = "当应用在后台运行时发生崩溃错误,将会显示系统的崩溃错误提示框(应用xx已停止运行).">
+    常量 静默关闭 <公开 值 = 0 注释 = "当应用在后台运行时发生崩溃错误,将会静默关闭应用程序(无任何提醒,包括系统提示框也将不会显示).">
+}
+
+类 崩溃管理窗口类 <公开 基础类 = 窗口 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "如果需自定义崩溃窗口,必须继承(即基础类定义为本类)自本类." @禁止创建对象 = 真
+        @文档 = "category = \"辅助类\"">
+{
+
+    # @ protected boolean @an<onInitAndroidActivity> () {  // 覆盖基础类中的该方法
+    # @     @<通知_即将初始化内容> ();
+    # @     return true;
+    # @ }
+}

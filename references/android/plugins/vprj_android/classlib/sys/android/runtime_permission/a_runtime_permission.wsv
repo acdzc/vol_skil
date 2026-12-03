@@ -1,0 +1,877 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本
+
+类 生命周期类X <公开 折叠 编辑时信息 = "DBFF2, 0, 0, 0" @java.外部源文件 = "java\\WindowLifecycleManager.java"
+        @java.导入 = "com.hjq.permissions.demo.WindowLifecycleManager">
+{
+    方法 绑定弹出容器到窗口 <公开 静态 注释 = "将安卓窗口和弹窗容器的生命周期进行绑定">
+    参数 欲绑定的容器 <类型 = 弹窗容器>
+    参数 欲绑定的窗口 <类型 = 安卓窗口>
+    {
+        @ WindowLifecycleManager.bindPopupWindowLifecycle(@<欲绑定的窗口>, @<欲绑定的容器>);
+    }
+
+    方法 绑定对话框到窗口 <公开 静态 注释 = "将安卓窗口和对话框的生命周期进行绑定">
+    参数 欲绑定的对话框 <类型 = 安卓对话框类>
+    参数 欲绑定的窗口 <类型 = 安卓窗口>
+    {
+        @ WindowLifecycleManager.bindDialogLifecycle(@<欲绑定的窗口>, @<欲绑定的对话框>);
+    }
+}
+
+类 权限工具类X <公开 注释 = "开源地址: https://github.com/getActivity/XXPermissions" 折叠 编辑时信息 = "109FEF, 0, 0, 0"
+        @安卓.外部库 = "lib\\XXPermissions-26.0.aar" @别名 = "com.hjq.permissions.XXPermissions" @强制依赖 = "高级兼容系列基础类\n兼容系列基础类">
+{
+    方法 初始化 <公开 静态 类型 = 权限工具类X 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    {
+        @ com.hjq.permissions.XXPermissions.with(@<所处窗口>)
+    }
+
+    方法 全局设置权限申请拦截器 <公开 静态 类型 = 权限工具类X 折叠 @嵌入式方法 = "">
+    参数 拦截器 <类型 = 权限申请拦截器类X @需求类型 = 数据类型>
+    {
+        @ com.hjq.permissions.XXPermissions.setPermissionInterceptor(@<拦截器>.class)
+    }
+
+    方法 是否勾选不再询问 <公开 静态 类型 = 逻辑型 注释 = "判断权限是否被勾选了不再询问的选项" 折叠 @嵌入式方法 = "">
+    参数 当前窗口 <类型 = 安卓窗口>
+    参数 欲判断的权限 <类型 = 权限类X>
+    {
+        @ com.hjq.permissions.XXPermissions.isDoNotAskAgainPermission(@<当前窗口>,@<欲判断的权限>)
+    }
+
+    方法 是否勾选不再询问2 <公开 静态 类型 = 逻辑型 注释 = "判断一个或多个权限是否被勾选了不再询问的选项" 折叠 @嵌入式方法 = "">
+    参数 当前窗口 <类型 = 安卓窗口>
+    参数 欲判断的权限 <类型 = "权限类X []">
+    {
+        @ com.hjq.permissions.XXPermissions.isDoNotAskAgainPermissions(@<当前窗口>,@<欲判断的权限>)
+    }
+
+    方法 是否勾选不再询问3 <公开 静态 类型 = 逻辑型 注释 = "判断一个或多个权限是否被勾选了不再询问的选项" 折叠 @嵌入式方法 = "">
+    参数 当前窗口 <类型 = 安卓窗口>
+    参数 欲判断的权限 <类型 = 权限列表类X>
+    {
+        @ com.hjq.permissions.XXPermissions.isDoNotAskAgainPermissions(@<当前窗口>,@<欲判断的权限>)
+    }
+
+    方法 全局设置权限请求描述 <公开 静态 类型 = 权限工具类X 折叠 @嵌入式方法 = "">
+    参数 描述 <类型 = 权限申请描述类X @需求类型 = 数据类型>
+    {
+        @ com.hjq.permissions.XXPermissions.setPermissionDescription(@<描述>.class)
+    }
+
+    方法 是否拥有权限 <公开 静态 类型 = 逻辑型 注释 = "判断权限是否授予" 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 欲判断的权限 <类型 = 权限类X>
+    {
+        @ com.hjq.permissions.XXPermissions.isGrantedPermission(@<所处窗口>,@<欲判断的权限>)
+    }
+
+    方法 是否拥有权限数组 <公开 静态 类型 = 逻辑型 注释 = "判断一个或多个权限是否全部授予了" 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 欲判断的权限 <类型 = "权限类X []">
+    {
+        @ com.hjq.permissions.XXPermissions.isGrantedPermissions(@<所处窗口>,@<欲判断的权限>)
+    }
+
+    方法 是否拥有权限列表 <公开 静态 类型 = 逻辑型 注释 = "判断一个或多个权限是否全部授予了" 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 欲判断的权限 <类型 = 权限列表类X>
+    {
+        @ com.hjq.permissions.XXPermissions.isGrantedPermissions(@<所处窗口>,@<欲判断的权限>)
+    }
+
+    方法 取已拥有权限 <公开 静态 类型 = 权限列表类X 注释 = "从权限数组中获取已授予的权限" 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 权限数组 <类型 = "权限类X []">
+    {
+        @ com.hjq.permissions.XXPermissions.getGrantedPermissions(@<所处窗口>,@<权限数组>)
+    }
+
+    方法 取已拥有权限2 <公开 静态 类型 = 权限列表类X 注释 = "从权限列表中获取已授予的权限" 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 权限列表 <类型 = 权限列表类X>
+    {
+        @ com.hjq.permissions.XXPermissions.getGrantedPermissions(@<所处窗口>,@<权限列表>)
+    }
+
+    方法 取未拥有权限 <公开 静态 类型 = 权限列表类X 注释 = "从权限数组中获取未授予的权限" 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 权限数组 <类型 = "权限类X []">
+    {
+        @ com.hjq.permissions.XXPermissions.getDeniedPermissions(@<所处窗口>,@<权限数组>)
+    }
+
+    方法 取未拥有权限2 <公开 静态 类型 = 权限列表类X 注释 = "从权限列表中获取未授予的权限" 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 权限列表 <类型 = 权限列表类X>
+    {
+        @ com.hjq.permissions.XXPermissions.getDeniedPermissions(@<所处窗口>,@<权限列表>)
+    }
+
+    方法 权限是否相等 <公开 静态 类型 = 逻辑型 折叠 @嵌入式方法 = "">
+    参数 权限1 <类型 = 权限类X>
+    参数 权限2 <类型 = 权限类X>
+    {
+        @ com.hjq.permissions.XXPermissions.equalsPermission(@<权限1>,@<权限2>)
+    }
+
+    方法 权限是否相等2 <公开 静态 类型 = 逻辑型 折叠 @嵌入式方法 = "">
+    参数 权限1 <类型 = 权限类X>
+    参数 权限2 <类型 = 文本型>
+    {
+        @ com.hjq.permissions.XXPermissions.equalsPermission(@<权限1>,@<权限2>)
+    }
+
+    方法 权限是否相等3 <公开 静态 类型 = 逻辑型 折叠 @嵌入式方法 = "">
+    参数 权限1 <类型 = 文本型>
+    参数 权限2 <类型 = 文本型>
+    {
+        @ com.hjq.permissions.XXPermissions.equalsPermission(@<权限1>,@<权限2>)
+    }
+
+    方法 是否拥有指定权限 <公开 静态 类型 = 逻辑型 注释 = "判断权限列表中是否包含某个权限" 折叠 @嵌入式方法 = "">
+    参数 权限列表 <类型 = 权限列表类X>
+    参数 欲检查的权限 <类型 = 权限类X>
+    {
+        @ com.hjq.permissions.XXPermissions.containsPermission(@<权限列表>,@<欲检查的权限>)
+    }
+
+    方法 是否拥有指定权限2 <公开 静态 类型 = 逻辑型 注释 = "判断权限列表中是否包含某个权限" 折叠 @嵌入式方法 = "">
+    参数 权限列表 <类型 = 权限列表类X>
+    参数 欲检查的权限 <类型 = 文本型>
+    {
+        @ com.hjq.permissions.XXPermissions.containsPermission(@<权限列表>,@<欲检查的权限>)
+    }
+
+    方法 跳转到应用详情 <公开 静态 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    {
+        @ com.hjq.permissions.XXPermissions.startPermissionActivity(@<所处窗口>)
+    }
+
+    方法 跳转到权限设置 <公开 静态 注释 = "本方法需要在子语句体内调用\"取已允许权限\"和\"取已拒绝权限\"处理权限设置结果." 折叠 编辑时信息 = "63FF9, 0, 0, 0"
+            @嵌入式方法 = "name = request\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \" });\"">
+    参数 所处窗口 <类型 = 安卓窗口 编辑时信息 = "63FF9, 0, 0, 0">
+    参数 欲设置的权限列表 <类型 = 权限列表类X 编辑时信息 = "63FF9, 0, 0, 0">
+    {
+        @ com.hjq.permissions.XXPermissions.startPermissionActivity(@<所处窗口>,@<欲设置的权限列表>,(vol__grantedList, vol__deniedList) -> {
+    }
+
+    方法 添加权限 <公开 静态 类型 = 权限工具类X 注释 = "添加指定权限到工具类中,添加完毕后调用\"申请权限\"即可申请." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 权限工具类X>
+    参数 欲申请的权限 <类型 = 权限类X>
+    {
+        如果 (取程序目标API级别 () >= 33)
+        {
+            如果 (欲申请的权限.取权限名称 () == 安卓权限.读外部存储 || 欲申请的权限.取权限名称 () == 安卓权限.写外部存储)
+            {
+                @ return @<当前对象>.permission(@<权限类X.取管理外部文件>()); //更换为管理外部文件权限
+            }
+        }
+        如果 (取程序目标API级别 () < 33)
+        {
+            如果 (欲申请的权限.取权限名称 () == 安卓权限.读外部照片 || 欲申请的权限.取权限名称 () == 安卓权限.读外部视频 || 欲申请的权限.取权限名称 () == 安卓权限.读外部音频)
+            {
+                @ return @<当前对象>.permission(@<权限类X.取管理外部文件>()); //更换为管理外部文件权限
+            }
+        }
+        @ return @<当前对象>.permission(@<欲申请的权限>);
+    }
+
+    方法 添加权限数组 <公开 静态 类型 = 权限工具类X 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 权限工具类X>
+    参数 权限数组 <类型 = "权限类X []">
+    {
+        如果 (权限数组 != 空对象 && 取数组成员数 (权限数组) > 0)
+        {
+            计次循环 (取数组成员数 (权限数组))
+            {
+                当前对象.添加权限 (权限数组 [取循环索引 ()])
+            }
+        }
+        返回 (当前对象)
+    }
+
+    方法 添加权限列表 <公开 静态 类型 = 权限工具类X 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 权限工具类X>
+    参数 权限列表 <类型 = 权限列表类X>
+    {
+        如果 (权限列表 != 空对象 && 权限列表.取成员数 () > 0)
+        {
+            权限列表.枚举循环 ()
+            {
+                当前对象.添加权限 (权限列表.取枚举值 ())
+            }
+        }
+        返回 (当前对象)
+    }
+
+    方法 置权限请求拦截器 <公开 静态 类型 = 权限工具类X 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 权限工具类X>
+    参数 拦截器 <类型 = 权限申请拦截器类X>
+    {
+        @ @<当前对象>.interceptor(@<拦截器>)
+    }
+
+    方法 置权限请求描述 <公开 静态 类型 = 权限工具类X 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 权限工具类X>
+    参数 描述 <类型 = 权限申请描述类X>
+    {
+        @ @<当前对象>.description(@<描述>)
+    }
+
+    方法 不触发错误检测机制 <公开 静态 类型 = 权限工具类X 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 权限工具类X>
+    {
+        @ @<当前对象>.unchecked()
+    }
+
+    方法 申请权限 <公开 静态 注释 = "开始请求权限后再本方法的子语句内调用\"取已允许权限\"和\"取已拒绝权限\"进行进一步处理."
+            注释 = "注意:使用本方法申请权限需要严格准时安卓权限规范,比如安卓13以上版本废弃了\"取读外部存储\"和\"取写外部存储\",不能进行申请否则会导致崩溃." 注释 = "或者改用\"申请权限2\"方法,可以避免此问题." 折叠
+            编辑时信息 = "68FF9, 0, 0, 0"
+            @嵌入式方法 = "name = request\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \" } });\"">
+    参数 当前对象 <类型 = 权限工具类X 编辑时信息 = "68FF9, 0, 0, 0">
+    {
+        @ @<当前对象>.request(new com.hjq.permissions.OnPermissionCallback() { @Override public void onResult(java.util.List<com.hjq.permissions.permission.base.IPermission> vol__grantedList,  java.util.List<com.hjq.permissions.permission.base.IPermission> vol__deniedList) {
+    }
+
+    方法 取已拒绝权限 <公开 静态 类型 = 权限列表类X 注释 = "本方法只能再\"请求权限\"和\"跳转到权限设置\"方法的子语句体内调用" 折叠 编辑时信息 = "8AFF7, 0, 0, 0"
+            @嵌入式方法 = "parent = \"request\"">
+    {
+        @ vol__deniedList
+    }
+
+    方法 取已允许权限 <公开 静态 类型 = 权限列表类X 注释 = "本方法只能再\"请求权限\"和\"跳转到权限设置\"方法的子语句体内调用" 折叠 编辑时信息 = "7CFF8, 0, 0, 0"
+            @嵌入式方法 = "parent = \"request\"">
+    {
+        @ vol__grantedList
+    }
+
+    方法 申请权限2 <公开 静态 类型 = 逻辑型 注释 = "使用本方法申请权限可以避免因为系统版本权限混乱导致程序崩溃的问题,比如\"取读外部存储\"在安卓13系统中废弃,如果直接申请就会导致崩溃."
+            注释 = "需要注意的是:如果一次性申请了多个权限,其中某个权限对当前系统不适用,会导致其它权限一同申请失败." 返回值注释 = "提交申请成功返回真,提交失败返回假,失败后\"申请完毕\"事件将不会被触发."
+            返回值注释 = "本返回值不能表示权限是否申请成功,可通过\"权限申请结果类X\"中的\"申请完毕\"事件判断." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 权限工具类X>
+    参数 申请结果 <类型 = 权限申请结果类X 注释 = "申请结果通过本参数的\"申请完毕\"事件返回.">
+    {
+        @ @m<BOOL_RUN_E>(@<当前对象>.request(@<申请结果>))
+    }
+}
+
+类 权限申请结果类X <公开 折叠 @java.后缀文本 = "implements com.hjq.permissions.OnPermissionCallback" @强制依赖 = "权限工具类X">
+{
+
+    # @begin
+    #    @Override public void onResult(java.util.List<com.hjq.permissions.permission.base.IPermission> grantedList, java.util.List<com.hjq.permissions.permission.base.IPermission> deniedList) {
+    #           @<申请完毕>(grantedList,deniedList);      
+    #    }
+    # @end
+
+    变量 申请标记 <公开 类型 = 整数 @属性变量 = 真>
+
+    方法 申请完毕 <公开 定义事件 类型 = 整数 注释 = "权限申请完毕触发本事件">
+    参数 已允许权限 <类型 = 权限列表类X>
+    参数 已拒绝权限 <类型 = 权限列表类X>
+}
+
+类 权限申请描述类X <公开 折叠 编辑时信息 = "112FEE, 0, 0, 0" @强制依赖 = "权限工具类X"
+        @java.导入 = "android.app.Activity\njava.util.List\ncom.hjq.permissions.permission.base.IPermission"
+        @java.后缀文本 = "implements com.hjq.permissions.OnPermissionDescription">
+{
+
+    # @begin
+    #     @Override
+    #     public void askWhetherRequestPermission( Activity activity,List<IPermission> requestList,Runnable continueRequestRunnable,Runnable breakRequestRunnable) {
+    #         @<询问是否申请权限>(activity,requestList,continueRequestRunnable,breakRequestRunnable);
+    #     }
+    #     @Override
+    #     public void onRequestPermissionStart(Activity activity, List<IPermission> requestList) {
+    #          @<权限申请开始>(activity,requestList);
+    #     }
+    #     @Override
+    #     public void onRequestPermissionEnd(Activity activity, List<IPermission> requestList) {
+    #          @<权限申请结束>(activity,requestList);
+    #     }
+    # @end
+
+    方法 权限申请结束 <公开 注释 = "权限请求结束触发方法" @虚拟方法 = 可覆盖>
+    参数 当前窗口 <类型 = 安卓窗口>
+    参数 请求权限列表 <类型 = 权限列表类X>
+
+    方法 权限申请开始 <公开 注释 = "开始请求权限时将触发本方法,可以用来弹出个权限信息." 折叠 @虚拟方法 = 可覆盖>
+    参数 当前窗口 <类型 = 安卓窗口>
+    参数 请求权限列表 <类型 = 权限列表类X>
+
+    方法 询问是否申请权限 <公开 注释 = "本方法触发时,证明当前权限无法直接申请,需要手动进入设置界面手动开启." @虚拟方法 = 可覆盖>
+    参数 当前窗口 <类型 = 安卓窗口>
+    参数 请求权限列表 <类型 = 权限列表类X>
+    参数 继续请求任务对象 <类型 = 线程运行接口>
+    参数 中断请求任务对象 <类型 = 线程运行接口>
+}
+
+类 权限申请拦截器类X <公开 折叠 编辑时信息 = "1BEFE4, 0, 0, 0" @强制依赖 = "权限工具类X"
+        @java.导入 = "android.app.Activity\njava.util.List\ncom.hjq.permissions.permission.base.IPermission\ncom.hjq.permissions.OnPermissionCallback\ncom.hjq.permissions.OnPermissionDescription\ncom.hjq.permissions.fragment.factory.PermissionFragmentFactory"
+        @java.后缀文本 = "implements com.hjq.permissions.OnPermissionInterceptor">
+{
+
+    # @begin
+    #     Activity m_activity;
+    #     List<IPermission> m_requestList;
+    #     PermissionFragmentFactory<?, ?> m_fragmentFactory;
+    #     OnPermissionDescription m_permissionDescription;
+    #     OnPermissionCallback m_callback;
+    #     @Override 
+    #     public void onRequestPermissionEnd(Activity activity, boolean skipRequest,List<IPermission> requestList, List<IPermission> grantedList, List<IPermission> deniedList,OnPermissionCallback callback) {
+    #         @<权限申请完成>(activity,skipRequest,requestList,grantedList,deniedList,callback);
+    #     }
+    #   @Override 
+    #      public void onRequestPermissionStart(Activity activity, List<IPermission> requestList, PermissionFragmentFactory<?, ?> fragmentFactory, OnPermissionDescription permissionDescription, OnPermissionCallback callback) {
+    #         m_activity=activity;
+    #         m_requestList=requestList;
+    #         m_fragmentFactory=fragmentFactory;
+    #         m_permissionDescription=permissionDescription;
+    #         m_callback=callback;
+    #         if(@<开始申请权限>(activity,requestList,(@dt<权限申请描述类X>)permissionDescription)){
+    #             @<申请权限>();
+    #         }
+    #     }
+    # @end
+
+    方法 申请权限 <公开 注释 = "当点击对话框确认按钮后可调用本方法开始申请权限." 折叠>
+    {
+        @ dispatchPermissionRequest(m_activity, m_requestList, m_fragmentFactory, m_permissionDescription, m_callback);
+    }
+
+    方法 开始申请权限 <公开 类型 = 逻辑型 注释 = "开始申请权限之前触发本方法,如果已经拥有权限本方法将不会触发." 注释 = "再本方法下可弹出信息框告知用户是否申请权限."
+            注释 = "当点击对话框确认按钮后可调用\"申请权限\"方法开始申请权限." 返回值注释 = "本方法返回真表示直接申请,返回假表示自己实现申请流程." @虚拟方法 = 可覆盖>
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 请求权限列表 <类型 = 权限列表类X>
+    参数 权限描述 <类型 = 权限申请描述类X>
+    {
+        返回 (真)
+    }
+
+    方法 权限申请完成 <公开 注释 = "权限申请完成触发本方法" @虚拟方法 = 可覆盖>
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 跳过请求 <类型 = 逻辑型>
+    参数 请求权限列表 <类型 = 权限列表类X>
+    参数 已授权列表 <类型 = 权限列表类X>
+    参数 拒绝列表 <类型 = 权限列表类X>
+    参数 请求结果回调 <类型 = 权限申请结果回调X>
+}
+
+类 权限申请结果回调X <公开 折叠 @文档 = "category = \"辅助类\"" @强制依赖 = "权限工具类X" @别名 = "com.hjq.permissions.OnPermissionCallback"
+        @别名类型 = 本地参考类型>
+{
+    方法 回调 <公开 静态 注释 = "通知模块内部权限授权情况" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 权限申请结果回调X>
+    参数 已授权列表 <类型 = 权限列表类X>
+    参数 拒绝列表 <类型 = 权限列表类X>
+    {
+        @ @<当前对象>.onResult(@<已授权列表>,@<拒绝列表>)
+    }
+}
+
+类 权限窗口类型X <公开 折叠 @别名 = "com.hjq.permissions.permission.PermissionPageType" @强制依赖 = "权限工具类X" @文档 = "category = \"辅助类\""
+        @别名类型 = 本地值类型>
+{
+    常量 不透明窗口 <公开 类型 = 权限窗口类型X 值 = @com.hjq.permissions.permission.PermissionPageType.OPAQUE_ACTIVITY>
+    常量 透明窗口 <公开 类型 = 权限窗口类型X 值 = @com.hjq.permissions.permission.PermissionPageType.TRANSPARENT_ACTIVITY>
+}
+
+类 权限类X <公开 折叠 @强制依赖 = "权限工具类X" @别名 = "com.hjq.permissions.permission.base.IPermission"
+        @java.导入 = "com.hjq.permissions.permission.PermissionLists" @类用途 = 禁止创建对象>
+{
+    方法 取版本号 <公开 静态 类型 = 整数 注释 = "获取权限对应的安卓版本" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 权限类X>
+    {
+        @ @<当前对象>.getFromAndroidVersion()
+    }
+
+    方法 取权限名称 <公开 静态 类型 = 文本型 注释 = "取出权限原始的英文名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 权限类X>
+    {
+        @ @<当前对象>.getPermissionName()
+    }
+
+    方法 取权限组 <公开 静态 类型 = 文本型 注释 = "获取权限的组" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 权限类X>
+    {
+        @ @<当前对象>.getPermissionGroup()
+    }
+
+    方法 取窗口类型 <公开 静态 类型 = 权限窗口类型X @嵌入式方法 = "">
+    参数 当前对象 <类型 = 权限类X>
+    参数 当前窗口 <类型 = 安卓窗口>
+    {
+        @ @<当前对象>.getPermissionPageType(@<当前窗口>)
+    }
+
+    方法 "//取权限" <公开 静态 类型 = 权限类X 注释 = "sdk未公开此方法" 折叠 @嵌入式方法 = "">
+    参数 权限名称 <类型 = 文本型 注释 = "比如\"安卓权限.录音\"">
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getCachePermission(@<权限名称>)
+    }
+
+    方法 "//置权限" <公开 静态 类型 = 权限类X 注释 = "sdk未公开此方法" 折叠 @嵌入式方法 = "">
+    参数 欲设置权限 <类型 = 权限类X>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.putCachePermission(@<欲设置权限>)
+    }
+
+    方法 取应用列表 <公开 静态 类型 = 权限类X 注释 = "能支持申请该权限的的厂商系统版本有：" 注释 = "     华为：Harmony 3.0.0 及以上版本，Harmony 2.0.1 实测不行;"
+            注释 = "     荣耀：Magic UI 6.0 及以上版本，Magic UI 5.0 实测不行;"
+            注释 = "     小米：Miui 13 及以上版本，Miui 12 实测不行，经过验证 miui 上面默认会授予此权限，而 Hyper 任何版本都支持;"
+            注释 = "     OPPO：(ColorOs 12 及以上版本 && Android 11+) || (ColorOs 11.1 及以上版本 && Android 12+);"
+            注释 = "     VIVO：虽然没有申请这个权限的通道，但是读取已安装第三方应用列表是没有问题的，没有任何限制;" 注释 = "     真我：realme UI 3.0 及以上版本，realme UI 2.0 实测不行."
+            编辑时信息 = "D2FF2, 0, 0, 0" @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.应用列表 @安卓.附加清单 = 常用附加清单.权限_查询包信息>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getGetInstalledAppsPermission()
+    }
+
+    方法 取全屏通知 <公开 静态 类型 = 权限类X 注释 = "安卓14新增的权限." 注释 = "允许应用在​​锁屏或用户当前界面之上​​显示全屏窗口,可用于开发闹钟之类的应用." @嵌入式方法 = ""
+            @安卓.权限需求 = 安卓权限.全屏通知>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getUseFullScreenIntentPermission()
+    }
+
+    方法 取闹钟 <公开 静态 类型 = 权限类X 注释 = "安卓12新增权限,如果你的应用需要上架Google商店,请慎重添加此权限." @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.闹钟>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getScheduleExactAlarmPermission()
+    }
+
+    方法 取管理外部文件 <公开 静态 类型 = 权限类X 注释 = "安卓11新增权限,用于访问所有文件." @禁止流程检查 = 真 @安卓.权限需求 = 安卓权限.管理外部文件>
+    {
+        @ return com.hjq.permissions.permission.PermissionLists.getManageExternalStoragePermission();
+    }
+
+    方法 取安装应用 <公开 静态 类型 = 权限类X 注释 = "安卓8.0新增权限,用于请求安装软件." @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.请求安装应用程序>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getRequestInstallPackagesPermission()
+    }
+
+    方法 取画中画 <公开 静态 类型 = 权限类X 注释 = "安卓8.0新增权限,系统默认允许应用此权限,通常不需要申请." @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.画中画>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getPictureInPicturePermission()
+    }
+
+    方法 取悬浮窗 <公开 静态 类型 = 权限类X 注释 = "在安卓10及之前的版本能跳转到应用悬浮窗设置页面,而在安卓11及之后的版本只能跳转到系统设置悬浮窗管理列表了." @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.显示系统窗口>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getSystemAlertWindowPermission()
+    }
+
+    方法 取系统设置 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读写系统设置>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getWriteSettingsPermission()
+    }
+
+    方法 取忽略电池优化 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.忽略电池优化>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getRequestIgnoreBatteryOptimizationsPermission()
+    }
+
+    方法 取勿扰 <公开 静态 类型 = 权限类X 注释 = "可控制手机响铃模式" @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.勿扰>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getAccessNotificationPolicyPermission()
+    }
+
+    方法 取应用使用记录 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.应用使用记录>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getPackageUsageStatsPermission()
+    }
+
+    方法 取VPN <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.VPN>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getBindVpnServicePermission()
+    }
+
+    方法 取通知栏 <公开 静态 类型 = 权限类X 折叠 @嵌入式方法 = "">
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getNotificationServicePermission()
+    }
+
+    方法 取通知栏2 <公开 静态 类型 = 权限类X 折叠 @嵌入式方法 = "">
+    参数 通知渠道ID <类型 = 文本型>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getNotificationServicePermission(@<通知渠道ID>)
+    }
+
+    方法 取部分照片和视频 <公开 静态 类型 = 权限类X 注释 = "安卓14新增权限,授予对照片和视频的部分访问权限." @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读部分照片和视频>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadMediaVisualUserSelectedPermission()
+    }
+
+    方法 取发送通知 <公开 静态 类型 = 权限类X 注释 = "安卓13新增权限" 折叠 折叠2 @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.发送通知>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getPostNotificationsPermission()
+    }
+
+    方法 取WIFI <公开 静态 类型 = 权限类X 注释 = "安卓13新增权限" @嵌入式方法 = "" @安卓.附加清单 = 常用附加清单.权限_WIFI不定位 @安卓.编译时系统需求 = 33 @安卓.Gradle依赖 = "">
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getNearbyWifiDevicesPermission()
+    }
+
+    方法 取后台传感器 <公开 静态 类型 = 权限类X 注释 = "安卓13新增权限." 注释 = "需要注意的是：" 注释 = "   1. 一旦你申请了该权限,在授权的时候,需要选择《始终允许》，而不能选择《仅在使用中允许》."
+            注释 = "   2. 如果你的 App 只在前台状态下使用传感器功能,请不要申请该权限." 折叠 折叠2 @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.后台传感器>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getBodySensorsBackgroundPermission()
+    }
+
+    方法 取照片 <公开 静态 类型 = 权限类X 注释 = "安卓13新增权限,用于读取外部照片." @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读外部照片>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadMediaImagesPermission()
+    }
+
+    方法 取视频 <公开 静态 类型 = 权限类X 注释 = "安卓13新增权限,用于读取外部视频." @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读外部视频>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadMediaVideoPermission()
+    }
+
+    方法 取音频 <公开 静态 类型 = 权限类X 注释 = "安卓13新增权限,用于读取外部音频." @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读外部音频>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadMediaAudioPermission()
+    }
+
+    方法 取蓝牙扫描 <公开 静态 类型 = 权限类X 注释 = "安卓12新增权限" @嵌入式方法 = "" "//@安卓.附加清单" = 常用附加清单.权限_蓝牙扫描不定位 @安卓.权限需求 = 安卓权限.蓝牙扫描
+            @安卓.权限需求 = 安卓权限.使用蓝牙 @安卓.权限需求 = 安卓权限.蓝牙管理>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getBluetoothScanPermission()
+    }
+
+    方法 取蓝牙连接 <公开 静态 类型 = 权限类X 注释 = "安卓12新增权限" @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.蓝牙管理 @安卓.权限需求 = 安卓权限.蓝牙连接 @安卓.权限需求 = 安卓权限.使用蓝牙>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getBluetoothConnectPermission()
+    }
+
+    方法 取蓝牙广播 <公开 静态 类型 = 权限类X 注释 = "安卓12新增权限" @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.蓝牙管理 @安卓.权限需求 = 安卓权限.使用蓝牙 @安卓.权限需求 = 安卓权限.蓝牙广播>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getBluetoothAdvertisePermission()
+    }
+
+    方法 取后台定位 <公开 静态 类型 = 权限类X 注释 = "安卓10新增权限." 注释 = "需要注意的是：" 注释 = "     1. 一旦你申请了该权限,在授权的时候,需要选择《始终允许》,而不能选择《仅在使用中允许》."
+            注释 = "     2. 如果你的 App 只在前台状态下使用定位功能,没有在后台使用的场景,请不要申请该权限." @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.后台定位>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getAccessBackgroundLocationPermission()
+    }
+
+    方法 取运动步数 <公开 静态 类型 = 权限类X 折叠 @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.运动步数>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getActivityRecognitionPermission()
+    }
+
+    方法 取媒体位置信息 <公开 静态 类型 = 权限类X 注释 = "安卓10新增权限,用于访问媒体位置信息." @安卓.权限需求 = 安卓权限.媒体位置信息 @嵌入式方法 = "">
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getAccessMediaLocationPermission()
+    }
+
+    方法 取电话号码 <公开 静态 类型 = 权限类X 折叠2 @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读电话号码>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadPhoneNumbersPermission()
+    }
+
+    方法 取接听电话 <公开 静态 类型 = 权限类X 折叠 折叠2 @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.接听电话>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getAnswerPhoneCallsPermission()
+    }
+
+    常量 兼容权限清单 <类型 = 文本型
+            值 = "<\\@manifest\\@application android:requestLegacyExternalStorage=\"true\" ><meta-data android:name=\"ScopedStorage\"  android:value=\"true\" /></@application>"
+            编辑时信息 = "0, 270FD8, 0, 0">
+
+    方法 取读外部存储 <公开 静态 类型 = 权限类X 注释 = "注意本权限再安卓11及以上系统中无效,需要使用\"取读照片权限\"、\"取读视频权限\"、\"取读音频权限\"和\"取管理外部文件权限\"方法进行处理."
+            编辑时信息 = "A9FF5, 0, 0, 0" @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读外部存储 @安卓.附加清单 = 兼容权限清单>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadExternalStoragePermission()
+    }
+
+    方法 取写外部存储 <公开 静态 类型 = 权限类X 注释 = "注意本权限再安卓11及以上系统中无效,需要使用\"取读照片权限\"、\"取读视频权限\"、\"取读音频权限\"和\"取管理外部文件权限\"方法进行处理."
+            编辑时信息 = "BCFF4, 0, 0, 0" @嵌入式方法 = "" @安卓.附加清单 = 兼容权限清单 @安卓.权限需求 = 安卓权限.写外部存储>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getWriteExternalStoragePermission()
+    }
+
+    方法 取摄像头 <公开 静态 类型 = 权限类X 折叠 @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.访问闪光灯 @安卓.权限需求 = 安卓权限.访问摄像头>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getCameraPermission()
+    }
+
+    方法 取录音 <公开 静态 类型 = 权限类X 折叠 折叠2 @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.录音>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getRecordAudioPermission()
+    }
+
+    方法 取精确位置 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.获取精确位置>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getAccessFineLocationPermission()
+    }
+
+    方法 取粗略位置 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.获取粗略位置>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getAccessCoarseLocationPermission()
+    }
+
+    方法 取读联系人 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读联系人>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadContactsPermission()
+    }
+
+    方法 取写联系人 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.写联系人>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getWriteContactsPermission()
+    }
+
+    方法 取读账号列表 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读账号列表>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getGetAccountsPermission()
+    }
+
+    方法 取读日历 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读日程>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadCalendarPermission()
+    }
+
+    方法 取写日历 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.写日程>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getWriteCalendarPermission()
+    }
+
+    方法 取读电话状态 <公开 静态 类型 = 权限类X 注释 = "注意:部分手机可能获取不到这个权限." 编辑时信息 = "87FF7, 0, 0, 0" @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读电话状态
+            @安卓.权限需求 = "android.permission.READ_PRIVILEGED_PHONE_STATE">
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadPhoneStatePermission()
+    }
+
+    方法 取拨打电话 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.拨打电话>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getCallPhonePermission()
+    }
+
+    方法 取读通话记录 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读通话记录>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadCallLogPermission()
+    }
+
+    方法 取写通话记录 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.写通话记录>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getWriteCallLogPermission()
+    }
+
+    方法 取添加语音邮件 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.添加语音邮件>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getAddVoicemailPermission()
+    }
+
+    方法 取SIP <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.使用SIP视频>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getUseSipPermission()
+    }
+
+    方法 取监控拨出电话 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.监控拨出电话>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getProcessOutgoingCallsPermission()
+    }
+
+    方法 取传感器 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.访问心率传感器>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getBodySensorsPermission()
+    }
+
+    方法 取发送短信 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.发送短信>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getSendSmsPermission()
+    }
+
+    方法 取接收短信 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.接收短信>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReceiveSmsPermission()
+    }
+
+    方法 取读短信 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.读短信内容>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReadSmsPermission()
+    }
+
+    方法 取接收WAP推送 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.接收Wap推送>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReceiveWapPushPermission()
+    }
+
+    方法 取接收彩信 <公开 静态 类型 = 权限类X @嵌入式方法 = "" @安卓.权限需求 = 安卓权限.接收彩信>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getReceiveMmsPermission()
+    }
+
+    方法 "//取通知栏监听" <公开 静态 类型 = 权限类X 折叠 @嵌入式方法 = "">
+    参数 监听器 <类型 = 通知栏监听器服务 @需求类型 = 数据类型>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getBindNotificationListenerServicePermission(@<监听器>.class)
+    }
+
+    方法 "//取无障碍" <公开 静态 类型 = 权限类X @嵌入式方法 = "">
+    参数 无障碍 <类型 = 无障碍服务类 @需求类型 = 数据类型>
+    {
+        @ com.hjq.permissions.permission.PermissionLists.getBindAccessibilityServicePermission(@<无障碍>.class)
+    }
+}
+
+类 权限组信息X <公开 折叠 @强制依赖 = "权限工具类X" @文档 = "category = \"辅助类\"">
+{
+    常量 存储 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.STORAGE 注释 = "存储组权限:" 注释 = "    安卓权限.读外部存储"
+            注释 = "    安卓权限.写外部存储" 编辑时信息 = "0, 1E3FE1, 0, 0">
+    常量 日历 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.CALENDAR 注释 = "日历组权限:" 注释 = "    安卓权限.读日程"
+            注释 = "    安卓权限.写日程" 编辑时信息 = "0, 1E3FE1, 0, 0">
+    常量 通讯录 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.CONTACTS 注释 = "通讯组权限:" 注释 = "    安卓权限.读联系人"
+            注释 = "    安卓权限.写联系人" 注释 = "    安卓权限.读账号列表" 编辑时信息 = "0, 1E3FE1, 0, 0">
+    常量 短信 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.SMS 注释 = "短信组权限:" 注释 = "    安卓权限.发送短信"
+            注释 = "    安卓权限.读短信内容" 注释 = "    安卓权限.接收短信" 注释 = "    安卓权限.接收Wap推送" 注释 = "    安卓权限.接收彩信" 编辑时信息 = "0, 1E3FE1, 0, 0">
+    常量 位置 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.LOCATION 注释 = "位置组权限:" 注释 = "    安卓权限.获取粗略位置"
+            注释 = "    安卓权限.获取精确位置" 注释 = "    安卓权限.后台定位" 注释 = "安卓12以下系统蓝牙权限归属位置权限,从安卓12开始归属\"附近设备\"权限组." 注释 = "    安卓权限.蓝牙扫描"
+            注释 = "    安卓权限.蓝牙连接" 注释 = "    安卓权限.蓝牙广播" 注释 = "从安卓13开始,wifi权限归属\"附近设备\"权限组." 注释 = "    常用附加清单.权限_WIFI不定位"
+            编辑时信息 = "0, 1E3FE1, 0, 0">
+    常量 传感器 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.SENSORS 注释 = "传感器组权限:" 注释 = "    安卓权限.访问心率传感器"
+            注释 = "    安卓权限.后台传感器" 编辑时信息 = "0, 1E3FE1, 0, 0">
+    常量 电话 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.PHONE 注释 = "电话组权限:" 注释 = "    安卓权限.读电话状态"
+            注释 = "    安卓权限.拨打电话" 注释 = "    安卓权限.添加语音邮件" 注释 = "    安卓权限.使用SIP视频" 注释 = "    安卓权限.读电话号码" 注释 = "    安卓权限.接听电话"
+            注释 = "在安卓9的时候,读写通话记录权限已经归到一个单独的权限组了." 注释 = "    安卓权限.读通话记录" 注释 = "    安卓权限.写通话记录" 注释 = "    安卓权限.监控拨出电话"
+            编辑时信息 = "0, 1E3FE1, 0, 0">
+    常量 通话记录 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.CALL_LOG 注释 = "通话记录组权限:" 注释 = "    安卓权限.读通话记录"
+            注释 = "    安卓权限.写通话记录" 注释 = "    安卓权限.监控拨出电话" 编辑时信息 = "0, 1E3FE1, 0, 0">
+    常量 附近设备 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.NEARBY_DEVICES
+            注释 = "安卓12以下系统蓝牙权限归属\"位置\"权限,从安卓12开始归属\"附近设备\"权限组." 注释 = "    安卓权限.蓝牙扫描" 注释 = "    安卓权限.蓝牙连接" 注释 = "    安卓权限.蓝牙广播"
+            注释 = "在安卓13之前,WIFI相关的权限归属定位权限组." 注释 = "    常用附加清单.权限_WIFI不定位" 编辑时信息 = "0, 1E3FE1, 0, 0">
+    常量 照片和视频 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.IMAGE_AND_VIDEO_MEDIA 注释 = "照片和视频组权限:"
+            注释 = "    安卓权限.读外部照片" 注释 = "    安卓权限.读外部视频" 注释 = "    安卓权限.读部分照片和视频" 编辑时信息 = "0, 1E3FE1, 0, 0">
+    常量 健康 <公开 类型 = 文本型 值 = @com.hjq.permissions.permission.PermissionGroups.HEALTH 注释 = "所有有关身体健康的权限都属于此权限组内"
+            编辑时信息 = "0, 1E3FE1, 0, 0">
+}
+
+# --
+
+类 权限集合类X <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "权限类X, 权限枚举器类X">
+
+类 权限数据集类X <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "权限类X, 权限集合类X">
+
+类 权限枚举器类X <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "权限类X">
+
+类 权限列表类X <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "权限类X, 权限集合类X, 权限列表枚举器类X">
+
+类 权限列表枚举器类X <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "权限类X, 权限枚举器类X">
+
+类 权限数组类X <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "权限类X, 权限列表类X">
+
+# ===
+
+类 运行时权限工具类 <公开 注释 = "本类存在严重问题,会导致权限无法正常申请,推荐使用最新的\"权限工具类\"." 注释 = "" @强制依赖 = "兼容系列基础类" @安卓.外部库 = "lib\\VoldpPermission.aar"
+        @废弃 = 警告>
+{
+
+    # @ public com.voldp.runtimepermission.VolPermission.Builder builder = com.voldp.runtimepermission.VolPermission.with(@dt<应用程序>.sGetApp ()).setPermissionListener(new com.voldp.runtimepermission.PermissionListener(){
+    # @     @Override
+    # @     public void onPermissionGranted() {
+    # @         @<已授予权限>();
+    # @     }
+    # @     @Override
+    # @     public void onPermissionDenied(java.util.List<String> deniedPermissions) {
+    # @         @<已拒绝权限>(deniedPermissions);
+    # @     }
+    # @     @Override public void showWindowPermissionDenyDialog() {} //弃
+    #
+    # @ });
+
+    方法 置需求权限 <公开 注释 = "添加所有所需要申请的权限." 折叠 @嵌入式方法 = "">
+    参数 需求权限 <类型 = 文本型 @可扩展 = "">
+    {
+        @ @sn<this>.builder.setPermissions(@<需求权限>)
+    }
+
+    方法 申请权限 <公开 注释 = "开始申请所需权限,申请结果将会在对应事件中返回." 折叠 @嵌入式方法 = "">
+    参数 是否为纵向 <类型 = 逻辑型 注释 = "为真则设置为纵向,为假则设置为横向." @默认值 = 真>
+    {
+        @ @sn<this>.builder.setScreenOrientation(@<是否为纵向> ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE).check()
+    }
+
+    方法 自动申请权限 <公开 注释 = "调用本方法将会自动获取本程序运行所需的所有权限,并筛选所有需运行时申请的权限发起申请,申请结果将会在对应事件中返回." 折叠>
+    参数 启用预申请提示 <类型 = 逻辑型 注释 = "指定是否在发起权限申请之前先显示一个对话框,向用户介绍权限用途或其他信息." @默认值 = 真>
+    参数 启用拒绝后提示 <类型 = 逻辑型 注释 = "指定是否在用户拒绝某权限后显示一个对话框,提示用户拒绝后的动作以及引导其进入设置启用权限." @默认值 = 真>
+    参数 拒绝后退出应用 <类型 = 逻辑型 注释 = "在权限被拒绝后是否直接结束当前应用." @默认值 = 真>
+    参数 预申请提示内容 <类型 = 文本型 注释 = "如启用了预申请提示,本参数指定提示框的具体内容." @默认值 = "本程序运行需要您授予权限">
+    参数 预申请提示标题 <类型 = 文本型 注释 = "如启用了预申请提示,本参数指定提示框的标题内容." @默认值 = "提示">
+    参数 预申请确定钮标题 <类型 = 文本型 注释 = "如启用了预申请提示,本参数指定提示框确定按钮的标题内容." @默认值 = "确定">
+    参数 拒绝后提示内容 <类型 = 文本型 注释 = "如启用了拒绝后提示,本参数指定提示框的具体内容." @默认值 = "您拒绝了权限导致本程序无法正常运行，请前往系统设置手动启用权限">
+    参数 拒绝后提示标题 <类型 = 文本型 注释 = "如启用了拒绝后提示,本参数指定提示框的标题内容." @默认值 = "提示">
+    参数 拒绝后关闭钮标题 <类型 = 文本型 注释 = "如启用了拒绝后提示,本参数指定提示框的关闭按钮标题内容." @默认值 = "关闭">
+    参数 拒绝后设置按钮 <类型 = 逻辑型 注释 = "如启用了拒绝后提示,是否在该提示框显示一个前往系统设置的按钮,以引导用户快速进入设置手动启用权限." @默认值 = 真>
+    参数 拒绝后设置钮标题 <类型 = 文本型 注释 = "如启用了拒绝后设置按钮,本参数指定该设置按钮的标题内容." @默认值 = "设置">
+    参数 是否为纵向 <类型 = 逻辑型 注释 = "为真则设置为纵向,为假则设置为横向." @默认值 = 真>
+    {
+        置需求权限数组 (取所需运行时权限 ())
+        如果 (启用预申请提示)
+        {
+            @ builder.setRationaleMessage(@<预申请提示内容>);
+            @ builder.setRationaleTitle(@<预申请提示标题>);
+            @ builder.setRationaleConfirmText(@<预申请确定钮标题>);
+        }
+        如果 (启用拒绝后提示)
+        {
+            @ builder.setDeniedMessage(@<拒绝后提示内容>);
+            @ builder.setDeniedTitle(@<拒绝后提示标题>);
+            @ builder.setDeniedCloseButtonText(@<拒绝后关闭钮标题>);
+            如果 (拒绝后设置按钮)
+            {
+                @ builder.setGotoSettingButton(true);
+                @ builder.setGotoSettingButtonText(@<拒绝后设置钮标题>);
+            }
+            否则
+            {
+                @ builder.setGotoSettingButton(false);
+            }
+        }
+        @ builder.setDeniedExitApp(@<拒绝后退出应用>);
+        申请权限 (是否为纵向)
+    }
+
+    方法 置需求权限数组 <注释 = "添加所有所需要申请的权限." 折叠 @嵌入式方法 = "">
+    参数 需求权限 <类型 = "文本型 []" @可扩展 = "">
+    {
+        @ @sn<this>.builder.setPermissions(@<需求权限>)
+    }
+
+    方法 取所需运行时权限 <公开 类型 = "文本型 []" 注释 = "获取当前程序运行所需的所有权限." 折叠 @禁止流程检查 = 真>
+    {
+        开始俘获异常 ()
+        {
+            @ return @dt<应用程序>.sGetApp ().getPackageManager().getPackageInfo(@dt<应用程序>.sGetApp ().getPackageName(), 0x00001000).requestedPermissions;
+        }
+        俘获所有异常 ()
+        {
+            返回 (空对象)
+        }
+    }
+
+    方法 已授予权限 <公开 定义事件 类型 = 整数 注释 = "当所需求的权限全部通过时本事件将被发送.">
+
+    方法 已拒绝权限 <公开 定义事件 类型 = 整数 注释 = "当所需求权限申请被拒绝时本事件将被发送.">
+    参数 被拒权限 <类型 = 文本列表类 注释 = "返回被拒绝的所有权限,如需求权限不在此列表内则表示该权限已被授予.">
+
+    方法 取应用使用情况权限状态 <公开 类型 = 逻辑型 注释 = "判断当前应用是否有权访问系统中应用的使用情况" 折叠 @安卓.权限需求 = 安卓权限.应用使用记录 @安卓.编译时系统需求 = 23 @禁止流程检查 = 真>
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        如果 (取安卓系统版本号 () >= 23)
+        {
+            @ android.app.AppOpsManager manager = (android.app.AppOpsManager)@<环境对象>.getSystemService(android.content.Context.APP_OPS_SERVICE);
+            @ return manager.checkOpNoThrow("android:get_usage_stats", android.os.Process.myUid(), @<环境对象>.getPackageName()) == android.app.AppOpsManager.MODE_ALLOWED;
+        }
+        返回 (真)
+    }
+
+    方法 申请应用使用情况权限 <公开 注释 = "打开系统设置中的应用使用情况授权列表,请自行指引用户进行开关授权,授权的结果将会在当前窗口的\"通知_获得返回数据\"中返回." 编辑时信息 = "A2218, 0, 0, 0"
+            @安卓.权限需求 = 安卓权限.应用使用记录>
+    参数 环境对象 <类型 = 安卓窗口 编辑时信息 = "A2218, 0, 0, 0">
+    参数 请求码 <类型 = 整数 注释 = "本参数将会在\"通知_获得返回数据\"方法中返回">
+    {
+        @ android.content.Intent intent = new android.content.Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS);
+        @ @<环境对象>.startActivityForResult(intent, @<请求码>);
+    }
+}

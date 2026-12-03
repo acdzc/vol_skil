@@ -1,0 +1,130 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.杂类2 <"">
+
+类 相对布局器 <公开 基础类 = 窗口容器组件 注释 = "相对布局（RelativeLayout）是一种根据父容器和兄弟控件作为参照来确定控件位置的布局方式"
+        注释 = "注:因界面设计器无法预览本组件效果,具体效果可观看安卓自带的案例演示." 编辑时信息 = "1C9FE3, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @java.导入 = "android.widget.RelativeLayout.LayoutParams"
+        @安卓.窗口组件.布局配置 = "native_class = android.widget.RelativeLayout\nicon = \"icon\\RelativeLayout.bmp\"\nadd_child_enabled = true\ncategory = \"基本容器组件\"\nhelper = \"layout_helper.LinearLayout.1\"\nself\n{\n attr\n    {\n        name = @orientation\n        shown_name = \"设计器显示方向\"\n        desc = \"指定设计器的显示方向,注意本属性并不等于最终效果.\"\n        data_type = string\n        detail_type = enum\n        default_value = vertical \n\n        item\n        {\n            name = @horizontal\n            shown_name = \"横向显示\"\n        }\n\n        item\n        {\n            name = @vertical\n            shown_name = \"纵向显示\"\n        }\n    }\n\n}\n\nchild\n{\n\n   attr\n    {\n        name = layout_alignParentTop\n        shown_name = \"顶对齐\"\n        desc = \"定义了子组件是否位于父组件的顶边位置.\\r\\n\"\n        data_type = boolean\n     }\n\n attr\n    {\n        name = layout_alignParentRight\n        shown_name = \"右对齐\"\n        desc = \"定义了子组件是否位于父组件的右边位置.\\r\\n\"\n        data_type = boolean\n     }\n\n attr\n    {\n        name = layout_alignParentBottom\n        shown_name = \"底对齐\"\n        desc = \"定义了子组件是否位于父组件的底边位置.\\r\\n\"\n        data_type = boolean\n     }\n\n attr\n    {\n        name = layout_alignParentLeft\n        shown_name = \"左对齐\"\n        desc = \"定义了子组件是否位于父组件的左边位置.\\r\\n\"\n        data_type = boolean\n     }\n\n\n attr\n    {\n        name = layout_centerInParent\n        shown_name = \"居中\"\n        desc = \"定义了子组件是否进行水平和垂直居中.\\r\\n\"\n        data_type = boolean\n     }\n\n attr\n    {\n        name = layout_centerHorizontal\n        shown_name = \"水平居中\"\n        desc = \"定义了子组件是否水平居中.\\r\\n\"\n        data_type = boolean\n     }\n\n attr\n    {\n        name = layout_centerVertical\n        shown_name = \"垂直居中\"\n        desc = \"定义了子组件是否垂直居中.\\r\\n\"\n        data_type = boolean\n     }\n\n attr\n    {\n        name = layout_alignWithParentIfMissing\n        shown_name = \"参考父组件\"\n        desc = \"如果对应的兄弟组件找不到的,则以父组件做参照物。.\\r\\n\"\n        data_type = boolean\n     }\n\n\n\n}">
+{
+
+    # @ @m<DEFINE_ABS_CONTROL> (相对布局器, RelativeLayout)
+
+    方法 相对锚点组件对齐方式 <公开 注释 = "设置组件和锚点组件直接的对齐方式">
+    参数 欲操作的组件 <类型 = 窗口组件 注释 = "提供要操作的组件" @常量参数 = 真>
+    参数 锚点组件 <类型 = 窗口组件 注释 = "提供锚点组件,务必保证锚点组件存在." @常量参数 = 真>
+    参数 布局规则1 <类型 = 相对布局规则 注释 = "设置布局规则1" @常量参数 = 真 "">
+    参数 布局规则2 <类型 = 相对布局规则 注释 = "设置布局规则2" @默认值 = 相对布局规则.无 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @ RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams)@<欲操作的组件>.GetView().getLayoutParams();
+        @ lp.addRule((int)@<布局规则1>, @<锚点组件>.GetView ().getId ());
+        @ if (@<布局规则2> != (@dt<相对布局规则>)-1)
+        @    lp.addRule((int)@<布局规则2>, @<锚点组件>.GetView ().getId ());
+        @ @<欲操作的组件>.GetView().setLayoutParams(lp) )
+    }
+
+    方法 _组件对齐方式
+    参数 欲操作的组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 规则1 <类型 = 相对布局规则 @常量参数 = 真>
+    参数 规则2 <类型 = 相对布局规则 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @ RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams)@<欲操作的组件>.GetView().getLayoutParams();
+        @ lp.addRule((int)@<规则1>, -1);
+        @ lp.addRule((int)@<规则2>, -1);
+        @ @<欲操作的组件>.GetView().setLayoutParams(lp) )
+    }
+
+    方法 置子组件左上角对齐 <公开 注释 = "位于父组件左上角" 折叠>
+    参数 欲操作的组件 <类型 = 窗口组件>
+    {
+        _组件对齐方式 (欲操作的组件, 相对布局规则.父组件_左对齐, 相对布局规则.父组件_顶对齐)
+    }
+
+    方法 置子组件顶居中对齐 <公开 注释 = "位于父组件顶边居中对齐" 折叠>
+    参数 欲操作的组件 <类型 = 窗口组件>
+    {
+        _组件对齐方式 (欲操作的组件, 相对布局规则.父组件_顶对齐, 相对布局规则.父组件_水平居中)
+    }
+
+    方法 置子组件右上角对齐 <公开 注释 = "位于父组件右上角对齐" 折叠>
+    参数 欲操作的组件 <类型 = 窗口组件>
+    {
+        _组件对齐方式 (欲操作的组件, 相对布局规则.父组件_右对齐, 相对布局规则.父组件_顶对齐)
+    }
+
+    方法 置子组件左居中对齐 <公开 注释 = "位于父组件左侧居中对齐" 折叠>
+    参数 欲操作的组件 <类型 = 窗口组件>
+    {
+        _组件对齐方式 (欲操作的组件, 相对布局规则.父组件_左对齐, 相对布局规则.父组件_垂直居中)
+    }
+
+    方法 置子组件居中对齐 <公开 注释 = "位于父组件水平和垂直居的中间位置">
+    参数 欲操作的组件 <类型 = 窗口组件>
+    {
+        _组件对齐方式 (欲操作的组件, 相对布局规则.父组件_居中, 相对布局规则.父组件_居中)
+    }
+
+    方法 置子组件右居中对齐 <公开 注释 = "位于父组件右边居中对齐">
+    参数 欲操作的组件 <类型 = 窗口组件>
+    {
+        _组件对齐方式 (欲操作的组件, 相对布局规则.父组件_右对齐, 相对布局规则.父组件_垂直居中)
+    }
+
+    方法 置子组件左下角对齐 <公开 注释 = "位于父组件左下角对齐">
+    参数 欲操作的组件 <类型 = 窗口组件>
+    {
+        _组件对齐方式 (欲操作的组件, 相对布局规则.父组件_左对齐, 相对布局规则.父组件_底对齐)
+    }
+
+    方法 置子组件底居中对齐 <公开 注释 = "位于父组件底边居中对齐">
+    参数 欲操作的组件 <类型 = 窗口组件>
+    {
+        _组件对齐方式 (欲操作的组件, 相对布局规则.父组件_底对齐, 相对布局规则.父组件_水平居中)
+    }
+
+    方法 置子组件右下角对齐 <公开 注释 = "位于父组件右下角对齐">
+    参数 欲操作的组件 <类型 = 窗口组件>
+    {
+        _组件对齐方式 (欲操作的组件, 相对布局规则.父组件_右对齐, 相对布局规则.父组件_底对齐)
+    }
+
+    方法 删除子组件布局规则 <公开>
+    参数 欲操作的组件 <类型 = 窗口组件>
+    参数 布局规则 <类型 = 相对布局规则>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @ RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams)@<欲操作的组件>.GetView().getLayoutParams();
+        @ lp.removeRule((int)@<布局规则>);
+        @ @<欲操作的组件>.GetView().setLayoutParams(lp) )
+    }
+}
+
+类 相对布局规则 <公开 注释 = "本常量类中的\"子组件_XX\"系列常量是相对布局内子组件(兄弟组件)之间的对齐方式." 注释 = "\"父组件_XX\"系列常量是相对布局内子组件在父组件中对齐方式."
+        @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 无 <公开 值 = -1>
+    常量 父组件_左对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_PARENT_LEFT 注释 = "将指定子组件在父容器的左边对齐">
+    常量 父组件_右对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_PARENT_RIGHT 注释 = "将指定子组件在父容器的右边对齐">
+    常量 父组件_顶对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_PARENT_TOP 注释 = "将指定子组件在父容器的顶边对齐">
+    常量 父组件_底对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_PARENT_BOTTOM 注释 = "将指定子组件在父容器的底边对齐">
+    常量 父组件_末端对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_PARENT_END 注释 = "将指定子组件在父容器的末端对齐">
+    常量 父组件_开始边缘对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_PARENT_START 注释 = "将指定子组件在父容器的开始边缘对齐">
+    常量 父组件_水平居中 <公开 值 = @android.widget.RelativeLayout.CENTER_HORIZONTAL 注释 = "将指定子组件在父容器进行水平居中">
+    常量 父组件_居中 <公开 值 = @android.widget.RelativeLayout.CENTER_IN_PARENT 注释 = "将指定子组件在父容器进行水平垂直居中">
+    常量 父组件_垂直居中 <公开 值 = @android.widget.RelativeLayout.CENTER_VERTICAL 注释 = "将指定子组件在父容器进行垂直居中">
+    常量 子组件_底边对齐顶边 <公开 值 = @android.widget.RelativeLayout.ABOVE 注释 = "将指定子组件的底边与锚点组件的顶边对齐">
+    常量 子组件_基线对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_BASELINE 注释 = "将指定子组件的基线与锚点组件的基线对齐">
+    常量 子组件_左对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_LEFT 注释 = "将指定子组件的左边和锚点组件的左边对齐">
+    常量 子组件_右对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_RIGHT 注释 = "将指定子组件的右边和锚点组件的右边对齐">
+    常量 子组件_顶对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_TOP 注释 = "将指定子组件的顶边与锚点组件的顶边对齐">
+    常量 子组件_底对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_BOTTOM 注释 = "将指定子组件的底边与锚点组件的底边对齐">
+    常量 子组件_末端对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_END 注释 = "将指定子组件的结束边与锚点组件的结束边对齐">
+    常量 子组件_开始边缘对齐 <公开 值 = @android.widget.RelativeLayout.ALIGN_START 注释 = "将指定子组件的开始边与锚点组件的开始边对齐">
+    常量 子组件_顶边对齐底边 <公开 值 = @android.widget.RelativeLayout.BELOW 注释 = "将指定子组件的顶边与锚点组件的底边对齐">
+    常量 子组件_开始结束对齐 <公开 值 = @android.widget.RelativeLayout.END_OF 注释 = "将子组件的开始边缘与锚点组件的结束边缘对齐">
+    常量 子组件_右边对齐左边 <公开 值 = @android.widget.RelativeLayout.LEFT_OF 注释 = "将子组件的右边缘与锚点组件的左边对齐">
+    常量 子组件_左边对齐右边 <公开 值 = @android.widget.RelativeLayout.RIGHT_OF 注释 = "将子组件的左边与锚点组件的右边对齐">
+    常量 子组件_结束开始对齐 <公开 值 = @android.widget.RelativeLayout.START_OF 注释 = "将子组件的结束边与锚点组件的开始边缘对齐">
+}

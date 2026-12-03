@@ -1,0 +1,68 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓
+
+类 评分选择器 <公开 基础类 = 窗口组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "提供一个使用微笑等级进行评分的组件."
+        注释 = "开源地址：https://github.com/sujithkanna/SmileyRating" 编辑时信息 = "D2A9D, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.外部库 = "lib\\smilerating.aar"
+        @安卓.窗口组件.布局配置 = "native_class = com.voldp.smilerating.SmileyRating\nicon = \"icon\\SmileyRating.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (评分选择器, SmileyRating, com.voldp.smilerating.SmileyRating)
+    #
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ GetSmileyRating().setSmileySelectedListener(new com.voldp.smilerating.SmileyRating.OnSmileySelectedListener(){
+        @     @Override
+        @     public void onSmileySelected(int type){
+        @         @<评分被选择>(type);
+        @     }
+        @ });
+
+    }
+
+    方法 禁用选择 <公开 属性写 注释 = "禁用当前评分组件的手动选择,禁用后仅可通过代码修改评分等级.">
+    参数 禁用 <类型 = 逻辑型>
+    {
+        @ GetSmileyRating ().disallowSelection (@<禁用>);
+    }
+
+    方法 现行评分等级 <公开 属性读 类型 = 整数 注释 = "获取当前所选中的评分等级." 返回值注释 = "0-4之间." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSmileyRating().getSelectedSmiley()
+    }
+
+    方法 置现行评分等级 <公开 注释 = "设置当前所选中的评分等级.">
+    参数 索引 <类型 = 整数 注释 = "0-4之间." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSmileyRating ().setRating (@<索引>))
+    }
+
+    方法 置评分等级名称 <公开 注释 = "设置各种等级所欲显示的标题名称.">
+    参数 索引 <类型 = 整数 注释 = "0-4之间." @常量参数 = 真>
+    参数 名称 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSmileyRating ().setTitle (@<索引>, @<名称>))
+    }
+
+    方法 置评分等级背景 <公开 注释 = "设置各种等级所欲显示的背景颜色.">
+    参数 索引 <类型 = 整数 注释 = "0-4之间." @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSmileyRating ().setFaceBackgroundColor (@<索引>, @<颜色>))
+    }
+
+    方法 置评分等级颜色 <公开 注释 = "设置各种等级所欲显示的颜色颜色.">
+    参数 索引 <类型 = 整数 注释 = "0-4之间." @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSmileyRating ().setFaceColor (@<索引>, @<颜色>))
+    }
+
+    方法 评分被选择 <公开 定义事件 类型 = 整数 注释 = "当用户点击评分选择后本事件将被发送.">
+    参数 索引 <类型 = 整数 注释 = "0-4之间的等级索引.">
+}

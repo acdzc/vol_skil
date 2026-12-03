@@ -1,0 +1,121 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件 <注释 = "开源地址：https://github.com/luozhanming/Captcha" 编辑时信息 = "26952E, 0, 0, 0">
+
+类 滑块验证码 <公开 基础类 = 线性布局器 编辑时信息 = "2DDFD2, 0, 0, 0" @文档 = "category = \"窗口组件\"" @安卓.外部库 = "libs\\captcha-1.1.2.aar"
+        @java.导入 = "com.luozm.captcha.Captcha"
+        @安卓.窗口组件.布局配置 = "native_class = com.luozm.captcha.Captcha\ndefault_event = \"解析完毕\"\nicon = \"icon\\Captcha.bmp\"\ncategory = \"扩展组件\"\nself\n{\n    attr\n    {\n        name = app.source\n        shown_name = \"验证码图片\"\n        desc = \"设置滑块验证码所显示的图片.\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n  attr\n    {\n        name = app.progressDrawable\n        shown_name = \"滑轨图\"\n        desc = \"设置滑轨所使用的可绘制资源\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = app.thumbDrawable\n        shown_name = \"滑块图\"\n        desc = \"设置滑块可绘制资源\\r\\n\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n\n    attr\n    {\n        name = app.max_fail_count\n        shown_name = \"最大失败次数\"\n        desc = \"设置最大验证失败次数\\r\\n\"\n        data_type = int\n    }\n\n    attr\n    {\n        name = app.blockSize\n        shown_name = \"缺块大小\"\n        desc = \"设置验证码缺块的尺寸,单位DP,默认为50DP.\\r\\n\"\n        data_type = double\n        detail_type = dim\n        default_value = 50\n    }\n\n   attr\n    {\n        name = app.mode\n        shown_name = \"滑块条状态\"\n        desc = \"指定本组件是否带滑块条,从而通过滑块条来控制验证码.\\r\\n\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = mode_bar\n            shown_name = \"显示滑块条\"\n            desc = \"设置组件带滑滑块条,当存在滑块条时只能通过拖拽滑块条实现验证.\\r\\n\"\n        }\n\n        item\n        {\n            name = mode_nonbar\n            shown_name = \"隐藏滑块条\"\n            desc = \"隐藏滑块条,当滑块隐藏时刻通过直接拖拽缺块图像实现验证.\\r\\n\"\n        }\n\n    }\n\n\n}"
+        @强制依赖 = "兼容系列基础类">
+{
+
+    # @begin
+    #  @m<DEFINE_CONTROL2> (滑块验证码, Captcha, com.luozm.captcha.Captcha)
+    # Captcha.CaptchaListener captchaListener = new Captcha.CaptchaListener(){
+    #             @Override  public String onAccess(long time) {
+    #               @dt<文本缓冲区> str = new @dt<文本缓冲区>();
+    #               @<验证通过>(time,str);
+    #               return String.valueOf(str);
+    #             }
+    #             @Override     public String onFailed(int failedCount) {
+    #               @dt<文本缓冲区> str = new @dt<文本缓冲区>();
+    #               @<验证失败>(failedCount,str);
+    #               return String.valueOf(str);
+    #             }
+    #             @Override   public String onMaxFailed() {
+    #               @dt<文本缓冲区> str = new @dt<文本缓冲区>();
+    #               @<验证超过次数>(str);
+    #               return String.valueOf(str);
+    #             } };
+    # @end
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ GetCaptcha().setCaptchaListener(captchaListener);//进行验证监听
+    }
+
+    方法 验证超过次数 <公开 定义事件 类型 = 整数 注释 = "当验证失败次数大于\"最大验证失败次数\"时,将触发本事件." 注释 = "可以在本事件下处理,进行账号封禁或限制账号登陆等操作.">
+    参数 验证失败文本 <类型 = 文本缓冲区 注释 = "用于返回验证超过次数时显示的文本.">
+
+    方法 验证失败 <公开 定义事件 类型 = 整数 注释 = "当验证失败后触发本事件">
+    参数 失败次数 <类型 = 整数 注释 = "返回失败次数">
+    参数 验证失败文本 <类型 = 文本缓冲区 注释 = "用于返回验证失败时显示的文本.">
+
+    方法 验证通过 <公开 定义事件 类型 = 整数 注释 = "当验证通过后触发本事件">
+    参数 耗时 <类型 = 长整数 注释 = "返回耗时多久验证通过,单位毫秒.">
+    参数 验证通过文本 <类型 = 文本缓冲区 注释 = "用于返回验证通过时显示的文本.">
+
+    方法 显示滑块条 <公开 属性读 类型 = 逻辑型 注释 = "返回滑块条是否被显示" @禁止流程检查 = 真>
+    {
+        @ return GetCaptcha ().getMode()==1 ? true : false;
+    }
+
+    方法 显示滑块条 <公开 属性写 注释 = "设置滑块条是否显示,当滑块条存在时通过滑块条进行滑动验证操作.">
+    参数 是否显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCaptcha ().setMode(@<是否显示>==true ? 1 : 2))
+    }
+
+    方法 滑块条文本颜色 <公开 属性写 注释 = "设置滑块上的文本颜色" @值细节类型 = 颜色>
+    参数 新颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCaptcha ().TextsetColor(@<新颜色>))
+    }
+
+    方法 最大验证失败次数 <公开 属性写 注释 = "设置最大失败验证次数,默认为5次.">
+    参数 次数 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCaptcha ().setMaxFailedCount(@<次数>))
+    }
+
+    方法 验证码图片 <公开 属性写 注释 = "设置显示的验证码图片">
+    参数 图片资源 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCaptcha ().setBitmap(@<图片资源>))
+    }
+
+    方法 缺块尺寸 <公开 属性写 注释 = "设置验证码缺块尺寸,单位像素.">
+    参数 尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCaptcha ().setBlockSize(@<尺寸>))
+    }
+
+    方法 清除失败次数 <公开 注释 = "清除失败次数">
+    {
+        @ @m<RUN_UI_ACTION> (GetCaptcha ().reset(true))
+    }
+
+    方法 隐藏状态文字 <公开 注释 = "将成功失败显示的文字隐藏">
+    {
+        @ @m<RUN_UI_ACTION> (GetCaptcha ().hideText())
+    }
+
+    方法 置验证码位图 <公开 注释 = "设置欲显示的验证码位图图像">
+    参数 位图对象 <类型 = 位图类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCaptcha ().setBitmap(@<位图对象>))
+    }
+
+    方法 置验证码URL地址 <公开 注释 = "设置指定网络图片当验证码使用" @安卓.权限需求 = 安卓权限.访问网络>
+    参数 URL地址 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCaptcha ().setBitmap(@<URL地址>))
+    }
+
+    方法 置滑块条样式 <公开 注释 = "设置滑块条显示样式">
+    参数 滑轨资源 <类型 = 可绘制资源 @常量参数 = 真>
+    参数 滑块资源 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCaptcha ().setSeekBarStyle(@<滑轨资源>,@<滑块资源>))
+    }
+
+    方法 取刷新图片框 <公开 类型 = 图片框 注释 = "取出刷新按钮的图片框" @禁止流程检查 = 真>
+    {
+        @ android.widget.ImageView refreshView = GetCaptcha ().refreshView;
+        @ @dt<图片框> image = new @dt<图片框> (refreshView.getContext(), refreshView);
+        @ image.@an<onInitControlContent> (refreshView.getContext(), null);
+        @ return image;
+    }
+}

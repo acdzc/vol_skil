@@ -1,0 +1,2915 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.Java.基本 <注释 = "Java网络操作支持功能" @文档 = "category = \"网络操作\"">
+
+类 网络地址类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类是对Internet协议(IP)地址的封装." 注释 = "本类的实例由IP地址和可能的相应主机名组成."
+        @别名 = "java.net.InetAddress" @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 完全限定域名 <公开 静态 属性读 类型 = 文本型 注释 = "获取此地址对象的完全限定域名" 返回值注释 = "返回该对象完全限定域名" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.getCanonicalHostName()
+    }
+
+    方法 IP地址文本 <公开 静态 属性读 类型 = 文本型 注释 = "读取该地址对象的原始IP地址,用文本表示." 返回值注释 = "返回原始IP地址." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.getHostAddress()
+    }
+
+    方法 主机名 <公开 静态 属性读 类型 = 文本型 注释 = "读取该地址对象的主机名,用文本表示." 返回值注释 = "返回主机名." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.getHostName()
+    }
+
+    方法 通配符地址 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查本对象是否为通配符类型地址." 返回值注释 = "为通配符地址则返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.isAnyLocalAddress()
+    }
+
+    方法 链接本地地址 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查本对象是否链接本地地址." 返回值注释 = "链接本地地址则返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.isLinkLocalAddress()
+    }
+
+    方法 回路地址 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查本对象是否为回路地址." 返回值注释 = "为回路地址则返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.isLoopbackAddress()
+    }
+
+    方法 全局多播地址 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查本对象是否为回全局多播地址." 返回值注释 = "为全局多播地址则返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.isMCGlobal()
+    }
+
+    方法 链路本地范围 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查本对象是否为链路本地范围的多播地址." 返回值注释 = "为链路本地范围的多播地址则返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.isMCLinkLocal()
+    }
+
+    方法 本地作用域节点 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查本对象是否为节点本地作用域的多播地址." 返回值注释 = "为节点本地作用域的多播地址则返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.isMCNodeLocal()
+    }
+
+    方法 本地作用域组织 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查本对象是否为组织本地作用域的多播地址." 返回值注释 = "为组织本地作用域的多播地址则返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.isMCOrgLocal()
+    }
+
+    方法 本地作用域站点 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查本对象是否为本地作用域站点的多播地址." 返回值注释 = "为本地作用域站点的多播地址则返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.isMCSiteLocal()
+    }
+
+    方法 多播地址 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查本对象是否为多播地址." 返回值注释 = "为多播地址则返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.isMulticastAddress()
+    }
+
+    方法 本地地址站点 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查本对象是否为本地地址站点的单播地址." 返回值注释 = "为本地地址站点的单播地址则返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.isSiteLocalAddress()
+    }
+
+    # 方法 ---
+
+    方法 取IP地址 <公开 静态 类型 = "字节[]" 注释 = "读取该地址对象的原始IP地址." 返回值注释 = "返回IP地址" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 网络地址类>
+    {
+        @ @<欲操作本对象>.getAddress()
+    }
+
+    方法 检查地址是否通畅 <公开 静态 类型 = 逻辑型 注释 = "测试该地址是否连接通畅." 返回值注释 = "如果通畅将返回真,否则假." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 网络地址类>
+    参数 超时 <类型 = 整数 注释 = "超时时间,单位:毫秒.">
+    {
+        @ @m<R_RUN_E>(false, @<欲操作本对象>.isReachable(@<超时>))
+    }
+
+    方法 检查地址是否通畅2 <公开 静态 类型 = 逻辑型 注释 = "测试该地址是否连接通畅." 返回值注释 = "如果通畅将返回真,否则假." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 网络地址类>
+    参数 失败重连 <类型 = 整数 注释 = "失败重连次数.">
+    参数 超时 <类型 = 整数 注释 = "超时时间,单位:毫秒.">
+    {
+        @ @m<R_RUN_E>(false, @<欲操作本对象>.isReachable(null, @<失败重连>, @<超时>))
+    }
+
+    # 静态方法 ---
+
+    方法 取主机所有网络地址 <公开 静态 类型 = "网络地址类[]" 注释 = "根据系统上配置的服务器名称返回其网络地址数组." 返回值注释 = "返回网络地址数组,出现错误将返回空对象." @禁止流程检查 = 真>
+    参数 参_主机名 <类型 = 文本型 注释 = "欲获取网络地址的主机">
+    {
+        @ @m<R_RUN_E>(null, java.net.InetAddress.getAllByName(@<参_主机名>))
+    }
+
+    方法 创建自主机名 <公开 静态 类型 = 网络地址类 注释 = "根据主机名创建的本网络地址对象" 返回值注释 = "创建成功返回本类实例对象,否则返回空对象" @禁止流程检查 = 真>
+    参数 参_主机名 <类型 = 文本型 注释 = "欲获取网络地址的主机名">
+    {
+        @ @m<R_RUN_E>(null, java.net.InetAddress.getByName(@<参_主机名>))
+    }
+
+    方法 创建自原始IP地址 <公开 静态 类型 = 网络地址类 注释 = "从原始IP地址创建的本网络地址对象" 返回值注释 = "创建成功返回本类实例对象,否则返回空对象" @禁止流程检查 = 真>
+    参数 地址 <类型 = "字节 []" 注释 = "欲获取网络地址的原始IP地址">
+    {
+        @ @m<R_RUN_E>(null, java.net.InetAddress.getByAddress(@<地址>))
+    }
+
+    方法 创建自地址及主机 <公开 静态 类型 = 网络地址类 注释 = "从原始IP地址以及主机名创建的本网络地址对象" 返回值注释 = "创建成功返回本类实例对象,否则返回空对象" @禁止流程检查 = 真>
+    参数 参_主机名 <类型 = 文本型 注释 = "欲获取网络地址的主机名">
+    参数 参_地址 <类型 = "字节 []" 注释 = "欲获取网络地址的原始IP地址">
+    {
+        @ @m<R_RUN_E>(null, java.net.InetAddress.getByAddress(@<参_主机名>, @<参_地址>))
+    }
+
+    方法 创建自本地主机 <公开 静态 类型 = 网络地址类 注释 = "从本地主机创建的本网络地址对象" 返回值注释 = "创建成功返回本类实例对象,否则返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(null, java.net.InetAddress.getLocalHost())
+    }
+
+    方法 创建回路地址 <公开 静态 类型 = 网络地址类 注释 = "从回路地址创建的本网络地址对象" 返回值注释 = "创建成功返回本类实例对象,否则返回空对象" @嵌入式方法 = "">
+    {
+        @ java.net.InetAddress.getLoopbackAddress()
+    }
+}
+
+# ===
+
+类 网络数据类 <公开 注释 = "本类为所有需要通过网络发送或接收数据的封装基础类">
+{
+    方法 异步接收数据 <公开 类型 = 逻辑型 注释 = "从所指定流中读入类中的所有数据,继承类必须覆盖本方法以从流中读取所需要的数据." 注释 = "注意:"
+            注释 = "  1. 本方法将在网络连接工作线程(非UI线程)中执行,所以不能执行除开访问本类中" 注释 = "成员之外的其它任何操作,以免发生多线程冲突;"
+            注释 = "  2. 如果在本方法内进行循环读入数据,请在每次循环前调用\"是否有中断请求\"方法" 注释 = "检查是否需要退出方法,一旦发现此方法调用返回真,就需要尽快从本方法中返回退出."
+            返回值注释 = "读取成功返回真,失败返回假(此时网络连接将被自动关闭)." @虚拟方法 = 可覆盖>
+    参数 流对象 <类型 = 输入流 注释 = "提供用作读取数据的输入流对象">
+    参数 数据输入对象 <类型 = 数据输入类 注释 = "提供基于\"流对象\"参数创建的数据输入对象." 注释 = "使用本对象或者\"流对象\"参数均可从网络中读取数据,但是最好不要混用.">
+    {
+        返回 (真)
+    }
+
+    方法 发送数据 <公开 类型 = 逻辑型 注释 = "继承类可以覆盖本方法以向流中发送数据,用作提供给\"网络连接类\"的\"发送数据对象\"方法使用." 注释 = "本方法在UI主线程中执行,不需要考虑多线程冲突."
+            返回值注释 = "发送成功返回真,失败返回假(此时网络连接将被自动关闭)." @虚拟方法 = 可覆盖>
+    参数 流对象 <类型 = 输出流 注释 = "提供用作发送数据的输出流对象">
+    参数 数据输出对象 <类型 = 数据输出类 注释 = "提供基于\"流对象\"参数创建的数据输出对象." 注释 = "使用本对象或者\"流对象\"参数均可写出数据到网络,但是最好不要混用.">
+    {
+        返回 (真)
+    }
+}
+
+# ===
+
+类 网络配置类 <公开 注释 = "提供相关网络配置信息" @文档 = "category = \"网络操作.辅助类\"" @java.导入 = "java.net.*" @安卓.权限需求 = 安卓权限.访问网络>
+{
+    变量 保持激活 <公开 类型 = 整数 值 = -1 注释 = "  当此选项值为1时,安卓系统会自动发送消息以保持网络连接始终处于激活状态." 注释 = "  -1表示不改变当前值." @属性变量 = 真>
+    变量 无延迟发送 <公开 类型 = 整数 值 = -1 注释 = "  当此选项值为1时,安卓系统会立即发送所需要发送的网络数据包,而不会等待整合." 注释 = "  注意: 设置本选项值为1将降低本网络连接的数据包发送效率."
+            注释 = "  -1表示不改变当前值." @属性变量 = 真>
+    变量 关闭等待时间 <公开 类型 = 整数 值 = -1 注释 = "  当本对象被关闭时如果还存在数据未被发送,本选项值指定最多等待其发送完毕的秒数." 注释 = "  选项值单位为秒.有效值在-1到65535之间,设置为0表示禁止本选项."
+            注释 = "  -1表示不改变当前值." @属性变量 = 真 "">
+    变量 接收缓冲区尺寸 <公开 类型 = 整数 值 = -1 注释 = "  指定本网络连接用作缓存所读入网络数据的缓冲区的尺寸,单位字节." 注释 = "  注意: 本尺寸值只是一个建议,安卓系统有可能使用更大尺寸的缓冲区."
+            注释 = "  -1表示不改变当前值." @属性变量 = 真 "">
+    变量 发送缓冲区尺寸 <公开 类型 = 整数 值 = -1 注释 = "  指定本网络连接用作缓存所发送网络数据的缓冲区的尺寸,单位字节." 注释 = "  注意: 本尺寸值只是一个建议,安卓系统有可能使用更大尺寸的缓冲区."
+            注释 = "  -1表示不改变当前值." @属性变量 = 真 "">
+    变量 服务类型 <公开 类型 = 整数 值 = -1 注释 = "  本选项值用作指定IPv4头信息中的\"服务类型\"(type-of-service)字段值,或者指定"
+            注释 = "IPv6头信息中的\"通行类别\"(traffic class)字段值." 注释 = "  注意: 操作系统可能会忽略本选项中所设置的值." 注释 = "  有效值在-1到255之间,-1表示不改变当前值." @属性变量 = 真
+            "">
+
+    方法 复制 <公开 注释 = "从其它本类对象复制内容">
+    参数 欲复制对象 <类型 = 网络配置类 注释 = "复制来源对象">
+    {
+        如果 (欲复制对象 != 本对象)
+        {
+            保持激活 = 欲复制对象.保持激活
+            无延迟发送 = 欲复制对象.无延迟发送
+            关闭等待时间 = 欲复制对象.关闭等待时间
+            接收缓冲区尺寸 = 欲复制对象.接收缓冲区尺寸
+            发送缓冲区尺寸 = 欲复制对象.发送缓冲区尺寸
+            服务类型 = 欲复制对象.服务类型
+        }
+    }
+
+    # @ public @sn<current_class> (@dt<网络配置类> objCopy) {
+    # @     @<复制> (objCopy);
+    # @ }
+    #
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # // 应用本类中的选项
+    # public void Apply (Socket objSocket) {
+    #     if (@<保持激活> > -1)
+    #         @m<RUN_E> (objSocket.setKeepAlive (@<保持激活> > 0))
+    #
+    #     if (@<无延迟发送> > -1)
+    #         @m<RUN_E> (objSocket.setTcpNoDelay (@<无延迟发送> > 0))
+    #
+    #     if (@<关闭等待时间> > -1)
+    #         @m<RUN_E> (objSocket.setSoLinger ((@<关闭等待时间> > 0), @<关闭等待时间>))
+    #
+    #     if (@<接收缓冲区尺寸> > -1)
+    #         @m<RUN_E> (objSocket.setReceiveBufferSize (@<接收缓冲区尺寸>))
+    #
+    #     if (@<发送缓冲区尺寸> > -1)
+    #         @m<RUN_E> (objSocket.setSendBufferSize (@<发送缓冲区尺寸>))
+    #
+    #     if (@<服务类型> > -1)
+    #         @m<RUN_E> (objSocket.setTrafficClass (@<服务类型>))
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 连接关闭原因 <公开 注释 = "提供\"网络连接类\"对象被关闭的具体原因" @文档 = "category = \"网络操作.辅助类\"" @常量类 = 整数>
+{
+    常量 空 <公开 值 = 0 注释 = "  仅用作占位,\"网络连接类\"不会接收到为此关闭原因的\"被关闭\"事件.">
+    常量 连接服务器失败 <公开 值 = -1 注释 = "  网络客户端使用\"连接\"方法连接所指定服务器时失败">
+    常量 发送数据失败 <公开 值 = -2 注释 = "  发送所指定数据时失败">
+    常量 接收数据失败 <公开 值 = -3 注释 = "  接收所指定数据时失败">
+    常量 被服务器关闭 <公开 值 = -4 注释 = "  当本对象由网络服务器创建且所处网络服务器对象被关闭时,将自动关闭本对象." 注释 = "如果该网络服务器对象的关闭原因不为主动调用其\"关闭\"方法关闭,则本对象将接"
+            注释 = "收到为此原因的\"被关闭\"事件.">
+}
+
+# ---
+
+类 套接字类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"网络操作.辅助类\"" @别名 = "java.net.Socket">
+
+类 网络连接类 <公开 注释 = "记录网络连接信息,提供网络连接后的相关操作支持." 注释 = "注意: 本类必须在UI主线程中执行" @java.导入 = "java.net.*" @安卓.权限需求 = 安卓权限.访问网络
+        @禁止创建对象 = 真>
+{
+
+    # 静态方法 ---
+
+    方法 取以太网IP <公开 静态 类型 = 文本型 注释 = "获取以太网IP(安卓设备插入网线后的IP地址)"
+            @java.导入 = "android.net.ConnectivityManager\nandroid.net.NetworkCapabilities\nandroid.net.Network\nandroid.net.LinkProperties\njava.net.InetAddress\njava.net.Inet4Address\nandroid.net.LinkAddress"
+            @禁止流程检查 = 真 @安卓.系统需求 = 21 @安卓.权限需求 = 安卓权限.获取网络状态>
+    {
+        @  ConnectivityManager cm = (ConnectivityManager) @dt<应用程序>.sGetApp().getSystemService(android.content.Context.CONNECTIVITY_SERVICE);
+        @ if (cm == null) return "";
+        @ Network[] networks = cm.getAllNetworks();
+        @ for (Network network : networks) {
+        @         NetworkCapabilities nc = cm.getNetworkCapabilities(network);
+        @         if (nc != null && nc.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
+        @             LinkProperties linkProperties = cm.getLinkProperties(network);
+        @             if (linkProperties != null) {
+        @                 for (LinkAddress linkAddress : linkProperties.getLinkAddresses()) {
+        @                     InetAddress address = linkAddress.getAddress();
+        @                     if (!address.isLoopbackAddress() && address instanceof Inet4Address) {
+        @                         return address.getHostAddress();
+        @                     }
+        @                 }
+        @             }
+        @         }
+        @     }
+        @ return "";
+    }
+
+    方法 清除DNS缓存 <公开 静态 注释 = "删除Java虚拟机DNS缓存中的所有入口记录" @嵌入式方法 = "">
+    {
+        @ java.net.InetAddress.clearDnsCache ()
+    }
+
+    方法 为数字IP地址 <公开 静态 类型 = 逻辑型 注释 = "返回所提供的文本是否为有效数字形式的IPv4或IPv6地址,如:\"192.168.0.1\"." @嵌入式方法 = "">
+    参数 欲检查地址文本 <类型 = 文本型 注释 = "提供所欲检查的IPv4或IPv6地址文本">
+    {
+        @ java.net.InetAddress.isNumeric (@<欲检查地址文本>)
+    }
+
+    方法 取所有本机地址 <公开 静态 类型 = 文本数组类 注释 = "返回本机的所有IP地址文本,如果未找到则返回无成员数组.">
+    {
+        变量 所返回IP列表 <类型 = 文本数组类>
+        @ try {  
+        @     java.util.Enumeration<NetworkInterface> nis = NetworkInterface.getNetworkInterfaces ();
+        @     while (nis.hasMoreElements ()) {  
+        @         java.util.Enumeration<InetAddress> ias = nis.nextElement ().getInetAddresses ();
+        @         while (ias.hasMoreElements ()) {  
+        @             InetAddress ia = ias.nextElement ();
+        @             if (ia instanceof Inet6Address == false &&  // 跳过ipv6地址
+        @                     ia.getHostAddress ().equals ("127.0.0.1") == false) {
+        @                 @<所返回IP列表>.add (ia.getHostAddress ());
+        @             }
+        @         }
+        @     }
+        @ } catch (Exception e) { }
+
+        返回 (所返回IP列表)
+    }
+
+    方法 取本机首地址 <公开 静态 类型 = 文本型 注释 = "返回第一个本机IP地址文本,如无则返回空文本.">
+    {
+        变量 IP列表 <参考 类型 = 文本数组类>
+        IP列表 = 取所有本机地址 ()
+        如果 (IP列表.是否为空 ())
+        {
+            返回 ("")
+        }
+        否则
+        {
+            返回 (IP列表.取成员 (0))
+        }
+    }
+
+    # 成员变量 ---
+
+    变量 用户数据 <公开 类型 = 信息数据类 注释 = "用作用户在本对象中保存相关自定义数据" @属性变量 = 真>
+
+    # 事件 ---
+
+    方法 数据发送成功 <公开 定义事件 类型 = 整数 注释 = "当所欲发送的数据发送成功后产生本事件">
+    参数 发送操作ID <类型 = 整数 注释 = "为当发送数据时所提供的\"发送操作ID\"参数值">
+    参数 自定义参数对象 <类型 = 对象类 注释 = "为当发送数据时所提供的\"自定义参数对象\"参数值">
+    参数 已发送数据尺寸 <类型 = 整数 注释 = "提供本次发送操作所发送出去数据的尺寸,必定大于等于0.">
+
+    方法 数据接收成功 <公开 定义事件 类型 = 整数 注释 = "当所欲接收的数据接收成功后产生本事件">
+    参数 接收操作ID <类型 = 整数 注释 = "  为当调用\"接收数据对象\"方法时所提供的\"接收操作ID\"参数值">
+    参数 自定义参数对象 <类型 = 对象类 注释 = "  为当调用\"接收数据对象\"方法时所提供的\"自定义参数对象\"参数值">
+    参数 所接收数据对象 <类型 = 网络数据类 注释 = "  提供本次所接收到的数据对象,其具体数据类型为调用\"接收数据对象\"方法时所提供" 注释 = "的\"所欲接收的数据类\",必定不为空对象.">
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "当本对象因为某种原因被动关闭后将发送本事件." 注释 = "除开用户主动调用\"关闭\"方法关闭本对象,其它任何时候本对象一旦被关闭,就必定会接收到本事件.">
+    参数 关闭原因 <类型 = 连接关闭原因 注释 = "提供本对象被关闭的具体原因,注意不可能为\"空\".">
+    参数 相关值 <类型 = 整数 注释 = "当\"关闭原因\"参数为以下原因时,提供相关附加信息:" 注释 = "  1. 连接服务器失败: -1:初始化对象失败; -2:超时失败; -3:其它原因导致的连接失败"
+            注释 = "  2. 发送数据失败: 提供对应的发送操作ID(在调用数据发送方法时所提供的\"发送操作ID\"参数值);"
+            注释 = "  3. 接收数据失败: 提供对应的接收操作ID(在调用数据接收方法时所提供的\"接收操作ID\"参数值);" 注释 = "  其它情况下本参数值无意义且为0.">
+    参数 相关信息 <类型 = 文本型 注释 = "提供关闭时的相关具体信息">
+
+    # 属性 ---
+
+    方法 对方地址 <公开 属性读 类型 = 文本型 注释 = "返回本对象所连接到的目的主机地址IP文本." 注释 = "如果本对象尚未连接或已经被关闭,将返回空文本." @禁止流程检查 = 真>
+    {
+        @ return m_strPeerAddress;
+    }
+
+    方法 对方端口 <公开 属性读 类型 = 整数 注释 = "返回本对象所连接到的目的主机的端口." 注释 = "如果本对象尚未连接或已经被关闭,将返回0." @禁止流程检查 = 真>
+    {
+        @ return m_nPeerPort;
+    }
+
+    方法 本地地址 <公开 属性读 类型 = 文本型 注释 = "返回本对象连接到目的主机时所绑定到的本地地址IP文本." 注释 = "如果本对象尚未连接或已经被关闭,将返回空文本." @禁止流程检查 = 真>
+    {
+        @ return m_strLocalAddress;
+    }
+
+    方法 本地端口 <公开 属性读 类型 = 整数 注释 = "返回本对象连接到目的主机时所绑定到的本地端口." 注释 = "如果本对象尚未连接或已经被关闭,将返回-1." @禁止流程检查 = 真>
+    {
+        @ return m_nLocalPort;
+    }
+
+    方法 是否已关闭 <公开 属性读 类型 = 逻辑型 注释 = "返回本对象是否已经被关闭" @禁止流程检查 = 真>
+    {
+        @ return (m_objSocket == null);
+    }
+
+    方法 是否已连接 <公开 属性读 类型 = 逻辑型 注释 = "返回本对象是否已经连接到了对方主机" @禁止流程检查 = 真>
+    {
+        @ return (m_objSocket != null && m_objSocket.isConnected ());
+    }
+
+    方法 套接字 <公开 类型 = 套接字类 注释 = "返回当前套接字对象,为空对象表示本对象尚未初始化/初始化失败/已经被关闭." @禁止流程检查 = 真>
+    {
+        @ return m_objSocket;
+    }
+
+    # 动态方法 ---
+
+    方法 关闭 <公开 注释 = "关闭本对象所对应的网络连接,本对象被关闭后将不能再进行网络操作." 注释 = "本对象不再使用后,应该将其关闭." 注释 = "注意: 调用本方法关闭对象不会发送\"被关闭\"事件.">
+    {
+        @ CloseSocket (cs_nNotifyNormal, @<连接关闭原因.空>, 0, "");
+    }
+
+    方法 发送数据 <公开 注释 = "发送指定字节数组中的所有已有数据到已经连接的网络主机." 注释 = "发送数据成功后将通过投递\"数据发送成功\"事件来反馈具体的发送结果."
+            注释 = "注意,在以下情况中将不会投递\"数据发送成功\"事件:" 注释 = "  1. 本对象已经被关闭(\"是否已关闭\"属性返回真)或发送操作未实际完成前本对象被关闭;" 注释 = "  2. 发送失败(此时本对象将自动关闭);"
+            注释 = "  3. 所提供的\"发送操作ID\"参数值为0;" 注释 = "注意:" 注释 = "  一旦发送数据失败,本对象将自动关闭,用户程序将接收到\"被关闭\"事件.">
+    参数 所欲发送的数据 <类型 = "字节 []" 注释 = "  提供所欲发送的具体数据. 注意调用本方法后,不能再修改此数组内容.">
+    参数 发送操作ID <类型 = 整数 注释 = "  提供用作在\"数据发送成功\"事件中反馈的ID值,以标记本次发送操作,为0表示无,此时将" 注释 = "不会发送\"数据发送成功\"反馈事件." @默认值 = 0>
+    参数 自定义参数对象 <类型 = 对象类 注释 = "  提供用作在\"数据发送成功\"事件中反馈的自定义参数对象值" @默认值 = 空对象>
+    {
+        @ if (m_objSender != null)
+        @     m_objSender.Send  (@<发送操作ID>, @<自定义参数对象>, @<所欲发送的数据>);
+    }
+
+    方法 发送流数据 <公开 注释 = "  发送指定字节数组输出流中的所有已有数据到已经连接的网络主机,发送完毕后将自动清空该" 注释 = "流中的已有数据."
+            注释 = "  发送数据成功后将通过投递\"数据发送成功\"事件来反馈具体的发送结果." 注释 = "  注意,在以下情况中将不会投递\"数据发送成功\"事件:"
+            注释 = "    1. 本对象已经被关闭(\"是否已关闭\"属性返回真)或发送操作未实际完成前本对象被关闭;" 注释 = "    2. 发送失败(此时本对象将自动关闭);"
+            注释 = "    3. 所提供的\"发送操作ID\"参数值为0;" 注释 = "  注意:" 注释 = "    一旦发送数据失败,本对象将自动关闭,用户程序将接收到\"被关闭\"事件.">
+    参数 所欲发送的数据 <类型 = 字节数组输出流 注释 = "  提供所欲发送的具体数据">
+    参数 发送操作ID <类型 = 整数 注释 = "  提供用作在\"数据发送成功\"事件中反馈的ID值,以标记本次发送操作,为0表示无,此时将不会" 注释 = "发送\"数据发送成功\"反馈事件." @默认值 = 0>
+    参数 自定义参数对象 <类型 = 对象类 注释 = "  提供用作在\"数据发送成功\"事件中反馈的自定义参数对象值" @默认值 = 空对象>
+    {
+        发送数据 (所欲发送的数据.取已写入数据 (), 发送操作ID, 自定义参数对象)
+        所欲发送的数据.清空 ()  // 清空流,以备以后继续使用.
+    }
+
+    方法 发送数据对象 <公开 注释 = "发送指定网络数据类对象中的所有已有数据到已经连接的网络主机." 注释 = "发送数据成功后将通过投递\"数据发送成功\"事件来反馈具体的发送结果."
+            注释 = "注意,在以下情况中将不会投递\"数据发送成功\"事件:" 注释 = "  1. 本对象已经被关闭(\"是否已关闭\"属性返回真)或发送操作未实际完成前本对象被关闭;" 注释 = "  2. 发送失败(此时本对象将自动关闭);"
+            注释 = "  3. 所提供的\"发送操作ID\"参数值为0;" 注释 = "注意:" 注释 = "  一旦发送数据失败,本对象将自动关闭,用户程序将接收到\"被关闭\"事件.">
+    参数 所欲发送的数据对象 <类型 = 网络数据类 注释 = "  提供所欲发送的具体数据对象,该类必须为\"网络数据类\"的继承类,而且必须覆盖实现了其" 注释 = "\"发送数据\"方法.">
+    参数 发送操作ID <类型 = 整数 注释 = "  提供用作在\"数据发送成功\"事件中反馈的ID值,以标记本次发送操作,为0表示无,此时将不会" 注释 = "发送\"数据发送成功\"反馈事件." @默认值 = 0>
+    参数 自定义参数对象 <类型 = 对象类 注释 = "  提供用作在\"数据发送成功\"事件中反馈的自定义参数对象值" @默认值 = 空对象>
+    {
+        变量 输出流对象 <类型 = 字节数组输出流>
+        如果 (所欲发送的数据对象.发送数据 (输出流对象, 数据输出流.创建 (输出流对象).取输出对象 ()) == 假)
+        {
+            @ CloseSocket (cs_nNotifyNormal, @<连接关闭原因.发送数据失败>, @<发送操作ID>, "用户程序网络数据类对象的\"发送数据\"方法返回假");  // 关闭本对象
+        }
+        否则
+        {
+            发送流数据 (输出流对象, 发送操作ID, 自定义参数对象)
+        }
+    }
+
+    方法 接收数据对象 <公开 注释 = "  从网络连接中接收所指定的对象数据." 注释 = "  接收成功后将通过对应发送\"数据接收成功\"事件来反馈具体的所接收数据." 注释 = "  注意,在以下情况中将不会发送\"数据接收成功\"事件:"
+            注释 = "    1. 网络连接已经被关闭(\"是否已关闭\"属性返回真)或接收操作未实际完成前本对象被关闭;" 注释 = "    2. 接收数据失败(此时本对象将自动关闭)." 注释 = "  注意:"
+            注释 = "    一旦接收数据对象失败或者\"网络数据类\"的\"异步接收数据\"方法返回假,本对象将自动关闭," 注释 = "用户程序将接收到\"被关闭\"事件." @嵌入式方法 = "">
+    参数 所欲接收的数据类 <类型 = 网络数据类 注释 = "  提供所欲接收数据对象的数据类型,该类必须为\"网络数据类\"的继承类,而且必须覆盖实现了其" 注释 = "\"异步接收数据\"方法." @需求类型 = 数据类型>
+    参数 接收操作ID <类型 = 整数 注释 = "  提供用作在\"数据接收成功\"事件中反馈的ID值,以标记本次接收操作." @默认值 = 0>
+    参数 自定义参数对象 <类型 = 对象类 注释 = "  提供用作在\"数据接收成功\"事件中反馈的自定义参数对象值" @默认值 = 空对象>
+    {
+        @ @sn<this>.ReceiveDataObject (@<接收操作ID>, @<自定义参数对象>, @<所欲接收的数据类>.class)
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # void NotifySendDataSucceeded (Socket objSocket, int id, Object objUser, int nSendedDataSize) {
+    #     if (objSocket == m_objSocket)
+    #         @<数据发送成功> (id, objUser, nSendedDataSize);
+    # }
+    #
+    # void NotifyReveiveDataSucceeded (Socket objSocket, int id, Object objUser, @dt<网络数据类> objReceiver) {
+    #     if (objSocket == m_objSocket)
+    #         @<数据接收成功> (id, objUser, objReceiver);
+    # }
+    #
+    # void NotifyCloseSocket (Socket objSocket, int nNotifySendMode, @dt<连接关闭原因> reason, int info, String strMessage) {
+    #     if (objSocket == m_objSocket)
+    #         CloseSocket (nNotifySendMode, reason, info, strMessage);
+    # }
+    #
+    # // 重置连接相关信息
+    # void ResetConnectionInfo () {
+    #     m_strPeerAddress = m_strLocalAddress = "";
+    #     m_nPeerPort = 0;
+    #     m_nLocalPort = -1;
+    # }
+    #
+    # public void FillConnectionInfo () {
+    #     ResetConnectionInfo ();
+    #
+    #     @m<RUN_E> (
+    #         InetAddress adr = m_objSocket.getLocalAddress ();
+    #         m_strLocalAddress = (adr.isAnyLocalAddress () ? "" : adr.getHostAddress ());
+    #         m_nLocalPort = m_objSocket.getLocalPort ();
+    #
+    #         adr = m_objSocket.getInetAddress ();
+    #         m_strPeerAddress = (adr == null ? "" : adr.getHostAddress ());
+    #         m_nPeerPort = m_objSocket.getPort () )
+    # }
+    #
+    # public void ReceiveDataObject (int id, Object objUser, Class clsDataObject) {
+    #     if (m_objReceiver != null)
+    #         m_objReceiver.Receive (id, objUser, clsDataObject);
+    # }
+    #
+    # //--
+    #
+    # // 用作记录待发送数据
+    # static class SendDataInfo {
+    #     SendDataInfo (int id, Object objUser, byte[] binSend) {
+    #         m_id = id;
+    #         m_objUser = objUser;
+    #         m_binSend = binSend;
+    #     }
+    #
+    #     int m_id;  // 操作ID
+    #     Object m_objUser;  // 用户自定义参数对象
+    #     byte[] m_binSend;  // 所需要发送的数据,必定不为空对象.
+    # }
+    #
+    # // 数据发送器
+    # class SocketDataSender {
+    #     SocketDataSender (Socket objSocket) {
+    #         m_objSendSocket = objSocket;
+    #     }
+    #
+    #     void Send (int id, Object objUser, byte[] binSend) {
+    #         synchronized (this) {
+    #             if (m_atomSenderExit.get () == false) {
+    #                 m_lstSendingData.add (new SendDataInfo (id, objUser, binSend));
+    #                 notify ();
+    #             }
+    #         }
+    #     }
+    #
+    #     void Exit () {
+    #         synchronized (this) {
+    #             if (m_atomSenderExit.get ())
+    #                 return;
+    #
+    #             m_atomSenderExit.set (true);
+    #             m_lstSendingData.clear ();
+    #             if (m_objSendSocket.isClosed () == false)
+    #                 @m<RUN_E> (m_objSendSocket.close ())
+    #             notify ();
+    #         }
+    #     }
+    #
+    #     void LoopOnThread () {
+    #         LoopOnThread2 ();
+    #         synchronized (this) {
+    #             m_atomSenderExit.set (true);
+    #         }
+    #     }
+    #
+    #     private void LoopOnThread2 () {
+    #         while (m_atomSenderExit.get () == false) {
+    #             Object[] arySendingData;
+    #             Socket objSendSocket;
+    #             synchronized (this) {
+    #                 while (m_lstSendingData.isEmpty ()) {
+    #                     @m<RUN_E> (wait ())
+    #
+    #                     if (m_atomSenderExit.get ())
+    #                         return;
+    #                 }
+    #
+    #                 arySendingData = m_lstSendingData.toArray ();
+    #                 m_lstSendingData.clear ();
+    #                 objSendSocket = m_objSendSocket;
+    #             }
+    #
+    #             if (arySendingData == null || arySendingData.length == 0)  // 容错
+    #                 continue;
+    #
+    #             int idCurrent = ((SendDataInfo)arySendingData [0]).m_id;
+    #
+    #             try {
+    #                 java.io.OutputStream os = objSendSocket.getOutputStream ();
+    #
+    #                 for (Object obj : arySendingData) {
+    #                     if (m_atomSenderExit.get ())
+    #                         break;
+    #
+    #                     final SendDataInfo objData = (SendDataInfo)obj;
+    #                     idCurrent = objData.m_id;
+    #
+    #                     // 发送数据,获得所发送数据尺寸.
+    #                     int nSendedDataSize;
+    #                     if (objData.m_binSend != null && objData.m_binSend.length > 0) {
+    #                         os.write (objData.m_binSend);
+    #                         nSendedDataSize = objData.m_binSend.length;
+    #                     }
+    #                     else
+    #                         nSendedDataSize = 0;
+    #
+    #                     // 通知用户
+    #                     if (idCurrent != 0 && m_atomSenderExit.get () == false) {  // 需要通知用户?
+    #                         final Socket objSendSocket2 = objSendSocket;
+    #                         final int idCurrent2 = idCurrent;
+    #                         final int nSendedDataSize2 = nSendedDataSize;
+    #                         @m<RUN_ON_UI_THREAD> (NotifySendDataSucceeded (objSendSocket2, idCurrent2, objData.m_objUser, nSendedDataSize2))
+    #                     }
+    #                 }
+    #
+    #                 os.flush ();
+    #             } catch (Exception e) {
+    #                 if (m_atomSenderExit.get () == false) {
+    #                     final Socket objSendSocket2 = objSendSocket;
+    #                     final int idCurrent2 = idCurrent;
+    #                     final String strMessage = "发送数据失败: " + e.getMessage ();
+    #                     @m<RUN_ON_UI_THREAD> (NotifyCloseSocket (objSendSocket2, cs_nNotifyNormal,
+    #                             @<连接关闭原因.发送数据失败>, idCurrent2, strMessage))
+    #                 }
+    #                 return;
+    #             }
+    #         }
+    #     }
+    #
+    #     private java.util.List<SendDataInfo> m_lstSendingData = new java.util.ArrayList<SendDataInfo> ();  // 用作记录所有需要发送的数据
+    #     private Socket m_objSendSocket;
+    #     private final java.util.concurrent.atomic.AtomicBoolean m_atomSenderExit = new java.util.concurrent.atomic.AtomicBoolean ();
+    # }
+    #
+    # //--
+    #
+    # // 用作记录待接收数据
+    # static class ReceiveDataInfo {
+    #     ReceiveDataInfo (int id, Object objUser, Class clsData) {
+    #         m_id = id;
+    #         m_objUser = objUser;
+    #         m_clsData = clsData;
+    #     }
+    #
+    #     int m_id;  // 操作ID
+    #     Object m_objUser;  // 用户自定义参数对象
+    #     Class m_clsData;  // 所接收数据对象的class,必定不为空对象.
+    # }
+    #
+    # // 数据接收器
+    # class SocketDataReceiver {
+    #     SocketDataReceiver (Socket objSocket) {
+    #         m_objReceiveSocket = objSocket;
+    #     }
+    #
+    #     void Receive (int id, Object objUser, Class clsData) {
+    #         synchronized (this) {
+    #             if (m_atomReceiverExit.get () == false) {
+    #                 m_lstReceivingData.add (new ReceiveDataInfo (id, objUser, clsData));
+    #                 notify ();
+    #             }
+    #         }
+    #     }
+    #
+    #     void Exit () {
+    #         synchronized (this) {
+    #             if (m_atomReceiverExit.get ())
+    #                 return;
+    #
+    #             m_atomReceiverExit.set (true);
+    #             m_lstReceivingData.clear ();
+    #
+    #             if (m_streamInput != null)
+    #                 @m<RUN_E> (m_streamInput.close ())
+    #             if (m_objReceiveSocket.isClosed () == false)
+    #                 @m<RUN_E> (m_objReceiveSocket.close ())
+    #
+    #             // 避免在用户的"异步接收数据"方法里面等待
+    #             if (m_objReceiverThread != null && m_objReceiverThread != Thread.currentThread ())
+    #                 @m<RUN_E> (m_objReceiverThread.interrupt ())
+    #
+    #             notify ();
+    #         }
+    #     }
+    #
+    #     void LoopOnThread () {
+    #         LoopOnThread2 ();
+    #
+    #         synchronized (this) {
+    #             m_atomReceiverExit.set (true);
+    #         }
+    #     }
+    #
+    #     private void LoopOnThread2 () {
+    #         m_objReceiverThread = Thread.currentThread ();  // 记录当前接收线程
+    #
+    #         while (m_atomReceiverExit.get () == false) {
+    #             Object[] aryReceivingData;
+    #             Socket objReceiveSocket;
+    #             java.io.DataInputStream streamInput;
+    #             synchronized (this) {
+    #                 while (m_lstReceivingData.isEmpty ()) {
+    #                     @m<RUN_E> (wait ())
+    #
+    #                     if (m_atomReceiverExit.get ())
+    #                         return;
+    #                 }
+    #
+    #                 aryReceivingData = m_lstReceivingData.toArray ();
+    #                 m_lstReceivingData.clear ();
+    #
+    #                 if (aryReceivingData == null || aryReceivingData.length == 0)  // 容错
+    #                     continue;
+    #
+    #                 if (m_streamInput == null) {
+    #                     try {
+    #                         m_streamInput = new java.io.DataInputStream (m_objReceiveSocket.getInputStream ());
+    #                     } catch (Exception e) {
+    #                         final int id = ((ReceiveDataInfo)aryReceivingData [0]).m_id;
+    #                         final String strMessage = "打开输入流失败: " + e.getMessage ();
+    #                         @m<RUN_ON_UI_THREAD> (NotifyCloseSocket (m_objReceiveSocket, cs_nNotifyNormal,
+    #                                 @<连接关闭原因.接收数据失败>, id, strMessage))
+    #                         return;
+    #                     }
+    #                 }
+    #
+    #                 streamInput = m_streamInput;
+    #                 objReceiveSocket = m_objReceiveSocket;
+    #             }
+    #
+    #             for (Object obj : aryReceivingData) {
+    #                 if (m_atomReceiverExit.get ())
+    #                     break;
+    #
+    #                 final ReceiveDataInfo objData = (ReceiveDataInfo)obj;
+    #
+    #                 try {
+    #                     // 创建一个接收对象实例
+    #                     final @dt<网络数据类> objReceiver = (@dt<网络数据类>)objData.m_clsData.newInstance ();
+    #
+    #                     if (objReceiver.@n<网络数据类.异步接收数据> (streamInput, streamInput)) {  // 接收成功?
+    #                         if (m_atomReceiverExit.get () == false) {
+    #                             final Socket objReceiveSocket2 = objReceiveSocket;
+    #                             @m<RUN_ON_UI_THREAD> (NotifyReveiveDataSucceeded (objReceiveSocket2, objData.m_id, objData.m_objUser, objReceiver))  // 通知用户
+    #                         }
+    #                     }
+    #                     else {
+    #                         if (m_atomReceiverExit.get () == false) {
+    #                             final Socket objReceiveSocket2 = objReceiveSocket;
+    #                             @m<RUN_ON_UI_THREAD> (NotifyCloseSocket (objReceiveSocket2, cs_nNotifyNormal,
+    #                                     @<连接关闭原因.接收数据失败>, objData.m_id, "接收数据失败: 用户程序网络数据类的\"异步接收数据\"方法返回假"))
+    #                         }
+    #                         return;
+    #                     }
+    #                 } catch (Exception e) {
+    #                     if (m_atomReceiverExit.get () == false) {
+    #                         final Socket objReceiveSocket2 = objReceiveSocket;
+    #                         final String strMessage = "接收数据失败: " + e.getMessage ();
+    #                         @m<RUN_ON_UI_THREAD> (NotifyCloseSocket (objReceiveSocket2, cs_nNotifyNormal,
+    #                                 @<连接关闭原因.接收数据失败>, objData.m_id, strMessage))
+    #                     }
+    #                     return;
+    #                 }
+    #             }
+    #         }
+    #     }
+    #
+    #     private java.util.List<ReceiveDataInfo> m_lstReceivingData = new java.util.ArrayList<ReceiveDataInfo> ();  // 用作记录所有需要接收的数据
+    #     private Socket m_objReceiveSocket;
+    #     private java.io.DataInputStream m_streamInput;  // 用作记录输入流
+    #     private Thread m_objReceiverThread;  // 用作记录接收工作线程
+    #     private final java.util.concurrent.atomic.AtomicBoolean m_atomReceiverExit = new java.util.concurrent.atomic.AtomicBoolean ();
+    # }
+    #
+    # //---
+    #
+    # Socket m_objSocket;  // 记录当前套接字对象,为null表示本对象初始化失败或者已经被关闭.
+    # private SocketDataSender m_objSender;
+    # private SocketDataReceiver m_objReceiver;
+    #
+    # // 用作记录连接后的相关信息
+    # private String m_strPeerAddress = "", m_strLocalAddress = "";  // 用作记录建立连接后的对方和本地地址
+    # private int m_nPeerPort = 0, m_nLocalPort = -1;  // 用作记录建立连接后的对方和本地端口
+    #
+    # // ---
+    #
+    # private int m_nInitState;  // 记录初始化操作状态. 0:开始初始化; 1:初始化成功; -1:初始化失败
+    #
+    # // 本对象的初始化函数,返回是否初始化成功.
+    # boolean init (final String strProxyHost, final int nProxyPort, final Socket objConnectedSocket,
+    #         final java.util.concurrent.ExecutorService objThreadPool, final @dt<网络配置类> setting) {
+    #
+    #     // 建立对应的可执行对象
+    #     Runnable r = new Runnable () {
+    #         @Override public void run () {
+    #             try {
+    #                 if (objConnectedSocket != null) {
+    #                     m_objSocket = objConnectedSocket;
+    #                     FillConnectionInfo ();
+    #                 }
+    #                 else if (strProxyHost == null || strProxyHost.isEmpty ())
+    #                     m_objSocket = new Socket ();
+    #                 else
+    #                     m_objSocket = new Socket (new Proxy (Proxy.Type.SOCKS, new InetSocketAddress (strProxyHost, nProxyPort)));
+    #
+    #                 if (setting != null)
+    #                     setting.Apply (m_objSocket);  // 应用配置信息
+    #                 m_objSender = new SocketDataSender (m_objSocket);
+    #                 m_objReceiver = new SocketDataReceiver (m_objSocket);
+    #
+    #                 // 启动发送线程
+    #                 Runnable runSend = new Runnable () {
+    #                     @Override public void run () {
+    #                         m_objSender.LoopOnThread ();
+    #                     }
+    #                 } ;
+    #                 if (objThreadPool != null)
+    #                     objThreadPool.execute (runSend); 
+    #                 else
+    #                     new Thread (runSend).start ();
+    #                 
+    #                 // 通知初始化结束
+    #                 synchronized (@dt<网络连接类>.this) {
+    #                     m_nInitState = 1;  // 设置初始化成功标志
+    #                     @dt<网络连接类>.this.notify ();
+    #                 }
+    #
+    #                 // 开始接收数据
+    #                 m_objReceiver.LoopOnThread ();
+    #             }
+    #             catch (Exception e) {
+    #                 // 通知初始化结束
+    #                 synchronized (@dt<网络连接类>.this) {
+    #                     m_nInitState = -1;  // 设置初始化失败标志
+    #                     @dt<网络连接类>.this.notify ();
+    #                 }
+    #             }
+    #         }
+    #     } ;
+    #
+    #     //---
+    #
+    #     CloseSocket (cs_nNotifyNone, @<连接关闭原因.空>, 0, "");  // 关闭可能存在的先前内容
+    #     m_nInitState = 0;  // 设置为开始初始化
+    #
+    #     try {
+    #         if (objThreadPool != null)
+    #             objThreadPool.execute (r); 
+    #         else
+    #             new Thread (r).start ();
+    #
+    #         // 等待初始化结束
+    #         synchronized (this) {
+    #             while (m_nInitState == 0) {
+    #                 @m<RUN_E> (wait ())
+    #             }
+    #
+    #             if (m_nInitState == 1)  // 初始化成功?
+    #                 return true;
+    #         }
+    #     } catch (Exception e) { }
+    #
+    #     // 不发送通知,调用方需要根据本方法返回值来判断处理.
+    #     CloseSocket (cs_nNotifyNone, @<连接关闭原因.空>, 0, "");
+    #
+    #     if (objConnectedSocket != null)
+    #         @m<RUN_E> (objConnectedSocket.close ())
+    #
+    #     return false;  // 返回初始化失败
+    # }
+    #
+    # // 关闭本对象
+    # void CloseSocket (final int nNotifySendMode, final @dt<连接关闭原因> reason, final int info, final String strMessage) {
+    #     if (m_objSender != null) {
+    #         m_objSender.Exit ();
+    #         m_objSender = null;
+    #     }
+    #
+    #     if (m_objReceiver != null) {
+    #         m_objReceiver.Exit ();
+    #         m_objReceiver = null;
+    #     }
+    #
+    #     ResetConnectionInfo ();  // 重置连接相关信息
+    #     
+    #     if (m_objSocket != null) {  // 先前存在被成功创建的Socket?
+    #         if (m_objSocket.isClosed () == false)
+    #             @m<RUN_E> (m_objSocket.close ())  // 关闭Socket
+    #         m_objSocket = null;
+    #
+    #         // 发送通知
+    #         SendNotify (nNotifySendMode, reason, info, strMessage);
+    #     }
+    # }
+    #
+    # // 发送通知
+    # //   nNotifySendMode: 为以下常量之一
+    # public static final int cs_nNotifyNormal = 0;  // 正常发送通知
+    # public static final int cs_nNotifyNone = 1;  // 不通知子类和用户程序
+    # public static final int cs_nNotNotifySubClass = 2;  // 不通知子类
+    # void SendNotify (final int nNotifySendMode, final @dt<连接关闭原因> reason, final int info, final String strMessage) {
+    #     if (nNotifySendMode != cs_nNotifyNone) {  // 需要发送通知?
+    #         // 通知子类
+    #         if (nNotifySendMode != cs_nNotNotifySubClass)  // 需要通知子类?
+    #             @m<RUN_E> (OnSocketClosed ())
+    #
+    #         // 通知用户程序
+    #         if (reason != @<连接关闭原因.空>)  // 不发送"空"事件
+    #             @<被关闭> (reason, info, strMessage);
+    #     }
+    # }
+    #
+    # // 用作通知继承类Socket已经被关闭
+    # void OnSocketClosed () {
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 网络客户端 <公开 基础类 = 网络连接类 注释 = "提供网络客户端操作支持" 注释 = "注意: 本类必须在UI主线程中执行" @java.导入 = "java.net.*" @安卓.权限需求 = 安卓权限.访问网络>
+{
+
+    # 事件 ---
+
+    方法 连接成功 <公开 定义事件 类型 = 整数 注释 = "当连接操作成功后产生本事件">
+
+    # 方法 ---
+
+    方法 连接 <公开 注释 = "连接所指定地址的服务器,操作结束后将通过\"连接结果\"事件进行反馈." 注释 = "如果本对象先前尚未关闭,将自动被关闭(不会发送\"被关闭\"事件)."
+            注释 = "注意: 必须等到接收到\"连接成功\"事件后才能进行后续网络操作.">
+    参数 欲连接服务器地址 <类型 = 文本型 注释 = "  提供欲连接服务器的地址,可以是IP地址或主机名." @常量参数 = 真>
+    参数 欲连接服务器端口 <类型 = 整数 注释 = "  提供欲连接服务器的端口号" @常量参数 = 真>
+    参数 最长等待时间 <类型 = 整数 注释 = "  提供等待连接成功的最长时间. 单位毫秒,为0表示无限等待." 注释 = "  注意: 等待操作并不在本方法中进行,而在网络连接工作线程中进行.也就是说,"
+            注释 = "无论本参数设置为任何值,调用本方法都会立即返回." @默认值 = 0 @常量参数 = 真>
+    参数 网络配置信息 <类型 = 网络配置类 注释 = "  提供相关配置信息,为空对象表示无." @默认值 = 空对象>
+    参数 代理服务器地址 <类型 = 文本型 注释 = "  提供所使用代理服务器的网络地址,可以是IP或者主机名. 为空文本表示无." @默认值 = "">
+    参数 代理服务器端口 <类型 = 整数 注释 = "  提供所使用代理服务器的端口号,仅当\"代理服务器地址\"不为空文本时有效." @默认值 = 0>
+    {
+        @ if (init (@<代理服务器地址>, @<代理服务器端口>, null, null, @<网络配置信息>) == false)
+        {
+            @ SendNotify (cs_nNotifyNormal, @<连接关闭原因.连接服务器失败>, -1, "初始化对象失败");
+            返回
+        }
+
+        @ final Socket objSocket = m_objSocket;
+
+        @ new Thread (new Runnable () {
+        @     @Override public void run () {
+        @         int res = -3;  // 其它失败
+        @         String strMessage;
+
+        @         try {
+        @             objSocket.connect (new InetSocketAddress (@<欲连接服务器地址>, @<欲连接服务器端口>), @<最长等待时间>);
+
+        @             if (objSocket.isConnected ()) {
+        @                 // 发送用户通知
+        @                 @m<RUN_ON_UI_THREAD> (
+        @                     if (objSocket == m_objSocket) {  // 事件未过时?
+        @                         FillConnectionInfo ();
+        @                         @<连接成功> ();
+        @                     } )
+        @                 return;
+        @             }
+
+        @             strMessage = "取连接信息失败";
+        @         }
+        @         catch (java.net.SocketTimeoutException e) {  // 连接超时?
+        @             res = -2;  // 超时失败
+        @             strMessage = "连接服务器超时: " + e.getMessage ();
+        @         }
+        @         catch (Exception e) {
+        @             strMessage = "连接服务器失败: " + e.getMessage ();
+        @         }
+
+        @         final int res2 = res;
+        @         final String strMessage2 = strMessage;
+        @         @m<RUN_ON_UI_THREAD> (NotifyCloseSocket (objSocket, cs_nNotifyNormal,
+        @                 @<连接关闭原因.连接服务器失败>, res2, strMessage2))
+        @     }
+        @ } ).start ();
+    }
+
+    # @end
+}
+
+# ===
+
+类 监听关闭原因 <公开 注释 = "提供\"网络服务器\"对象的监听被关闭的具体原因" @文档 = "category = \"网络操作.辅助类\"" @常量类 = 整数>
+{
+    常量 空 <公开 值 = 0 注释 = "仅用作占位,\"网络服务器\"不会接收到为此关闭原因的\"被关闭\"事件.">
+    常量 监听初始化失败 <公开 值 = -1 注释 = "开始监听所指定地址/端口时失败">
+    常量 等待连接失败 <公开 值 = -2 注释 = "等待客户连接时出错">
+}
+
+# ---
+
+类 网络服务器 <公开 注释 = "提供网络服务器端操作支持" 注释 = "注意: 本类必须在UI主线程中执行" @java.导入 = "java.net.*" @安卓.权限需求 = 安卓权限.访问网络>
+{
+
+    # 事件 ---
+
+    方法 客户端进入 <公开 定义事件 类型 = 整数 注释 = "  当有新的客户端连接到本服务器时,产生本事件." 注释 = "  用户可以在接收到本事件后在\"所进入的客户端\"对象的\"用户数据\"成员内初始化"
+            注释 = "设置相关的对话用数据,以及挂接其事件到用户自己的类以处理相关网络操作通知." 注释 = "  提示: 如需检测客户端的离开,可以定时向其发送测试用数据,然后接收处理该对"
+            注释 = "象的\"被关闭\"事件即可. 原理: 一旦连接断开导致数据发送失败,其所对应的客户" 注释 = "端对象就会被自动关闭且自动发送\"被关闭\"事件.">
+    参数 新客户端对象 <类型 = 网络连接类 注释 = "提供新进入的客户端连接对象,必定不为空对象." 注释 = "可以挂接其事件到用户自己的类以处理相关网络操作通知.">
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "当本对象因为某种原因被动关闭后将发送本事件." 注释 = "除开用户主动调用\"关闭\"方法关闭本对象,其它任何时候本对象一旦被关闭,就必定会接收到本事件.">
+    参数 关闭原因 <类型 = 监听关闭原因 注释 = "提供本对象被关闭的具体原因,注意不可能为\"监听关闭原因.空\".">
+    参数 相关信息 <类型 = 文本型 注释 = "提供关闭时的相关具体信息">
+
+    方法 是否发送广播 <公开 定义事件 类型 = 整数 注释 = "  在调用广播数据发送方法过程中,对每个客户端发送此事件,以决定是否确认发送被广播" 注释 = "数据到该客户端." 返回值注释 = "返回-1表示不发送,否则为发送.">
+    参数 客户端对象 <类型 = 网络连接类 注释 = "  提供即将被发送广播数据的客户端连接对象,必定不为空对象.">
+    参数 发送操作ID <类型 = 整数 注释 = "  提供用作在客户端连接对象的\"数据发送成功\"事件中反馈的ID值,以标记本次发送操作," 注释 = "为0表示无,此时将不会发送\"数据发送成功\"反馈事件." @默认值 = 0>
+    参数 自定义参数对象 <类型 = 对象类 注释 = "  提供用作在客户端连接对象的\"数据发送成功\"事件中反馈的自定义参数对象" @默认值 = 空对象>
+
+    # 属性 ---
+
+    方法 本地地址 <公开 属性读 类型 = 文本型 注释 = "返回本对象所监听的本地地址IP文本." 注释 = "如果本对象尚未开始监听或已经被关闭,将返回空文本." @禁止流程检查 = 真>
+    {
+        @ return m_strServerLocalAddress;
+    }
+
+    方法 本地端口 <公开 属性读 类型 = 整数 注释 = "返回本对象连接到目的主机时所绑定到的本地端口." 注释 = "如果本对象尚未开始监听或已经被关闭,将返回-1." @禁止流程检查 = 真>
+    {
+        @ return m_nServerLocalPort;
+    }
+
+    方法 是否已关闭 <公开 属性读 类型 = 逻辑型 注释 = "返回本对象是否已经被关闭" @禁止流程检查 = 真>
+    {
+        @ return (m_atomListenThreadRunningState.get () == 0);
+    }
+
+    # 普通方法 ---
+
+    方法 关闭所有客户端 <公开 注释 = "关闭当前所有已经连接进来的客户端连接对象">
+    {
+        变量 所有客户端 <参考 类型 = "网络连接类 []">
+        变量 客户端数目 <类型 = 整数>
+        变量 索引变量 <类型 = 整数>
+        所有客户端 = 取所有客户端 ()
+        客户端数目 = 取数组成员数 (所有客户端)
+        循环 (, 客户端数目, 索引变量)
+        {
+            所有客户端 [索引变量].关闭 ()
+        }
+    }
+
+    方法 广播数据 <公开 注释 = "发送指定字节数组中的所有已有数据到已经连接的所有客户端">
+    参数 所欲发送的数据 <类型 = "字节 []" 注释 = "  提供所欲发送的具体数据">
+    参数 所欲排除的客户 <类型 = 网络连接类 注释 = "  提供此次广播不发送到的客户对象,为空对象表示无." @默认值 = 空对象>
+    参数 发送操作ID <类型 = 整数 注释 = "  提供用作在客户端连接对象的\"数据发送成功\"事件中反馈的ID值,以标记本次发送操作," 注释 = "为0表示无,此时将不会发送\"数据发送成功\"反馈事件." @默认值 = 0>
+    参数 自定义参数对象 <类型 = 对象类 注释 = "  提供用作在客户端连接对象的\"数据发送成功\"事件中反馈的自定义参数对象" @默认值 = 空对象>
+    {
+        变量 所有客户端 <参考 类型 = "网络连接类 []">
+        变量 客户端数目 <类型 = 整数>
+        变量 索引变量 <类型 = 整数>
+        所有客户端 = 取所有客户端 ()
+        客户端数目 = 取数组成员数 (所有客户端)
+        循环 (, 客户端数目, 索引变量)
+        {
+            如果 (所有客户端 [索引变量] != 所欲排除的客户 && 是否发送广播 (所有客户端 [索引变量]) != -1)
+            {
+                所有客户端 [索引变量].发送数据 (所欲发送的数据, 发送操作ID, 自定义参数对象)
+            }
+        }
+    }
+
+    方法 广播流数据 <公开 注释 = "  发送指定字节数组输出流中的所有已有数据到已经连接的所有客户端,发送完毕后将自动清空该" 注释 = "流中的已有数据.">
+    参数 所欲发送的数据 <类型 = 字节数组输出流 注释 = "  提供所欲发送的具体数据">
+    参数 所欲排除的客户 <类型 = 网络连接类 注释 = "  提供此次广播不发送到的客户对象,为空对象表示无." @默认值 = 空对象>
+    参数 发送操作ID <类型 = 整数 注释 = "  提供用作在客户端连接对象的\"数据发送成功\"事件中反馈的ID值,以标记本次发送操作," 注释 = "为0表示无,此时将不会发送\"数据发送成功\"反馈事件." @默认值 = 0>
+    参数 自定义参数对象 <类型 = 对象类 注释 = "  提供用作在客户端连接对象的\"数据发送成功\"事件中反馈的自定义参数对象" @默认值 = 空对象>
+    {
+        广播数据 (所欲发送的数据.取已写入数据 (), 所欲排除的客户, 发送操作ID, 自定义参数对象)
+        所欲发送的数据.清空 ()  // 清空流,以备以后继续使用.
+    }
+
+    方法 广播数据对象 <公开 类型 = 逻辑型 注释 = "发送指定网络数据类中的所有已有数据到已经连接的所有客户端" 返回值注释 = "成功返回真,失败返回假.">
+    参数 所欲发送的数据对象 <类型 = 网络数据类 注释 = "  提供所欲发送的具体数据对象,该类必须为\"网络数据类\"的继承类,而且必须覆盖实现了其" 注释 = "\"发送数据\"方法.">
+    参数 所欲排除的客户 <类型 = 网络连接类 注释 = "  提供此次广播不发送到的客户对象,为空对象表示无." @默认值 = 空对象>
+    参数 发送操作ID <类型 = 整数 注释 = "  提供用作在客户端连接对象的\"数据发送成功\"事件中反馈的ID值,以标记本次发送操作," 注释 = "为0表示无,此时将不会发送\"数据发送成功\"反馈事件." @默认值 = 0>
+    参数 自定义参数对象 <类型 = 对象类 注释 = "  提供用作在客户端连接对象的\"数据发送成功\"事件中反馈的自定义参数对象" @默认值 = 空对象>
+    {
+        变量 输出流对象 <类型 = 字节数组输出流>
+        如果 (所欲发送的数据对象.发送数据 (输出流对象, 数据输出流.创建 (输出流对象).取输出对象 ()))
+        {
+            广播流数据 (输出流对象, 所欲排除的客户, 发送操作ID, 自定义参数对象)
+            返回 (真)
+        }
+        返回 (假)
+    }
+
+    方法 监听 <公开 注释 = "开始进行监听. 如果当前已经正在监听,将不进行任何处理直接返回." 注释 = "如果进行监听失败,将自动关闭本对象并发送\"被关闭\"事件." @禁止流程检查 = 真>
+    参数 所欲监听的端口 <类型 = 整数 注释 = "提供所欲监听的本地端口号" @常量参数 = 真>
+    参数 所欲监听的本地地址 <类型 = 文本型 注释 = "如果本机具有多个本地地址(譬如具有多张网卡),可以指定具体监听那一个." 注释 = "为空文本表示监听第一个本地地址." @默认值 = "" @常量参数 = 真>
+    参数 接收缓冲区尺寸 <类型 = 整数 注释 = "设置本对象接收缓冲区的尺寸,为0表示使用默认值." @默认值 = 0 @常量参数 = 真>
+    参数 客户网络配置信息 <类型 = 网络配置类 注释 = "提供客户端连接进来后所设置的配置信息,为空对象表示无." @默认值 = 空对象>
+    {
+        // 建立监听线程可执行对象
+        @ Runnable r = new Runnable () {
+        @     @Override public void run () {
+        @         @m<RUN_E> (my_listen ())
+
+        @         synchronized (@dt<网络服务器>.this) {
+        @             m_atomListenThreadRunningState.set (0);  // 恢复到未运行状态
+        @             @dt<网络服务器>.this.notify ();
+        @         }
+        @     }
+
+        @     void my_listen () {
+        @         ServerSocket objServerSocket;
+
+        @         try {
+        @             if (@<所欲监听的本地地址> == null || @<所欲监听的本地地址>.isEmpty ())
+        @                 objServerSocket = new ServerSocket (@<所欲监听的端口>);
+        @             else
+        @                 objServerSocket = new ServerSocket (@<所欲监听的端口>, 50, InetAddress.getByName (@<所欲监听的本地地址>));
+        @         }
+        @         catch (Exception e) {
+        @             synchronized (@dt<网络服务器>.this) {
+        @                 m_strStartupErrorMessage = "监听初始化失败: " + e.getMessage ();  // 记录错误信息
+        @             }
+        @             return;
+        @         }
+
+        @         if (@<接收缓冲区尺寸> > 0)
+        @             @m<RUN_E> (objServerSocket.setReceiveBufferSize (@<接收缓冲区尺寸>))
+
+        @         // 通知监听已经启动
+        @         synchronized (@dt<网络服务器>.this) {
+        @             m_objServerSocket = objServerSocket;
+
+        @             @m<RUN_E> (
+        @                 final InetAddress adr = objServerSocket.getInetAddress ();
+        @                 m_strServerLocalAddress = (adr == null ? "" : adr.getHostAddress ());
+        @                 m_nServerLocalPort = objServerSocket.getLocalPort ())
+
+        @             m_atomListenThreadRunningState.set (2);  // 设置为正在监听状态
+        @             @dt<网络服务器>.this.notify ();
+        @         }
+
+        @         final ServerSocket objServerSocket2 = objServerSocket;
+
+        @         try {
+        @             while (m_atomListenThreadRunningState.get () != -1) {
+        @                 // 监听并加入新进入的客户端
+        @                 final Socket objClientSocket = objServerSocket2.accept ();
+        @                 @m<RUN_ON_UI_THREAD> (NotifyAddClient (objServerSocket2, objClientSocket))
+        @             }
+        @         }
+        @         catch (Exception e) {
+        @             if (m_atomListenThreadRunningState.get () != -1) {
+        @                 final String strMessage = "等待连接失败: " + e.getMessage ();
+        @                 @m<RUN_ON_UI_THREAD> (NotifyCloseServerSocket (objServerSocket2, @<监听关闭原因.等待连接失败>, strMessage))
+        @             }
+        @         }
+        @     }
+        @ };
+
+        // --
+
+        @ synchronized (this) {
+        @     if (m_atomListenThreadRunningState.get () != 0)  // 监听线程正在运行?
+        @         return;
+        @     m_atomListenThreadRunningState.set (1);  // 设置监听线程正在启动标志
+        @ }
+
+        @ m_setting = (@<客户网络配置信息> != null ? new @dt<网络配置类> (@<客户网络配置信息>) : null);  // 复制使用,避免被外部更改.
+        @ m_strStartupErrorMessage = "";  // 初始化
+
+        @ new Thread (r).start ();
+
+        // 等待初始化完毕
+        @ synchronized (this) {
+        @     while (m_atomListenThreadRunningState.get () == 1) {
+        @         @m<RUN_E> (wait ())
+        @     }
+
+        @     if (m_objServerSocket == null)
+        @         @<被关闭> (@<监听关闭原因.监听初始化失败>, m_strStartupErrorMessage);
+        @ }
+    }
+
+    方法 关闭 <公开 注释 = "立即关闭本对象,如果当前正在进行监听,则停止监听." 注释 = "本对象使用完毕后,应该调用本方法将其关闭." 注释 = "注意:" 注释 = "  1. 调用本方法关闭对象不会发送\"被关闭\"事件;"
+            注释 = "  2. 调用本方法关闭对象时将导致所有连接进来的客户端对象被自动关闭," 注释 = "这些客户端对象也不会接收到\"被关闭\"事件.">
+    {
+        @ CloseServerSocket (@<监听关闭原因.空>, "");
+    }
+
+    方法 取所有客户端 <公开 类型 = "网络连接类 []" 注释 = "返回当前所有已经连接进来的客户端连接对象" @禁止流程检查 = 真>
+    {
+        @ return m_lstClients.toArray (new @dt<网络连接类> [0]);
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # private ServerSocket m_objServerSocket;
+    # private @dt<网络配置类> m_setting;
+    # private java.util.concurrent.ExecutorService m_objThreadPool = java.util.concurrent.Executors.newCachedThreadPool ();  // 创建线程池
+    # private java.util.List<@dt<网络连接类>> m_lstClients = new java.util.ArrayList<@dt<网络连接类>> ();  // 用作保存所有连接进来的客户端
+    # // 用作记录当前监听线程的运行状态: 0:未运行; 1:开始启动监听; 2:启动监听成功; -1:正在退出.
+    # private final java.util.concurrent.atomic.AtomicInteger m_atomListenThreadRunningState = new java.util.concurrent.atomic.AtomicInteger ();
+    # private String m_strServerLocalAddress = "";  // 用作记录开始监听后的本地地址
+    # private int m_nServerLocalPort = -1;  // 用作记录开始监听后的本地端口
+    #
+    # String m_strStartupErrorMessage;  // 启动时临时使用
+    #
+    # void NotifyAddClient (ServerSocket objServerSocket, Socket objClientSocket) {
+    #     if (objClientSocket == null)
+    #         return;
+    #
+    #     if (m_objServerSocket != objServerSocket) {  // 过期的事件?
+    #         @m<RUN_E> (objClientSocket.close ())
+    #     }
+    #     else {
+    #         MyClientSocket objClient = new MyClientSocket ();
+    #
+    #         if (objClient.init (null, 0, objClientSocket, m_objThreadPool, m_setting)) {  // 初始化成功?
+    #             m_lstClients.add (objClient);
+    #             @<客户端进入> (objClient);
+    #         }
+    #     }
+    # }
+    #
+    # void NotifyCloseServerSocket (final ServerSocket objServerSocket, final @dt<监听关闭原因> reason, final String strMessage) {
+    #     if (m_objServerSocket == objServerSocket)  // 不为过期的事件?
+    #         CloseServerSocket (reason, strMessage);
+    # }
+    #
+    # // 客户端套接字对象
+    # class MyClientSocket extends @dt<网络连接类> {
+    #     public MyClientSocket () {
+    #     }
+    #
+    #     // 注意: 本方法可能在UI线程或者工作线程中被调用
+    #     @Override void OnSocketClosed () {
+    #         m_lstClients.remove (this);  // 删除已经关闭的客户端记录
+    #     }
+    # }
+    #
+    # void CloseServerSocket (@dt<监听关闭原因> reason, String strMessage) {
+    #     // 重置连接相关信息
+    #     m_strServerLocalAddress = "";
+    #     m_nServerLocalPort = -1;
+    #
+    #     // 关闭所有客户端
+    #     if (m_lstClients.isEmpty () == false) {
+    #         // 避免主动关闭本对象时客户端用户程序接收到事件
+    #         int nClientReason = (reason == @<监听关闭原因.空> ? @<连接关闭原因.空> : @<连接关闭原因.被服务器关闭>);
+    #         String strClientMessage = "被服务器关闭: " + strMessage;
+    #
+    #         for (@dt<网络连接类> objClient : m_lstClients) {
+    #             objClient.CloseSocket (@dt<网络连接类>.cs_nNotNotifySubClass, nClientReason, 0, strClientMessage);
+    #         }
+    #
+    #         m_lstClients.clear ();
+    #     }
+    #
+    #     // 关闭Socket,中断可能正在进行中的网络阻塞操作.
+    #     if (m_objServerSocket != null && m_objServerSocket.isClosed () == false)
+    #         @m<RUN_E> (m_objServerSocket.close ())
+    #
+    #     // 等待监听线程退出
+    #     synchronized (this) {
+    #         if (m_atomListenThreadRunningState.get () != 0) {
+    #             m_atomListenThreadRunningState.set (-1);
+    #
+    #             while (m_atomListenThreadRunningState.get () != 0) {
+    #                 @m<RUN_E> (wait ())
+    #             }
+    #         }
+    #     }
+    #
+    #     if (m_objServerSocket != null) {
+    #         m_objServerSocket = null;
+    #
+    #         // 发送被关闭事件
+    #         if (reason != @<监听关闭原因.空>)  // 不发送"空"事件
+    #             @<被关闭> (reason, strMessage);
+    #     }
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 数据报套接字类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"网络操作.辅助类\"" @别名 = "java.net.DatagramSocket">
+
+类 数据报收发器 <公开 注释 = "用作处理数据报的发送和接收" @java.导入 = "java.net.*" @安卓.权限需求 = 安卓权限.访问网络>
+{
+
+    # 事件 ---
+
+    方法 数据接收完毕 <公开 定义事件 类型 = 整数 注释 = "当数据接收处理完毕(成功/失败)后产生本事件">
+    参数 接收操作ID <类型 = 整数 注释 = "为当调用\"接收数据\"方法时所提供的\"接收操作ID\"参数值">
+    参数 自定义参数对象 <类型 = 对象类 注释 = "为当调用\"接收数据\"方法时所提供的\"自定义参数对象\"参数值">
+    参数 所接收到的数据 <类型 = "字节 []" 注释 = "提供所具体接收到的数据,如果接收失败/超时,将为空对象." 注释 = "注意:" 注释 = "  1. 根据数据报网络协议的特性,并不保证数据的完整和正确性,"
+            注释 = "在使用此数据前请进行有效性检查;" 注释 = "  2. 如果所接收到数据的实际尺寸大于调用\"接收数据\"方法时所" 注释 = "提供的\"欲接收数据的最大尺寸\"参数值,该数据将被截断;"
+            注释 = "  3. 数据中的有效数据尺寸由\"所接收到数据的尺寸\"参数提供.">
+    参数 所接收到数据的尺寸 <类型 = 整数 注释 = "提供在\"所接收到的数据\"字节数组参数中被填入的有效数据尺寸">
+    参数 数据来源网络地址 <类型 = 文本型 注释 = "  如果\"所接收到的数据\"不为空对象(即接收成功),提供发送此数" 注释 = "据过来的主机的网络IP地址(此时必定为有效IP地址文本),否则为" 注释 = "空文本.">
+    参数 数据来源网络端口 <类型 = 整数 注释 = "  如果\"所接收到的数据\"不为空对象(即接收成功),提供发送此数" 注释 = "据过来的主机的网络端口号,否则无意义.">
+
+    # 方法 ---
+
+    方法 取局域网广播地址 <公开 静态 类型 = 文本型 注释 = "返回本机所处局域网内的广播地址文本,空文本表示无." 注释 = "注意: 如果在安卓操作系统无线局域网环境下,请使用\"安卓网络操作类.取无线局域网广播地址\"方法."
+            @禁止流程检查 = 真>
+    {
+        @ try {
+        @     java.util.Enumeration<NetworkInterface> nis = NetworkInterface.getNetworkInterfaces ();
+
+        @     while (nis.hasMoreElements ()) {
+        @         NetworkInterface netInterface = nis.nextElement ();
+
+        @         if (netInterface.isLoopback () == false && netInterface.isUp ()) {
+        @             java.util.List<InterfaceAddress> ias = netInterface.getInterfaceAddresses ();
+
+        @             for (InterfaceAddress ia : ias) {
+        @                 if (ia.getBroadcast ()!= null)  // 只有 IPv4 网络才具有广播地址
+        @                     return ia.getBroadcast ().getHostAddress ();
+        @             }
+        @         }
+        @     }
+        @ }
+        @ catch (Exception e) { }
+
+        @ return "";
+    }
+
+    变量 成员_是否已打开 <类型 = 逻辑型 注释 = "用作记录本对象是否已经被打开">
+    变量 成员_所绑定端口 <类型 = 整数 注释 = "所绑定到的本地端口号,如果为0,表示自动绑定到任何一个可用的本地端口.">
+    变量 成员_是否支持发送广播 <类型 = 逻辑型 注释 = "是否支持发送广播消息">
+    变量 成员_最长接收等待时间 <类型 = 整数 注释 = "当接收数据时的最长等待时间,单位毫秒.">
+
+    方法 打开 <公开 注释 = "打开本对象. 如果本对象先前已经被打开,则将其关闭后重新打开." 注释 = "在调用\"发送数据\"/\"接收数据\"方法之前,必须首先调用本方法打开本对象.">
+    参数 所绑定端口 <类型 = 整数 注释 = "  指定所绑定到的本地端口号,如果为0,表示自动绑定到任何一个可用的本地端口." 注释 = "  本对象在用作数据报服务器时,应该绑定到一个明确的端口上,以监听来自客户端" 注释 = "的数据."
+            @默认值 = 0>
+    参数 是否支持发送广播 <类型 = 逻辑型 注释 = "指定是否支持发送广播消息." 注释 = "注意:" 注释 = "  1. 如果需要发送广播,则本参数值必须设置为真;"
+            注释 = "  2. 在调用\"发送数据\"方法发送广播数据时,请使用本类中\"取局域网广播地址\"或" 注释 = "\"安卓网络操作类.取无线局域网广播地址\"方法所返回的ip地址作为欲发送到的主"
+            注释 = "机地址,后者在安卓操作系统无线局域网环境下使用." @默认值 = 假>
+    参数 最长接收等待时间 <类型 = 整数 注释 = "  指定当接收数据时的最长等待时间,单位毫秒.接收数据时如果超出此时间未接收" 注释 = "到任何数据,将返回超时错误." @默认值 = 0>
+    {
+        关闭 ()
+
+        成员_是否已打开 = 真
+        成员_所绑定端口 = 取较大整数 (0, 所绑定端口)
+        成员_是否支持发送广播 = 是否支持发送广播
+        成员_最长接收等待时间 = 取较大整数 (0, 最长接收等待时间)
+    }
+
+    方法 关闭 <公开 注释 = "如果本对象已经打开,则将其关闭." 注释 = "一旦关闭,将不能再调用发送数据/接收数据方法.">
+    {
+        如果 (成员_是否已打开 == 假)
+        {
+            返回
+        }
+
+        成员_是否已打开 = 假
+        @ CloseDatagramSocket ();
+    }
+
+    方法 数据报套接字 <公开 属性读 类型 = 数据报套接字类 注释 = "  返回对应的数据报套接字对象,如果本对象尚未打开或实际初始化(未调用" 注释 = "\"发送数据\"或\"接收数据\"方法),将返回空对象." @禁止流程检查 = 真>
+    {
+        @ return m_socketDatagram;
+    }
+
+    方法 发送数据 <公开 注释 = "发送所指定的数据,在调用本方法前本对象必须已经被打开." 注释 = "注意: 根据数据报网络协议的特性,并不能确保数据一定到达所欲发送到的地址.">
+    参数 欲发送到的主机地址 <类型 = 文本型 注释 = "提供欲发送到的主机网络地址,可以是IP地址或主机名.">
+    参数 欲发送到的主机端口 <类型 = 整数 注释 = "提供欲发送到的主机网络端口号">
+    参数 所欲发送数据 <类型 = "字节 []" 注释 = "提供所欲发送的数据. 注意调用本方法后,不能再修改此数组内容.">
+    {
+        如果 (成员_是否已打开)
+        {
+            @ if (InitSocket ())
+            @     m_objSender.Send (@<欲发送到的主机地址>, @<欲发送到的主机端口>, @<所欲发送数据>);
+        }
+    }
+
+    方法 接收数据 <公开 注释 = "接收所指定尺寸的数据,在调用本方法前本对象必须已经被打开." 注释 = "注意:" 注释 = "  1. 根据数据报网络协议的特性,并不能确保所期望数据一定能接收到;"
+            注释 = "  2. 接收操作处理完毕后,不管成功还是失败,数据接收结果必定将通过" 注释 = "一个对应的\"数据接收完毕\"事件反馈,除非在此之前关闭了本对象.">
+    参数 欲接收数据的最大尺寸 <类型 = 整数 注释 = "  提供所欲接收数据的最大尺寸,必须大于0,注意不要太大,因为需要" 注释 = "即时分配内存.">
+    参数 接收操作ID <类型 = 整数 注释 = "提供用作在\"数据接收完毕\"事件中反馈的ID值,以标记本次接收操作." @默认值 = 0>
+    参数 自定义参数对象 <类型 = 对象类 注释 = "提供用作在\"数据接收完毕\"事件中反馈的自定义参数对象值" @默认值 = 空对象>
+    {
+        如果 (成员_是否已打开)
+        {
+            @ if (@<欲接收数据的最大尺寸> > 0 && InitSocket ())
+            @     m_objReceiver.Receive (@<欲接收数据的最大尺寸>, @<接收操作ID>, @<自定义参数对象>);
+            @ else
+            @     @<数据接收完毕> (@<接收操作ID>, @<自定义参数对象>, null, 0, "", 0);
+        }
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # // 用作记录待发送数据
+    # static class DatagramSendDataInfo {
+    #     DatagramSendDataInfo (String strHost, int nPort, byte[] binSend) {
+    #         m_strHost = strHost;
+    #         m_nPort = nPort;
+    #         m_binSend = binSend;
+    #     }
+    #
+    #     String m_strHost;
+    #     int m_nPort;
+    #     byte[] m_binSend;  // 所需要发送的数据,必定不为空对象.
+    # }
+    #
+    # // 数据发送器
+    # static class DatagramDataSender {
+    #     DatagramDataSender (DatagramSocket socketDatagram) {
+    #         m_socketDatagram = socketDatagram;
+    #     }
+    #
+    #     void Send (String strHost, int nPort, byte[] binSend) {
+    #         if (strHost == null || strHost.isEmpty () || nPort <= 0 || binSend == null || binSend.length <= 0)
+    #             return;
+    #
+    #         synchronized (this) {
+    #             if (m_atomSenderExit.get () == false) {
+    #                 m_lstSendingData.add (new DatagramSendDataInfo (strHost, nPort, binSend));
+    #                 notify ();
+    #             }
+    #         }
+    #     }
+    #
+    #     void Exit () {
+    #         synchronized (this) {
+    #             if (m_atomSenderExit.get ())
+    #                 return;
+    #
+    #             m_atomSenderExit.set (true);
+    #             m_lstSendingData.clear ();
+    #
+    #             if (m_socketDatagram.isClosed () == false)
+    #                 @m<RUN_E> (m_socketDatagram.close ())
+    #
+    #             notify ();
+    #         }
+    #     }
+    #
+    #     void LoopOnThread () {
+    #         LoopOnThread2 ();
+    #
+    #         synchronized (this) {
+    #             m_atomSenderExit.set (true);
+    #         }
+    #     }
+    #
+    #     private void LoopOnThread2 () {
+    #         while (m_atomSenderExit.get () == false) {
+    #             Object[] arySendingData;
+    #             DatagramSocket objSendSocket;
+    #
+    #             synchronized (this) {
+    #                 while (m_lstSendingData.isEmpty ()) {
+    #                     @m<RUN_E> (wait ())
+    #
+    #                     if (m_atomSenderExit.get ())
+    #                         return;
+    #                 }
+    #
+    #                 arySendingData = m_lstSendingData.toArray ();
+    #                 m_lstSendingData.clear ();
+    #                 objSendSocket = m_socketDatagram;
+    #             }
+    #
+    #             if (arySendingData == null || arySendingData.length == 0)  // 容错
+    #                 continue;
+    #
+    #             for (Object obj : arySendingData) {
+    #                 if (m_atomSenderExit.get ())
+    #                     return;
+    #
+    #                 // 发送数据
+    #                 final DatagramSendDataInfo objData = (DatagramSendDataInfo)obj;
+    #
+    #                 try {
+    #                     m_socketDatagram.send (new DatagramPacket (objData.m_binSend, objData.m_binSend.length,
+    #                             new InetSocketAddress (objData.m_strHost, objData.m_nPort)));
+    #                 } catch (Exception e) { }
+    #             }
+    #         }
+    #     }
+    #
+    #     private final DatagramSocket m_socketDatagram;
+    #     private final java.util.List<DatagramSendDataInfo> m_lstSendingData = new java.util.ArrayList<DatagramSendDataInfo> ();  // 用作记录所有需要发送的数据
+    #     private final java.util.concurrent.atomic.AtomicBoolean m_atomSenderExit = new java.util.concurrent.atomic.AtomicBoolean ();
+    # }
+    #
+    # //--
+    #
+    # // 用作记录待接收数据
+    # static class DatagramReceiveDataInfo {
+    #     DatagramReceiveDataInfo (int nReceiveDataSize, int id, Object objUser) {
+    #         m_nReceiveDataSize = nReceiveDataSize;
+    #         m_id = id;
+    #         m_objUser = objUser;
+    #     }
+    #
+    #     int m_nReceiveDataSize;  // 所需接收数据的尺寸,必定大于0.
+    #     int m_id;  // 操作ID
+    #     Object m_objUser;  // 用户自定义参数对象
+    # }
+    #
+    # // 数据接收器
+    # class DatagramDataReceiver {
+    #     DatagramDataReceiver (DatagramSocket socketDatagram) {
+    #         m_socketDatagram = socketDatagram;
+    #     }
+    #
+    #     void Receive (int nReceiveDataSize, int id, Object objUser) {
+    #         synchronized (this) {
+    #             if (m_atomReceiverExit.get () == false) {
+    #                 m_lstReceivingData.add (new DatagramReceiveDataInfo (nReceiveDataSize, id, objUser));
+    #                 notify ();
+    #             }
+    #         }
+    #     }
+    #
+    #     void Exit () {
+    #         synchronized (this) {
+    #             if (m_atomReceiverExit.get ())
+    #                 return;
+    #
+    #             m_atomReceiverExit.set (true);
+    #             m_lstReceivingData.clear ();
+    #
+    #             if (m_socketDatagram.isClosed () == false)
+    #                 @m<RUN_E> (m_socketDatagram.close ())
+    #
+    #             notify ();
+    #         }
+    #     }
+    #
+    #     void LoopOnThread () {
+    #         LoopOnThread2 ();
+    #
+    #         synchronized (this) {
+    #             m_atomReceiverExit.set (true);
+    #         }
+    #     }
+    #
+    #     private void LoopOnThread2 () {
+    #         while (m_atomReceiverExit.get () == false) {
+    #             Object[] aryReceivingData;
+    #             DatagramSocket objReceiveSocket;
+    #
+    #             synchronized (this) {
+    #                 while (m_lstReceivingData.isEmpty ()) {
+    #                     @m<RUN_E> (wait ())
+    #
+    #                     if (m_atomReceiverExit.get ())
+    #                         return;
+    #                 }
+    #
+    #                 aryReceivingData = m_lstReceivingData.toArray ();
+    #                 m_lstReceivingData.clear ();
+    #                 objReceiveSocket = m_socketDatagram;
+    #             }
+    #
+    #             if (aryReceivingData == null || aryReceivingData.length == 0)  // 容错
+    #                 continue;
+    #
+    #             for (Object obj : aryReceivingData) {
+    #                 if (m_atomReceiverExit.get ())
+    #                     return;
+    #
+    #                 final DatagramReceiveDataInfo objData = (DatagramReceiveDataInfo)obj;
+    #
+    #                 DatagramPacket packet = new DatagramPacket (new byte [objData.m_nReceiveDataSize], objData.m_nReceiveDataSize);
+    #                 try {
+    #                     objReceiveSocket.receive (packet);
+    #                 } catch (Exception e) {
+    #                     packet = null;
+    #                 }
+    #
+    #                 if (m_atomReceiverExit.get ())
+    #                     return;
+    #
+    #                 if (packet != null && packet.getAddress () != null) {
+    #                     final byte[] data = packet.getData ();
+    #                     final int nLength = packet.getLength ();
+    #                     final String strAddress = packet.getAddress ().getHostAddress ();
+    #                     final int nPort = packet.getPort ();
+    #
+    #                     if (strAddress != null && strAddress.isEmpty () == false) {
+    #                         @m<RUN_ON_UI_THREAD> (@<数据接收完毕> (objData.m_id, objData.m_objUser, data, nLength, strAddress, nPort))
+    #                         continue;
+    #                     }
+    #                 }
+    #
+    #                 @m<RUN_ON_UI_THREAD> (@<数据接收完毕> (objData.m_id, objData.m_objUser, null, 0, "", 0))
+    #             }
+    #         }
+    #     }
+    #
+    #     private final DatagramSocket m_socketDatagram;
+    #     private final java.util.List<DatagramReceiveDataInfo> m_lstReceivingData = new java.util.ArrayList<DatagramReceiveDataInfo> ();  // 用作记录所有需要接收的数据
+    #     private final java.util.concurrent.atomic.AtomicBoolean m_atomReceiverExit = new java.util.concurrent.atomic.AtomicBoolean ();
+    # }
+    #
+    # //---
+    #
+    # private DatagramSocket m_socketDatagram;
+    # private DatagramDataSender m_objSender;
+    # private DatagramDataReceiver m_objReceiver;
+    #
+    # private int m_nInitState;  // 记录初始化操作状态. 0:开始初始化; 1:初始化成功; -1:初始化失败
+    #
+    # // 本对象的初始化函数,返回是否初始化成功.
+    # private boolean InitSocket () {
+    #     if (m_socketDatagram != null)
+    #         return true;
+    #
+    #     // 建立对应的可执行对象
+    #     Runnable r = new Runnable () {
+    #         @Override public void run () {
+    #             try {
+    #                  if (@<成员_所绑定端口> == 0)
+    #                     m_socketDatagram = new DatagramSocket ();
+    #                 else
+    #                     m_socketDatagram = new DatagramSocket (@<成员_所绑定端口>);
+    #
+    #                 if (@<成员_是否支持发送广播>)
+    #                     m_socketDatagram.setBroadcast (true);
+    #                 if (@<成员_最长接收等待时间> > 0)
+    #                     m_socketDatagram.setSoTimeout (@<成员_最长接收等待时间>);
+    #
+    #                 m_objSender = new DatagramDataSender (m_socketDatagram);
+    #                 m_objReceiver = new DatagramDataReceiver (m_socketDatagram);
+    #
+    #                 // 启动发送线程
+    #                 new Thread (new Runnable () {
+    #                         @Override public void run () {
+    #                             m_objSender.LoopOnThread ();
+    #                         } } ).start ();
+    #                 
+    #                 // 通知初始化结束
+    #                 synchronized (@dt<数据报收发器>.this) {
+    #                     m_nInitState = 1;  // 设置初始化成功标志
+    #                     @dt<数据报收发器>.this.notify ();
+    #                 }
+    #
+    #                 // 开始接收数据
+    #                 m_objReceiver.LoopOnThread ();
+    #             }
+    #             catch (Exception e) {
+    #                 // 通知初始化结束
+    #                 synchronized (@dt<数据报收发器>.this) {
+    #                     m_nInitState = -1;  // 设置初始化失败标志
+    #                     @dt<数据报收发器>.this.notify ();
+    #                 }
+    #             }
+    #         }
+    #     } ;
+    #
+    #     //---
+    #
+    #     CloseDatagramSocket ();
+    #     m_nInitState = 0;  // 设置为开始初始化
+    #
+    #     try {
+    #         new Thread (r).start ();
+    #
+    #         // 等待初始化结束
+    #         synchronized (this) {
+    #             while (m_nInitState == 0) {
+    #                 @m<RUN_E> (wait ())
+    #             }
+    #
+    #             if (m_nInitState == 1)  // 初始化成功?
+    #                 return true;
+    #         }
+    #     } catch (Exception e) { }
+    #
+    #     CloseDatagramSocket ();
+    #     return false;  // 返回初始化失败
+    # }
+    #
+    # private void CloseDatagramSocket () {
+    #     if (m_objSender != null) {
+    #         m_objSender.Exit ();
+    #         m_objSender = null;
+    #     }
+    #
+    #     if (m_objReceiver != null) {
+    #         m_objReceiver.Exit ();
+    #         m_objReceiver = null;
+    #     }
+    #
+    #     if (m_socketDatagram != null) {  // 先前存在被成功创建的Socket?
+    #         if (m_socketDatagram.isClosed () == false)
+    #             @m<RUN_E> (m_socketDatagram.close ())  // 关闭Socket
+    #         m_socketDatagram = null;
+    #     }
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 URL类 <公开 注释 = "用作描述URL链接" @别名 = "java.net.URL" @禁止创建对象 = 真 @禁止继承 = 真 @安卓.权限需求 = 安卓权限.访问网络>
+{
+
+    # 属性 ---
+
+    方法 主机名和端口 <公开 静态 属性读 类型 = 文本型 注释 = "返回URL内的主机名和端口部分(Authority),格式通常为\"主机名:端口\"." @嵌入式方法 = "">
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @<对象自身>.getAuthority()
+    }
+
+    方法 内容 <公开 静态 属性读 类型 = 对象类 注释 = "返回URL的内容部分(Content)." 返回值注释 = "出现I/0错误将返回空对象." @禁止流程检查 = 真>
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @m<TRY_RET_OBJ_OR_ERR>(null, @<对象自身>.getContent())
+    }
+
+    方法 默认端口 <公开 静态 属性读 类型 = 整数 注释 = "返回URL协议对应的默认端口,没有默认端口则返回-1." @嵌入式方法 = "">
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @<对象自身>.getDefaultPort()
+    }
+
+    方法 文件 <公开 静态 属性读 类型 = 文本型 注释 = "返回URL内的文件部分(File),含路径(Path)和查询(Query)." @嵌入式方法 = "">
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @<对象自身>.getFile()
+    }
+
+    方法 主机名 <公开 静态 属性读 类型 = 文本型 注释 = "返回URL内的主机名部分(Host)." @嵌入式方法 = "">
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @<对象自身>.getHost()
+    }
+
+    方法 路径 <公开 静态 属性读 类型 = 文本型 注释 = "返回URL内的路径部分(Path)." @嵌入式方法 = "">
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @<对象自身>.getPath()
+    }
+
+    方法 端口 <公开 静态 属性读 类型 = 整数 注释 = "返回URL的端口,没有端口则返回-1." @嵌入式方法 = "">
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @<对象自身>.getPort()
+    }
+
+    方法 协议 <公开 静态 属性读 类型 = 文本型 注释 = "返回URL内的协议部分(Protocol)." @嵌入式方法 = "">
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @<对象自身>.getProtocol()
+    }
+
+    方法 查询 <公开 静态 属性读 类型 = 文本型 注释 = "返回URL内的查询部分(Query)." @嵌入式方法 = "">
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @<对象自身>.getQuery()
+    }
+
+    方法 锚点 <公开 静态 属性读 类型 = 文本型 注释 = "返回URL内的锚点部分(Anchor或Reference)." @嵌入式方法 = "">
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @<对象自身>.getRef()
+    }
+
+    方法 用户信息 <公开 静态 属性读 类型 = 文本型 注释 = "返回URL内的用户信息部分(UserInfo)." @嵌入式方法 = "">
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    {
+        @ @<对象自身>.getUserInfo()
+    }
+
+    方法 资源标识符 <公开 静态 属性读 类型 = Java资源标识符类 注释 = "将此类实例对象等效转换为资源标识符对象." 返回值注释 = "返回转换的资源标识符对象,失败返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = URL类>
+    {
+        @ @m<R_RUN_E> (null, @<欲操作本对象>.toURI())
+    }
+
+    # 方法 ---
+
+    方法 创建 <公开 静态 类型 = URL类 注释 = "创建一个新的URL类对象." 返回值注释 = "如果提供了未知协议,将返回空对象." @禁止流程检查 = 真>
+    参数 参_协议 <类型 = 文本型 注释 = "协议,如http;https;file;jar等.">
+    参数 参_主机名 <类型 = 文本型 注释 = "主机名">
+    参数 参_端口 <类型 = 整数 注释 = "端口,-1表示使用协议默认端口." @默认值 = -1>
+    参数 参_文件 <类型 = 文本型 注释 = "文件" @默认值 = "">
+    {
+        @ @m<R_RUN_E>(null, new java.net.URL(@<参_协议>, @<参_主机名>, @<参_端口>, @<参_文件>))
+    }
+
+    方法 创建2 <公开 静态 类型 = URL类 注释 = "从文本规范创建一个新的URL类对象." 返回值注释 = "如果未找到协议或提供了空规范文本,将返回空对象." @禁止流程检查 = 真>
+    参数 规范 <类型 = 文本型 注释 = "所欲解析成URL对象的字符串.">
+    {
+        @ @m<R_RUN_E>(null, new java.net.URL(@<规范>))
+    }
+
+    方法 打开流 <公开 静态 类型 = 输入流 注释 = "访问URL并返回连接对象内的流对象,用作读取服务器所返回数据." @禁止流程检查 = 真>
+    参数 对象自身 <类型 = URL类 注释 = "当前被操作对象">
+    参数 错误信息 <类型 = 文本缓冲区 注释 = "如果提供了此参数且非空对象,执行失败时将向此参数写入具体的错误信息文本." @默认值 = 空对象>
+    {
+        @ @m<TRY_RET_OBJ_OR_ERR>(@<错误信息>, @<对象自身>.openStream())
+    }
+
+    方法 打开连接 <公开 静态 类型 = URL连接类 注释 = "注意:本方法调用时,并不代表已建立了实际的网络连接," 注释 = "只有在调用本方法返回的实例对象,执行 连接() 时才会进行网络连接."
+            返回值注释 = "返回URL连接实例对象,出现I/0异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = URL类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.openConnection() )
+    }
+
+    方法 打开连接2 <公开 静态 类型 = URL连接类 注释 = "与打开连接()方法不同的是,本方法可以设置一个代理对象以进行代理访问." 注释 = "注意:本方法调用时,并不代表已建立了实际的网络连接,"
+            注释 = "只有在调用本方法返回的实例对象,执行 连接() 时才会进行网络连接." 返回值注释 = "返回URL连接实例对象,出现I/0异常将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = URL类>
+    参数 代理对象 <类型 = 代理类 注释 = "提供所欲进行此连接的代理." 注释 = "注意:此处仅支持 \"无代理\" 常量,如果有代理并且设置其他协议代理方式," 注释 = "  请使用代理对象设置.">
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.openConnection(@<代理对象>) )
+    }
+}
+
+# ===
+
+类 代理类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "此类用于表示代理设置,本类实例是一个不可变对象." @别名 = "java.net.Proxy" @禁止创建对象 = 真>
+{
+    常量 无代理 <公开 类型 = 整数 值 = 0 注释 = "表示不使用任何代理">
+    常量 HTTP代理 <公开 类型 = 整数 值 = 1 注释 = "表示高级协议(如HTTP或FTP)的代理">
+    常量 SOCKS代理 <公开 类型 = 整数 值 = 2 注释 = "表示SOCKS(V4或V5)的代理">
+
+    # 获取本类对象方法 ---
+
+    方法 创建对象 <公开 静态 类型 = 代理类 注释 = "创建本类实例对象." 返回值注释 = "当类型和地址不兼容时将返回空对象" @禁止流程检查 = 真>
+    参数 参_代理方式 <类型 = 整数 注释 = "欲使用的代理方式,请查看本类中定义的相关常量.">
+    参数 参_地址 <类型 = 套接字地址类 注释 = "提供所欲代理的套接字地址对象.">
+    {
+        @ java.net.Proxy.Type type;
+        @ if (@<参_代理方式> == 2){
+        @     type = java.net.Proxy.Type.SOCKS;
+        @ }else if(@<参_代理方式> == 1){
+        @     type = java.net.Proxy.Type.HTTP;
+        @ }else{ //如果传入非正确常量值则使用无代理方式
+        @     type = java.net.Proxy.Type.DIRECT;
+        @ }
+        @ @m<R_RUN_E>( null, new java.net.Proxy(type, @<参_地址>) )
+    }
+
+    方法 取空代理对象 <公开 静态 类型 = 代理类 注释 = "本方法返回一个不使用任何代理的本类实例对象" @嵌入式方法 = "">
+    {
+        @ java.net.Proxy.NO_PROXY
+    }
+
+    # 属性 ---
+
+    方法 地址 <公开 静态 属性读 类型 = 系统套接字地址类 注释 = "返回本代理的地址对象" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 代理类>
+    {
+        @ return @<欲操作本对象>.address();
+    }
+
+    方法 代理方式 <公开 静态 属性读 类型 = 整数 注释 = "获取本类所代表代理方式" 返回值注释 = "返回代理方式,请查看本类中定义的相关常量." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 代理类>
+    {
+        @ if (@<欲操作本对象>.type() == java.net.Proxy.Type.SOCKS){
+        @     return 2;
+        @ }else if(@<欲操作本对象>.type() == java.net.Proxy.Type.HTTP){
+        @     return 1;
+        @ }else{
+        @     return 0;
+        @ }
+    }
+}
+
+类 文件名哈希表类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类通常用于继承以实现自己的文件名集合类." @文档 = "category = \"网络操作.辅助类\""
+        @java.后缀文本 = "implements java.net.FileNameMap" @禁止创建对象 = 真>
+{
+    方法 取文件类型 <公开 类型 = 文本型 @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getContentTypeFor">
+    参数 文件名 <类型 = 文本型>
+    {
+        返回 (空对象)
+    }
+}
+
+类 URL连接类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "此类用于表示应用程序与URL之间的网络通信连接." 注释 = "该类实例可用于读/写URL引用的资源."
+        @文档 = "category = \"网络操作.辅助类\"" @别名 = "java.net.URLConnection" @禁止创建对象 = 真 @安卓.权限需求 = 安卓权限.访问网络>
+{
+
+    # 属性 ---
+
+    方法 允许用户交互 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取响应头是否允许对象交互字段" 返回值注释 = "允许交互返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getAllowUserInteraction()
+    }
+
+    方法 允许用户交互 <公开 静态 属性写 注释 = "设置请求头是否允许对象交互." 注释 = "注意需要在连接前设置,如果当前HTTP连接对象已调用连接方法,本设置将无效." "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 是否允许 <类型 = 逻辑型 注释 = "允许交互提供真,否则假.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setAllowUserInteraction(@<是否允许>) )
+    }
+
+    方法 连接超时 <公开 静态 属性读 类型 = 整数 注释 = "获取连接超时时间" 返回值注释 = "返回超时时间(单位 毫秒),如果返回0则表示无限超时时间(无限制)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getConnectTimeout()
+    }
+
+    方法 连接超时 <公开 静态 属性写 注释 = "设置该连接对象的连接超时时间." "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 超时 <类型 = 整数 注释 = "欲设置的超时时间(毫秒),如果无限制请传入0.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setConnectTimeout(@<超时>) )
+    }
+
+    方法 读取超时 <公开 静态 属性读 类型 = 整数 注释 = "获取读取超时时间." 返回值注释 = "返回超时时间(单位 毫秒),如果返回0则表示无限超时时间(无限制)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getReadTimeout()
+    }
+
+    方法 读取超时 <公开 静态 属性写 注释 = "设置该连接对象的读取超时时间." "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 超时 <类型 = 整数 注释 = "欲设置的超时时间(毫秒),如果无限制请传入0.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setReadTimeout(@<超时>) )
+    }
+
+    方法 内容 <公开 静态 属性读 类型 = 对象类 注释 = "获取该URL连接的内容." 返回值注释 = "返回该URL连接的内容,如发生I/O错误或协议不支持的内容类型将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getContent() )
+    }
+
+    方法 内容编码类型 <公开 静态 属性读 类型 = 文本型 注释 = "获取\"content-encoding\"响应头字段的值." 返回值注释 = "如果为未知类型将返回空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getContentEncoding()
+    }
+
+    方法 内容类型 <公开 静态 属性读 类型 = 文本型 注释 = "获取\"content-type\"响应头字段的值." 返回值注释 = "如果为未知类型将返回空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getContentType()
+    }
+
+    方法 内容长度 <公开 静态 属性读 类型 = 整数 注释 = "获取\"content-length\"响应头字段的值." 返回值注释 = "如果返回-1表示未知长度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getContentLength()
+    }
+
+    方法 内容长度2 <公开 静态 属性读 类型 = 长整数 注释 = "获取\"content-length\"响应头字段的值,并以长整数类型返回." 返回值注释 = "如果返回-1表示未知长度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getContentLengthLong()
+    }
+
+    方法 日期 <公开 静态 属性读 类型 = 长整数 注释 = "获取\"date\"响应头字段的值,并以长整数类型返回." 返回值注释 = "如果返回0表示未知日期,否则返回13位时间戳." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getDate()
+    }
+
+    方法 默认使用缓存 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取\"useCaches\"响应头字段的值." 返回值注释 = "返回真表示默认使用缓存,否则表示不使用缓存." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getDefaultUseCaches()
+    }
+
+    方法 默认使用缓存 <公开 静态 属性写 注释 = "设置请求头的\"useCaches\"字段的值." "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 是否使用 <类型 = 逻辑型 注释 = "使用请提供真,否则请提供假.">
+    {
+        @ @<欲操作本对象>.setDefaultUseCaches(@<是否使用>);
+    }
+
+    方法 打开输入 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前对象是否已打开输入." 返回值注释 = "返回真表示已打开输入." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getDoInput()
+    }
+
+    方法 打开输入 <公开 静态 属性写 注释 = "打开当前请求对象输入功能,例如欲进行POST访问,必须设置为真." 注释 = "注意:该方法需要在本对象调用连接方法之前调用,如果已连接后调用本方法将被视为无效."
+            注释 = "  如果是进行GET请求,禁止调用该方法,否则将会被转换为POST请求." "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 是否允许 <类型 = 逻辑型 注释 = "允许请提供真,否则请提供假.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setDoInput(@<是否允许>) )
+    }
+
+    方法 打开写出 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前请求对象是否已打开写出功能." 返回值注释 = "返回真表示已打开写出." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getDoOutput()
+    }
+
+    方法 打开写出 <公开 静态 属性写 注释 = "打开当前请求对象的写出功能,例如欲进行POST访问,必须设置为真." 注释 = "注意:该方法需要在本对象调用连接方法之前调用,如果已连接后调用本方法将被视为无效."
+            注释 = "  如果是进行GET请求,禁止调用该方法,否则将会被转换为POST请求." "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 是否允许 <类型 = 逻辑型 注释 = "允许请提供真,否则请提供假.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setDoOutput(@<是否允许>) )
+    }
+
+    方法 到期时间 <公开 静态 属性读 类型 = 长整数 注释 = "获取\"expires\"响应头字段的值." 返回值注释 = "如果返回0表示未知日期,否则返回13位时间戳." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getExpiration()
+    }
+
+    方法 自修改时间 <公开 静态 属性读 类型 = 长整数 注释 = "获取\"ifModifiedSince\"响应头字段的值." 返回值注释 = "如果返回0表示未知日期,否则返回13位时间戳." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getIfModifiedSince()
+    }
+
+    方法 自修改时间 <公开 静态 属性写 注释 = "设置请求头的\"ifModifiedSince\"字段的值." 注释 = "注意:该方法需要在本对象调用连接方法之前调用,如果已连接后调用本方法将被视为无效." "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 时间 <类型 = 长整数 注释 = "提供所欲设置字段的值.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setIfModifiedSince(@<时间>) )
+    }
+
+    方法 输入流 <公开 静态 属性读 类型 = 输入流 注释 = "获取从此对象打开的输入流对象,在本对象已连接后调用." 返回值注释 = "获取输入流失败或超时将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getInputStream() )
+    }
+
+    方法 输出流 <公开 静态 属性读 类型 = 输出流 注释 = "获取写入此连接的输出流对象,在本对象已连接后调用." 返回值注释 = "获取输出流失败或协议不支持输出将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getOutputStream() )
+    }
+
+    方法 最后修改时间 <公开 静态 属性读 类型 = 长整数 注释 = "获取\"last-modified\"响应头字段的值." 返回值注释 = "如果返回0表示未知日期,否则返回13位时间戳." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getLastModified()
+    }
+
+    方法 所有响应头 <公开 静态 属性读 类型 = 文本到文本列表键值对集合类 注释 = "获取取所有响应头键值对集合." 返回值注释 = "返回响应头键值对集合." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ return @<欲操作本对象>.getHeaderFields();
+    }
+
+    方法 所有请求头 <公开 静态 属性读 类型 = 文本到文本列表键值对集合类 注释 = "获取取所有请求头键值对集合." 返回值注释 = "返回请求头键值对集合." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ return @<欲操作本对象>.getRequestProperties();
+    }
+
+    方法 URL <公开 静态 属性读 类型 = URL类 注释 = "获取此连接对象的URL对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ return @<欲操作本对象>.getURL();
+    }
+
+    方法 使用缓存 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取此连接对象是否使用缓存." 返回值注释 = "使用缓存返回真,否则返回假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @<欲操作本对象>.getUseCaches()
+    }
+
+    方法 使用缓存 <公开 静态 属性写 注释 = "设置请求头的\"useCaches\"字段的值." 注释 = "注意:该方法需要在本对象调用连接方法之前调用,如果已连接后调用本方法将被视为无效." "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 是否使用 <类型 = 逻辑型 注释 = "提供所欲设置字段的值.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setUseCaches(@<是否使用>) )
+    }
+
+    # 方法 ---
+
+    方法 取指定响应头值 <公开 静态 类型 = 文本型 注释 = "获取指定响应头的值." 返回值注释 = "返回给定响应头的值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 键名 <类型 = 文本型 注释 = "欲获取响应头的键名,例如:Accept">
+    {
+        @ @<欲操作本对象>.getHeaderField(@<键名>)
+    }
+
+    方法 取指定请求头值 <公开 静态 类型 = 文本型 注释 = "获取指定请求头的值." 返回值注释 = "返回给定请求头的值,失败将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 键名 <类型 = 文本型 注释 = "欲获取请求头的键名,例如:Accept">
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getRequestProperty(@<键名>) )
+    }
+
+    方法 取指定响应头值2 <公开 静态 类型 = 文本型 注释 = "根据指定索引获取指定响应头的值." 返回值注释 = "返回给定响应头的值,如果索引大于响应头数量将返回空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 索引 <类型 = 整数 注释 = "欲获取值的索引">
+    {
+        @ @<欲操作本对象>.getHeaderField(@<索引>)
+    }
+
+    方法 取指定响应头时间戳 <公开 静态 类型 = 长整数 注释 = "根据指定索引获取指定响应头的值,返回值将解析为时间戳." 返回值注释 = "返回给定响应头的值,如果获取失败将返回所提供的默认值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 键名 <类型 = 文本型 注释 = "欲获取响应头的键名,例如:Accept">
+    参数 默认值 <类型 = 长整数 注释 = "如果获取失败将返回该默认值">
+    {
+        @ @<欲操作本对象>.getHeaderFieldDate(@<键名>, @<默认值>)
+    }
+
+    方法 取指定响应头整数值 <公开 静态 类型 = 整数 注释 = "根据指定索引获取指定响应头的值,返回值将解析为整数." 返回值注释 = "返回给定响应头的值,如果获取失败将返回所提供的默认值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 键名 <类型 = 文本型 注释 = "欲获取响应头的键名,例如:Accept">
+    参数 默认值 <类型 = 整数 注释 = "如果获取失败将返回该默认值">
+    {
+        @ @<欲操作本对象>.getHeaderFieldInt(@<键名>, @<默认值>)
+    }
+
+    方法 取指定响应头长整数值 <公开 静态 类型 = 长整数 注释 = "根据指定索引获取指定响应头的值,返回值将解析为长整数." 返回值注释 = "返回给定响应头的值,如果获取失败将返回所提供的默认值." @嵌入式方法 = ""
+            @安卓.系统需求 = 24>
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 键名 <类型 = 文本型 注释 = "欲获取响应头的键名,例如:Accept.">
+    参数 默认值 <类型 = 长整数 注释 = "如果获取失败将返回该默认值.">
+    {
+        @ @<欲操作本对象>.getHeaderFieldLong(@<键名>, @<默认值>)
+    }
+
+    方法 取指定响应头键名 <公开 静态 类型 = 文本型 注释 = "根据指定索引获取指定响应头的键名,例如:Accept." 返回值注释 = "返回给定响应头的键名." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 索引 <类型 = 整数 注释 = "如果索引大于响应头键数量将返回空对象.">
+    {
+        @ @<欲操作本对象>.getHeaderFieldKey(@<索引>)
+    }
+
+    方法 添加请求头 <公开 静态 注释 = "添加由键值对指定的常规请求属性(请求头)." 注释 = "注意:该方法需要在本对象调用连接方法之前调用,如果已连接后调用本方法将被视为无效.">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 键名 <类型 = 文本型 注释 = "例如键:(Accept).">
+    参数 键值 <类型 = 文本型 注释 = "例如值:(abc).">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.addRequestProperty(@<键名>, @<键值>) )
+    }
+
+    方法 设置请求头 <公开 静态 注释 = "设置由键值对指定的常规请求属性(请求头)." 注释 = "与添加请求头()方法不同的是,本方法将会覆盖已存在的请求头属性."
+            注释 = "注意:该方法需要在本对象调用连接方法之前调用,如果已连接后调用本方法将被视为无效.">
+    参数 欲操作本对象 <类型 = URL连接类>
+    参数 键名 <类型 = 文本型 注释 = "例如键:(Accept).">
+    参数 键值 <类型 = 文本型 注释 = "例如值:(abc).">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setRequestProperty(@<键名>, @<键值>) )
+    }
+
+    方法 连接 <公开 静态 注释 = "本方法用于打开此URL引用的资源的通信链接.">
+    参数 欲操作本对象 <类型 = URL连接类>
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.connect() )
+    }
+
+    # 静态方法 ---
+
+    方法 取默认允许用户交互 <公开 静态 类型 = 逻辑型 注释 = "获取返回\"allowUserInteraction\"字段的默认值." 返回值注释 = "允许交互返回真,否则假." @嵌入式方法 = "">
+    {
+        @ java.net.URLConnection.getDefaultAllowUserInteraction()
+    }
+
+    方法 置默认允许用户交互 <公开 静态 注释 = "设置\"allowUserInteraction\"请求头字段的默认值,设置后所有的本类实例都会使用该设置值." "">
+    参数 是否允许 <类型 = 逻辑型 注释 = "设置允许请提供真,否则请提供假.">
+    {
+        @ java.net.URLConnection.setDefaultAllowUserInteraction(@<是否允许>);
+    }
+
+    方法 取文件名集合 <公开 静态 类型 = 文件名哈希表类 注释 = "获取从数据文件加载文件名映射(mimetable)." @嵌入式方法 = "">
+    {
+        @ java.net.URLConnection.getFileNameMap()
+    }
+
+    方法 置文件名集合 <公开 静态 注释 = "设置从数据文件加载文件名映射(mimetable).">
+    参数 欲设置对象 <类型 = 文件名哈希表类>
+    {
+        @ @m<RUN_E>( java.net.URLConnection.setFileNameMap(@<欲设置对象>) )
+    }
+
+    方法 尝试获取文件内容类型 <公开 静态 类型 = 文本型 注释 = "尝试根据URL的指定\"文件\"名确定对象的内容类型." 返回值注释 = "返回尝试使用文件名确定对象的内容类型." @嵌入式方法 = "">
+    参数 文件名 <类型 = 文本型 注释 = "欲检测文件名.">
+    {
+        @ java.net.URLConnection.guessContentTypeFromName(@<文件名>)
+    }
+
+    方法 尝试获取输入流内容类型 <公开 静态 类型 = 文本型 注释 = "尝试根据输入流开头的字符确定输入流的类型." 返回值注释 = "返回尝试使用输入流确定对象的内容类型." @禁止流程检查 = 真>
+    参数 输入流对象 <类型 = 输入流 注释 = "欲检测输入流.">
+    {
+        @ @m<R_RUN_E>(null, java.net.URLConnection.guessContentTypeFromStream(@<输入流对象>) )
+    }
+}
+
+类 系统套接字地址类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类无任何方法,请使用\"套接字地址类\"." @文档 = "category = \"网络操作.辅助类\""
+        @别名 = "java.net.SocketAddress" @禁止继承 = 真>
+
+类 套接字地址类 <公开 基础类 = 系统套接字地址类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "此类用于表示IP套接字地址(IP地址+端口号)它也可以是一对(主机名+端口号)."
+        @文档 = "category = \"网络操作.辅助类\"" @别名 = "java.net.InetSocketAddress" @禁止创建对象 = 真>
+{
+
+    # 创建实例方法 ---
+
+    方法 创建对象 <公开 静态 类型 = 套接字地址类 注释 = "提供一个指定端口号以创建本类实例对象." 返回值注释 = "如果所提供端口无效,将返回空对象." @禁止流程检查 = 真>
+    参数 参_端口 <类型 = 整数 注释 = "所欲创建对象的端口,端口有效值介于0和65535之间.">
+    {
+        @ @m<R_RUN_E>( null, new java.net.InetSocketAddress(@<参_端口>) )
+    }
+
+    方法 创建对象2 <公开 静态 类型 = 套接字地址类 注释 = "提供一个指定端口号以及主机以创建本类实例对象." 返回值注释 = "如果所提供端口无效,将返回空对象." @禁止流程检查 = 真>
+    参数 参_主机名 <类型 = 文本型 注释 = "所欲创建对象的主机名.">
+    参数 参_端口 <类型 = 整数 注释 = "所欲创建对象的端口,端口有效值介于0和65535之间.">
+    {
+        @ @m<R_RUN_E>( null, new java.net.InetSocketAddress(@<参_主机名>, @<参_端口>) )
+    }
+
+    方法 创建对象3 <公开 静态 类型 = 套接字地址类 注释 = "从主机名和端口号创建未解析的本类实例对象." 返回值注释 = "如果所提供端口无效,将返回空对象." @禁止流程检查 = 真>
+    参数 参_主机名 <类型 = 文本型 注释 = "所欲创建对象的主机名.">
+    参数 参_端口 <类型 = 整数 注释 = "所欲创建对象的端口,端口有效值介于0和65535之间.">
+    {
+        @ @m<R_RUN_E>( null, java.net.InetSocketAddress.createUnresolved(@<参_主机名>, @<参_端口>) )
+    }
+
+    # 属性 ---
+
+    方法 网络地址 <公开 静态 属性读 类型 = 网络地址类 注释 = "获取网络地址实例对象." 返回值注释 = "如果是未解析的本类实例将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 套接字地址类>
+    {
+        @ return @<欲操作本对象>.getAddress();
+    }
+
+    方法 主机名称 <公开 静态 属性读 类型 = 文本型 注释 = "获取主机名称" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 套接字地址类>
+    {
+        @ @<欲操作本对象>.getHostString()
+    }
+
+    方法 端口 <公开 静态 属性读 类型 = 整数 注释 = "获取端口号" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 套接字地址类>
+    {
+        @ @<欲操作本对象>.getPort()
+    }
+
+    方法 是否已解析 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取本类地址对象是否已解析" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 套接字地址类>
+    {
+        @ @<欲操作本对象>.isUnresolved()
+    }
+}
+
+# ===
+
+类 HTTP连接类 <公开 基础类 = URL连接类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类可用于对HTTP协议的请求."
+        注释 = "本类实例获取方法: 可使用 \"URL类\" 的实例对象 \"打开连接()\" 方法获取." 注释 = "通常使用方法: 变量 abc 类型:URL类" 注释 = "本类实例 = (HTTP连接类)abc.打开连接()"
+        @别名 = "java.net.HttpURLConnection" @禁止创建对象 = 真>
+{
+
+    # 常量 ---
+
+    常量 请求成功 <公开 类型 = 整数 值 = 200 注释 = "HTTP状态代码200:请求成功,通常代表网络请求已成功.">
+    常量 已接受 <公开 类型 = 整数 值 = 202 注释 = "HTTP状态代码202:已接受">
+    常量 已创建 <公开 类型 = 整数 值 = 201 注释 = "HTTP状态代码201:已创建">
+    常量 错误网关 <公开 类型 = 整数 值 = 502 注释 = "HTTP状态代码502:错误网关">
+    常量 错误方法 <公开 类型 = 整数 值 = 405 注释 = "HTTP状态代码405:不允许的方法">
+    常量 错误请求 <公开 类型 = 整数 值 = 400 注释 = "HTTP状态代码400:错误请求">
+    常量 请求超时 <公开 类型 = 整数 值 = 408 注释 = "HTTP状态代码408:请求超时">
+    常量 冲突 <公开 类型 = 整数 值 = 409 注释 = "HTTP状态代码409:冲突">
+    常量 请求体太大 <公开 类型 = 整数 值 = 413 注释 = "HTTP状态代码413:请求实体太大">
+    常量 禁止访问 <公开 类型 = 整数 值 = 403 注释 = "HTTP状态代码403:禁止">
+    常量 网关超时 <公开 类型 = 整数 值 = 504 注释 = "HTTP状态代码504:网关超时">
+    常量 已过期 <公开 类型 = 整数 值 = 410 注释 = "HTTP状态代码410:已经过时了">
+    常量 服务器内部错误 <公开 类型 = 整数 值 = 500 注释 = "HTTP状态代码500:内部服务器错误">
+    常量 需要长度 <公开 类型 = 整数 值 = 411 注释 = "HTTP状态代码411:需要长度">
+    常量 永久重定向 <公开 类型 = 整数 值 = 301 注释 = "HTTP状态代码301:永久移动">
+    常量 临时重定向 <公开 类型 = 整数 值 = 302 注释 = "HTTP状态代码302:临时重定向">
+    常量 多选择 <公开 类型 = 整数 值 = 300 注释 = "HTTP状态代码300:多种选择">
+    常量 不可接受 <公开 类型 = 整数 值 = 406 注释 = "HTTP状态代码406:不可接受">
+    常量 非权威信息 <公开 类型 = 整数 值 = 203 注释 = "HTTP状态代码203:非权威信息">
+    常量 未找到资源 <公开 类型 = 整数 值 = 404 注释 = "HTTP状态代码404:未找到资源">
+    常量 未实现 <公开 类型 = 整数 值 = 501 注释 = "HTTP状态代码501:未实现">
+    常量 未修改 <公开 类型 = 整数 值 = 304 注释 = "HTTP状态代码304:未修改">
+    常量 无内容 <公开 类型 = 整数 值 = 204 注释 = "HTTP状态代码204:无内容">
+    常量 部分内容 <公开 类型 = 整数 值 = 206 注释 = "HTTP状态代码206:部分内容">
+    常量 付费内容 <公开 类型 = 整数 值 = 402 注释 = "HTTP状态代码402:需要付款">
+    常量 条件协商失败 <公开 类型 = 整数 值 = 412 注释 = "HTTP状态代码412:前提条件失败">
+    常量 代理验证 <公开 类型 = 整数 值 = 407 注释 = "HTTP状态代码407:需要代理验证">
+    常量 请求资源太大 <公开 类型 = 整数 值 = 414 注释 = "HTTP状态代码414:请求URI太大">
+    常量 内容重置 <公开 类型 = 整数 值 = 205 注释 = "HTTP状态代码205:重置内容">
+    常量 参阅其他 <公开 类型 = 整数 值 = 303 注释 = "HTTP状态代码303:请参阅其他">
+    常量 未授权 <公开 类型 = 整数 值 = 401 注释 = "HTTP状态代码401:未经授权">
+    常量 服务不可用 <公开 类型 = 整数 值 = 503 注释 = "HTTP状态代码503:服务不可用">
+    常量 不支持类型 <公开 类型 = 整数 值 = 415 注释 = "HTTP状态代码415:不支持的媒体类型">
+    常量 使用代理 <公开 类型 = 整数 值 = 305 注释 = "HTTP状态代码305:使用代理">
+    常量 HTTP版本不支持 <公开 类型 = 整数 值 = 505 注释 = "HTTP状态代码505:不支持HTTP版本">
+
+    # 属性 ---
+
+    方法 错误信息流 <公开 静态 属性读 类型 = 输入流 注释 = "如果请求未返回200,但是服务器仍返回其他有效数据,则可使用本方法获取." 注释 = "典型用法:当服务器返回404,但是服务器发送了一个404错误页面,即可使用该方法获取."
+            返回值注释 = "如果服务器未发送错误流,将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getErrorStream() )
+    }
+
+    方法 重定向 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取本实例对象当前是否跟随重定向." 返回值注释 = "跟随重定向为真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    {
+        @ @<欲操作本对象>.getInstanceFollowRedirects()
+    }
+
+    方法 重定向 <公开 静态 属性写 注释 = "设置本实例对象当前是否跟随重定向.">
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    参数 是否跟随 <类型 = 逻辑型 注释 = "跟随重定向为真,否则假.">
+    {
+        @ @<欲操作本对象>.setInstanceFollowRedirects(@<是否跟随>);
+    }
+
+    方法 请求方法 <公开 静态 属性读 类型 = 文本型 注释 = "获取本实例对象当前的请求方法." 返回值注释 = "返回例如:\"GET\"/\"POST\"." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    {
+        @ @<欲操作本对象>.getRequestMethod()
+    }
+
+    方法 请求方法 <公开 静态 属性写 注释 = "设置本实例对象当前的请求方法" 注释 = "如不设置本实例将默认\"GET\"" 注释 = "可选值:" 注释 = "GET" 注释 = "POST" 注释 = "HEAD"
+            注释 = "OPTIONS" 注释 = "PUT" 注释 = "DELETE" 注释 = "TRACE">
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    参数 方法 <类型 = 文本型 注释 = "例如:\"GET\"/\"POST\"">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setRequestMethod(@<方法>) )
+    }
+
+    方法 响应状态码 <公开 静态 属性读 类型 = 整数 注释 = "获取响应的HTTP状态码." 返回值注释 = "返回例如:200,如不是有效的HTTP请求,将返回-1." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    {
+        @ @m<R_RUN_E>( -1, @<欲操作本对象>.getResponseCode() )
+    }
+
+    方法 响应信息 <公开 静态 属性读 类型 = 文本型 注释 = "获取响应的HTTP文本消息." 返回值注释 = "返回例如:\"OK\"/\"Not Found\",如不是有效的HTTP请求,将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.getResponseMessage() )
+    }
+
+    方法 分流模式 <公开 静态 属性写 注释 = "设置分流模式,并指定每个分块中欲写入的字节大小." 注释 = "注意:不是每个服务器都支持该模式." 注释 = "如有需要调用,必须在连接前设置.">
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    参数 分块大小 <类型 = 整数 注释 = "欲写入每个分块中的字节大小.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setChunkedStreamingMode(@<分块大小>) )
+    }
+
+    方法 代理状态 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前连接是否正在使用代理模式." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    {
+        @ @<欲操作本对象>.usingProxy()
+    }
+
+    方法 固定长度流模式 <公开 静态 属性写 注释 = "设置固定长度流输出模式,直接指定欲写出的内容大小." 注释 = "本方法必须在连接前设置.">
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    参数 欲写入大小 <类型 = 整数 注释 = "将在输出流中写入字节的大小.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setFixedLengthStreamingMode(@<欲写入大小>) )
+    }
+
+    方法 固定长度流模式2 <公开 静态 属性写 注释 = "设置固定长度流输出模式,直接指定欲写出的内容大小" 注释 = "本方法允许写入更大的内容长度." 注释 = "本方法必须在连接前设置." @安卓.系统需求 = 19>
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    参数 欲写入大小 <类型 = 长整数 注释 = "将在输出流中写入字节的大小.">
+    {
+        @ @m<RUN_E>( @<欲操作本对象>.setFixedLengthStreamingMode(@<欲写入大小>) )
+    }
+
+    # 方法 ---
+
+    方法 断开连接 <公开 静态 注释 = "调用该方法以保证当前实例对象不会再向服务器发起请求." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HTTP连接类>
+    {
+        @ @<欲操作本对象>.disconnect()
+    }
+
+    # 静态方法 ---
+
+    方法 是否遵循重定向 <公开 静态 类型 = 逻辑型 注释 = "获取本类是否自动遵循HTTP重定向." @嵌入式方法 = "">
+    {
+        @ java.net.HttpURLConnection.getFollowRedirects()
+    }
+
+    方法 置是否遵循重定向 <公开 静态 注释 = "设置本类是否自动遵循HTTP重定向." "">
+    参数 是否跟随 <类型 = 逻辑型 注释 = "跟随重定向为真,否则假.">
+    {
+        @ @m<RUN_E>( java.net.HttpURLConnection.setFollowRedirects(@<是否跟随>) )
+    }
+}
+
+# ===
+
+类 Cookie管理器 <公开 基础类 = JavaCookie管理程序 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供对于Cookie的一些常用操作,以及设置Cookie的储存/接收策略."
+        注释 = "本类实例可直接创建,将使用默认的(内存中管理)Cookie管理策略." @别名 = "java.net.CookieManager" @文档 = "category = \"Cookie操作\"">
+{
+
+    # 创建实例方法 ---
+
+    方法 创建自定义管理器 <公开 静态 类型 = Cookie管理器 注释 = "本方法用作创建一个自己实现的Cookie管理器." 返回值注释 = "创建成功返回管理器对象." @禁止流程检查 = 真>
+    参数 储存器对象 <类型 = Cookie储存器 注释 = "提供一个自定义的储存器实例对象" 注释 = "本参数可提供空对象,将使用系统默认的储存器(该储存器将是一个将Cookie储存于内存中的储存器对象)." @默认值 = 空对象>
+    参数 接收器对象 <类型 = Cookie接收器 注释 = "提供一个自定义的接收器实例对象." 注释 = "如未自定义Cookie接收器对象,或者需要使用系统预设接收器,请将本参数保持默认值的空对象."
+            注释 = "注意:如果本参数提供了非空对象,\"可选预设接收器\"参数将被忽略." @默认值 = 空对象>
+    参数 可选预设接收器 <类型 = 整数 注释 = "如果\"接收器对象\"参数为空,将会使用本参数以确定使用何种接收器." 注释 = "可选参数:" 注释 = "  1,接收所有Cookie" 注释 = "  2,仅接收服务器Cookie"
+            注释 = "  3,不接收任何Cookie." @默认值 = 2>
+    {
+        @ java.net.CookiePolicy policy;
+        @ if (@<接收器对象> == null){
+        @     switch (@<可选预设接收器>){
+        @         case 1 :
+        @             policy = java.net.CookiePolicy.ACCEPT_ALL;
+        @             break;
+        @         case 2 :
+        @             policy = java.net.CookiePolicy.ACCEPT_ORIGINAL_SERVER;
+        @             break;
+        @         case 3 :
+        @             policy = java.net.CookiePolicy.ACCEPT_NONE;
+        @             break;
+        @         default :
+        @             policy = java.net.CookiePolicy.ACCEPT_ORIGINAL_SERVER;
+        @             break;
+        @     }
+        @     return new java.net.CookieManager(@<储存器对象>, policy);
+        @ }
+        @ return new java.net.CookieManager(@<储存器对象>, @<接收器对象>);
+    }
+
+    # 属性 ---
+
+    方法 储存器 <公开 静态 属性读 类型 = Cookie储存器 注释 = "获取本类实例所使用的储存器对象." 注释 = "" 返回值注释 = "如果未设置自定义储存器,将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = Cookie管理器>
+    {
+        @ if (@<欲操作本对象>.getCookieStore() instanceof @dt<Cookie储存器>)
+        @     return (@dt<Cookie储存器>)@<欲操作本对象>.getCookieStore();
+        @ return null;
+    }
+
+    # 方法 ---
+
+    方法 取指定Cookie集合 <公开 静态 类型 = 文本到文本列表键值对集合类 注释 = "从请求头中获取与当前Cookie缓存中适用的Cookie集合." 返回值注释 = "返回所适用的所有Cookie,如失败将返回空对象."
+            @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = Cookie管理器>
+    参数 资源标识符 <类型 = Java资源标识符类 注释 = "提供欲匹配资源标识符对象">
+    参数 请求头 <类型 = 文本到文本列表键值对集合类 注释 = "提供欲匹配的请求头集合数据对象">
+    {
+        @ @m<R_RUN_E>( null, @<欲操作本对象>.get(@<资源标识符>, @<请求头>) )
+    }
+}
+
+类 Cookie储存器 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于储存Cookie相关信息以及可以使用本类实例拿到指定Cookie."
+        注释 = "如果是想实现自己的Cookie储存器,必须继承该类,并且覆盖所有虚拟方法以实现一个自定义储存器." @java.后缀文本 = "implements java.net.CookieStore"
+        @文档 = "category = \"Cookie操作.辅助类\"">
+{
+    方法 添加 <公开 注释 = "添加Cookie方法,每次响应HTTP均会调用该方法." @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "add">
+    参数 标识符对象 <类型 = Java资源标识符类 注释 = "提供当前请求的标识符对象">
+    参数 Cookie <类型 = HttpCookie类 注释 = "提供当前请求返回的Cookie">
+
+    方法 获取 <公开 类型 = HttpCookie列表类 注释 = "获取Cookie方法,每次发起HTTP请求均会调用该方法." 返回值注释 = "返回所欲递交的Cookie列表." @虚拟方法 = 可覆盖
+            @java.前缀文本 = "@Override" @输出名 = "get">
+    参数 标识符对象 <类型 = Java资源标识符类 注释 = "提供当前欲请求的标识符对象">
+    {
+        返回 (空对象)
+    }
+
+    方法 获取所有 <公开 类型 = HttpCookie列表类 注释 = "获取当前储存器中所有未过期的Cookies." 返回值注释 = "返回所有未过期Cookie列表." @虚拟方法 = 可覆盖
+            @java.前缀文本 = "@Override" @输出名 = "getCookies">
+    {
+        返回 (空对象)
+    }
+
+    方法 获取URI <公开 类型 = Java资源标识符列表类 注释 = "获取此Cookie储存器中所有Cookie的URI." 返回值注释 = "返回此Cookie储存器中所有Cookie的URI列表." @虚拟方法 = 可覆盖
+            @java.前缀文本 = "@Override" @输出名 = "getURIs">
+    {
+        返回 (空对象)
+    }
+
+    方法 删除 <公开 类型 = 逻辑型 注释 = "从该储存器中删除指定的Cookie." 返回值注释 = "删除成功返回真." @java.前缀文本 = "@Override" @输出名 = "remove" @虚拟方法 = 可覆盖>
+    参数 标识符对象 <类型 = Java资源标识符类 注释 = "欲删除与Cookie关联的标识符对象.">
+    参数 Cookie <类型 = HttpCookie类 注释 = "所欲删除的Cookie对象.">
+    {
+        返回 (假)
+    }
+
+    方法 清空 <公开 类型 = 逻辑型 注释 = "清空该储存器,删除所有Cookie." 返回值注释 = "删除成功返回真." @java.前缀文本 = "@Override" @输出名 = "removeAll" @虚拟方法 = 可覆盖>
+    {
+        返回 (假)
+    }
+}
+
+类 Cookie接收器 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供一个Cookie接收器,以决定哪些Cookie可以被接收,哪些不接收."
+        @java.后缀文本 = "implements java.net.CookiePolicy" @文档 = "category = \"Cookie操作.辅助类\"">
+{
+    方法 接收判断 <公开 类型 = 逻辑型 注释 = "该方法将在Cookie返回时被调用,返回值将决定是否接收此Cookie." @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "shouldAccept">
+    参数 资源标识符 <类型 = Java资源标识符类 注释 = "提供Cookie关联的标识符对象.">
+    参数 Cookie <类型 = HttpCookie类 注释 = "提供对应的Cookie对象.">
+    {
+        返回 (假)
+    }
+}
+
+类 Cookie管理程序类 <公开 基础类 = JavaCookie管理程序 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于设置Cookie管理策略."
+        注释 = "如需实现自定义Cookie管理程序,可覆盖本类虚拟方法进行自定义放置/获取Cookie逻辑." @文档 = "category = \"Cookie操作.辅助类\"">
+{
+    方法 获取 <公开 类型 = 文本到文本列表键值对集合类 注释 = "从该Cookie管理器中获取指定的Cookie信息." 返回值注释 = "返回所获取到的Cookie信息." 编辑时信息 = "8154D, 0, 0, 0"
+            @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "get" @java.后缀文本 = "throws java.io.IOException">
+    参数 标识符对象 <类型 = Java资源标识符类 注释 = "提供Cookie关联的标识符对象." 编辑时信息 = "8154D, 0, 0, 0">
+    参数 请求头 <类型 = 文本到文本列表键值对集合类 注释 = "提供当前所有请求头信息." 编辑时信息 = "8154D, 0, 0, 0">
+    {
+        返回 (空对象)
+    }
+
+    方法 置入 <公开 注释 = "将指定Cookie信息置入到当前的Cookie管理器中." 编辑时信息 = "83FF7, 0, 0, 0" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "put"
+            @java.后缀文本 = "throws java.io.IOException">
+    参数 标识符对象 <类型 = Java资源标识符类 注释 = "提供Cookie关联的标识符对象." 编辑时信息 = "83FF7, 0, 0, 0">
+    参数 请求头 <类型 = 文本到文本列表键值对集合类 注释 = "提供当前所有请求头信息." 编辑时信息 = "83FF7, 0, 0, 0">
+}
+
+类 HttpCookie类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实例对象用于描述Cookie." @文档 = "category = \"Cookie操作\""
+        @别名 = "java.net.HttpCookie" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+
+    # 创建对象方法 ---
+
+    方法 创建 <公开 静态 类型 = HttpCookie类 注释 = "构造具有指定名称和值的cookie对象." 返回值注释 = "如果提供非Cookie标准相关的名称或值将返回空对象." @禁止流程检查 = 真>
+    参数 参_名称 <类型 = 文本型 注释 = "提供所欲创建Cookie对象的名称.">
+    参数 参_值 <类型 = 文本型 注释 = "提供所欲创建Cookie对象的值.">
+    {
+        @ @m<R_RUN_E>( null, new java.net.HttpCookie(@<参_名称>, @<参_值>) )
+    }
+
+    # 属性 ---
+
+    方法 注释内容 <公开 静态 属性读 类型 = 文本型 注释 = "返回描述此Cookie用途的注释用途内容" 返回值注释 = "如果该Cookie无注释将返回空对象" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getComment()
+    }
+
+    方法 注释内容 <公开 静态 属性写 注释 = "写入描述此Cookie用途的注释用途的内容.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 欲写入注释 <类型 = 文本型 注释 = "提供所欲写入的注释文本内容.">
+    {
+        @ @<欲操作本对象>.setComment(@<欲写入注释>);
+    }
+
+    方法 注释URL <公开 静态 属性读 类型 = 文本型 注释 = "返回描述此Cookie的URL的注释." 返回值注释 = "如果该Cookie无URL注释将返回空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getCommentURL()
+    }
+
+    方法 注释URL <公开 静态 属性写 注释 = "写入描述此Cookie的URL的注释.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 欲写入URL <类型 = 文本型 注释 = "提供所欲写入的注释URL内容.">
+    {
+        @ @<欲操作本对象>.setCommentURL(@<欲写入URL>);
+    }
+
+    方法 丢弃标识 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回描述此Cookie的discard属性." 返回值注释 = "如果为真,表示在与服务器会话结束后禁止保存Cookie." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getDiscard()
+    }
+
+    方法 丢弃标识 <公开 静态 属性写 注释 = "设置此Cookie的discard属性.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 是否丢弃 <类型 = 逻辑型 注释 = "如果为真,表示在与服务器会话结束后禁止保存Cookie.">
+    {
+        @ @<欲操作本对象>.setDiscard(@<是否丢弃>);
+    }
+
+    方法 域名 <公开 静态 属性读 类型 = 文本型 注释 = "返回此Cookie设置的域名." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getDomain()
+    }
+
+    方法 域名 <公开 静态 属性写 注释 = "设置此Cookie的所用域名.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 欲设置域名 <类型 = 文本型 注释 = "例如:\"www.voldev.cn\"">
+    {
+        @ @<欲操作本对象>.setDomain(@<欲设置域名>);
+    }
+
+    方法 有效期 <公开 静态 属性读 类型 = 长整数 注释 = "返回此Cookie的最长有效期." 返回值注释 = "单位:秒." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getMaxAge()
+    }
+
+    方法 有效期 <公开 静态 属性写 注释 = "设置此Cookie的最长有效期.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 最大有效期 <类型 = 长整数 注释 = "欲设置的有效期,单位:秒.">
+    {
+        @ @<欲操作本对象>.setMaxAge(@<最大有效期>);
+    }
+
+    方法 名称 <公开 静态 属性读 类型 = 文本型 注释 = "获取此Cookie的名称." 返回值注释 = "返回名称." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getName()
+    }
+
+    方法 值 <公开 静态 属性读 类型 = 文本型 注释 = "获取此Cookie的值." 返回值注释 = "返回值." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getValue()
+    }
+
+    方法 值 <公开 静态 属性写 注释 = "设置此Cookie的值.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 欲设置值 <类型 = 文本型 注释 = "提供所欲设置Cookie的值.">
+    {
+        @ @<欲操作本对象>.setValue(@<欲设置值>);
+    }
+
+    方法 路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取此Cookie的路径." 返回值注释 = "返回路径." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getPath()
+    }
+
+    方法 路径 <公开 静态 属性写 注释 = "设置此Cookie的路径." 返回值注释 = "返回路径.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 欲设置路径 <类型 = 文本型 注释 = "提供所欲设置的路径.">
+    {
+        @ @<欲操作本对象>.setPath(@<欲设置路径>);
+    }
+
+    方法 端口列表 <公开 静态 属性读 类型 = 文本型 注释 = "获取此Cookie的端口列表." 返回值注释 = "返回端口列表,多个端口以\",\"分割." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getPortlist()
+    }
+
+    方法 端口列表 <公开 静态 属性写 注释 = "设置此Cookie的端口列表.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 欲设置端口 <类型 = 文本型 注释 = "提供所欲设置的端口列表,多个端口以\",\"分割.">
+    {
+        @ @<欲操作本对象>.setPortlist(@<欲设置端口>);
+    }
+
+    方法 安全协议发送 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取此Cookie是否被限制在一个安全协议内." 返回值注释 = "返回假则表示此Cookie可以使用任何协议发送." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getSecure()
+    }
+
+    方法 安全协议发送 <公开 静态 属性写 注释 = "设置此Cookie是否被限制在一个安全协议内." 注释 = "如不设置默认为假.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 是否限制 <类型 = 逻辑型 注释 = "提供假则表示此Cookie可以使用任何协议发送.">
+    {
+        @ @<欲操作本对象>.setSecure(@<是否限制>);
+    }
+
+    方法 版本 <公开 静态 属性读 类型 = 整数 注释 = "获取此Cookie符合的协议版本." 返回值注释 = "返回0: 符合Netscape起草的原始cookie规范," 返回值注释 = "返回1: 符合RFC 2965/2109."
+            @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.getVersion()
+    }
+
+    方法 版本 <公开 静态 属性写 注释 = "设置此Cookie符合的协议版本.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 欲设置版本号 <类型 = 整数 注释 = "可选值" 注释 = "0: 符合Netscape起草的原始cookie规范," 注释 = "1: 符合RFC 2965/2109.">
+    {
+        @ @<欲操作本对象>.setVersion(@<欲设置版本号>);
+    }
+
+    方法 是否过期 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取此Cookie当前是否已过期." 返回值注释 = "返回真表示该Cookie已过期." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.hasExpired()
+    }
+
+    方法 HttpOnly <公开 静态 属性读 类型 = 逻辑型 注释 = "获取此Cookie是否包含HttpOnly属性." 注释 = "该属性限制了JS无法获取该Cookie,以防止XSS攻击." 注释 = "具体信息请参阅相关资料."
+            返回值注释 = "例如:\"Domain=domainvalue;Max-Age=seconds;HTTPOnly\",将返回真." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    {
+        @ @<欲操作本对象>.isHttpOnly()
+    }
+
+    方法 HttpOnly <公开 静态 属性写 注释 = "设置此Cookie是否包含HttpOnly属性." 注释 = "该属性限制了JS无法获取该Cookie,以防止XSS攻击." 注释 = "具体信息请参阅相关资料.">
+    参数 欲操作本对象 <类型 = HttpCookie类>
+    参数 是否写入属性 <类型 = 逻辑型 注释 = "例如需要设置形如:\"Domain=domainvalue;Max-Age=seconds;HTTPOnly\",请提供真.">
+    {
+        @ @<欲操作本对象>.setHttpOnly(@<是否写入属性>);
+    }
+}
+
+类 HttpCookie集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"Cookie操作.辅助类\"" @模板实现类 = "HttpCookie类, HttpCookie枚举器类">
+
+类 HttpCookie枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"Cookie操作.辅助类\"" @模板实现类 = "HttpCookie类">
+
+类 HttpCookie列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"Cookie操作.辅助类\"" @模板实现类 = "HttpCookie类, HttpCookie集合类, HttpCookie列表枚举器类">
+
+类 HttpCookie列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"Cookie操作.辅助类\"" @模板实现类 = "HttpCookie类, HttpCookie枚举器类">
+
+类 JavaCookie管理程序 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"Cookie操作.辅助类\"" @别名 = "java.net.CookieHandler"
+        @禁止创建对象 = 真>
+{
+    方法 取默认处理程序 <公开 静态 类型 = JavaCookie管理程序 注释 = "获取默认Cookie处理程序实例对象." 注释 = "如果还未设置默认处理对象,本方法将返回空对象." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>( null, java.net.CookieHandler.getDefault() )
+    }
+
+    方法 置默认处理程序 <公开 静态 注释 = "设置默认Cookie处理程序实例对象." "">
+    参数 处理程序对象 <类型 = JavaCookie管理程序>
+    {
+        @ @m<RUN_E>( java.net.CookieHandler.setDefault(@<处理程序对象>) )
+    }
+}
+
+# ===
+
+类 远程服务数据类 <公开 基础类 = 网络数据类 注释 = "本类用作支持与易语言程序中由\"远程服务支持库\"建立的\"远程服务\"对象之间发送或接收数据." 注释 = "在两者交互过程中有以下事项需要注意:"
+        注释 = "  1. 由于\"远程服务支持库\"使用C++在本地实现,因此其短整数/整数/长整数的字节序与java" 注释 = "的相反,\"远程服务支持库\"是从低字节到高字节排序,而java相反,所以两者在这方面进行交互时"
+        注释 = "需要统一;" 注释 = "  2. 在易语言里面,目前所使用的文本编码格式为MBS,而java所使用的为UTF16,如果需要进行" 注释 = "文本数据交互,必须将编码格式统一起来,推荐都使用UTF8格式进行交互;"
+        注释 = "  3. 如果所通讯的文本需要在编辑框中显示,需要注意的是: 在安卓编辑框中,换行用\"\\n\"记录," 注释 = "但是在Windows编辑框中,换行使用\"\\r\\n\"记录,显示前需要相应的替换.">
+{
+    变量 字节数据 <公开 类型 = "字节 []" 注释 = "提供即将被\"发送数据\"方法发送或被本类接收到的字节数据">
+
+    方法 发送数据 <公开 类型 = 逻辑型 注释 = "将\"字节数据\"成员中的内容以易语言\"远程服务\"对象所能识别的格式发送到流中,返回是否成功." @虚拟方法 = 可覆盖>
+    参数 流对象 <类型 = 输出流>
+    参数 数据输出对象 <类型 = 数据输出类>
+    {
+        返回 (流对象.写出数据2 (取待发送字节集 (字节数据)))
+    }
+
+    方法 取待发送文本数据 <公开 静态 类型 = "字节 []" 注释 = "将指定文本转换到UTF8格式,然后转换到易语言\"远程服务\"对象所能识别的数据格式后返回." 返回值注释 = "返回所创建的字节数据数组对象,必定不为空对象.">
+    参数 欲输出文本 <类型 = 文本型 注释 = "提供所欲以UTF8格式输出的文本">
+    {
+        返回 (取待发送字节集 (文本到指定编码字节数组 (欲输出文本, 文本编码.UTF8)))
+    }
+
+    方法 取待发送字节集 <公开 静态 类型 = "字节 []" 注释 = "将所指定字节集转换到易语言\"远程服务\"对象所能识别的数据格式后返回." 返回值注释 = "返回所创建的字节数据数组对象,必定不为空对象.">
+    参数 欲输出字节集 <类型 = "字节 []" 注释 = "提供所欲输出的字节集">
+    {
+        如果 (欲输出字节集 == 空对象)
+        {
+            返回 (新建数组 (字节, 0))
+        }
+        变量 待发送数据尺寸 <类型 = 整数>
+        待发送数据尺寸 = 取数组成员数 (欲输出字节集)
+        如果 (待发送数据尺寸 == 0)
+        {
+            返回 (新建数组 (字节, 0))
+        }
+
+        // 获得当前数据包序号值
+        变量 静态_当前数据包序号 <静态 类型 = 整数 值 = 10>
+        静态_当前数据包序号 = 静态_当前数据包序号 + 1
+        如果 (静态_当前数据包序号 > 9999)  // 避免超过4位数字
+        {
+            静态_当前数据包序号 = 10  // 0-9由远程服务保留
+        }
+
+        变量 包数据头 <类型 = "字节 []">
+        包数据头 = 文本到指定编码字节数组 (格式化文本 ("<Msg%04d>%d</Msg%04d>", 静态_当前数据包序号, 待发送数据尺寸, 静态_当前数据包序号), 文本编码.ASCII)
+        调试检查 (包数据头 != 空对象)  // 正常情况下不会为空对象
+
+        变量 分包头 <类型 = "字节 [20]">
+        分包头 [0] = (字节)'E'
+        分包头 [1] = (字节)'M'
+        分包头 [2] = (字节)'S'
+        分包头 [3] = (字节)'G'
+
+        变量 索引 <类型 = 整数>
+        变量 数据包序号 <类型 = 整数>
+        数据包序号 = 静态_当前数据包序号
+        循环 (3, -1, 索引, -1)
+        {
+            分包头 [4 + 索引] = (字节)(数据包序号 % 10 + '0')
+            数据包序号 = 数据包序号 / 10
+        }
+        变量 数据尺寸 <类型 = 整数>
+        // 使用一个分包全部发送
+        数据尺寸 = 整数反转字节 (取数组成员数 (包数据头) + 待发送数据尺寸)  // 必须反转整数字节,因为C和Java的字节序不同.
+        整数到字节数组 (数据尺寸, 分包头, 8)
+        分包头 [12] = 0
+        分包头 [13] = 0
+        分包头 [14] = 0
+        分包头 [15] = 0
+        整数到字节数组 (数据尺寸, 分包头, 16)
+
+        // 合并后获得最终数据
+        返回 (字节数组操作.合并3 (分包头, 包数据头, 欲输出字节集))
+    }
+
+    方法 异步接收数据 <公开 类型 = 逻辑型 注释 = "从流中接收易语言\"远程服务\"对象所发送过来的数据,返回是否成功." @虚拟方法 = 可覆盖>
+    参数 流对象 <类型 = 输入流>
+    参数 数据输入对象 <类型 = 数据输入类>
+    {
+        变量 分包头 <类型 = "字节 [20]">
+        变量 当前数据包序号 <类型 = 整数 值 = -1>
+        变量 前一个分包索引 <类型 = 整数 值 = -1>
+        变量 所接收数据 <类型 = "字节 []">
+        所接收数据 = 新建数组 (字节, 0)
+
+        判断循环 (是否有中断请求 () == 假)
+        {
+            如果 (流对象.读入指定尺寸数据2 (分包头, 空对象) == 假 || 分包头 [0] != (字节)'E' || 分包头 [1] != (字节)'M' || 分包头 [2] != (字节)'S' || 分包头 [3] != (字节)'G')
+            {
+                跳出循环  // 收到了无效的包
+            }
+
+            变量 数据包序号 <类型 = 整数>
+            数据包序号 = ((整数)分包头 [4] - '0') * 1000 + ((整数)分包头 [5] - '0') * 100 + ((整数)分包头 [6] - '0') * 10 + (整数)分包头 [7] - '0'
+            如果 (当前数据包序号 != -1 && 当前数据包序号 != 数据包序号)  // 在当前数据包未结束前就已经收到了另一个数据包?
+            {
+                跳出循环
+            }
+            当前数据包序号 = 数据包序号
+
+            变量 整个数据包尺寸 <类型 = 整数>
+            变量 分包索引 <类型 = 整数>
+            变量 分包尺寸 <类型 = 整数>
+            整个数据包尺寸 = 整数反转字节 (字节数组到整数 (分包头, 8))  // 必须反转整数字节,因为C和Java的字节序不同.
+            分包索引 = 整数反转字节 (字节数组到整数 (分包头, 12))
+            分包尺寸 = 整数反转字节 (字节数组到整数 (分包头, 16))
+
+            变量 当前已读入数据尺寸 <类型 = 整数>
+            当前已读入数据尺寸 = 取数组成员数 (所接收数据)
+            如果 (分包索引 != 前一个分包索引 + 1 || 分包尺寸 < 0 || 当前已读入数据尺寸 + 分包尺寸 > 整个数据包尺寸)
+            {
+                跳出循环  // 收到了无效的包
+            }
+            前一个分包索引 = 分包索引
+
+            变量 字节数组1 <类型 = "字节 []">
+            字节数组1 = 新建数组 (字节, 当前已读入数据尺寸 + 分包尺寸)
+            数组复制 (所接收数据, 0, 字节数组1, 0, 当前已读入数据尺寸)
+            所接收数据 = 字节数组1
+
+            如果 (流对象.读入指定尺寸数据 (所接收数据, 当前已读入数据尺寸, 分包尺寸, 空对象) == 假)  // 读入失败?
+            {
+                跳出循环
+            }
+
+            如果 (取数组成员数 (所接收数据) == 整个数据包尺寸)  // 已经全部读完?
+            {
+                如果 (整个数据包尺寸 < 20)  // 检查能否满足"<Msg%04d>%d</Msg%04d>"的最少尺寸要求
+                {
+                    跳出循环
+                }
+                如果 (所接收数据 [0] != (字节)'<' || 所接收数据 [1] != (字节)'M' || 所接收数据 [2] != (字节)'s' || 所接收数据 [3] != (字节)'g')
+                {
+                    跳出循环
+                }
+
+                // 获取数据尺寸
+                变量 所记录数据尺寸 <类型 = 整数 值 = 0>
+                变量 索引 <类型 = 整数>
+                循环 (9, 整个数据包尺寸, 索引)
+                {
+                    如果 (索引 > 9 + 20)  // 超出一个整数的最大文本长度?
+                    {
+                        跳出循环
+                    }
+
+                    变量 当前字节值 <类型 = 整数>
+                    当前字节值 = (整数)所接收数据 [索引]
+                    如果 (当前字节值 == '<')  // 到了整数尾部?
+                    {
+                        如果 (整个数据包尺寸 - 索引 - 10 != 所记录数据尺寸)  // 数据尺寸不符合要求(10为"</Msg%04d>"的长度)?
+                        {
+                            跳出循环
+                        }
+                        字节数据 = 新建数组 (字节, 所记录数据尺寸)  // 返回所读取的最终数据
+                        数组复制 (所接收数据, 索引 + 10, 字节数据, 0, 所记录数据尺寸)
+                        返回 (真)  // 返回读取成功
+
+                    }
+                    否则 (当前字节值 >= '0' && 当前字节值 <= '9')  // 为数字?
+                    {
+                        所记录数据尺寸 = 所记录数据尺寸 * 10 + 当前字节值 - '0'
+                    }
+                    否则
+                    {
+                        跳出循环  // 无效的数据
+                    }
+                }
+
+                跳出循环
+            }
+        }
+
+        返回 (假)
+    }
+}
+
+类 Zinx数据类 <公开 基础类 = 网络数据类 注释 = "本类用作支持与\"火山服务器\"程序中的\"Zinx服务器接口\"进行通讯.">
+{
+    变量 消息数据 <公开 类型 = "字节 []" 注释 = "Zinx消息数据.">
+    变量 消息ID <公开 类型 = 整数 注释 = "Zinx消息ID." @属性变量 = 真>
+
+    方法 发送数据 <公开 类型 = 逻辑型 注释 = "将\"消息数据\"和\"消息ID\"转换成\"火山服务器\"程序中Zinx服务器可以识别的数据."
+            注释 = "覆盖本方法以向流中发送数据,用作提供给\"网络连接类\"的\"发送数据对象\"方法使用." 注释 = "本方法在UI主线程中执行,不需要考虑多线程冲突." 折叠2 @虚拟方法 = 可覆盖>
+    参数 流对象 <类型 = 输出流>
+    参数 数据输出对象 <类型 = 数据输出类>
+    {
+        如果 (消息数据 == 空对象 || 取数组成员数 (消息数据) == 0 || 消息ID < 0)
+        {
+            返回 (假)
+        }
+        返回 (流对象.写出数据2 (取待发送数据 (消息ID, 消息数据)))
+    }
+
+    方法 取待发送数据 <公开 静态 类型 = "字节[]" 注释 = "将\"欲发送消息ID\"和\"欲发送数据\"转换成\"火山服务器\"程序中Zinx服务器可以识别的数据." 编辑时信息 = "20D77, 0, 0, 0"
+            @禁止流程检查 = 真>
+    参数 欲发送消息ID <类型 = 整数 注释 = "必须大于0" 编辑时信息 = "20D77, 0, 0, 0">
+    参数 欲发送数据 <类型 = "字节[]" 编辑时信息 = "20D77, 0, 0, 0">
+    {
+        @ if (@<欲发送数据> == null || @<欲发送数据>.length == 0 || @<欲发送消息ID> < 0){
+        @     return new byte[0];
+        @ }
+        @ java.nio.ByteBuffer dataBuff = java.nio.ByteBuffer.allocate(4 + 4 + @<欲发送数据>.length);
+        @ dataBuff.order(java.nio.ByteOrder.BIG_ENDIAN);
+        @ dataBuff.putInt(@<欲发送消息ID>);  // 写入消息ID
+        @ dataBuff.putInt(@<欲发送数据>.length);  // 写入数据长度
+        @ dataBuff.put(@<欲发送数据>);   // 写入数据内容
+        @ return dataBuff.array();
+    }
+
+    方法 异步接收数据 <公开 类型 = 逻辑型 注释 = "从流中接收火山服务器\"Zinx服务器接口\"对象所发送过来的数据,返回是否成功." @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    参数 流对象 <类型 = 输入流>
+    参数 数据输入对象 <类型 = 数据输入类>
+    {
+        @ try {
+        @     java.io.DataInputStream dis = new java.io.DataInputStream(@<流对象>);
+        @     @<消息ID> = dis.readInt();     
+        @     int dataLen = dis.readInt();   
+        @     @<消息数据> = new byte[dataLen];
+        @     int bytesRead = dis.read(@<消息数据>, 0, dataLen);        
+        @     return bytesRead == dataLen;
+        @ } catch (java.io.IOException e) {
+        @    return false;
+        @ }
+    }
+}
+
+#

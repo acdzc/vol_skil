@@ -1,0 +1,4428 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.通用选择器
+
+类 通用颜色选择器 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速创建一个自定义的颜色选择器,请通过本类的\"创建()\"方法获取本类实例." 编辑时信息 = "BFFF4, 0, 0, 0"
+        @安卓.外部库 = "lib\\AndroidPicker-1.5.6.jar" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,cn.qqtheme.framework.picker.ColorPicker.OnColorPickListener">
+{
+    方法 创建 <公开 静态 类型 = 通用颜色选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    {
+        @ return new @dt<通用颜色选择器> (@<窗口对象>);
+    }
+
+    # 属性 ---
+
+    方法 初始颜色 <公开 属性写 注释 = "设置当前选择器初始所欲显示的颜色值.">
+    参数 颜色值 <类型 = 整数>
+    {
+        @ getPicker().setInitColor(@<颜色值>);
+    }
+
+    方法 当前颜色 <公开 属性读 类型 = 整数 注释 = "获取选择器当前所被选择的颜色值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getCurrentColor()
+    }
+
+    方法 当前显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前选择器是否处于显示状态." 返回值注释 = "正在显示返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().isShowing()
+    }
+
+    方法 返回键关闭 <公开 属性写 注释 = "设置当前选择器是否允许按下返回键关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelable(@<允许>);
+    }
+
+    方法 点击外部区域关闭 <公开 属性写 注释 = "设置当前选择器是否允许在点击了选择器外部区域时被关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCanceledOnTouchOutside(@<允许>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "自定义选择器所欲使用的背景图像.">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ getPicker().getWindow().setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 顶部线条颜色 <公开 属性写 注释 = "设置选择器顶部线条的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopLineColor(@<颜色>);
+    }
+
+    方法 顶部背景色 <公开 属性写 注释 = "设置选择器顶部的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopBackgroundColor(@<颜色>);
+    }
+
+    方法 顶部线条高度 <公开 属性写 注释 = "设置选择器顶部线条的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素">
+    {
+        @ getPicker().setTopLineHeight(@<高度>);
+    }
+
+    方法 顶部高度 <公开 属性写 注释 = "设置选择器顶部的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素.">
+    {
+        @ getPicker().setTopHeight(@<高度>);
+    }
+
+    方法 顶部线条可视 <公开 属性写 注释 = "设置选择器是否显示顶部的线条.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setTopLineVisible(@<是否显示>);
+    }
+
+    方法 取消按钮可视 <公开 属性写 注释 = "设置选择器是否显示取消按钮.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelVisible(@<是否显示>);
+    }
+
+    方法 取消按钮标题 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setCancelText(@<标题>);
+    }
+
+    方法 取消按钮标题颜色 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextColor(@<颜色>);
+    }
+
+    方法 取消按钮标题尺寸 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextSize(@<尺寸>);
+    }
+
+    方法 确定按钮标题 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setSubmitText(@<标题>);
+    }
+
+    方法 确定按钮标题颜色 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextColor(@<颜色>);
+    }
+
+    方法 确定按钮标题尺寸 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextSize(@<尺寸>);
+    }
+
+    方法 按钮按下颜色 <公开 属性写 注释 = "设置选择器的确定以及取消按钮的被按下时所使用的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setPressedTextColor(@<颜色>);
+    }
+
+    方法 选择器标题内容 <公开 属性写 注释 = "设置选择器的标题文本.">
+    参数 内容 <类型 = 文本型>
+    {
+        @ getPicker().setTitleText(@<内容>);
+    }
+
+    方法 标题隐藏 <公开 属性写 注释 = "设置选择器的标题内容是否被隐藏.">
+    参数 是否隐藏 <类型 = 逻辑型 注释 = "提供真则隐藏标题,否则显示标题.">
+    {
+        @ getPicker().setTitleViewVisibility(@<是否隐藏>);
+    }
+
+    方法 选择器标题颜色 <公开 属性写 注释 = "设置选择器的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextColor(@<颜色>);
+    }
+
+    方法 选择器标题尺寸 <公开 属性写 注释 = "设置选择器的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextSize(@<尺寸>);
+    }
+
+    方法 选择器标题组件 <公开 属性写 注释 = "为选择器设置一个自定义的标题组件,选择器原有的标题栏将被取代.">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲充当选择器标题的窗口组件.">
+    {
+        @ getPicker().setTitleView(@<组件>.GetView());
+    }
+
+    方法 选择器顶部组件 <公开 属性写 注释 = "为选择器设置一个自定义的顶部组件,选择器原有的标题以及按钮将被取代.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setHeaderView(@<组件>.GetView());
+    }
+
+    方法 选择器底部组件 <公开 属性写 注释 = "为选择器设置一个自定义的底部组件.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setFooterView(@<组件>.GetView());
+    }
+
+    方法 选择器背景色 <公开 属性写 注释 = "设置选择器的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setBackgroundColor(@<颜色>);
+    }
+
+    # 方法 ---
+
+    方法 置内容内边距 <公开 注释 = "设置选择器内容的内边距." @嵌入式方法 = "">
+    参数 左右内边距 <类型 = 逻辑型 注释 = "左边和右边同时设置此内边距.">
+    参数 上下内边距 <类型 = 逻辑型>
+    {
+        @ @sn<this>.getPicker().setContentPadding(@<左右内边距>, @<上下内边距>)
+    }
+
+    方法 取屏幕像素宽 <公开 类型 = 整数 注释 = "获取屏幕的像素宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenWidthPixels()
+    }
+
+    方法 取屏幕像素高 <公开 类型 = 整数 注释 = "获取屏幕的像素高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenHeightPixels()
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().dismiss()
+    }
+
+    方法 显示 <公开 注释 = "显示当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().show()
+    }
+
+    方法 置需求尺寸 <公开 注释 = "设置当前选择器的尺寸." @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "提供0表示不改变原有宽度,-1表示匹配父组件宽度,-2表示适应子组件内容大小.">
+    参数 高度 <类型 = 整数 注释 = "提供0表示不改变原有高度,-1表示匹配父组件高度,-2表示适应子组件内容大小.">
+    {
+        @ @sn<this>.getPicker().setSize(@<宽度>, @<高度>)
+    }
+
+    方法 全屏模式 <公开 注释 = "将当前选择器的尺寸调整至全屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setFillScreen(true)
+    }
+
+    方法 半屏模式 <公开 注释 = "将当前选择器的宽度调整为填充屏幕宽度,高度调整至屏幕高度的一半." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setHalfScreen(true)
+    }
+
+    # 事件 ---
+
+    方法 选择器被关闭 <公开 定义事件 类型 = 整数 注释 = "当选择器被关闭时本事件将被发送.">
+
+    方法 已选取颜色 <公开 定义事件 类型 = 整数 注释 = "当用户选取颜色后点击了确认,本事件将被发送.">
+    参数 颜色值 <类型 = 整数 注释 = "返回用户所选取的颜色值.">
+
+    #
+    # @ protected cn.qqtheme.framework.picker.ColorPicker colorPicker;
+    #
+    # @ private @sn<current_class> (android.app.Activity activity) {
+    # @     init (activity);
+    # @ }
+    #
+    # @ void init (android.app.Activity activity) {
+    # @     this.colorPicker = new cn.qqtheme.framework.picker.ColorPicker(activity);
+    # @     this.colorPicker.setOnDismissListener(this);
+    # @     this.colorPicker.setOnColorPickListener(this);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDismiss(android.content.DialogInterface dialogInterface) {
+    # @     @<选择器被关闭>();
+    # @ }
+    #
+    # @ @Override
+    # @ public void onColorPicked(int i) {
+    # @     @<已选取颜色>(i);
+    # @ }
+    #
+    # @ public cn.qqtheme.framework.picker.ColorPicker getPicker() {
+    # @     return this.colorPicker;
+    # @ }
+    #
+}
+
+类 通用文件选择器 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速创建一个文件(目录)选择器,请通过本类的\"创建()\"方法获取本类实例." 编辑时信息 = "125543, 0, 0, 0"
+        @安卓.外部库 = "lib\\AndroidPicker-1.5.6.jar" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,cn.qqtheme.framework.picker.FilePicker.OnFilePickListener">
+{
+    常量 目录类型 <公开 类型 = 整数 值 = 0 注释 = "指定本选择器为选择目录类型.">
+    常量 文件类型 <公开 类型 = 整数 值 = 1 注释 = "指定本选择器为选择文件类型.">
+
+    方法 创建 <公开 静态 类型 = 通用文件选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 显示文件 <类型 = 逻辑型 注释 = "选择器是否同时显示文件,提供假则仅显示目录." @默认值 = 真>
+    {
+        @ return new @dt<通用文件选择器> (@<窗口对象>, @<显示文件> ? 1 : 0);
+    }
+
+    # 属性 ---
+
+    方法 初始目录 <公开 属性写 注释 = "设置当前选择器的初始目录路径.">
+    参数 路径 <类型 = 文本型>
+    {
+        @ getPicker().setRootPath(@<路径>);
+    }
+
+    方法 文件列表文本颜色 <公开 属性写 注释 = "设置当前选择器所显示文件列表表项的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().getAdapter().setTextColor(@<颜色>);
+    }
+
+    方法 目录导航文本颜色 <公开 属性写 注释 = "设置当前选择器所显示目录导航栏的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().getPathAdapter().setTextColor(@<颜色>);
+    }
+
+    方法 当前路径 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所被选择的路径." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getCurrentPath()
+    }
+
+    方法 显示上级目录 <公开 属性写 注释 = "设置当前选择器是否允许显示上级目录.">
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setShowUpDir(@<显示>);
+    }
+
+    方法 显示根目录 <公开 属性写 注释 = "设置当前选择器是否允许显示根目录.">
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setShowHomeDir(@<显示>);
+    }
+
+    方法 显示隐藏目录 <公开 属性写 注释 = "设置当前选择器是否允许显示隐藏目录.">
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setShowHideDir(@<显示>);
+    }
+
+    方法 文件图标 <公开 属性写 注释 = "设置当前选择器显示文件时所使用的文件图标.">
+    参数 图标 <类型 = 可绘制对象类>
+    {
+        @ getPicker().setFileIcon(@<图标>);
+    }
+
+    方法 目录图标 <公开 属性写 注释 = "设置当前选择器显示目录时所使用的目录图标.">
+    参数 图标 <类型 = 可绘制对象类>
+    {
+        @ getPicker().setFolderIcon(@<图标>);
+    }
+
+    方法 根目录图标 <公开 属性写 注释 = "设置当前选择器显示根目录时所使用的图标.">
+    参数 图标 <类型 = 可绘制对象类>
+    {
+        @ getPicker().setHomeIcon(@<图标>);
+    }
+
+    方法 上级目录图标 <公开 属性写 注释 = "设置当前选择器显示上级目录时所使用的图标.">
+    参数 图标 <类型 = 可绘制对象类>
+    {
+        @ getPicker().setUpIcon(@<图标>);
+    }
+
+    方法 导航箭头图标 <公开 属性写 注释 = "设置当前选择器显示多级目录时所使用的导航图标.">
+    参数 图标 <类型 = 可绘制对象类>
+    {
+        @ getPicker().setArrowIcon(@<图标>);
+    }
+
+    方法 表项高度 <公开 属性写 注释 = "设置当前选择器显示文件时所欲使用的表项高度.">
+    参数 高度 <类型 = 整数>
+    {
+        @ getPicker().setItemHeight(@<高度>);
+    }
+
+    方法 空目录提示文本 <公开 属性写 注释 = "设置当前选择器如果进入空目录所欲显示的提示文本内容.">
+    参数 提示 <类型 = 文本型>
+    {
+        @ getPicker().setEmptyHint(@<提示>);
+    }
+
+    方法 当前显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前选择器是否处于显示状态." 返回值注释 = "正在显示返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().isShowing()
+    }
+
+    方法 标题隐藏 <公开 属性写 注释 = "设置选择器的标题内容是否被隐藏.">
+    参数 是否隐藏 <类型 = 逻辑型 注释 = "提供真则隐藏标题,否则显示标题.">
+    {
+        @ getPicker().setTitleViewVisibility(@<是否隐藏>);
+    }
+
+    方法 返回键关闭 <公开 属性写 注释 = "设置当前选择器是否允许按下返回键关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelable(@<允许>);
+    }
+
+    方法 点击外部区域关闭 <公开 属性写 注释 = "设置当前选择器是否允许在点击了选择器外部区域时被关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCanceledOnTouchOutside(@<允许>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "自定义选择器所欲使用的背景图像.">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ getPicker().getWindow().setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 顶部线条颜色 <公开 属性写 注释 = "设置选择器顶部线条的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopLineColor(@<颜色>);
+    }
+
+    方法 顶部背景色 <公开 属性写 注释 = "设置选择器顶部的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopBackgroundColor(@<颜色>);
+    }
+
+    方法 顶部线条高度 <公开 属性写 注释 = "设置选择器顶部线条的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素">
+    {
+        @ getPicker().setTopLineHeight(@<高度>);
+    }
+
+    方法 顶部高度 <公开 属性写 注释 = "设置选择器顶部的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素.">
+    {
+        @ getPicker().setTopHeight(@<高度>);
+    }
+
+    方法 顶部线条可视 <公开 属性写 注释 = "设置选择器是否显示顶部的线条.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setTopLineVisible(@<是否显示>);
+    }
+
+    方法 取消按钮可视 <公开 属性写 注释 = "设置选择器是否显示取消按钮.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelVisible(@<是否显示>);
+    }
+
+    方法 取消按钮标题 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setCancelText(@<标题>);
+    }
+
+    方法 取消按钮标题颜色 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextColor(@<颜色>);
+    }
+
+    方法 取消按钮标题尺寸 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextSize(@<尺寸>);
+    }
+
+    方法 确定按钮标题 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setSubmitText(@<标题>);
+    }
+
+    方法 确定按钮标题颜色 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextColor(@<颜色>);
+    }
+
+    方法 确定按钮标题尺寸 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextSize(@<尺寸>);
+    }
+
+    方法 按钮按下颜色 <公开 属性写 注释 = "设置选择器的确定以及取消按钮的被按下时所使用的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setPressedTextColor(@<颜色>);
+    }
+
+    方法 选择器标题内容 <公开 属性写 注释 = "设置选择器的标题文本.">
+    参数 内容 <类型 = 文本型>
+    {
+        @ getPicker().setTitleText(@<内容>);
+    }
+
+    方法 选择器标题颜色 <公开 属性写 注释 = "设置选择器的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextColor(@<颜色>);
+    }
+
+    方法 选择器标题尺寸 <公开 属性写 注释 = "设置选择器的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextSize(@<尺寸>);
+    }
+
+    方法 选择器标题组件 <公开 属性写 注释 = "为选择器设置一个自定义的标题组件,选择器原有的标题栏将被取代.">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲充当选择器标题的窗口组件.">
+    {
+        @ getPicker().setTitleView(@<组件>.GetView());
+    }
+
+    方法 选择器顶部组件 <公开 属性写 注释 = "为选择器设置一个自定义的顶部组件,选择器原有的标题以及按钮将被取代.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setHeaderView(@<组件>.GetView());
+    }
+
+    方法 选择器底部组件 <公开 属性写 注释 = "为选择器设置一个自定义的底部组件.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setFooterView(@<组件>.GetView());
+    }
+
+    方法 选择器背景色 <公开 属性写 注释 = "设置选择器的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setBackgroundColor(@<颜色>);
+    }
+
+    # 方法 ---
+
+    方法 置允许显示文件后缀 <公开 注释 = "设置当前选择器所欲筛选显示的文件后缀名." @嵌入式方法 = "">
+    参数 筛选后缀 <类型 = "文本型 []" 注释 = "提供所欲显示指定后缀的文件." 注释 = "例如指定{\"jpg\",\"txt\"},选择器将筛选掉其他后缀的文件再进行显示.">
+    {
+        @ @sn<this>.getPicker().setAllowExtensions(@<筛选后缀>)
+    }
+
+    方法 置内容内边距 <公开 注释 = "设置选择器内容的内边距." @嵌入式方法 = "">
+    参数 左右内边距 <类型 = 逻辑型 注释 = "左边和右边同时设置此内边距.">
+    参数 上下内边距 <类型 = 逻辑型>
+    {
+        @ @sn<this>.getPicker().setContentPadding(@<左右内边距>, @<上下内边距>)
+    }
+
+    方法 取屏幕像素宽 <公开 类型 = 整数 注释 = "获取屏幕的像素宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenWidthPixels()
+    }
+
+    方法 取屏幕像素高 <公开 类型 = 整数 注释 = "获取屏幕的像素高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenHeightPixels()
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().dismiss()
+    }
+
+    方法 显示 <公开 注释 = "显示当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().show()
+    }
+
+    方法 置需求尺寸 <公开 注释 = "设置当前选择器的尺寸." @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "提供0表示不改变原有宽度,-1表示匹配父组件宽度,-2表示适应子组件内容大小.">
+    参数 高度 <类型 = 整数 注释 = "提供0表示不改变原有高度,-1表示匹配父组件高度,-2表示适应子组件内容大小.">
+    {
+        @ @sn<this>.getPicker().setSize(@<宽度>, @<高度>)
+    }
+
+    方法 全屏模式 <公开 注释 = "将当前选择器的尺寸调整至全屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setFillScreen(true)
+    }
+
+    方法 半屏模式 <公开 注释 = "将当前选择器的宽度调整为填充屏幕宽度,高度调整至屏幕高度的一半." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setHalfScreen(true)
+    }
+
+    # 事件 ---
+
+    方法 选择器被关闭 <公开 定义事件 类型 = 整数 注释 = "当选择器被关闭时本事件将被发送.">
+
+    方法 已选取文件 <公开 定义事件 类型 = 整数 注释 = "当用户选取文件(目录)后点击了确认,本事件将被发送.">
+    参数 路径 <类型 = 文本型 注释 = "返回用户所选取的文件(目录)路径.">
+
+    # @ protected cn.qqtheme.framework.picker.FilePicker filePicker;
+    #
+    # @ private @sn<current_class> (android.app.Activity activity, int mode) {
+    # @     init (activity, mode);
+    # @ }
+    #
+    # @ void init (android.app.Activity activity, int mode) {
+    # @     this.filePicker = new cn.qqtheme.framework.picker.FilePicker(activity, mode);
+    # @     this.filePicker.setOnDismissListener(this);
+    # @     this.filePicker.setOnFilePickListener(this);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDismiss(android.content.DialogInterface dialogInterface) {
+    # @     @<选择器被关闭>();
+    # @ }
+    #
+    # @ @Override
+    # @ public void onFilePicked(String s) {
+    # @     @<已选取文件>(s);
+    # @ }
+    #
+    # @ public cn.qqtheme.framework.picker.FilePicker getPicker() {
+    # @     return this.filePicker;
+    # @ }
+}
+
+类 通用日期时间选择器 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速创建一个自定义的日期时间选择器,可同时选中日期以及时间,请通过本类的\"创建()\"方法获取本类实例."
+        编辑时信息 = "1A3FE5, 0, 0, 0" @安卓.外部库 = "lib\\AndroidPicker-1.5.6.jar" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,cn.qqtheme.framework.picker.DateTimePicker.OnWheelListener">
+{
+    常量 无 <公开 类型 = 整数 值 = -1 注释 = "使用空则表示不选择该项." 注释 = "注意:日期和时间不能同时为无,否则将出现异常.">
+    常量 年月日 <公开 类型 = 整数 值 = 0 注释 = "使用年月日模式选择日期.">
+    常量 年月 <公开 类型 = 整数 值 = 1 注释 = "使用年月模式选择日期.">
+    常量 月日 <公开 类型 = 整数 值 = 2 注释 = "使用月日模式选择日期.">
+    常量 二十四小时制 <公开 类型 = 整数 值 = 3 注释 = "使用二十四小时制选择时间.">
+    常量 十二小时制 <公开 类型 = 整数 值 = 4 注释 = "使用十二小时制选择时间.">
+
+    方法 创建 <公开 静态 类型 = 通用日期时间选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 日期模式 <类型 = 整数 注释 = "请查看本类所提供常量以选择所欲使用的日期选择模式." @默认值 = 0>
+    参数 时间模式 <类型 = 整数 注释 = "请查看本类所提供常量以选择所欲使用的时间选择模式" @默认值 = 3>
+    {
+        @ return new @dt<通用日期时间选择器> (@<窗口对象>, @<日期模式>, @<时间模式>);
+    }
+
+    # 属性 ---
+
+    方法 当前显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前选择器是否处于显示状态." 返回值注释 = "正在显示返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().isShowing()
+    }
+
+    方法 返回键关闭 <公开 属性写 注释 = "设置当前选择器是否允许按下返回键关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelable(@<允许>);
+    }
+
+    方法 点击外部区域关闭 <公开 属性写 注释 = "设置当前选择器是否允许在点击了选择器外部区域时被关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCanceledOnTouchOutside(@<允许>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "自定义选择器所欲使用的背景图像.">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ getPicker().getWindow().setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 顶部线条颜色 <公开 属性写 注释 = "设置选择器顶部线条的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopLineColor(@<颜色>);
+    }
+
+    方法 顶部背景色 <公开 属性写 注释 = "设置选择器顶部的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopBackgroundColor(@<颜色>);
+    }
+
+    方法 顶部线条高度 <公开 属性写 注释 = "设置选择器顶部线条的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素">
+    {
+        @ getPicker().setTopLineHeight(@<高度>);
+    }
+
+    方法 顶部高度 <公开 属性写 注释 = "设置选择器顶部的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素.">
+    {
+        @ getPicker().setTopHeight(@<高度>);
+    }
+
+    方法 顶部线条可视 <公开 属性写 注释 = "设置选择器是否显示顶部的线条.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setTopLineVisible(@<是否显示>);
+    }
+
+    方法 取消按钮可视 <公开 属性写 注释 = "设置选择器是否显示取消按钮.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelVisible(@<是否显示>);
+    }
+
+    方法 取消按钮标题 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setCancelText(@<标题>);
+    }
+
+    方法 取消按钮标题颜色 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextColor(@<颜色>);
+    }
+
+    方法 取消按钮标题尺寸 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextSize(@<尺寸>);
+    }
+
+    方法 确定按钮标题 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setSubmitText(@<标题>);
+    }
+
+    方法 确定按钮标题颜色 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextColor(@<颜色>);
+    }
+
+    方法 确定按钮标题尺寸 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextSize(@<尺寸>);
+    }
+
+    方法 按钮按下颜色 <公开 属性写 注释 = "设置选择器的确定以及取消按钮的被按下时所使用的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setPressedTextColor(@<颜色>);
+    }
+
+    方法 选择器标题内容 <公开 属性写 注释 = "设置选择器的标题文本.">
+    参数 内容 <类型 = 文本型>
+    {
+        @ getPicker().setTitleText(@<内容>);
+    }
+
+    方法 标题隐藏 <公开 属性写 注释 = "设置选择器的标题内容是否被隐藏.">
+    参数 是否隐藏 <类型 = 逻辑型 注释 = "提供真则隐藏标题,否则显示标题.">
+    {
+        @ getPicker().setTitleViewVisibility(@<是否隐藏>);
+    }
+
+    方法 选择器标题颜色 <公开 属性写 注释 = "设置选择器的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextColor(@<颜色>);
+    }
+
+    方法 选择器标题尺寸 <公开 属性写 注释 = "设置选择器的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextSize(@<尺寸>);
+    }
+
+    方法 选择器标题组件 <公开 属性写 注释 = "为选择器设置一个自定义的标题组件,选择器原有的标题栏将被取代.">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲充当选择器标题的窗口组件.">
+    {
+        @ getPicker().setTitleView(@<组件>.GetView());
+    }
+
+    方法 选择器顶部组件 <公开 属性写 注释 = "为选择器设置一个自定义的顶部组件,选择器原有的标题以及按钮将被取代.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setHeaderView(@<组件>.GetView());
+    }
+
+    方法 选择器底部组件 <公开 属性写 注释 = "为选择器设置一个自定义的底部组件.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setFooterView(@<组件>.GetView());
+    }
+
+    方法 选择器背景色 <公开 属性写 注释 = "设置选择器的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setBackgroundColor(@<颜色>);
+    }
+
+    # -！--
+
+    方法 项目垂直间距 <公开 属性写 注释 = "设置每个子项之间的距离,可用于设置子项所显示高度.">
+    参数 间距 <类型 = 小数 注释 = "范围:2-4之间.">
+    {
+        @ getPicker().setLineSpaceMultiplier((float)@<间距>);
+    }
+
+    方法 文本内边距 <公开 属性写 注释 = "设置子项内容的内边距,可用于设置子项所显示的宽度.">
+    参数 边距 <类型 = 整数>
+    {
+        @ getPicker().setTextPadding(@<边距>);
+    }
+
+    方法 文本尺寸 <公开 属性写 注释 = "设置子项内容的文本大小.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTextSize(@<尺寸>);
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置子项内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTextColor(@<颜色>);
+    }
+
+    方法 单位文本颜色 <公开 属性写 注释 = "设置单位内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setLabelTextColor(@<颜色>);
+    }
+
+    方法 分隔阴影可视 <公开 属性写 注释 = "设置分隔阴影是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setShadowVisible(@<是否可视>);
+    }
+
+    方法 分隔阴影颜色 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setShadowColor(@<颜色>);
+    }
+
+    方法 分隔阴影透明度 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 透明度 <类型 = 整数 注释 = "范围:0-255之间.">
+    {
+        @ getPicker().setShadowAlpha(@<透明度>);
+    }
+
+    方法 分隔线可视 <公开 属性写 注释 = "设置分隔线是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setDividerVisible(@<是否可视>);
+    }
+
+    方法 分隔线颜色 <公开 属性写 注释 = "设置分隔线的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setDividerColor(@<颜色>);
+    }
+
+    方法 分隔线长度比 <公开 属性写 注释 = "设置分隔线的长度比例.">
+    参数 比例 <类型 = 小数 注释 = "范围:0-1之间,即0.1表示总长度的10%.">
+    {
+        @ getPicker().setDividerRatio((float)@<比例>);
+    }
+
+    方法 选项偏移量 <公开 属性写 注释 = "设置选项偏移量,可用来要设置同时显示的条目数.">
+    参数 偏移 <类型 = 整数 注释 = "范围:1-5之间,即1显示3条,2显示5条,3显示7条...">
+    {
+        @ getPicker().setOffset(@<偏移>);
+    }
+
+    方法 禁用循环 <公开 属性写 注释 = "设置是否禁用选项的收尾循环.">
+    参数 禁用 <类型 = 逻辑型 注释 = "提供真则禁用循环.">
+    {
+        @ getPicker().setCycleDisable(@<禁用>);
+    }
+
+    方法 权重平分布局 <公开 属性写 注释 = "设置选择器是否使用权重来平分布局.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setUseWeight(@<启用>);
+    }
+
+    方法 自动调整字体尺寸 <公开 属性写 注释 = "设置选择器是否在条目内容过长时,自动调整字体尺寸以适配显示.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setTextSizeAutoFit(@<启用>);
+    }
+
+    # 日期时间属性 ---
+
+    方法 滚动重置下级索引 <公开 属性写 注释 = "设置选择器在滚动时是否重置下一级的索引.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setResetWhileWheel(@<启用>);
+    }
+
+    方法 年单位文本 <公开 属性写 注释 = "设置年的显示单位.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setYearLabel(@<单位>);
+    }
+
+    方法 月单位文本 <公开 属性写 注释 = "设置月的显示单位.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setMonthLabel(@<单位>);
+    }
+
+    方法 日单位文本 <公开 属性写 注释 = "设置日的显示单位.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setDayLabel(@<单位>);
+    }
+
+    方法 时单位文本 <公开 属性写 注释 = "设置时的显示单位.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setHourLabel(@<单位>);
+    }
+
+    方法 分单位文本 <公开 属性写 注释 = "设置分的显示单位.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setMinuteLabel(@<单位>);
+    }
+
+    方法 现行选中年 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的年份." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedYear()
+    }
+
+    方法 现行选中月 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的月份." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedMonth()
+    }
+
+    方法 现行选中日 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的日." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedDay()
+    }
+
+    方法 现行选中时 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的时." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedHour()
+    }
+
+    方法 现行选中分 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的分." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedMinute()
+    }
+
+    方法 支持滚动实时反馈 <公开 属性写 注释 = "设置选择器是否支持实时反馈用户滚动条目的变化,例如\"年已被滚动\".">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setOnWheelListener(@<启用> ? this : null);
+    }
+
+    # 方法 ---
+
+    方法 置内容内边距 <公开 注释 = "设置选择器内容的内边距." @嵌入式方法 = "">
+    参数 左右内边距 <类型 = 逻辑型 注释 = "左边和右边同时设置此内边距.">
+    参数 上下内边距 <类型 = 逻辑型>
+    {
+        @ @sn<this>.getPicker().setContentPadding(@<左右内边距>, @<上下内边距>)
+    }
+
+    方法 取屏幕像素宽 <公开 类型 = 整数 注释 = "获取屏幕的像素宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenWidthPixels()
+    }
+
+    方法 取屏幕像素高 <公开 类型 = 整数 注释 = "获取屏幕的像素高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenHeightPixels()
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().dismiss()
+    }
+
+    方法 显示 <公开 注释 = "显示当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().show()
+    }
+
+    方法 置需求尺寸 <公开 注释 = "设置当前选择器的尺寸." @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "提供0表示不改变原有宽度,-1表示匹配父组件宽度,-2表示适应子组件内容大小.">
+    参数 高度 <类型 = 整数 注释 = "提供0表示不改变原有高度,-1表示匹配父组件高度,-2表示适应子组件内容大小.">
+    {
+        @ @sn<this>.getPicker().setSize(@<宽度>, @<高度>)
+    }
+
+    方法 全屏模式 <公开 注释 = "将当前选择器的尺寸调整至全屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setFillScreen(true)
+    }
+
+    方法 半屏模式 <公开 注释 = "将当前选择器的宽度调整为填充屏幕宽度,高度调整至屏幕高度的一半." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setHalfScreen(true)
+    }
+
+    方法 置文本颜色 <公开 注释 = "设置条目内容的文本颜色." @嵌入式方法 = "">
+    参数 焦点颜色 <类型 = 整数 注释 = "在所显示内容的标签获取焦点时所欲使用的颜色.">
+    参数 通常颜色 <类型 = 整数 注释 = "在所显示内容的标签未获取焦点时所欲使用的颜色.">
+    {
+        @ @sn<this>.getPicker().setTextColor(@<焦点颜色>, @<通常颜色>)
+    }
+
+    方法 置起始年月日 <公开 注释 = "设置选择器选择范围的开始日期." 注释 = "注意:如果未启用日期模式调用本方法将出现异常." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setDateRangeStart(@<年>, @<月>, @<日>)
+    }
+
+    方法 置结束年月日 <公开 注释 = "设置选择器选择范围的结束日期." 注释 = "注意:如果未启用日期模式调用本方法将出现异常." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setDateRangeEnd(@<年>, @<月>, @<日>)
+    }
+
+    方法 置起始年月 <公开 注释 = "设置选择器选择范围的开始日期." 注释 = "注意:如果未启用日期模式或日期模式不为\"年月\"时调用本方法将出现异常." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setDateRangeStart(@<年>, @<月>)
+    }
+
+    方法 置结束年月 <公开 注释 = "设置选择器选择范围的结束日期." 注释 = "注意:如果未启用日期模式或日期模式不为\"年月\"时调用本方法将出现异常." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setDateRangeEnd(@<年>, @<月>)
+    }
+
+    方法 置起始月日 <公开 注释 = "设置选择器选择范围的开始日期." 注释 = "注意:如果未启用日期模式或日期模式不为\"月日\"时调用本方法将出现异常." @嵌入式方法 = "">
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setDateRangeStart(@<月>, @<日>)
+    }
+
+    方法 置结束月日 <公开 注释 = "设置选择器选择范围的结束日期." 注释 = "注意:如果未启用日期模式或日期模式不为\"月日\"时调用本方法将出现异常." @嵌入式方法 = "">
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setDateRangeEnd(@<月>, @<日>)
+    }
+
+    方法 置起始时分 <公开 注释 = "设置选择器选择范围的开始时间." 注释 = "注意:如果未启用时间模式时调用本方法将出现异常." @嵌入式方法 = "">
+    参数 时 <类型 = 整数>
+    参数 分 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setTimeRangeStart(@<时>, @<分>)
+    }
+
+    方法 置结束时分 <公开 注释 = "设置选择器选择范围的结束时间." 注释 = "注意:如果未启用时间模式时调用本方法将出现异常." @嵌入式方法 = "">
+    参数 时 <类型 = 整数>
+    参数 分 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setTimeRangeEnd(@<时>, @<分>)
+    }
+
+    方法 置默认选中年月日时分 <公开 注释 = "设置选择器显示时默认选中的日期以及时间." 注释 = "注意:如果该选择器的日期模式不为\"年月日\"时,调用本方法将出现异常." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    参数 时 <类型 = 整数>
+    参数 分 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setSelectedItem(@<年>, @<月>, @<日>, @<时>, @<分>)
+    }
+
+    方法 置默认选中年月时分 <公开 注释 = "设置选择器显示时默认选中的日期以及时间." 注释 = "注意:如果该选择器的日期模式不为\"年月\"时,调用本方法将出现异常." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    参数 时 <类型 = 整数>
+    参数 分 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setSelectedItem(@<年>, @<月>, @<时>, @<分>)
+    }
+
+    方法 置默认选中月日时分 <公开 注释 = "设置选择器显示时默认选中的日期以及时间." 注释 = "注意:如果该选择器的日期模式不为\"月日\"时,调用本方法将出现异常." @嵌入式方法 = "">
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    参数 时 <类型 = 整数>
+    参数 分 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setSelectedItem(@<月>, @<日>, @<时>, @<分>)
+    }
+
+    #
+    # 事件 ---
+
+    方法 选择器被关闭 <公开 定义事件 类型 = 整数 注释 = "当选择器被关闭时本事件将被发送.">
+
+    方法 年已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被用户滚动年份时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目索引位置.">
+    参数 年 <类型 = 文本型 注释 = "返回当前所滚动到的年份.">
+
+    方法 月已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被用户滚动月份时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目索引位置.">
+    参数 月 <类型 = 文本型 注释 = "返回当前所滚动到的月份.">
+
+    方法 日已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被用户滚动日时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目索引位置.">
+    参数 日 <类型 = 文本型 注释 = "返回当前所滚动到的日.">
+
+    方法 时已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被用户滚动小时时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目索引位置.">
+    参数 时 <类型 = 文本型 注释 = "返回当前所滚动到的小时.">
+
+    方法 分已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被用户滚动分钟时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目索引位置.">
+    参数 分 <类型 = 文本型 注释 = "返回当前所滚动到的分钟.">
+
+    方法 已选取年月日时分 <公开 定义事件 类型 = 整数 注释 = "当定义本选择器的日期类型为年月日时,用户选取日期时间后将响应本事件.">
+    参数 年 <类型 = 文本型>
+    参数 月 <类型 = 文本型>
+    参数 日 <类型 = 文本型>
+    参数 时 <类型 = 文本型>
+    参数 分 <类型 = 文本型>
+
+    方法 已选取年月时分 <公开 定义事件 类型 = 整数 注释 = "当定义本选择器的日期类型为年月时,用户选取日期时间后将响应本事件.">
+    参数 年 <类型 = 文本型>
+    参数 月 <类型 = 文本型>
+    参数 时 <类型 = 文本型>
+    参数 分 <类型 = 文本型>
+
+    方法 已选取月日时分 <公开 定义事件 类型 = 整数 注释 = "当定义本选择器的日期类型为月日时,用户选取日期时间后将响应本事件.">
+    参数 月 <类型 = 文本型>
+    参数 日 <类型 = 文本型>
+    参数 时 <类型 = 文本型>
+    参数 分 <类型 = 文本型>
+
+    方法 已选取时分 <公开 定义事件 类型 = 整数 注释 = "当定义本选择器的日期类型为无(单独选择时间)时,用户选取时间后将响应本事件.">
+    参数 时 <类型 = 文本型>
+    参数 分 <类型 = 文本型>
+    {
+
+    }
+
+    # @ protected cn.qqtheme.framework.picker.DateTimePicker dateTimePicker;
+    #
+    # @ private @sn<current_class> (android.app.Activity activity, int dateMode, int timeMode) {
+    # @     init (activity, dateMode, timeMode);
+    # @ }
+    #
+    # @ void init (android.app.Activity activity, int dateMode, int timeMode) {
+    # @     this.dateTimePicker = new cn.qqtheme.framework.picker.DateTimePicker(activity, dateMode, timeMode);
+    # @     this.dateTimePicker.setOnDismissListener(this);
+    # @     //以所创建的日期模式决定选取事件的类型
+    # @     cn.qqtheme.framework.picker.DateTimePicker.OnDateTimePickListener onDateTimePickListener = null;
+    # @     switch(dateMode){
+    # @         case 0: //年月日时分
+    # @              onDateTimePickListener = new cn.qqtheme.framework.picker.DateTimePicker.OnYearMonthDayTimePickListener(){
+    # @                 @Override
+    # @                 public void onDateTimePicked(String year, String month, String day, String hour, String minute) {
+    # @                     @<已选取年月日时分>(year, month, day, hour, minute);
+    # @                 }
+    # @             };
+    # @             break;
+    # @         case 1: //年月时分
+    # @              onDateTimePickListener = new cn.qqtheme.framework.picker.DateTimePicker.OnYearMonthTimePickListener(){
+    # @                 @Override
+    # @                 public void onDateTimePicked(String year, String month, String hour, String minute) {
+    # @                     @<已选取年月时分>(year, month, hour, minute);
+    # @                 }
+    # @             };
+    # @             break;
+    # @         case 2: //月日时分
+    # @              onDateTimePickListener = new cn.qqtheme.framework.picker.DateTimePicker.OnMonthDayTimePickListener(){
+    # @                 @Override
+    # @                 public void onDateTimePicked(String month, String day, String hour, String minute) {
+    # @                     @<已选取月日时分>(month, day, hour, minute);
+    # @                 }
+    # @             };
+    # @             break;
+    # @         case -1: //单独时分无日期
+    # @              onDateTimePickListener = new cn.qqtheme.framework.picker.DateTimePicker.OnTimePickListener(){
+    # @                 @Override
+    # @                 public void onDateTimePicked(String hour, String minute) {
+    # @                     @<已选取时分>(hour, minute);
+    # @                 }
+    # @             };
+    # @             break;
+    # @     }
+    # @     this.dateTimePicker.setOnDateTimePickListener(onDateTimePickListener); //默认响应选取事件.
+    # @ }
+    #
+    # @ public cn.qqtheme.framework.picker.DateTimePicker getPicker() {
+    # @     return this.dateTimePicker;
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDismiss(android.content.DialogInterface dialogInterface) {
+    # @     @<选择器被关闭>();
+    # @ }
+    #
+    # @ @Override
+    # @ public void onYearWheeled(int index, String year) {
+    # @     @<年已被滚动>(index, year);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onMonthWheeled(int index, String month) {
+    # @     @<月已被滚动>(index, month);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDayWheeled(int index, String day) {
+    # @     @<日已被滚动>(index, day);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onHourWheeled(int index, String hour) {
+    # @     @<时已被滚动>(index, hour);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onMinuteWheeled(int index, String minute) {
+    # @     @<分已被滚动>(index, minute);
+    # @ }
+}
+
+类 通用日期选择器 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速创建一个自定义的日期选择器,仅支持选择日期(年月日),请通过本类的\"创建()\"方法获取本类实例."
+        编辑时信息 = "F2A9B, 0, 0, 0" @安卓.外部库 = "lib\\AndroidPicker-1.5.6.jar" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,cn.qqtheme.framework.picker.DatePicker.OnWheelListener">
+{
+    常量 年月日 <公开 类型 = 整数 值 = 0 注释 = "使用年月日模式选择日期.">
+    常量 年月 <公开 类型 = 整数 值 = 1 注释 = "使用年月模式选择日期.">
+    常量 月日 <公开 类型 = 整数 值 = 2 注释 = "使用月日模式选择日期.">
+
+    方法 创建 <公开 静态 类型 = 通用日期选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 模式 <类型 = 整数 注释 = "请查看本类所提供常量以选择所欲使用的日期选择模式." @默认值 = 0>
+    {
+        @ return new @dt<通用日期选择器> (@<窗口对象>, @<模式>);
+    }
+
+    # 属性 ---
+
+    方法 当前显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前选择器是否处于显示状态." 返回值注释 = "正在显示返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().isShowing()
+    }
+
+    方法 返回键关闭 <公开 属性写 注释 = "设置当前选择器是否允许按下返回键关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelable(@<允许>);
+    }
+
+    方法 点击外部区域关闭 <公开 属性写 注释 = "设置当前选择器是否允许在点击了选择器外部区域时被关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCanceledOnTouchOutside(@<允许>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "自定义选择器所欲使用的背景图像.">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ getPicker().getWindow().setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 顶部线条颜色 <公开 属性写 注释 = "设置选择器顶部线条的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopLineColor(@<颜色>);
+    }
+
+    方法 顶部背景色 <公开 属性写 注释 = "设置选择器顶部的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopBackgroundColor(@<颜色>);
+    }
+
+    方法 顶部线条高度 <公开 属性写 注释 = "设置选择器顶部线条的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素">
+    {
+        @ getPicker().setTopLineHeight(@<高度>);
+    }
+
+    方法 顶部高度 <公开 属性写 注释 = "设置选择器顶部的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素.">
+    {
+        @ getPicker().setTopHeight(@<高度>);
+    }
+
+    方法 顶部线条可视 <公开 属性写 注释 = "设置选择器是否显示顶部的线条.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setTopLineVisible(@<是否显示>);
+    }
+
+    方法 取消按钮可视 <公开 属性写 注释 = "设置选择器是否显示取消按钮.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelVisible(@<是否显示>);
+    }
+
+    方法 取消按钮标题 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setCancelText(@<标题>);
+    }
+
+    方法 取消按钮标题颜色 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextColor(@<颜色>);
+    }
+
+    方法 取消按钮标题尺寸 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextSize(@<尺寸>);
+    }
+
+    方法 确定按钮标题 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setSubmitText(@<标题>);
+    }
+
+    方法 确定按钮标题颜色 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextColor(@<颜色>);
+    }
+
+    方法 确定按钮标题尺寸 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextSize(@<尺寸>);
+    }
+
+    方法 按钮按下颜色 <公开 属性写 注释 = "设置选择器的确定以及取消按钮的被按下时所使用的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setPressedTextColor(@<颜色>);
+    }
+
+    方法 选择器标题内容 <公开 属性写 注释 = "设置选择器的标题文本.">
+    参数 内容 <类型 = 文本型>
+    {
+        @ getPicker().setTitleText(@<内容>);
+    }
+
+    方法 标题隐藏 <公开 属性写 注释 = "设置选择器的标题内容是否被隐藏.">
+    参数 是否隐藏 <类型 = 逻辑型 注释 = "提供真则隐藏标题,否则显示标题.">
+    {
+        @ getPicker().setTitleViewVisibility(@<是否隐藏>);
+    }
+
+    方法 选择器标题颜色 <公开 属性写 注释 = "设置选择器的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextColor(@<颜色>);
+    }
+
+    方法 选择器标题尺寸 <公开 属性写 注释 = "设置选择器的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextSize(@<尺寸>);
+    }
+
+    方法 选择器标题组件 <公开 属性写 注释 = "为选择器设置一个自定义的标题组件,选择器原有的标题栏将被取代.">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲充当选择器标题的窗口组件.">
+    {
+        @ getPicker().setTitleView(@<组件>.GetView());
+    }
+
+    方法 选择器顶部组件 <公开 属性写 注释 = "为选择器设置一个自定义的顶部组件,选择器原有的标题以及按钮将被取代.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setHeaderView(@<组件>.GetView());
+    }
+
+    方法 选择器底部组件 <公开 属性写 注释 = "为选择器设置一个自定义的底部组件.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setFooterView(@<组件>.GetView());
+    }
+
+    方法 选择器背景色 <公开 属性写 注释 = "设置选择器的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setBackgroundColor(@<颜色>);
+    }
+
+    方法 项目垂直间距 <公开 属性写 注释 = "设置每个子项之间的距离,可用于设置子项所显示高度.">
+    参数 间距 <类型 = 小数 注释 = "范围:2-4之间.">
+    {
+        @ getPicker().setLineSpaceMultiplier((float)@<间距>);
+    }
+
+    方法 文本内边距 <公开 属性写 注释 = "设置子项内容的内边距,可用于设置子项所显示的宽度.">
+    参数 边距 <类型 = 整数>
+    {
+        @ getPicker().setTextPadding(@<边距>);
+    }
+
+    方法 文本尺寸 <公开 属性写 注释 = "设置子项内容的文本大小.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTextSize(@<尺寸>);
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置子项内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTextColor(@<颜色>);
+    }
+
+    方法 单位文本颜色 <公开 属性写 注释 = "设置单位内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setLabelTextColor(@<颜色>);
+    }
+
+    方法 分隔阴影可视 <公开 属性写 注释 = "设置分隔阴影是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setShadowVisible(@<是否可视>);
+    }
+
+    方法 分隔阴影颜色 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setShadowColor(@<颜色>);
+    }
+
+    方法 分隔阴影透明度 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 透明度 <类型 = 整数 注释 = "范围:0-255之间.">
+    {
+        @ getPicker().setShadowAlpha(@<透明度>);
+    }
+
+    方法 分隔线可视 <公开 属性写 注释 = "设置分隔线是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setDividerVisible(@<是否可视>);
+    }
+
+    方法 分隔线颜色 <公开 属性写 注释 = "设置分隔线的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setDividerColor(@<颜色>);
+    }
+
+    方法 分隔线长度比 <公开 属性写 注释 = "设置分隔线的长度比例.">
+    参数 比例 <类型 = 小数 注释 = "范围:0-1之间,即0.1表示总长度的10%.">
+    {
+        @ getPicker().setDividerRatio((float)@<比例>);
+    }
+
+    方法 选项偏移量 <公开 属性写 注释 = "设置选项偏移量,可用来要设置同时显示的条目数.">
+    参数 偏移 <类型 = 整数 注释 = "范围:1-5之间,即1显示3条,2显示5条,3显示7条...">
+    {
+        @ getPicker().setOffset(@<偏移>);
+    }
+
+    方法 禁用循环 <公开 属性写 注释 = "设置是否禁用选项的收尾循环.">
+    参数 禁用 <类型 = 逻辑型 注释 = "提供真则禁用循环.">
+    {
+        @ getPicker().setCycleDisable(@<禁用>);
+    }
+
+    方法 权重平分布局 <公开 属性写 注释 = "设置选择器是否使用权重来平分布局.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setUseWeight(@<启用>);
+    }
+
+    方法 自动调整字体尺寸 <公开 属性写 注释 = "设置选择器是否在条目内容过长时,自动调整字体尺寸以适配显示.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setTextSizeAutoFit(@<启用>);
+    }
+
+    方法 滚动重置下级索引 <公开 属性写 注释 = "设置选择器在滚动时是否重置下一级的索引.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setResetWhileWheel(@<启用>);
+    }
+
+    方法 年单位文本 <公开 属性写 注释 = "设置年的显示单位.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setYearLabel(@<单位>);
+    }
+
+    方法 月单位文本 <公开 属性写 注释 = "设置月的显示单位.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setMonthLabel(@<单位>);
+    }
+
+    方法 日单位文本 <公开 属性写 注释 = "设置日的显示单位.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setDayLabel(@<单位>);
+    }
+
+    方法 现行选中年 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的年份." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedYear()
+    }
+
+    方法 现行选中月 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的月份." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedMonth()
+    }
+
+    方法 现行选中日 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的日." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedDay()
+    }
+
+    方法 支持滚动实时反馈 <公开 属性写 注释 = "设置选择器是否支持实时反馈用户滚动条目的变化,例如\"年已被滚动\".">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setOnWheelListener(@<启用> ? this : null);
+    }
+
+    方法 置内容内边距 <公开 注释 = "设置选择器内容的内边距." @嵌入式方法 = "">
+    参数 左右内边距 <类型 = 逻辑型 注释 = "左边和右边同时设置此内边距.">
+    参数 上下内边距 <类型 = 逻辑型>
+    {
+        @ @sn<this>.getPicker().setContentPadding(@<左右内边距>, @<上下内边距>)
+    }
+
+    方法 取屏幕像素宽 <公开 类型 = 整数 注释 = "获取屏幕的像素宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenWidthPixels()
+    }
+
+    方法 取屏幕像素高 <公开 类型 = 整数 注释 = "获取屏幕的像素高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenHeightPixels()
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().dismiss()
+    }
+
+    方法 显示 <公开 注释 = "显示当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().show()
+    }
+
+    方法 置需求尺寸 <公开 注释 = "设置当前选择器的尺寸." @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "提供0表示不改变原有宽度,-1表示匹配父组件宽度,-2表示适应子组件内容大小.">
+    参数 高度 <类型 = 整数 注释 = "提供0表示不改变原有高度,-1表示匹配父组件高度,-2表示适应子组件内容大小.">
+    {
+        @ @sn<this>.getPicker().setSize(@<宽度>, @<高度>)
+    }
+
+    方法 全屏模式 <公开 注释 = "将当前选择器的尺寸调整至全屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setFillScreen(true)
+    }
+
+    方法 半屏模式 <公开 注释 = "将当前选择器的宽度调整为填充屏幕宽度,高度调整至屏幕高度的一半." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setHalfScreen(true)
+    }
+
+    方法 置文本颜色 <公开 注释 = "设置条目内容的文本颜色." @嵌入式方法 = "">
+    参数 焦点颜色 <类型 = 整数 注释 = "在所显示内容的标签获取焦点时所欲使用的颜色.">
+    参数 通常颜色 <类型 = 整数 注释 = "在所显示内容的标签未获取焦点时所欲使用的颜色.">
+    {
+        @ @sn<this>.getPicker().setTextColor(@<焦点颜色>, @<通常颜色>)
+    }
+
+    方法 置起始年月日 <公开 注释 = "设置选择器选择范围的开始日期." 注释 = "注意:选择器必须为\"年月日\"模式才可调用本方法." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setRangeStart(@<年>, @<月>, @<日>)
+    }
+
+    方法 置结束年月日 <公开 注释 = "设置选择器选择范围的结束日期." 注释 = "注意:选择器必须为\"年月日\"模式才可调用本方法." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setRangeEnd(@<年>, @<月>, @<日>)
+    }
+
+    方法 置起始年月 <公开 注释 = "设置选择器选择范围的开始日期." 注释 = "注意:选择器必须为\"年月\"模式才可调用本方法." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setRangeStart(@<年>, @<月>)
+    }
+
+    方法 置结束年月 <公开 注释 = "设置选择器选择范围的结束日期." 注释 = "注意:选择器必须为\"年月\"模式才可调用本方法." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setRangeEnd(@<年>, @<月>)
+    }
+
+    方法 置起始月日 <公开 注释 = "设置选择器选择范围的开始日期." 注释 = "注意:选择器必须为\"月日\"模式才可调用本方法." @嵌入式方法 = "">
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setDateRangeStart(@<月>, @<日>)
+    }
+
+    方法 置结束月日 <公开 注释 = "设置选择器选择范围的结束日期." 注释 = "注意:选择器必须为\"月日\"模式才可调用本方法." @嵌入式方法 = "">
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setDateRangeEnd(@<月>, @<日>)
+    }
+
+    方法 置默认选中年月日 <公开 注释 = "设置选择器显示时默认选中的日期." 注释 = "注意:选择器必须为\"年月日\"模式才可调用本方法." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setSelectedItem(@<年>, @<月>, @<日>)
+    }
+
+    方法 置默认选中年月 <公开 注释 = "设置选择器显示时默认选中的日期." 注释 = "注意:选择器必须为\"年月\"模式才可调用本方法." @嵌入式方法 = "">
+    参数 年 <类型 = 整数>
+    参数 月 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setSelectedItem(@<年>, @<月>)
+    }
+
+    方法 置默认选中月日 <公开 注释 = "设置选择器显示时默认选中的日期." 注释 = "注意:选择器必须为\"月日\"模式才可调用本方法." @嵌入式方法 = "">
+    参数 月 <类型 = 整数>
+    参数 日 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setSelectedItem(@<月>, @<日>)
+    }
+
+    # 事件 ---
+
+    方法 选择器被关闭 <公开 定义事件 类型 = 整数 注释 = "当选择器被关闭时本事件将被发送.">
+
+    方法 年已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被用户滚动年份时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目索引位置.">
+    参数 年 <类型 = 文本型 注释 = "返回当前所滚动到的年份.">
+
+    方法 月已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被用户滚动月份时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目索引位置.">
+    参数 月 <类型 = 文本型 注释 = "返回当前所滚动到的月份.">
+
+    方法 日已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被用户滚动日时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目索引位置.">
+    参数 日 <类型 = 文本型 注释 = "返回当前所滚动到的日.">
+
+    方法 已选取年月日 <公开 定义事件 类型 = 整数 注释 = "当定义本选择器的日期类型为年月日时,用户选取日期时间后将响应本事件.">
+    参数 年 <类型 = 文本型>
+    参数 月 <类型 = 文本型>
+    参数 日 <类型 = 文本型>
+
+    方法 已选取年月 <公开 定义事件 类型 = 整数 注释 = "当定义本选择器的日期类型为年月时,用户选取日期时间后将响应本事件.">
+    参数 年 <类型 = 文本型>
+    参数 月 <类型 = 文本型>
+
+    方法 已选取月日 <公开 定义事件 类型 = 整数 注释 = "当定义本选择器的日期类型为月日时,用户选取日期时间后将响应本事件.">
+    参数 月 <类型 = 文本型>
+    参数 日 <类型 = 文本型>
+
+    #
+    # @ protected cn.qqtheme.framework.picker.DatePicker datePicker;
+    #
+    # @ private @sn<current_class> (android.app.Activity activity, int dateMode) {
+    # @     init (activity, dateMode);
+    # @ }
+    #
+    # @ void init (android.app.Activity activity, int dateMode) {
+    # @     this.datePicker = new cn.qqtheme.framework.picker.DatePicker(activity, dateMode);
+    # @     this.datePicker.setOnDismissListener(this);
+    # @     //以所创建的日期模式决定选取事件的类型
+    # @     cn.qqtheme.framework.picker.DatePicker.OnDatePickListener onDatePickListener = null;
+    # @     switch(dateMode){
+    # @         case 0: //年月日
+    # @              onDatePickListener = new cn.qqtheme.framework.picker.DatePicker.OnYearMonthDayPickListener(){
+    # @                 @Override
+    # @                 public void onDatePicked(String year, String month, String day) {
+    # @                     @<已选取年月日>(year, month, day);
+    # @                 }
+    # @             };
+    # @             break;
+    # @         case 1: //年月
+    # @              onDatePickListener = new cn.qqtheme.framework.picker.DatePicker.OnYearMonthPickListener(){
+    # @                 @Override
+    # @                 public void onDatePicked(String year, String month) {
+    # @                     @<已选取年月>(year, month);
+    # @                 }
+    # @             };
+    # @             break;
+    # @         case 2: //月日
+    # @              onDatePickListener = new cn.qqtheme.framework.picker.DatePicker.OnMonthDayPickListener(){
+    # @                 @Override
+    # @                 public void onDatePicked(String month, String day) {
+    # @                     @<已选取月日>(month, day);
+    # @                 }
+    # @             };
+    # @             break;
+    # @     }
+    # @     this.datePicker.setOnDatePickListener(onDatePickListener); //默认响应选取事件.
+    # @ }
+    #
+    # @ public cn.qqtheme.framework.picker.DatePicker getPicker() {
+    # @     return this.datePicker;
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDismiss(android.content.DialogInterface dialogInterface) {
+    # @     @<选择器被关闭>();
+    # @ }
+    #
+    # @ @Override
+    # @ public void onYearWheeled(int index, String year) {
+    # @     @<年已被滚动>(index, year);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onMonthWheeled(int index, String month) {
+    # @     @<月已被滚动>(index, month);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDayWheeled(int index, String day) {
+    # @     @<日已被滚动>(index, day);
+    # @ }
+}
+
+类 通用时间选择器 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速创建一个自定义的时间选择器,仅可选择时间,请通过本类的\"创建()\"方法获取本类实例."
+        编辑时信息 = "112A99, 0, 0, 0" @安卓.外部库 = "lib\\AndroidPicker-1.5.6.jar" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,cn.qqtheme.framework.picker.TimePicker.OnWheelListener">
+{
+    常量 二十四小时制 <公开 类型 = 整数 值 = 3 注释 = "使用二十四小时制选择时间.">
+    常量 十二小时制 <公开 类型 = 整数 值 = 4 注释 = "使用十二小时制选择时间.">
+
+    方法 创建 <公开 静态 类型 = 通用时间选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 时间模式 <类型 = 整数 注释 = "请查看本类所提供常量以选择所欲使用的时间选择模式" @默认值 = 3>
+    {
+        @ return new @dt<通用时间选择器> (@<窗口对象>, @<时间模式>);
+    }
+
+    # 属性 ---
+
+    方法 当前显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前选择器是否处于显示状态." 返回值注释 = "正在显示返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().isShowing()
+    }
+
+    方法 返回键关闭 <公开 属性写 注释 = "设置当前选择器是否允许按下返回键关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelable(@<允许>);
+    }
+
+    方法 点击外部区域关闭 <公开 属性写 注释 = "设置当前选择器是否允许在点击了选择器外部区域时被关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCanceledOnTouchOutside(@<允许>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "自定义选择器所欲使用的背景图像.">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ getPicker().getWindow().setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 顶部线条颜色 <公开 属性写 注释 = "设置选择器顶部线条的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopLineColor(@<颜色>);
+    }
+
+    方法 顶部背景色 <公开 属性写 注释 = "设置选择器顶部的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopBackgroundColor(@<颜色>);
+    }
+
+    方法 顶部线条高度 <公开 属性写 注释 = "设置选择器顶部线条的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素">
+    {
+        @ getPicker().setTopLineHeight(@<高度>);
+    }
+
+    方法 顶部高度 <公开 属性写 注释 = "设置选择器顶部的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素.">
+    {
+        @ getPicker().setTopHeight(@<高度>);
+    }
+
+    方法 顶部线条可视 <公开 属性写 注释 = "设置选择器是否显示顶部的线条.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setTopLineVisible(@<是否显示>);
+    }
+
+    方法 取消按钮可视 <公开 属性写 注释 = "设置选择器是否显示取消按钮.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelVisible(@<是否显示>);
+    }
+
+    方法 取消按钮标题 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setCancelText(@<标题>);
+    }
+
+    方法 取消按钮标题颜色 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextColor(@<颜色>);
+    }
+
+    方法 取消按钮标题尺寸 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextSize(@<尺寸>);
+    }
+
+    方法 确定按钮标题 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setSubmitText(@<标题>);
+    }
+
+    方法 确定按钮标题颜色 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextColor(@<颜色>);
+    }
+
+    方法 确定按钮标题尺寸 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextSize(@<尺寸>);
+    }
+
+    方法 按钮按下颜色 <公开 属性写 注释 = "设置选择器的确定以及取消按钮的被按下时所使用的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setPressedTextColor(@<颜色>);
+    }
+
+    方法 选择器标题内容 <公开 属性写 注释 = "设置选择器的标题文本.">
+    参数 内容 <类型 = 文本型>
+    {
+        @ getPicker().setTitleText(@<内容>);
+    }
+
+    方法 标题隐藏 <公开 属性写 注释 = "设置选择器的标题内容是否被隐藏.">
+    参数 是否隐藏 <类型 = 逻辑型 注释 = "提供真则隐藏标题,否则显示标题.">
+    {
+        @ getPicker().setTitleViewVisibility(@<是否隐藏>);
+    }
+
+    方法 选择器标题颜色 <公开 属性写 注释 = "设置选择器的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextColor(@<颜色>);
+    }
+
+    方法 选择器标题尺寸 <公开 属性写 注释 = "设置选择器的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextSize(@<尺寸>);
+    }
+
+    方法 选择器标题组件 <公开 属性写 注释 = "为选择器设置一个自定义的标题组件,选择器原有的标题栏将被取代.">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲充当选择器标题的窗口组件.">
+    {
+        @ getPicker().setTitleView(@<组件>.GetView());
+    }
+
+    方法 选择器顶部组件 <公开 属性写 注释 = "为选择器设置一个自定义的顶部组件,选择器原有的标题以及按钮将被取代.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setHeaderView(@<组件>.GetView());
+    }
+
+    方法 选择器底部组件 <公开 属性写 注释 = "为选择器设置一个自定义的底部组件.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setFooterView(@<组件>.GetView());
+    }
+
+    方法 选择器背景色 <公开 属性写 注释 = "设置选择器的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setBackgroundColor(@<颜色>);
+    }
+
+    方法 项目垂直间距 <公开 属性写 注释 = "设置每个子项之间的距离,可用于设置子项所显示高度.">
+    参数 间距 <类型 = 小数 注释 = "范围:2-4之间.">
+    {
+        @ getPicker().setLineSpaceMultiplier((float)@<间距>);
+    }
+
+    方法 文本内边距 <公开 属性写 注释 = "设置子项内容的内边距,可用于设置子项所显示的宽度.">
+    参数 边距 <类型 = 整数>
+    {
+        @ getPicker().setTextPadding(@<边距>);
+    }
+
+    方法 文本尺寸 <公开 属性写 注释 = "设置子项内容的文本大小.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTextSize(@<尺寸>);
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置子项内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTextColor(@<颜色>);
+    }
+
+    方法 单位文本颜色 <公开 属性写 注释 = "设置单位内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setLabelTextColor(@<颜色>);
+    }
+
+    方法 分隔阴影可视 <公开 属性写 注释 = "设置分隔阴影是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setShadowVisible(@<是否可视>);
+    }
+
+    方法 分隔阴影颜色 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setShadowColor(@<颜色>);
+    }
+
+    方法 分隔阴影透明度 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 透明度 <类型 = 整数 注释 = "范围:0-255之间.">
+    {
+        @ getPicker().setShadowAlpha(@<透明度>);
+    }
+
+    方法 分隔线可视 <公开 属性写 注释 = "设置分隔线是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setDividerVisible(@<是否可视>);
+    }
+
+    方法 分隔线颜色 <公开 属性写 注释 = "设置分隔线的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setDividerColor(@<颜色>);
+    }
+
+    方法 分隔线长度比 <公开 属性写 注释 = "设置分隔线的长度比例.">
+    参数 比例 <类型 = 小数 注释 = "范围:0-1之间,即0.1表示总长度的10%.">
+    {
+        @ getPicker().setDividerRatio((float)@<比例>);
+    }
+
+    方法 选项偏移量 <公开 属性写 注释 = "设置选项偏移量,可用来要设置同时显示的条目数.">
+    参数 偏移 <类型 = 整数 注释 = "范围:1-5之间,即1显示3条,2显示5条,3显示7条...">
+    {
+        @ getPicker().setOffset(@<偏移>);
+    }
+
+    方法 禁用循环 <公开 属性写 注释 = "设置是否禁用选项的收尾循环.">
+    参数 禁用 <类型 = 逻辑型 注释 = "提供真则禁用循环.">
+    {
+        @ getPicker().setCycleDisable(@<禁用>);
+    }
+
+    方法 权重平分布局 <公开 属性写 注释 = "设置选择器是否使用权重来平分布局.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setUseWeight(@<启用>);
+    }
+
+    方法 自动调整字体尺寸 <公开 属性写 注释 = "设置选择器是否在条目内容过长时,自动调整字体尺寸以适配显示.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setTextSizeAutoFit(@<启用>);
+    }
+
+    方法 时单位文本 <公开 属性写 注释 = "设置时的显示单位.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setHourLabel(@<单位>);
+    }
+
+    方法 分单位文本 <公开 属性写 注释 = "设置分的显示单位.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setMinuteLabel(@<单位>);
+    }
+
+    方法 现行选中时 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的时." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedHour()
+    }
+
+    方法 现行选中分 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的分." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedMinute()
+    }
+
+    方法 支持滚动实时反馈 <公开 属性写 注释 = "设置选择器是否支持实时反馈用户滚动条目的变化,例如\"时已被滚动\".">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setOnWheelListener(@<启用> ? this : null);
+    }
+
+    # 方法 ---
+
+    方法 置内容内边距 <公开 注释 = "设置选择器内容的内边距." @嵌入式方法 = "">
+    参数 左右内边距 <类型 = 逻辑型 注释 = "左边和右边同时设置此内边距.">
+    参数 上下内边距 <类型 = 逻辑型>
+    {
+        @ @sn<this>.getPicker().setContentPadding(@<左右内边距>, @<上下内边距>)
+    }
+
+    方法 取屏幕像素宽 <公开 类型 = 整数 注释 = "获取屏幕的像素宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenWidthPixels()
+    }
+
+    方法 取屏幕像素高 <公开 类型 = 整数 注释 = "获取屏幕的像素高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenHeightPixels()
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().dismiss()
+    }
+
+    方法 显示 <公开 注释 = "显示当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().show()
+    }
+
+    方法 置需求尺寸 <公开 注释 = "设置当前选择器的尺寸." @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "提供0表示不改变原有宽度,-1表示匹配父组件宽度,-2表示适应子组件内容大小.">
+    参数 高度 <类型 = 整数 注释 = "提供0表示不改变原有高度,-1表示匹配父组件高度,-2表示适应子组件内容大小.">
+    {
+        @ @sn<this>.getPicker().setSize(@<宽度>, @<高度>)
+    }
+
+    方法 全屏模式 <公开 注释 = "将当前选择器的尺寸调整至全屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setFillScreen(true)
+    }
+
+    方法 半屏模式 <公开 注释 = "将当前选择器的宽度调整为填充屏幕宽度,高度调整至屏幕高度的一半." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setHalfScreen(true)
+    }
+
+    # -！--
+
+    方法 置文本颜色 <公开 注释 = "设置条目内容的文本颜色." @嵌入式方法 = "">
+    参数 焦点颜色 <类型 = 整数 注释 = "在所显示内容的标签获取焦点时所欲使用的颜色.">
+    参数 通常颜色 <类型 = 整数 注释 = "在所显示内容的标签未获取焦点时所欲使用的颜色.">
+    {
+        @ @sn<this>.getPicker().setTextColor(@<焦点颜色>, @<通常颜色>)
+    }
+
+    方法 置起始时分 <公开 注释 = "设置选择器选择范围的开始时间." @嵌入式方法 = "">
+    参数 时 <类型 = 整数>
+    参数 分 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setTimeRangeStart(@<时>, @<分>)
+    }
+
+    方法 置结束时分 <公开 注释 = "设置选择器选择范围的结束时间." @嵌入式方法 = "">
+    参数 时 <类型 = 整数>
+    参数 分 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setTimeRangeEnd(@<时>, @<分>)
+    }
+
+    方法 置默认选中时分 <公开 注释 = "设置选择器显示时默认选中的时间." @嵌入式方法 = "">
+    参数 时 <类型 = 整数>
+    参数 分 <类型 = 整数>
+    {
+        @ @sn<this>.getPicker().setSelectedItem(@<时>, @<分>)
+    }
+
+    # 事件 ---
+
+    方法 选择器被关闭 <公开 定义事件 类型 = 整数 注释 = "当选择器被关闭时本事件将被发送.">
+
+    方法 时已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被用户滚动小时时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目索引位置.">
+    参数 时 <类型 = 文本型 注释 = "返回当前所滚动到的小时.">
+
+    方法 分已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被用户滚动分钟时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目索引位置.">
+    参数 分 <类型 = 文本型 注释 = "返回当前所滚动到的分钟.">
+
+    方法 已选取时分 <公开 定义事件 类型 = 整数 注释 = "当用户选取时间后将响应本事件.">
+    参数 时 <类型 = 文本型>
+    参数 分 <类型 = 文本型>
+
+    # @ protected cn.qqtheme.framework.picker.TimePicker timePicker;
+    #
+    # @ private @sn<current_class> (android.app.Activity activity, int timeMode) {
+    # @     init (activity, timeMode);
+    # @ }
+    #
+    # @ void init (android.app.Activity activity, int timeMode) {
+    # @     this.timePicker = new cn.qqtheme.framework.picker.TimePicker(activity, timeMode);
+    # @     this.timePicker.setOnDismissListener(this);
+    # @     cn.qqtheme.framework.picker.TimePicker.OnTimePickListener onTimePickListener = new cn.qqtheme.framework.picker.TimePicker.OnTimePickListener(){
+    # @         @Override
+    # @         public void onTimePicked(String hour, String minute) {
+    # @             @<已选取时分>(hour, minute);
+    # @         }
+    # @     };
+    # @     this.timePicker.setOnTimePickListener(onTimePickListener); //默认响应选取事件.
+    # @ }
+    #
+    # @ public cn.qqtheme.framework.picker.TimePicker getPicker() {
+    # @     return this.timePicker;
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDismiss(android.content.DialogInterface dialogInterface) {
+    # @     @<选择器被关闭>();
+    # @ }
+    #
+    # @ @Override
+    # @ public void onHourWheeled(int index, String hour) {
+    # @     @<时已被滚动>(index, hour);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onMinuteWheeled(int index, String minute) {
+    # @     @<分已被滚动>(index, minute);
+    # @ }
+    #
+}
+
+类 通用单项文本选择器 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速创建一个单项文本选择器,请通过本类的\"创建自数组()/创建自列表()\"方法获取本类实例."
+        编辑时信息 = "123FED, 0, 0, 0" @安卓.外部库 = "lib\\AndroidPicker-1.5.6.jar" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,cn.qqtheme.framework.picker.SinglePicker.OnWheelListener<String>,cn.qqtheme.framework.picker.SinglePicker.OnItemPickListener<String>">
+{
+    方法 创建自数组 <公开 静态 类型 = 通用单项文本选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 数据 <类型 = "文本型 []" 注释 = "提供所欲填充此选择器的数据内容.">
+    {
+        @ return new @dt<通用单项文本选择器> (@<窗口对象>, @<数据>);
+    }
+
+    方法 创建自列表 <公开 静态 类型 = 通用单项文本选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 数据 <类型 = 文本列表类 注释 = "提供所欲填充此选择器的数据内容.">
+    {
+        @ return new @dt<通用单项文本选择器> (@<窗口对象>, @<数据>);
+    }
+
+    # 属性 ---
+
+    方法 当前显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前选择器是否处于显示状态." 返回值注释 = "正在显示返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().isShowing()
+    }
+
+    方法 返回键关闭 <公开 属性写 注释 = "设置当前选择器是否允许按下返回键关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelable(@<允许>);
+    }
+
+    方法 点击外部区域关闭 <公开 属性写 注释 = "设置当前选择器是否允许在点击了选择器外部区域时被关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCanceledOnTouchOutside(@<允许>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "自定义选择器所欲使用的背景图像.">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ getPicker().getWindow().setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 顶部线条颜色 <公开 属性写 注释 = "设置选择器顶部线条的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopLineColor(@<颜色>);
+    }
+
+    方法 顶部背景色 <公开 属性写 注释 = "设置选择器顶部的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopBackgroundColor(@<颜色>);
+    }
+
+    方法 顶部线条高度 <公开 属性写 注释 = "设置选择器顶部线条的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素">
+    {
+        @ getPicker().setTopLineHeight(@<高度>);
+    }
+
+    方法 顶部高度 <公开 属性写 注释 = "设置选择器顶部的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素.">
+    {
+        @ getPicker().setTopHeight(@<高度>);
+    }
+
+    方法 顶部线条可视 <公开 属性写 注释 = "设置选择器是否显示顶部的线条.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setTopLineVisible(@<是否显示>);
+    }
+
+    方法 取消按钮可视 <公开 属性写 注释 = "设置选择器是否显示取消按钮.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelVisible(@<是否显示>);
+    }
+
+    方法 取消按钮标题 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setCancelText(@<标题>);
+    }
+
+    方法 取消按钮标题颜色 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextColor(@<颜色>);
+    }
+
+    方法 取消按钮标题尺寸 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextSize(@<尺寸>);
+    }
+
+    方法 确定按钮标题 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setSubmitText(@<标题>);
+    }
+
+    方法 确定按钮标题颜色 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextColor(@<颜色>);
+    }
+
+    方法 确定按钮标题尺寸 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextSize(@<尺寸>);
+    }
+
+    方法 按钮按下颜色 <公开 属性写 注释 = "设置选择器的确定以及取消按钮的被按下时所使用的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setPressedTextColor(@<颜色>);
+    }
+
+    方法 选择器标题内容 <公开 属性写 注释 = "设置选择器的标题文本.">
+    参数 内容 <类型 = 文本型>
+    {
+        @ getPicker().setTitleText(@<内容>);
+    }
+
+    方法 标题隐藏 <公开 属性写 注释 = "设置选择器的标题内容是否被隐藏.">
+    参数 是否隐藏 <类型 = 逻辑型 注释 = "提供真则隐藏标题,否则显示标题.">
+    {
+        @ getPicker().setTitleViewVisibility(@<是否隐藏>);
+    }
+
+    方法 选择器标题颜色 <公开 属性写 注释 = "设置选择器的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextColor(@<颜色>);
+    }
+
+    方法 选择器标题尺寸 <公开 属性写 注释 = "设置选择器的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextSize(@<尺寸>);
+    }
+
+    方法 选择器标题组件 <公开 属性写 注释 = "为选择器设置一个自定义的标题组件,选择器原有的标题栏将被取代.">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲充当选择器标题的窗口组件.">
+    {
+        @ getPicker().setTitleView(@<组件>.GetView());
+    }
+
+    方法 选择器顶部组件 <公开 属性写 注释 = "为选择器设置一个自定义的顶部组件,选择器原有的标题以及按钮将被取代.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setHeaderView(@<组件>.GetView());
+    }
+
+    方法 选择器底部组件 <公开 属性写 注释 = "为选择器设置一个自定义的底部组件.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setFooterView(@<组件>.GetView());
+    }
+
+    方法 选择器背景色 <公开 属性写 注释 = "设置选择器的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setBackgroundColor(@<颜色>);
+    }
+
+    方法 项目垂直间距 <公开 属性写 注释 = "设置每个子项之间的距离,可用于设置子项所显示高度.">
+    参数 间距 <类型 = 小数 注释 = "范围:2-4之间.">
+    {
+        @ getPicker().setLineSpaceMultiplier((float)@<间距>);
+    }
+
+    方法 文本内边距 <公开 属性写 注释 = "设置子项内容的内边距,可用于设置子项所显示的宽度.">
+    参数 边距 <类型 = 整数>
+    {
+        @ getPicker().setTextPadding(@<边距>);
+    }
+
+    方法 文本尺寸 <公开 属性写 注释 = "设置子项内容的文本大小.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTextSize(@<尺寸>);
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置子项内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTextColor(@<颜色>);
+    }
+
+    方法 单位文本颜色 <公开 属性写 注释 = "设置单位以及前缀内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setLabelTextColor(@<颜色>);
+    }
+
+    方法 分隔阴影可视 <公开 属性写 注释 = "设置分隔阴影是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setShadowVisible(@<是否可视>);
+    }
+
+    方法 分隔阴影颜色 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setShadowColor(@<颜色>);
+    }
+
+    方法 分隔阴影透明度 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 透明度 <类型 = 整数 注释 = "范围:0-255之间.">
+    {
+        @ getPicker().setShadowAlpha(@<透明度>);
+    }
+
+    方法 分隔线可视 <公开 属性写 注释 = "设置分隔线是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setDividerVisible(@<是否可视>);
+    }
+
+    方法 分隔线颜色 <公开 属性写 注释 = "设置分隔线的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setDividerColor(@<颜色>);
+    }
+
+    方法 分隔线长度比 <公开 属性写 注释 = "设置分隔线的长度比例.">
+    参数 比例 <类型 = 小数 注释 = "范围:0-1之间,即0.1表示总长度的10%.">
+    {
+        @ getPicker().setDividerRatio((float)@<比例>);
+    }
+
+    方法 选项偏移量 <公开 属性写 注释 = "设置选项偏移量,可用来要设置同时显示的条目数.">
+    参数 偏移 <类型 = 整数 注释 = "范围:1-5之间,即1显示3条,2显示5条,3显示7条...">
+    {
+        @ getPicker().setOffset(@<偏移>);
+    }
+
+    方法 禁用循环 <公开 属性写 注释 = "设置是否禁用选项的收尾循环.">
+    参数 禁用 <类型 = 逻辑型 注释 = "提供真则禁用循环.">
+    {
+        @ getPicker().setCycleDisable(@<禁用>);
+    }
+
+    方法 权重平分布局 <公开 属性写 注释 = "设置选择器是否使用权重来平分布局.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setUseWeight(@<启用>);
+    }
+
+    方法 自动调整字体尺寸 <公开 属性写 注释 = "设置选择器是否在条目内容过长时,自动调整字体尺寸以适配显示.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setTextSizeAutoFit(@<启用>);
+    }
+
+    方法 支持滚动实时反馈 <公开 属性写 注释 = "设置选择器是否支持实时反馈用户滚动条目的变化,例如\"文本已被滚动\".">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setOnWheelListener(@<启用> ? this : null);
+    }
+
+    方法 条目单位文本 <公开 属性写 注释 = "设置当前选择器条目的单位文本内容,例如选择的为身高,即可设置单位为cm.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setLabel(@<单位>);
+    }
+
+    方法 默认选中条目索引 <公开 属性写 注释 = "设置当前选择器初始选中的条目索引.">
+    参数 条目索引 <类型 = 整数>
+    {
+        @ getPicker().setSelectedIndex(@<条目索引>);
+    }
+
+    方法 默认选中条目内容 <公开 属性写 注释 = "设置当前选择器初始选中的条目内容.">
+    参数 条目内容 <类型 = 文本型>
+    {
+        @ getPicker().setSelectedItem(@<条目内容>);
+    }
+
+    方法 条目显示宽度 <公开 属性写 注释 = "设置当前选择器中条目所显示的宽度.">
+    参数 宽度 <类型 = 整数>
+    {
+        @ getPicker().setItemWidth(@<宽度>);
+    }
+
+    方法 现行选中条目内容 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的条目内容." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedItem()
+    }
+
+    方法 现行选中条目索引 <公开 属性读 类型 = 整数 注释 = "获取选择器当前所选中的条目索引." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedIndex()
+    }
+
+    # 方法 ---
+
+    方法 置内容内边距 <公开 注释 = "设置选择器内容的内边距." @嵌入式方法 = "">
+    参数 左右内边距 <类型 = 逻辑型 注释 = "左边和右边同时设置此内边距.">
+    参数 上下内边距 <类型 = 逻辑型>
+    {
+        @ @sn<this>.getPicker().setContentPadding(@<左右内边距>, @<上下内边距>)
+    }
+
+    方法 取屏幕像素宽 <公开 类型 = 整数 注释 = "获取屏幕的像素宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenWidthPixels()
+    }
+
+    方法 取屏幕像素高 <公开 类型 = 整数 注释 = "获取屏幕的像素高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenHeightPixels()
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().dismiss()
+    }
+
+    方法 显示 <公开 注释 = "显示当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().show()
+    }
+
+    方法 置需求尺寸 <公开 注释 = "设置当前选择器的尺寸." @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "提供0表示不改变原有宽度,-1表示匹配父组件宽度,-2表示适应子组件内容大小.">
+    参数 高度 <类型 = 整数 注释 = "提供0表示不改变原有高度,-1表示匹配父组件高度,-2表示适应子组件内容大小.">
+    {
+        @ @sn<this>.getPicker().setSize(@<宽度>, @<高度>)
+    }
+
+    方法 全屏模式 <公开 注释 = "将当前选择器的尺寸调整至全屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setFillScreen(true)
+    }
+
+    方法 半屏模式 <公开 注释 = "将当前选择器的宽度调整为填充屏幕宽度,高度调整至屏幕高度的一半." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setHalfScreen(true)
+    }
+
+    方法 置文本颜色 <公开 注释 = "设置条目内容的文本颜色." @嵌入式方法 = "">
+    参数 焦点颜色 <类型 = 整数 注释 = "在所显示内容的标签获取焦点时所欲使用的颜色.">
+    参数 通常颜色 <类型 = 整数 注释 = "在所显示内容的标签未获取焦点时所欲使用的颜色.">
+    {
+        @ @sn<this>.getPicker().setTextColor(@<焦点颜色>, @<通常颜色>)
+    }
+
+    # ---
+
+    方法 添加条目 <公开 注释 = "为当前选择器添加一个选择条目." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ @sn<this>.getPicker().addItem(@<内容>)
+    }
+
+    方法 移除条目 <公开 注释 = "在当前选择器中移除指定条目." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ @sn<this>.getPicker().removeItem(@<内容>)
+    }
+
+    方法 置数据数组 <公开 注释 = "为当前选择器添加选择条目内容." 注释 = "注意:调用本方法将覆盖掉创建时所设置的条目数据." @嵌入式方法 = "">
+    参数 数据 <类型 = "文本型 []">
+    {
+        @ @sn<this>.getPicker().setItems(@<数据>)
+    }
+
+    方法 置数据列表 <公开 注释 = "为当前选择器添加选择条目内容." 注释 = "注意:调用本方法将覆盖掉创建时所设置的条目数据." @嵌入式方法 = "">
+    参数 数据 <类型 = 文本列表类>
+    {
+        @ @sn<this>.getPicker().setItems(@<数据>)
+    }
+
+    # 事件 ---
+
+    方法 选择器被关闭 <公开 定义事件 类型 = 整数 注释 = "当选择器被关闭时本事件将被发送.">
+
+    方法 已选取文本 <公开 定义事件 类型 = 整数 注释 = "当用户选择了指定条目时本事件将被发送.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目在所有数据中的索引位置.">
+    参数 内容 <类型 = 文本型 注释 = "返回用户所选择的内容.">
+
+    方法 文本已被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器被滚动到指定条目时将响应本事件.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目在所有数据中的索引位置.">
+    参数 内容 <类型 = 文本型 注释 = "返回当前选择器滚动停留所处的内容.">
+
+    #
+    # @ protected cn.qqtheme.framework.picker.SinglePicker<String> singlePicker;
+    #
+    # @ private @sn<current_class> (android.app.Activity activity, String[] data) {
+    # @     this (activity, java.util.Arrays.asList(data));
+    # @ }
+    #
+    # @ private @sn<current_class> (android.app.Activity activity, java.util.List<String> data) {
+    # @     init (activity, data);
+    # @ }
+    #
+    # @ void init (android.app.Activity activity, java.util.List<String> data) {
+    # @     this.singlePicker = new cn.qqtheme.framework.picker.SinglePicker<String>(activity, data);
+    # @     this.singlePicker.setOnDismissListener(this);
+    # @     this.singlePicker.setOnItemPickListener(this); //默认添加被选择事件
+    # @ }
+    #
+    # @ public cn.qqtheme.framework.picker.SinglePicker getPicker() {
+    # @     return this.singlePicker;
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDismiss(android.content.DialogInterface dialogInterface) {
+    # @     @<选择器被关闭>();
+    # @ }
+    #
+    # @ @Override
+    # @ public void onItemPicked(int index, String item) {
+    # @     @<已选取文本>(index, item);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onWheeled(int index, String item) {
+    # @     @<文本已被滚动>(index, item);
+    # @ }
+    #
+}
+
+类 通用双项文本选择器 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速创建一个双项文本选择器,请通过本类的\"创建自数组()/创建自列表()\"方法获取本类实例."
+        编辑时信息 = "15BFEA, 0, 0, 0" @安卓.外部库 = "lib\\AndroidPicker-1.5.6.jar" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,cn.qqtheme.framework.picker.DoublePicker.OnWheelListener,cn.qqtheme.framework.picker.DoublePicker.OnPickListener">
+{
+    方法 创建自数组 <公开 静态 类型 = 通用双项文本选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 第一项数据 <类型 = "文本型 []" 注释 = "提供所欲填充此选择器的数据内容.">
+    参数 第二项数据 <类型 = "文本型 []" 注释 = "提供所欲填充此选择器的数据内容.">
+    {
+        @ return new @dt<通用双项文本选择器> (@<窗口对象>, @<第一项数据>, @<第二项数据>);
+    }
+
+    方法 创建自列表 <公开 静态 类型 = 通用双项文本选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 第一项数据 <类型 = 文本列表类 注释 = "提供所欲填充此选择器的数据内容.">
+    参数 第二项数据 <类型 = 文本列表类 注释 = "提供所欲填充此选择器的数据内容.">
+    {
+        @ return new @dt<通用双项文本选择器> (@<窗口对象>, @<第一项数据>, @<第二项数据>);
+    }
+
+    # 属性 ---
+
+    方法 当前显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前选择器是否处于显示状态." 返回值注释 = "正在显示返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().isShowing()
+    }
+
+    方法 返回键关闭 <公开 属性写 注释 = "设置当前选择器是否允许按下返回键关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelable(@<允许>);
+    }
+
+    方法 点击外部区域关闭 <公开 属性写 注释 = "设置当前选择器是否允许在点击了选择器外部区域时被关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCanceledOnTouchOutside(@<允许>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "自定义选择器所欲使用的背景图像.">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ getPicker().getWindow().setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 顶部线条颜色 <公开 属性写 注释 = "设置选择器顶部线条的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopLineColor(@<颜色>);
+    }
+
+    方法 顶部背景色 <公开 属性写 注释 = "设置选择器顶部的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopBackgroundColor(@<颜色>);
+    }
+
+    方法 顶部线条高度 <公开 属性写 注释 = "设置选择器顶部线条的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素">
+    {
+        @ getPicker().setTopLineHeight(@<高度>);
+    }
+
+    方法 顶部高度 <公开 属性写 注释 = "设置选择器顶部的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素.">
+    {
+        @ getPicker().setTopHeight(@<高度>);
+    }
+
+    方法 顶部线条可视 <公开 属性写 注释 = "设置选择器是否显示顶部的线条.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setTopLineVisible(@<是否显示>);
+    }
+
+    方法 取消按钮可视 <公开 属性写 注释 = "设置选择器是否显示取消按钮.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelVisible(@<是否显示>);
+    }
+
+    方法 取消按钮标题 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setCancelText(@<标题>);
+    }
+
+    方法 取消按钮标题颜色 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextColor(@<颜色>);
+    }
+
+    方法 取消按钮标题尺寸 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextSize(@<尺寸>);
+    }
+
+    方法 确定按钮标题 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setSubmitText(@<标题>);
+    }
+
+    方法 确定按钮标题颜色 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextColor(@<颜色>);
+    }
+
+    方法 确定按钮标题尺寸 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextSize(@<尺寸>);
+    }
+
+    方法 按钮按下颜色 <公开 属性写 注释 = "设置选择器的确定以及取消按钮的被按下时所使用的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setPressedTextColor(@<颜色>);
+    }
+
+    方法 选择器标题内容 <公开 属性写 注释 = "设置选择器的标题文本.">
+    参数 内容 <类型 = 文本型>
+    {
+        @ getPicker().setTitleText(@<内容>);
+    }
+
+    方法 标题隐藏 <公开 属性写 注释 = "设置选择器的标题内容是否被隐藏.">
+    参数 是否隐藏 <类型 = 逻辑型 注释 = "提供真则隐藏标题,否则显示标题.">
+    {
+        @ getPicker().setTitleViewVisibility(@<是否隐藏>);
+    }
+
+    方法 选择器标题颜色 <公开 属性写 注释 = "设置选择器的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextColor(@<颜色>);
+    }
+
+    方法 选择器标题尺寸 <公开 属性写 注释 = "设置选择器的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextSize(@<尺寸>);
+    }
+
+    方法 选择器标题组件 <公开 属性写 注释 = "为选择器设置一个自定义的标题组件,选择器原有的标题栏将被取代.">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲充当选择器标题的窗口组件.">
+    {
+        @ getPicker().setTitleView(@<组件>.GetView());
+    }
+
+    方法 选择器顶部组件 <公开 属性写 注释 = "为选择器设置一个自定义的顶部组件,选择器原有的标题以及按钮将被取代.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setHeaderView(@<组件>.GetView());
+    }
+
+    方法 选择器底部组件 <公开 属性写 注释 = "为选择器设置一个自定义的底部组件.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setFooterView(@<组件>.GetView());
+    }
+
+    方法 选择器背景色 <公开 属性写 注释 = "设置选择器的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setBackgroundColor(@<颜色>);
+    }
+
+    方法 项目垂直间距 <公开 属性写 注释 = "设置每个子项之间的距离,可用于设置子项所显示高度.">
+    参数 间距 <类型 = 小数 注释 = "范围:2-4之间.">
+    {
+        @ getPicker().setLineSpaceMultiplier((float)@<间距>);
+    }
+
+    方法 文本内边距 <公开 属性写 注释 = "设置子项内容的内边距,可用于设置子项所显示的宽度.">
+    参数 边距 <类型 = 整数>
+    {
+        @ getPicker().setTextPadding(@<边距>);
+    }
+
+    方法 文本尺寸 <公开 属性写 注释 = "设置子项内容的文本大小.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTextSize(@<尺寸>);
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置子项内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTextColor(@<颜色>);
+    }
+
+    方法 单位文本颜色 <公开 属性写 注释 = "设置单位以及前缀内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setLabelTextColor(@<颜色>);
+    }
+
+    方法 分隔阴影可视 <公开 属性写 注释 = "设置分隔阴影是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setShadowVisible(@<是否可视>);
+    }
+
+    方法 分隔阴影颜色 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setShadowColor(@<颜色>);
+    }
+
+    方法 分隔阴影透明度 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 透明度 <类型 = 整数 注释 = "范围:0-255之间.">
+    {
+        @ getPicker().setShadowAlpha(@<透明度>);
+    }
+
+    方法 分隔线可视 <公开 属性写 注释 = "设置分隔线是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setDividerVisible(@<是否可视>);
+    }
+
+    方法 分隔线颜色 <公开 属性写 注释 = "设置分隔线的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setDividerColor(@<颜色>);
+    }
+
+    方法 分隔线长度比 <公开 属性写 注释 = "设置分隔线的长度比例.">
+    参数 比例 <类型 = 小数 注释 = "范围:0-1之间,即0.1表示总长度的10%.">
+    {
+        @ getPicker().setDividerRatio((float)@<比例>);
+    }
+
+    方法 选项偏移量 <公开 属性写 注释 = "设置选项偏移量,可用来要设置同时显示的条目数.">
+    参数 偏移 <类型 = 整数 注释 = "范围:1-5之间,即1显示3条,2显示5条,3显示7条...">
+    {
+        @ getPicker().setOffset(@<偏移>);
+    }
+
+    方法 禁用循环 <公开 属性写 注释 = "设置是否禁用选项的收尾循环.">
+    参数 禁用 <类型 = 逻辑型 注释 = "提供真则禁用循环.">
+    {
+        @ getPicker().setCycleDisable(@<禁用>);
+    }
+
+    方法 权重平分布局 <公开 属性写 注释 = "设置选择器是否使用权重来平分布局.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setUseWeight(@<启用>);
+    }
+
+    方法 自动调整字体尺寸 <公开 属性写 注释 = "设置选择器是否在条目内容过长时,自动调整字体尺寸以适配显示.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setTextSizeAutoFit(@<启用>);
+    }
+
+    方法 支持滚动实时反馈 <公开 属性写 注释 = "设置选择器是否支持实时反馈用户滚动条目的变化,例如\"文本已被滚动\".">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setOnWheelListener(@<启用> ? this : null);
+    }
+
+    方法 第一项条目单位文本 <公开 属性写 注释 = "设置当前选择器条目的单位文本内容,例如选择的为身高,即可设置单位为cm.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setFirstSuffixLabel(@<单位>);
+    }
+
+    方法 第二项条目单位文本 <公开 属性写 注释 = "设置当前选择器条目的单位文本内容,例如选择的为身高,即可设置单位为cm.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setSecondSuffixLabel(@<单位>);
+    }
+
+    方法 第一项条目前缀文本 <公开 属性写 注释 = "设置当前选择器条目的前缀文本内容.">
+    参数 前缀 <类型 = 文本型>
+    {
+        @ getPicker().setFirstPrefixLabel(@<前缀>);
+    }
+
+    方法 第二项条目前缀文本 <公开 属性写 注释 = "设置当前选择器条目的前缀文本内容.">
+    参数 前缀 <类型 = 文本型>
+    {
+        @ getPicker().setSecondPrefixLabel(@<前缀>);
+    }
+
+    方法 默认选中第一项条目索引 <公开 属性写 注释 = "设置当前选择器初始选中的条目索引.">
+    参数 条目索引 <类型 = 整数>
+    {
+        @ getPicker().setSelectedFirstIndex(@<条目索引>);
+    }
+
+    方法 默认选中第二项条目索引 <公开 属性写 注释 = "设置当前选择器初始选中的条目索引.">
+    参数 条目索引 <类型 = 整数>
+    {
+        @ getPicker().setSelectedSecondIndex(@<条目索引>);
+    }
+
+    方法 现行选中第一项条目内容 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的第一项条目内容." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedFirstItem()
+    }
+
+    方法 现行选中第二项条目内容 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的第二项条目内容." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedSecondItem()
+    }
+
+    方法 现行选中第一项条目索引 <公开 属性读 类型 = 整数 注释 = "获取选择器当前所选中的第一项条目索引." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedFirstItemIndex()
+    }
+
+    方法 现行选中第二项条目索引 <公开 属性读 类型 = 整数 注释 = "获取选择器当前所选中的第二项条目索引." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedSecondItemIndex()
+    }
+
+    # 方法 ---
+
+    方法 置内容内边距 <公开 注释 = "设置选择器内容的内边距." @嵌入式方法 = "">
+    参数 左右内边距 <类型 = 逻辑型 注释 = "左边和右边同时设置此内边距.">
+    参数 上下内边距 <类型 = 逻辑型>
+    {
+        @ @sn<this>.getPicker().setContentPadding(@<左右内边距>, @<上下内边距>)
+    }
+
+    方法 取屏幕像素宽 <公开 类型 = 整数 注释 = "获取屏幕的像素宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenWidthPixels()
+    }
+
+    方法 取屏幕像素高 <公开 类型 = 整数 注释 = "获取屏幕的像素高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenHeightPixels()
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().dismiss()
+    }
+
+    方法 显示 <公开 注释 = "显示当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().show()
+    }
+
+    方法 置需求尺寸 <公开 注释 = "设置当前选择器的尺寸." @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "提供0表示不改变原有宽度,-1表示匹配父组件宽度,-2表示适应子组件内容大小.">
+    参数 高度 <类型 = 整数 注释 = "提供0表示不改变原有高度,-1表示匹配父组件高度,-2表示适应子组件内容大小.">
+    {
+        @ @sn<this>.getPicker().setSize(@<宽度>, @<高度>)
+    }
+
+    方法 全屏模式 <公开 注释 = "将当前选择器的尺寸调整至全屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setFillScreen(true)
+    }
+
+    方法 半屏模式 <公开 注释 = "将当前选择器的宽度调整为填充屏幕宽度,高度调整至屏幕高度的一半." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setHalfScreen(true)
+    }
+
+    方法 置文本颜色 <公开 注释 = "设置条目内容的文本颜色." @嵌入式方法 = "">
+    参数 焦点颜色 <类型 = 整数 注释 = "在所显示内容的标签获取焦点时所欲使用的颜色.">
+    参数 通常颜色 <类型 = 整数 注释 = "在所显示内容的标签未获取焦点时所欲使用的颜色.">
+    {
+        @ @sn<this>.getPicker().setTextColor(@<焦点颜色>, @<通常颜色>)
+    }
+
+    # 事件 ---
+
+    方法 选择器被关闭 <公开 定义事件 类型 = 整数 注释 = "当选择器被关闭时本事件将被发送.">
+
+    方法 已选取结果 <公开 定义事件 类型 = 整数 注释 = "当用户选择了指定条目时本事件将被发送.">
+    参数 第一项条目索引 <类型 = 整数 注释 = "返回被选取的第一项数据的条目索引.">
+    参数 第一项条目内容 <类型 = 文本型 注释 = "返回被选取条目的内容.">
+    参数 第二项条目索引 <类型 = 整数 注释 = "返回被选取的第二项数据的条目索引.">
+    参数 第二项条目内容 <类型 = 文本型 注释 = "返回被选取条目的内容.">
+
+    方法 第一项被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器中的第一项数据条目被滚动时将响应本事件.">
+    参数 当前条目索引 <类型 = 整数>
+    参数 当前条目内容 <类型 = 文本型>
+
+    方法 第二项被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器中的第二项数据条目被滚动时将响应本事件.">
+    参数 当前条目索引 <类型 = 整数>
+    参数 当前条目内容 <类型 = 文本型>
+    {
+
+    }
+
+    # @ protected cn.qqtheme.framework.picker.DoublePicker doublePicker;
+    #
+    # @ private @sn<current_class> (android.app.Activity activity, String[] firstData, String[] secondData) {
+    # @     this (activity, java.util.Arrays.asList(firstData), java.util.Arrays.asList(secondData));
+    # @ }
+    #
+    # @ private @sn<current_class> (android.app.Activity activity, java.util.List<String> firstData, java.util.List<String> secondData) {
+    # @     init (activity, firstData, secondData);
+    # @ }
+    #
+    # @ void init (android.app.Activity activity, java.util.List<String> firstData, java.util.List<String> secondData) {
+    # @     this.doublePicker = new cn.qqtheme.framework.picker.DoublePicker(activity, firstData, secondData);
+    # @     this.doublePicker.setOnDismissListener(this);
+    # @     this.doublePicker.setOnPickListener(this); //默认添加被选择事件
+    # @ }
+    #
+    # @ public cn.qqtheme.framework.picker.DoublePicker getPicker() {
+    # @     return this.doublePicker;
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDismiss(android.content.DialogInterface dialogInterface) {
+    # @     @<选择器被关闭>();
+    # @ }
+    #
+    # @ @Override
+    # @ public void onPicked(int selectedFirstIndex, String fitstItem, int selectedSecondIndex, String secondItem) {
+    # @     @<已选取结果>(selectedFirstIndex, fitstItem, selectedSecondIndex, secondItem);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onFirstWheeled(int index, String item) {
+    # @     @<第一项被滚动>(index, item);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onSecondWheeled(int index, String item) {
+    # @     @<第二项被滚动>(index, item);
+    # @ }
+}
+
+类 通用三项文本选择器 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速创建一个三项文本选择器,请通过本类的\"创建自数组()/创建自列表()\"方法获取本类实例."
+        编辑时信息 = "13BFEC, 0, 0, 0" @安卓.外部库 = "lib\\AndroidPicker-1.5.6.jar" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,cn.qqtheme.framework.picker.ThirdPicker.OnWheelListener,cn.qqtheme.framework.picker.ThirdPicker.OnPickListener">
+{
+    方法 创建自数组 <公开 静态 类型 = 通用三项文本选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 第一项数据 <类型 = "文本型 []" 注释 = "提供所欲填充此选择器的数据内容.">
+    参数 第二项数据 <类型 = "文本型 []" 注释 = "提供所欲填充此选择器的数据内容.">
+    参数 第三项数据 <类型 = "文本型 []" 注释 = "提供所欲填充此选择器的数据内容.">
+    {
+        @ return new @dt<通用三项文本选择器> (@<窗口对象>, @<第一项数据>, @<第二项数据>, @<第三项数据>);
+    }
+
+    方法 创建自列表 <公开 静态 类型 = 通用三项文本选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 第一项数据 <类型 = 文本列表类 注释 = "提供所欲填充此选择器的数据内容.">
+    参数 第二项数据 <类型 = 文本列表类 注释 = "提供所欲填充此选择器的数据内容.">
+    参数 第三项数据 <类型 = 文本列表类 注释 = "提供所欲填充此选择器的数据内容.">
+    {
+        @ return new @dt<通用三项文本选择器> (@<窗口对象>, @<第一项数据>, @<第二项数据>, @<第三项数据>);
+    }
+
+    # 属性 ---
+
+    方法 当前显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前选择器是否处于显示状态." 返回值注释 = "正在显示返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().isShowing()
+    }
+
+    方法 返回键关闭 <公开 属性写 注释 = "设置当前选择器是否允许按下返回键关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelable(@<允许>);
+    }
+
+    方法 点击外部区域关闭 <公开 属性写 注释 = "设置当前选择器是否允许在点击了选择器外部区域时被关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCanceledOnTouchOutside(@<允许>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "自定义选择器所欲使用的背景图像.">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ getPicker().getWindow().setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 顶部线条颜色 <公开 属性写 注释 = "设置选择器顶部线条的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopLineColor(@<颜色>);
+    }
+
+    方法 顶部背景色 <公开 属性写 注释 = "设置选择器顶部的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopBackgroundColor(@<颜色>);
+    }
+
+    方法 顶部线条高度 <公开 属性写 注释 = "设置选择器顶部线条的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素">
+    {
+        @ getPicker().setTopLineHeight(@<高度>);
+    }
+
+    方法 顶部高度 <公开 属性写 注释 = "设置选择器顶部的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素.">
+    {
+        @ getPicker().setTopHeight(@<高度>);
+    }
+
+    方法 顶部线条可视 <公开 属性写 注释 = "设置选择器是否显示顶部的线条.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setTopLineVisible(@<是否显示>);
+    }
+
+    方法 取消按钮可视 <公开 属性写 注释 = "设置选择器是否显示取消按钮.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelVisible(@<是否显示>);
+    }
+
+    方法 取消按钮标题 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setCancelText(@<标题>);
+    }
+
+    方法 取消按钮标题颜色 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextColor(@<颜色>);
+    }
+
+    方法 取消按钮标题尺寸 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextSize(@<尺寸>);
+    }
+
+    方法 确定按钮标题 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setSubmitText(@<标题>);
+    }
+
+    方法 确定按钮标题颜色 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextColor(@<颜色>);
+    }
+
+    方法 确定按钮标题尺寸 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextSize(@<尺寸>);
+    }
+
+    方法 按钮按下颜色 <公开 属性写 注释 = "设置选择器的确定以及取消按钮的被按下时所使用的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setPressedTextColor(@<颜色>);
+    }
+
+    方法 选择器标题内容 <公开 属性写 注释 = "设置选择器的标题文本.">
+    参数 内容 <类型 = 文本型>
+    {
+        @ getPicker().setTitleText(@<内容>);
+    }
+
+    方法 标题隐藏 <公开 属性写 注释 = "设置选择器的标题内容是否被隐藏.">
+    参数 是否隐藏 <类型 = 逻辑型 注释 = "提供真则隐藏标题,否则显示标题.">
+    {
+        @ getPicker().setTitleViewVisibility(@<是否隐藏>);
+    }
+
+    方法 选择器标题颜色 <公开 属性写 注释 = "设置选择器的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextColor(@<颜色>);
+    }
+
+    方法 选择器标题尺寸 <公开 属性写 注释 = "设置选择器的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextSize(@<尺寸>);
+    }
+
+    方法 选择器标题组件 <公开 属性写 注释 = "为选择器设置一个自定义的标题组件,选择器原有的标题栏将被取代.">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲充当选择器标题的窗口组件.">
+    {
+        @ getPicker().setTitleView(@<组件>.GetView());
+    }
+
+    方法 选择器顶部组件 <公开 属性写 注释 = "为选择器设置一个自定义的顶部组件,选择器原有的标题以及按钮将被取代.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setHeaderView(@<组件>.GetView());
+    }
+
+    方法 选择器底部组件 <公开 属性写 注释 = "为选择器设置一个自定义的底部组件.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setFooterView(@<组件>.GetView());
+    }
+
+    方法 选择器背景色 <公开 属性写 注释 = "设置选择器的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setBackgroundColor(@<颜色>);
+    }
+
+    方法 项目垂直间距 <公开 属性写 注释 = "设置每个子项之间的距离,可用于设置子项所显示高度.">
+    参数 间距 <类型 = 小数 注释 = "范围:2-4之间.">
+    {
+        @ getPicker().setLineSpaceMultiplier((float)@<间距>);
+    }
+
+    方法 文本内边距 <公开 属性写 注释 = "设置子项内容的内边距,可用于设置子项所显示的宽度.">
+    参数 边距 <类型 = 整数>
+    {
+        @ getPicker().setTextPadding(@<边距>);
+    }
+
+    方法 文本尺寸 <公开 属性写 注释 = "设置子项内容的文本大小.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTextSize(@<尺寸>);
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置子项内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTextColor(@<颜色>);
+    }
+
+    方法 单位文本颜色 <公开 属性写 注释 = "设置单位以及前缀内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setLabelTextColor(@<颜色>);
+    }
+
+    方法 分隔阴影可视 <公开 属性写 注释 = "设置分隔阴影是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setShadowVisible(@<是否可视>);
+    }
+
+    方法 分隔阴影颜色 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setShadowColor(@<颜色>);
+    }
+
+    方法 分隔阴影透明度 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 透明度 <类型 = 整数 注释 = "范围:0-255之间.">
+    {
+        @ getPicker().setShadowAlpha(@<透明度>);
+    }
+
+    方法 分隔线可视 <公开 属性写 注释 = "设置分隔线是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setDividerVisible(@<是否可视>);
+    }
+
+    方法 分隔线颜色 <公开 属性写 注释 = "设置分隔线的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setDividerColor(@<颜色>);
+    }
+
+    方法 分隔线长度比 <公开 属性写 注释 = "设置分隔线的长度比例.">
+    参数 比例 <类型 = 小数 注释 = "范围:0-1之间,即0.1表示总长度的10%.">
+    {
+        @ getPicker().setDividerRatio((float)@<比例>);
+    }
+
+    方法 选项偏移量 <公开 属性写 注释 = "设置选项偏移量,可用来要设置同时显示的条目数.">
+    参数 偏移 <类型 = 整数 注释 = "范围:1-5之间,即1显示3条,2显示5条,3显示7条...">
+    {
+        @ getPicker().setOffset(@<偏移>);
+    }
+
+    方法 禁用循环 <公开 属性写 注释 = "设置是否禁用选项的收尾循环.">
+    参数 禁用 <类型 = 逻辑型 注释 = "提供真则禁用循环.">
+    {
+        @ getPicker().setCycleDisable(@<禁用>);
+    }
+
+    方法 权重平分布局 <公开 属性写 注释 = "设置选择器是否使用权重来平分布局.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setUseWeight(@<启用>);
+    }
+
+    方法 自动调整字体尺寸 <公开 属性写 注释 = "设置选择器是否在条目内容过长时,自动调整字体尺寸以适配显示.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setTextSizeAutoFit(@<启用>);
+    }
+
+    方法 支持滚动实时反馈 <公开 属性写 注释 = "设置选择器是否支持实时反馈用户滚动条目的变化,例如\"文本已被滚动\".">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setOnWheelListener(@<启用> ? this : null);
+    }
+
+    方法 第一项条目单位文本 <公开 属性写 注释 = "设置当前选择器条目的单位文本内容,例如选择的为身高,即可设置单位为cm.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setFirstSuffixLabel(@<单位>);
+    }
+
+    方法 第二项条目单位文本 <公开 属性写 注释 = "设置当前选择器条目的单位文本内容,例如选择的为身高,即可设置单位为cm.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setSecondSuffixLabel(@<单位>);
+    }
+
+    方法 第三项条目单位文本 <公开 属性写 注释 = "设置当前选择器条目的单位文本内容,例如选择的为身高,即可设置单位为cm.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setThirdSuffixLabel(@<单位>);
+    }
+
+    方法 第一项条目前缀文本 <公开 属性写 注释 = "设置当前选择器条目的前缀文本内容.">
+    参数 前缀 <类型 = 文本型>
+    {
+        @ getPicker().setFirstPrefixLabel(@<前缀>);
+    }
+
+    方法 第二项条目前缀文本 <公开 属性写 注释 = "设置当前选择器条目的前缀文本内容.">
+    参数 前缀 <类型 = 文本型>
+    {
+        @ getPicker().setSecondPrefixLabel(@<前缀>);
+    }
+
+    方法 第三项条目前缀文本 <公开 属性写 注释 = "设置当前选择器条目的前缀文本内容.">
+    参数 前缀 <类型 = 文本型>
+    {
+        @ getPicker().setThirdPrefixLabel(@<前缀>);
+    }
+
+    方法 默认选中第一项条目索引 <公开 属性写 注释 = "设置当前选择器初始选中的条目索引.">
+    参数 条目索引 <类型 = 整数>
+    {
+        @ getPicker().setSelectedFirstIndex(@<条目索引>);
+    }
+
+    方法 默认选中第二项条目索引 <公开 属性写 注释 = "设置当前选择器初始选中的条目索引.">
+    参数 条目索引 <类型 = 整数>
+    {
+        @ getPicker().setSelectedSecondIndex(@<条目索引>);
+    }
+
+    方法 默认选中第三项条目索引 <公开 属性写 注释 = "设置当前选择器初始选中的条目索引.">
+    参数 条目索引 <类型 = 整数>
+    {
+        @ getPicker().setSelectedThirdIndex(@<条目索引>);
+    }
+
+    方法 现行选中第一项条目内容 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的第一项条目内容." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedFirstItem()
+    }
+
+    方法 现行选中第二项条目内容 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的第二项条目内容." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedSecondItem()
+    }
+
+    方法 现行选中第三项条目内容 <公开 属性读 类型 = 文本型 注释 = "获取选择器当前所选中的第三项条目内容." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedThirdItem()
+    }
+
+    方法 现行选中第一项条目索引 <公开 属性读 类型 = 整数 注释 = "获取选择器当前所选中的第一项条目索引." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedFirstItemIndex()
+    }
+
+    方法 现行选中第二项条目索引 <公开 属性读 类型 = 整数 注释 = "获取选择器当前所选中的第二项条目索引." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedSecondItemIndex()
+    }
+
+    方法 现行选中第三项条目索引 <公开 属性读 类型 = 整数 注释 = "获取选择器当前所选中的第三项条目索引." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedThirdItemIndex()
+    }
+
+    # 方法 ---
+
+    方法 置内容内边距 <公开 注释 = "设置选择器内容的内边距." @嵌入式方法 = "">
+    参数 左右内边距 <类型 = 逻辑型 注释 = "左边和右边同时设置此内边距.">
+    参数 上下内边距 <类型 = 逻辑型>
+    {
+        @ @sn<this>.getPicker().setContentPadding(@<左右内边距>, @<上下内边距>)
+    }
+
+    方法 取屏幕像素宽 <公开 类型 = 整数 注释 = "获取屏幕的像素宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenWidthPixels()
+    }
+
+    方法 取屏幕像素高 <公开 类型 = 整数 注释 = "获取屏幕的像素高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenHeightPixels()
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().dismiss()
+    }
+
+    方法 显示 <公开 注释 = "显示当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().show()
+    }
+
+    方法 置需求尺寸 <公开 注释 = "设置当前选择器的尺寸." @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "提供0表示不改变原有宽度,-1表示匹配父组件宽度,-2表示适应子组件内容大小.">
+    参数 高度 <类型 = 整数 注释 = "提供0表示不改变原有高度,-1表示匹配父组件高度,-2表示适应子组件内容大小.">
+    {
+        @ @sn<this>.getPicker().setSize(@<宽度>, @<高度>)
+    }
+
+    方法 全屏模式 <公开 注释 = "将当前选择器的尺寸调整至全屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setFillScreen(true)
+    }
+
+    方法 半屏模式 <公开 注释 = "将当前选择器的宽度调整为填充屏幕宽度,高度调整至屏幕高度的一半." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setHalfScreen(true)
+    }
+
+    方法 置文本颜色 <公开 注释 = "设置条目内容的文本颜色." @嵌入式方法 = "">
+    参数 焦点颜色 <类型 = 整数 注释 = "在所显示内容的标签获取焦点时所欲使用的颜色.">
+    参数 通常颜色 <类型 = 整数 注释 = "在所显示内容的标签未获取焦点时所欲使用的颜色.">
+    {
+        @ @sn<this>.getPicker().setTextColor(@<焦点颜色>, @<通常颜色>)
+    }
+
+    # 事件 ---
+
+    方法 选择器被关闭 <公开 定义事件 类型 = 整数 注释 = "当选择器被关闭时本事件将被发送.">
+
+    方法 已选取结果 <公开 定义事件 类型 = 整数 注释 = "当用户选择了指定条目时本事件将被发送.">
+    参数 第一项条目索引 <类型 = 整数 注释 = "返回被选取的第一项数据的条目索引.">
+    参数 第一项条目内容 <类型 = 文本型 注释 = "返回被选取条目的内容.">
+    参数 第二项条目索引 <类型 = 整数 注释 = "返回被选取的第二项数据的条目索引.">
+    参数 第二项条目内容 <类型 = 文本型 注释 = "返回被选取条目的内容.">
+    参数 第三项条目索引 <类型 = 整数 注释 = "返回被选取的第三项数据的条目索引.">
+    参数 第三项条目内容 <类型 = 文本型 注释 = "返回被选取条目的内容.">
+
+    方法 第一项被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器中的第一项数据条目被滚动时将响应本事件.">
+    参数 当前条目索引 <类型 = 整数>
+    参数 当前条目内容 <类型 = 文本型>
+
+    方法 第二项被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器中的第二项数据条目被滚动时将响应本事件.">
+    参数 当前条目索引 <类型 = 整数>
+    参数 当前条目内容 <类型 = 文本型>
+
+    方法 第三项被滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器中的第三项数据条目被滚动时将响应本事件.">
+    参数 当前条目索引 <类型 = 整数>
+    参数 当前条目内容 <类型 = 文本型>
+    {
+
+    }
+
+    # @ protected cn.qqtheme.framework.picker.ThirdPicker thirdPicker;
+    #
+    # @ private @sn<current_class> (android.app.Activity activity, String[] firstData, String[] secondData, String[] thirdData) {
+    # @     this (activity, java.util.Arrays.asList(firstData), java.util.Arrays.asList(secondData), java.util.Arrays.asList(thirdData));
+    # @ }
+    #
+    # @ private @sn<current_class> (android.app.Activity activity, java.util.List<String> firstData, java.util.List<String> secondData, java.util.List<String> thirdData) {
+    # @     init (activity, firstData, secondData, thirdData);
+    # @ }
+    #
+    # @ void init (android.app.Activity activity, java.util.List<String> firstData, java.util.List<String> secondData, java.util.List<String> thirdData) {
+    # @     this.thirdPicker = new cn.qqtheme.framework.picker.ThirdPicker(activity, firstData, secondData, thirdData);
+    # @     this.thirdPicker.setOnDismissListener(this);
+    # @     this.thirdPicker.setOnPickListener(this); //默认添加被选择事件
+    # @ }
+    #
+    # @ public cn.qqtheme.framework.picker.ThirdPicker getPicker() {
+    # @     return this.thirdPicker;
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDismiss(android.content.DialogInterface dialogInterface) {
+    # @     @<选择器被关闭>();
+    # @ }
+    #
+    # @ @Override
+    # @ public void onPicked(int selectedFirstIndex, String fitstItem, int selectedSecondIndex, String secondItem, int selectedThirdIndex, String thirdItem) {
+    # @     @<已选取结果>(selectedFirstIndex, fitstItem, selectedSecondIndex, secondItem, selectedThirdIndex, thirdItem);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onFirstWheeled(int index, String item) {
+    # @     @<第一项被滚动>(index, item);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onSecondWheeled(int index, String item) {
+    # @     @<第二项被滚动>(index, item);
+    # @ }
+    #
+    # @ @Override
+    # @ public void onThirdWheeled(int index, String item) {
+    # @     @<第三项被滚动>(index, item);
+    # @ }
+    #
+}
+
+类 通用地址选择器 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速创建一个三级联动的地址选择器,同时显示省级,地级,县级." 注释 = "请通过本类的\"创建()\"方法获取本类实例."
+        编辑时信息 = "141541, 0, 0, 0" @安卓.外部库 = "lib\\AndroidPicker-1.5.6.jar" @安卓.外部库 = "lib\\fastjson-1.2.58.jar" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,cn.qqtheme.framework.picker.AddressPicker.OnAddressPickListener,cn.qqtheme.framework.picker.AddressPicker.OnWheelListener">
+{
+    方法 创建自资产数据 <公开 静态 类型 = 通用地址选择器 注释 = "创建本类实例." 注释 = "注意:创建后必须先调用\"初始化地址数据()\"对数据进行初始化,否则调用本类实例其他方法将会出现异常." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 数据文件 <类型 = 文本型 注释 = "提供地区数据文件,文件内容格式请参考本类所提供例程." 注释 = "注意:所提供文件必须为资产文件,例如:\"city.json\".">
+    参数 文件编码 <类型 = 文本型 注释 = "提供文件的编码类型,默认为UTF-8." @默认值 = "UTF-8">
+    {
+        @ return new @dt<通用地址选择器> (@<窗口对象>, @<数据文件>, @<文件编码>, true);
+    }
+
+    方法 创建自外部数据 <公开 静态 类型 = 通用地址选择器 注释 = "创建本类实例." 注释 = "注意:创建后必须先调用\"初始化地址数据()\"对数据进行初始化,否则调用本类实例其他方法将会出现异常." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    参数 数据文件 <类型 = 文本型 注释 = "提供地区数据文件,文件内容格式请参考本类所提供例程." 注释 = "注意:所提供文件必须为外部储存上的文件,包括完整路径,例如:\"sdcard/city.json\".">
+    参数 文件编码 <类型 = 文本型 注释 = "提供文件的编码类型,默认为UTF-8." @默认值 = "UTF-8">
+    {
+        @ return new @dt<通用地址选择器> (@<窗口对象>, @<数据文件>, @<文件编码>, false);
+    }
+
+    方法 初始化地址数据 <公开 类型 = 逻辑型 注释 = "创建地址选择器后必须调用本方法对地址数据进行初始化." 注释 = "注意:如果所提供地址数据文件较大,可能会堵塞线程,请尽量将本方法放入子线程执行." @嵌入式方法 = "">
+    {
+        @ @sn<this>.initAddress()
+    }
+
+    # 属性 ---
+
+    方法 当前显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前选择器是否处于显示状态." 返回值注释 = "正在显示返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().isShowing()
+    }
+
+    方法 返回键关闭 <公开 属性写 注释 = "设置当前选择器是否允许按下返回键关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelable(@<允许>);
+    }
+
+    方法 点击外部区域关闭 <公开 属性写 注释 = "设置当前选择器是否允许在点击了选择器外部区域时被关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCanceledOnTouchOutside(@<允许>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "自定义选择器所欲使用的背景图像.">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ getPicker().getWindow().setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 顶部线条颜色 <公开 属性写 注释 = "设置选择器顶部线条的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopLineColor(@<颜色>);
+    }
+
+    方法 顶部背景色 <公开 属性写 注释 = "设置选择器顶部的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopBackgroundColor(@<颜色>);
+    }
+
+    方法 顶部线条高度 <公开 属性写 注释 = "设置选择器顶部线条的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素">
+    {
+        @ getPicker().setTopLineHeight(@<高度>);
+    }
+
+    方法 顶部高度 <公开 属性写 注释 = "设置选择器顶部的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素.">
+    {
+        @ getPicker().setTopHeight(@<高度>);
+    }
+
+    方法 顶部线条可视 <公开 属性写 注释 = "设置选择器是否显示顶部的线条.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setTopLineVisible(@<是否显示>);
+    }
+
+    方法 取消按钮可视 <公开 属性写 注释 = "设置选择器是否显示取消按钮.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelVisible(@<是否显示>);
+    }
+
+    方法 取消按钮标题 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setCancelText(@<标题>);
+    }
+
+    方法 取消按钮标题颜色 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextColor(@<颜色>);
+    }
+
+    方法 取消按钮标题尺寸 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextSize(@<尺寸>);
+    }
+
+    方法 确定按钮标题 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setSubmitText(@<标题>);
+    }
+
+    方法 确定按钮标题颜色 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextColor(@<颜色>);
+    }
+
+    方法 确定按钮标题尺寸 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextSize(@<尺寸>);
+    }
+
+    方法 按钮按下颜色 <公开 属性写 注释 = "设置选择器的确定以及取消按钮的被按下时所使用的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setPressedTextColor(@<颜色>);
+    }
+
+    方法 选择器标题内容 <公开 属性写 注释 = "设置选择器的标题文本.">
+    参数 内容 <类型 = 文本型>
+    {
+        @ getPicker().setTitleText(@<内容>);
+    }
+
+    方法 标题隐藏 <公开 属性写 注释 = "设置选择器的标题内容是否被隐藏.">
+    参数 是否隐藏 <类型 = 逻辑型 注释 = "提供真则隐藏标题,否则显示标题.">
+    {
+        @ getPicker().setTitleViewVisibility(@<是否隐藏>);
+    }
+
+    方法 选择器标题颜色 <公开 属性写 注释 = "设置选择器的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextColor(@<颜色>);
+    }
+
+    方法 选择器标题尺寸 <公开 属性写 注释 = "设置选择器的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextSize(@<尺寸>);
+    }
+
+    方法 选择器标题组件 <公开 属性写 注释 = "为选择器设置一个自定义的标题组件,选择器原有的标题栏将被取代.">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲充当选择器标题的窗口组件.">
+    {
+        @ getPicker().setTitleView(@<组件>.GetView());
+    }
+
+    方法 选择器顶部组件 <公开 属性写 注释 = "为选择器设置一个自定义的顶部组件,选择器原有的标题以及按钮将被取代.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setHeaderView(@<组件>.GetView());
+    }
+
+    方法 选择器底部组件 <公开 属性写 注释 = "为选择器设置一个自定义的底部组件.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setFooterView(@<组件>.GetView());
+    }
+
+    方法 选择器背景色 <公开 属性写 注释 = "设置选择器的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setBackgroundColor(@<颜色>);
+    }
+
+    方法 项目垂直间距 <公开 属性写 注释 = "设置每个子项之间的距离,可用于设置子项所显示高度.">
+    参数 间距 <类型 = 小数 注释 = "范围:2-4之间.">
+    {
+        @ getPicker().setLineSpaceMultiplier((float)@<间距>);
+    }
+
+    方法 文本内边距 <公开 属性写 注释 = "设置子项内容的内边距,可用于设置子项所显示的宽度.">
+    参数 边距 <类型 = 整数>
+    {
+        @ getPicker().setTextPadding(@<边距>);
+    }
+
+    方法 文本尺寸 <公开 属性写 注释 = "设置子项内容的文本大小.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTextSize(@<尺寸>);
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置子项内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTextColor(@<颜色>);
+    }
+
+    方法 单位文本颜色 <公开 属性写 注释 = "设置单位内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setLabelTextColor(@<颜色>);
+    }
+
+    方法 分隔阴影可视 <公开 属性写 注释 = "设置分隔阴影是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setShadowVisible(@<是否可视>);
+    }
+
+    方法 分隔阴影颜色 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setShadowColor(@<颜色>);
+    }
+
+    方法 分隔阴影透明度 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 透明度 <类型 = 整数 注释 = "范围:0-255之间.">
+    {
+        @ getPicker().setShadowAlpha(@<透明度>);
+    }
+
+    方法 分隔线可视 <公开 属性写 注释 = "设置分隔线是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setDividerVisible(@<是否可视>);
+    }
+
+    方法 分隔线颜色 <公开 属性写 注释 = "设置分隔线的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setDividerColor(@<颜色>);
+    }
+
+    方法 分隔线长度比 <公开 属性写 注释 = "设置分隔线的长度比例.">
+    参数 比例 <类型 = 小数 注释 = "范围:0-1之间,即0.1表示总长度的10%.">
+    {
+        @ getPicker().setDividerRatio((float)@<比例>);
+    }
+
+    方法 选项偏移量 <公开 属性写 注释 = "设置选项偏移量,可用来要设置同时显示的条目数.">
+    参数 偏移 <类型 = 整数 注释 = "范围:1-5之间,即1显示3条,2显示5条,3显示7条...">
+    {
+        @ getPicker().setOffset(@<偏移>);
+    }
+
+    方法 禁用循环 <公开 属性写 注释 = "设置是否禁用选项的收尾循环.">
+    参数 禁用 <类型 = 逻辑型 注释 = "提供真则禁用循环.">
+    {
+        @ getPicker().setCycleDisable(@<禁用>);
+    }
+
+    方法 权重平分布局 <公开 属性写 注释 = "设置选择器是否使用权重来平分布局.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setUseWeight(@<启用>);
+    }
+
+    方法 自动调整字体尺寸 <公开 属性写 注释 = "设置选择器是否在条目内容过长时,自动调整字体尺寸以适配显示.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setTextSizeAutoFit(@<启用>);
+    }
+
+    方法 支持滚动实时反馈 <公开 属性写 注释 = "设置选择器是否支持实时反馈用户滚动条目的变化,例如\"文本已被滚动\".">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setOnWheelListener(@<启用> ? this : null);
+    }
+
+    方法 隐藏省份条目 <公开 属性写 注释 = "设置选择器是否隐藏省级行政区,隐藏后将仅显示地市级和区县级." 注释 = "隐藏后地址数据仅需要提供单个省份即可,请参考本类所提供的例程.">
+    参数 是否隐藏 <类型 = 逻辑型>
+    {
+        @ getPicker().setHideProvince(@<是否隐藏>);
+    }
+
+    方法 隐藏区县条目 <公开 属性写 注释 = "设置选择器是否隐藏区县的选择,隐藏后将仅显示省份和地市." 注释 = "隐藏后地址数据不需要提供区县数据,请参考本类所提供的例程.">
+    参数 是否隐藏 <类型 = 逻辑型>
+    {
+        @ getPicker().setHideCounty(@<是否隐藏>);
+    }
+
+    方法 现行选中省份索引 <公开 属性读 类型 = 整数 注释 = "获取地址选择器当前所选中的省份条目的索引位置." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getSelectedFirstIndex()
+    }
+
+    方法 现行选中地市索引 <公开 属性读 类型 = 整数 注释 = "获取地址选择器当前所选中的地市条目的索引位置." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getSelectedSecondIndex()
+    }
+
+    方法 现行选中区县索引 <公开 属性读 类型 = 整数 注释 = "获取地址选择器当前所选中的区县条目的索引位置." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getSelectedThirdIndex()
+    }
+
+    方法 现行选中省份名称 <公开 属性读 类型 = 文本型 注释 = "获取地址选择器当前所选中的省份名称." @禁止流程检查 = 真>
+    {
+        @ if (getPicker().getSelectedProvince() != null) //地区可能null
+        @     return getPicker().getSelectedProvince().getAreaName();
+        @ return "";
+    }
+
+    方法 现行选中地市名称 <公开 属性读 类型 = 文本型 注释 = "获取地址选择器当前所选中的省份名称." @禁止流程检查 = 真>
+    {
+        @ if (getPicker().getSelectedCity() != null) //地区可能null
+        @     return getPicker().getSelectedCity().getAreaName();
+        @ return "";
+    }
+
+    方法 现行选中区县名称 <公开 属性读 类型 = 文本型 注释 = "获取地址选择器当前所选中的省份名称." @禁止流程检查 = 真>
+    {
+        @ if (getPicker().getSelectedCounty() != null) //地区可能null
+        @     return getPicker().getSelectedCounty().getAreaName();
+        @ return "";
+    }
+
+    方法 现行选中省份ID <公开 属性读 类型 = 文本型 注释 = "获取地址选择器当前所选中的省份ID." @禁止流程检查 = 真>
+    {
+        @ if (getPicker().getSelectedProvince() != null) //地区可能null
+        @     return getPicker().getSelectedProvince().getAreaId();
+        @ return "";
+    }
+
+    方法 现行选中地市ID <公开 属性读 类型 = 文本型 注释 = "获取地址选择器当前所选中的地市ID." @禁止流程检查 = 真>
+    {
+        @ if (getPicker().getSelectedCity() != null) //地区可能null
+        @     return getPicker().getSelectedCity().getAreaId();
+        @ return "";
+    }
+
+    方法 现行选中区县ID <公开 属性读 类型 = 文本型 注释 = "获取地址选择器当前所选中的区县ID." @禁止流程检查 = 真>
+    {
+        @ if (getPicker().getSelectedCounty() != null) //地区可能null
+        @     return getPicker().getSelectedCounty().getAreaId();
+        @ return "";
+    }
+
+    # 方法 ---
+
+    方法 置内容内边距 <公开 注释 = "设置选择器内容的内边距." @嵌入式方法 = "">
+    参数 左右内边距 <类型 = 逻辑型 注释 = "左边和右边同时设置此内边距.">
+    参数 上下内边距 <类型 = 逻辑型>
+    {
+        @ @sn<this>.getPicker().setContentPadding(@<左右内边距>, @<上下内边距>)
+    }
+
+    方法 取屏幕像素宽 <公开 类型 = 整数 注释 = "获取屏幕的像素宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenWidthPixels()
+    }
+
+    方法 取屏幕像素高 <公开 类型 = 整数 注释 = "获取屏幕的像素高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenHeightPixels()
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().dismiss()
+    }
+
+    方法 显示 <公开 注释 = "显示当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().show()
+    }
+
+    方法 置需求尺寸 <公开 注释 = "设置当前选择器的尺寸." @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "提供0表示不改变原有宽度,-1表示匹配父组件宽度,-2表示适应子组件内容大小.">
+    参数 高度 <类型 = 整数 注释 = "提供0表示不改变原有高度,-1表示匹配父组件高度,-2表示适应子组件内容大小.">
+    {
+        @ @sn<this>.getPicker().setSize(@<宽度>, @<高度>)
+    }
+
+    方法 全屏模式 <公开 注释 = "将当前选择器的尺寸调整至全屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setFillScreen(true)
+    }
+
+    方法 半屏模式 <公开 注释 = "将当前选择器的宽度调整为填充屏幕宽度,高度调整至屏幕高度的一半." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setHalfScreen(true)
+    }
+
+    方法 置文本颜色 <公开 注释 = "设置条目内容的文本颜色." @嵌入式方法 = "">
+    参数 焦点颜色 <类型 = 整数 注释 = "在所显示内容的标签获取焦点时所欲使用的颜色.">
+    参数 通常颜色 <类型 = 整数 注释 = "在所显示内容的标签未获取焦点时所欲使用的颜色.">
+    {
+        @ @sn<this>.getPicker().setTextColor(@<焦点颜色>, @<通常颜色>)
+    }
+
+    方法 置默认选中地区 <公开 注释 = "设置选择器初始选中的地区." @嵌入式方法 = "">
+    参数 省份名称 <类型 = 文本型>
+    参数 地市名称 <类型 = 文本型>
+    参数 区县名称 <类型 = 文本型>
+    {
+        @ @sn<this>.getPicker().setSelectedItem(@<省份名称>, @<地市名称>, @<区县名称>)
+    }
+
+    方法 置列宽权重分配 <公开 注释 = "设置选择器三个列的条目宽占权重." @嵌入式方法 = "">
+    参数 第一列权重 <类型 = 小数 注释 = "例如:0.33333表示约占总宽度的1/3.">
+    参数 第二列权重 <类型 = 小数>
+    参数 第三列权重 <类型 = 小数>
+    {
+        @ @sn<this>.getPicker().setColumnWeight((float)@<第一列权重>, (float)@<第二列权重>, (float)@<第三列权重>)
+    }
+
+    # 事件 ---
+
+    方法 选择器被关闭 <公开 定义事件 类型 = 整数 注释 = "当选择器被关闭时本事件将被发送.">
+
+    方法 选择器已初始化完毕 <公开 定义事件 类型 = 整数 注释 = "当调用了\"初始化地址数据\"方法后,数据以及选择器准备就绪时将响应本事件." 注释 = "可在此事件下进行组件的一些属性配置.">
+
+    方法 省份被滚动 <公开 定义事件 类型 = 整数 注释 = "当省份条目被滚动时本事件将被发送.">
+    参数 条目索引 <类型 = 整数>
+    参数 省份名称 <类型 = 文本型>
+    参数 省份ID <类型 = 文本型>
+
+    方法 地市被滚动 <公开 定义事件 类型 = 整数 注释 = "当地市条目被滚动时本事件将被发送.">
+    参数 条目索引 <类型 = 整数>
+    参数 地市名称 <类型 = 文本型>
+    参数 地市ID <类型 = 文本型>
+
+    方法 区县被滚动 <公开 定义事件 类型 = 整数 注释 = "当区县条目被滚动时本事件将被发送.">
+    参数 条目索引 <类型 = 整数>
+    参数 区县名称 <类型 = 文本型>
+    参数 区县ID <类型 = 文本型>
+
+    方法 已选择地区 <公开 定义事件 类型 = 整数>
+    参数 省份名称 <类型 = 文本型>
+    参数 省份ID <类型 = 文本型>
+    参数 地市名称 <类型 = 文本型>
+    参数 地市ID <类型 = 文本型>
+    参数 区县名称 <类型 = 文本型>
+    参数 区县ID <类型 = 文本型>
+
+    # @begin
+    #
+    # protected cn.qqtheme.framework.picker.AddressPicker addressPicker;
+    # protected String file;
+    # protected String charset;
+    # protected boolean isAssets;
+    # protected boolean isInitSuccess;
+    # private java.lang.ref.WeakReference<android.app.Activity> activityReference;
+    #
+    # private @sn<current_class> (android.app.Activity activity, String file, String charset, boolean isAssets) {
+    #     init (activity, file, charset, isAssets);
+    # }
+    #
+    # void init (android.app.Activity activity, String file, String charset, boolean isAssets) {
+    #     this.activityReference = new java.lang.ref.WeakReference<android.app.Activity>(activity);
+    #     this.file = file;
+    #     this.isAssets = isAssets;
+    #     this.charset = charset;
+    # }
+    #
+    # public cn.qqtheme.framework.picker.AddressPicker getPicker() {
+    #     if (!this.isInitSuccess || addressPicker == null)throw new RuntimeException("地址数据未成功初始化,请先调用\"初始化地址数据()方法!\""); //如果未初始化地址直接抛出异常.
+    #     return this.addressPicker;
+    # }
+    #
+    # @Override
+    # public void onDismiss(android.content.DialogInterface dialogInterface) {
+    #     @<选择器被关闭>();
+    # }
+    #
+    # @Override
+    # public void onProvinceWheeled(int index, cn.qqtheme.framework.entity.Province province) {
+    #     String provinceName = province != null ? province.getAreaName() : ""; //地区有可能为null
+    #     String provinceId = province != null ? province.getAreaId() : "";
+    #     @<省份被滚动>(index, provinceName, provinceId);
+    # }
+    #
+    # @Override
+    # public void onCityWheeled(int index, cn.qqtheme.framework.entity.City city) {
+    #     String cityName = city != null ? city.getAreaName() : ""; //地区有可能为null
+    #     String cityId = city != null ? city.getAreaId() : "";
+    #     @<地市被滚动>(index, cityName, cityId);
+    # }
+    #
+    # @Override
+    # public void onCountyWheeled(int index, cn.qqtheme.framework.entity.County county) {
+    #     String countyName = county != null ? county.getAreaName() : ""; //地区有可能为null
+    #     String countyId = county != null ? county.getAreaId() : "";
+    #     @<区县被滚动>(index, countyName, countyId);
+    # }
+    #
+    # @Override
+    # public void onAddressPicked(cn.qqtheme.framework.entity.Province province, cn.qqtheme.framework.entity.City city, cn.qqtheme.framework.entity.County county) {
+    #     String provinceName = province != null ? province.getAreaName() : ""; //地区有可能为null
+    #     String provinceId = province != null ? province.getAreaId() : "";
+    #     String cityName = city != null ? city.getAreaName() : ""; //地区有可能为null
+    #     String cityId = city != null ? city.getAreaId() : "";
+    #     String countyName = county != null ? county.getAreaName() : ""; //地区有可能为null
+    #     String countyId = county != null ? county.getAreaId() : "";
+    #     @<已选择地区>(provinceName, provinceId, cityName, cityId, countyName, countyId);
+    # }
+    #
+    # public synchronized boolean initAddress() {
+    #     java.util.ArrayList<cn.qqtheme.framework.entity.Province> data = new java.util.ArrayList<cn.qqtheme.framework.entity.Province>();
+    #     try{
+    #         if (isAssets){
+    #             data.addAll(com.alibaba.fastjson.JSON.parseArray(streamToString(@<应用程序.取资产管理器> ().open(this.file), this.charset), cn.qqtheme.framework.entity.Province.class));
+    #         }else{
+    #             data.addAll(com.alibaba.fastjson.JSON.parseArray(streamToString(new java.io.FileInputStream(new java.io.File(this.file)), this.charset), cn.qqtheme.framework.entity.Province.class));
+    #         }
+    #         this.isInitSuccess = true;
+    #         createView(data);
+    #     }catch (java.io.IOException e) {
+    #         e.printStackTrace();
+    #         this.isInitSuccess = false;
+    #     }
+    #     return this.isInitSuccess;
+    # }
+    #
+    # void createView(final java.util.ArrayList<cn.qqtheme.framework.entity.Province> data){
+    #     final android.app.Activity activity = activityReference.get();
+    #     if (activity != null){    //可能用户会在子线程执行initAddress,确保在主线程new View.
+    #         @m<RUN_ON_UI_THREAD>( 
+    #             addressPicker = new cn.qqtheme.framework.picker.AddressPicker(activity, data);
+    #             addressPicker.setOnDismissListener(@dt<通用地址选择器>.this);
+    #             addressPicker.setOnAddressPickListener(@dt<通用地址选择器>.this);
+    #             @<选择器已初始化完毕>()
+    #         )
+    #     }
+    # }
+    #
+    # String streamToString(java.io.InputStream is, String charset) {
+    #     StringBuilder sb = new StringBuilder();
+    #     try {
+    #         java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(is, charset));
+    #         while (true) {
+    #             String line = reader.readLine();
+    #             if (line == null) {
+    #                 break;
+    #             } else {
+    #                 sb.append(line).append("\n");
+    #             }
+    #         }
+    #         reader.close();
+    #         is.close();
+    #     } catch (java.io.IOException e) {
+    #     }
+    #     return sb.toString();
+    # }
+    #
+    # @end
+}
+
+类 通用数字选择器 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于快速创建一个单项数字选择器,请通过本类的\"创建\"方法获取本类实例." 编辑时信息 = "CFFF3, 0, 0, 0"
+        @安卓.外部库 = "lib\\AndroidPicker-1.5.6.jar" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,cn.qqtheme.framework.picker.NumberPicker.OnWheelListener">
+{
+    方法 创建 <公开 静态 类型 = 通用数字选择器 注释 = "创建本类实例." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口>
+    {
+        @ return new @dt<通用数字选择器> (@<窗口对象>);
+    }
+
+    # 属性 ---
+
+    方法 当前显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前选择器是否处于显示状态." 返回值注释 = "正在显示返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().isShowing()
+    }
+
+    方法 返回键关闭 <公开 属性写 注释 = "设置当前选择器是否允许按下返回键关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelable(@<允许>);
+    }
+
+    方法 点击外部区域关闭 <公开 属性写 注释 = "设置当前选择器是否允许在点击了选择器外部区域时被关闭.">
+    参数 允许 <类型 = 逻辑型>
+    {
+        @ getPicker().setCanceledOnTouchOutside(@<允许>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "自定义选择器所欲使用的背景图像.">
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ getPicker().getWindow().setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 顶部线条颜色 <公开 属性写 注释 = "设置选择器顶部线条的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopLineColor(@<颜色>);
+    }
+
+    方法 顶部背景色 <公开 属性写 注释 = "设置选择器顶部的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTopBackgroundColor(@<颜色>);
+    }
+
+    方法 顶部线条高度 <公开 属性写 注释 = "设置选择器顶部线条的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素">
+    {
+        @ getPicker().setTopLineHeight(@<高度>);
+    }
+
+    方法 顶部高度 <公开 属性写 注释 = "设置选择器顶部的高度.">
+    参数 高度 <类型 = 整数 注释 = "单位:像素.">
+    {
+        @ getPicker().setTopHeight(@<高度>);
+    }
+
+    方法 顶部线条可视 <公开 属性写 注释 = "设置选择器是否显示顶部的线条.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setTopLineVisible(@<是否显示>);
+    }
+
+    方法 取消按钮可视 <公开 属性写 注释 = "设置选择器是否显示取消按钮.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ getPicker().setCancelVisible(@<是否显示>);
+    }
+
+    方法 取消按钮标题 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setCancelText(@<标题>);
+    }
+
+    方法 取消按钮标题颜色 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextColor(@<颜色>);
+    }
+
+    方法 取消按钮标题尺寸 <公开 属性写 注释 = "设置选择器的取消按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setCancelTextSize(@<尺寸>);
+    }
+
+    方法 确定按钮标题 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ getPicker().setSubmitText(@<标题>);
+    }
+
+    方法 确定按钮标题颜色 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextColor(@<颜色>);
+    }
+
+    方法 确定按钮标题尺寸 <公开 属性写 注释 = "设置选择器的确定按钮的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setSubmitTextSize(@<尺寸>);
+    }
+
+    方法 按钮按下颜色 <公开 属性写 注释 = "设置选择器的确定以及取消按钮的被按下时所使用的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setPressedTextColor(@<颜色>);
+    }
+
+    方法 选择器标题内容 <公开 属性写 注释 = "设置选择器的标题文本.">
+    参数 内容 <类型 = 文本型>
+    {
+        @ getPicker().setTitleText(@<内容>);
+    }
+
+    方法 标题隐藏 <公开 属性写 注释 = "设置选择器的标题内容是否被隐藏.">
+    参数 是否隐藏 <类型 = 逻辑型 注释 = "提供真则隐藏标题,否则显示标题.">
+    {
+        @ getPicker().setTitleViewVisibility(@<是否隐藏>);
+    }
+
+    方法 选择器标题颜色 <公开 属性写 注释 = "设置选择器的标题文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextColor(@<颜色>);
+    }
+
+    方法 选择器标题尺寸 <公开 属性写 注释 = "设置选择器的标题文本尺寸.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTitleTextSize(@<尺寸>);
+    }
+
+    方法 选择器标题组件 <公开 属性写 注释 = "为选择器设置一个自定义的标题组件,选择器原有的标题栏将被取代.">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲充当选择器标题的窗口组件.">
+    {
+        @ getPicker().setTitleView(@<组件>.GetView());
+    }
+
+    方法 选择器顶部组件 <公开 属性写 注释 = "为选择器设置一个自定义的顶部组件,选择器原有的标题以及按钮将被取代.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setHeaderView(@<组件>.GetView());
+    }
+
+    方法 选择器底部组件 <公开 属性写 注释 = "为选择器设置一个自定义的底部组件.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ getPicker().setFooterView(@<组件>.GetView());
+    }
+
+    方法 选择器背景色 <公开 属性写 注释 = "设置选择器的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setBackgroundColor(@<颜色>);
+    }
+
+    方法 项目垂直间距 <公开 属性写 注释 = "设置每个子项之间的距离,可用于设置子项所显示高度.">
+    参数 间距 <类型 = 小数 注释 = "范围:2-4之间.">
+    {
+        @ getPicker().setLineSpaceMultiplier((float)@<间距>);
+    }
+
+    方法 文本内边距 <公开 属性写 注释 = "设置子项内容的内边距,可用于设置子项所显示的宽度.">
+    参数 边距 <类型 = 整数>
+    {
+        @ getPicker().setTextPadding(@<边距>);
+    }
+
+    方法 文本尺寸 <公开 属性写 注释 = "设置子项内容的文本大小.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ getPicker().setTextSize(@<尺寸>);
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置子项内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setTextColor(@<颜色>);
+    }
+
+    方法 单位文本颜色 <公开 属性写 注释 = "设置单位以及前缀内容的文本颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setLabelTextColor(@<颜色>);
+    }
+
+    方法 分隔阴影可视 <公开 属性写 注释 = "设置分隔阴影是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setShadowVisible(@<是否可视>);
+    }
+
+    方法 分隔阴影颜色 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setShadowColor(@<颜色>);
+    }
+
+    方法 分隔阴影透明度 <公开 属性写 注释 = "设置分隔阴影的颜色值.">
+    参数 透明度 <类型 = 整数 注释 = "范围:0-255之间.">
+    {
+        @ getPicker().setShadowAlpha(@<透明度>);
+    }
+
+    方法 分隔线可视 <公开 属性写 注释 = "设置分隔线是否可见.">
+    参数 是否可视 <类型 = 逻辑型>
+    {
+        @ getPicker().setDividerVisible(@<是否可视>);
+    }
+
+    方法 分隔线颜色 <公开 属性写 注释 = "设置分隔线的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ getPicker().setDividerColor(@<颜色>);
+    }
+
+    方法 分隔线长度比 <公开 属性写 注释 = "设置分隔线的长度比例.">
+    参数 比例 <类型 = 小数 注释 = "范围:0-1之间,即0.1表示总长度的10%.">
+    {
+        @ getPicker().setDividerRatio((float)@<比例>);
+    }
+
+    方法 选项偏移量 <公开 属性写 注释 = "设置选项偏移量,可用来要设置同时显示的条目数.">
+    参数 偏移 <类型 = 整数 注释 = "范围:1-5之间,即1显示3条,2显示5条,3显示7条...">
+    {
+        @ getPicker().setOffset(@<偏移>);
+    }
+
+    方法 禁用循环 <公开 属性写 注释 = "设置是否禁用选项的收尾循环.">
+    参数 禁用 <类型 = 逻辑型 注释 = "提供真则禁用循环.">
+    {
+        @ getPicker().setCycleDisable(@<禁用>);
+    }
+
+    方法 权重平分布局 <公开 属性写 注释 = "设置选择器是否使用权重来平分布局.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setUseWeight(@<启用>);
+    }
+
+    方法 自动调整字体尺寸 <公开 属性写 注释 = "设置选择器是否在条目内容过长时,自动调整字体尺寸以适配显示.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setTextSizeAutoFit(@<启用>);
+    }
+
+    方法 支持滚动实时反馈 <公开 属性写 注释 = "设置选择器是否支持实时反馈用户滚动条目的变化.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ getPicker().setOnWheelListener(@<启用> ? this : null);
+    }
+
+    方法 条目单位文本 <公开 属性写 注释 = "设置当前选择器条目的单位文本内容,例如选择的为身高,即可设置单位为cm.">
+    参数 单位 <类型 = 文本型>
+    {
+        @ getPicker().setLabel(@<单位>);
+    }
+
+    方法 默认选中条目索引 <公开 属性写 注释 = "设置当前选择器初始选中的条目索引.">
+    参数 条目索引 <类型 = 整数>
+    {
+        @ getPicker().setSelectedIndex(@<条目索引>);
+    }
+
+    方法 条目显示宽度 <公开 属性写 注释 = "设置当前选择器中条目所显示的宽度.">
+    参数 宽度 <类型 = 整数>
+    {
+        @ getPicker().setItemWidth(@<宽度>);
+    }
+
+    方法 现行选中条目索引 <公开 属性读 类型 = 整数 注释 = "获取选择器当前所选中的条目索引." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getSelectedIndex()
+    }
+
+    方法 默认选中整数条目 <公开 属性写 注释 = "设置选择器在显示之前默认选中的整数条目.">
+    参数 选中值 <类型 = 整数>
+    {
+        @ getPicker().setSelectedItem(@<选中值>);
+    }
+
+    方法 默认选中小数条目 <公开 属性写 注释 = "设置选择器在显示之前默认选中的小数条目.">
+    参数 选中值 <类型 = 小数>
+    {
+        @ getPicker().setSelectedItem(@<选中值>);
+    }
+
+    # 方法 ---
+
+    方法 置内容内边距 <公开 注释 = "设置选择器内容的内边距." @嵌入式方法 = "">
+    参数 左右内边距 <类型 = 逻辑型 注释 = "左边和右边同时设置此内边距.">
+    参数 上下内边距 <类型 = 逻辑型>
+    {
+        @ @sn<this>.getPicker().setContentPadding(@<左右内边距>, @<上下内边距>)
+    }
+
+    方法 取屏幕像素宽 <公开 类型 = 整数 注释 = "获取屏幕的像素宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenWidthPixels()
+    }
+
+    方法 取屏幕像素高 <公开 类型 = 整数 注释 = "获取屏幕的像素高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().getScreenHeightPixels()
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().dismiss()
+    }
+
+    方法 显示 <公开 注释 = "显示当前选择器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().show()
+    }
+
+    方法 置需求尺寸 <公开 注释 = "设置当前选择器的尺寸." @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "提供0表示不改变原有宽度,-1表示匹配父组件宽度,-2表示适应子组件内容大小.">
+    参数 高度 <类型 = 整数 注释 = "提供0表示不改变原有高度,-1表示匹配父组件高度,-2表示适应子组件内容大小.">
+    {
+        @ @sn<this>.getPicker().setSize(@<宽度>, @<高度>)
+    }
+
+    方法 全屏模式 <公开 注释 = "将当前选择器的尺寸调整至全屏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setFillScreen(true)
+    }
+
+    方法 半屏模式 <公开 注释 = "将当前选择器的宽度调整为填充屏幕宽度,高度调整至屏幕高度的一半." @嵌入式方法 = "">
+    {
+        @ @sn<this>.getPicker().setHalfScreen(true)
+    }
+
+    方法 置文本颜色 <公开 注释 = "设置条目内容的文本颜色." @嵌入式方法 = "">
+    参数 焦点颜色 <类型 = 整数 注释 = "在所显示内容的标签获取焦点时所欲使用的颜色.">
+    参数 通常颜色 <类型 = 整数 注释 = "在所显示内容的标签未获取焦点时所欲使用的颜色.">
+    {
+        @ @sn<this>.getPicker().setTextColor(@<焦点颜色>, @<通常颜色>)
+    }
+
+    方法 置整数数据 <公开 注释 = "设置该选择器的整数数字范围以及步进,用以生成数字条目." @嵌入式方法 = "">
+    参数 起始数字 <类型 = 整数 注释 = "设置该选择器的起始位置.">
+    参数 结束数字 <类型 = 整数 注释 = "设置该选择器的结束位置.">
+    参数 步进 <类型 = 整数 注释 = "设置指定范围内数字的步进值.">
+    {
+        @ @sn<this>.getPicker().setRange(@<起始数字>, @<结束数字>, @<步进>)
+    }
+
+    方法 置小数数据 <公开 注释 = "设置该选择器的小数数字范围以及步进,用以生成数字条目." @嵌入式方法 = "">
+    参数 起始数字 <类型 = 小数 注释 = "设置该选择器的起始位置.">
+    参数 结束数字 <类型 = 小数 注释 = "设置该选择器的结束位置.">
+    参数 步进 <类型 = 小数 注释 = "设置指定范围内数字的步进值.">
+    {
+        @ @sn<this>.getPicker().setRange(@<起始数字>, @<结束数字>, @<步进>)
+    }
+
+    # 事件 ---
+
+    方法 选择器被关闭 <公开 定义事件 类型 = 整数 注释 = "当选择器被关闭时本事件将被发送.">
+
+    方法 已选取数字 <公开 定义事件 类型 = 整数 注释 = "当用户选择了指定条目时本事件将被发送.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目在所有数据中的索引位置.">
+    参数 数字 <类型 = 数值类 注释 = "返回用户所选择的内容.">
+
+    方法 数字已滚动 <公开 定义事件 类型 = 整数 注释 = "当选择器中的条目被滚动时本事件将被发送.">
+    参数 条目索引 <类型 = 整数 注释 = "返回条目在所有数据中的索引位置.">
+    参数 数字 <类型 = 数值类 注释 = "返回选择器当前滚动到的条目内容.">
+
+    #
+    # @ protected cn.qqtheme.framework.picker.NumberPicker numberPicker;
+    #
+    # @ private @sn<current_class> (android.app.Activity activity) {
+    # @     init (activity);
+    # @ }
+    #
+    # @ void init (android.app.Activity activity) {
+    # @     this.numberPicker = new cn.qqtheme.framework.picker.NumberPicker(activity);
+    # @     this.numberPicker.setOnDismissListener(this);
+    # @     this.numberPicker.setOnNumberPickListener(new OnPickListener()); //默认添加被选择事件
+    # @ }
+    #
+    # @ public cn.qqtheme.framework.picker.NumberPicker getPicker() {
+    # @     return this.numberPicker;
+    # @ }
+    #
+    # @ @Override
+    # @ public void onDismiss(android.content.DialogInterface dialogInterface) {
+    # @     @<选择器被关闭>();
+    # @ }
+    #
+    # @ @Override
+    # @ public void onWheeled(int index, Number item) {
+    # @     @<数字已滚动>(index, item);
+    # @ }
+    #
+    # @ private class OnPickListener extends cn.qqtheme.framework.picker.NumberPicker.OnNumberPickListener{
+    # @     @Override
+    # @     public void onNumberPicked(int index, Number item) {
+    # @         @<已选取数字>(index, item);
+    # @     }
+    # @ }
+}

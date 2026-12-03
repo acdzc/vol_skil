@@ -1,0 +1,3173 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓X.高级图片选择器
+
+类 高级图片选择器X <公开 注释 = "本类为安卓X版本的高级图片选择器." 注释 = "一款针对Android平台下的图片选择器."
+        注释 = "支持从相册获取图片,视频,音频&拍照,支持裁剪(单图or多图裁剪),压缩,主题自定义配置等功能." 注释 = "支持动态获取权限&适配Android 5.0+系统以及最新Android Q的开源图片选择框架."
+        注释 = "支持超大图/长图/GIF,支持图片/视频直接预览,内置多国语言显示." 注释 = "开源:https://github.com/LuckSiege/PictureSelector"
+        注释 = "注意: \"图像压缩类\"和\"高级图片选择器\"两者可以一起使用;" 注释 = "      \"图像压缩类X\"和\"高级图片选择器X\"两者可以一起使用;" 注释 = "      两者不允许混用." 折叠
+        编辑时信息 = "107FEF, 0, 0, 0" @强制依赖 = "图像加载类X\n高级兼容系列基础类" @禁止创建对象 = 真
+        @安卓.附加清单 = "<\\@manifest>\n<queries package=\"@sn<startup_package>\">\n    <intent>\n        <action android:name=\"android.media.action.IMAGE_CAPTURE\">\n        </action>\n    </intent>\n    <intent>\n        <action android:name=\"android.media.action.ACTION_VIDEO_CAPTURE\">\n        </action>\n    </intent>\n</queries>\n </@manifest>"
+        "//@安卓.Gradle依赖" = "implementation \'androidx.constraintlayout:constraintlayout:2.2.1\'\nimplementation \"androidx.viewpager2:viewpager2:1.1.0\"\nimplementation \"androidx.transition:transition:1.6.0\""
+        @安卓.外部库 = "libs\\pictureselector-v3.11.2.aar"
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n-keep class com.luck.picture.lib.** { *; }\n-dontwarn com.yalantis.ucrop**\n-keep class com.yalantis.ucrop** { *; }\n-keep interface com.yalantis.ucrop** { *; }"
+        @安卓.权限需求 = 安卓权限.读外部照片 @安卓.权限需求 = 安卓权限.访问振动器 @安卓.权限需求 = 安卓权限.前台服务 @安卓.权限需求 = 安卓权限.管理外部文件 @安卓.权限需求 = 安卓权限.修改声音设置
+        @安卓.权限需求 = 安卓权限.读写系统设置 @安卓.权限需求 = 安卓权限.读外部音频 @安卓.权限需求 = 安卓权限.读外部视频 @安卓.权限需求 = "android.permission.WRITE_MEDIA_STORAGE"
+        @安卓.外部资源 = "res"
+        @独有标识 = "picture.selector\nLuban.compress.support\npicture.selectorX8\npicture.selectorX7\npicture.selectorX6\npicture.selectorX5\npicture.selectorX4\npicture.selectorX3\npicture.selectorX2\npicture.selectorX1"
+        @java.导入 = "com.luck.picture.lib.basic.PictureSelector">
+{
+
+    # @begin
+    # public PictureSelector ps;
+    # public @sn<current_class> (PictureSelector p) { ps=p;}
+    # @end
+
+    变量 全局样式 <静态 类型 = 高级图片选择器样式类>
+
+    方法 创建 <公开 静态 类型 = 高级图片选择器X 注释 = "创建一个选择器对象" 折叠 @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 样式 <类型 = 高级图片选择器样式类 @默认值 = 空对象>
+    {
+        全局样式 = 选择 (样式 == 空对象, 新建对象 (高级图片选择器样式类), 样式)
+        @ return new @dt<高级图片选择器X>(PictureSelector.create(@<所处窗口>));
+    }
+
+    方法 打开图库 <公开 静态 类型 = 高级图片选择模型类 注释 = "打开图库进行图片选择." 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级图片选择器X>
+    参数 选择模式 <类型 = 整数 注释 = "提供所欲选择文件的模式." 注释 = "0:选择所有文件(包括图片,视频,音频)." 注释 = "1:仅选择图片." 注释 = "2:仅选择视频."
+            注释 = "3:仅选择音频(该模式慎用,可能不兼容某些少数机型)." @默认值 = 0>
+    参数 样式 <类型 = 高级图片选择器样式类 注释 = "留空则使用创建时提供的样式." @默认值 = 空对象>
+    {
+        @ return new @dt<高级图片选择模型类>(@<当前对象>.ps.openGallery(@<选择模式>),@<样式>==null ? @<当前对象.全局样式> : @<样式>);
+    }
+
+    方法 预览 <公开 静态 类型 = 高级图片选择预览模型类 注释 = "用于预览图片视频" 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级图片选择器X>
+    参数 样式 <类型 = 高级图片选择器样式类 注释 = "留空则使用创建时提供的样式." @默认值 = 空对象>
+    {
+        @ return new @dt<高级图片选择预览模型类>(@<当前对象>.ps.openPreview(),@<样式>==null ? @<当前对象.全局样式> : @<样式>);
+    }
+
+    方法 打开摄像头 <公开 静态 类型 = 高级图片选择拍照模型类 注释 = "打开摄像头进行拍照选择图片" 折叠 @安卓.权限需求 = 安卓权限.访问摄像头 @安卓.权限需求 = 安卓权限.录音 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级图片选择器X>
+    参数 选择模式 <类型 = 整数 注释 = "提供所欲选择文件的模式." 注释 = "0:选择所有文件(包括图片,视频,音频)." 注释 = "1:仅选择图片." 注释 = "2:仅选择视频."
+            注释 = "3:仅选择音频(该模式慎用,可能不兼容某些少数机型)." @默认值 = 0>
+    {
+        @ return new @dt<高级图片选择拍照模型类>(@<当前对象>.ps.openCamera(@<选择模式>));
+    }
+
+    方法 置选择结果 <公开 静态 类型 = 启动信息类 注释 = "设置图片选择结果" 折叠 @嵌入式方法 = "">
+    参数 图片数组 <类型 = 图片选择数据数组类X>
+    {
+        @ com.luck.picture.lib.basic.PictureSelector.putIntentResult(@<图片数组>)
+    }
+
+    方法 取选择结果 <公开 静态 类型 = 图片选择数据数组类X 注释 = "在\"通知_获得返回数据\"下使用本方法获取用户所选取的结果." @嵌入式方法 = "">
+    参数 所返回结果信息 <类型 = 启动信息类>
+    {
+        @ com.luck.picture.lib.basic.PictureSelector.obtainSelectorList(@<所返回结果信息>)
+    }
+}
+
+类 高级图片选择预览模型类 <公开 折叠 编辑时信息 = "DCFF2, 0, 0, 0" @独有标识 = "picture.selector1" @文档 = "category = \"模型\""
+        @java.外部源文件 = "java\\GlideEngine.java"
+        @java.导入 = "java.io.FileOutputStream\njava.io.File\njava.io.IOException\njava.io.ByteArrayOutputStream\nandroid.graphics.Bitmap\nandroid.content.Context\nandroid.content.Context\nandroidx.annotation.NonNull\nandroidx.annotation.Nullable\nandroid.graphics.drawable.Drawable\ncom.bumptech.glide.Glide\ncom.bumptech.glide.request.target.CustomTarget\ncom.bumptech.glide.request.transition.Transition\ncom.luck.picture.lib.entity.LocalMedia\ncom.luck.picture.lib.interfaces.OnBitmapWatermarkEventListener\ncom.luck.picture.lib.interfaces.OnKeyValueResultCallbackListener\ncom.luck.picture.lib.interfaces.OnExternalPreviewEventListener\ncom.luck.picture.lib.config.PictureMimeType\ncom.luck.picture.lib.utils.DateUtils\ncom.luck.picture.lib.utils.PictureFileUtils\ncom.luck.picture.lib.basic.PictureSelectionModel\ncom.luck.picture.lib.engine.ImageEngine\ncom.luck.picture.lib.utils.SandboxTransformUtils\ncom.luck.picture.lib.engine.UriToFileTransformEngine\ncom.luck.picture.lib.interfaces.OnKeyValueResultCallbackListener\ncom.luck.picture.lib.interfaces.OnVideoThumbnailEventListener\ncom.luck.picture.lib.interfaces.OnCallbackListener\ncom.luck.picture.lib.interfaces.OnPermissionDeniedListener\ncom.luck.picture.lib.basic.PictureSelectionPreviewModel"
+        @类用途 = 禁止创建对象>
+{
+
+    # @begin
+    # public PictureSelectionPreviewModel previewModel;
+    # public @sn<current_class> (PictureSelectionPreviewModel s,@dt<高级图片选择器样式类> style) {
+    #     previewModel=s;
+    #     previewModel.setDefaultLanguage(0);
+    #     previewModel.setSelectorUIStyle(style);
+    #     previewModel.setImageEngine(com.luck.pictureselector.GlideEngine.createGlideEngine());
+    #     previewModel.setExternalPreviewEventListener(new OnExternalPreviewEventListener(){
+    #         @Override  public void onPreviewDelete(int position) { @<被删除>(position);        }
+    #         @Override  public boolean onLongPressDownload(Context context, LocalMedia media) { return false; }
+    #     });
+    # }
+    # @end
+
+    方法 置样式 <公开 注释 = "设置选择器样式" 折叠>
+    参数 欲设置的样式 <类型 = 高级图片选择器样式类>
+    {
+        @ previewModel.setSelectorUIStyle(@<欲设置的样式>);
+    }
+
+    方法 置语言类型 <公开 注释 = "设置所欲使用的语言类型" 折叠>
+    参数 类型 <类型 = 高级图片选择器语言类型X>
+    {
+        @ previewModel.setLanguage((int)@<类型>);
+    }
+
+    方法 启用全屏预览 <公开 注释 = "是否启用全屏预览" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ previewModel.isPreviewFullScreenMode(@<是否启用>);
+    }
+
+    方法 启用缩放效果 <公开 注释 = "是否启用预览缩放效果模式" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    参数 列表框 <类型 = 高级图片预览列表X>
+    {
+        @ previewModel.isPreviewZoomEffect(@<是否启用>,@<列表框.列表框>.GetViewGroup ());
+    }
+
+    方法 禁止矫正视频尺寸 <公开 注释 = "是否禁止矫正视频尺寸" 折叠>
+    参数 是否禁止 <类型 = 逻辑型>
+    {
+        @ previewModel.isEnableVideoSize(@<是否禁止>);
+    }
+
+    方法 自动播放视频 <公开 注释 = "预览时是否自动播放视频" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ previewModel.isAutoVideoPlay(@<是否启用>);
+    }
+
+    方法 启用循环播放 <公开 注释 = "预览时是否循环播放" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ previewModel.isLoopAutoVideoPlay(@<是否启用>);
+    }
+
+    方法 启用暂停 <公开 注释 = "视频是否启用暂停和继续播放" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ previewModel.isVideoPauseResumePlay(@<是否启用>);
+    }
+
+    方法 启用系统播放器 <公开 注释 = "使用系统播放器播放视频" 折叠>
+    参数 是否使用 <类型 = 逻辑型>
+    {
+        @ previewModel.isUseSystemVideoPlayer(@<是否使用>);
+    }
+
+    方法 打开 <公开 注释 = "打开预览界面">
+    参数 索引 <类型 = 整数>
+    参数 显示删除 <类型 = 逻辑型 注释 = "删除按钮被点击后将触发\"被删除\"事件.">
+    参数 文件列表 <类型 = 图片选择数据数组类X>
+    {
+        @ previewModel.startActivityPreview(@<索引>,@<显示删除>,@<文件列表>);
+    }
+
+    方法 被删除 <公开 定义事件 类型 = 整数 注释 = "当预览界面中的如果显示了删除按钮,当删除按钮被点击后触发本事件.">
+    参数 被删除的索引 <类型 = 整数>
+}
+
+类 高级图片裁剪选项类 <公开 折叠 编辑时信息 = "154FEA, 0, 0, 0" @独有标识 = "picture.selector2" @文档 = "category = \"裁剪\""
+        @别名 = "com.yalantis.ucrop.UCrop.Options"
+        @java.导入 = "com.luck.picture.lib.style.TitleBarStyle\ncom.yalantis.ucrop.UCrop\ncom.luck.picture.lib.utils.StyleUtils\nandroidx.core.content.ContextCompat\ncom.luck.picture.lib.config.PictureMimeType\ncom.luck.picture.lib.style.PictureSelectorStyle\ncom.luck.picture.lib.style.SelectMainStyle">
+{
+    方法 创建 <公开 静态 类型 = 高级图片裁剪选项类 @禁止流程检查 = 真>
+    参数 主题样式 <类型 = 高级图片选择器样式类>
+    参数 显示裁剪菜单 <类型 = 逻辑型 @默认值 = 真>
+    参数 自由裁剪 <类型 = 逻辑型 @默认值 = 真>
+    参数 显示裁剪边框 <类型 = 逻辑型 @默认值 = 真>
+    参数 显示裁剪网格 <类型 = 逻辑型 @默认值 = 真>
+    参数 圆形裁剪 <类型 = 逻辑型 @默认值 = 假>
+    参数 裁剪纵横比_横向 <类型 = 整数 @默认值 = -1>
+    参数 裁剪纵横比_纵向 <类型 = 整数 @默认值 = -1>
+    {
+        @ UCrop.Options options = new UCrop.Options();
+        @ options.setHideBottomControls(!@<显示裁剪菜单>);
+        @ options.setFreeStyleCropEnabled(@<自由裁剪>);
+        @ options.setShowCropFrame(@<显示裁剪边框>);
+        @ options.setShowCropGrid(@<显示裁剪网格>);
+        @ options.setCircleDimmedLayer(@<圆形裁剪>);
+        @ options.withAspectRatio(@<裁剪纵横比_横向>, @<裁剪纵横比_纵向>);
+        @ options.isCropDragSmoothToCenter(false);
+        @ options.setSkipCropMimeType(new String[]{PictureMimeType.ofGIF(), PictureMimeType.ofWEBP()});
+        @ options.isForbidCropGifWebp(true);
+        @ options.isForbidSkipMultipleCrop(true);
+        @ options.setMaxScaleMultiplier(100);
+        @ if (@<主题样式> != null && @<主题样式>.getSelectMainStyle().getStatusBarColor() != 0) {
+        @    SelectMainStyle mainStyle = @<主题样式>.getSelectMainStyle();
+        @    boolean isDarkStatusBarBlack = mainStyle.isDarkStatusBarBlack();
+        @    int statusBarColor = mainStyle.getStatusBarColor();
+        @    options.isDarkStatusBarBlack(isDarkStatusBarBlack);
+        @    if (StyleUtils.checkStyleValidity(statusBarColor)) {
+        @        options.setStatusBarColor(statusBarColor);
+        @        options.setToolbarColor(statusBarColor);
+        @    } else {
+        @        options.setStatusBarColor(ContextCompat.getColor(@dt<应用程序>.sGetApp(),com.luck.picture.lib.R.color.ps_color_grey));
+        @        options.setToolbarColor(ContextCompat.getColor(@dt<应用程序>.sGetApp(),com.luck.picture.lib.R.color.ps_color_grey));
+        @    }
+        @    TitleBarStyle titleBarStyle = @<主题样式>.getTitleBarStyle();
+        @    if (StyleUtils.checkStyleValidity(titleBarStyle.getTitleTextColor())) {
+        @        options.setToolbarWidgetColor(titleBarStyle.getTitleTextColor());
+        @    } else {
+        @        options.setToolbarWidgetColor(ContextCompat.getColor(@dt<应用程序>.sGetApp(),com.luck.picture.lib.R.color.ps_color_white));
+        @    }
+        @ } else {
+        @    options.setStatusBarColor(ContextCompat.getColor(@dt<应用程序>.sGetApp(),com.luck.picture.lib.R.color.ps_color_grey));
+        @    options.setToolbarColor(ContextCompat.getColor(@dt<应用程序>.sGetApp(),com.luck.picture.lib.R.color.ps_color_grey));
+        @    options.setToolbarWidgetColor(ContextCompat.getColor(@dt<应用程序>.sGetApp(),com.luck.picture.lib.R.color.ps_color_white));
+        @ }
+        @ return options;
+    }
+}
+
+类 高级图片选择拍照模型类 <公开 折叠 编辑时信息 = "1BFFE4, 0, 0, 0" @独有标识 = "picture.selector3" @文档 = "category = \"模型\""
+        @java.导入 = "com.luck.picture.lib.basic.PictureSelectionCameraModel\ncom.bumptech.glide.Glide\ncom.bumptech.glide.request.target.CustomTarget\ncom.bumptech.glide.request.transition.Transition\ncom.luck.picture.lib.interfaces.OnBitmapWatermarkEventListener\ncom.luck.picture.lib.interfaces.OnKeyValueResultCallbackListener\ncom.luck.picture.lib.config.PictureMimeType\ncom.luck.picture.lib.utils.DateUtils\ncom.luck.picture.lib.utils.PictureFileUtils\ncom.luck.picture.lib.basic.PictureSelectionModel\ncom.luck.picture.lib.engine.ImageEngine\ncom.luck.picture.lib.utils.SandboxTransformUtils\ncom.luck.picture.lib.engine.UriToFileTransformEngine\ncom.luck.picture.lib.interfaces.OnKeyValueResultCallbackListener\ncom.luck.picture.lib.interfaces.OnVideoThumbnailEventListener\ncom.luck.picture.lib.interfaces.OnCallbackListener\ncom.luck.picture.lib.interfaces.OnPermissionDeniedListener\njava.io.FileOutputStream\njava.io.File\njava.io.IOException\njava.io.ByteArrayOutputStream\nandroid.graphics.Bitmap\nandroid.content.Context\nandroid.content.Context\nandroidx.annotation.NonNull\nandroidx.annotation.Nullable\nandroid.graphics.drawable.Drawable\nandroidx.fragment.app.Fragment"
+        @类用途 = 禁止创建对象>
+{
+
+    # @begin
+    # public PictureSelectionCameraModel cameraModel;
+    # public @sn<current_class> (PictureSelectionCameraModel c) {
+    #     cameraModel=c;
+    #     cameraModel.setDefaultLanguage(0);
+    #     cameraModel.setSandboxFileEngine(new UriToFileTransformEngine(){
+    #         @Override public void onUriToFileAsyncTransform(Context context, String srcPath, String mineType, OnKeyValueResultCallbackListener call) {
+    #             if (call != null) {
+    #                 call.onCallback(srcPath, SandboxTransformUtils.copyPathToSandbox(context, srcPath, mineType));
+    #             }
+    #          }
+    #      });
+    #     videoThumbnailListener();//添加视频缩略图支持
+    #     permissionDeniedListener();//添加权限被拒绝回调
+    # }
+    # private void videoThumbnailListener(){
+    # cameraModel.setVideoThumbnailListener(new OnVideoThumbnailEventListener(){
+    #    @Override
+    #    public void onVideoThumbnail(Context context, String videoPath, OnKeyValueResultCallbackListener call) {
+    #        Glide.with(context).asBitmap().sizeMultiplier(0.6F).load(videoPath).into(new CustomTarget<Bitmap>() {
+    #            @Override
+    #            public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+    #                ByteArrayOutputStream stream = new ByteArrayOutputStream();
+    #                resource.compress(Bitmap.CompressFormat.JPEG, 60, stream);
+    #                FileOutputStream fos = null;
+    #                String result = null;
+    #                try {
+    #                      File targetFile = new File(getVideoThumbnailDir(), "thumbnails_" + System.currentTimeMillis() + ".jpg");
+    #                         fos = new FileOutputStream(targetFile);
+    #                         fos.write(stream.toByteArray());
+    #                         fos.flush();
+    #                         result = targetFile.getAbsolutePath();
+    #                 } catch (IOException e) {
+    #                         e.printStackTrace();
+    #                } finally {
+    #                         PictureFileUtils.close(fos);
+    #                         PictureFileUtils.close(stream);
+    #                }
+    #                if (call != null) {
+    #                         call.onCallback(videoPath, result);
+    #                 }
+    #              }
+    #              @Override
+    #              public void onLoadCleared(@Nullable Drawable placeholder) {
+    #                  if (call != null) {
+    #                       call.onCallback(videoPath, "");
+    #                   }
+    #               }
+    #            });
+    #       }
+    #     });    
+    # }
+    # private void permissionDeniedListener() {
+    #     cameraModel.setPermissionDeniedListener(new OnPermissionDeniedListener(){
+    #          @Override
+    #          public void onDenied(Fragment fragment, String[] permissionArray, int requestCode, OnCallbackListener<Boolean> call) {
+    #             @<权限被拒绝>(permissionArray,requestCode);
+    #          }        
+    #     });
+    # }
+    # private String getVideoThumbnailDir() {
+    #         File externalFilesDir = @dt<应用程序>.sGetApp().getExternalFilesDir("");
+    #         File customFile = new File(externalFilesDir.getAbsolutePath(), "Thumbnail");
+    #         if (!customFile.exists()) {
+    #             customFile.mkdirs();
+    #         }
+    #         return customFile.getAbsolutePath() + File.separator;
+    #  }
+    # @end
+
+    方法 置语言类型 <公开 注释 = "设置所欲使用的语言类型" 折叠>
+    参数 类型 <类型 = 高级图片选择器语言类型X>
+    {
+        @ cameraModel.setLanguage((int)@<类型>);
+    }
+
+    方法 启用压缩 <公开 @java.外部源文件 = "java\\ImageFileCompressEngine.java" @安卓.外部库 = "..\\util_misc1\\Luban\\compress-v3.11.2.aar">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ cameraModel.setCompressEngine(@<是否启用> ? new ImageFileCompressEngine() : null);
+    }
+
+    方法 屏幕方向 <公开 注释 = "设置选择器窗口打开时的方向">
+    参数 是否为纵向 <类型 = 逻辑型 注释 = "为真则设置为纵向,为假则设置为横向.">
+    {
+        @ cameraModel.setRequestedOrientation(@<是否为纵向> ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+    }
+
+    方法 启用图片水印 <公开 注释 = "本方法将触发\"开始处理水印\"事件." 折叠>
+    参数 是否启用 <类型 = 逻辑型 编辑时信息 = "212FDE, 0, 0, 0" @默认值 = 真>
+    {
+        @ OnBitmapWatermarkEventListener list = new OnBitmapWatermarkEventListener(){
+        @    @Override
+        @    public void onAddBitmapWatermark(Context context, String srcPath, String mimeType, OnKeyValueResultCallbackListener call) {
+        @      File externalFilesDir = @dt<应用程序>.sGetApp().getExternalFilesDir("");
+        @         File customFile = new File(externalFilesDir.getAbsolutePath(), "Mark");
+        @         if (!customFile.exists()) {
+        @             customFile.mkdirs();
+        @         }
+        @        String targetPath = customFile.getAbsolutePath() + File.separator; 
+        @        if (PictureMimeType.isHasHttp(srcPath) || PictureMimeType.isHasVideo(mimeType)) {
+        @            call.onCallback(srcPath, "");
+        @        } else {
+        @            Glide.with(context).asBitmap().sizeMultiplier(0.6F).load(srcPath).into(new CustomTarget<Bitmap>() {
+        @                @Override
+        @                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+        @                    ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        @                    Bitmap watermarkBitmap =  @<开始处理水印>(resource);
+        @                    if (watermarkBitmap == null){ watermarkBitmap = resource;}
+        @                    watermarkBitmap.compress(Bitmap.CompressFormat.JPEG, 90, stream);
+        @                    watermarkBitmap.recycle();
+        @                    FileOutputStream fos = null;
+        @                    String result = null;
+        @                    try {
+        @                        File targetFile = new File(targetPath, DateUtils.getCreateFileName("Mark_") + ".jpg");
+        @                        fos = new FileOutputStream(targetFile);
+        @                        fos.write(stream.toByteArray());
+        @                        fos.flush();
+        @                        result = targetFile.getAbsolutePath();
+        @                      } catch (IOException e) {
+        @                             e.printStackTrace();
+        @                      } finally {
+        @                           PictureFileUtils.close(fos);
+        @                            PictureFileUtils.close(stream);
+        @                       }
+        @                       if (call != null) {
+        @                            call.onCallback(srcPath, result);
+        @                       }
+        @                   }
+        @                   @Override
+        @                   public void onLoadCleared(@Nullable Drawable placeholder) {
+        @                         if (call != null) {
+        @                             call.onCallback(srcPath, "");
+        @                         }
+        @                     }
+        @                 });
+        @             }
+        @      }
+        @ };
+        @ cameraModel.setAddBitmapWatermarkListener(@<是否启用> ? list : null);
+    }
+
+    方法 启用原图 <公开 注释 = "是否显示原图控制选项" 折叠>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ cameraModel.isOriginalControl(@<是否显示>);
+    }
+
+    方法 选择原始图像 <公开 注释 = "是否选择原始图像">
+    参数 是否选择 <类型 = 逻辑型>
+    {
+        @ cameraModel.isOriginalSkipCompress(@<是否选择>);
+    }
+
+    方法 视频最大选择数量 <公开 注释 = "设置选择器可选取视频文件的最大数量">
+    参数 数量 <类型 = 整数>
+    {
+        @ cameraModel.setMaxVideoSelectNum(@<数量>);
+    }
+
+    方法 最小文件尺寸 <公开 注释 = "设置选择图片时支持的最小尺寸,单位KB.">
+    参数 尺寸 <类型 = 长整数>
+    {
+        @ cameraModel.setSelectMinFileSize(@<尺寸>);
+    }
+
+    方法 最大文件尺寸 <公开 注释 = "设置选择图片时支持的最大尺寸,单位KB.">
+    参数 尺寸 <类型 = 长整数>
+    {
+        @ cameraModel.setSelectMaxFileSize(@<尺寸>);
+    }
+
+    方法 视频录制最长时间 <公开 注释 = "设置视频录制的最长时间">
+    参数 最长时间 <类型 = 整数>
+    {
+        @ cameraModel.setRecordVideoMaxSecond(@<最长时间>);
+    }
+
+    方法 视频录制最短时间 <公开 注释 = "设置视频录制的最短时间">
+    参数 最短时间 <类型 = 整数>
+    {
+        @ cameraModel.setRecordVideoMinSecond(@<最短时间>);
+    }
+
+    方法 视频最小秒数 <公开 注释 = "设置显示视频的最小秒数.">
+    参数 秒数 <类型 = 整数>
+    {
+        @ cameraModel.setSelectMinDurationSecond(@<秒数>);
+    }
+
+    方法 视频最大秒数 <公开 注释 = "设置显示视频的最大秒数.">
+    参数 秒数 <类型 = 整数>
+    {
+        @ cameraModel.setSelectMaxDurationSecond(@<秒数>);
+    }
+
+    方法 拍照输出目录 <公开 注释 = "设置选择器在拍照后所储存图片的路径">
+    参数 路径 <类型 = 文本型>
+    {
+        @ cameraModel.setOutputCameraDir(@<路径>);
+    }
+
+    方法 拍照输出文件名 <公开 注释 = "设置选择器在拍照后所储存图片的文件名">
+    参数 文件名 <类型 = 文本型>
+    {
+        @ cameraModel.setOutputCameraImageFileName(@<文件名>);
+    }
+
+    方法 视频输出文件名 <公开 注释 = "设置选择器在视频录制后所储存图片的文件名">
+    参数 文件名 <类型 = 文本型>
+    {
+        @ cameraModel.setOutputCameraVideoFileName(@<文件名>);
+    }
+
+    方法 选取已有结果 <公开 注释 = "设置已经被选择器选取的文件信息,再次打开选择器将会恢复这些文件的选择状态.">
+    参数 已选取列表 <类型 = 图片选择数据列表类X>
+    {
+        @ cameraModel.setSelectedData(@<已选取列表>);
+    }
+
+    方法 自定义权限说明 <公开
+            @java.导入 = "android.view.ViewGroup\nandroid.view.View\nandroidx.fragment.app.Fragment\ncom.luck.picture.lib.interfaces.OnPermissionDescriptionListener">
+    参数 是否自定义 <类型 = 逻辑型 编辑时信息 = "1C4FE3, 0, 0, 0" @默认值 = 真>
+    {
+        @ OnPermissionDescriptionListener list = new OnPermissionDescriptionListener(){
+        @    @Override
+        @    public void onPermissionDescription(Fragment fragment, String[] permissionArray) {
+        @        View rootView = fragment.requireView();
+        @        if (rootView instanceof ViewGroup) {
+        @            @<开始添加权限说明>(@dt<窗口容器组件>.GetToViewGroup((ViewGroup) rootView),permissionArray);
+        @        }
+        @    }
+        @    @Override
+        @    public void onDismiss(Fragment fragment) {
+        @        View rootView = fragment.requireView();
+        @        if (rootView instanceof ViewGroup) {
+        @            @<开始移除权限说明>(@dt<窗口容器组件>.GetToViewGroup((ViewGroup) rootView));
+        @        }
+        @    }
+        @ };
+        @ cameraModel.setPermissionDescriptionListener(@<是否自定义> ? list : null);
+    }
+
+    方法 立即播放视频 <公开 注释 = "使用系统录制后是否立即播放视频">
+    参数 立即播放 <类型 = 逻辑型>
+    {
+        @ cameraModel.isQuickCapture(@<立即播放>);
+    }
+
+    方法 启用后置相机 <公开 注释 = "设置选择器拍照时是否启用后置相机">
+    参数 启用 <类型 = 逻辑型 注释 = "设置假则使用前置相机.">
+    {
+        @ cameraModel.isCameraAroundState(@<启用>);
+    }
+
+    方法 自动矫正相机图像 <公开 注释 = "自动矫正相机拍照的图像">
+    参数 自动矫正 <类型 = 逻辑型>
+    {
+        @ cameraModel.isCameraRotateImage(@<自动矫正>);
+    }
+
+    方法 打开 <公开 注释 = "打开图片选择器">
+    参数 请求码 <类型 = 整数>
+    {
+        @ cameraModel.forResultActivity(@<请求码>);
+    }
+
+    # ---
+
+    方法 开始添加权限说明 <公开 定义事件 类型 = 整数 注释 = "调用\"自定义权限说明\"将触发本事件." 折叠>
+    参数 当前容器 <类型 = 窗口容器组件>
+    参数 所申请的权限 <类型 = "文本型 []">
+
+    方法 开始移除权限说明 <公开 定义事件 类型 = 整数 注释 = "调用\"自定义权限说明\"将触发本事件." 折叠>
+    参数 当前容器 <类型 = 窗口容器组件>
+
+    方法 权限被拒绝 <公开 定义事件 类型 = 整数 注释 = "当申请权限被拒绝时将触发本事件" 折叠>
+    参数 被拒绝的权限 <类型 = "文本型[]">
+    参数 权限请求码 <类型 = 整数>
+
+    方法 开始处理水印 <公开 定义事件 类型 = 位图类 注释 = "调用\"启用图片水印\"会触发本事件." 返回值注释 = "返回处理后的位图对象">
+    参数 欲处理的位图 <类型 = 位图类 注释 = "准备处理的位图">
+}
+
+类 高级图片选择模型类 <公开 折叠 编辑时信息 = "FCFF0, 0, 0, 0" @独有标识 = "picture.selector4" @文档 = "category = \"模型\""
+        @java.导入 = "com.bumptech.glide.Glide\ncom.bumptech.glide.request.target.CustomTarget\ncom.bumptech.glide.request.transition.Transition\ncom.luck.picture.lib.interfaces.OnBitmapWatermarkEventListener\ncom.luck.picture.lib.interfaces.OnKeyValueResultCallbackListener\ncom.luck.picture.lib.config.PictureMimeType\ncom.luck.picture.lib.utils.DateUtils\ncom.luck.picture.lib.utils.PictureFileUtils\ncom.luck.picture.lib.basic.PictureSelectionModel\ncom.luck.picture.lib.engine.ImageEngine\ncom.luck.picture.lib.utils.SandboxTransformUtils\ncom.luck.picture.lib.engine.UriToFileTransformEngine\ncom.luck.picture.lib.interfaces.OnKeyValueResultCallbackListener\ncom.luck.picture.lib.interfaces.OnVideoThumbnailEventListener\ncom.luck.picture.lib.interfaces.OnCallbackListener\ncom.luck.picture.lib.interfaces.OnPermissionDeniedListener\njava.io.FileOutputStream\njava.io.File\njava.io.IOException\njava.io.ByteArrayOutputStream\nandroid.graphics.Bitmap\nandroid.content.Context\nandroid.content.Context\nandroidx.annotation.NonNull\nandroidx.annotation.Nullable\nandroid.graphics.drawable.Drawable"
+        @java.外部源文件 = "java\\GlideEngine.java\njava\\ImageLoaderUtils.java" @类用途 = 禁止创建对象>
+{
+
+    # @begin
+    # public PictureSelectionModel selectionModel;
+    # public @sn<current_class> (PictureSelectionModel s,@dt<高级图片选择器样式类> style) {
+    #     selectionModel=s;
+    #     selectionModel.setDefaultLanguage(0);
+    #     selectionModel.setSelectorUIStyle(style);
+    #     selectionModel.setImageEngine(com.luck.pictureselector.GlideEngine.createGlideEngine());
+    #     selectionModel.setSandboxFileEngine(new UriToFileTransformEngine(){
+    #         @Override public void onUriToFileAsyncTransform(Context context, String srcPath, String mineType, OnKeyValueResultCallbackListener call) {
+    #             if (call != null) {
+    #                 call.onCallback(srcPath, SandboxTransformUtils.copyPathToSandbox(context, srcPath, mineType));
+    #             }
+    #          }
+    #      });
+    #     videoThumbnailListener();//添加视频缩略图支持
+    #     permissionDeniedListener();//添加权限被拒绝回调
+    # }
+    # private void videoThumbnailListener(){
+    # selectionModel.setVideoThumbnailListener(new OnVideoThumbnailEventListener(){
+    #    @Override
+    #    public void onVideoThumbnail(Context context, String videoPath, OnKeyValueResultCallbackListener call) {
+    #        Glide.with(context).asBitmap().sizeMultiplier(0.6F).load(videoPath).into(new CustomTarget<Bitmap>() {
+    #            @Override
+    #            public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+    #                ByteArrayOutputStream stream = new ByteArrayOutputStream();
+    #                resource.compress(Bitmap.CompressFormat.JPEG, 60, stream);
+    #                FileOutputStream fos = null;
+    #                String result = null;
+    #                try {
+    #                      File targetFile = new File(getVideoThumbnailDir(), "thumbnails_" + System.currentTimeMillis() + ".jpg");
+    #                         fos = new FileOutputStream(targetFile);
+    #                         fos.write(stream.toByteArray());
+    #                         fos.flush();
+    #                         result = targetFile.getAbsolutePath();
+    #                 } catch (IOException e) {
+    #                         e.printStackTrace();
+    #                } finally {
+    #                         PictureFileUtils.close(fos);
+    #                         PictureFileUtils.close(stream);
+    #                }
+    #                if (call != null) {
+    #                         call.onCallback(videoPath, result);
+    #                 }
+    #              }
+    #              @Override
+    #              public void onLoadCleared(@Nullable Drawable placeholder) {
+    #                  if (call != null) {
+    #                       call.onCallback(videoPath, "");
+    #                   }
+    #               }
+    #            });
+    #       }
+    #     });    
+    # }
+    # private void permissionDeniedListener() {
+    #     selectionModel.setPermissionDeniedListener(new OnPermissionDeniedListener(){
+    #          @Override
+    #          public void onDenied(androidx.fragment.app.Fragment fragment, String[] permissionArray, int requestCode, OnCallbackListener<Boolean> call) {
+    #             @<权限被拒绝>(permissionArray,requestCode);
+    #          }        
+    #     });
+    # }
+    # private String getVideoThumbnailDir() {
+    #         File externalFilesDir = @dt<应用程序>.sGetApp().getExternalFilesDir("");
+    #         File customFile = new File(externalFilesDir.getAbsolutePath(), "Thumbnail");
+    #         if (!customFile.exists()) {
+    #             customFile.mkdirs();
+    #         }
+    #         return customFile.getAbsolutePath() + File.separator;
+    #  }
+    # @end
+
+    方法 启用压缩 <公开 @java.外部源文件 = "java\\ImageFileCompressEngine.java" @安卓.外部库 = "..\\util_misc1\\Luban\\compress-v3.11.2.aar">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.setCompressEngine(@<是否启用> ? new ImageFileCompressEngine() : null);
+    }
+
+    方法 置语言类型 <公开 注释 = "设置所欲使用的语言类型" 折叠>
+    参数 类型 <类型 = 高级图片选择器语言类型X>
+    {
+        @ selectionModel.setLanguage((int)@<类型>);
+    }
+
+    方法 启用图片裁剪 <公开 注释 = "设置图片裁剪引擎" 编辑时信息 = "D6FF2, 0, 0, 0" @安卓.外部库 = "libs\\ucrop-v3.11.2.aar"
+            @java.外部源文件 = "java\\ImageFileCropEngine.java">
+    参数 是否启用 <类型 = 逻辑型 编辑时信息 = "D6FF2, 0, 0, 0">
+    参数 裁剪选项 <类型 = 高级图片裁剪选项类 编辑时信息 = "D6FF2, 0, 0, 0">
+    {
+        @ selectionModel.setCropEngine(@<是否启用> ? new ImageFileCropEngine(@<裁剪选项>) : null);
+    }
+
+    方法 启用图片水印 <公开 注释 = "本方法将触发\"开始处理水印\"事件." 折叠 编辑时信息 = "212FDE, 0, 0, 0">
+    参数 是否启用 <类型 = 逻辑型 编辑时信息 = "212FDE, 0, 0, 0" @默认值 = 真>
+    {
+        @ OnBitmapWatermarkEventListener list = new OnBitmapWatermarkEventListener(){
+        @    @Override
+        @    public void onAddBitmapWatermark(Context context, String srcPath, String mimeType, OnKeyValueResultCallbackListener call) {
+        @      File externalFilesDir = @dt<应用程序>.sGetApp().getExternalFilesDir("");
+        @         File customFile = new File(externalFilesDir.getAbsolutePath(), "Mark");
+        @         if (!customFile.exists()) {
+        @             customFile.mkdirs();
+        @         }
+        @        String targetPath = customFile.getAbsolutePath() + File.separator; 
+        @        if (PictureMimeType.isHasHttp(srcPath) || PictureMimeType.isHasVideo(mimeType)) {
+        @            call.onCallback(srcPath, "");
+        @        } else {
+        @            Glide.with(context).asBitmap().sizeMultiplier(0.6F).load(srcPath).into(new CustomTarget<Bitmap>() {
+        @                @Override
+        @                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+        @                    ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        @                    Bitmap watermarkBitmap =  @<开始处理水印>(resource);
+        @                    if (watermarkBitmap == null){ watermarkBitmap = resource;}
+        @                    watermarkBitmap.compress(Bitmap.CompressFormat.JPEG, 90, stream);
+        @                    watermarkBitmap.recycle();
+        @                    FileOutputStream fos = null;
+        @                    String result = null;
+        @                    try {
+        @                        File targetFile = new File(targetPath, DateUtils.getCreateFileName("Mark_") + ".jpg");
+        @                        fos = new FileOutputStream(targetFile);
+        @                        fos.write(stream.toByteArray());
+        @                        fos.flush();
+        @                        result = targetFile.getAbsolutePath();
+        @                      } catch (IOException e) {
+        @                             e.printStackTrace();
+        @                      } finally {
+        @                           PictureFileUtils.close(fos);
+        @                            PictureFileUtils.close(stream);
+        @                       }
+        @                       if (call != null) {
+        @                            call.onCallback(srcPath, result);
+        @                       }
+        @                   }
+        @                   @Override
+        @                   public void onLoadCleared(@Nullable Drawable placeholder) {
+        @                         if (call != null) {
+        @                             call.onCallback(srcPath, "");
+        @                         }
+        @                     }
+        @                 });
+        @             }
+        @      }
+        @ };
+        @ selectionModel.setAddBitmapWatermarkListener(@<是否启用> ? list : null);
+    }
+
+    方法 启用系统播放器 <公开 注释 = "使用系统播放器播放视频" 折叠>
+    参数 是否使用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isUseSystemVideoPlayer(@<是否使用>);
+    }
+
+    方法 屏幕方向 <公开 注释 = "设置选择器窗口打开时的方向" 折叠 @禁止流程检查 = 真>
+    参数 是否为纵向 <类型 = 逻辑型 注释 = "为真则设置为纵向,为假则设置为横向.">
+    {
+        @ selectionModel.setRequestedOrientation(@<是否为纵向> ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+    }
+
+    方法 启用多选 <公开 注释 = "设置当前选择模式为多选模式">
+    参数 多选 <类型 = 逻辑型 注释 = "提供假则为单选模式" @默认值 = 真>
+    {
+        @ selectionModel.setSelectionMode(@<多选> ? 2 : 1);
+    }
+
+    方法 启用图像视频同时选择 <公开 注释 = "设置选择器是否支持图像和视频同时选择" 折叠>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isWithSelectVideoImage(@<启用>);
+    }
+
+    方法 启用遮罩效果 <公开 注释 = "到达最大选择数量时是否启用遮罩效果" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isMaxSelectEnabledMask(@<是否启用>);
+    }
+
+    方法 启用原图 <公开 注释 = "是否显示原图控制选项">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ selectionModel.isOriginalControl(@<是否显示>);
+    }
+
+    方法 最大可选数量 <公开 注释 = "设置选择器可选取文件的最大数量" 折叠>
+    参数 数量 <类型 = 整数>
+    {
+        @ selectionModel.setMaxSelectNum(@<数量>);
+    }
+
+    方法 最小可选数量 <公开 注释 = "设置选择器可选取文件的最小数量" 折叠>
+    参数 数量 <类型 = 整数>
+    {
+        @ selectionModel.setMinSelectNum(@<数量>);
+    }
+
+    方法 双击标题栏相册滚动到顶部 <公开 注释 = "设置双击标题栏后相册内容是否自动滚动到顶部" 折叠>
+    参数 是否滚动 <类型 = 逻辑型>
+    {
+        @ selectionModel.isAutomaticTitleRecyclerTop(@<是否滚动>);
+    }
+
+    方法 启用单选返回 <公开 注释 = "设置选择器在单选模式下选取后是否直接返回." 折叠>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isDirectReturnSingle(@<启用>);
+    }
+
+    方法 置默认相册名称 <公开 注释 = "设置默认相册名称" 折叠>
+    参数 名称 <类型 = 文本型>
+    {
+        @ selectionModel.setDefaultAlbumName(@<名称>);
+    }
+
+    方法 过滤视频最大秒数 <公开 注释 = "设置显示视频的最大秒数." 折叠>
+    参数 秒数 <类型 = 整数>
+    {
+        @ selectionModel.setFilterVideoMaxSecond(@<秒数>);
+    }
+
+    方法 过滤视频最小秒数 <公开 注释 = "设置显示视频的最小秒数.">
+    参数 秒数 <类型 = 整数>
+    {
+        @ selectionModel.setFilterVideoMinSecond(@<秒数>);
+    }
+
+    方法 视频最小秒数 <公开 注释 = "设置选择视频的最小秒数.">
+    参数 秒数 <类型 = 整数>
+    {
+        @ selectionModel.setSelectMinDurationSecond(@<秒数>);
+    }
+
+    方法 视频最大秒数 <公开 注释 = "设置选择视频的最大秒数." 折叠>
+    参数 秒数 <类型 = 整数>
+    {
+        @ selectionModel.setSelectMaxDurationSecond(@<秒数>);
+    }
+
+    方法 视频录制最长时间 <公开 注释 = "设置视频录制的最长时间" 折叠>
+    参数 最长时间 <类型 = 整数>
+    {
+        @ selectionModel.setRecordVideoMaxSecond(@<最长时间>);
+    }
+
+    方法 视频最大选择数量 <公开 注释 = "设置选择器可选取视频文件的最大数量" 折叠>
+    参数 数量 <类型 = 整数>
+    {
+        @ selectionModel.setMaxVideoSelectNum(@<数量>);
+    }
+
+    方法 视频最小选择数量 <公开 注释 = "设置选择器可选取视频文件的最小数量" 折叠>
+    参数 数量 <类型 = 整数>
+    {
+        @ selectionModel.setMinVideoSelectNum(@<数量>);
+    }
+
+    方法 音频最小选择数量 <公开 注释 = "设置选择器可选取音频文件的最小数量" 折叠>
+    参数 数量 <类型 = 整数>
+    {
+        @ selectionModel.setMinAudioSelectNum(@<数量>);
+    }
+
+    方法 视频录制最短时间 <公开 注释 = "设置视频录制的最短时间" 折叠>
+    参数 最长时间 <类型 = 整数>
+    {
+        @ selectionModel.setRecordVideoMinSecond(@<最长时间>);
+    }
+
+    方法 每行显示数量 <公开 注释 = "设置选择器显示宫格每行所显示图像的数量" 折叠>
+    参数 数量 <类型 = 整数>
+    {
+        @ selectionModel.setImageSpanCount(@<数量>);
+    }
+
+    方法 启用空数据返回 <公开 注释 = "设置选择器在未选择任何文件之前是否允许返回" 折叠>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isEmptyResultReturn(@<启用>);
+    }
+
+    方法 立即播放视频 <公开 注释 = "使用系统录制后是否立即播放视频" 折叠>
+    参数 立即播放 <类型 = 逻辑型>
+    {
+        @ selectionModel.isQuickCapture(@<立即播放>);
+    }
+
+    方法 启用拍照选项 <公开 注释 = "设置选择器是否显示拍照选项" 折叠>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isDisplayCamera(@<启用>);
+    }
+
+    方法 拍照输出目录 <公开 注释 = "设置选择器在拍照后所储存图片的路径" 折叠>
+    参数 路径 <类型 = 文本型>
+    {
+        @ selectionModel.setOutputCameraDir(@<路径>);
+    }
+
+    方法 音频输出目录 <公开 注释 = "设置音频输出路径" 折叠>
+    参数 路径 <类型 = 文本型>
+    {
+        @ selectionModel.setOutputAudioDir(@<路径>);
+    }
+
+    方法 拍照输出文件名 <公开 注释 = "设置选择器在拍照后所储存图片的文件名" 折叠>
+    参数 文件名 <类型 = 文本型>
+    {
+        @ selectionModel.setOutputCameraImageFileName(@<文件名>);
+    }
+
+    方法 视频输出文件名 <公开 注释 = "设置选择器在视频录制后所储存图片的文件名" 折叠 "">
+    参数 文件名 <类型 = 文本型>
+    {
+        @ selectionModel.setOutputCameraVideoFileName(@<文件名>);
+    }
+
+    方法 音频输出文件名 <公开 注释 = "设置音频输出文件名" 折叠>
+    参数 文件名 <类型 = 文本型>
+    {
+        @ selectionModel.setOutputAudioFileName(@<文件名>);
+    }
+
+    方法 查询指定目录图片或视频 <公开 折叠>
+    参数 目录名 <类型 = 文本型>
+    {
+        @ selectionModel.setQuerySandboxDir(@<目录名>);
+    }
+
+    方法 仅显示指定目录的资源 <公开 注释 = "注意需要同时调用\"查询指定目录图片或视频\"方法." 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isOnlyObtainSandboxDir(@<是否启用>);
+    }
+
+    方法 显示时间线 <公开 折叠>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ selectionModel.isDisplayTimeAxis(@<是否显示>);
+    }
+
+    方法 过滤最大文件尺寸 <公开 注释 = "设置显示图片的最大尺寸,单位KB.">
+    参数 尺寸 <类型 = 长整数>
+    {
+        @ selectionModel.setFilterMaxFileSize(@<尺寸>);
+    }
+
+    方法 过滤最小文件尺寸 <公开 注释 = "设置显示图片的最小尺寸,单位KB.">
+    参数 尺寸 <类型 = 长整数>
+    {
+        @ selectionModel.setFilterMinFileSize(@<尺寸>);
+    }
+
+    方法 最小文件尺寸 <公开 注释 = "设置选择图片时支持的最小尺寸,单位KB." 折叠>
+    参数 尺寸 <类型 = 长整数>
+    {
+        @ selectionModel.setSelectMinFileSize(@<尺寸>);
+    }
+
+    方法 最大文件尺寸 <公开 注释 = "设置选择图片时支持的最大尺寸,单位KB." 折叠>
+    参数 尺寸 <类型 = 长整数>
+    {
+        @ selectionModel.setSelectMaxFileSize(@<尺寸>);
+    }
+
+    方法 升序排序 <公开 折叠>
+    参数 是否升序 <类型 = 逻辑型>
+    {
+        @ selectionModel.setQuerySortOrder(@<是否升序> ? "date_modified ASC" : "");
+    }
+
+    方法 启用GIF支持 <公开 注释 = "设置选择器是否支持GIF图像的选择,默认为启用." 折叠>
+    参数 启用 <类型 = 逻辑型 注释 = "提供假则不会显示Gif动图图像.">
+    {
+        @ selectionModel.isGif(@<启用>);
+    }
+
+    方法 启用WEBP支持 <公开 注释 = "设置选择器是否支持Webp图像的选择,默认为启用." 折叠>
+    参数 启用 <类型 = 逻辑型 注释 = "提供假则不会显示Webp图像.">
+    {
+        @ selectionModel.isWebp(@<启用>);
+    }
+
+    方法 启用BMP支持 <公开 注释 = "设置选择器是否支持BMP图像的选择,默认为启用." 折叠>
+    参数 启用 <类型 = 逻辑型 注释 = "提供假则不会显示BMP图像.">
+    {
+        @ selectionModel.isBmp(@<启用>);
+    }
+
+    方法 启用HEIC支持 <公开 注释 = "设置选择器是否支持HEIC图像的选择,默认为启用." 折叠>
+    参数 启用 <类型 = 逻辑型 注释 = "提供假则不会显示HEIC图像.">
+    {
+        @ selectionModel.isHeic(@<启用>);
+    }
+
+    方法 启用全屏预览 <公开 注释 = "是否启用全屏预览" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isPreviewFullScreenMode(@<是否启用>);
+    }
+
+    方法 启用缩放效果 <公开 注释 = "是否启用预览缩放效果模式">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isPreviewZoomEffect(@<是否启用>);
+    }
+
+    方法 禁止矫正视频尺寸 <公开 注释 = "是否禁止矫正视频尺寸" 折叠>
+    参数 是否禁止 <类型 = 逻辑型>
+    {
+        @ selectionModel.isEnableVideoSize(@<是否禁止>);
+    }
+
+    方法 启用音频预览 <公开 注释 = "预览时是否自动播放音频" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isPreviewAudio(@<是否启用>);
+    }
+
+    方法 启用图片预览 <公开 注释 = "预览时是否自动播放音频" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isPreviewImage(@<是否启用>);
+    }
+
+    方法 启用视频预览 <公开 注释 = "启用视频预览" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isPreviewVideo(@<是否启用>);
+    }
+
+    方法 自动播放视频 <公开 注释 = "预览时是否自动播放视频">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isAutoVideoPlay(@<是否启用>);
+    }
+
+    方法 启用循环播放 <公开 注释 = "预览时是否循环播放" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isLoopAutoVideoPlay(@<是否启用>);
+    }
+
+    方法 启用暂停 <公开 注释 = "视频是否启用暂停和继续播放" 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isVideoPauseResumePlay(@<是否启用>);
+    }
+
+    方法 选择原始图像 <公开 注释 = "是否选择原始图像">
+    参数 是否选择 <类型 = 逻辑型>
+    {
+        @ selectionModel.isOriginalSkipCompress(@<是否选择>);
+    }
+
+    方法 启用点击音效 <公开 注释 = "设置选择器是否启用点击音效" 折叠 "">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isOpenClickSound(@<启用>);
+    }
+
+    方法 启用后置相机 <公开 注释 = "设置选择器拍照时是否启用后置相机" 折叠>
+    参数 启用 <类型 = 逻辑型 注释 = "设置假则使用前置相机.">
+    {
+        @ selectionModel.isCameraAroundState(@<启用>);
+    }
+
+    方法 自动矫正相机图像 <公开 注释 = "自动矫正相机拍照的图像" 折叠 "">
+    参数 自动矫正 <类型 = 逻辑型>
+    {
+        @ selectionModel.isCameraRotateImage(@<自动矫正>);
+    }
+
+    方法 启用缩放动画 <公开 注释 = "设置选择器在显示时是否启用缩放动画" 折叠>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ selectionModel.isSelectZoomAnim(@<启用>);
+    }
+
+    方法 选取已有结果 <公开 注释 = "设置已经被选择器选取的文件信息,再次打开选择器将会恢复这些文件的选择状态." 折叠>
+    参数 已选取列表 <类型 = 图片选择数据列表类X>
+    {
+        @ selectionModel.setSelectedData(@<已选取列表>);
+    }
+
+    方法 置列表动画 <公开 折叠>
+    参数 欲选择的动画 <类型 = 整数 注释 = "-1 默认动画" 注释 = "1 列表渐变动画" 注释 = "2 列表底部滑入动画">
+    {
+        @ selectionModel.setRecyclerAnimationMode(@<欲选择的动画>);
+    }
+
+    方法 自定义权限说明 <公开 编辑时信息 = "1C4FE3, 0, 0, 0"
+            @java.导入 = "android.view.ViewGroup\nandroid.view.View\nandroidx.fragment.app.Fragment\ncom.luck.picture.lib.interfaces.OnPermissionDescriptionListener">
+    参数 是否自定义 <类型 = 逻辑型 编辑时信息 = "1C4FE3, 0, 0, 0" @默认值 = 真>
+    {
+        @ OnPermissionDescriptionListener list = new OnPermissionDescriptionListener(){
+        @    @Override
+        @    public void onPermissionDescription(Fragment fragment, String[] permissionArray) {
+        @        View rootView = fragment.requireView();
+        @        if (rootView instanceof ViewGroup) {
+        @            @<开始添加权限说明>(@dt<窗口容器组件>.GetToViewGroup((ViewGroup) rootView),permissionArray);
+        @        }
+        @    }
+        @    @Override
+        @    public void onDismiss(Fragment fragment) {
+        @        @<开始移除权限说明>(@<安卓窗口容器组件.取窗口容器组件>((ViewGroup) fragment.requireView()));
+        @    }
+        @ };
+        @ selectionModel.setPermissionDescriptionListener(@<是否自定义> ? list : null);
+    }
+
+    方法 打开 <公开 注释 = "打开图片选择器">
+    参数 请求码 <类型 = 整数>
+    {
+        @ selectionModel.forResult(@<请求码>);
+    }
+
+    # 事件--
+
+    方法 开始添加权限说明 <公开 定义事件 类型 = 整数 注释 = "调用\"自定义权限说明\"将触发本事件." 折叠>
+    参数 当前容器 <类型 = 窗口容器组件>
+    参数 所申请的权限 <类型 = "文本型 []">
+
+    方法 开始移除权限说明 <公开 定义事件 类型 = 整数 注释 = "调用\"自定义权限说明\"将触发本事件." 折叠>
+    参数 当前容器 <类型 = 窗口容器组件>
+
+    方法 权限被拒绝 <公开 定义事件 类型 = 整数 注释 = "当申请权限被拒绝时将触发本事件" 折叠>
+    参数 被拒绝的权限 <类型 = "文本型[]">
+    参数 权限请求码 <类型 = 整数>
+
+    方法 开始处理水印 <公开 定义事件 类型 = 位图类 注释 = "调用\"启用图片水印\"会触发本事件." 返回值注释 = "返回处理后的位图对象">
+    参数 欲处理的位图 <类型 = 位图类 注释 = "准备处理的位图">
+}
+
+类 高级图片选择器样式类 <公开 折叠 编辑时信息 = "18CFE7, 0, 0, 0" @独有标识 = "picture.selector5" @文档 = "category = \"样式\""
+        @别名 = "com.luck.picture.lib.style.PictureSelectorStyle">
+{
+    方法 创建白色样式 <公开 静态 类型 = 高级图片选择器样式类 折叠 折叠2 编辑时信息 = "85FF7, 0, 0, 0"
+            @java.导入 = "androidx.core.content.ContextCompat\nandroid.graphics.Color" @禁止流程检查 = 真>
+    {
+        @ @dt<选择器标题样式类> whiteTitleBarStyle = new @dt<选择器标题样式类>();
+        @ whiteTitleBarStyle.setTitleBackgroundColor( Color.parseColor("#FFFFFF"));
+        @ whiteTitleBarStyle.setTitleDrawableRightResource(@sn<startup_package>.R.drawable.ic_orange_arrow_down);
+        @ whiteTitleBarStyle.setTitleLeftBackResource(com.luck.picture.lib.R.drawable.ps_ic_black_back);
+        @ whiteTitleBarStyle.setTitleTextColor( Color.parseColor("#000000"));
+        @ whiteTitleBarStyle.setTitleCancelTextColor( Color.parseColor("#53575E"));
+        @ whiteTitleBarStyle.setDisplayTitleBarLine(true);
+        @ @dt<选择器底部导航样式类> whiteBottomNavBarStyle = new @dt<选择器底部导航样式类>();
+        @ whiteBottomNavBarStyle.setBottomNarBarBackgroundColor(Color.parseColor("#EEEEEE"));
+        @ whiteBottomNavBarStyle.setBottomPreviewSelectTextColor( Color.parseColor("#53575E"));
+        @ whiteBottomNavBarStyle.setBottomPreviewNormalTextColor( Color.parseColor("#9B9B9B"));
+        @ whiteBottomNavBarStyle.setBottomPreviewSelectTextColor(Color.parseColor("#FA632D"));
+        @ whiteBottomNavBarStyle.setCompleteCountTips(false);
+        @ whiteBottomNavBarStyle.setBottomEditorTextColor( Color.parseColor("#53575E"));
+        @ whiteBottomNavBarStyle.setBottomOriginalTextColor( Color.parseColor("#53575E"));
+        @ @dt<选择器主样式类> selectMainStyle = new @dt<选择器主样式类>();
+        @ selectMainStyle.setStatusBarColor( Color.parseColor("#FFFFFF"));
+        @ selectMainStyle.setDarkStatusBarBlack(true);
+        @ selectMainStyle.setSelectNormalTextColor( Color.parseColor("#9B9B9B"));
+        @ selectMainStyle.setSelectTextColor(Color.parseColor("#FA632D"));
+        @ selectMainStyle.setPreviewSelectBackground(@sn<startup_package>.R.drawable.ps_demo_white_preview_selector);
+        @ selectMainStyle.setSelectBackground(com.luck.picture.lib.R.drawable.ps_checkbox_selector);
+        @ selectMainStyle.setSelectText(com.luck.picture.lib.R.string.ps_done_front_num);
+        @ selectMainStyle.setMainListBackgroundColor(Color.parseColor("#FFFFFF"));
+        @ @dt<高级图片选择器样式类> selectorStyle = new @dt<高级图片选择器样式类>();
+        @ selectorStyle.setTitleBarStyle(whiteTitleBarStyle);
+        @ selectorStyle.setBottomBarStyle(whiteBottomNavBarStyle);
+        @ selectorStyle.setSelectMainStyle(selectMainStyle);
+        @ return selectorStyle;
+    }
+
+    方法 创建QQ样式 <公开 静态 类型 = 高级图片选择器样式类 注释 = "仿QQ样式" 折叠 编辑时信息 = "70FF8, 0, 0, 0"
+            @java.导入 = "androidx.core.content.ContextCompat\nandroid.graphics.Color" @禁止流程检查 = 真>
+    {
+        @ @dt<选择器标题样式类> blueTitleBarStyle = new @dt<选择器标题样式类>();
+        @ blueTitleBarStyle.setTitleBackgroundColor( Color.parseColor("#7D7DFF"));
+        @ @dt<选择器底部导航样式类> numberBlueBottomNavBarStyle = new @dt<选择器底部导航样式类>();
+        @ numberBlueBottomNavBarStyle.setBottomPreviewNormalTextColor(Color.parseColor("#9B9B9B"));
+        @ numberBlueBottomNavBarStyle.setBottomPreviewSelectTextColor( Color.parseColor("#7D7DFF"));
+        @ numberBlueBottomNavBarStyle.setBottomNarBarBackgroundColor( Color.parseColor("#FFFFFF"));
+        @ numberBlueBottomNavBarStyle.setBottomSelectNumResources(@sn<startup_package>.R.drawable.ps_demo_blue_num_selected);
+        @ numberBlueBottomNavBarStyle.setBottomEditorTextColor( Color.parseColor("#53575E"));
+        @ numberBlueBottomNavBarStyle.setBottomOriginalTextColor( Color.parseColor("#53575E"));
+        @ @dt<选择器主样式类> numberBlueSelectMainStyle = new @dt<选择器主样式类>();
+        @ numberBlueSelectMainStyle.setStatusBarColor(Color.parseColor("#7D7DFF"));
+        @ numberBlueSelectMainStyle.setSelectNumberStyle(true);
+        @ numberBlueSelectMainStyle.setPreviewSelectNumberStyle(true);
+        @ numberBlueSelectMainStyle.setSelectBackground(@sn<startup_package>.R.drawable.ps_demo_blue_num_selector);
+        @ numberBlueSelectMainStyle.setMainListBackgroundColor( Color.parseColor("#FFFFFF"));
+        @ numberBlueSelectMainStyle.setPreviewSelectBackground(@sn<startup_package>.R.drawable.ps_demo_preview_blue_num_selector);
+        @ numberBlueSelectMainStyle.setSelectNormalTextColor( Color.parseColor("#9B9B9B"));
+        @ numberBlueSelectMainStyle.setSelectTextColor( Color.parseColor("#7D7DFF"));
+        @ numberBlueSelectMainStyle.setSelectText(com.luck.picture.lib.R.string.ps_completed);
+        @ @dt<高级图片选择器样式类> selectorStyle = new @dt<高级图片选择器样式类>();
+        @ selectorStyle.setTitleBarStyle(blueTitleBarStyle);
+        @ selectorStyle.setBottomBarStyle(numberBlueBottomNavBarStyle);
+        @ selectorStyle.setSelectMainStyle(numberBlueSelectMainStyle);
+        @ return selectorStyle;
+    }
+
+    方法 创建微信样式 <公开 静态 类型 = 高级图片选择器样式类 注释 = "仿微信样式" 折叠 编辑时信息 = "30FFC, 0, 0, 0"
+            @java.导入 = "androidx.core.content.ContextCompat\nandroid.graphics.Color\ncom.luck.picture.lib.utils.DensityUtil"
+            @禁止流程检查 = 真>
+    {
+        @ @dt<选择器主样式类> numberSelectMainStyle = new @dt<选择器主样式类>();
+        @ numberSelectMainStyle.setSelectNumberStyle(true);
+        @ numberSelectMainStyle.setPreviewSelectNumberStyle(false);
+        @ numberSelectMainStyle.setPreviewDisplaySelectGallery(true);
+        @ numberSelectMainStyle.setSelectBackground(com.luck.picture.lib.R.drawable.ps_default_num_selector);
+        @ numberSelectMainStyle.setPreviewSelectBackground(com.luck.picture.lib.R.drawable.ps_preview_checkbox_selector);
+        @ numberSelectMainStyle.setSelectNormalBackgroundResources(com.luck.picture.lib.R.drawable.ps_select_complete_normal_bg);
+        @ numberSelectMainStyle.setSelectNormalTextColor( Color.parseColor("#53575E"));
+        @ numberSelectMainStyle.setSelectNormalText(com.luck.picture.lib.R.string.ps_send);
+        @ numberSelectMainStyle.setAdapterPreviewGalleryBackgroundResource(com.luck.picture.lib.R.drawable.ps_preview_gallery_bg);
+        @ numberSelectMainStyle.setAdapterPreviewGalleryItemSize(DensityUtil.dip2px(@dt<应用程序>.sGetApp(), 52));
+        @ numberSelectMainStyle.setPreviewSelectText(com.luck.picture.lib.R.string.ps_select);
+        @ numberSelectMainStyle.setPreviewSelectTextSize(14);
+        @ numberSelectMainStyle.setPreviewSelectTextColor(  Color.parseColor("#FFFFFF"));
+        @ numberSelectMainStyle.setPreviewSelectMarginRight(DensityUtil.dip2px(@dt<应用程序>.sGetApp(), 6));
+        @ numberSelectMainStyle.setSelectBackgroundResources(com.luck.picture.lib.R.drawable.ps_select_complete_bg);
+        @ numberSelectMainStyle.setSelectText(com.luck.picture.lib.R.string.ps_send_num);
+        @ numberSelectMainStyle.setSelectTextColor(  Color.parseColor("#FFFFFF"));
+        @ numberSelectMainStyle.setMainListBackgroundColor(  Color.parseColor("#000000"));
+        @ numberSelectMainStyle.setCompleteSelectRelativeTop(true);
+        @ numberSelectMainStyle.setPreviewSelectRelativeBottom(true);
+        @ numberSelectMainStyle.setAdapterItemIncludeEdge(false);
+        @ @dt<选择器标题样式类> numberTitleBarStyle = new @dt<选择器标题样式类>();
+        @ numberTitleBarStyle.setHideCancelButton(true);
+        @ numberTitleBarStyle.setAlbumTitleRelativeLeft(true);
+        @ numberTitleBarStyle.setTitleAlbumBackgroundResource(com.luck.picture.lib.R.drawable.ps_album_bg);
+        @ numberTitleBarStyle.setTitleDrawableRightResource(com.luck.picture.lib.R.drawable.ps_ic_grey_arrow);
+        @ numberTitleBarStyle.setPreviewTitleLeftBackResource(com.luck.picture.lib.R.drawable.ps_ic_normal_back);
+        @ @dt<选择器底部导航样式类> numberBottomNavBarStyle = new @dt<选择器底部导航样式类>();
+        @ numberBottomNavBarStyle.setBottomPreviewNarBarBackgroundColor( Color.parseColor("#E6393A3E"));
+        @ numberBottomNavBarStyle.setBottomPreviewNormalText(com.luck.picture.lib.R.string.ps_preview);
+        @ numberBottomNavBarStyle.setBottomPreviewNormalTextColor(  Color.parseColor("#9B9B9B"));
+        @ numberBottomNavBarStyle.setBottomPreviewNormalTextSize(16);
+        @ numberBottomNavBarStyle.setCompleteCountTips(false);
+        @ numberBottomNavBarStyle.setBottomPreviewSelectText(com.luck.picture.lib.R.string.ps_preview_num);
+        @ numberBottomNavBarStyle.setBottomPreviewSelectTextColor( Color.parseColor("#FFFFFF"));
+        @ @dt<高级图片选择器样式类> selectorStyle =  new @dt<高级图片选择器样式类>();
+        @ selectorStyle.setTitleBarStyle(numberTitleBarStyle);
+        @ selectorStyle.setBottomBarStyle(numberBottomNavBarStyle);
+        @ selectorStyle.setSelectMainStyle(numberSelectMainStyle);
+        @ return selectorStyle;
+    }
+
+    方法 标题样式 <公开 静态 属性读 类型 = 选择器标题样式类 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级图片选择器样式类>
+    {
+        @ return @<当前对象>.getTitleBarStyle();
+    }
+
+    方法 标题样式 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = 高级图片选择器样式类>
+    参数 样式 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.setTitleBarStyle(@<样式>);
+    }
+
+    方法 主样式 <公开 静态 属性读 类型 = 选择器主样式类 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级图片选择器样式类>
+    {
+        @ return @<当前对象>.getSelectMainStyle();
+    }
+
+    方法 主样式 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = 高级图片选择器样式类>
+    参数 样式 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.setSelectMainStyle(@<样式>);
+    }
+
+    方法 底部导航样式 <公开 静态 属性读 类型 = 选择器底部导航样式类 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级图片选择器样式类>
+    {
+        @ return @<当前对象>.getBottomBarStyle();
+    }
+
+    方法 底部导航样式 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = 高级图片选择器样式类>
+    参数 样式 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.setBottomBarStyle(@<样式>);
+    }
+
+    方法 动画样式 <公开 静态 属性读 类型 = 选择器动画样式类 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级图片选择器样式类>
+    {
+        @ return @<当前对象>.getWindowAnimationStyle();
+    }
+
+    方法 动画样式 <公开 静态 属性写>
+    参数 当前对象 <类型 = 高级图片选择器样式类>
+    参数 样式 <类型 = 选择器动画样式类>
+    {
+        @ @<当前对象>.setWindowAnimationStyle(@<样式>);
+    }
+
+    方法 窗口样式 <公开 静态 属性读 类型 = 选择器窗口样式类 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 高级图片选择器样式类>
+    {
+        @ return @<当前对象>.getAlbumWindowStyle();
+    }
+
+    方法 窗口样式 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = 高级图片选择器样式类>
+    参数 样式 <类型 = 选择器窗口样式类>
+    {
+        @ @<当前对象>.setAlbumWindowStyle(@<样式>);
+    }
+}
+
+类 选择器标题样式类 <公开 折叠 @独有标识 = "picture.selector6" @文档 = "category = \"样式\"" @别名 = "com.luck.picture.lib.style.TitleBarStyle">
+{
+    方法 隐藏标题栏 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 是否隐藏 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setHideTitleBar(@<是否隐藏>);
+    }
+
+    方法 隐藏标题栏 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.isHideTitleBar()
+    }
+
+    方法 标题栏左边关闭图标 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 图标 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setTitleLeftBackResource(@<图标>);
+    }
+
+    方法 标题栏左边关闭图标 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleLeftBackResource()
+    }
+
+    方法 预览标题栏左边关闭图标 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 图标 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setPreviewTitleLeftBackResource(@<图标>);
+    }
+
+    方法 预览标题栏左边关闭图标 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getPreviewTitleLeftBackResource()
+    }
+
+    方法 标题文本 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 标题 <类型 = 文本型>
+    {
+        @ @<当前对象>.setTitleDefaultText(@<标题>);
+    }
+
+    方法 标题文本 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleDefaultText()
+    }
+
+    方法 标题文本资源 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 标题 <类型 = 文本资源>
+    {
+        @ @<当前对象>.setTitleDefaultText(@<标题>);
+    }
+
+    方法 标题文本资源 <公开 静态 属性读 类型 = 文本资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleDefaultTextResId()
+    }
+
+    方法 标题文本尺寸 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setTitleTextSize(@<尺寸>);
+    }
+
+    方法 标题文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleTextSize()
+    }
+
+    方法 标题文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setTitleTextColor(@<颜色>);
+    }
+
+    方法 标题文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleTextColor()
+    }
+
+    方法 标题背景颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setTitleBackgroundColor(@<颜色>);
+    }
+
+    方法 标题背景颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleBackgroundColor()
+    }
+
+    方法 预览标题背景颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setPreviewTitleBackgroundColor(@<颜色>);
+    }
+
+    方法 预览标题背景颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getPreviewTitleBackgroundColor()
+    }
+
+    方法 标题高度 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setTitleBarHeight(@<尺寸>);
+    }
+
+    方法 标题高度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleBarHeight()
+    }
+
+    方法 标题背景图像 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 图像 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setTitleAlbumBackgroundResource(@<图像>);
+    }
+
+    方法 标题背景图像 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleAlbumBackgroundResource()
+    }
+
+    方法 标题居左显示 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 是否居左 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setAlbumTitleRelativeLeft(@<是否居左>);
+    }
+
+    方法 标题居左显示 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.isAlbumTitleRelativeLeft()
+    }
+
+    方法 标题右边图标 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 图像 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setTitleDrawableRightResource(@<图像>);
+    }
+
+    方法 标题右边图标 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleDrawableRightResource()
+    }
+
+    方法 标题取消按钮背景 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 图像 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setTitleCancelBackgroundResource(@<图像>);
+    }
+
+    方法 标题取消按钮背景 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleCancelBackgroundResource()
+    }
+
+    方法 隐藏取消按钮 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 是否隐藏 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setHideCancelButton(@<是否隐藏>);
+    }
+
+    方法 隐藏取消按钮 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.isHideCancelButton()
+    }
+
+    方法 预览删除背景资源 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setPreviewDeleteBackgroundResource(@<资源>);
+    }
+
+    方法 预览删除背景资源 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getPreviewDeleteBackgroundResource()
+    }
+
+    方法 标题右边文本 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setTitleCancelText(@<文本>);
+    }
+
+    方法 标题右边文本 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleCancelText()
+    }
+
+    方法 标题右边文本资源 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 文本 <类型 = 文本资源>
+    {
+        @ @<当前对象>.setTitleCancelText(@<文本>);
+    }
+
+    方法 标题右边文本资源 <公开 静态 属性读 类型 = 文本资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleCancelTextResId()
+    }
+
+    方法 标题右边文本尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setTitleCancelTextSize(@<尺寸>);
+    }
+
+    方法 标题右边文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleCancelTextSize()
+    }
+
+    方法 标题右边文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setTitleCancelTextColor(@<颜色>);
+    }
+
+    方法 标题右边文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleCancelTextColor()
+    }
+
+    方法 标题底部线条颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setTitleBarLineColor(@<颜色>);
+    }
+
+    方法 标题底部线条颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.getTitleBarLineColor()
+    }
+
+    方法 显示标题底部线条 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器标题样式类>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setDisplayTitleBarLine(@<是否显示>);
+    }
+
+    方法 显示标题底部线条 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器标题样式类>
+    {
+        @ @<当前对象>.isDisplayTitleBarLine()
+    }
+}
+
+类 选择器窗口样式类 <公开 折叠 @独有标识 = "picture.selector7" @文档 = "category = \"样式\"" @别名 = "com.luck.picture.lib.style.AlbumWindowStyle">
+{
+    方法 列表项目背景色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器窗口样式类>
+    {
+        @ @<当前对象>.getAlbumAdapterItemBackground()
+    }
+
+    方法 列表项目背景色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器窗口样式类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<当前对象>.setAlbumAdapterItemBackground(@<颜色值>);
+    }
+
+    方法 名称字体尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器窗口样式类>
+    {
+        @ @<当前对象>.getAlbumAdapterItemTitleSize()
+    }
+
+    方法 名称字体尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器窗口样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setAlbumAdapterItemTitleSize(@<尺寸>);
+    }
+
+    方法 名称字体颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器窗口样式类>
+    {
+        @ @<当前对象>.getAlbumAdapterItemTitleColor()
+    }
+
+    方法 名称字体颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器窗口样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setAlbumAdapterItemTitleColor(@<颜色>);
+    }
+}
+
+类 选择器主样式类 <公开 折叠 @独有标识 = "picture.selector8" @文档 = "category = \"样式\"" @别名 = "com.luck.picture.lib.style.SelectMainStyle">
+{
+    方法 状态栏背景色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getStatusBarColor()
+    }
+
+    方法 状态栏背景色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<当前对象>.setStatusBarColor(@<颜色值>);
+    }
+
+    方法 导航栏背景色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getNavigationBarColor()
+    }
+
+    方法 导航栏背景色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<当前对象>.setNavigationBarColor(@<颜色值>);
+    }
+
+    方法 状态栏字体颜色 <公开 静态 属性读 类型 = 逻辑型 返回值注释 = "返回真表示为黑色" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.isDarkStatusBarBlack()
+    }
+
+    方法 状态栏字体颜色 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 黑色 <类型 = 逻辑型 注释 = "提供真则表示黑色,否则为白色.">
+    {
+        @ @<当前对象>.setDarkStatusBarBlack(@<黑色>);
+    }
+
+    方法 完成按钮放右上角 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.isCompleteSelectRelativeTop()
+    }
+
+    方法 完成按钮放右上角 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 右上角 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setCompleteSelectRelativeTop(@<右上角>);
+    }
+
+    方法 预览页选择按钮放右下角 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.isPreviewSelectRelativeBottom()
+    }
+
+    方法 预览页选择按钮放右下角 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 右下角 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setPreviewSelectRelativeBottom(@<右下角>);
+    }
+
+    方法 预览页显示选择画廊 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.isPreviewDisplaySelectGallery()
+    }
+
+    方法 预览页显示选择画廊 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setPreviewDisplaySelectGallery(@<显示>);
+    }
+
+    方法 预览页选择按钮右边距 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getPreviewSelectMarginRight()
+    }
+
+    方法 预览页选择按钮右边距 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 边距 <类型 = 整数>
+    {
+        @ @<当前对象>.setPreviewSelectMarginRight(@<边距>);
+    }
+
+    方法 预览页选择按钮文本 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getPreviewSelectText()
+    }
+
+    方法 预览页选择按钮文本 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setPreviewSelectText(@<文本>);
+    }
+
+    方法 预览页选择按钮文本资源 <公开 静态 属性读 类型 = 文本资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getPreviewSelectTextResId()
+    }
+
+    方法 预览页选择按钮文本资源 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 文本 <类型 = 文本资源>
+    {
+        @ @<当前对象>.setPreviewSelectText(@<文本>);
+    }
+
+    方法 预览页选择按钮文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getPreviewSelectTextSize()
+    }
+
+    方法 预览页选择按钮文本尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setPreviewSelectTextSize(@<尺寸>);
+    }
+
+    方法 预览页选择按钮文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getPreviewSelectTextColor()
+    }
+
+    方法 预览页选择按钮文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setPreviewSelectTextColor(@<颜色>);
+    }
+
+    方法 选择框选中图标 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getSelectBackground()
+    }
+
+    方法 选择框选中图标 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 图标 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setSelectBackground(@<图标>);
+    }
+
+    方法 预览页选择框选中图标 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getPreviewSelectBackground()
+    }
+
+    方法 预览页选择框选中图标 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 图标 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setPreviewSelectBackground(@<图标>);
+    }
+
+    方法 选择框显示数量 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.isSelectNumberStyle()
+    }
+
+    方法 选择框显示数量 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setSelectNumberStyle(@<是否显示>);
+    }
+
+    方法 预览页选择框显示数量 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.isPreviewSelectNumberStyle()
+    }
+
+    方法 预览页选择框显示数量 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setPreviewSelectNumberStyle(@<是否显示>);
+    }
+
+    方法 列表背景色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getMainListBackgroundColor()
+    }
+
+    方法 列表背景色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setMainListBackgroundColor(@<颜色>);
+    }
+
+    方法 选择按钮文本 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getSelectNormalText()
+    }
+
+    方法 选择按钮文本 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setSelectNormalText(@<文本>);
+    }
+
+    方法 选择按钮文本资源 <公开 静态 属性读 类型 = 文本资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getSelectNormalTextResId()
+    }
+
+    方法 选择按钮文本资源 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 文本 <类型 = 文本资源>
+    {
+        @ @<当前对象>.setSelectNormalText(@<文本>);
+    }
+
+    方法 选择按钮文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getSelectNormalTextSize()
+    }
+
+    方法 选择按钮文本尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setSelectNormalTextSize(@<尺寸>);
+    }
+
+    方法 选择按钮文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getSelectNormalTextColor()
+    }
+
+    方法 选择按钮文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setSelectNormalTextColor(@<颜色>);
+    }
+
+    方法 选择按钮背景图 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getSelectBackgroundResources()
+    }
+
+    方法 选择按钮背景图 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 背景 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setSelectBackgroundResources(@<背景>);
+    }
+
+    方法 图库图片间隙 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterItemSpacingSize()
+    }
+
+    方法 图库图片间隙 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 间隙 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterItemSpacingSize(@<间隙>);
+    }
+
+    方法 显示图片左右间距 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.isAdapterItemIncludeEdge()
+    }
+
+    方法 显示图片左右间距 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setAdapterItemIncludeEdge(@<是否显示>);
+    }
+
+    方法 勾选字体尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterSelectTextSize()
+    }
+
+    方法 勾选字体尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterSelectTextSize(@<尺寸>);
+    }
+
+    方法 勾选字体颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterSelectTextColor()
+    }
+
+    方法 勾选字体颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterSelectTextColor(@<颜色>);
+    }
+
+    方法 时长字体尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterDurationTextSize()
+    }
+
+    方法 时长字体尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterDurationTextSize(@<尺寸>);
+    }
+
+    方法 时长字体颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterDurationTextColor()
+    }
+
+    方法 时长字体颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterDurationTextColor(@<颜色>);
+    }
+
+    方法 拍照按钮背景色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterCameraBackgroundColor()
+    }
+
+    方法 拍照按钮背景色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterCameraBackgroundColor(@<颜色>);
+    }
+
+    方法 拍照按钮图标 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterCameraDrawableTop()
+    }
+
+    方法 拍照按钮图标 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setAdapterCameraDrawableTop(@<资源>);
+    }
+
+    方法 拍照按钮文本 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterCameraText()
+    }
+
+    方法 拍照按钮文本 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setAdapterCameraText(@<文本>);
+    }
+
+    方法 拍照按钮文本资源 <公开 静态 属性读 类型 = 文本资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterCameraTextResId()
+    }
+
+    方法 拍照按钮文本资源 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 文本 <类型 = 文本资源>
+    {
+        @ @<当前对象>.setAdapterCameraText(@<文本>);
+    }
+
+    方法 拍照按钮文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterCameraTextColor()
+    }
+
+    方法 拍照按钮文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterCameraTextColor(@<颜色>);
+    }
+
+    方法 拍照按钮文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterCameraTextSize()
+    }
+
+    方法 拍照按钮文本尺寸 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterCameraTextSize(@<尺寸>);
+    }
+
+    方法 资源图标识的背景 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterTagBackgroundResources()
+    }
+
+    方法 资源图标识的背景 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 背景 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setAdapterTagBackgroundResources(@<背景>);
+    }
+
+    方法 资源标识文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterTagTextSize()
+    }
+
+    方法 资源标识文本尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterTagTextSize(@<尺寸>);
+    }
+
+    方法 资源标识文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterTagTextColor()
+    }
+
+    方法 资源标识文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterTagTextColor(@<颜色>);
+    }
+
+    方法 预览页画廊背景色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterPreviewGalleryBackgroundResource()
+    }
+
+    方法 预览页画廊背景色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterPreviewGalleryBackgroundResource(@<颜色>);
+    }
+
+    方法 预览页画廊项目大小 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getAdapterPreviewGalleryItemSize()
+    }
+
+    方法 预览页画廊项目大小 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setAdapterPreviewGalleryItemSize(@<尺寸>);
+    }
+
+    方法 预览背景色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器主样式类>
+    {
+        @ @<当前对象>.getPreviewBackgroundColor()
+    }
+
+    方法 预览背景色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器主样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setPreviewBackgroundColor(@<颜色>);
+    }
+}
+
+类 选择器底部导航样式类 <公开 折叠 @独有标识 = "picture.selector9" @文档 = "category = \"样式\""
+        @别名 = "com.luck.picture.lib.style.BottomNavBarStyle">
+{
+    方法 导航背景色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomNarBarBackgroundColor()
+    }
+
+    方法 导航背景色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomNarBarBackgroundColor(@<颜色值>);
+    }
+
+    方法 预览页导航背景色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomPreviewNarBarBackgroundColor()
+    }
+
+    方法 预览页导航背景色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomPreviewNarBarBackgroundColor(@<颜色值>);
+    }
+
+    方法 导航高度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomNarBarHeight()
+    }
+
+    方法 导航高度 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomNarBarHeight(@<尺寸>);
+    }
+
+    方法 底部预览文本 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomPreviewNormalText()
+    }
+
+    方法 底部预览文本 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setBottomPreviewNormalText(@<文本>);
+    }
+
+    方法 底部预览文本资源 <公开 静态 属性读 类型 = 文本资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomPreviewNormalTextResId()
+    }
+
+    方法 底部预览文本资源 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 文本 <类型 = 文本资源>
+    {
+        @ @<当前对象>.setBottomPreviewNormalText(@<文本>);
+    }
+
+    方法 底部预览文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomPreviewNormalTextSize()
+    }
+
+    方法 底部预览文本尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomPreviewNormalTextSize(@<尺寸>);
+    }
+
+    方法 底部预览文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomPreviewNormalTextColor()
+    }
+
+    方法 底部预览文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomPreviewNormalTextColor(@<颜色值>);
+    }
+
+    方法 底部选中预览文本 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomPreviewSelectText()
+    }
+
+    方法 底部选中预览文本 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setBottomPreviewSelectText(@<文本>);
+    }
+
+    方法 底部选中预览文本资源 <公开 静态 属性读 类型 = 文本资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomPreviewSelectTextResId()
+    }
+
+    方法 底部选中预览文本资源 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 文本 <类型 = 文本资源>
+    {
+        @ @<当前对象>.setBottomPreviewSelectText(@<文本>);
+    }
+
+    方法 底部选中预览文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomPreviewSelectTextColor()
+    }
+
+    方法 底部选中预览文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomPreviewSelectTextColor(@<颜色值>);
+    }
+
+    方法 底部编辑文本 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomEditorText()
+    }
+
+    方法 底部编辑文本 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setBottomEditorText(@<文本>);
+    }
+
+    方法 底部编辑文本资源 <公开 静态 属性读 类型 = 文本资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomEditorTextResId()
+    }
+
+    方法 底部编辑文本资源 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 文本 <类型 = 文本资源>
+    {
+        @ @<当前对象>.setBottomEditorText(@<文本>);
+    }
+
+    方法 底部编辑文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomEditorTextSize()
+    }
+
+    方法 底部编辑文本尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomEditorTextSize(@<尺寸>);
+    }
+
+    方法 底部编辑文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomEditorTextColor()
+    }
+
+    方法 底部编辑文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomEditorTextColor(@<颜色值>);
+    }
+
+    方法 底部原图文本 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomOriginalText()
+    }
+
+    方法 底部原图文本 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 文本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setBottomOriginalText(@<文本>);
+    }
+
+    方法 底部原图文本资源 <公开 静态 属性读 类型 = 文本资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomOriginalTextResId()
+    }
+
+    方法 底部原图文本资源 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 文本 <类型 = 文本资源>
+    {
+        @ @<当前对象>.setBottomOriginalText(@<文本>);
+    }
+
+    方法 底部原图文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomOriginalTextSize()
+    }
+
+    方法 底部原图文本尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomOriginalTextSize(@<尺寸>);
+    }
+
+    方法 底部原图文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomOriginalTextColor()
+    }
+
+    方法 底部原图文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomOriginalTextColor(@<颜色>);
+    }
+
+    方法 已选数量背景图 <公开 静态 属性读 类型 = 可绘制资源 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomSelectNumResources()
+    }
+
+    方法 已选数量背景图 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 颜色 <类型 = 可绘制资源>
+    {
+        @ @<当前对象>.setBottomSelectNumResources(@<颜色>);
+    }
+
+    方法 已选数量文本尺寸 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomSelectNumTextSize()
+    }
+
+    方法 已选数量文本尺寸 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomSelectNumTextSize(@<尺寸>);
+    }
+
+    方法 已选数量文本颜色 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.getBottomSelectNumTextColor()
+    }
+
+    方法 已选数量文本颜色 <公开 静态 属性写 @值细节类型 = 颜色>
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @<当前对象>.setBottomSelectNumTextColor(@<颜色值>);
+    }
+
+    方法 显示已选数量提醒 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    {
+        @ @<当前对象>.isCompleteCountTips()
+    }
+
+    方法 显示已选数量提醒 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = 选择器底部导航样式类>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setCompleteCountTips(@<是否显示>);
+    }
+}
+
+类 选择器动画样式类 <公开 折叠 @独有标识 = "picture.selector10" @文档 = "category = \"样式\""
+        @别名 = "com.luck.picture.lib.style.PictureWindowAnimationStyle">
+{
+    方法 相册启动动画 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器动画样式类>
+    参数 动画 <类型 = 属性动画资源>
+    {
+        @ @<当前对象>.setActivityEnterAnimation(@<动画>);
+    }
+
+    方法 相册退出动画 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器动画样式类>
+    参数 动画 <类型 = 属性动画资源>
+    {
+        @ @<当前对象>.setActivityExitAnimation(@<动画>);
+    }
+
+    方法 预览界面启动动画 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器动画样式类>
+    参数 动画 <类型 = 属性动画资源>
+    {
+        @ @<当前对象>.setActivityPreviewEnterAnimation(@<动画>);
+    }
+
+    方法 预览界面退出动画 <公开 静态 属性写>
+    参数 当前对象 <类型 = 选择器动画样式类>
+    参数 动画 <类型 = 属性动画资源>
+    {
+        @ @<当前对象>.setActivityPreviewExitAnimation(@<动画>);
+    }
+}
+
+# --
+
+类 图片选择数据类X <公开 注释 = "本类用于提供\"高级图片选择器X\"对应的文件信息." 折叠 @独有标识 = "picture.selector11" @文档 = "category = \"辅助类\""
+        @别名 = "com.luck.picture.lib.entity.LocalMedia">
+{
+    方法 从本地创建 <公开 静态 类型 = 图片选择数据类X 注释 = "从本地文件创建" @嵌入式方法 = "">
+    参数 当前环境 <类型 = 安卓环境>
+    参数 文件路径 <类型 = 文本型>
+    {
+        @ @dt<图片选择数据类X>.generateLocalMedia(@<当前环境>,@<文件路径>)
+    }
+
+    方法 从对象池创建 <公开 静态 类型 = 图片选择数据类X 注释 = "从对象池中创建" @嵌入式方法 = "">
+    {
+        @ @dt<图片选择数据类X>.obtain()
+    }
+
+    方法 是否相等 <公开 静态 类型 = 逻辑型 注释 = "判断当前对象与指定对象是否相等" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 欲对比的对象 <类型 = 对象类>
+    {
+        @ @<当前对象>.equals(@<欲对比的对象>)
+    }
+
+    方法 回收对象池 <公开 静态 注释 = "如果当前对象是使用\"从对象池创建\"创建,可通过本方法回收." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.recycle()
+    }
+
+    方法 销毁对象池 <公开 静态 注释 = "如果当前对象是使用\"从对象池创建\"创建,可通过本方法销毁." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.destroyPool()
+    }
+
+    # 读写属性--
+
+    方法 可用路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取图片真实可用的图片路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getAvailablePath()
+    }
+
+    方法 文件ID <公开 静态 属性读 类型 = 长整数 注释 = "获取该文件的ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getId()
+    }
+
+    方法 文件ID <公开 静态 属性写 注释 = "设置该文件的ID">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 ID <类型 = 长整数>
+    {
+        @ @<当前对象>.setId(@<ID>);
+    }
+
+    方法 原始图路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取图片的文件路径." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getPath()
+    }
+
+    方法 原始图路径 <公开 静态 属性写 注释 = "设置图片的文件路径.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setPath(@<路径>);
+    }
+
+    方法 真实路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取图片真实路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getRealPath()
+    }
+
+    方法 真实路径 <公开 静态 属性写 注释 = "设置图片真实路径.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setRealPath(@<路径>);
+    }
+
+    方法 原图路径 <公开 静态 属性读 类型 = 文本型 注释 = "在开启原图后本属性将返回原图的文件路径." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getOriginalPath()
+    }
+
+    方法 原图路径 <公开 静态 属性写 注释 = "在开启原图时设置原图的文件路径.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setOriginalPath(@<路径>);
+    }
+
+    方法 压缩图路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取被压缩后的图片文件路径." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getCompressPath()
+    }
+
+    方法 压缩图路径 <公开 静态 属性写 注释 = "设置被压缩后的图片文件路径.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setCompressPath(@<路径>);
+    }
+
+    方法 裁剪图路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取被裁剪后的图片文件路径." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getCutPath()
+    }
+
+    方法 裁剪图路径 <公开 静态 属性写 注释 = "设置被裁剪后的图片文件路径.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setCutPath(@<路径>);
+    }
+
+    方法 沙盒路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取沙盒中的图片路径." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getSandboxPath()
+    }
+
+    方法 沙盒路径 <公开 静态 属性写 注释 = "设置沙盒中的图片路径.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setSandboxPath(@<路径>);
+    }
+
+    方法 水印路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取水印图片路径." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getWatermarkPath()
+    }
+
+    方法 水印路径 <公开 静态 属性写 注释 = "设置水印图片路径.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setWatermarkPath(@<路径>);
+    }
+
+    方法 视频缩略图路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取视频缩略图路径." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getVideoThumbnailPath()
+    }
+
+    方法 视频缩略图路径 <公开 静态 属性写 注释 = "设置视频缩略图路径.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setVideoThumbnailPath(@<路径>);
+    }
+
+    方法 视频时长 <公开 静态 属性读 类型 = 长整数 注释 = "获取视频文件的时长." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getDuration()
+    }
+
+    方法 视频时长 <公开 静态 属性写 注释 = "设置视频文件的时长.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 时长 <类型 = 长整数>
+    {
+        @ @<当前对象>.setDuration(@<时长>);
+    }
+
+    方法 选中状态 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取该文件当前的选中状态." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.isChecked()
+    }
+
+    方法 选中状态 <公开 静态 属性写 注释 = "设置该文件当前的选中状态.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 选中 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setChecked(@<选中>);
+    }
+
+    方法 裁剪状态 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取该文件是否被裁剪过." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.isCut()
+    }
+
+    方法 裁剪状态 <公开 静态 属性写 注释 = "设置该文件当前的裁剪状态.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 裁剪 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setCut(@<裁剪>);
+    }
+
+    方法 索引位置 <公开 静态 属性读 类型 = 整数 注释 = "获取该文件在文件列表中的索引位置." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getPosition()
+    }
+
+    方法 索引位置 <公开 静态 属性写 注释 = "设置该文件在文件列表中的索引位置.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 位置 <类型 = 整数>
+    {
+        @ @<当前对象>.setPosition(@<位置>);
+    }
+
+    方法 数值 <公开 静态 属性读 类型 = 整数 注释 = "在启用QQ选择风格时,获取该文件的数值." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getNum()
+    }
+
+    方法 数值 <公开 静态 属性写 注释 = "在启用QQ选择风格时,设置该文件的数值.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 值 <类型 = 整数>
+    {
+        @ @<当前对象>.setNum(@<值>);
+    }
+
+    方法 媒体类型 <公开 静态 属性读 类型 = 文本型 注释 = "以文本形式返回文件的媒体类型,例如:image/jpeg." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getMimeType()
+    }
+
+    方法 媒体类型 <公开 静态 属性写 注释 = "以文本形式设置文件的媒体类型,例如:image/jpeg.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 类型 <类型 = 文本型>
+    {
+        @ @<当前对象>.setMimeType(@<类型>);
+    }
+
+    方法 选择模式 <公开 静态 属性读 类型 = 整数 注释 = "获取选取该文件时所使用的选择模式." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getChooseModel()
+    }
+
+    方法 选择模式 <公开 静态 属性写 注释 = "设置选取该文件时所使用的选择模式.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 模式 <类型 = 整数>
+    {
+        @ @<当前对象>.setChooseModel(@<模式>);
+    }
+
+    方法 后置相机 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前是否使用后置相机打开" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.isCameraSource()
+    }
+
+    方法 后置相机 <公开 静态 属性写 注释 = "设置是否使用后置相机打开">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 是否为后置相机 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setCameraSource(@<是否为后置相机>);
+    }
+
+    方法 压缩状态 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取该文件是否被压缩过." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.isCompressed()
+    }
+
+    方法 压缩状态 <公开 静态 属性写 注释 = "设置该文件是否被压缩过.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 压缩 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setCompressed(@<压缩>);
+    }
+
+    方法 宽度 <公开 静态 属性读 类型 = 整数 注释 = "获取该文件的宽度." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getWidth()
+    }
+
+    方法 宽度 <公开 静态 属性写 注释 = "设置该文件的宽度.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 宽 <类型 = 整数>
+    {
+        @ @<当前对象>.setWidth(@<宽>);
+    }
+
+    方法 高度 <公开 静态 属性读 类型 = 整数 注释 = "获取该文件的高度." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getHeight()
+    }
+
+    方法 高度 <公开 静态 属性写 注释 = "设置该文件的高度.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 高 <类型 = 整数>
+    {
+        @ @<当前对象>.setHeight(@<高>);
+    }
+
+    方法 裁剪宽度 <公开 静态 属性读 类型 = 整数 注释 = "获取裁剪宽度." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getCropImageWidth()
+    }
+
+    方法 裁剪宽度 <公开 静态 属性写 注释 = "设置裁剪宽度.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 宽 <类型 = 整数>
+    {
+        @ @<当前对象>.setCropImageWidth(@<宽>);
+    }
+
+    方法 裁剪高度 <公开 静态 属性读 类型 = 整数 注释 = "获取裁剪高度." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getCropImageHeight()
+    }
+
+    方法 裁剪高度 <公开 静态 属性写 注释 = "设置裁剪高度.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 高 <类型 = 整数>
+    {
+        @ @<当前对象>.setCropImageHeight(@<高>);
+    }
+
+    方法 裁剪偏移X <公开 静态 属性读 类型 = 整数 注释 = "获取裁剪偏移X." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getCropOffsetX()
+    }
+
+    方法 裁剪偏移X <公开 静态 属性写 注释 = "设置裁剪偏移X.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 X <类型 = 整数>
+    {
+        @ @<当前对象>.setCropOffsetX(@<X>);
+    }
+
+    方法 裁剪偏移Y <公开 静态 属性读 类型 = 整数 注释 = "获取裁剪偏移X." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getCropOffsetY()
+    }
+
+    方法 裁剪偏移Y <公开 静态 属性写 注释 = "设置裁剪偏移Y.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 Y <类型 = 整数>
+    {
+        @ @<当前对象>.setCropOffsetY(@<Y>);
+    }
+
+    方法 裁剪纵横比 <公开 静态 属性读 类型 = 单精度小数 注释 = "获取裁剪纵横比." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getCropResultAspectRatio()
+    }
+
+    方法 裁剪纵横比 <公开 静态 属性写 注释 = "设置裁剪纵横比.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 Y <类型 = 单精度小数>
+    {
+        @ @<当前对象>.setCropResultAspectRatio(@<Y>);
+    }
+
+    方法 尺寸 <公开 静态 属性读 类型 = 长整数 注释 = "获取该文件的占用储存大小" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getSize()
+    }
+
+    方法 尺寸 <公开 静态 属性写 注释 = "设置该文件的占用储存大小">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 文件尺寸 <类型 = 长整数>
+    {
+        @ @<当前对象>.setSize(@<文件尺寸>);
+    }
+
+    方法 原图状态 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取该文件是否为原图状态." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.isOriginal()
+    }
+
+    方法 原图状态 <公开 静态 属性写 注释 = "设置该文件是否为原图状态.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 原图 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setOriginal(@<原图>);
+    }
+
+    方法 文件名 <公开 静态 属性读 类型 = 文本型 注释 = "获取该文件的文件名." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getFileName()
+    }
+
+    方法 文件名 <公开 静态 属性写 注释 = "设置该文件的文件名.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 名称 <类型 = 文本型>
+    {
+        @ @<当前对象>.setFileName(@<名称>);
+    }
+
+    方法 父文件夹名称 <公开 静态 属性读 类型 = 文本型 注释 = "获取该文件的父文件夹名称." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getParentFolderName()
+    }
+
+    方法 父文件夹名称 <公开 静态 属性写 注释 = "设置该文件的父文件夹名称.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 名称 <类型 = 文本型>
+    {
+        @ @<当前对象>.setParentFolderName(@<名称>);
+    }
+
+    方法 添加时间 <公开 静态 属性读 类型 = 长整数 注释 = "获取添加时间." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getDateAddedTime()
+    }
+
+    方法 添加时间 <公开 静态 属性写 注释 = "设置添加时间.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 名称 <类型 = 长整数>
+    {
+        @ @<当前对象>.setDateAddedTime(@<名称>);
+    }
+
+    方法 自定义数据 <公开 静态 属性读 类型 = 文本型 注释 = "获取自定义数据." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.getCustomData()
+    }
+
+    方法 自定义数据 <公开 静态 属性写 注释 = "设置自定义数据.">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    参数 名称 <类型 = 文本型>
+    {
+        @ @<当前对象>.setCustomData(@<名称>);
+    }
+
+    方法 是否为沙盒路径 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断当前是否为沙盒路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.isToSandboxPath()
+    }
+
+    方法 是否为水印路径 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断当前是否为水印路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 图片选择数据类X>
+    {
+        @ @<当前对象>.isWatermarkPath()
+    }
+}
+
+类 图片选择数据集合类X <公开 基础类 = 集合模板类 编辑时信息 = "F7FF0, 0, 0, 0" @独有标识 = "picture.selector12" @文档 = "category = \"辅助类\""
+        @模板实现类 = "图片选择数据类X,图片选择数据枚举器类X">
+
+类 图片选择数据枚举器类X <公开 基础类 = 枚举器模板类 编辑时信息 = "F7FF0, 0, 0, 0" @独有标识 = "picture.selector13" @文档 = "category = \"辅助类\""
+        @模板实现类 = "图片选择数据类X">
+
+类 图片选择数据列表类X <公开 基础类 = 列表模板类 编辑时信息 = "14EFEB, 0, 0, 0" @独有标识 = "picture.selector14" @文档 = "category = \"辅助类\""
+        @模板实现类 = "图片选择数据类X, 图片选择数据集合类X, 图片选择数据列表枚举器类X">
+
+类 图片选择数据列表枚举器类X <公开 基础类 = 列表枚举器模板类 编辑时信息 = "EAFF1, 0, 0, 0" @独有标识 = "picture.selector15" @文档 = "category = \"辅助类\""
+        @模板实现类 = "图片选择数据类X, 图片选择数据枚举器类X">
+
+类 图片选择数据数组类X <公开 基础类 = 数组列表模板类 @独有标识 = "picture.selector16" @文档 = "category = \"辅助类\"" @模板实现类 = "图片选择数据类X, 图片选择数据列表类X">
+
+# --
+
+类 换行单选组合框 <公开 基础类 = 单选组合框 注释 = "用作管理一组单选框的组合框,支持自动换行." 编辑时信息 = "B0FF4, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.luck.pictureselector.LineWrapRadioGroup\ndefault_event = \"被选中单选框改变\""
+        @java.外部源文件 = "java\\LineWrapRadioGroup.java">
+{
+
+    # @ @m<DEFINE_CONTROL2> (换行单选组合框, LineWrapRadioGroup, com.luck.pictureselector.LineWrapRadioGroup)
+}
+
+类 高级图片预览列表X <公开 基础类 = 自定义窗口容器组件 注释 = "本组件为安卓X版本的高级图片预览列表." 折叠 编辑时信息 = "106FEF, 0, 0, 0" @独有标识 = "picture.selector17"
+        @java.导入 = "androidx.recyclerview.widget.RecyclerView"
+        @安卓.窗口组件.布局配置 = "native_class = \"@安卓自定义窗口容器组件\"\ndefault_event = \"添加按钮被点击\"">
+{
+
+    # @begin
+    # @m<DEFINE_ABS_CONTROL2> (高级图片预览列表X, ImagePrviewListX, @dt<安卓自定义窗口容器组件>)
+    # public class SpacesItemDecoration extends RecyclerView.ItemDecoration {
+    #     private int space;
+    #     public SpacesItemDecoration(int space) {
+    #         this.space = space;
+    #     }
+    #     @Override
+    #     public void getItemOffsets(@dt<矩形类> outRect, @dt<安卓窗口组件> view, RecyclerView parent, RecyclerView.State state) {
+    #         int position = parent.getChildAdapterPosition(view); // item position
+    #         int column = position % 4; // item column
+    #         if (position >= 0) { // not the header
+    #             outRect.left = space - column * space / 4;
+    #             outRect.right = space - (4 - 1 - column) * space / 4;
+    #             if (position < 4) { // top edge
+    #                 outRect.top = space;
+    #             }
+    #             outRect.bottom = space; // item bottom
+    #         } else {
+    #             outRect.left = 0;
+    #             outRect.right = 0;
+    #             outRect.top = 0;
+    #             outRect.bottom = 0;
+    #         }
+    #     }
+    # }
+    # @end
+
+    变量 列表框 <公开 参考 类型 = 高级列表框X>
+
+    方法 最大可选数量 <公开 属性写 折叠>
+    参数 数量 <类型 = 整数>
+    {
+        适配器1.最大选择数量 = 数量
+    }
+
+    方法 最大可选数量 <公开 属性读 类型 = 整数 折叠>
+    {
+        返回 (适配器1.最大选择数量)
+    }
+
+    方法 数据列表 <公开 属性写 注释 = "为预览列表添加图片数据以进行显示." 折叠>
+    参数 数据 <类型 = 图片选择数据数组类X>
+    {
+        适配器1.数据列表 = 数据
+        适配器1.刷新全部数据 ()
+    }
+
+    方法 数据列表 <公开 属性读 类型 = 图片选择数据数组类X 折叠>
+    {
+        返回 (适配器1.数据列表)
+    }
+
+    # --
+
+    方法 刷新 <公开 注释 = "手动刷新项目" 折叠>
+    {
+        适配器1.刷新全部数据 ()
+    }
+
+    方法 删除所有项目 <公开 注释 = "删除所有项目">
+    {
+        适配器1.删除所有项目 ()
+    }
+
+    方法 删除项目 <公开 注释 = "删除指定项目">
+    参数 删除的项目索引 <类型 = 整数 注释 = "索引值从0开始">
+    {
+        如果 (删除的项目索引 != -1 && 适配器1.数据列表.取成员数 () > 删除的项目索引)
+        {
+            适配器1.数据列表.删除指定位置成员 (删除的项目索引)
+            适配器1.刷新删除项目 (删除的项目索引)
+            适配器1.刷新范围数据 (删除的项目索引, 适配器1.数据列表.取成员数 ())
+        }
+    }
+
+    # 公开事件--
+
+    方法 添加按钮被点击 <公开 定义事件 类型 = 整数 注释 = "预览列表的添加按钮被点击时将会响应本事件">
+
+    方法 图片被删除 <公开 定义事件 类型 = 整数 注释 = "当图片被删除触发本事件" 折叠>
+    参数 被删除索引 <类型 = 整数 注释 = "返回被删除索引索引">
+    参数 被删除数据 <类型 = 图片选择数据类X 注释 = "返回被删除的数据类">
+
+    方法 图片被点击 <公开 定义事件 类型 = 整数 注释 = "预览列表中有图片被点击时将会响应本事件.">
+    参数 图片索引 <类型 = 整数 注释 = "返回图片索引">
+    参数 图片列表数据 <类型 = 图片选择数据类X 注释 = "返回数据类">
+    参数 表项根组件 <类型 = 线性布局器 注释 = "返回表项根组件">
+
+    # 成员变量--
+
+    变量 列表布局器1 <参考 类型 = 宫格布局管理器X>
+    变量 适配器1 <类型 = 高级图片预览列表适配器>
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        列表框 = 创建窗口组件 (高级列表框X)
+        布局器.添加子组件 (列表框)
+        列表布局器1 = 宫格布局管理器X.创建 (环境对象)
+        列表布局器1.数量 = 4
+        列表框.布局器 = 列表布局器1
+        列表框.适配器 = 适配器1
+        @ @<列表框>.GetRecyclerView ().addItemDecoration(new SpacesItemDecoration(16));//设置装饰器让宫格所有列宽相同
+        适配器1.初始化事件回调 (本对象)
+        布局器.置需求尺寸 (窗口组件.填满父组件, 窗口组件.等于内容尺寸)
+        列表框.置需求尺寸 (窗口组件.填满父组件, 窗口组件.等于内容尺寸)
+    }
+}
+
+类 高级图片预览列表适配器 <基础类 = 高级列表适配器X 折叠 @文档 = "category = \"窗口组件.辅助类\"">
+{
+    变量 成_列表框对象 <参考 类型 = 高级图片预览列表X>
+    变量 数据列表 <公开 类型 = 图片选择数据数组类X>
+    变量 最大选择数量 <公开 类型 = 整数 值 = 9>
+
+    常量 类型_添加 <类型 = 整数 值 = 1>
+    常量 类型_照片 <类型 = 整数 值 = 2>
+
+    方法 初始化事件回调 <公开 折叠>
+    参数 列表框对象 <类型 = 高级图片预览列表X>
+    {
+        成_列表框对象 = 列表框对象
+    }
+
+    方法 创建对象项目视图 <公开 类型 = 窗口组件 注释 = "用户请通过复写本方法,在本方法下进行列表表项组件创建,并且返回表项根组件." 返回值注释 = "本方法返回值,必须为表项组件根布局,也就是您创建的第一层布局组件." 折叠
+            @虚拟方法 = 可覆盖>
+    参数 当前窗口容器组件 <类型 = 窗口容器组件 注释 = "本参数为当前窗口容器组件,可通过本组件进行子组件创建,如:当前窗口容器组件.创建窗口组件()">
+    参数 当前表项类型 <类型 = 整数 注释 = "本参数为当前表项类型,由方法\"表项类型\"定义返回.">
+    参数 所返回布局对象 <类型 = 适配器返回对象类 注释 = "本参数为传入参数,为您的组件类对象.">
+    {
+        变量 布局类 <类型 = 高级图片预览列表布局类>
+        所返回布局对象.所返回布局对象 = 布局类.创建布局对象 (当前窗口容器组件.取安卓窗口环境 ())
+        返回 (布局类.布局内容)  // 初始化表项
+    }
+
+    方法 绑定对象项目视图 <公开 注释 = "绑定列表表项数据." 注释 = "当创建表项组件完毕之后,将会立即触发本方法,用户请在本方法下对表项组件进行数据绑定." 折叠2 @虚拟方法 = 可覆盖>
+    参数 当前表项视图对象 <类型 = 高级表项视图类X 注释 = "  当前表项视图对象,用户可通过\"当前表项视图对象.用户数据\"获取在方法\"创建对象项目视图\"" 注释 = "中所创建的组件对象(并非为一个组件,而是一个组件类).">
+    参数 当前表项索引 <类型 = 整数 注释 = "当前表项索引.">
+    {
+        父对象.绑定对象项目视图 (当前表项视图对象, 当前表项索引)  // 调用基础类中的被覆盖虚拟方法
+        变量 所返回布局 <参考 类型 = 高级图片预览列表布局类>
+        所返回布局 = (高级图片预览列表布局类)当前表项视图对象.用户数据
+        如果 (表项类型 (当前表项索引) == 类型_添加)
+        {
+            所返回布局.图片框_图片.图片 = 取可绘制资源 ("ic_add_image")
+            挂接事件 (所返回布局.图片框_图片, 11)
+            所返回布局.图片框_关闭.可视 = 组件可视状态.完全隐藏
+            所返回布局.文本框_时间.可视 = 组件可视状态.完全隐藏
+        }
+        否则
+        {
+            所返回布局.图片框_关闭.可视 = 组件可视状态.可视
+            如果 (数据列表.取成员数 () > 0)
+            {
+                变量 数据 <参考 类型 = 图片选择数据类X>
+                数据 = 数据列表.取成员 (当前表项索引)
+                所返回布局.布局内容.置默认标签对象 (数据)
+                挂接事件 (所返回布局.图片框_关闭, 22)
+                变量 选择模式 <类型 = 整数>
+                选择模式 = 数据.选择模式
+                变量 可用路径 <类型 = 文本型>
+                可用路径 = 数据.可用路径
+                变量 视频时长 <类型 = 长整数>
+                视频时长 = 数据.视频时长
+                所返回布局.文本框_时间.可视 = 选择 (文本包含 (数据.媒体类型, "video"), 组件可视状态.可视, 组件可视状态.完全隐藏)
+                变量 绘制对象 <参考 类型 = 可绘制对象类>
+                如果 (选择模式 == 3)
+                {
+                    所返回布局.文本框_时间.可视 = 组件可视状态.可视
+                    绘制对象 = 载入可绘制资源 (取可绘制资源 ("ps_ic_audio"))
+                    所返回布局.文本框_时间.置左侧图标对象 (绘制对象, 绘制对象.固有宽度, 绘制对象.固有高度, (整数)DP到像素 (5), 0)
+                }
+                否则
+                {
+                    绘制对象 = 载入可绘制资源 (取可绘制资源 ("ps_ic_video"))
+                    所返回布局.文本框_时间.置左侧图标对象 (绘制对象, 绘制对象.固有宽度, 绘制对象.固有高度, (整数)DP到像素 (5), 0)
+                }
+                所返回布局.文本框_时间.内容 = "  " + 格式时间 (视频时长)
+                如果 (选择模式 == 3)
+                {
+                    所返回布局.图片框_图片.图片 = 取可绘制资源 ("ps_audio_placeholder")
+                }
+                否则
+                {
+                    @ com.bumptech.glide.Glide.with(@<所返回布局.图片框_图片>.GetImageView ().getContext()).load(com.luck.picture.lib.config.PictureMimeType.isContent(@<可用路径>) && !@<数据>.isCut() && !@<数据>.isCompressed() ? android.net.Uri.parse(@<可用路径>) : @<可用路径>).centerCrop().placeholder(@sn<startup_package>.R.color.app_color_f6).diskCacheStrategy(com.bumptech.glide.load.engine.DiskCacheStrategy.ALL).into(@<所返回布局.图片框_图片>.GetImageView ());
+                }
+                挂接事件 (所返回布局.图片框_图片, 333)
+            }
+        }
+    }
+
+    方法 格式时间 <类型 = 文本型 折叠 @嵌入式方法 = "">
+    参数 时间 <类型 = 长整数>
+    {
+        @ com.luck.picture.lib.utils.DateUtils.formatDurationTime(@<时间>)
+    }
+
+    方法 图片框_被单击 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 图片框>
+    参数 标记值 <类型 = 整数>
+    {
+        变量 项目索引 <类型 = 整数>
+        变量 根组件 <参考 类型 = 窗口组件>
+        根组件 = 当前列表框.表项组件取表项根组件 (来源对象)
+        项目索引 = 当前列表框.表项组件取索引 (根组件)
+        如果 (标记值 == 11)  // 添加按钮被点击
+        {
+            成_列表框对象.添加按钮被点击 ()
+            返回 (0)
+        }
+        如果 (标记值 == 22)  // 删除被点击
+        {
+            如果 (项目索引 != -1 && 数据列表.取成员数 () > 项目索引)
+            {
+                成_列表框对象.图片被删除 (项目索引, (图片选择数据类X)根组件.取默认标签对象 ())
+                数据列表.删除指定位置成员 (项目索引)
+                刷新删除项目 (项目索引)
+                刷新范围数据 (项目索引, 数据列表.取成员数 ())
+            }
+            返回 (0)
+        }
+        如果 (标记值 == 333)  // 图片被点击
+        {
+            成_列表框对象.图片被点击 (项目索引, (图片选择数据类X)根组件.取默认标签对象 (), (线性布局器)当前列表框.表项组件取表项根组件 (来源对象))
+        }
+        返回 (0)
+    }
+
+    方法 表项类型 <公开 类型 = 整数 注释 = "  如果您的列表存在多种类型表项(列表内表项布局不同),那么您可以通过复写本方法,为不同布局的"
+            注释 = "表项设置不同的类型值,这将影响到方法\"创建对象项目视图\"中的\"当前表项类型\"参数." 折叠 折叠2 @虚拟方法 = 可覆盖>
+    参数 当前表项索引 <类型 = 整数 注释 = "当前表项索引.">
+    {
+        返回 (选择 (是否显示添加图标 (当前表项索引), 类型_添加, 类型_照片))
+    }
+
+    方法 是否显示添加图标 <类型 = 逻辑型 折叠>
+    参数 当前表项索引 <类型 = 整数>
+    {
+        返回 (当前表项索引 == 数据列表.取成员数 ())
+    }
+
+    方法 取项目数量 <公开 类型 = 整数 注释 = "  取得当前适配器内项目总数." 注释 = "  请注意:本方法默认取得适配器内项目总数,但如果需要实现特殊效果,例如,需"
+            注释 = "要表项无限循环滑动,则需要复写本方法,返回自定义数量." 折叠 折叠2 @虚拟方法 = 可覆盖>
+    {
+        如果 (数据列表.取成员数 () < 最大选择数量)
+        {
+            返回 (数据列表.取成员数 () + 1)
+        }
+        否则
+        {
+            返回 (数据列表.取成员数 ())
+        }
+    }
+}
+
+类 高级图片预览列表布局类 <公开 基础类 = 组件布局类 折叠 隐藏值属性 = "0" @安卓.窗口.布局 = "p_layout_height_type = wrap_content" @独有标识 = "picture.selector18"
+        @文档 = "category = \"窗口组件.辅助类\"">
+{
+    变量 帧布局器1 <公开 类型 = 帧布局器 隐藏值属性 = "0"
+            @安卓.窗口.布局 = "ctrl_id = 1\np_layout_height_type = wrap_content\np_layout_width_type = match_parent">
+    变量 图片框_图片 <公开 类型 = 图片框 隐藏值属性 = "0"
+            @安卓.窗口.布局 = "p_layout_height_type = match_parent\np_layout_height_value = 85\np_layout_width_type = match_parent\np_layout_width_value = 65\nparent_id = 1"
+            背景色 = 0xFFF6F6F6 支持单击 = 真 支持布局完毕监听 = 真>
+    变量 图片框_关闭 <公开 类型 = 图片框 隐藏值属性 = "0"
+            @安卓.窗口.布局 = "ctrl_order = 1\nlayout_marginRight = 1\nlayout_marginTop = 1\np_layout_height_type = p_specified\np_layout_height_value = 18\np_layout_horz_align = right\np_layout_width_type = p_specified\np_layout_width_value = 18\nparent_id = 1"
+            支持单击 = 真 缩放方式 = 缩放剪切居中>
+    变量 文本框_时间 <公开 类型 = 文本框 隐藏值属性 = "0"
+            @安卓.窗口.布局 = "ctrl_order = 2\np_layout_height_type = p_specified\np_layout_vert_align = bottom\np_layout_width_type = match_parent\np_vert_align = center_vertical\npaddingLeft = 5\npaddingTop = 8\nparent_id = 1\ntext = \"00:00\"\ntextColor = \"#FFFFFF\"\ntextSize = 11">
+
+    方法 通知_初始化 <公开 注释 = "  当本类中所设计的布局已经创建内容完毕(线性布局器窗口组件,可以通过读取\"布局内容\"属性获取),"
+            注释 = "本通知被发送. 如果创建布局时指定了所需要加入的容器组件(即使用\"窗口容器组件.加入子布局\"或" 注释 = "\"帧布局器.置布局\"方法创建),则本通知发送时已经加入完毕."
+            注释 = "  用户可以在本通知中进行一些初始化操作." 折叠2 @虚拟方法 = 可覆盖>
+    参数 所加入到的容器组件 <类型 = 窗口容器组件 注释 = "  提供本类布局内容已经被加入到的容器组件,如未提供(即不为使用\"窗口容器组件.加入子布局\"或" 注释 = "\"帧布局器.置布局\"方法创建)则为空对象." 折叠>
+    参数 用户对象1 <类型 = 对象类 注释 = "  为调用\"本类.创建布局\"/\"窗口容器组件.加入子布局\"/\"帧布局器.置布局\"方法时所提供的" 注释 = "\"用户对象1\"参数值">
+    参数 用户对象2 <类型 = 对象类 注释 = "  为调用\"本类.创建布局\"/\"窗口容器组件.加入子布局\"/\"帧布局器.置布局\"方法时所提供的" 注释 = "\"用户对象2\"参数值">
+    {
+        父对象.通知_初始化 (所加入到的容器组件, 用户对象1, 用户对象2)  // 调用基础类中的被覆盖虚拟方法
+        图片框_关闭.图片 = 取可绘制资源 ("ic_item_delete")
+        文本框_时间.背景图 = 取可绘制资源 ("ps_ic_shadow_bg")
+    }
+
+    方法 图片框_布局完毕 <接收事件 类型 = 整数 注释 = "当本组件已完成布局(绘制)时将发送本事件." 注释 = "注意: 必须将组件的\"支持布局完毕监听\"属性值设置为真才会发送本事件.">
+    参数 来源对象 <类型 = 图片框 注释 = "提供事件产生的具体来源对象">
+    参数 标记值 <类型 = 整数 注释 = "用户调用\"挂接事件\"命令时所提供的\"标记值\"参数值,非此方式挂接事件则本参数值固定为0.">
+    {
+        如果 (来源对象 == 图片框_图片)
+        {
+            来源对象.置需求高度 (来源对象.取宽度 ())
+        }
+        返回 (0)
+    }
+}
+
+类 高级图片选择器语言类型X <公开 注释 = "内置多套语言可供使用." @独有标识 = "picture.selector19" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 简体中文 <公开 值 = 0>
+    常量 繁体中文 <公开 值 = 1>
+    常量 英语 <公开 值 = 2>
+    常量 韩语 <公开 值 = 3>
+    常量 德语 <公开 值 = 4>
+    常量 法语 <公开 值 = 5>
+    常量 日语 <公开 值 = 6>
+}

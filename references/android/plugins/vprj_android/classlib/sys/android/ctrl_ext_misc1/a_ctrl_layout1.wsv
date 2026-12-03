@@ -1,0 +1,446 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.杂类1 <注释 = "by 北京时间零点." 注释 = "  如果您在使用组件时,遇到问题,请认真阅读类注释和方法注释,一些可能会出现" 注释 = "的问题,以及原因,我都写在了注释中.">
+
+类 全屏侧滑布局器 <公开 基础类 = 窗口容器组件 注释 = "  本组件实现了全屏侧滑滑出布局." 注释 = "  本布局使用上与\"侧滑容器\"相似,侧滑容器必须要用户在手机边缘滑动,"
+        注释 = "才可以滑动出侧滑布局,而本布局器,可以在主布局中任意位置滑动,将侧滑" 注释 = "布局滑动出来,本布局器只支持左侧侧滑,不像\"侧滑容器\"支持两边侧滑." 注释 = "" 注释 = "  请注意:"
+        注释 = "    1.本布局器默认使用水平布局方向,如果您有需要,可以在设计器中更改" 注释 = "为\"纵向布局\",本布局器中,最大只允许放置两个子布局器,第一个(靠左)的布"
+        注释 = "局器作为侧滑布局器,第二个(靠右)作为主布局." 注释 = "    2.本布局器在运行时,默认是将主页布局的宽度调整为\"填充父组件\",所以"
+        注释 = "您在设计器中设计布局时,无需考虑宽度,只调整高度即可,推荐侧滑布局器和主" 注释 = "页布局器各占一半宽度,实际运行时,主页布局宽度填充父组件,侧滑布局宽度则" 注释 = "和设计时所设的宽度一样." 折叠
+        编辑时信息 = "1CFFE3, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = android.support.v4.widget.SlidingPaneLayout\nhelper = \"layout_helper.LinearLayout.1\"\nadd_child_enabled = true\nicon = \"icon\\SlidingPaneLayout.bmp\"\nself {\n\n    attr\n    {\n        name = @orientation\n        shown_name = \"布局方向\"\n        desc = \"指定具体布局方向\"\n        data_type = string\n        detail_type = enum\n        default_value = horizontal  ; 默认使用横向布局\n        item\n        {\n            name = @horizontal\n            shown_name = \"横向布局\"\n        }\n        item\n        {\n            name = @vertical\n            shown_name = \"纵向布局\"\n        }\n    }\n\n}"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-core-ui-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-viewpager-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-slidingpanelayout-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-coordinatorlayout-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-customview-28.0.0.aar"
+        @java.导入 = "android.support.v4.widget.SlidingPaneLayout" @安卓.编译时系统需求 = 28
+        @安卓.不支持安卓X = "您的程序中使用了本类/本方法,在安卓X系统中需要使用\"全屏侧滑布局器X\"\n注意：全屏侧滑布局器X 和 全屏侧滑布局器使用方式略有差异，注意看案例演示。">
+{
+
+    # @ @m<DEFINE_CONTROL> (全屏侧滑布局器, SlidingPaneLayout)
+    # 本地代码------
+    # @ protected void OnInitView (android.content.Context context, Object objInitData) {
+    # @     super.OnInitView (context, objInitData);
+    # @     GetSlidingPaneLayout ().setPanelSlideListener(new android.support.v4.widget.SlidingPaneLayout.PanelSlideListener() {
+    # @         @Override
+    # @         public void onPanelSlide(android.view.View view, float slideOffset) {
+    # @             @<被滑动> (@dt<窗口组件>.sSafeGetVolView (view), (double) slideOffset);
+    # @         }
+    # @         @Override
+    # @         public void onPanelOpened(android.view.View view) {
+    # @             @<被展开> (@dt<窗口组件>.sSafeGetVolView (view));
+    # @         }
+    # @         @Override
+    # @         public void onPanelClosed(android.view.View view) {
+    # @             @<被关闭> (@dt<窗口组件>.sSafeGetVolView (view));
+    # @         }
+    # @     });
+    # @ }
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "当侧滑布局被关闭时,将触发本事件.">
+    参数 所关闭布局 <类型 = 窗口组件 注释 = "当前所关闭的侧滑布局器.">
+
+    方法 被展开 <公开 定义事件 类型 = 整数 注释 = "当侧滑布局被展开时,将触发本事件.">
+    参数 所展开布局 <类型 = 窗口组件 注释 = "当前所展开的侧滑布局器.">
+
+    方法 被滑动 <公开 定义事件 类型 = 整数 注释 = "  当侧滑布局被展开或关闭时,都将触发本事件,并且提供当前侧滑布局的偏移量," 注释 = "用户如果想要添加展开/关闭动画,请在本事件下添加.">
+    参数 当前布局组件 <类型 = 窗口组件 注释 = "当前被展开或关闭的布局组件.">
+    参数 滑动偏移量 <类型 = 小数 注释 = "当前滑动侧滑布局的偏移量">
+
+    # 读写属性------
+
+    方法 视差距离 <公开 属性写 注释 = "设置侧滑布局被关闭后,侧滑布局中内容的左侧距离." 注释 = "请注意:您必须为本属性设置一个有效值,才会使得\"侧滑淡出颜色\"属性生效." @值细节类型 = 颜色>
+    参数 所欲设置颜色值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSlidingPaneLayout ().setParallaxDistance (@<所欲设置颜色值>))
+    }
+
+    方法 视差距离 <公开 属性读 类型 = 整数 注释 = "取得侧滑布局被关闭后左侧布局中内容的左侧距离." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingPaneLayout ().getParallaxDistance ()
+    }
+
+    方法 主页淡出颜色 <公开 属性写 注释 = "设置滑动布局时,右侧布局(主布局)的淡入淡出颜色." @值细节类型 = 颜色>
+    参数 所欲设置颜色值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSlidingPaneLayout ().setSliderFadeColor (@<所欲设置颜色值>))
+    }
+
+    方法 主页淡出颜色 <公开 属性读 类型 = 整数 注释 = "取得滑动布局时,右侧布局(主布局)的淡入淡出颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingPaneLayout ().getSliderFadeColor ()
+    }
+
+    方法 左侧淡出颜色 <公开 属性写 注释 = "设置滑动布局时,左侧布局(侧滑布局)的淡入淡出颜色." 注释 = "请注意:您必须为\"视差距离\"属性设置一个值,本属性才会生效." @值细节类型 = 颜色>
+    参数 所欲设置颜色值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSlidingPaneLayout ().setCoveredFadeColor (@<所欲设置颜色值>))
+    }
+
+    方法 左侧淡出颜色 <公开 属性读 类型 = 整数 注释 = "取得滑动布局时,左侧布局(侧滑布局)的淡入淡出颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingPaneLayout ().getCoveredFadeColor ()
+    }
+
+    方法 可否滑动 <公开 属性读 类型 = 逻辑型 注释 = "取得当前侧滑布局是否可以侧滑." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingPaneLayout ().isSlideable ()
+    }
+
+    # 普通方法------
+
+    方法 是否被展开 <公开 类型 = 逻辑型 注释 = "取得是否已经展开了左侧布局." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingPaneLayout ().isOpen ()
+    }
+
+    方法 关闭 <公开 类型 = 逻辑型 注释 = "关闭侧滑布局." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingPaneLayout ().closePane ()
+    }
+
+    方法 展开 <公开 类型 = 逻辑型 注释 = "展开侧滑布局." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingPaneLayout ().openPane ()
+    }
+}
+
+类 侧滑容器滑动方向 <公开 注释 = "本类定义了\"侧滑容器\"可用的侧滑布局方向." 折叠 折叠2 @常量类 = 整数 @文档 = "category = \"侧滑容器.辅助类\"" "">
+{
+    常量 左侧 <公开 值 = @android.view.Gravity.START 注释 = "指示侧滑布局器将从左侧展开.">
+    常量 右侧 <公开 值 = @android.view.Gravity.END 注释 = "指示侧滑布局器将从右侧展开.">
+}
+
+类 侧滑容器锁定模式 <公开 注释 = "本类定义了\"侧滑容器\"可用的锁定模式." 折叠 折叠2 @常量类 = 整数 @文档 = "category = \"侧滑容器.辅助类\"" "">
+{
+    常量 锁定关闭 <公开 值 = 0x00000001 注释 = "将侧滑布局锁定为关闭状态,用户无法通过滑动来展开侧滑布局,只可通过\"展开\"方法来打开.">
+    常量 锁定展开 <公开 值 = 0x00000002 注释 = "将侧滑布局虽定位展开状态,用户无法通过滑动将展开的侧滑布局关闭,只可通过\"关闭\"方法来关闭.">
+    常量 不锁定 <公开 值 = 0x00000000 注释 = "解锁状态.可通过滑动展开/关闭侧滑布局.">
+}
+
+类 安卓侧滑容器 <基础类 = 安卓窗口容器组件 注释 = "安卓侧滑容器基础类" 编辑时信息 = "26DFD9, 0, 0, 0" @文档 = "category = \"窗口组件.辅助类\""
+        @别名 = "android.support.v4.widget.DrawerLayout"
+        @扩展属性表 = "androidx_native_class=\"androidx.drawerlayout.widget.DrawerLayout\"">
+
+类 安卓侧滑容器本地类 <公开 基础类 = 安卓侧滑容器 注释 = "安卓侧滑容器基础类" 折叠 @文档 = "category = \"窗口组件.辅助类\"">
+{
+
+    # @begin
+    # public @dt<安卓侧滑容器本地类> (android.content.Context context) {
+    #     this(context, null);
+    # }
+    # public @dt<安卓侧滑容器本地类> (android.content.Context context, android.util.AttributeSet attrs) {
+    #     super(context, attrs);
+    # } 
+    # @end
+}
+
+类 侧滑容器 <公开 基础类 = 窗口容器组件 注释 = "  本组件实现了侧滑滑出布局." 注释 = "" 注释 = "  在本容器中,子布局被分为两种,第一种为侧滑布局,即通过侧边可以滑动出来的布局"
+        注释 = ",第二种为主页布局,即正常(没有滑动)情况下的主页布局,在您添加布局时,请一定要注" 注释 = "意以下几点:" 注释 = "    1.本容器,最少必须有两个布局器,一个为侧滑布局,一个为主页布局."
+        注释 = "    2.本容器,最多可放置三个布局器,一个为左侧侧滑布局,一个为主页布局,一个为右" 注释 = "侧侧滑布局.超过三个布局器,运行时会造成崩溃."
+        注释 = "    3.侧滑布局必须在设计器中设置属性\"子布局侧滑方向\",主页布局不可设置此属性." 注释 = "    4.本容器中,所有的(最多两个)侧滑布局,必须放置在主页布局的右边,否则侧滑布局"
+        注释 = "中的组件无法响应触摸事件(点击,触摸)." 注释 = "    5.本组件支持动态设置侧滑布局以及主布局,动态加入布局,必须通过本组件方法\"加" 注释 = "入侧滑布局\"和\"加入主布局\"来动态设置滑动布局和主布局."
+        注释 = "    6.本容器中,主页布局宽度和高度会被自动修改为填充父组件,所以,您在设计主页布局" 注释 = "时,可以不用考虑主页布局的宽度和高度,您可以在设计侧滑布局时,将主页布局宽度设为0,"
+        注释 = "设计完毕侧滑布局后,直接将主页布局宽度设为填充父组件,进行设计主页布局." 编辑时信息 = "1A9FE5, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = @安卓侧滑容器本地类\nhelper = \"layout_helper.LinearLayout.1\"\nadd_child_enabled = true\nicon = \"icon\\DrawerLayout.bmp\"\n\nself\n{\n    attr\n    {\n        name = @orientation\n        shown_name = \"布局方向\"\n        desc = \"仅借助线性布局器布局样式,不可更改.\"\n        data_type = string\n        default_value = horizontal\n    }\n}\n\n\nchild\n{\n    attr\n    {\n        name = layout_gravity\n        shown_name = \"子布局侧滑方向\"\n        desc = \"设置当前所指定子布局组件为侧滑组件\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = start\n            shown_name = \"左侧\"\n            desc = \"指定布局组件允许从左侧边缘滑动展开\"\n        }\n\n        item\n        {\n            name = end\n            shown_name = \"右侧\"\n            desc = \"指定布局组件允许从右侧边缘滑动展开\"\n        }\n    }\n\n}"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-core-ui-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-drawerlayout-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-coordinatorlayout-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-customview-28.0.0.aar"
+        @java.导入.安卓X忽略 = "android.support.v4.widget.DrawerLayout" @java.导入.安卓X = "androidx.drawerlayout.widget.DrawerLayout"
+        @安卓.编译时系统需求 = 28 @强制依赖 = "高级兼容系列基础类" @安卓.使用D8生成DEX = 真>
+{
+
+    # @begin
+    #  @m<DEFINE_CONTROL2> (侧滑容器, DrawerLayout, @dt<安卓侧滑容器本地类>)
+    #  protected void OnInitView (android.content.Context context, Object objInitData) {
+    #      super.OnInitView (context, objInitData);
+    #      GetDrawerLayout ().addDrawerListener (new DrawerLayout.DrawerListener() {
+    #          @Override
+    #          public void onDrawerSlide(android.view.View drawerView, float slideOffset) {
+    #              @<被滑动> (@dt<窗口组件>.sSafeGetVolView (drawerView), (double)slideOffset);
+    #          }
+    #          @Override
+    #          public void onDrawerOpened(android.view.View drawerView) {
+    #              @<被展开> (@dt<窗口组件>.sSafeGetVolView (drawerView));
+    #          }
+    #          @Override
+    #          public void onDrawerClosed(android.view.View drawerView) {
+    #              @<被关闭> (@dt<窗口组件>.sSafeGetVolView (drawerView));
+    #          }
+    #          @Override public void onDrawerStateChanged(int newState) {}//无用, 可用被展开/被关闭来判断状态.
+    #      });
+    #  }
+    # @end
+    # 组件事件------
+
+    方法 被展开 <公开 定义事件 类型 = 整数 注释 = "侧滑布局被展开后,将触发本事件.">
+    参数 所展开布局 <类型 = 窗口组件 注释 = "当前所展开布局器组件">
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "侧滑布局被关闭后,将触发本事件.">
+    参数 所关闭布局 <类型 = 窗口组件 注释 = "当前所关闭布局器组件">
+
+    方法 被滑动 <公开 定义事件 类型 = 整数 注释 = "  侧滑布局被展开或被关闭时,都将触发本事件,用户可在本事件下添加" 注释 = "侧滑布局展开/关闭动画.">
+    参数 所滑动布局组件 <类型 = 窗口组件 注释 = "当前被展开/关闭的布局组件.">
+    参数 滑动偏移量 <类型 = 小数 注释 = "当前侧滑布局的滑动偏移量.">
+
+    # 读写属性------
+
+    方法 锁定模式 <公开 属性写 注释 = "  设置侧滑布局的锁定模式,如果容器内存在多个侧滑布局(左侧和右侧),那本方法会将" 注释 = "两个侧滑布局都设为用户所指定的锁定模式.">
+    参数 所欲设置锁定模式 <类型 = 侧滑容器锁定模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().setDrawerLockMode (@<所欲设置锁定模式>))
+    }
+
+    方法 主页淡出颜色 <公开 属性写 注释 = "设置滑动侧滑布局时,主布局将被指定颜色所覆盖." @值细节类型 = 颜色>
+    参数 所欲设颜色值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().setScrimColor (@<所欲设颜色值>))
+    }
+
+    方法 主页淡出颜色 <公开 属性读 类型 = 整数 注释 = "取得滑动侧滑布局时,覆盖主布局的颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDrawerLayout ().getScrimColor ()
+    }
+
+    方法 阴影宽度 <公开 属性写 注释 = "设置侧滑布局展开后的阴影宽度" 注释 = "请注意:本方法仅在API21(android 5.1)以及以上的设备中有效.">
+    参数 所欲设置高程 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().setDrawerElevation ((float)@<所欲设置高程>))
+    }
+
+    方法 阴影宽度 <公开 属性读 类型 = 小数 注释 = "取得侧滑布局展开后的阴影宽度" @禁止流程检查 = 真>
+    {
+        @ return (float)GetDrawerLayout ().getDrawerElevation ();
+    }
+
+    # 普通方法------
+
+    方法 取方向锁定模式 <公开 类型 = 侧滑容器锁定模式 注释 = "取得指定方向(左侧或右侧)的侧滑布局锁定模式." 注释 = "" @嵌入式方法 = "">
+    参数 所欲检查布局方向 <类型 = 侧滑容器滑动方向>
+    {
+        @ @sn<this>.GetDrawerLayout ().getDrawerLockMode (@<所欲检查布局方向>)
+    }
+
+    方法 取布局锁定模式 <公开 类型 = 侧滑容器锁定模式 注释 = "  取得指定侧滑布局(左侧或右侧)锁定模式." 注释 = "  请注意:本方法所指定参数\"所欲检查侧滑布局\",必须为左侧侧滑布局或者"
+            注释 = "右侧侧滑布局,切不可为主页布局或其他布局,否则将会直接引发崩溃." @嵌入式方法 = "">
+    参数 所欲检查侧滑布局 <类型 = 窗口容器组件>
+    {
+        @ @sn<this>.GetDrawerLayout ().getDrawerLockMode (@<所欲检查侧滑布局>.GetView ())
+    }
+
+    方法 置方向锁定模式 <公开 注释 = "设置指定方向的侧滑布局锁定模式.">
+    参数 所欲设置锁定模式 <类型 = 侧滑容器锁定模式 注释 = "所欲设置锁定模式." @常量参数 = 真>
+    参数 所欲锁定布局方向 <类型 = 侧滑容器滑动方向 注释 = "所欲设置哪个方向的侧滑布局锁定." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().setDrawerLockMode (@<所欲设置锁定模式>, @<所欲锁定布局方向>))
+    }
+
+    方法 置布局锁定模式 <公开 注释 = "  设置指定侧滑布局锁定模式." 注释 = "  请注意:本方法所指定参数\"所欲锁定侧滑布局\",必须为左侧侧滑布局或者" 注释 = "右侧侧滑布局,切不可为主页布局或其他布局,否则将会直接引发崩溃.">
+    参数 所欲锁定侧滑布局 <类型 = 窗口容器组件 注释 = "所欲设置侧滑布局对象,本参数必须为侧滑容器内的侧滑布局器." @常量参数 = 真>
+    参数 所欲设置锁定模式 <类型 = 侧滑容器锁定模式 注释 = "所欲设置锁定模式." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().setDrawerLockMode (@<所欲设置锁定模式>, @<所欲锁定侧滑布局>.GetView ()))
+    }
+
+    方法 加入侧滑布局 <公开 注释 = "动态加入侧滑布局." 注释 = "请注意:" 注释 = "  1.通过本方法所加入的子布局,必须为线性布局器,如果欲添加其他布" 注释 = "局器,请您通过设计模式来加入布局器."
+            注释 = "  2.如果您在设计器中,已经为本容器添加了左侧和右侧侧滑布局,则您" 注释 = "不得再次使用本方法进行动态加入侧滑布局." 注释 = "  3.您不可通过本方法重复加入已有的侧滑布局,例如,您在设计器中已经"
+            注释 = "添加了\"左侧侧滑布局器\",那么您在使用本方法时,必须将参数\"所欲设置侧" 注释 = "滑方向\"设为\"侧滑容器滑动方向.右侧\".">
+    参数 所欲加入布局 <类型 = 线性布局器 注释 = "所欲加入的布局器对象,必须为线性布局器." @常量参数 = 真>
+    参数 所欲设置侧滑方向 <类型 = 侧滑容器滑动方向 注释 = "本参数指定侧滑布局从那个方向侧滑出来." 注释 = "请注意:本参数不可和已有的侧滑布局方向相同." @默认值 = 侧滑容器滑动方向.左侧 @常量参数 = 真>
+    {
+        @ ViewGroup.LayoutParams pmLayout = @<所欲加入布局>.GetLinearLayout ().getLayoutParams ();
+        @ if (pmLayout == null)
+        @     pmLayout = new  DrawerLayout.LayoutParams (-1, -1);
+        @ DrawerLayout.LayoutParams pm = new DrawerLayout.LayoutParams (pmLayout.width,  pmLayout.height);
+        @ pm.gravity = @<所欲设置侧滑方向>;
+        @ @<所欲加入布局>.GetView ().setLayoutParams (pm);
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().addView (@<所欲加入布局>.GetLinearLayout ()))
+    }
+
+    方法 展开 <公开 注释 = "展开指定方向的侧滑布局">
+    参数 所展开布局方向 <类型 = 侧滑容器滑动方向 注释 = "所欲展开侧滑布局方向." @常量参数 = 真>
+    参数 是否执行动画 <类型 = 逻辑型 注释 = "是否在展开侧滑布局时,显示展开动画." @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().openDrawer(@<所展开布局方向>, @<是否执行动画>))
+    }
+
+    方法 展开布局 <公开 注释 = "  展开指定侧滑布局." 注释 = "  请注意:本方法所指定参数\"所展开布局方向\",必须为左侧侧滑布局或者" 注释 = "右侧侧滑布局,切不可为主页布局或其他布局,否则将会直接引发崩溃.">
+    参数 所展开布局 <类型 = 线性布局器 注释 = "所欲展开的侧滑布局器." @常量参数 = 真>
+    参数 是否执行动画 <类型 = 逻辑型 注释 = "是否在展开侧滑布局时,显示展开动画." @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().openDrawer(@<所展开布局>.GetView (), @<是否执行动画>))
+    }
+
+    方法 关闭 <公开 注释 = "关闭指定侧滑布局">
+    参数 所关闭布局方向 <类型 = 侧滑容器滑动方向 注释 = "所欲关闭的侧滑布局器方向." @常量参数 = 真>
+    参数 是否执行动画 <类型 = 逻辑型 注释 = "是否在关闭侧滑布局时,显示展开动画." @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().closeDrawer(@<所关闭布局方向>, @<是否执行动画>))
+    }
+
+    方法 关闭布局 <公开 注释 = "关闭指定侧滑布局器.">
+    参数 所欲指定侧滑布局 <类型 = 线性布局器 注释 = "所欲关闭的侧滑布局器对象." @常量参数 = 真>
+    参数 是否执行动画 <类型 = 逻辑型 注释 = "是否在关闭侧滑布局时,显示展开动画." @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().closeDrawer(@<所欲指定侧滑布局>.GetView (), @<是否执行动画>))
+    }
+
+    方法 关闭所有布局 <公开 注释 = "关闭所有已展开的侧滑布局.">
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().closeDrawers())
+    }
+
+    方法 是否已展开 <公开 类型 = 逻辑型 注释 = "取得指定方向的侧滑布局是否已被展开." @嵌入式方法 = "">
+    参数 所指定布局方向 <类型 = 侧滑容器滑动方向 注释 = "所欲指定侧滑布局方向.">
+    {
+        @ @sn<this>.GetDrawerLayout ().isDrawerOpen(@<所指定布局方向>)
+    }
+
+    方法 是否已展开布局 <公开 类型 = 逻辑型 注释 = "取得指定侧滑布局器是否已被展开." @嵌入式方法 = "">
+    参数 所欲指定侧滑布局 <类型 = 线性布局器 注释 = "所欲指定侧滑布局器.">
+    {
+        @ @sn<this>.GetDrawerLayout ().isDrawerOpen(@<所欲指定侧滑布局>.GetView ())
+    }
+
+    方法 置阴影 <公开 注释 = "设置指定侧滑方向侧滑布局的阴影资源" 注释 = "请注意:本方法仅在API21(android 5.1)以下的设备上有效.">
+    参数 所设置布局方向 <类型 = 侧滑容器滑动方向 注释 = "所欲指定方向的侧滑布局" @常量参数 = 真>
+    参数 所欲设置可绘制资源 <类型 = 可绘制资源 注释 = "所欲设置绘制资源" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDrawerLayout ().setDrawerShadow (@<所欲设置可绘制资源>, @<所设置布局方向>))
+    }
+}
+
+# 卡片布局器======
+
+类 安卓卡片布局基础类 <公开 注释 = "本类仅用作为卡片布局器提供属性." 注释 = "用户请不要直接使用本类." 注释 = "本组件由\"北京时间零点\"封装."
+        注释 = "请注意:本组件所使用\"support-v7-cardview-27.1.1.jar\"已经本人修改,不可自行替换." 折叠 @安卓.外部资源 = "layout1\\res"
+        @安卓.外部库 = "layout1\\lib\\support-v7-cardview-27.1.1.jar" @外部基础类 = "android.voldp.support.cardview.HCardView"
+        @文档 = "category = \"卡片布局器.辅助类\"">
+{
+
+    # @begin
+    #     public @dt<安卓卡片布局基础类>(android.content.Context context) {
+    #         this(context, null);
+    #     }
+    #
+    #     public @dt<安卓卡片布局基础类>(android.content.Context context, android.util.AttributeSet attrs) {
+    #         this(context, attrs, 0);
+    #     }
+    #
+    #     public @dt<安卓卡片布局基础类>(android.content.Context context, android.util.AttributeSet attrs, int defStyleAttr) {
+    #         super(context, attrs, defStyleAttr);
+    #     }
+    # @end
+}
+
+类 卡片布局器 <公开 基础类 = 帧布局器 注释 = "卡片式布局器,本组件其实是可以设置圆角以及阴影的帧布局器." 注释 = "请注意:" 注释 = "  1.本组件自有属性名全部以\"卡片\"开头."
+        注释 = "  2.安卓5.1以上的设备,需要在窗口类中声明\"开启硬件加速\",否则卡片布局器无法正常工作." 注释 = "  3.本布局器不可使用\"背景色\"属性为其设置背景颜色,请使用\"卡片背景色\"属性设置背景颜色."
+        注释 = "  4.本布局器如果设置布局器与内容之间的边距,请务必使用\"置卡片内边距\"." 注释 = "  5.如欲显示阴影效果,您必须设置属性\"卡片是否启用内边距\"将属性值设为真,且必须设置\"卡片阴影高"
+        注释 = "度\"属性值为阴影高度." 注释 = "  6.本布局器只可在布局中放置一个组件,所以推荐您将组件都放置在一个线性布局(其他布局器也可以)" 注释 = "中,然后将线性布局器放置在本布局器中."
+        注释 = "  7.由于布局器自身原因(CardView的自身原因),在安卓5.0以下的设备上,布局器开启圆角之后,无法与子"
+        注释 = "组件进行圆角处的剪裁,所呈现出来的是,子组件与本布局器有一块空隙(间隔),所以,如果您所欲在安卓5.0" 注释 = "以下的设备上运行卡片布局器,请您自行为子组件创建一个圆角Shape,不建议在安卓5.0以下的设备上开启圆"
+        注释 = "角." 编辑时信息 = "F6657, 0, 0, 0"
+        @安卓.窗口组件.布局配置 = "native_class = @安卓卡片布局基础类\nadd_child_enabled = true\n\nself\n{\n    attr\n    {\n        name = app.cardBackgroundColor\n        shown_name = \"卡片背景色\"\n        desc = \"设置卡片布局背景色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.cardCornerRadius\n        shown_name = \"卡片布局圆角角度\"\n        desc = \"设置卡片布局圆角角度\"\n        default_value = \"10\"\n        detail_type = dim\n        data_type = double\n    }\n\t\n    attr\n    {\n        name = app.cardElevation\n        shown_name = \"卡片布局阴影尺寸\"\n        desc = \"设置卡片布局阴影尺寸\"\n        default_value = \"10\"\n        detail_type = dim\n        data_type = double\n    }\n\t\n    attr\n    {\n        name = app.cardMaxElevation\n        shown_name = \"卡片布局最大阴影尺寸\"\n        desc = \"设置卡片布局最大阴影尺寸\"\n        default_value = \"10\"\n        detail_type = dim\n        data_type = double\n    }\t\n\t\t\n\t\t\n    attr\n    {\n        name = app.contentPadding\n        shown_name = \"卡片内容边距\"\n        desc = \"设置卡片内容边距\"\n        default_value = \"0\"\n        detail_type = dim\n        data_type = double\n    }\t\n\t\n    attr\n    {\n        name = app.contentPaddingLeft\n        shown_name = \"卡片内容左边距\"\n        desc = \"设置卡片内容左边距\"\n        detail_type = dim\n        data_type = double\n    }\n    attr\n    {\n        name = app.contentPaddingTop\n        shown_name = \"卡片内容顶边距\"\n        desc = \"设置卡片内容顶边距\"\n        detail_type = dim\n        data_type = double\n    }\n    attr\n    {\n        name = app.contentPaddingRight\n        shown_name = \"卡片内容右边距\"\n        desc = \"设置卡片内容右边距\"\n        detail_type = dim\n        data_type = double\n    }\n    attr\n    {\n        name = app.contentPaddingBottom\n        shown_name = \"卡片内容底边距\"\n        desc = \"设置卡片内容底边距\"\n        detail_type = dim\n        data_type = double\n    }\n\n    attr\n    {\n        name = app.cardPreventCornerOverlap\n        shown_name = \"卡片布局防重叠\"\n        desc = \"设置卡片布局是否开启防止布局内容覆盖圆角\"\n        data_type = boolean\n    }\t\n\t\n    attr\n    {\n        name = app.cardUseCompatPadding\n        shown_name = \"是否启用内边距\"\n        desc = \"设置卡片布局是否启用内边距\"\n        data_type = boolean\n    }\n}"
+        @文档 = "category = \"窗口组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (卡片布局器, HCardView, @dt<安卓卡片布局基础类>)
+    # 读写属性------
+
+    方法 卡片阴影高度 <公开 属性读 类型 = 小数 注释 = "取得卡片阴影高度." @禁止流程检查 = 真>
+    {
+        @ return (double)GetHCardView ().getCardElevation ();
+    }
+
+    方法 卡片阴影高度 <公开 属性写 注释 = "设置卡片布局阴影高度.">
+    参数 所欲设置阴影高度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHCardView ().setCardElevation ((float)@<所欲设置阴影高度>))
+    }
+
+    方法 卡片最大阴影高度 <公开 属性写 注释 = "设置卡片布局最大阴影高度.">
+    参数 所欲设置阴影高度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHCardView ().setMaxCardElevation ((float)@<所欲设置阴影高度>))
+    }
+
+    方法 卡片是否启用防重叠 <公开 属性读 类型 = 逻辑型 注释 = "取得卡片布局器是否开启防止重叠." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHCardView ().getPreventCornerOverlap ()
+    }
+
+    方法 卡片是否启用防重叠 <公开 属性写 注释 = "  设置是否防止子控件和本布局器的圆角之间的重叠." 注释 = "  请注意:因为安卓5.0之前与之后的圆角算法不同,所以导致本布局器在安卓5.0之前"
+            注释 = "的设备会出现子组件四角遮盖本布局器的圆角位置,所以请开启本属性.">
+    参数 是否启用圆角防重叠 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHCardView ().setPreventCornerOverlap (@<是否启用圆角防重叠>))
+    }
+
+    方法 卡片是否启用内边距 <公开 属性读 类型 = 逻辑型 注释 = "取得卡片布局器是否启用内边距." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHCardView ().getUseCompatPadding ()
+    }
+
+    方法 卡片是否启用内边距 <公开 属性写 注释 = "设置卡片布局器是否启用内边距." 注释 = "请注意:只有开启本属性,您所设置的内边距才会生效.">
+    参数 是否启用内边距 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHCardView ().setUseCompatPadding (@<是否启用内边距>))
+    }
+
+    方法 卡片圆角角度 <公开 属性读 类型 = 小数 注释 = "取得卡片圆角角度,单位弧度." @禁止流程检查 = 真>
+    {
+        @ return (double)GetHCardView ().getRadius ();
+    }
+
+    方法 卡片圆角角度 <公开 属性写 注释 = "设置卡片布局器圆角角度,单位弧度." 注释 = "由于在安卓api版本17中,圆角角度参数值设置为0将导致崩溃,所以该参数值必须大于0.">
+    参数 所欲设置圆角角度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHCardView ().setRadius ((float)Math.max (0.01, @<所欲设置圆角角度>)))
+    }
+
+    方法 卡片背景色 <公开 属性读 类型 = 整数 注释 = "取得卡片布局背景色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHCardView ().getCardBackgroundColor ()
+    }
+
+    方法 卡片背景色 <公开 属性写 注释 = "设置卡片布局背景色." @值细节类型 = 颜色>
+    参数 所欲设置背景色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHCardView ().setCardBackgroundColor (@<所欲设置背景色>))
+    }
+
+    方法 卡片下内边距 <公开 属性读 类型 = 整数 注释 = "取得卡片布局底内边距." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHCardView ().getContentPaddingBottom ()
+    }
+
+    方法 卡片上内边距 <公开 属性读 类型 = 整数 注释 = "取得卡片布局顶内边距." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHCardView ().getContentPaddingTop ()
+    }
+
+    方法 卡片左内边距 <公开 属性读 类型 = 整数 注释 = "取得卡片布局左内边距." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHCardView ().getContentPaddingLeft ()
+    }
+
+    方法 卡片右内边距 <公开 属性读 类型 = 整数 注释 = "取得卡片布局右内边距." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHCardView ().getContentPaddingRight ()
+    }
+
+    # 普通方法------
+
+    方法 置卡片内边距 <公开 注释 = "设置卡片布局内边距.">
+    参数 所欲设置左边距 <类型 = 整数 注释 = "所欲设置左边距离" @常量参数 = 真>
+    参数 所欲设置顶边距 <类型 = 整数 注释 = "所欲设置顶边距离" @常量参数 = 真>
+    参数 所欲设置右边距 <类型 = 整数 注释 = "所欲设置右边距离" @常量参数 = 真>
+    参数 所欲设置底边距 <类型 = 整数 注释 = "所欲设置底边距离" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHCardView ().setContentPadding (@<所欲设置左边距>, @<所欲设置顶边距>, @<所欲设置右边距>, @<所欲设置底边距>))
+    }
+}

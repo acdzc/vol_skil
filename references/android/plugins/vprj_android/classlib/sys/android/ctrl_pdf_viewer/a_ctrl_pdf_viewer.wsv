@@ -1,0 +1,774 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.PDF展示器 <注释 = "提供PDF展示器窗口组件">
+
+类 PDF展示器 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本组件用于载入PDF文档并进行显示." 注释 = "" 编辑时信息 = "3B7FC4, 0, 0, 0"
+        @文档 = "category = \"窗口组件\"" @java.导入 = "com.github.barteksc.pdfviewer.PDFView"
+        @安卓.外部库 = "pdf_viewer\\libs\\PDFLoad.jar,pdf_viewer\\libs\\PDFViewer.jar,pdf_viewer\\libs\\arm64-v8a\\libc++_shared.so,pdf_viewer\\libs\\arm64-v8a\\libjniPdfium.so,pdf_viewer\\libs\\arm64-v8a\\libmodft2.so,pdf_viewer\\libs\\arm64-v8a\\libmodpdfium.so,pdf_viewer\\libs\\arm64-v8a\\libmodpng.so"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-collections-28.0.0.jar" @安卓.编译时系统需求 = 28
+        @安卓.窗口组件.布局配置 = "native_class = com.github.barteksc.pdfviewer.PDFView\nicon = \"icon\\pdf.bmp\"\nadd_child_disabled = true\ndefault_event = \"文档页面改变\"\ncategory = \"扩展组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (PDF展示器, PDFView)
+    #
+    # 属性 ---
+
+    方法 按比例渲染 <公开 属性读 类型 = 逻辑型 注释 = "获取当前展示器按比例渲染是否启用." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().doRenderDuringScale()
+    }
+
+    方法 按比例渲染 <公开 属性写 注释 = "设置当前展示器按比例渲染是否启用.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetPDFView().enableRenderDuringScale(@<启用>);
+    }
+
+    方法 垂直滑动 <公开 属性读 类型 = 逻辑型 注释 = "获取当前展示器是否启用垂直滑动." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().isSwipeVertical()
+    }
+
+    方法 最大缩放级别 <公开 属性读 类型 = 小数 注释 = "获取当前展示器的最大缩放级别." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getMaxZoom()
+    }
+
+    方法 最大缩放级别 <公开 属性写 注释 = "设置当前展示器的最大缩放级别.">
+    参数 级别 <类型 = 小数 注释 = "最小值1.0">
+    {
+        @ GetPDFView().setMaxZoom((float)@<级别>);
+    }
+
+    方法 普通缩放级别 <公开 属性写 注释 = "设置当前展示器的普通缩放级别.">
+    参数 级别 <类型 = 小数 注释 = "最小值1.0">
+    {
+        @ GetPDFView().setMidZoom((float)@<级别>);
+    }
+
+    方法 普通缩放级别 <公开 属性读 类型 = 小数 注释 = "获取当前展示器的普通缩放级别." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getMidZoom()
+    }
+
+    方法 当前缩放级别 <公开 属性读 类型 = 小数 注释 = "获取当前展示器的当前缩放级别." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getZoom()
+    }
+
+    方法 当前缩放级别 <公开 属性写 注释 = "设置当前展示器的当前缩放级别.">
+    参数 级别 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>( GetPDFView().zoomTo((float)@<级别>) )
+    }
+
+    方法 当前纵向偏移 <公开 属性读 类型 = 小数 注释 = "获取当前展示器的当前纵向偏移位置." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getCurrentYOffset()
+    }
+
+    方法 当前横向偏移 <公开 属性读 类型 = 小数 注释 = "获取当前展示器的当前横向偏移位置." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getCurrentXOffset()
+    }
+
+    方法 当前页索引 <公开 属性读 类型 = 整数 注释 = "获取当前展示器的当前文档页." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getCurrentPage()
+    }
+
+    方法 总页数 <公开 属性读 类型 = 整数 注释 = "获取当前展示器所载入文档的总页数." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getPageCount()
+    }
+
+    方法 当前页填充屏幕 <公开 属性读 类型 = 逻辑型 注释 = "获取当前展示器的当前文档页是否填充满屏幕." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().pageFillsScreen()
+    }
+
+    方法 最小缩放级别 <公开 属性写 注释 = "设置当前展示器的最小缩放级别.">
+    参数 级别 <类型 = 小数 注释 = "最小值1.0">
+    {
+        @ GetPDFView().setMinZoom((float)@<级别>);
+    }
+
+    方法 最小缩放级别 <公开 属性读 类型 = 小数 注释 = "获取当前展示器的最小缩放级别." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getMinZoom()
+    }
+
+    方法 支持滑动 <公开 属性读 类型 = 逻辑型 注释 = "获取当前展示器是否支持滑动." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().isSwipeEnabled()
+    }
+
+    方法 是否处于缩放 <公开 属性读 类型 = 逻辑型 注释 = "获取当前展示器是否处于自定义的缩放级别." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().isZooming()
+    }
+
+    方法 支持滑动 <公开 属性写 注释 = "设置当前展示器是否支持滑动.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetPDFView().setSwipeEnabled(@<启用>);
+    }
+
+    方法 高质量显示 <公开 属性读 类型 = 逻辑型 注释 = "获取当前展示器是否启用高质量显示文档." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().isBestQuality()
+    }
+
+    方法 高质量显示 <公开 属性写 注释 = "设置当前展示器是否启用高质量显示文档.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetPDFView().useBestQuality(@<启用>);
+    }
+
+    方法 页面快照 <公开 属性读 类型 = 逻辑型 注释 = "获取当前展示器页面快照是否启用." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().doPageSnap()
+    }
+
+    方法 页面快照 <公开 属性写 注释 = "设置当前展示器页面快照是否启用.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetPDFView().setPageSnap(@<启用>);
+    }
+
+    方法 抗锯齿 <公开 属性读 类型 = 逻辑型 注释 = "获取当前展示器抗锯齿是否启用." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().isAntialiasing()
+    }
+
+    方法 抗锯齿 <公开 属性写 注释 = "设置当前展示器抗锯齿是否启用.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetPDFView().enableAntialiasing(@<启用>);
+    }
+
+    方法 渲染文档注释 <公开 属性写 注释 = "设置所欲加载PDF文档页面是否显示注释内容.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetPDFView().enableAnnotationRendering(@<启用>);
+    }
+
+    方法 渲染文档注释 <公开 属性读 类型 = 逻辑型 注释 = "获取所欲加载PDF文档页面是否显示注释内容." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().isAnnotationRendering()
+    }
+
+    方法 自动设置间距 <公开 属性读 类型 = 逻辑型 注释 = "获取当前展示器自动设置页面间距是否启用." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().doAutoSpacing()
+    }
+
+    方法 间距 <公开 属性读 类型 = 整数 注释 = "获取当前展示器页间距(单位:像素)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getSpacingPx()
+    }
+
+    方法 页面翻转 <公开 属性读 类型 = 逻辑型 注释 = "获取当前展示器页面翻转是否启用." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().doPageFling()
+    }
+
+    方法 页面翻转 <公开 属性写 注释 = "设置当前展示器页面翻转是否启用.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetPDFView().setPageFling(@<启用>);
+    }
+
+    方法 页面适配策略 <公开 属性读 类型 = PDF展示器页面适配策略 注释 = "获取当前页面展示器所使用的页面适配策略类型" @禁止流程检查 = 真>
+    {
+        @ com.github.barteksc.pdfviewer.util.FitPolicy fitPolicy = GetPDFView().getPageFitPolicy();
+        @ if (null != fitPolicy){
+        @     switch(fitPolicy){
+        @         case WIDTH : return 0;
+        @         case HEIGHT : return 1;
+        @         case BOTH : return 2;
+        @     }
+        @ }
+        @ return 2;
+    }
+
+    方法 页面适配策略 <公开 属性写 注释 = "设置当前页面展示器所使用的页面适配策略类型">
+    参数 策略 <类型 = PDF展示器页面适配策略>
+    {
+        @ GetPDFView().setPageFitPolicy(@<策略> == 0 ? com.github.barteksc.pdfviewer.util.FitPolicy.WIDTH : @<策略> == 1 ? com.github.barteksc.pdfviewer.util.FitPolicy.HEIGHT : @<策略> == 2 ? com.github.barteksc.pdfviewer.util.FitPolicy.BOTH : com.github.barteksc.pdfviewer.util.FitPolicy.BOTH);
+    }
+
+    # 普通方法 ---
+
+    方法 载入自资产文件 <公开 类型 = 逻辑型 注释 = "载入自资产文件的PDF文档." 返回值注释 = "返回是否载入成功." @禁止流程检查 = 真>
+    参数 文件名 <类型 = 文本型>
+    {
+        @ cgr = GetPDFView().fromAsset(@<文件名>);
+        @ setErrorListener();
+        @ return (cgr != null);
+    }
+
+    方法 取超链接列表 <公开 类型 = 文本列表类 注释 = "获取文档指定页的所有超链接." 注释 = "注意:使用本方法前确保已载入PDF文档,否则无法获取." @禁止流程检查 = 真>
+    参数 页索引 <类型 = 整数>
+    {
+        @ java.util.List<com.shockwave.pdfium.PdfDocument.Link> list = GetPDFView().getLinks(@<页索引>);
+        @ java.util.List<String> temp = new java.util.ArrayList<String>();
+        @ for(com.shockwave.pdfium.PdfDocument.Link link : list){
+        @     temp.add(link.getUri());
+        @ }
+        @ return temp;
+    }
+
+    方法 跳转指定页 <公开 注释 = "将当前文档展示器跳转至文档指定页索引处进行显示.">
+    参数 页索引 <类型 = 整数 注释 = "提供所欲显示文档页面的索引." @常量参数 = 真>
+    参数 启用动画 <类型 = 逻辑型 注释 = "是否启用页面切换的过渡动画." @默认值 = 真 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>( GetPDFView().jumpTo(@<页索引>, @<启用动画>) )
+    }
+
+    方法 释放资源 <公开 注释 = "释放所载入的文档资源,且当前展示器将会被重置.">
+    {
+        @ @m<RUN_UI_ACTION>( GetPDFView().recycle() )
+    }
+
+    方法 取文档目录 <公开 类型 = PDF文档目录列表类 注释 = "获取当前所载入PDF文档的目录列表." 注释 = "注意:使用本方法前确保已载入PDF文档,否则无法获取." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getTableOfContents()
+    }
+
+    方法 指定页适应宽度 <公开 注释 = "将指定文档页以适应屏幕宽度进行显示.">
+    参数 页索引 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>( GetPDFView().fitToWidth(@<页索引>) )
+    }
+
+    方法 动画缩放 <公开 注释 = "进行动画缩放.">
+    参数 级别 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>( GetPDFView().zoomWithAnimation((float)@<级别>) )
+    }
+
+    方法 动画缩放2 <公开 注释 = "根据指定横纵原点进行动画缩放.">
+    参数 横原点 <类型 = 小数 @常量参数 = 真>
+    参数 纵原点 <类型 = 小数 @常量参数 = 真>
+    参数 级别 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>( GetPDFView().zoomWithAnimation((float)@<横原点>, (float)@<纵原点>, (float)@<级别>) )
+    }
+
+    方法 移动至 <公开 注释 = "将当前展示器显示位置移动到指定位置.">
+    参数 横偏移 <类型 = 小数 @常量参数 = 真>
+    参数 纵偏移 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>( GetPDFView().moveTo((float)@<横偏移>, (float)@<纵偏移>) )
+    }
+
+    方法 动画重置缩放 <公开 注释 = "将缩放恢复至默认最小级别.">
+    {
+        @ @m<RUN_UI_ACTION>( GetPDFView().resetZoomWithAnimation() )
+    }
+
+    方法 重置缩放 <公开 注释 = "将缩放恢复至默认最小级别.">
+    {
+        @ @m<RUN_UI_ACTION>( GetPDFView().resetZoom() )
+    }
+
+    方法 取指定偏移页 <公开 类型 = 整数 注释 = "获取指定偏移处的页索引." 注释 = "注意:使用本方法前确保已载入PDF文档,否则无法获取." @嵌入式方法 = "">
+    参数 偏移 <类型 = 小数 注释 = "范围[0-1],取指定偏移处所在的页索引.">
+    {
+        @ @sn<this>.GetPDFView().getPageAtPositionOffset((float)@<偏移>)
+    }
+
+    方法 取指定页宽度 <公开 类型 = 小数 注释 = "获取文档指定页的宽度." 注释 = "注意:使用本方法前确保已载入PDF文档,否则无法获取." @嵌入式方法 = "">
+    参数 页索引 <类型 = 整数>
+    {
+        @ @sn<this>.GetPDFView().getPageSize(@<页索引>).getWidth()
+    }
+
+    方法 取指定页高度 <公开 类型 = 小数 注释 = "获取文档指定页的高度." 注释 = "注意:使用本方法前确保已载入PDF文档,否则无法获取." @嵌入式方法 = "">
+    参数 页索引 <类型 = 整数>
+    {
+        @ @sn<this>.GetPDFView().getPageSize(@<页索引>).getHeight()
+    }
+
+    方法 取文档描述 <公开 类型 = PDF文档描述类 注释 = "获取当前所载入PDF文档的描述信息." 注释 = "注意:使用本方法前确保已载入PDF文档,否则无法获取." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPDFView().getDocumentMeta()
+    }
+
+    方法 载入自文件 <公开 类型 = 逻辑型 注释 = "载入自文件对象的PDF文档." 返回值注释 = "返回是否载入成功." @禁止流程检查 = 真>
+    参数 文件对象 <类型 = 文件名类>
+    {
+        @ cgr = GetPDFView().fromFile(@<文件对象>);
+        @ setErrorListener();
+        @ return (cgr != null);
+    }
+
+    方法 载入自资源 <公开 类型 = 逻辑型 注释 = "载入自资源标识符的PDF文档." 返回值注释 = "返回是否载入成功." @禁止流程检查 = 真>
+    参数 文件资源 <类型 = 资源标识符类>
+    {
+        @ cgr = GetPDFView().fromUri(@<文件资源>);
+        @ setErrorListener();
+        @ return (cgr != null);
+    }
+
+    方法 载入自字节数组 <公开 类型 = 逻辑型 注释 = "载入自字节数组资源的PDF文档." 返回值注释 = "返回是否载入成功." @禁止流程检查 = 真>
+    参数 文件资源 <类型 = "字节 []">
+    {
+        @ cgr = GetPDFView().fromBytes(@<文件资源>);
+        @ setErrorListener();
+        @ return (cgr != null);
+    }
+
+    方法 载入自输入流 <公开 类型 = 逻辑型 注释 = "载入自输入流的PDF文档." 返回值注释 = "返回是否载入成功." @禁止流程检查 = 真>
+    参数 输入流对象 <类型 = 输入流>
+    {
+        @ cgr = GetPDFView().fromStream(@<输入流对象>);
+        @ setErrorListener();
+        @ return (cgr != null);
+    }
+
+    方法 置显示页 <公开 注释 = "设置所欲加载PDF文档的页索引." 注释 = "如不设置则默认加载所有页." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效." @嵌入式方法 = "">
+    参数 页 <类型 = 整数 @可扩展 = "">
+    {
+        @ @sn<this>.setPages(@<页>)
+    }
+
+    方法 置文档页改变滑动 <公开 注释 = "设置所欲加载PDF文档页面改变时滑动是否启用." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (null != cgr) cgr.enableSwipe(@<启用>);
+    }
+
+    方法 置双击手势启用 <公开 注释 = "设置所欲加载PDF文档页面是否启用双击手势." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (null != cgr) cgr.enableDoubletap(@<启用>);
+    }
+
+    方法 置渲染文档注释 <公开 注释 = "设置所欲加载PDF文档页面是否显示注释内容." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (null != cgr) cgr.enableAnnotationRendering(@<启用>);
+    }
+
+    方法 置默认显示页 <公开 注释 = "设置所欲加载PDF文档页面默认所欲显示的页索引." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 页索引 <类型 = 整数>
+    {
+        @ if (null != cgr) cgr.defaultPage(@<页索引>);
+    }
+
+    方法 置横向滚动 <公开 注释 = "设置是否允许文档横向滚动." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (null != cgr) cgr.swipeHorizontal(@<启用>);
+    }
+
+    方法 置抗锯齿 <公开 注释 = "设置是否启用抗锯齿." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (null != cgr) cgr.enableAntialiasing(@<启用>);
+    }
+
+    方法 置页间距 <公开 注释 = "设置文档页间距." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 间距值 <类型 = 整数>
+    {
+        @ if (null != cgr) cgr.spacing(@<间距值>);
+    }
+
+    方法 置自动设置页间距 <公开 注释 = "设置是否自动设置页面间距." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (null != cgr) cgr.autoSpacing(@<启用>);
+    }
+
+    方法 置文档页快照 <公开 注释 = "设置文档页快照是否启用." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (null != cgr) cgr.pageSnap(@<启用>);
+    }
+
+    方法 置文档页翻转 <公开 注释 = "设置文档页翻转是否启用." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (null != cgr) cgr.pageFling(@<启用>);
+    }
+
+    方法 置夜间模式 <公开 注释 = "设置是否启用夜间模式加载文档." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (null != cgr) cgr.nightMode(@<启用>);
+    }
+
+    方法 置文档密码口令 <公开 注释 = "设置所欲加载文档的密码(口令),用于加载被加密的PDF文档." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 密码 <类型 = 文本型>
+    {
+        @ if (null != cgr) cgr.password(@<密码>);
+    }
+
+    方法 置绘制监听 <公开 注释 = "设置加载PDF文档是否监听绘制事件." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用监听 <类型 = 逻辑型>
+    {
+        @ if (null != cgr){
+        @     if (@<启用监听>){
+        @         com.github.barteksc.pdfviewer.listener.OnDrawListener onDrawListener = new com.github.barteksc.pdfviewer.listener.OnDrawListener(){
+        @             @Override public void onLayerDrawn(android.graphics.Canvas canvas, float pageWidth, float pageHeight, int displayedPage) {
+        @                 @<文档绘制响应>(canvas, pageWidth, pageHeight, displayedPage);
+        @             }
+        @         };
+        @         cgr.onDraw(onDrawListener);
+        @     }else{
+        @         cgr.onDraw(null);
+        @     }
+        @ }
+    }
+
+    方法 置绘制全部监听 <公开 注释 = "设置加载PDF文档是否监听绘制全部事件." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用监听 <类型 = 逻辑型>
+    {
+        @ if (null != cgr){
+        @     if (@<启用监听>){
+        @         com.github.barteksc.pdfviewer.listener.OnDrawListener onDrawListener = new com.github.barteksc.pdfviewer.listener.OnDrawListener(){
+        @             @Override public void onLayerDrawn(android.graphics.Canvas canvas, float pageWidth, float pageHeight, int displayedPage) {
+        @                 @<文档绘制全部响应>(canvas, pageWidth, pageHeight, displayedPage);
+        @             }
+        @         };
+        @         cgr.onDrawAll(onDrawListener);
+        @     }else{
+        @         cgr.onDrawAll(null);
+        @     }
+        @ }
+    }
+
+    方法 置文档载入监听 <公开 注释 = "设置加载PDF文档是否监听载入完成事件." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用监听 <类型 = 逻辑型>
+    {
+        @ if (null != cgr){
+        @     if (@<启用监听>){
+        @         com.github.barteksc.pdfviewer.listener.OnLoadCompleteListener onLoadCompleteListener = new com.github.barteksc.pdfviewer.listener.OnLoadCompleteListener(){
+        @             @Override public void loadComplete(int nbPages) {
+        @                 @<文档已载入完毕>(nbPages);
+        @             }
+        @         };
+        @         cgr.onLoad(onLoadCompleteListener);
+        @     }else{
+        @         cgr.onLoad(null);
+        @     }
+        @ }
+    }
+
+    方法 置文档滚动监听 <公开 注释 = "设置加载PDF文档是否监听页面滚动事件." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用监听 <类型 = 逻辑型>
+    {
+        @ if (null != cgr){
+        @     if (@<启用监听>){
+        @         com.github.barteksc.pdfviewer.listener.OnPageScrollListener onPageScrollListener = new com.github.barteksc.pdfviewer.listener.OnPageScrollListener(){
+        @             @Override public void onPageScrolled(int page, float positionOffset) {
+        @                 @<文档被滚动>(page, positionOffset);
+        @             }
+        @         };
+        @         cgr.onPageScroll(onPageScrollListener);
+        @     }else{
+        @         cgr.onPageScroll(null);
+        @     }
+        @ }
+    }
+
+    方法 置文档页异常监听 <公开 注释 = "设置加载PDF文档是否监听文档页面异常事件." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用监听 <类型 = 逻辑型>
+    {
+        @ if (null != cgr){
+        @     if (@<启用监听>){
+        @         com.github.barteksc.pdfviewer.listener.OnPageErrorListener onPageErrorListener = new com.github.barteksc.pdfviewer.listener.OnPageErrorListener(){
+        @             @Override public void onPageError(int page, Throwable t) {
+        @                 @<文档页面异常>(page, t);
+        @             }
+        @         };
+        @         cgr.onPageError(onPageErrorListener);
+        @     }else{
+        @         cgr.onPageError(null);
+        @     }
+        @ }
+    }
+
+    方法 置文档页改变监听 <公开 注释 = "设置加载PDF文档是否监听所展示页发生改变事件." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用监听 <类型 = 逻辑型>
+    {
+        @ if (null != cgr){
+        @     if (@<启用监听>){
+        @         com.github.barteksc.pdfviewer.listener.OnPageChangeListener onPageChangeListener = new com.github.barteksc.pdfviewer.listener.OnPageChangeListener(){
+        @             @Override public void onPageChanged(int page, int pageCount) {
+        @                 @<文档页面改变>(page, pageCount);
+        @             }
+        @         };
+        @         cgr.onPageChange(onPageChangeListener);
+        @     }else{
+        @         cgr.onPageChange(null);
+        @     }
+        @ }
+    }
+
+    方法 置文档渲染监听 <公开 注释 = "设置加载PDF文档是否监听渲染事件." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用监听 <类型 = 逻辑型>
+    {
+        @ if (null != cgr){
+        @     if (@<启用监听>){
+        @         com.github.barteksc.pdfviewer.listener.OnRenderListener onRenderListener = new com.github.barteksc.pdfviewer.listener.OnRenderListener(){
+        @             @Override public void onInitiallyRendered(int nbPages) {
+        @                 @<文档开始渲染>(nbPages);
+        @             }
+        @         };
+        @         cgr.onRender(onRenderListener);
+        @     }else{
+        @         cgr.onRender(null);
+        @     }
+        @ }
+    }
+
+    方法 置文档触摸监听 <公开 注释 = "设置加载PDF文档是否监听触摸事件." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用监听 <类型 = 逻辑型>
+    {
+        @ if (null != cgr){
+        @     if (@<启用监听>){
+        @         com.github.barteksc.pdfviewer.listener.OnTapListener onTapListener = new com.github.barteksc.pdfviewer.listener.OnTapListener(){
+        @             @Override public boolean onTap(android.view.MotionEvent e) {
+        @                 return (@<文档被触摸>(e) != 0);
+        @             }
+        @         };
+        @         cgr.onTap(onTapListener);
+        @     }else{
+        @         cgr.onTap(null);
+        @     }
+        @ }
+    }
+
+    方法 置文档长触摸监听 <公开 注释 = "设置加载PDF文档是否监听长时间触摸事件." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用监听 <类型 = 逻辑型>
+    {
+        @ if (null != cgr){
+        @     if (@<启用监听>){
+        @         com.github.barteksc.pdfviewer.listener.OnLongPressListener onLongPressListener = new com.github.barteksc.pdfviewer.listener.OnLongPressListener(){
+        @             @Override public void onLongPress(android.view.MotionEvent e) {
+        @                 @<文档被长触摸>(e);
+        @             }
+        @         };
+        @         cgr.onLongPress(onLongPressListener);
+        @     }else{
+        @         cgr.onLongPress(null);
+        @     }
+        @ }
+    }
+
+    方法 置文档链接单击监听 <公开 注释 = "设置加载PDF文档是否监听超链接被单击事件." 注释 = "注意:使用本方法前确保已载入PDF文档,否则设置无效.">
+    参数 启用监听 <类型 = 逻辑型>
+    {
+        @ if (null != cgr){
+        @     if (@<启用监听>){
+        @         com.github.barteksc.pdfviewer.link.LinkHandler linkHandler = new com.github.barteksc.pdfviewer.link.LinkHandler(){
+        @             @Override public void handleLinkEvent(com.github.barteksc.pdfviewer.model.LinkTapEvent event) {
+        @                 if (null != event){
+        @                     String url = event.getLink().getUri();
+        @                     float originalX = event.getOriginalX();
+        @                     float originalY = event.getOriginalY();
+        @                     float documentX = event.getDocumentX();
+        @                     float documentY = event.getDocumentY();
+        @                     @<超链接被单击>(url, originalX, originalY, documentX, documentY, event.getMappedLinkRect());
+        @                 }
+        @             }
+        @         };
+        @         cgr.linkHandler(linkHandler);
+        @     }else{
+        @         cgr.linkHandler(null);
+        @     }
+        @ }
+    }
+
+    方法 展示文档 <公开 注释 = "所有设置完毕后调用本方法进行PDF文档展示." 注释 = "注意:使用本方法前确保已载入PDF文档,否则无法展示.">
+    {
+        @ if (null != cgr) cgr.load();
+    }
+
+    # 事件 ---
+
+    方法 文档绘制响应 <公开 定义事件 类型 = 整数 注释 = "绘制PDF过程中将会响应本事件.">
+    参数 画板对象 <类型 = 画板类>
+    参数 页宽度 <类型 = 小数 注释 = "当前绘制页的宽度.">
+    参数 页高度 <类型 = 小数 注释 = "当前绘制页的高度.">
+    参数 页索引 <类型 = 整数 注释 = "当前绘制页的索引.">
+
+    方法 文档绘制全部响应 <公开 定义事件 类型 = 整数 注释 = "绘制PDF文档全部时将会响应本事件.">
+    参数 画板对象 <类型 = 画板类>
+    参数 页宽度 <类型 = 小数 注释 = "当前绘制页的宽度.">
+    参数 页高度 <类型 = 小数 注释 = "当前绘制页的高度.">
+    参数 页索引 <类型 = 整数 注释 = "当前绘制页的索引.">
+
+    方法 文档已载入完毕 <公开 定义事件 类型 = 整数 注释 = "文档已载入完毕将响应本事件.">
+    参数 总页数 <类型 = 整数 注释 = "所载入文档的总页数.">
+
+    方法 文档被滚动 <公开 定义事件 类型 = 整数 注释 = "文档被滚动将响应本事件.">
+    参数 当前页 <类型 = 整数 注释 = "当前正在滚动的页索引">
+    参数 偏移 <类型 = 小数 注释 = "当前滚动偏移">
+
+    方法 文档发生异常 <公开 定义事件 类型 = 整数 注释 = "当前所载入文档发生异常将会响应本事件.">
+    参数 异常对象 <类型 = 可俘获异常类>
+
+    方法 文档页面异常 <公开 定义事件 类型 = 整数 注释 = "当前所载入文档页发生异常将会响应本事件.">
+    参数 当前页 <类型 = 整数 注释 = "发生异常的页面索引.">
+    参数 异常对象 <类型 = 可俘获异常类>
+
+    方法 文档页面改变 <公开 定义事件 类型 = 整数 注释 = "当前所载入文档页发生改变将会响应本事件.">
+    参数 当前页 <类型 = 整数 注释 = "当前页索引.">
+    参数 总页数 <类型 = 整数 注释 = "所载入文档的总页数.">
+
+    方法 文档开始渲染 <公开 定义事件 类型 = 整数 注释 = "当前所载入文档开始渲染时将响应本事件.">
+    参数 总页数 <类型 = 整数 注释 = "所载入文档的总页数.">
+
+    方法 文档被触摸 <公开 定义事件 类型 = 整数 注释 = "当前所载入文档被触摸时将响应本事件.">
+    参数 动作对象 <类型 = 动作事件类>
+
+    方法 文档被长触摸 <公开 定义事件 类型 = 整数 注释 = "当前所载入文档被长时间触摸时将响应本事件.">
+    参数 动作对象 <类型 = 动作事件类>
+
+    方法 超链接被单击 <公开 定义事件 类型 = 整数 注释 = "当前所载入文档中的超链接被单击将会响应本事件.">
+    参数 地址 <类型 = 文本型 注释 = "所单击的超链接地址.">
+    参数 当前横坐标 <类型 = 小数>
+    参数 当前纵坐标 <类型 = 小数>
+    参数 文档横坐标 <类型 = 小数>
+    参数 文档纵坐标 <类型 = 小数>
+    参数 链接范围 <类型 = 小数矩形类>
+
+    #
+    # 相关嵌入行 ---
+    # @ private com.github.barteksc.pdfviewer.PDFView.Configurator cgr = null; //配置对象.
+    #
+    # @ public void setPages(int... pages){
+    # @     if (this.cgr != null)
+    # @         this.cgr.pages(pages);
+    # @ }
+    #
+    # @ void setErrorListener(){ //默认挂接上异常监听事件.
+    # @     com.github.barteksc.pdfviewer.listener.OnErrorListener listener = new com.github.barteksc.pdfviewer.listener.OnErrorListener(){
+    # @         @Override public void onError(Throwable t){
+    # @             @<文档发生异常>(t);
+    # @         }
+    # @     };
+    # @     if (this.cgr != null) this.cgr.onError(listener);
+    # @ }
+}
+
+# ---
+
+类 PDF展示器页面适配策略 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 适应宽度 <公开 值 = 0>
+    常量 适应高度 <公开 值 = 1>
+    常量 适应宽高 <公开 值 = 2>
+}
+
+# ---
+
+类 PDF文档目录类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示PDF文档中的目录对象." @文档 = "category = \"辅助类\""
+        @别名 = "com.shockwave.pdfium.PdfDocument.Bookmark" @强制依赖 = "PDF展示器" @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 是否拥有子目录 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前目录对象是否拥有子项." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档目录类>
+    {
+        @ @<欲操作本对象>.hasChildren()
+    }
+
+    方法 标题 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前目录对象的标题文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档目录类>
+    {
+        @ @<欲操作本对象>.getTitle()
+    }
+
+    方法 页索引 <公开 静态 属性读 类型 = 长整数 注释 = "获取当前目录对象所指向的文档页索引." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档目录类>
+    {
+        @ @<欲操作本对象>.getPageIdx()
+    }
+
+    # 方法 ---
+
+    方法 取子目录 <公开 静态 类型 = PDF文档目录列表类 注释 = "获取当前目录对象包含的所有子项列表." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档目录类>
+    {
+        @ @<欲操作本对象>.getChildren()
+    }
+}
+
+# ---
+
+类 PDF文档目录集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "PDF文档目录类,PDF文档目录枚举器类">
+
+类 PDF文档目录数据集类 <公开 基础类 = 数据集模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "PDF文档目录类,PDF文档目录集合类">
+
+类 PDF文档目录枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "PDF文档目录类">
+
+类 PDF文档目录列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\""
+        @模板实现类 = "PDF文档目录类, PDF文档目录集合类, PDF文档目录列表枚举器类">
+
+类 PDF文档目录列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = " ★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "PDF文档目录类, PDF文档目录枚举器类">
+
+类 PDF文档目录数组类 <公开 基础类 = 数组列表模板类 注释 = " ★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\"" @模板实现类 = "PDF文档目录类, PDF文档目录列表类">
+
+类 PDF文档描述类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示PDF文档的描述对象." @文档 = "category = \"辅助类\""
+        @别名 = "com.shockwave.pdfium.PdfDocument.Meta" @强制依赖 = "PDF展示器" @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 主题 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前描述对象的主题信息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档描述类>
+    {
+        @ @<欲操作本对象>.getSubject()
+    }
+
+    方法 关键词 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前描述对象的关键词信息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档描述类>
+    {
+        @ @<欲操作本对象>.getKeywords()
+    }
+
+    方法 标题 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前描述对象的标题文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档描述类>
+    {
+        @ @<欲操作本对象>.getTitle()
+    }
+
+    方法 作者 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前描述对象的作者信息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档描述类>
+    {
+        @ @<欲操作本对象>.getAuthor()
+    }
+
+    方法 构建者 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前描述对象的建立者信息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档描述类>
+    {
+        @ @<欲操作本对象>.getCreator()
+    }
+
+    方法 构建日期 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前描述对象的建立日期信息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档描述类>
+    {
+        @ @<欲操作本对象>.getCreationDate()
+    }
+
+    方法 模日期 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前描述对象的模日期信息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档描述类>
+    {
+        @ @<欲操作本对象>.getModDate()
+    }
+
+    方法 生成者 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前描述对象的生成者信息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = PDF文档描述类>
+    {
+        @ @<欲操作本对象>.getProducer()
+    }
+}
+
+#

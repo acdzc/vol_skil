@@ -1,0 +1,454 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.富文本 <编辑时信息 = "EA1A0, 0, 0, 0"
+        @服务器.导入 = "github.com/yuin/goldmark\ngithub.com/yuin/goldmark/renderer\ngithub.com/yuin/goldmark/extension\ngithub.com/yuin/goldmark/parser\ngithub.com/yuin/goldmark/renderer/html > mdhtml\ngithub.com/yuin/goldmark/util > mdutil\ngithub.com/yuin/goldmark/ast > md_ast">
+
+类 MD渲染接口 <公开 基础类 = 基础接口 编辑时信息 = "9E503, 0, 0, 0" @别名 = "goldmark.Markdown" @别名类型 = 本地参考类型>
+{
+    方法 创建 <公开 静态 类型 = MD渲染接口 @嵌入式方法 = "">
+    参数 选项 <类型 = MD解析选项 @可扩展 = "">
+    {
+        @ goldmark.New(goldmark.WithParserOptions(parser.WithAutoHeadingID()),@<选项>)
+    }
+
+    方法 添加自定义渲染器 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MD渲染接口>
+    参数 渲染器对象 <@匹配类型 = 通用类>
+    参数 优先级 <类型 = 整数 注释 = "数值越大优先级越高" @默认值 = 500>
+    {
+        @ @<当前对象>.Renderer().AddOptions(renderer.WithNodeRenderers(mdutil.Prioritized(@<渲染器对象>, @<优先级>)))
+    }
+
+    方法 到HTML <公开 静态 类型 = 文本型 注释 = "将指定的Markdown转换为HTML" 返回值注释 = "失败返回空文本" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = MD渲染接口>
+    参数 欲渲染的数据 <类型 = "字节 []" 注释 = "提供Markdown数据">
+    参数 错误信息 <类型 = 错误接口地址 注释 = "如果不为空对象失败将返回错误信息" @默认值 = 空对象>
+    {
+        @ var buf bytes.Buffer
+        @ err := @<当前对象>.Convert(@<欲渲染的数据>, &buf)
+        @ if err != nil {
+        @    @<错误接口地址.写>(@<错误信息>,err)
+        @    return ""
+        @ }
+        @ return buf.String()
+    }
+}
+
+类 MD解析选项 <公开 编辑时信息 = "CD787, 0, 0, 0" @文档 = "category = \"辅助类\"" @别名 = "goldmark.Option" @别名类型 = 本地值类型>
+{
+    方法 启用扩展 <公开 静态 类型 = MD解析选项 注释 = "启用常用扩展支持" @嵌入式方法 = "">
+    参数 扩展接口 <类型 = MD扩展接口 @可扩展 = "">
+    {
+        @ goldmark.WithExtensions(@<扩展接口>)
+    }
+
+    方法 配置渲染选项 <公开 静态 类型 = MD解析选项 注释 = "配置HTML渲染选项" @嵌入式方法 = "">
+    参数 选项接口 <类型 = MD渲染选项接口 @可扩展 = "">
+    {
+        @ goldmark.WithRendererOptions(@<选项接口>)
+    }
+}
+
+类 MD渲染选项接口 <公开 基础类 = 基础接口 @别名 = "renderer.Option" @文档 = "category = \"接口\"" @别名类型 = 本地参考类型>
+{
+    方法 启用原始HTML <公开 静态 类型 = MD渲染选项接口 注释 = "允许原始HTML通过（注意：在不安全环境中使用需谨慎）" @嵌入式方法 = "">
+    {
+        @ mdhtml.WithUnsafe()
+    }
+
+    方法 启用换行 <公开 静态 类型 = MD渲染选项接口 注释 = "将Markdown文件中的回车替换为<br>换行符." @嵌入式方法 = "">
+    {
+        @ mdhtml.WithHardWraps()
+    }
+
+    方法 启用XHTML <公开 静态 类型 = MD渲染选项接口 注释 = "使用XHTML格式" @嵌入式方法 = "">
+    {
+        @ mdhtml.WithXHTML()
+    }
+}
+
+类 MD扩展接口 <公开 基础类 = 基础接口 注释 = "启用的扩展越少渲染速度越快,建议根据自己的需求来启用需要的扩展." 编辑时信息 = "DFFF2, 0, 0, 0" @别名类型 = 本地参考类型
+        @文档 = "category = \"接口\"" @别名 = "goldmark.Extender">
+{
+    方法 启用GitHub风格 <公开 静态 类型 = MD扩展接口 注释 = "用于支持GitHub风格Markdown脚本" @嵌入式方法 = "">
+    {
+        @ extension.GFM
+    }
+
+    方法 启用脚注 <公开 静态 类型 = MD扩展接口 注释 = "启用Markdown脚注" @嵌入式方法 = "">
+    {
+        @ extension.Footnote
+    }
+
+    方法 启用智能排版 <公开 静态 类型 = MD扩展接口 注释 = "启用Markdown智能排版" @嵌入式方法 = "">
+    {
+        @ extension.Typographer
+    }
+
+    方法 启用表格 <公开 静态 类型 = MD扩展接口 注释 = "启用Markdown表格" @嵌入式方法 = "">
+    {
+        @ extension.Table
+    }
+
+    方法 启用删除线 <公开 静态 类型 = MD扩展接口 注释 = "启用Markdown删除线" @嵌入式方法 = "">
+    {
+        @ extension.Strikethrough
+    }
+
+    方法 启用任务列表 <公开 静态 类型 = MD扩展接口 注释 = "启用Markdown任务列表" @嵌入式方法 = "">
+    {
+        @ extension.TaskList
+    }
+
+    方法 启用Emoji <公开 静态 类型 = MD扩展接口 注释 = "启用Emoji表情支持" 编辑时信息 = "4D78F, 0, 0, 0" @嵌入式方法 = ""
+            @服务器.导入 = "github.com/yuin/goldmark-emoji > md_emoji">
+    {
+        @ md_emoji.Emoji
+    }
+
+    方法 启用自动超链接 <公开 静态 类型 = MD扩展接口 注释 = "自动解析看起来像超链接的文本" @嵌入式方法 = "">
+    {
+        @ extension.Linkify
+    }
+
+    方法 启用代码高亮支持 <公开 静态 类型 = MD扩展接口 注释 = "会自动使用内置的样式对代码进行高亮处理" 编辑时信息 = "7FFF8, 0, 0, 0" @嵌入式方法 = ""
+            @服务器.导入 = "github.com/yuin/goldmark-highlighting/v2 > highlighting">
+    {
+        @ highlighting.Highlighting
+    }
+
+    方法 启用figure标签 <公开 静态 类型 = MD扩展接口 注释 = "使用将图片和附带文本放到figure标签中." 注释 = "MD文本：" 注释 = " ![Picture of Oscar.](/path/to/cat.jpg)"
+            注释 = " Awesome caption about **Oscar** the kitty." 注释 = "输出：" 注释 = " <figure>"
+            注释 = " <img src=\"/path/to/cat.jpg\" alt=\"Picture of Oscar.\" />"
+            注释 = " <figcaption><p>Awesome caption about <strong>Oscar</strong> the kitty.</p></figcaption>" 注释 = " </figure>"
+            @嵌入式方法 = "" @服务器.导入 = "github.com/mangoumbrella/goldmark-figure > figure">
+    {
+        @ figure.Figure
+    }
+
+    方法 启用维基超链接 <公开 静态 类型 = MD扩展接口 注释 = "启用支持解析 [[...]],维基百科样式的超链接." 编辑时信息 = "2E50A, 0, 0, 0" @嵌入式方法 = ""
+            @服务器.导入 = "go.abhg.dev/goldmark/wikilink">
+    {
+        @ &wikilink.Extender{}
+    }
+
+    方法 启用Mermaid图表 <公开 静态 类型 = MD扩展接口 编辑时信息 = "5793D, 0, 0, 0" @嵌入式方法 = "" @服务器.导入 = "go.abhg.dev/goldmark/mermaid">
+    {
+        @ &mermaid.Extender{}
+    }
+
+    方法 启用标题锚点 <公开 静态 类型 = MD扩展接口 注释 = "启用后所有标题自动生产锚点链接" 编辑时信息 = "535DF, 0, 0, 0" @服务器.导入 = "go.abhg.dev/goldmark/anchor"
+            @嵌入式方法 = "">
+    {
+        @ &anchor.Extender{}
+    }
+
+    方法 启用DIV <公开 静态 类型 = MD扩展接口 注释 = "MD文本:" 注释 = " :::{.blue}" 注释 = " ## DIV块" 注释 = " 现在位于一个带有CSS类\"blue\"的div中,可用于设置此块的样式."
+            注释 = " :::{#insideme .red data=\"important\"}" 注释 = " div可以嵌套并设置ID等属性" 注释 = " :::" 注释 = " :::" 注释 = "输出："
+            注释 = " <div data-fence=\"0\" class=\"blue\">" 注释 = " <h2 id=\"div\">DIV块</h2>"
+            注释 = " <p>现在位于一个带有CSS类\"blue\"的div中,可用于设置此块的样式.</p>" 注释 = " <div data-fence=\"1\" id=\"insideme\" class=\"red\">"
+            注释 = " <p>div可以嵌套并设置ID等属性</p>" 注释 = " </div>" 注释 = " </div>" 编辑时信息 = "64358, 0, 0, 0" @嵌入式方法 = ""
+            @服务器.导入 = "github.com/stefanfritsch/goldmark-fences > fences">
+    {
+        @ &fences.Extender{}
+    }
+
+    方法 启用D2图表 <公开 静态 类型 = MD扩展接口 编辑时信息 = "7FFF8, 0, 0, 0" @嵌入式方法 = "" @服务器.导入 = "github.com/FurqanSoftware/goldmark-d2 > d2">
+    {
+        @ &d2.Extender{}
+    }
+}
+
+类 MD代码高亮选项接口 <公开 基础类 = 基础接口 折叠 编辑时信息 = "9CA11, 0, 0, 0" @别名类型 = 本地参考类型 @文档 = "category = \"接口\""
+        @服务器.导入 = "github.com/alecthomas/chroma/v2/formatters/html > chromahtml\ngithub.com/yuin/goldmark-highlighting/v2 > highlighting"
+        @别名 = "highlighting.Option">
+{
+    方法 置输出格式 <公开 静态 类型 = MD代码高亮选项接口 @嵌入式方法 = "">
+    参数 带CSS类 <类型 = 逻辑型 注释 = "生成带有CSS类的HTML标签(如 <span class=\"keyword\">),而非内联样式." @默认值 = 真>
+    参数 显示行号 <类型 = 逻辑型 注释 = "是否在嵌入的代码块中显示行号" @默认值 = 真>
+    {
+        @ highlighting.WithFormatOptions(chromahtml.WithClasses(@<带CSS类>),chromahtml.WithLineNumbers(@<显示行号>))
+    }
+
+    方法 自定义渲染器 <公开 静态 注释 = "用于控制代码块外层的HTML结构." 注释 = "在本方法的子语句体内:" 注释 = "    1、调用\"取缓冲接口\"取出用于渲染HTML标签的接口对象."
+            注释 = "    2、调用\"取进入状态\"用于判断当前是否正在进入节点." 注释 = "    3、调用\"取语言类型\"用于取出当前代码块的语言类型." 编辑时信息 = "84356, 0, 0, 0"
+            @嵌入式方法 = "name = WithWrapperRenderer\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \" })\"">
+    参数 欲设置的选项 <类型 = MD代码高亮选项接口 @需求类型 = 可写入变量>
+    {
+        @ @<欲设置的选项> = highlighting.WithWrapperRenderer(func(vol_h_w mdutil.BufWriter, vol_h_ctx highlighting.CodeBlockContext, vol_entering bool) {
+    }
+
+    方法 取缓冲接口 <公开 静态 类型 = MD缓冲写出接口 返回值注释 = "返回的接口用于渲染时输出HTML标签信息" 编辑时信息 = "7793B, 0, 0, 0"
+            @嵌入式方法 = "parent = \"WithWrapperRenderer\"">
+    {
+        @ vol_h_w
+    }
+
+    方法 取进入状态 <公开 静态 类型 = 逻辑型 注释 = "返回真表示正在进入节点,如HTML的<div>." 注释 = "返回假表示离开节点,如 HTML的</div>." 编辑时信息 = "7D78C, 0, 0, 0"
+            @嵌入式方法 = "parent = \"WithWrapperRenderer\"">
+    {
+        @ vol_entering
+    }
+
+    方法 取语言类型 <公开 静态 类型 = "字节[]" 注释 = "取出代码块的语言类型(如\"go\", \"python\"等)." 编辑时信息 = "86BC1, 0, 0, 0"
+            @嵌入式方法 = "parent = \"WithWrapperRenderer\"">
+    参数 逻辑地址 <类型 = 逻辑型地址 注释 = "如果不为空对象将返回是否设置了语言类型" @默认值 = 空对象>
+    {
+        @ @m<CALL_RET_V_BOOL>([]byte, @<逻辑地址>, vol_h_ctx.Language())
+    }
+
+    方法 自定义渲染器2 <公开 静态 类型 = MD代码高亮选项接口 注释 = "用于控制代码块外层的HTML结构" @嵌入式方法 = "">
+    参数 渲染方法 <@匹配方法 = "渲染模板方法">
+    {
+        @ highlighting.WithWrapperRenderer(@<渲染方法>)
+    }
+
+    方法 渲染模板方法 <公开 静态>
+    参数 缓冲接口 <类型 = MD缓冲写出接口 注释 = "可用于渲染时输出HTML标签信息">
+    参数 环境 <类型 = MD代码高亮环境接口 注释 = "通过环境对象可以取出当前语言类型.">
+    参数 进入状态 <类型 = 逻辑型 注释 = "返回真表示正在进入节点,如HTML的<div>." 注释 = "返回假表示离开节点,如 HTML的</div>.">
+    {
+        抛出异常 ("请调用自己的渲染模板方法")
+    }
+}
+
+类 MD代码高亮环境接口 <基础类 = 基础接口 编辑时信息 = "A50CD, 0, 0, 0" @别名类型 = 本地参考类型 @文档 = "category = \"接口\""
+        @服务器.导入 = "github.com/yuin/goldmark-highlighting/v2 > highlighting" @别名 = "highlighting.CodeBlockContext">
+{
+    方法 取语言类型 <公开 静态 类型 = "字节[]" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MD代码高亮环境接口>
+    参数 逻辑地址 <类型 = 逻辑型地址 注释 = "如果不为空对象将返回是否设置了语言类型" @默认值 = 空对象>
+    {
+        @ @m<CALL_RET_V_BOOL>([]byte, @<逻辑地址>, @<当前对象>.Language())
+    }
+}
+
+类 MD代码高亮扩展类 <公开 注释 = "用于自定义代码高亮" 编辑时信息 = "535DF, 0, 0, 0"
+        @服务器.导入 = "github.com/yuin/goldmark-highlighting/v2 > highlighting">
+{
+    方法 创建 <公开 静态 类型 = MD扩展接口 @嵌入式方法 = "">
+    参数 选项 <类型 = MD代码高亮选项接口 @可扩展 = "">
+    {
+        @ highlighting.NewHighlighting(@<选项>)
+    }
+
+    方法 生成CSS <公开 静态 类型 = 文本型 注释 = "用于生产代码编辑器所需的CSS颜色值." 编辑时信息 = "3FFFC, 0, 0, 0"
+            @服务器.导入 = "github.com/alecthomas/chroma/v2/formatters/html > chromahtml\ngithub.com/alecthomas/chroma/v2" @禁止流程检查 = 真>
+    参数 背景和文本色 <类型 = 文本型 注释 = "设置整个代码块的背景和默认文字颜色,设置两个颜色可用空格隔开." 注释 = "比如\"#cccccc bg:#1d1d1d\",前者为文本色,后者为背景色."
+            编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 普通注释 <类型 = 文本型 注释 = "设置普通注释颜色" 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 特殊注释 <类型 = 文本型 注释 = "设置特殊注释颜色,比如文档标记." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 常规关键字 <类型 = 文本型 注释 = "设置常规关键字的颜色,如\"if, for, return\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 声明性关键字 <类型 = 文本型 注释 = "设置声明关键词颜色,如\"var, func, class\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 命名空间关键字 <类型 = 文本型 注释 = "设置命名空间相关关键字颜色,如\"using, import, package\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 类型关键字 <类型 = 文本型 注释 = "设置类型关键字颜色,如\"int, string, struct\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 普通操作符 <类型 = 文本型 注释 = "设置普通操作符颜色,如\"+, -, *, =\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 单词形操作符 <类型 = 文本型 注释 = "设置单词形操作符颜色,如\"and, or, not\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 类名 <类型 = 文本型 注释 = "设置类名颜色,如\"class MyClass { ... }\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 内置名称 <类型 = 文本型 注释 = "设置内置名称颜色,如\"len, print, this\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 函数名 <类型 = 文本型 注释 = "设置函数名颜色,如\"func calculate() { ... }\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 异常名 <类型 = 文本型 注释 = "设置异常名颜色,如\"throw new Error()\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 变量名 <类型 = 文本型 注释 = "设置变量名颜色,如\"var count = 0\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 字符串立即数 <类型 = 文本型 注释 = "设置字符串立即数颜色,如\"Hello World\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 数值立即数 <类型 = 文本型 注释 = "设置数值立即数颜色,如\"42, 3.14\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    参数 逻辑立即数 <类型 = 文本型 注释 = "设置逻辑立即数颜色,如\"true\", \"false\"." 编辑时信息 = "3FFFC, 0, 0, 0" "">
+    {
+        @ var css bytes.Buffer
+        @ formatter := chromahtml.New(chromahtml.WithClasses(true))
+        @ style := chroma.MustNewStyle("monokai", chroma.StyleEntries{
+        @   chroma.Background:           @<背景和文本色>,
+        @   chroma.Comment:              @<普通注释>,
+        @   chroma.CommentSpecial:       @<特殊注释>,
+        @   chroma.Keyword:              @<常规关键字>,
+        @   chroma.KeywordDeclaration:   @<声明性关键字>,
+        @   chroma.KeywordNamespace:     @<命名空间关键字>,
+        @   chroma.KeywordType:          @<类型关键字>,
+        @   chroma.Operator:             @<普通操作符>,
+        @   chroma.OperatorWord:         @<单词形操作符>,
+        @   chroma.NameClass:            @<类名>,
+        @   chroma.NameBuiltin:          @<内置名称>,
+        @   chroma.NameFunction:         @<函数名>,
+        @   chroma.NameException:        @<异常名>,
+        @   chroma.NameVariable:         @<变量名>,
+        @   chroma.LiteralString:        @<字符串立即数>,
+        @   chroma.LiteralNumber:        @<数值立即数>,
+        @   chroma.LiteralStringBoolean: @<逻辑立即数>,
+        @ })
+        @ formatter.WriteCSS(&css, style)
+        @ return css.String()
+    }
+}
+
+类 MD自定义渲染扩展类 <公开>
+{
+
+    # @begin
+    # func (@an<pobjThis> @sn<current_class>)Extend(m goldmark.Markdown) {
+    #     @<开始扩展>(m)
+    # }
+    # @end
+
+    变量 扩展接口 <公开 类型 = MD扩展接口 @接口 = 真>
+
+    方法 开始扩展 <公开 定义事件 类型 = 整数>
+    参数 渲染接口 <类型 = MD渲染接口>
+}
+
+类 MD自定义渲染器类 <公开 编辑时信息 = "A35DA, 0, 0, 0" @服务器.导入 = "github.com/yuin/goldmark/renderer">
+{
+
+    # @begin
+    # func(@an<pobjThis> @sn<current_class>) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
+    #     @<开始渲染>(reg)
+    #     return
+    # }
+    # @end
+
+    方法 开始渲染 <公开 定义事件 类型 = 整数>
+    参数 渲染接口 <类型 = MD节点渲染接口>
+}
+
+类 MD节点渲染接口 <公开 基础类 = 基础接口 编辑时信息 = "A7938, 0, 0, 0" @服务器.导入 = "github.com/yuin/goldmark/renderer"
+        @别名 = "renderer.NodeRendererFuncRegisterer" @文档 = "category = \"接口\"" @别名类型 = 本地参考类型>
+{
+    方法 注册 <公开 静态 注释 = "注册各种Markdown标签的自定义渲染方法" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MD节点渲染接口>
+    参数 欲渲染的标签 <类型 = MD标签>
+    参数 渲染方法 <注释 = "在此模板方法中进行具体的渲染工作" @匹配方法 = "MD渲染模板方法">
+    {
+        @ func() {
+        @     f := @<渲染方法>
+        @     NodeRendererFunc := func(writer mdutil.BufWriter, source []byte, n md_ast.Node, entering bool) (ast md_ast.WalkStatus,err error) { ast = f(writer, source, n,entering, &err); return }
+        @    @<当前对象>.Register(vol.Choose(int(@<欲渲染的标签>),md_ast.KindHeading,md_ast.KindLink,md_ast.KindImage,md_ast.KindList,md_ast.KindListItem,md_ast.KindDocument,md_ast.KindParagraph,md_ast.KindThematicBreak,md_ast.KindBlockquote,md_ast.KindHTMLBlock,md_ast.KindText,md_ast.KindCodeSpan,md_ast.KindEmphasis,md_ast.KindAutoLink),NodeRendererFunc)
+        @ }()
+    }
+
+    方法 MD渲染模板方法 <公开 静态 类型 = MD遍历状态 注释 = "通过本方法进行具体的渲染操作" 返回值注释 = "返回当前渲染的遍历状态">
+    参数 写出接口 <类型 = MD缓冲写出接口 注释 = "用于渲染时输出HTML标签信息">
+    参数 MD原始数据 <类型 = "字节 []" 注释 = "欲渲染的MD原始数据">
+    参数 MD节点 <类型 = MD节点接口 注释 = "返回MD节点接口">
+    参数 进入节点 <类型 = 逻辑型 注释 = "返回真表示正在进入节点,如HTML的<div>." 注释 = "返回假表示离开节点,如 HTML的</div>.">
+    参数 错误信息 <类型 = 错误接口地址 注释 = "如果发生错误用于返回错误信息" "">
+    {
+        抛出异常 ("请定义使用自己的MD渲染模板方法")
+        返回 (MD遍历状态.继续遍历)
+    }
+}
+
+类 MD遍历状态 <公开 编辑时信息 = "8942D, 0, 0, 0" @别名 = "md_ast.WalkStatus" @文档 = "category = \"常量\"" @别名类型 = 本地值类型>
+{
+    常量 停止遍历 <公开 类型 = MD遍历状态 值 = @md_ast.WalkStop>
+    常量 禁止遍历子节点 <公开 类型 = MD遍历状态 值 = @md_ast.WalkSkipChildren>
+    常量 继续遍历 <公开 类型 = MD遍历状态 值 = @md_ast.WalkContinue>
+}
+
+类 MD列表节点类 <公开 基础类 = MD节点接口 注释 = "MD文档中列表节点." @别名 = "md_ast.List" @文档 = "category = \"节点\"" @类用途 = 禁止创建对象 @别名类型 = 本地类>
+{
+    方法 为有序列表 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MD列表节点类>
+    {
+        @ @<当前对象>.IsOrdered() 
+    }
+}
+
+类 MD图片节点类 <公开 基础类 = MD节点接口 注释 = "MD文档中图片节点." @别名 = "md_ast.Image" @文档 = "category = \"节点\"" @类用途 = 禁止创建对象 @别名类型 = 本地类>
+{
+    变量 替代数据 <公开 类型 = "字节 []" 注释 = "取出图片的alt数据" @输出名 = "Title">
+    变量 图片URL <公开 类型 = "字节 []" 注释 = "取出图片的URL地址" @输出名 = "Destination">
+}
+
+类 MD超链接节点类 <公开 基础类 = MD节点接口 注释 = "MD文档中普通的超链接节点." @别名 = "md_ast.Link" @文档 = "category = \"节点\"" @类用途 = 禁止创建对象 @别名类型 = 本地类>
+{
+    变量 URL <公开 类型 = "字节 []" 注释 = "取出超链接URL地址" @输出名 = "Destination">
+    变量 标题 <公开 类型 = "字节 []" 注释 = "取出超链接标题" @输出名 = "Title">
+}
+
+类 MD标题节点类 <公开 基础类 = MD节点接口 注释 = "MD文档中的标题节点" @别名 = "md_ast.Heading" @文档 = "category = \"节点\"" @别名类型 = 本地类 @类用途 = 禁止创建对象>
+{
+    变量 级别 <公开 类型 = 整数 注释 = "范围1-6,分别表示H1到H6." @输出名 = "Level">
+}
+
+类 MD文本节点类 <公开 基础类 = MD节点接口 注释 = "MD文档中的任意一串普通文本.都表示MD文本节点." @别名 = "md_ast.Text" @文档 = "category = \"节点\"" @类用途 = 禁止创建对象
+        @别名类型 = 本地类>
+{
+    方法 取渲染数据 <公开 静态 类型 = "字节[]" 注释 = "取出需要被渲染的数据(也就是需要被渲染的文本)" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MD文本节点类>
+    参数 当前MD数据 <类型 = "字节 []">
+    {
+        @ @<当前对象>.Segment.Value(@<当前MD数据>)
+    }
+}
+
+类 MDHTML块节点类 <公开 基础类 = MD节点接口 注释 = "MD文档中如果放入一段HTML文本,这么段HTML文本被称为HTML块." 编辑时信息 = "AA1A4, 0, 0, 0" @别名 = "md_ast.HTMLBlock"
+        @文档 = "category = \"节点\"" @类用途 = 禁止创建对象 @别名类型 = 本地类>
+{
+    方法 取行数 <公开 静态 类型 = 整数 注释 = "取出HTML块行数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MDHTML块节点类>
+    {
+        @ @<当前对象>.Lines().Len()
+    }
+
+    方法 取指定行 <公开 静态 类型 = "字节[]" 注释 = "从MD数据中取出html块的指定行." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = MDHTML块节点类>
+    参数 行索引 <类型 = 整数 注释 = "从0开始不能大于等于总行数.">
+    参数 当前MD数据 <类型 = "字节 []">
+    {
+        @ line := @<当前对象>.Lines().At(@<行索引>)
+        @ return line.Value(@<当前MD数据>)
+    }
+}
+
+类 MD强调节点类 <公开 基础类 = MD节点接口 注释 = "粗体或斜体被称为强调节点." 编辑时信息 = "BCA0F, 0, 0, 0" @别名 = "md_ast.Emphasis" @文档 = "category = \"节点\""
+        @类用途 = 禁止创建对象 @别名类型 = 本地类>
+{
+    变量 级别 <公开 类型 = 整数 注释 = "1表示斜体,2表示粗体" @输出名 = "Level">
+}
+
+类 MD自动超链接节点类 <公开 基础类 = MD节点接口 注释 = "MD文档中一个独立的URL链接被称为自动链接文本." @别名 = "md_ast.AutoLink" @文档 = "category = \"节点\""
+        @类用途 = 禁止创建对象 @别名类型 = 本地类>
+{
+    方法 取URL <公开 静态 类型 = "字节[]" 注释 = "从MD数据中取出URL." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MD自动超链接节点类>
+    参数 当前MD数据 <类型 = "字节 []">
+    {
+        @ @<当前对象>.URL(@<当前MD数据>)
+    }
+
+    方法 取节点标签 <公开 静态 类型 = "字节[]" 注释 = "取出MD数据的节点标签(标签指的是链接显示的文本部分)" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MD自动超链接节点类>
+    参数 当前MD数据 <类型 = "字节 []">
+    {
+        @ @<当前对象>.Label(@<当前MD数据>)
+    }
+}
+
+类 MD节点接口 <公开 基础类 = 基础接口 编辑时信息 = "86BC1, 0, 0, 0" @别名类型 = 本地参考类型 @文档 = "category = \"接口\"" @别名 = "md_ast.Node">
+
+类 MD缓冲写出接口 <公开 基础类 = 写接口 @文档 = "category = \"接口\"" @别名 = "mdutil.BufWriter" @别名类型 = 本地参考类型>
+{
+    方法 写出文本 <公开 静态 类型 = 整数 注释 = "写出指定的文本数据,返回所实际写出的文本数据尺寸(大于等于0且小于等于所欲写出的数据尺寸)." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MD缓冲写出接口>
+    参数 欲写出文本 <类型 = 文本型 注释 = "提供所欲写出的文本数据">
+    参数 错误信息 <类型 = 错误接口地址 注释 = "如果不为空对象,失败则在其中填入写出后的结果错误信息,如果没有遇到错误,将填入空对象." @默认值 = 空对象>
+    {
+        @ @m<CALL_RET_V_ERR>(int, @<错误信息>, @<当前对象>.WriteString(@<欲写出文本>))
+    }
+}
+
+类 MD标签 <公开 @文档 = "category = \"常量\"" @常量类 = 整数>
+{
+    常量 标题 <公开 值 = 0 注释 = "转换为HTML后为h1、h2等标签.">
+    常量 超链接 <公开 值 = 1 注释 = "转换为HTML后为a标签">
+    常量 图片 <公开 值 = 2 注释 = "转换为HTML后为img标签">
+    常量 列表 <公开 值 = 3 注释 = "转换为HTML后为ol、ul标签.">
+    常量 列表项 <公开 值 = 4 注释 = "转换为HTML后为li标签">
+    常量 文档 <公开 值 = 5 注释 = "表示整个md文档主体,在转换成html后一般会放在一个div中.">
+    常量 段落 <公开 值 = 6 注释 = "转换为HTML后为p标签">
+    常量 分隔线 <公开 值 = 7 注释 = "转换为HTML后为hr标签">
+    常量 引用 <公开 值 = 8 注释 = "转换为HTML后为blockquote标签">
+    常量 HTML块 <公开 值 = 9 注释 = "转换成HTML后一般会放在一个div中.">
+    常量 文本 <公开 值 = 10 注释 = "表示普通文本,转换成HTML后一般会放在一个span中.">
+    常量 行内代码 <公开 值 = 11 注释 = "用于处理行内代码块">
+    常量 强调 <公开 值 = 12 注释 = "斜体或粗体标签">
+    常量 自动超链接 <公开 值 = 13 注释 = "处理自动超链接,转换为HTML后为a标签.">
+}

@@ -1,0 +1,4581 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "安卓其它处理功能封装" @文档 = "category = \"杂类\"">
+
+类 事件来源设备主类别 <公开 注释 = "提供输入事件来源设备的主类别" @文档 = "category = \"杂类.输入事件\"" @常量类 = 整数>
+{
+    常量 未知 <公开 值 = @android.view.InputDevice.SOURCE_UNKNOWN>
+    常量 按钮类 <公开 值 = @android.view.InputDevice.SOURCE_CLASS_BUTTON>
+    常量 指针类 <公开 值 = @android.view.InputDevice.SOURCE_CLASS_POINTER>
+    常量 轨迹球类 <公开 值 = @android.view.InputDevice.SOURCE_CLASS_TRACKBALL>
+    常量 定点设备类 <公开 值 = @android.view.InputDevice.SOURCE_CLASS_POSITION>
+    常量 摇杆类 <公开 值 = @android.view.InputDevice.SOURCE_CLASS_JOYSTICK>
+}
+
+# ---
+
+类 事件来源设备次类别 <公开 注释 = "提供输入事件来源设备的次类别" 折叠 @文档 = "category = \"杂类.输入事件\"" @常量类 = 整数>
+{
+    常量 未知 <公开 值 = @android.view.InputDevice.SOURCE_UNKNOWN>
+    常量 键盘 <公开 值 = @android.view.InputDevice.SOURCE_KEYBOARD>
+    常量 方向键盘 <公开 值 = @android.view.InputDevice.SOURCE_DPAD>
+    常量 游戏键盘 <公开 值 = @android.view.InputDevice.SOURCE_GAMEPAD>
+    常量 触摸屏 <公开 值 = @android.view.InputDevice.SOURCE_TOUCHSCREEN>
+    常量 鼠标 <公开 值 = @android.view.InputDevice.SOURCE_MOUSE>
+    常量 手写笔 <公开 值 = @android.view.InputDevice.SOURCE_STYLUS>
+    常量 轨迹球 <公开 值 = @android.view.InputDevice.SOURCE_TRACKBALL>
+    常量 触摸板 <公开 值 = @android.view.InputDevice.SOURCE_TOUCHPAD>
+    常量 摇杆 <公开 值 = @android.view.InputDevice.SOURCE_JOYSTICK>
+}
+
+类 输入事件类 <公开 注释 = "提供输入信息方面的处理支持" 折叠 @文档 = "category = \"杂类.输入事件\"" @别名 = "android.view.InputEvent">
+{
+    方法 设备ID <公开 静态 属性读 类型 = 整数 注释 = "获取此事件来自的设备的ID,例如手柄ID,键盘ID等" 返回值注释 = "返回设备ID" @禁止流程检查 = 真>
+    参数 输入事件 <类型 = 输入事件类>
+    {
+        @ return @<输入事件>.getDeviceId ();
+    }
+
+    方法 事件时间 <公开 静态 属性读 类型 = 长整数 注释 = "返回当前触发事件的时间,单位为毫秒." 注释 = "注意: 本时间值为触发本事件时调用\"取已开机时间(假)\"全局方法的返回值." @禁止流程检查 = 真>
+    参数 输入事件 <类型 = 输入事件类>
+    {
+        @ return @<输入事件>.getEventTime ();
+    }
+
+    方法 事件来源设备 <公开 静态 属性读 类型 = 事件来源设备次类别 注释 = "返回事件来自什么设备" @禁止流程检查 = 真>
+    参数 输入事件 <类型 = 输入事件类>
+    {
+        @ return @<输入事件>.getSource ();
+    }
+
+    # ---
+
+    方法 取来源设备主类别 <公开 静态 类型 = 事件来源设备主类别 注释 = "返回所指定事件来源设备次类别所属的主类别" @禁止流程检查 = 真>
+    参数 来源设备次类别 <类型 = 事件来源设备次类别 注释 = "提供欲获取其主类别的来源设备次类别">
+    {
+        @ return (@<来源设备次类别> & android.view.InputDevice.SOURCE_CLASS_MASK);
+    }
+}
+
+# ===
+
+类 按键动作类 <公开 注释 = "提供按键的所有动作类型" 折叠 @文档 = "category = \"杂类.输入事件.按键\"" @常量类 = 整数>
+{
+    常量 被按下 <公开 值 = @android.view.KeyEvent.ACTION_DOWN 注释 = "按键已经被按下">
+    常量 被放开 <公开 值 = @android.view.KeyEvent.ACTION_UP 注释 = "按键已经被放开">
+    常量 多重按键 <公开 值 = @android.view.KeyEvent.ACTION_MULTIPLE 注释 = "  当所关联\"按键事件类\"对象的\"按键代码\"属性值不为\"未知键\"时,"
+            注释 = "表示同一个按键被连续重复输入,否则表示输入了一个复杂字符串.">
+}
+
+# ---
+
+类 按键代码类 <公开 注释 = "提供所有按键代码值" 折叠 @文档 = "category = \"杂类.输入事件.按键\"">
+{
+    常量 "// 其它:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 未知键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_UNKNOWN 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 电话相关键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 拨号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CALL 注释 = "拨号键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 挂机键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_ENDCALL 注释 = "中止拨号键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 首页键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_HOME 注释 = "本按键被安卓系统内部管理,用户程序不会接收到为此按键代码的按键事件."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 菜单键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MENU 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 回退键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BACK 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 前进键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_FORWARD 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 搜寻键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SEARCH 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 拍照键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CAMERA 注释 = "用作启动一个照相程序或者拍照" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 摄像头对焦键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_FOCUS 注释 = "用作对焦摄像头" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电源键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_POWER 注释 = "电源开关键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 通知键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NOTIFICATION 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 清理键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CLEAR 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 听筒静音键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MUTE 注释 = "静音键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 扬声器静音开关键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_VOLUME_MUTE 注释 = "本按键通常用作静音开关,第一次按静音,再按一次就恢复原有音量."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 扬声器音量增大键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_VOLUME_UP 注释 = "加大音量键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 扬声器音量减小键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_VOLUME_DOWN 注释 = "减小音量键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 左功能软键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SOFT_LEFT 注释 = "多功能键,通常显示在电话屏幕的左下角,用作选择软件所定义的某项功能."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 右功能软键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SOFT_RIGHT 注释 = "多功能键,通常显示在电话屏幕的右下角,用作选择软件所定义的某项功能."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 耳机挂接键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_HEADSETHOOK 注释 = "耳机上的挂接按键,一般用作挂断电话或者停止媒体播放."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 辅助键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 左CTRL辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CTRL_LEFT 注释 = "左边的CTRL辅助键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 右CTRL辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CTRL_RIGHT 注释 = "右边的CTRL辅助键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 左ALT辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_ALT_LEFT 注释 = "左边的ALT辅助键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 右ALT辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_ALT_RIGHT 注释 = "右边的ALT辅助键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 左SHIFT辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SHIFT_LEFT 注释 = "左边的SHIFT辅助键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 右SHIFT辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SHIFT_RIGHT 注释 = "右边的SHIFT辅助键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 左META辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_META_LEFT 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 右META辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_META_RIGHT 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUM 注释 = "数字辅助键,用作键入数字符号."
+            注释 = "注意: 本按键不是数字锁定键,可以被理解为等同于ALT这样的辅助键,用作辅助输入数字." 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 系统辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SYM 注释 = "系统辅助键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 图片符号辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_PICTSYMBOLS 注释 = "用作切换到图片符号集(譬如表情符等)" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字符集辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SWITCH_CHARSET 注释 = "用作切换当前字符集" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能辅助键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_FUNCTION 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 锁定键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 大写锁定键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CAPS_LOCK 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 滚动锁定键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SCROLL_LOCK 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字锁定键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUM_LOCK 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 数字键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字键0 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_0 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字键1 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_1 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字键2 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_2 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字键3 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_3 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字键4 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_4 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字键5 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_5 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字键6 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_6 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字键7 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_7 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字键8 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_8 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 数字键9 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_9 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 字母键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键A <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_A 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键B <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_B 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键C <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_C 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键D <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_D 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键E <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_E 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键F <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键G <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_G 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键H <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_H 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键I <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_I 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键J <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_J 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键K <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_K 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键L <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_L 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键M <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_M 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键N <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_N 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键O <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_O 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键P <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_P 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键Q <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_Q 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键R <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_R 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键S <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_S 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键T <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_T 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键U <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_U 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键V <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_V 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键W <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_W 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键X <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_X 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键Y <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_Y 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 字母键Z <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_Z 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 符号键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 星号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_STAR 注释 = "\'*\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 井号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_POUND 注释 = "\'#\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 逗号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_COMMA 注释 = "\',\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 句点键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_PERIOD 注释 = "\'.\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 空格键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SPACE 注释 = "空格键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 反引号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_GRAVE 注释 = "\'`\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 减号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MINUS 注释 = "\'-\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 等于号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_EQUALS 注释 = "\'=\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 左中括号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_LEFT_BRACKET 注释 = "\'[\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 右中括号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_RIGHT_BRACKET 注释 = "\']\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 反斜杠键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BACKSLASH 注释 = "\'\\\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 分号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SEMICOLON 注释 = "\';\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 单引号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_APOSTROPHE 注释 = "\'\\\'\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 斜杠键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SLASH 注释 = "\'/\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 AT键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_AT 注释 = "\'@\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 加号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_PLUS 注释 = "\'+\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 控制键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 回车键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_ENTER 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 ESC键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_ESCAPE 注释 = "Escape键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 方向上键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_DPAD_UP 注释 = "D键盘方向上键. 注意有可能为轨迹球运动事件生成." 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 方向下键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_DPAD_DOWN 注释 = "D键盘方向下键. 注意有可能为轨迹球运动事件生成." 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 方向左键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_DPAD_LEFT 注释 = "D键盘方向左键. 注意有可能为轨迹球运动事件生成." 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 方向右键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_DPAD_RIGHT 注释 = "D键盘方向右键. 注意有可能为轨迹球运动事件生成." 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 方向中键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_DPAD_CENTER 注释 = "D键盘方向中键. 注意有可能为轨迹球运动事件生成."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 HOME光标键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MOVE_HOME 注释 = "用作将当前光标移动到行首或者文档首" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 END光标键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MOVE_END 注释 = "用作将当前光标移动到行尾或者文档尾" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 向上翻页键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_PAGE_UP 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 向下翻页键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_PAGE_DOWN 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 插入键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_INSERT 注释 = "\"Insert\"键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 退格键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_DEL 注释 = "用作回退删除当前光标前方的字符" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 删除键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_FORWARD_DEL 注释 = "一般用作删除位于当前光标位置处的字符" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 制表键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_TAB 注释 = "制表键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 系统请求及屏幕打印键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SYSRQ 注释 = "系统请求或打印屏幕(PrtScn)键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 中断及暂停键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BREAK 注释 = "\"Break\"或\"Pause\"键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 放大键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_ZOOM_IN 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 缩小键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_ZOOM_OUT 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 功能键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F1 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F1 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F2 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F2 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F3 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F3 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F4 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F4 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F5 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F5 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F6 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F6 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F7 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F7 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F8 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F8 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F9 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F9 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F10 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F10 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F11 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F11 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 功能键F12 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_F12 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 小键盘键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘键0 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_0 注释 = "位于小键盘上的\'0\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘键1 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_1 注释 = "位于小键盘上的\'1\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘键2 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_2 注释 = "位于小键盘上的\'2\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘键3 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_3 注释 = "位于小键盘上的\'3\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘键4 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_4 注释 = "位于小键盘上的\'4\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘键5 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_5 注释 = "位于小键盘上的\'5\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘键6 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_6 注释 = "位于小键盘上的\'6\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘键7 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_7 注释 = "位于小键盘上的\'7\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘键8 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_8 注释 = "位于小键盘上的\'8\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘键9 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_9 注释 = "位于小键盘上的\'9\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘斜杠键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_DIVIDE 注释 = "位于小键盘上的\'/\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘星号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_MULTIPLY 注释 = "位于小键盘上的\'*\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘减号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_SUBTRACT 注释 = "位于小键盘上的\'-\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘加号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_ADD 注释 = "位于小键盘上的\'+\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘句点键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_DOT 注释 = "位于小键盘上的\'.\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘分号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_COMMA 注释 = "位于小键盘上的\';\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘回车键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_ENTER 注释 = "位于小键盘上的回车键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘等于号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_EQUALS 注释 = "位于小键盘上的\'=\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘左括号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_LEFT_PAREN 注释 = "位于小键盘上的\'(\'字符键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 小键盘右括号键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_NUMPAD_RIGHT_PAREN 注释 = "位于小键盘上的\')\'字符键"
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 切换键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 输入语言切换键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_LANGUAGE_SWITCH 注释 = "  在一个全键盘上用作切换当前输入语言的按键. 在某些设备上,可能需要使用"
+            注释 = "\"Shift+空格\"键来执行同样的功能." 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 静音模式切换键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MANNER_MODE 注释 = "用作将设备切换到静音/震动模式."
+            注释 = "在某些场合譬如一辆拥挤的火车上,可能需要开启此模式以保持礼貌." 注释 = "有一些设备需要通过长按来达到同样的目的." 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 三维模式切换键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_3D_MODE 注释 = "用作切换设备的二维/三维显示模式" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 程序或功能启动键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 浏览器启动键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_EXPLORER 注释 = "用作启动一个浏览器程序" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 邮件启动键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_ENVELOPE 注释 = "用作启动一个电子邮件程序" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 应用程序切换器启动键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_APP_SWITCH 注释 = "将启动应用程序切换系统对话框" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 通讯簿启动键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CONTACTS 注释 = "用作启动通讯簿应用程序" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 日历启动键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CALENDAR 注释 = "用作启动日历应用程序" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 音乐播放器启动键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MUSIC 注释 = "用作启动音乐播放器应用程序" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 计算器启动键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CALCULATOR 注释 = "用作启动计算器应用程序" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 系统帮助启动键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_ASSIST 注释 = "用作启动系统全局帮助窗口,用户程序不会接收到为此按键代码的按键事件."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 系统设置启动键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_SETTINGS 注释 = "用作启动系统设置窗口" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 多媒体键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 媒体播放或暂停键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE 注释 = "开始或暂停播放媒体的开关键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 媒体播放键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_PLAY 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 媒体播放停止键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_STOP 注释 = "停止播放媒体键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 媒体播放暂停键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_PAUSE 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 播放前一媒体键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS 注释 = "到上一个媒体" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 播放后一媒体键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_NEXT 注释 = "到下一个媒体" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 媒体播放快退键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_REWIND 注释 = "媒体快退键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 媒体播放快进键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_FAST_FORWARD 注释 = "媒体快进键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 关闭媒体键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_CLOSE 注释 = "譬如用作关闭媒体CD托盘" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 弹出媒体键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_EJECT 注释 = "譬如用作弹出媒体CD光盘" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 录制媒体键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MEDIA_RECORD 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 游戏控制器按钮:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器按钮A <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_A 注释 = "本按钮为在游戏控制器上被标记为\"A\"标签的按钮或者为控制器按钮顶行上的第1个按钮."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器按钮B <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_B 注释 = "本按钮为在游戏控制器上被标记为\"B\"标签的按钮或者为控制器按钮顶行上的第2个按钮."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器按钮C <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_C 注释 = "本按钮为在游戏控制器上被标记为\"C\"标签的按钮或者为控制器按钮顶行上的第3个按钮."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器按钮X <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_X 注释 = "本按钮为在游戏控制器上被标记为\"X\"标签的按钮或者为控制器按钮底行上的第1个按钮."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器按钮Y <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_Y 注释 = "本按钮为在游戏控制器上被标记为\"Y\"标签的按钮或者为控制器按钮底行上的第2个按钮."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器按钮Z <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_Z 注释 = "本按钮为在游戏控制器上被标记为\"Z\"标签的按钮或者为控制器按钮底行上的第3个按钮."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器按钮L1 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_L1
+            注释 = "本按钮为在游戏控制器上被标记为\"L1\"/\"L\"标签的按钮或者为控制器左上角的扳机按钮." 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器按钮R1 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_R1
+            注释 = "本按钮为在游戏控制器上被标记为\"R1\"/\"R\"标签的按钮或者为控制器右上角的扳机按钮." 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器按钮L2 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_L2 注释 = "本按钮为在游戏控制器上被标记为\"L2\"标签的按钮或者为控制器左下角的扳机按钮."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器按钮R2 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_R2 注释 = "本按钮为在游戏控制器上被标记为\"R2\"标签的按钮或者为控制器右下角的扳机按钮."
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器左按钮 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_THUMBL 注释 = "本按钮标志在游戏控制器上的左摇杆(或者唯一一个摇杆)被按下"
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器右按钮 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_THUMBR 注释 = "本按钮标志在游戏控制器上的右摇杆被按下"
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器启动按钮 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_START 注释 = "本按钮为在游戏控制器上被标记为\"Start\"标签"
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器选择按钮 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_SELECT 注释 = "本按钮为在游戏控制器上被标记为\"Select\"标签"
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏控制器模式按钮 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_MODE 注释 = "本按钮为在游戏控制器上被标记为\"Mode\"标签"
+            编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 游戏键盘按钮:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮1 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_1 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮2 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_2 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮3 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_3 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮4 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_4 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮5 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_5 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮6 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_6 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮7 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_7 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮8 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_8 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮9 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_9 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮10 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_10 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮11 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_11 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮12 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_12 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮13 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_13 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮14 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_14 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮15 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_15 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 游戏键盘按钮16 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BUTTON_16 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 电视机和机顶盒相关键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视项目信息键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_INFO 注释 = "通常用作在电视机上显示有关当前所浏览项目的相关附加信息" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 上一电视频道键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CHANNEL_UP 注释 = "用作在电视机上跳到上一个频道时使用" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 下一电视频道键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CHANNEL_DOWN 注释 = "用作在电视机上跳到下一个频道时使用" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视直播切换键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_TV 注释 = "用作在电视机上切换电视直播状态" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视窗口切换键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_WINDOW 注释 = "用作在电视机上切换画中画或者其它窗口模式状态" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视指南显示键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_GUIDE 注释 = "用作在电视机上显示使用指南" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视DVR模式键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_DVR 注释 = "用作在电视机上切换到DVR模式以录制当前所播放的视频" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视书签键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_BOOKMARK 注释 = "用作在电视机上标记当前所浏览内容或网页位置书签" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视字幕开关键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_CAPTIONS 注释 = "用作在电视机上开关字幕显示" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视电源键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_TV_POWER 注释 = "用作开关电视机的电源" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视输入键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_TV_INPUT 注释 = "用作切换电视机的当前输入源" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 机顶盒电源键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_STB_POWER 注释 = "用作开关电视机外置机顶盒的电源" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 机顶盒输入键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_STB_INPUT 注释 = "用作切换电视机外置机顶盒的当前输入源" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 AV接收器电源键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_AVR_POWER 注释 = "用作开关电视机外置A/V接收器的电源" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 AV接收器输入键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_AVR_INPUT 注释 = "用作切换电视机外置A/V接收器的当前输入源" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视红色可编程键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_PROG_RED 注释 = "电视机的红色可编程按键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视绿色可编程键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_PROG_GREEN 注释 = "电视机的绿色可编程按键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视黄色可编程键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_PROG_YELLOW 注释 = "电视机的黄色可编程按键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 电视蓝色可编程键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_PROG_BLUE 注释 = "电视机的蓝色可编程按键" 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 "// 多语言相关键:" <编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 日文全半角键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_ZENKAKU_HANKAKU 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 日文字母数字键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_EISU 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 日文不转换键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_MUHENKAN 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 日文转换键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_HENKAN 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 日文片平假名键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_KATAKANA_HIRAGANA 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 日文日元键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_YEN 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 日文RO键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_RO 编辑时信息 = "0, 9CCC3, 0, 0">
+    常量 日文假名键 <公开 类型 = 整数 值 = @android.view.KeyEvent.KEYCODE_KANA 编辑时信息 = "0, 9CCC3, 0, 0">
+
+    # 相关方法 ---
+
+    方法 为游戏键盘按钮 <公开 静态 类型 = 逻辑型 注释 = "返回所指定按键代码值是否为游戏键盘按钮代码值" @嵌入式方法 = "">
+    参数 欲检查按键代码 <类型 = 整数 注释 = "提供所欲检查按键的代码值">
+    {
+        @ android.view.KeyEvent.isGamepadButton (@<欲检查按键代码>)
+    }
+
+    方法 为辅助键 <公开 静态 类型 = 逻辑型 注释 = "返回所指定按键代码值是否为辅助键代码值" @嵌入式方法 = "">
+    参数 欲检查按键代码 <类型 = 整数 注释 = "提供所欲检查按键的代码值">
+    {
+        @ android.view.KeyEvent.isModifierKey (@<欲检查按键代码>)
+    }
+
+    方法 取最大按键代码值 <公开 静态 类型 = 整数 注释 = "返回当前所支持的最大按键代码值" @嵌入式方法 = "">
+    {
+        @ android.view.KeyEvent.getMaxKeyCode ()
+    }
+
+    方法 取按键名称 <公开 静态 类型 = 文本型 注释 = "返回指定按键代码所对应的名称文本" @嵌入式方法 = "">
+    参数 欲处理按键代码 <类型 = 整数 注释 = "提供所欲处理按键的代码值">
+    {
+        @ android.view.KeyEvent.keyCodeToString (@<欲处理按键代码>)
+    }
+
+    方法 取按键代码 <公开 静态 类型 = 整数 注释 = "返回指定名称文本所对应的按键代码,如果不存在,将返回\"未知键\"." @嵌入式方法 = "">
+    参数 欲检查按键名称文本 <类型 = 文本型 注释 = "提供所欲检查的按键名称文本">
+    {
+        @ android.view.KeyEvent.keyCodeFromString (@<欲检查按键名称文本>)
+    }
+}
+
+# ---
+
+类 按键状态类 <公开 注释 = "提供按键输入事件中所使用的各种按键状态标志常量,这些常量可以组合使用." 折叠 @文档 = "category = \"杂类.输入事件.按键\"">
+{
+    常量 设备被唤醒 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_WOKE_HERE 注释 = "设备由于当前按键输入事件被唤醒">
+    常量 软键 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_SOFT_KEYBOARD 注释 = "当前按键输入事件由软键盘生成">
+    常量 保留触摸模式 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_KEEP_TOUCH_MODE 注释 = "当不希望当前按键输入事件导致退出触摸模式时,本状态位被设置.">
+    常量 可信任 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_FROM_SYSTEM 注释 = "  标志当前按键输入事件为来自系统的可信任输入事件,即: 当前事件必定直接来自用户"
+            注释 = "操作,并且绝对不可能被第三方软件篡改.">
+    常量 编辑器动作 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_EDITOR_ACTION 注释 = "本标志仅用作兼容老程序">
+    常量 被中止 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_CANCELED 注释 = "  本标志在\"动作\"属性值为\"被放开\"的按键输入事件中使用,表示先前所对应的\"动作\"属性"
+            注释 = "值为\"被按下\"的按键输入事件被中止." 注释 = "  具有本状态的按键输入事件的典型产生场景为: 用户手指从某个屏幕虚拟按键的表面"
+            注释 = "显示区域上滑过. 在这种情况下,程序将接收到具有本状态的按键输入事件但是不要去执" 注释 = "行对应的功能.">
+    常量 虚拟硬件键 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_VIRTUAL_HARD_KEY 注释 = "标记对应按键输入事件来自一个\"虚拟硬件键\"."
+            注释 = "虚拟硬件键位于设备触摸屏的专用区域,该区域仅用作显示所有虚拟硬件键.">
+    常量 被长按 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_LONG_PRESS 注释 = "当按住某按键指定时间后,后续产生的该按键输入事件将具有此标志.">
+    常量 长按被中止 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_CANCELED_LONG_PRESS
+            注释 = "类似于\"被中止\"标志,只是说明在之前已经发送了具有\"被长按\"状态的按键输入事件.">
+    常量 被跟踪 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_TRACKING 注释 = "  本标志在\"动作\"属性值为\"被放开\"的按键输入事件中使用,表示被按下的按键从其初始按"
+            注释 = "下位置开始一直处于被跟踪状态." 注释 = "  注意: 如果初始按下按键后不移动手指导致具有\"被长按\"状态的按键输入事件产生,那么" 注释 = "\"被跟踪\"状态将被中止,用户程序也不会收到具有此状态的按键输入事件.">
+    常量 回退 <公开 类型 = 整数 值 = @android.view.KeyEvent.FLAG_FALLBACK 注释 = "具有此标志的按键输入事件由一些未被处理的事件生成,主要为:"
+            注释 = "  1. 使用轨迹球运动事件来模拟的方向按键;" 注释 = "  2. 某些未被管理的按键事件(譬如当数字锁定状态被关闭后数字键盘上的某些功能键).">
+}
+
+# ---
+
+类 辅助键状态类 <公开 注释 = "提供按键输入事件中所使用的各种辅助键状态标志常量,这些常量可以组合使用." 折叠 @文档 = "category = \"杂类.输入事件.按键\"">
+{
+    常量 CTRL键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_CTRL_ON 注释 = "只要左/右CTRL辅助键任意一个被按下,本标志状态位将被设置.">
+    常量 左CTRL键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_CTRL_LEFT_ON 注释 = "左边的CTRL辅助键被按下">
+    常量 右CTRL键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_CTRL_RIGHT_ON 注释 = "右边的CTRL辅助键被按下">
+    常量 ALT键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_ALT_ON 注释 = "只要左/右ALT辅助键任意一个被按下,本标志状态位将被设置.">
+    常量 左ALT键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_ALT_LEFT_ON 注释 = "左边的ALT辅助键被按下">
+    常量 右ALT键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_ALT_RIGHT_ON 注释 = "右边的ALT辅助键被按下">
+    常量 SHIFT键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_SHIFT_ON 注释 = "只要左/右SHIFT辅助键任意一个被按下,本标志状态位将被设置.">
+    常量 左SHIFT键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_SHIFT_LEFT_ON 注释 = "左边的SHIFT辅助键被按下">
+    常量 右SHIFT键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_SHIFT_RIGHT_ON 注释 = "右边的SHIFT辅助键被按下">
+    常量 META键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_META_ON 注释 = "只要左/右META辅助键任意一个被按下,本标志状态位将被设置.">
+    常量 左META键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_META_LEFT_ON 注释 = "左边的META辅助键被按下">
+    常量 右META键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_META_RIGHT_ON 注释 = "右边的META辅助键被按下">
+    常量 系统键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_SYM_ON 注释 = "系统辅助键键被按下">
+    常量 功能键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_FUNCTION_ON 注释 = "功能辅助键被按下">
+    常量 大写锁定键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_CAPS_LOCK_ON 注释 = "大写字母锁定键被按下">
+    常量 数字锁定键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_NUM_LOCK_ON>
+    常量 滚动锁定键被按下 <公开 类型 = 整数 值 = @android.view.KeyEvent.META_SCROLL_LOCK_ON>
+}
+
+# ---
+
+类 按键事件类 <公开 基础类 = 输入事件类 注释 = "提供按键事件的相关信息" 折叠 @文档 = "category = \"杂类.输入事件.按键\"" @别名 = "android.view.KeyEvent">
+{
+
+    # 属性 ---
+
+    方法 动作 <公开 静态 属性读 类型 = 按键动作类 注释 = "返回当前按键动作类型" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getAction ()
+    }
+
+    方法 按键 <公开 静态 属性读 类型 = 整数 注释 = "  返回当前按键的代码值(见\"按键代码类\"中所提供的按键代码常量)."
+            注释 = "  注意: 一般情况下,在检查本事件中的按键是否为指定键时,需要检查一下\"重复次数\"属性值是否为0," 注释 = "以跳过按键被长按时自动发送的重复按键输入事件,可以调用\"刚按下\"/\"刚放开\"方法进行检查."
+            @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getKeyCode ()
+    }
+
+    方法 按键名称 <公开 静态 类型 = 文本型 注释 = "返回当前按键的名称文本" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ android.view.KeyEvent.keyCodeToString (@<欲处理的本对象>.getKeyCode ())
+    }
+
+    方法 按键状态 <公开 静态 属性读 类型 = 整数 注释 = "返回当前按键事件相关的按键状态标志组合值(见\"按键状态类\"中所提供的状态常量值)" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getFlags ()
+    }
+
+    方法 辅助键状态 <公开 静态 属性读 类型 = 整数 注释 = "返回当前按键事件相关的辅助键状态标志组合值(见\"辅助键状态类\"中所提供的状态常量值)" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getModifiers ()
+    }
+
+    方法 辅助键状态文本 <公开 静态 属性读 类型 = 文本型 注释 = "返回当前按键事件相关的辅助键状态文本" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ android.view.KeyEvent.metaStateToString (@<欲处理的本对象>.getModifiers ())
+    }
+
+    方法 重复次数 <公开 静态 属性读 类型 = 整数 注释 = "  返回当前按键事件中记录的重复次数." 注释 = "  当按键事件的\"动作\"属性值为\"被按下\"/\"被放开\"时,返回此按键事件之前已经发送过的次数(在按键被长"
+            注释 = "按时,将自动重复发送,第一个按键事件的本属性值为0,然后顺序递增),当\"动作\"属性值为\"多重按键\"时返" 注释 = "回期间所发生的\"被按下\"+\"被放开\"按键事件对的数目."
+            注释 = "  一般情况下,在检查本事件中的按键是否为指定键时,需要检查一下本属性值是否为0,以跳过按键被长按" 注释 = "时自动发送的重复按键输入事件.可以调用\"刚按下\"/\"刚放开\"方法进行检查." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getRepeatCount ()
+    }
+
+    方法 按键设备扫描码 <公开 静态 属性读 类型 = 整数 注释 = "返回当前按键在现行设备上的扫描码值." 注释 = "注意: 在不同的设备上,这个扫描码值是不可靠而且易变的,所以本属性一般仅用作调试时使用." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getScanCode ()
+    }
+
+    方法 所输入字符串 <公开 静态 属性读 类型 = 文本型 注释 = "当\"动作\"属性值为\"多重按键\"且\"按键代码\"属性值为\"未知键\"时,返回本事件内所输入的字符串文本内容." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getCharacters ()
+    }
+
+    方法 目的字符 <公开 静态 属性读 类型 = 整数 注释 = "返回本事件内的按键(注意包括辅助键状态)所对应到的目的字符值,为0表示无." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getUnicodeChar ()
+    }
+
+    方法 标签字符 <公开 静态 属性读 类型 = 字符 注释 = "返回本事件内的按键所对应的标签字符(一般为物理印刷在该实体按键上的字符)" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getDisplayLabel ()
+    }
+
+    方法 关联数字 <公开 静态 属性读 类型 = 字符 注释 = "返回本事件内的按键所关联到的数字或符号字符,为0表示无." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getNumber ()
+    }
+
+    方法 为可打印键 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件内的按键是否对应有一个可打印的外形" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isPrintingKey ()
+    }
+
+    方法 为系统键 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件内的按键是否为一个系统键." 注释 = "系统键不能用作菜单的快捷键." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isSystem ()
+    }
+
+    方法 按下时间 <公开 静态 属性读 类型 = 长整数 注释 = "返回本事件内的按键在被按下时的时间,单位毫秒." 注释 = "注意:" 注释 = "  1. 本时间值为触发本事件时调用\"取已开机时间(假)\"全局方法的返回值;"
+            注释 = "  2. 如果本事件的动作为\"被按下\",则本属性的值等于\"输入事件类.事件时间\"的值." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.getDownTime ()
+    }
+
+    方法 被中止 <公开 静态 属性读 类型 = 逻辑型 注释 = "当本事件中的\"动作\"属性值为\"被放开\"时,返回其按键状态是否为\"按键状态类.被中止\"." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isCanceled ()
+    }
+
+    方法 被长按 <公开 静态 属性读 类型 = 逻辑型 注释 = "当本事件中的\"动作\"属性值为\"被按下\"时,返回其按键状态是否为\"按键状态类.被长按\"." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isLongPress ()
+    }
+
+    方法 被跟踪 <公开 静态 属性读 类型 = 逻辑型 注释 = "当本事件中的\"动作\"属性值为\"被放开\"时,返回其按键状态是否为\"按键状态类.被跟踪\"." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isTracking ()
+    }
+
+    方法 CTRL键被按下 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件中左/右CTRL辅助键是否处于被按下状态" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isCtrlPressed ()
+    }
+
+    方法 ALT键被按下 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件中左/右ALT辅助键是否处于被按下状态" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isAltPressed ()
+    }
+
+    方法 SHIFT键被按下 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件中左/右SHIFT辅助键是否处于被按下状态" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isShiftPressed ()
+    }
+
+    方法 META键被按下 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件中左/右META辅助键是否处于被按下状态" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isMetaPressed ()
+    }
+
+    方法 系统键被按下 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件中系统辅助键是否处于被按下状态" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isSymPressed ()
+    }
+
+    方法 功能键被按下 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件中功能辅助键是否处于被按下状态" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isFunctionPressed ()
+    }
+
+    方法 大写锁定 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件中大写字母锁定键是否处于被锁定状态" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isCapsLockOn ()
+    }
+
+    方法 数字锁定 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件中数字锁定键是否处于被锁定状态" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isNumLockOn ()
+    }
+
+    方法 滚动锁定 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本事件中滚动锁定键是否处于被锁定状态" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    {
+        @ @<欲处理的本对象>.isScrollLockOn ()
+    }
+
+    # 方法 ---
+
+    方法 取动作名称 <公开 静态 类型 = 文本型 注释 = "返回所指定按键动作的名称文本" @嵌入式方法 = "">
+    参数 按键动作 <类型 = 按键动作类>
+    {
+        @ android.view.KeyEvent.actionToString (@<按键动作>)
+    }
+
+    方法 为指定辅助键 <公开 静态 类型 = 逻辑型 注释 = "返回本事件中的辅助键状态是否等于所指定的值" @禁止流程检查 = 真>
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    参数 欲检查的辅助键状态 <类型 = 整数 注释 = "为\"辅助键状态类\"中的常量组合值." 注释 = "注意,左/右辅助键不能与对应的综合键混用,譬如:"
+            注释 = "  \"CTRL键被按下\"不能与\"左CTRL键被按下\"和\"右CTRL键被按下\"混用,ALT/SHIFT/META辅助键也一样.">
+    {
+        @ @m<R_RUN_E> (false, @<欲处理的本对象>.hasModifiers (@<欲检查的辅助键状态>))
+    }
+
+    方法 刚按下 <公开 静态 类型 = 逻辑型 注释 = "返回本事件中记录的信息是否为刚按下所指定的键">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    参数 欲检查键的代码值 <类型 = 整数 注释 = "提供所欲检查按键的代码值(见\"按键代码类\"中所提供的按键代码常量)">
+    {
+        返回 (欲处理的本对象.动作 == 按键动作类.被按下 && 欲处理的本对象.按键 == 欲检查键的代码值 && 欲处理的本对象.重复次数 == 0)
+    }
+
+    方法 刚放开 <公开 静态 类型 = 逻辑型 注释 = "返回本事件中记录的信息是否为刚放开所指定的键">
+    参数 欲处理的本对象 <类型 = 按键事件类>
+    参数 欲检查键的代码值 <类型 = 整数 注释 = "提供所欲检查按键的代码值(见\"按键代码类\"中所提供的按键代码常量)">
+    {
+        返回 (欲处理的本对象.动作 == 按键动作类.被放开 && 欲处理的本对象.按键 == 欲检查键的代码值 && 欲处理的本对象.重复次数 == 0)
+    }
+}
+
+# ===
+
+类 动作事件类 <公开 基础类 = 输入事件类 注释 = "\"动作事件类\"用于呈现移动事件(鼠标、手写笔、手指、追踪器)事件,\"动作事件类\"可根据不同的设备类型,控制移动事件和其他数据."
+        注释 = "  \"动作事件类\"描述移动依据一个动作和一组坐标轴值,这个动作指示发生状态改变比如指示器将要向下个或者上移动." 注释 = "这个轴值描述的是位置和其他移动属性."
+        注释 = "  例如：当用户第一次碰触屏幕,系统是分派一个触碰事件的操作码给相应的控件," 注释 = "操作码包含一组坐标轴值包含有X轴和Y轴触碰和相关按压的作用区域的尺寸和方向相关信息." 注释 = ""
+        注释 = "  一些设备可以同时呈现多个移动轨迹,多个手指触摸屏幕事件动作轨迹发出给每一根手指." 注释 = "每个独立手指或其他对象被分配生成移动轨迹都引用触点事件包含所有相关信息,直到当前活动事件不移动为止."
+        注释 = "  多个指示器仅由单个手指改变向上和下,除非当手势取消掉." 注释 = "  每一个指示器触发动作\"按下\"会分配一个唯一的id,这个指示器一直有效直到动作\"手势抬起\"触发或取消掉改手势行为."
+        注释 = "  \"动作事件类\"这个类提供很多方法去查询位置和指示器的其他属性," 注释 = "比如获取X轴坐标值、Y轴坐标值、坐标轴值、指示器Id、工具类型、和诸多其他方法."
+        注释 = "  这些大多数的方法接收指示器下标而不是指示器id.每个指示器索引通过从\"触点数量\"属性获取." 注释 = "" 注释 = "  鼠标和手写笔可以通过使用\"按钮状态\"检索."
+        注释 = "  这是一个很好的想法去检查按钮状态并处理触碰事件的一部分." 注释 = "  应用可以选择完成不同的行为,从事件开始到第二个按钮点击,例如按下菜单键." 注释 = ""
+        注释 = "  触摸椭圆形象图: 长轴(主轴)=a-b, 短轴(副轴)=c-d." 注释 = "             c" 注释 = "" 注释 = "  a                      b" 注释 = ""
+        注释 = "              d" 注释 = "  相当于手指触摸屏幕,会在屏幕上形成了一个椭圆触摸区(触摸轴),而手指则是触摸工具,也会有一个椭圆区域.(工具轴)" 折叠 折叠2
+        @文档 = "category = \"杂类.输入事件.动作\"" @别名 = "android.view.MotionEvent">
+{
+    常量 无效ID <公开 类型 = 整数 值 = @android.view.MotionEvent.INVALID_POINTER_ID 注释 = "无效的触点ID. 此值(-1)可用作占位符来指示触点ID尚未分配或不可用,"
+            注释 = "它不能作为\"动作事件类\"中的触点ID出现.">
+
+    # 读写属性----
+
+    常量 动作掩码 <公开 类型 = 整数 值 = @android.view.MotionEvent.ACTION_MASK 注释 = "动作信息值中用作记录动作本身的位掩码">
+    常量 索引掩码 <公开 类型 = 整数 值 = @android.view.MotionEvent.ACTION_POINTER_INDEX_MASK
+            注释 = "动作信息值中用作记录触点索引位置的位掩码,与\"多点触摸\"和\"多点弹起\"一起使用.">
+    常量 索引位移值 <公开 类型 = 整数 值 = @android.view.MotionEvent.ACTION_POINTER_INDEX_SHIFT 注释 = "将动作信息中使用索引掩码获得的值右移此位数即可得到具体的动作索引值.">
+
+    方法 动作信息 <公开 静态 属性读 类型 = 整数 注释 = "返回当前动作信息值,如果只要取当前动作,请使用\"动作\"属性." 注释 = "安卓用一个整数记录具体的动作信息值,使用上面的各类掩码可以获得对应的字段值,即:"
+            注释 = "  获得动作类型: 位与 (动作信息值, 动作掩码)" 注释 = "  获得触点索引值:  位右移 (位与 (动作信息值, 索引掩码), 索引位移值)" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getAction ();
+    }
+
+    方法 动作信息 <公开 静态 属性写 注释 = "更改当前事件的动作信息值,动作信息值的格式将对应属性读方法." 注释 = "安卓用一个整数记录具体的动作信息值,使用上面的各类掩码可以获得对应的字段值,即:"
+            注释 = "  获得动作类型: 位与 (动作信息值, 动作掩码)" 注释 = "  获得触点索引值:  位右移 (位与 (动作信息值, 索引掩码), 索引位移值)" 编辑时信息 = "56AA5, 0, 0, 0">
+    参数 动作事件 <类型 = 动作事件类 编辑时信息 = "56AA5, 0, 0, 0">
+    参数 动作信息值 <类型 = 整数 注释 = "欲设置的新动作信息值" 编辑时信息 = "56AA5, 0, 0, 0">
+    {
+        @ @<动作事件>.setAction (@<动作信息值>);
+    }
+
+    方法 动作 <公开 静态 属性读 类型 = 动作类型 注释 = "返回正在执行的操作." 注释 = "本方法等于执行了 位与(动作信息,0XFF),取低8位数据." 返回值注释 = "返回值请参考:动作类型.xxx" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getActionMasked ();
+    }
+
+    方法 动作索引 <公开 静态 属性读 类型 = 整数 注释 = "取得当前动作的触点索引位置.对于动作\"多点按下\"或动作\"多点抬起\"事件,这将返回关联的触点索引位置."
+            注释 = "本属性返回的是动作\"多点按下\"或动作\"多点抬起\"相关的索引."
+            注释 = "这个索引可以用在\"取触点ID\",\"取横坐标\",\"取纵坐标\",\"取压力值\",\"取触点尺寸\"等方法来获取手指的关于按下或者抬起的信息." 返回值注释 = "返回当前操作触点索引位置" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getActionIndex ();
+    }
+
+    常量 动作按钮_后退 <公开 类型 = 整数 值 = @android.view.MotionEvent.BUTTON_BACK 注释 = "后退按钮">
+    常量 动作按钮_前进 <公开 类型 = 整数 值 = @android.view.MotionEvent.BUTTON_FORWARD 注释 = "前进按钮">
+    常量 动作按钮_主按钮 <公开 类型 = 整数 值 = @android.view.MotionEvent.BUTTON_PRIMARY 注释 = "主按钮/鼠标左键">
+    常量 动作按钮_辅助按钮 <公开 类型 = 整数 值 = @android.view.MotionEvent.BUTTON_SECONDARY 注释 = "辅助按钮/鼠标右键">
+    常量 动作按钮_手写笔主按钮 <公开 类型 = 整数 值 = 0x00000020 注释 = "按下手写笔主按钮. 需要android 23以上支持" "">
+    常量 动作按钮_手写笔次按钮 <公开 类型 = 整数 值 = 0x00000040 注释 = "按下手写笔次/辅助按钮. 需要android 23以上支持">
+    常量 动作按钮_三级按钮 <公开 类型 = 整数 值 = @android.view.MotionEvent.BUTTON_TERTIARY 注释 = "第三级按钮/鼠标中键">
+
+    方法 "// 按钮动作" <公开 静态 属性读 类型 = 整数 注释 = "获取被按下或释放的按钮." 注释 = "请当\"动作\"属性值为\"动作类型.按钮被按下\"/\"动作类型.按钮被释放\"时读取本属性."
+            返回值注释 = "返回值: 所有被操作按钮对应的状态位(\"动作按钮_xxx\"系列常量)组合" @禁止流程检查 = 真 @安卓.系统需求 = 23>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getActionButton ();
+    }
+
+    方法 按钮状态 <公开 静态 属性读 类型 = 动作类型 注释 = "获取当前按钮状态组合值" 返回值注释 = "返回所有被按下按钮的状态位(\"动作按钮_xxx\"系列常量)组合值" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getButtonState ();
+    }
+
+    方法 按下时间 <公开 静态 属性读 类型 = 长整数 注释 = "返回用户触发按下动作事件的时间(以毫秒为单位)." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getDownTime ();
+    }
+
+    常量 动作边缘_底边 <公开 类型 = 整数 值 = @android.view.MotionEvent.EDGE_BOTTOM 注释 = "表示当前事件发生在底边边缘">
+    常量 动作边缘_左边 <公开 类型 = 整数 值 = @android.view.MotionEvent.EDGE_LEFT 注释 = "表示当前事件发生在左边边缘">
+    常量 动作边缘_右边 <公开 类型 = 整数 值 = @android.view.MotionEvent.EDGE_RIGHT 注释 = "表示当前事件发生在右边边缘">
+    常量 动作边缘_顶边 <公开 类型 = 整数 值 = @android.view.MotionEvent.EDGE_TOP 注释 = "表示当前事件发生在顶边边缘">
+
+    方法 边缘标志 <公开 静态 属性读 类型 = 整数 注释 = "返回一个标志,指示此\"动作事件\"触摸点覆盖了哪些边缘.此方法仅适用于\"动作类型.按下\"."
+            返回值注释 = "返回所有被覆盖边缘的状态位(\"动作边缘_xxx\"系列常量)组合值" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getEdgeFlags ();
+    }
+
+    方法 边缘标志 <公开 静态 属性写 注释 = "设置当前触发动作事件的所覆盖边缘">
+    参数 动作事件 <类型 = 动作事件类>
+    参数 标志 <类型 = 整数 注释 = "为所有被覆盖边缘的状态位(\"动作边缘_xxx\"系列常量)组合值">
+    {
+        @ @<动作事件>.setEdgeFlags (@<标志>);
+    }
+
+    常量 标志_窗口是否被遮盖 <公开 类型 = 整数 值 = @android.view.MotionEvent.FLAG_WINDOW_IS_OBSCURED 注释 = "该常量指出当前组件是否被遮盖.">
+
+    方法 事件标志 <公开 静态 属性读 类型 = 整数 注释 = "获取动作事件标志." 返回值注释 = "返回类型请参考:标志_xxx" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getFlags ();
+    }
+
+    方法 横坐标精度 <公开 静态 属性读 类型 = 小数 注释 = "返回当前的X坐标的精度.该值 * 横坐标 + 横坐标 = 实际硬件值,以像素为单位." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getXPrecision ();
+    }
+
+    方法 纵坐标精度 <公开 静态 属性读 类型 = 小数 注释 = "返回当前的Y坐标的精度.该值 * 纵坐标 + 纵坐标 = 实际纵向坐标,以像素为单位." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getYPrecision ();
+    }
+
+    方法 历史事件数量 <公开 静态 属性读 类型 = 整数 注释 = "返回本次事件中的历史事件数量" 注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询." 返回值注释 = "返回历史事件数量"
+            @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getHistorySize ();
+    }
+
+    方法 触点数量 <公开 静态 属性读 类型 = 整数 注释 = "返回本次事件中产生的触点数量(触摸点数量).始终 >= 1." 注释 = "只有在触发\"动作类型.多点抬起\"与\"动作类型.多点按下\"时才可以取得当前触点数量."
+            @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getPointerCount ();
+    }
+
+    方法 原始横坐标 <公开 静态 属性读 类型 = 小数 注释 = "基于屏幕左上角的X坐标" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getRawX ();
+    }
+
+    方法 原始纵坐标 <公开 静态 属性读 类型 = 小数 注释 = "基于屏幕左上角的Y坐标" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.getRawY ();
+    }
+
+    # 通用方法----
+
+    方法 取横坐标 <公开 静态 类型 = 小数 注释 = "取当前动作(触摸)横坐标" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "指定触点触点索引位置,取得该索引触点的横坐标." @默认值 = 0>
+    {
+        @ return @<动作事件>.getX (@<触点索引位置>) ;
+    }
+
+    方法 取纵坐标 <公开 静态 类型 = 小数 注释 = "取当前动作(触摸)纵坐标" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "指定触点触点索引位置,取得该索引触点的纵坐标." @默认值 = 0>
+    {
+        @ return @<动作事件>.getY (@<触点索引位置>) ;
+    }
+
+    方法 取当前动作类型名 <公开 静态 类型 = 文本型 注释 = "返回当前动作类型的名称" @禁止流程检查 = 真 @安卓.系统需求 = 19>
+    参数 动作事件 <类型 = 动作事件类>
+    {
+        @ return @<动作事件>.actionToString (@<动作事件>.getActionMasked ());
+    }
+
+    方法 取动作类型名 <公开 静态 类型 = 文本型 注释 = "返回指定动作类型的名称" @禁止流程检查 = 真 @安卓.系统需求 = 19>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 所欲获取的动作类型 <类型 = 动作类型 注释 = "提供具体的动作类型值">
+    {
+        @ return @<动作事件>.actionToString (@<所欲获取的动作类型>);
+    }
+
+    方法 取轴常量名 <公开 静态 类型 = 文本型 注释 = "通过指定轴常量值返回其常量名" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 所欲操作的轴 <类型 = 动作轴类型 注释 = "提供所欲操作的轴类型">
+    {
+        @ return @<动作事件>.axisToString (@<所欲操作的轴>);
+    }
+
+    方法 增加动作 <公开 静态 注释 = "为此动作添加一个新的历史动作." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 参_事件时间 <类型 = 长整数 注释 = "此数据的时间戳">
+    参数 参_触点坐标类 <类型 = "触点坐标类 []" 注释 = "新的触点坐标">
+    参数 参_辅助键状态 <类型 = 整数 注释 = "指定辅助按键状态">
+    {
+        @ @<动作事件>.addBatch (@<参_事件时间>, @<参_触点坐标类>, @<参_辅助键状态>);
+    }
+
+    方法 增加动作2 <公开 静态 注释 = "为此动作添加一个新的历史动作." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 参_事件时间 <类型 = 长整数 注释 = "此数据的时间戳,">
+    参数 横坐标 <类型 = 小数 注释 = "新的横坐标">
+    参数 纵坐标 <类型 = 小数 注释 = "新的纵坐标">
+    参数 压力值 <类型 = 小数 注释 = "新的压力值">
+    参数 尺寸 <类型 = 小数 注释 = "新的尺寸值">
+    参数 状态 <类型 = 整数 注释 = "辅助键状态">
+    {
+        @ @<动作事件>.addBatch (@<参_事件时间>, (float)@<横坐标>, (float)@<纵坐标>, (float)@<压力值>, (float)@<尺寸>, @<状态>);
+    }
+
+    方法 查找触点索引位置 <公开 静态 类型 = 整数 注释 = "给定一个触点ID(由\"触点ID\"返回),查找到该触点信息的索引." 返回值注释 = "返回触点的索引,可以用于\"取横坐标\"等,如果没有查找到,则返回-1."
+            @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点ID <类型 = 整数 注释 = "欲查找的触点ID,由\"取触点ID()\"返回.">
+    {
+        @ return @<动作事件>.findPointerIndex (@<触点ID>);
+    }
+
+    方法 取轴值 <公开 静态 类型 = 小数 注释 = "返回指定触点索引位置轴/坐标的值(使用\"取触点ID\"查找此索引的触点ID)." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 所欲操作的轴 <类型 = 动作轴类型 注释 = "提供所欲操作轴的类型">
+    参数 触点索引位置 <类型 = 整数 注释 = "欲取触点的索引,默认为0." @默认值 = 0>
+    {
+        @ return @<动作事件>.getAxisValue (@<所欲操作的轴>, @<触点索引位置>);
+    }
+
+    方法 取历史轴值 <公开 静态 类型 = 小数 注释 = "返回指定索引位置处历史事件的指定轴的值." 注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 所欲操作的轴 <类型 = 动作轴类型 注释 = "提供所欲操作轴的类型">
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getHistoricalAxisValue (@<所欲操作的轴>, @<触点索引位置>, @<历史事件索引>);
+    }
+
+    方法 取历史事件时间 <公开 静态 类型 = 长整数 注释 = "返回指定索引位置处历史事件的触发时间." 注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getHistoricalEventTime ( @<历史事件索引>);
+    }
+
+    方法 取历史方向 <公开 静态 类型 = 小数 注释 = "返回指定索引位置处历史事件的触摸屏幕方向." 注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询."
+            返回值注释 = "返回触摸时屏幕方向.0为竖屏,小于0为横屏," @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getHistoricalOrientation ( @<触点索引位置>, @<历史事件索引>);
+    }
+
+    方法 取历史坐标 <公开 静态 注释 = "返回指定索引位置处历史事件的触点坐标." 注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询." 返回值注释 = "" 返回值注释 = "">
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    参数 输出变量 <类型 = 触点坐标类 注释 = "用作接收返回值的的\"触点坐标类\"对象,注意不能为空对象.">
+    {
+        @ if (@<输出变量> != null)
+        @     @<动作事件>.getHistoricalPointerCoords (@<触点索引位置>, @<历史事件索引>, @<输出变量>);
+    }
+
+    方法 取历史压力值 <公开 静态 类型 = 小数 注释 = "返回指定索引位置处历史事件的触摸屏幕压力值." 注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getHistoricalPressure (@<触点索引位置>, @<历史事件索引>);
+    }
+
+    方法 取历史工具长轴 <公开 静态 类型 = 小数 注释 = "返回指定索引位置处历史事件触摸屏幕区域的工具椭圆长轴.(设备把触摸区域的物体当做一块椭圆),部分机器返回不准确."
+            注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getHistoricalToolMajor (@<触点索引位置>, @<历史事件索引>);
+    }
+
+    方法 取历史工具短轴 <公开 静态 类型 = 小数 注释 = "返回指定索引位置处历史事件触摸屏幕区域的工具椭圆短轴.(设备把触摸区域的物体当做一块椭圆),部分机器返回不准确."
+            注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getHistoricalToolMinor (@<触点索引位置>, @<历史事件索引>);
+    }
+
+    方法 取历史触摸长轴 <公开 静态 类型 = 小数 注释 = "返回指定索引位置处历史事件被触摸屏幕区域的椭圆长轴.(设备把触摸区域当做一块椭圆),部分机器返回不准确."
+            注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getHistoricalTouchMajor (@<触点索引位置>, @<历史事件索引>);
+    }
+
+    方法 取历史触摸短轴 <公开 静态 类型 = 小数 注释 = "返回指定索引位置处历史事件被触摸屏幕区域的椭圆短轴.(设备把触摸区域当做一块椭圆),部分机器返回不准确."
+            注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getHistoricalTouchMinor (@<触点索引位置>, @<历史事件索引>);
+    }
+
+    方法 取历史横坐标 <公开 静态 类型 = 小数 注释 = "返回指定索引位置处历史事件的X坐标." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getHistoricalX (@<触点索引位置>, @<历史事件索引>);
+    }
+
+    方法 取历史纵坐标 <公开 静态 类型 = 小数 注释 = "返回指定索引位置处历史事件的Y坐标." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 历史事件索引 <类型 = 整数 注释 = "提供欲操作的历史事件索引,必须大于等于0小于\"历史事件数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getHistoricalY (@<触点索引位置>, @<历史事件索引>);
+    }
+
+    方法 取方向 <公开 静态 类型 = 小数 注释 = "获取所指定索引位置触点的触摸时屏幕方向.0为竖屏,小于0为横屏." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getOrientation (@<触点索引位置>);
+    }
+
+    方法 取触点坐标 <公开 静态 注释 = "获取所指定索引位置触点的坐标数据">
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    参数 输出变量 <类型 = 触点坐标类 注释 = "用作接收返回值的的\"触点坐标类\"对象,注意不能为空对象.">
+    {
+        @ if (@<输出变量> != null)
+        @     @<动作事件>.getPointerCoords (@<触点索引位置>, @<输出变量>);
+    }
+
+    方法 取触点ID <公开 静态 类型 = 整数 注释 = "获取所指定索引位置触点的触点ID." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getPointerId (@<触点索引位置>);
+    }
+
+    方法 取压力值 <公开 静态 类型 = 小数 注释 = "获取所指定索引位置触点的触摸屏幕时压力值." 注释 = "安卓设备打开开发者选项->指针位置,屏幕最上方最后一列的\"Prs\"与此值相同." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getPressure (@<触点索引位置>);
+    }
+
+    方法 取触点尺寸 <公开 静态 类型 = 小数 注释 = "获取所指定索引位置触点的触摸时按压区域大小." 注释 = "安卓设备打开开发者选项->指针位置,屏幕最上方最后一列的\"Size\"与此值相同."
+            返回值注释 = "返回值在0-1之间." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getSize (@<触点索引位置>);
+    }
+
+    方法 取工具长轴 <公开 静态 类型 = 小数 注释 = "获取所指定索引位置触点的触摸屏幕区域的工具椭圆长轴.(设备把触摸区域的物体当做一块椭圆)." 注释 = "注明:部分机器返回不准确(返回相同的长短值,)." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getToolMajor (@<触点索引位置>);
+    }
+
+    方法 取工具短轴 <公开 静态 类型 = 小数 注释 = "获取所指定索引位置触点的触摸屏幕区域的工具椭圆短轴.(设备把触摸区域的物体当做一块椭圆)." 注释 = "注明:部分机器返回不准确(返回相同的长短值,)." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getToolMinor(@<触点索引位置>);
+    }
+
+    方法 取工具类型 <公开 静态 类型 = 动作工具类型 注释 = "获取所指定索引位置触点的所对应工具的类型(鼠标、手指、手写笔)" 返回值注释 = "返回值请参考: 动作工具类型.xxx" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getToolType (@<触点索引位置>);
+    }
+
+    方法 取触摸长轴 <公开 静态 类型 = 小数 注释 = "获取所指定索引位置触点的被触摸屏幕区域的椭圆长轴.(设备把触摸区域的物体当做一块椭圆)." 注释 = "注明:部分机器返回不准确(返回相同的长短值,)." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getTouchMajor (@<触点索引位置>);
+    }
+
+    方法 取触摸短轴 <公开 静态 类型 = 小数 注释 = "获取所指定索引位置触点的被触摸屏幕区域的椭圆短轴.(设备把触摸区域的物体当做一块椭圆)." 注释 = "注明:部分机器返回不准确(返回相同的长短值,)." @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 触点索引位置 <类型 = 整数 注释 = "提供欲操作的触点索引位置,必须大于等于0小于\"触点数量\"属性值." @默认值 = 0>
+    {
+        @ return @<动作事件>.getTouchMinor (@<触点索引位置>);
+    }
+
+    方法 "// 按钮是否按下" <公开 静态 类型 = 逻辑型 注释 = "检查是否按下了所指定的按钮(或按钮组合)" 返回值注释 = "如果指定按钮被按下,则返回真,否则返回假." @禁止流程检查 = 真 @安卓.系统需求 = 21>
+    参数 动作事件 <类型 = 动作事件类>
+    参数 标志 <类型 = 整数 注释 = "为\"动作按钮_xxx\"常量值的状态位组合">
+    {
+        @ return @<动作事件>.isButtonPressed (@<标志>);
+    }
+
+    方法 创建 <公开 静态 类型 = 动作事件类 注释 = "创建一个新的\"动作事件类\",填入定义动作的所有基本值,用于模拟屏幕触摸/移动/弹起等事件." @禁止流程检查 = 真>
+    参数 发生时间 <类型 = 长整数 注释 = "当用户最初按下以开始位置事件流时的时间(以毫秒为单位)">
+    参数 参_事件时间 <类型 = 长整数 注释 = "生成此特定事件的时间(以毫秒为单位).这必须从中获得uptimeMillis().">
+    参数 执行动作 <类型 = 动作类型 注释 = "正在执行的操作类型">
+    参数 横坐标 <类型 = 小数 注释 = "这个事件的X坐标.">
+    参数 纵坐标 <类型 = 小数 注释 = "这个事件的Y坐标." "">
+    参数 压力值 <类型 = 小数 注释 = "这次事件的当前压力值.压力一般从0(完全没有压力)到1(正常压力),然而取决于输入设备的校准,可能会产生高于1的值.">
+    参数 大小 <类型 = 小数 注释 = "手指触摸屏幕面积,取值范围从 0 - 1.">
+    参数 状态 <类型 = 整数 注释 = "生成事件时辅助按键的状态.">
+    参数 参_横坐标精度 <类型 = 小数 注释 = "X坐标精度">
+    参数 参_纵坐标精度 <类型 = 小数 注释 = "Y坐标精度">
+    参数 参_设备ID <类型 = 整数 注释 = "此事件来自的设备的ID.ID为0表示该事件不是来自物理设备.">
+    参数 参_边缘标志 <类型 = 整数 注释 = "为所有被覆盖边缘的状态位(\"动作边缘_xxx\"系列常量)组合值">
+    {
+        @ return android.view.MotionEvent.obtain (@<发生时间>, @<参_事件时间>, @<执行动作>, (float)@<横坐标>, (float)@<纵坐标>, (float)@<压力值>, (float)@<大小>, @<状态>, (float)@<参_横坐标精度>, (float)@<参_纵坐标精度>, @<参_设备ID>, @<参_边缘标志>);
+    }
+
+    方法 创建2 <公开 静态 类型 = 动作事件类 注释 = "创建一个新的\"动作事件类\",填入定义动作的所有基本值." @禁止流程检查 = 真>
+    参数 发生时间 <类型 = 长整数 注释 = "当用户最初按下以开始位置事件时的时间(以毫秒为单位)">
+    参数 参_事件时间 <类型 = 长整数 注释 = "生成此特定事件的时间(以毫秒为单位).这必须从中获得">
+    参数 执行动作 <类型 = 动作类型 注释 = "正在执行的操作类型">
+    参数 横坐标 <类型 = 小数 注释 = "这个事件的X坐标.">
+    参数 纵坐标 <类型 = 小数 注释 = "这个事件的Y坐标." "">
+    参数 参_边缘标志 <类型 = 整数 注释 = "为所有被覆盖边缘的状态位(\"动作边缘_xxx\"系列常量)组合值">
+    {
+        @ return android.view.MotionEvent.obtain (@<发生时间>, @<参_事件时间>, @<执行动作>, (float)@<横坐标>, (float)@<纵坐标>, @<参_边缘标志>);
+    }
+
+    方法 创建自 <公开 静态 类型 = 动作事件类 注释 = "创建一个新的\"动作事件类\",从所指定的\"动作事件类\"对象中复制数据" @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类 注释 = "提供用作复制的\"动作事件类\"来源对象">
+    {
+        @ return android.view.MotionEvent.obtain (@<动作事件>);
+    }
+
+    方法 创建自2 <公开 静态 类型 = 动作事件类 注释 = "创建一个新的\"动作事件类\",与\"创建自()\"相同,但不包括任何历史信息" 注释 = "手指在屏幕滑动,会触发一系列移动事件,安卓会储存先前的系列历史移动事件,已备整体查询."
+            @禁止流程检查 = 真>
+    参数 动作事件 <类型 = 动作事件类 注释 = "提供用作复制的\"动作事件类\"来源对象">
+    {
+        @ return android.view.MotionEvent.obtainNoHistory (@<动作事件>);
+    }
+
+    方法 置事件位置偏移 <公开 静态 注释 = "基于此事件的坐标进行偏移调整.">
+    参数 动作事件 <类型 = 动作事件类>
+    参数 横向偏移量 <类型 = 小数 注释 = "要添加到事件的横向坐标偏移量">
+    参数 纵向偏移量 <类型 = 小数 注释 = "要添加到事件的纵向坐标偏移量">
+    {
+        @ @<动作事件>.offsetLocation ((float)@<横向偏移量>, (float)@<纵向偏移量>);
+    }
+
+    方法 置事件位置 <公开 静态 注释 = "设置事件横坐标和纵坐标,例如 事件.置事件位置(1.2, 3.4)">
+    参数 动作事件 <类型 = 动作事件类>
+    参数 绝对横坐标 <类型 = 小数 注释 = "所欲设置的绝对横坐标">
+    参数 绝对纵坐标 <类型 = 小数 注释 = "所欲设置的绝对纵坐标">
+    {
+        @ @<动作事件>.setLocation ((float)@<绝对横坐标>, (float)@<绝对纵坐标>);
+    }
+}
+
+# 相关常量类定义 ===
+
+类 动作工具类型 <公开 注释 = "提供用来触摸设备的工具类型" 折叠 @文档 = "category = \"杂类.输入事件.动作\"" @常量类 = 整数>
+{
+    常量 橡皮擦 <公开 值 = @android.view.MotionEvent.TOOL_TYPE_ERASER 注释 = "橡皮擦">
+    常量 手指 <公开 值 = @android.view.MotionEvent.TOOL_TYPE_FINGER 注释 = "手指">
+    常量 鼠标 <公开 值 = @android.view.MotionEvent.TOOL_TYPE_MOUSE 注释 = "鼠标或触控板">
+    常量 手写笔 <公开 值 = @android.view.MotionEvent.TOOL_TYPE_STYLUS 注释 = "手写笔">
+    常量 未知 <公开 值 = @android.view.MotionEvent.TOOL_TYPE_UNKNOWN 注释 = "未知设备">
+}
+
+# ---
+
+类 动作类型 <公开 注释 = "所有动作类型常量" 折叠 @文档 = "category = \"杂类.输入事件.动作\"" @常量类 = 整数>
+{
+    常量 按下 <公开 值 = @android.view.MotionEvent.ACTION_DOWN 注释 = "在一个触屏事件序列中,第一个在屏幕上按下的手指将产生本事件,后续手指按下时将会产生\"多点按下\"事件.">
+    常量 移动 <公开 值 = @android.view.MotionEvent.ACTION_MOVE 注释 = "当手指在屏幕上按下后滑动时产生此事件,在多点触摸时,每个手指的滑动都会产生一个此事件.">
+    常量 超出范围 <公开 值 = @android.view.MotionEvent.ACTION_OUTSIDE 注释 = "表示用户手指移动超出了组件所处区域">
+    常量 抬起 <公开 值 = @android.view.MotionEvent.ACTION_UP 注释 = "  在一个触屏事件序列中,最后一个在屏幕上抬起的手指(这个手指不一定是产生\"按下\"事件的那个)将产生本"
+            注释 = "事件,其它手指抬起时将会产生\"多点抬起\"事件.">
+    常量 多点按下 <公开 值 = @android.view.MotionEvent.ACTION_POINTER_DOWN 注释 = "只有在多点触摸时才会产生此事件."
+            注释 = "在一个触屏事件序列中,第一个在屏幕上按下的手指将产生\"按下\"事件,后续手指按下时将会产生此事件.">
+    常量 多点抬起 <公开 值 = @android.view.MotionEvent.ACTION_POINTER_UP 注释 = "只有在多点触摸时才会产生此事件."
+            注释 = "在一个触屏事件序列中,最后一个在屏幕上抬起的手指将产生\"抬起\"事件,其它手指抬起时将会产生此事件.">
+    常量 滚动 <公开 值 = @android.view.MotionEvent.ACTION_SCROLL 注释 = "滚动,使用\"取轴值\"方法可以获得具体的滚动量.">
+    常量 中止 <公开 值 = @android.view.MotionEvent.ACTION_CANCEL 注释 = "当前动作被终止">
+    常量 ""
+    常量 进入 <公开 值 = @android.view.MotionEvent.ACTION_HOVER_ENTER 注释 = "一个指针类设备未被按下时移进了组件所处区域.">
+    常量 离开 <公开 值 = @android.view.MotionEvent.ACTION_HOVER_EXIT 注释 = "一个指针类设备未被按下时离开了组件所处区域.">
+    常量 经过 <公开 值 = @android.view.MotionEvent.ACTION_HOVER_MOVE 注释 = "一个指针类设备未被按下时在组件区域内移动.">
+}
+
+# ---
+
+类 动作轴类型 <公开 注释 = "提供动作中所使用到的轴的类型" 折叠 @文档 = "category = \"杂类.输入事件.动作\"" @常量类 = 整数>
+{
+    常量 制动轴 <公开 值 = @android.view.MotionEvent.AXIS_BRAKE 注释 = "对于手柄,表示制动控制的绝对位置.该值被标准化为从0.0(不制动)到1.0(最大制动)的范围.">
+    常量 距离轴 <公开 值 = @android.view.MotionEvent.AXIS_DISTANCE 注释 = "对于手写笔,表示手写笔距离屏幕的距离,值为0.0表示直接,较大的值表示距离表面的距离增加.">
+    常量 加速轴 <公开 值 = @android.view.MotionEvent.AXIS_GAS 注释 = "对于手柄,加速器控制的绝对位置,该值被标准化为从0.0(无加速度)到1.0(最大加速度)的范围.">
+    常量 通用1 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_1 注释 = "通用1,适用于特种设备.">
+    常量 通用2 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_2 注释 = "通用2,适用于特种设备.">
+    常量 通用3 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_3 注释 = "通用3,适用于特种设备.">
+    常量 通用4 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_4 注释 = "通用4,适用于特种设备.">
+    常量 通用5 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_5 注释 = "通用5,适用于特种设备.">
+    常量 通用6 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_6 注释 = "通用6,适用于特种设备.">
+    常量 通用7 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_7 注释 = "通用7,适用于特种设备.">
+    常量 通用8 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_8 注释 = "通用8,适用于特种设备.">
+    常量 通用9 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_9 注释 = "通用9,适用于特种设备.">
+    常量 通用10 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_10 注释 = "通用10,适用于特种设备.">
+    常量 通用11 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_11 注释 = "通用11,适用于特种设备.">
+    常量 通用12 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_12 注释 = "通用12,适用于特种设备.">
+    常量 通用13 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_13 注释 = "通用13,适用于特种设备.">
+    常量 通用14 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_14 注释 = "通用14,适用于特种设备.">
+    常量 通用15 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_15 注释 = "通用15,适用于特种设备.">
+    常量 通用16 <公开 值 = @android.view.MotionEvent.AXIS_GENERIC_16 注释 = "通用16,适用于特种设备.">
+    常量 十字键X <公开 值 = @android.view.MotionEvent.AXIS_HAT_X 注释 = "手柄十字键X轴,从-1.0(左)到 1.0(右)的范围.">
+    常量 十字键Y <公开 值 = @android.view.MotionEvent.AXIS_HAT_Y 注释 = "手柄十字键X轴,从-1.0 (上) 到 1.0 (下)的范围.">
+    常量 鼠标滚动 <公开 值 = @android.view.MotionEvent.AXIS_HSCROLL 注释 = "如果是鼠标,表示水平滚轮的相对移动.该值被归一化到从-1.0(左)到1.0(右)的范围.">
+    常量 左肩按键 <公开 值 = @android.view.MotionEvent.AXIS_LTRIGGER 注释 = "如果是手柄,表示左肩按钮(左边顶部按钮)的绝对位置.该值被标准化为从0.0(释放)到1.0(完全按下)的范围.">
+    常量 方向轴 <公开 值 = @android.view.MotionEvent.AXIS_ORIENTATION 注释 = "动作事件的方向轴.">
+    常量 压力 <公开 值 = @android.view.MotionEvent.AXIS_PRESSURE 注释 = "对于触摸屏或触摸板,表示用手指或其他工具施加于表面的压力."
+            注释 = "由于输入设备的校准,可能会生成高于1的值,该值被标准化为从0(完全无压力)到1(常压)的范围." 注释 = "">
+    常量 相对X轴 <公开 值 = 0x0000001b 注释 = "如果是鼠标,表示与前一个x位置之间的差异.需要android 24及以上的支持.常量名:AXIS_RELATIVE_X.">
+    常量 相对Y轴 <公开 值 = 0x0000001c 注释 = "如果是鼠标,表示与前一个y位置之间的差异.需要android 24及以上的支持.常量名:AXIS_RELATIVE_Y." 注释 = "">
+    常量 右肩按键 <公开 值 = @android.view.MotionEvent.AXIS_RTRIGGER 注释 = "如果是游戏杆,表示右肩按钮(右边顶部按钮)的绝对位置.该值被标准化为从0.0(释放)到1.0(完全按下)的范围.">
+    常量 方向舵 <公开 值 = @android.view.MotionEvent.AXIS_RUDDER 注释 = "如果是手柄,表示方向舵控制的绝对位置. 该值被归一化为从-1.0(左转)到1.0(右转)的范围.">
+    常量 右X轴 <公开 值 = @android.view.MotionEvent.AXIS_RX 注释 = "如果是手柄,表示围绕X轴的绝对旋转角度.该值被归一化到从-1.0(逆时针)到1.0(顺时针)的范围.">
+    常量 右Y轴 <公开 值 = @android.view.MotionEvent.AXIS_RY 注释 = "如果是手柄,表示关于Y轴的绝对旋转角度. 该值被归一化为从-1.0(逆时针)到1.0(顺时针)的范围.">
+    常量 右Z轴 <公开 值 = @android.view.MotionEvent.AXIS_RZ 注释 = "如果是手柄,表示围绕Z轴的绝对旋转角度. 该值被归一化为从-1.0(逆时针)到1.0(顺时针)的范围."
+            注释 = "注明：在带有两个模拟手柄的游戏手柄上,该轴通常被重新解释为第二个手柄的绝对Y位置." 注释 = "">
+    常量 滚动轴 <公开 值 = 0x0000001a 注释 = "表示通用滚动设备的相对移动,动作事件的滚动轴.需要android 26及以上的支持,常量名:AXIS_SCROLL">
+    常量 尺寸轴 <公开 值 = @android.view.MotionEvent.AXIS_SIZE 注释 = "对于触摸屏或触摸板,表示与设备最大可检测尺寸与区域相关的大小."
+            注释 = "该值被标准化为从0(最小可检测尺寸)到1(最大可检测尺寸)的范围." 注释 = "要获得校准的尺寸信息,请使用请使用\"工具长轴\"或\"工具短轴\".">
+    常量 节流轴 <公开 值 = @android.view.MotionEvent.AXIS_THROTTLE 注释 = "如果是手柄,表示油门控制的绝对位置. 该值被标准化为从0.0(完全打开)到1.0(完全关闭)的范围.">
+    常量 倾斜轴 <公开 值 = @android.view.MotionEvent.AXIS_TILT 注释 = "如果是手写笔,以弧度表示手写笔的倾斜角度,其中0表示手写笔垂直于表面.">
+    常量 工具长轴 <公开 值 = @android.view.MotionEvent.AXIS_TOOL_MAJOR 注释 = "描述接近工具大小的椭圆的长轴长度,工具区域表示工具与设备触摸的区域."
+            注释 = "如果是设备是触摸屏,则以像素为单位表示长度,否则以设备特定的单位表示长度." 注释 = "">
+    常量 工具短轴 <公开 值 = @android.view.MotionEvent.AXIS_TOOL_MINOR 注释 = "描述接近工具大小的椭圆的短轴长度,工具区域表示工具与设备触摸的区域."
+            注释 = "如果是设备是触摸屏,则以像素为单位表示长度,否则以设备特定的单位表示长度.">
+    常量 触摸长轴 <公开 值 = @android.view.MotionEvent.AXIS_TOUCH_MAJOR 注释 = "如果是触摸设备(触摸屏/触摸板)表示椭圆的长/主轴长度.">
+    常量 触摸短轴 <公开 值 = @android.view.MotionEvent.AXIS_TOUCH_MINOR 注释 = "如果是触摸设备(触摸屏/触摸板)表示椭圆的短/副轴长度.">
+    常量 垂直滚动 <公开 值 = @android.view.MotionEvent.AXIS_VSCROLL 注释 = "垂直轴移动事件."
+            注释 = "如果是鼠标,表示垂直滚轮的相对移动.该值被统一化为从-1.0(向下)到1.0(向上)的范围.">
+    常量 滚轮 <公开 值 = @android.view.MotionEvent.AXIS_WHEEL 注释 = "方向盘/手柄的绝对位置,范围为\"-1.0(左转)-1.0(右转)\"">
+    常量 X轴 <公开 值 = @android.view.MotionEvent.AXIS_X 注释 = "X轴动作事件." 注释 = "对于触摸屏,表示触摸区域中心的绝对X屏幕位置.单位是像素."
+            注释 = "对于触摸板,表示触摸区域中心的表面绝对X表面位置." 注释 = "对于鼠标,  表示鼠标触点的屏幕绝对X屏幕位置.单位是像素."
+            注释 = "对于轨迹球,表示轨迹球的相对水平位移.该值被统一化到从-1.0(左)到1.0(右)的范围." 注释 = "对于手柄,  表示手柄的绝对X位置.该值被统一化到从-1.0(左)到1.0(右)的范围.">
+    常量 Y轴 <公开 值 = @android.view.MotionEvent.AXIS_Y 注释 = "Y轴动作事件中." 注释 = "如果是触摸屏, 表示触摸区域中心的绝对Y轴位置.单位是像素"
+            注释 = "如果是触摸板, 表示触摸区域中心的表面绝对Y位置" 注释 = "如果是鼠标,   表示鼠标触点的屏幕绝对Y位置.单位是像素."
+            注释 = "如果是轨迹球, 表示轨迹球的相对垂直位移.该值被统一化为从-1.0(上)到1.0(下)的范围." 注释 = "如果是手柄,   表示游戏杆的绝对Y位置.该值被统一化到-1.0(上或远)到1.0(下或近)的范围." 注释 = "">
+    常量 Z轴 <公开 值 = @android.view.MotionEvent.AXIS_Z 注释 = "对于手柄,表示手柄的绝对Z轴." 注释 = "在带有两个模拟手柄的游戏手柄上,该轴常常被重新解释为第二个手柄的绝对X轴.">
+}
+
+# ===
+
+类 触点坐标类 <公开 注释 = "传递对象的触点坐标,创建新的\"动作事件类\"对象并批量查询触点坐标时,可以使用此类型的对象来指定触点坐标." 折叠 @文档 = "category = \"杂类.输入事件.动作\""
+        @别名 = "android.view.MotionEvent.PointerCoords">
+{
+    方法 新建 <公开 静态 类型 = 触点坐标类 注释 = "创建一个触点\"触点坐标类\"对象,并且填充已有\"触点坐标类\"对象的数据." @禁止流程检查 = 真>
+    参数 欲复制触点坐标 <类型 = 触点坐标类>
+    {
+        @ return new android.view.MotionEvent.PointerCoords (@<欲复制触点坐标>);
+    }
+
+    方法 清空 <公开 静态 注释 = "清除此对象的内容">
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    {
+        @ @<欲操作的本对象>.clear();
+    }
+
+    方法 复制 <公开 静态 注释 = "复制另一个触点坐标类对象的内容" @禁止流程检查 = 真>
+    参数 触点坐标对象1 <类型 = 触点坐标类>
+    参数 触点坐标对象2 <类型 = 触点坐标类 注释 = "提供填充数据的\"触点坐标类\"对象">
+    {
+        @ @<触点坐标对象1>.copyFrom(@<触点坐标对象2>);
+    }
+
+    方法 取轴值 <公开 静态 类型 = 小数 注释 = "获取与指定轴关联的值" @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 所欲操作的轴 <类型 = 动作轴类型 注释 = "提供所欲操作轴的类型">
+    {
+        @ return @<欲操作的本对象>.getAxisValue(@<所欲操作的轴>);
+    }
+
+    方法 置轴值 <公开 静态 注释 = "设置与指定轴关联的值" @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 所欲操作的轴 <类型 = 动作轴类型 注释 = "提供所欲操作轴的类型">
+    参数 设置值 <类型 = 小数 注释 = "欲设置的新值">
+    {
+        @ @<欲操作的本对象>.setAxisValue (@<所欲操作的轴>, (float)@<设置值>);
+    }
+
+    方法 横坐标 <公开 静态 属性读 类型 = 小数 注释 = "返回触点坐标的X位置" @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    {
+        @ return @<欲操作的本对象>.x;
+    }
+
+    方法 横坐标 <公开 静态 属性写 注释 = "设置触点坐标的X位置">
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 欲设置的坐标值 <类型 = 小数>
+    {
+        @ @<欲操作的本对象>.x = (float)@<欲设置的坐标值>;
+    }
+
+    方法 纵坐标 <公开 静态 属性读 类型 = 小数 注释 = "返回触点坐标的Y位置" @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    {
+        @ return @<欲操作的本对象>.y;
+    }
+
+    方法 纵坐标 <公开 静态 属性写 注释 = "设置触点坐标的Y位置">
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 欲设置的坐标值 <类型 = 小数>
+    {
+        @ @<欲操作的本对象>.y = (float)@<欲设置的坐标值>;
+    }
+
+    方法 触摸短轴 <公开 静态 属性读 类型 = 小数 注释 = "返回触摸区域的短轴长度" @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    {
+        @ return @<欲操作的本对象>.touchMinor;
+    }
+
+    方法 触摸短轴 <公开 静态 属性写 注释 = "设置触摸区域的短轴长度">
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 所欲设置的值 <类型 = 小数>
+    {
+        @ @<欲操作的本对象>.touchMinor = (float)@<所欲设置的值>;
+    }
+
+    方法 触摸长轴 <公开 静态 属性读 类型 = 小数 注释 = "触摸区域的长轴长度" @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    {
+        @ return @<欲操作的本对象>.touchMajor;
+    }
+
+    方法 触摸长轴 <公开 静态 属性写 注释 = "设置触摸区域的长轴长度">
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 所欲设置的值 <类型 = 小数>
+    {
+        @ @<欲操作的本对象>.touchMajor = (float)@<所欲设置的值>;
+    }
+
+    方法 工具短轴 <公开 静态 属性读 类型 = 小数 注释 = "返回触摸工具的短轴长度" @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    {
+        @ return @<欲操作的本对象>.toolMinor;
+    }
+
+    方法 工具短轴 <公开 静态 属性写 注释 = "设置触摸工具的短轴长度">
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 所欲设置的值 <类型 = 小数>
+    {
+        @ @<欲操作的本对象>.toolMinor = (float)@<所欲设置的值>;
+    }
+
+    方法 工具长轴 <公开 静态 属性读 类型 = 小数 注释 = "返回触摸工具的长轴长度" @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    {
+        @ return @<欲操作的本对象>.toolMajor;
+    }
+
+    方法 工具长轴 <公开 静态 属性写 注释 = "设置触摸工具的长轴长度">
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 所欲设置的值 <类型 = 小数>
+    {
+        @ @<欲操作的本对象>.toolMajor = (float)@<所欲设置的值>;
+    }
+
+    方法 触摸尺寸 <公开 静态 属性读 类型 = 小数 注释 = "取得与设备的最大可检测尺寸相关的触点触摸区域大小" @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    {
+        @ return @<欲操作的本对象>.size;
+    }
+
+    方法 触摸尺寸 <公开 静态 属性写 注释 = "设置与设备的最大可检测尺寸相关的触点触摸区域大小">
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 所欲设置的值 <类型 = 小数>
+    {
+        @ @<欲操作的本对象>.size = (float)@<所欲设置的值>;
+    }
+
+    方法 触摸压力 <公开 静态 属性读 类型 = 小数 注释 = "取得手指或其他工具施加到设备上的压力标准值." 注释 = "尽管根据输入设备的校准可能会产生高于1的值,但压力通常从0（完全没有压力）到1（正常压力）范围内"
+            @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    {
+        @ return @<欲操作的本对象>.pressure;
+    }
+
+    方法 触摸压力 <公开 静态 属性写 注释 = "设置手指或其他工具施加到设备上的压力标准值">
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 所欲设置的值 <类型 = 小数>
+    {
+        @ @<欲操作的本对象>.pressure = (float)@<所欲设置的值>;
+    }
+
+    方法 方向 <公开 静态 属性读 类型 = 小数 注释 = "返回触摸的屏幕方向" @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    {
+        @ return @<欲操作的本对象>.orientation;
+    }
+
+    方法 方向 <公开 静态 属性写 注释 = "设置触摸的屏幕方向">
+    参数 欲操作的本对象 <类型 = 触点坐标类>
+    参数 所欲设置的值 <类型 = 小数>
+    {
+        @ @<欲操作的本对象>.orientation = (float)@<所欲设置的值>;
+    }
+}
+
+# ===
+
+类 手势事件类 <公开 注释 = "本类基于\"动作事件类\"提供对各种手势的检测及通知支持." 注释 = "使用本类前必须在所处窗口的\"通知_被触摸\"虚拟函数或者所需检测组件的\"被触摸\"事件中调用\"监听触摸事件\"方法." 折叠
+        @文档 = "category = \"杂类.输入事件\""
+        @java.后缀文本 = "implements android.view.GestureDetector.OnDoubleTapListener, \nandroid.view.GestureDetector.OnGestureListener">
+{
+    变量 用户对象1 <参考 类型 = 对象类 注释 = "用户在监听目标对象事件时所提供的标记对象.">
+
+    方法 监听触摸事件 <公开 注释 = "监听触摸动作,解析各种手势并发送对应的事件." 注释 = "必须在所处窗口的\"通知_被触摸\"虚拟函数或者所需检测组件的\"被触摸\"事件中调用本方法." "">
+    参数 事件 <类型 = 动作事件类 注释 = "提供所欲监听的目标.">
+    参数 用户对象 <类型 = 对象类 注释 = "提供一个标记对象,在事件发生时可以通过调用\"取用户对象\"方法取回." @默认值 = 空对象>
+    {
+        用户对象1 = 用户对象
+        @ detector.onTouchEvent (@<事件>);
+    }
+
+    方法 取用户对象 <公开 类型 = 对象类 注释 = "返回用户在监听目标对象事件时所提供的标记对象,如果未设置,则返回空对象.">
+    {
+        返回 (用户对象1)
+    }
+
+    方法 支持双击 <公开 属性写 注释 = "设置是否启用对双击事件的支持">
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则支持检测并发送双击事件,假则取消支持.">
+    {
+        @ if( @<是否启用> == false )
+        @     detector.setOnDoubleTapListener(null); 
+        @ else
+        @     detector.setOnDoubleTapListener(this);
+    }
+
+    方法 支持长按 <公开 属性写 注释 = "设置是否启用对长按事件的支持">
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则支持检测并发送长按事件,假则取消支持.">
+    {
+        @ detector.setIsLongpressEnabled(@<是否启用>);
+    }
+
+    方法 支持长按 <公开 属性读 类型 = 逻辑型 注释 = "返回是否启用对长按事件的支持" @禁止流程检查 = 真>
+    {
+        @ return detector.isLongpressEnabled();
+    }
+
+    # 事件----
+
+    方法 被单击 <公开 定义事件 类型 = 整数 注释 = "短暂按下后抬起触发本事件,快速连续点击抬起不会触发本事件,将触发\"单击被抬起\"">
+    参数 动作事件 <类型 = 动作事件类 注释 = "动作事件">
+
+    方法 被双击 <公开 定义事件 类型 = 整数 注释 = "双击动作的第二次按下时触发本事件">
+    参数 动作事件 <类型 = 动作事件类 注释 = "动作事件">
+
+    方法 正在双击 <公开 定义事件 类型 = 整数 注释 = "当发生双击时通知其间发生的所有动作,譬如按下/抬起/移动等事件.">
+    参数 动作事件 <类型 = 动作事件类 注释 = "在双击手势过程中发生的动作事件">
+
+    方法 被按下 <公开 定义事件 类型 = 整数 注释 = "屏幕被按下触发本事件">
+    参数 动作事件 <类型 = 动作事件类 注释 = "动作事件">
+
+    方法 按下未动 <公开 定义事件 类型 = 整数 注释 = "在按下屏幕的时候,没有发生其他动作事件,如抬起手指或滑动等,则触发本事件.">
+    参数 动作事件 <类型 = 动作事件类 注释 = "动作事件">
+
+    方法 单击抬起 <公开 定义事件 类型 = 整数 注释 = "在短暂按下屏幕后抬起手指">
+    参数 动作事件 <类型 = 动作事件类 注释 = "动作事件">
+
+    方法 被长按 <公开 定义事件 类型 = 整数 注释 = "屏幕被长按,并且没有其他动作,如移动,则触发本事件.">
+    参数 动作事件 <类型 = 动作事件类 注释 = "动作事件">
+
+    方法 被扫动 <公开 定义事件 类型 = 整数 注释 = "当用户用手指在屏幕上扫过(手指按下->滑动->抬起)后触发本事件">
+    参数 初始动作 <类型 = 动作事件类 注释 = "扫动开始时的按下动作">
+    参数 当前动作 <类型 = 动作事件类 注释 = "当前扫动动作">
+    参数 横向扫动速度 <类型 = 小数 注释 = "横向扫动速度,单位为: 像素/每秒.">
+    参数 纵向扫动速度 <类型 = 小数 注释 = "纵向扫动速度,单位为: 像素/每秒.">
+
+    方法 被滑动 <公开 定义事件 类型 = 整数 注释 = "当用户用手指按下屏幕并滑动(手指尚未抬起)时,触发本事件.">
+    参数 初始动作 <类型 = 动作事件类 注释 = "滑动开始时的按下动作">
+    参数 当前动作 <类型 = 动作事件类 注释 = "当前滑动动作">
+    参数 横向滑动距离 <类型 = 小数 注释 = "从上次触发本事件的位置到当前滑动到的位置之间的横向距离">
+    参数 纵向滑动距离 <类型 = 小数 注释 = "从上次触发本事件的位置到当前滑动到的位置之间的纵向距离">
+
+    # 本地代码----
+
+    方法 类_初始化 <公开>
+    {
+        @ detector = new android.view.GestureDetector (@dt<应用程序>.sGetApp (), this);
+    }
+
+    # @begin
+    #
+    # @ android.view.GestureDetector detector;
+    #
+    # @Override public boolean onSingleTapConfirmed(android.view.MotionEvent e)     { return (@<被单击>(e)!=0); } 
+    # @Override public boolean onDoubleTap(android.view.MotionEvent e)              { return (@<被双击> (e)!=0); }
+    # @Override public boolean onDoubleTapEvent(android.view.MotionEvent e)         { return (@<正在双击> (e)!=0); }
+    # @Override public boolean onDown(android.view.MotionEvent e)                   { return ( @<被按下>(e)!=0); }
+    # @Override public void    onShowPress(android.view.MotionEvent e)              { @<按下未动> (e); }
+    # @Override public boolean onSingleTapUp(android.view.MotionEvent e)            {  return (@<单击抬起> (e)!=0); }
+    # @Override public boolean onScroll(android.view.MotionEvent e1, android.view.MotionEvent e2, float distanceX, float distanceY) { 
+    #     return (@<被滑动> (e1, e2, distanceX, distanceY)!=0);  }
+    # @Override public void    onLongPress(android.view.MotionEvent e) { @<被长按> (e); }
+    # @Override public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2, float velocityX, float velocityY)  { 
+    #     return (@<被扫动> (e1, e2, velocityX, velocityY) !=0) ; }
+    #
+    # @end
+}
+
+# ===
+
+类 系统工作源类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于描述可能由其他人完成的某些工作的来源." 折叠 @文档 = "category = \"杂类.数据封装\""
+        @别名 = "android.os.WorkSource">
+{
+
+    # 方法 ---
+
+    方法 添加 <公开 静态 类型 = 逻辑型 注释 = "将其他工作源的内容合并到此对象中" 返回值注释 = "添加成功返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 系统工作源类>
+    参数 欲添加工作源 <类型 = 系统工作源类 注释 = "欲合并的另一工作源对象.">
+    {
+        @ @<欲操作本对象>.add(@<欲添加工作源>)
+    }
+
+    方法 移除 <公开 静态 类型 = 逻辑型 注释 = "移除一个已存在的工作源对象." 返回值注释 = "移除成功返回真,否则假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 系统工作源类>
+    参数 欲移除工作源 <类型 = 系统工作源类 注释 = "欲移除的另一工作源对象.">
+    {
+        @ @<欲操作本对象>.remove(@<欲移除工作源>)
+    }
+
+    方法 替换 <公开 静态 注释 = "将此工作源对象的内容替换成另一工作源对象内容.">
+    参数 欲操作本对象 <类型 = 系统工作源类>
+    参数 欲替换工作源 <类型 = 系统工作源类 注释 = "欲替换的另一工作源对象.">
+    {
+        @ @<欲操作本对象>.set(@<欲替换工作源>);
+    }
+
+    方法 清空 <公开 静态 注释 = "清空此系统工作源对象.">
+    参数 欲操作本对象 <类型 = 系统工作源类>
+    {
+        @ @<欲操作本对象>.clear();
+    }
+
+    方法 比较差异 <公开 静态 类型 = 逻辑型 注释 = "将该工作源对象与另一工作源对象比较差异." 返回值注释 = "如果存在差异则返回真,否则返回假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 系统工作源类>
+    参数 欲比较工作源 <类型 = 系统工作源类 注释 = "欲比较差异的另一工作源对象.">
+    {
+        @ @<欲操作本对象>.diff(@<欲比较工作源>)
+    }
+}
+
+# ===
+
+类 数据包类 <公开 注释 = "用作将数据打包到一个数据包里面" 折叠 @文档 = "category = \"杂类.数据封装\"" @别名 = "android.os.Bundle">
+{
+    方法 清除 <公开 静态 注释 = "清除本数据包内的所有内容" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<欲操作的本对象>.clear ()
+    }
+
+    方法 是否为空 <公开 静态 类型 = 逻辑型 注释 = "返回本数据包的内容是否为空" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<欲操作的本对象>.isEmpty ()
+    }
+
+    方法 取字段数目 <公开 静态 类型 = 整数 注释 = "返回本数据包中所有字段的数目" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<欲操作的本对象>.size ()
+    }
+
+    方法 字段是否存在 <公开 静态 类型 = 逻辑型 注释 = "返回所指定名称的字段是否在本数据包中存在" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.containsKey (@<字段名称>)
+    }
+
+    方法 删除字段 <公开 静态 注释 = "删除本数据包内所指定名称的字段" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲删除字段的名称">
+    {
+        @ @<欲操作的本对象>.remove (@<字段名称>)
+    }
+
+    # --
+
+    方法 读字段 <公开 静态 类型 = 对象类 注释 = "返回本数据包内所指定名称字段的内容." 注释 = "如果所指定名称的字段不存在,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.get (@<字段名称>)
+    }
+
+    方法 读逻辑型字段 <公开 静态 类型 = 逻辑型 注释 = "返回本数据包内所指定名称逻辑型字段的值" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 默认值 <类型 = 逻辑型 注释 = "如果该名称字段不存在或者其中数据的类型不为逻辑型,则返回此参数值." @默认值 = 假>
+    {
+        @ @<欲操作的本对象>.getBoolean (@<字段名称>, @<默认值>)
+    }
+
+    方法 读逻辑型数组字段 <公开 静态 类型 = "逻辑型 []" 注释 = "返回本数据包内所指定名称逻辑型数组字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为逻辑型数组,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getBooleanArray (@<字段名称>)
+    }
+
+    方法 读数据包字段 <公开 静态 类型 = 数据包类 注释 = "返回本数据包内所指定名称数据包字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为数据包,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getBundle (@<字段名称>)
+    }
+
+    方法 读字节字段 <公开 静态 类型 = 字节 注释 = "返回本数据包内所指定名称字节字段的值" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 默认值 <类型 = 字节 注释 = "如果该名称字段不存在或者其中数据的类型不为字节,则返回此参数值." @默认值 = 0>
+    {
+        @ @<欲操作的本对象>.getByte (@<字段名称>, @<默认值>)
+    }
+
+    方法 读字节数组字段 <公开 静态 类型 = "字节 []" 注释 = "返回本数据包内所指定名称字节数组字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为字节数组,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getByteArray (@<字段名称>)
+    }
+
+    方法 读字符字段 <公开 静态 类型 = 字符 注释 = "返回本数据包内所指定名称字符字段的值" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 默认值 <类型 = 字符 注释 = "如果该名称字段不存在或者其中数据的类型不为字符,则返回此参数值." @默认值 = 0>
+    {
+        @ @<欲操作的本对象>.getChar (@<字段名称>, @<默认值>)
+    }
+
+    方法 读字符数组字段 <公开 静态 类型 = "字符 []" 注释 = "返回本数据包内所指定名称字符数组字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为字符数组,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getCharArray (@<字段名称>)
+    }
+
+    方法 读字符串字段 <公开 静态 类型 = 文本型 注释 = "返回本数据包内所指定名称字符串类字段的值" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 默认值 <类型 = 文本型 注释 = "如果该名称字段不存在或者其中数据的类型不为字符串类,则返回此参数值." @默认值 = "">
+    {
+        @ String.valueOf (@<欲操作的本对象>.getCharSequence (@<字段名称>, @<默认值>))
+    }
+
+    方法 读字符串数组字段 <公开 静态 类型 = "字符串类 []" 注释 = "返回本数据包内所指定名称字符串数组字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为字符串数组,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getCharSequenceArray (@<字段名称>)
+    }
+
+    方法 读单精度小数字段 <公开 静态 类型 = 单精度小数 注释 = "返回本数据包内所指定名称单精度小数字段的值" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 默认值 <类型 = 单精度小数 注释 = "如果该名称字段不存在或者其中数据的类型不为单精度小数,则返回此参数值." @默认值 = 0>
+    {
+        @ @<欲操作的本对象>.getFloat (@<字段名称>, @<默认值>)
+    }
+
+    方法 读小数字段 <公开 静态 类型 = 小数 注释 = "返回本数据包内所指定名称小数字段的值" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 默认值 <类型 = 小数 注释 = "如果该名称字段不存在或者其中数据的类型不为小数,则返回此参数值." @默认值 = 0>
+    {
+        @ @<欲操作的本对象>.getDouble (@<字段名称>, @<默认值>)
+    }
+
+    方法 读单精度小数数组字段 <公开 静态 类型 = "单精度小数 []" 注释 = "返回本数据包内所指定名称单精度小数数组字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为单精度小数数组,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getFloatArray (@<字段名称>)
+    }
+
+    方法 读小数数组字段 <公开 静态 类型 = "小数 []" 注释 = "返回本数据包内所指定名称小数数组字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为小数数组,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getDoubleArray (@<字段名称>)
+    }
+
+    方法 读整数字段 <公开 静态 类型 = 整数 注释 = "返回本数据包内所指定名称整数字段的值" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 默认值 <类型 = 整数 注释 = "如果该名称字段不存在或者其中数据的类型不为整数,则返回此参数值." @默认值 = 0>
+    {
+        @ @<欲操作的本对象>.getInt (@<字段名称>, @<默认值>)
+    }
+
+    方法 读整数数组字段 <公开 静态 类型 = "整数 []" 注释 = "返回本数据包内所指定名称整数数组字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为整数数组,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getIntArray (@<字段名称>)
+    }
+
+    方法 读整数数组类字段 <公开 静态 类型 = 整数数组类 注释 = "返回本数据包内所指定名称整数数组类字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为整数数组类,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getIntegerArrayList (@<字段名称>)
+    }
+
+    方法 读长整数字段 <公开 静态 类型 = 长整数 注释 = "返回本数据包内所指定名称长整数字段的值" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 默认值 <类型 = 长整数 注释 = "如果该名称字段不存在或者其中数据的类型不为长整数,则返回此参数值." @默认值 = 0>
+    {
+        @ @<欲操作的本对象>.getLong (@<字段名称>, @<默认值>)
+    }
+
+    方法 读长整数数组字段 <公开 静态 类型 = "长整数 []" 注释 = "返回本数据包内所指定名称长整数数组字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为长整数数组,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getLongArray (@<字段名称>)
+    }
+
+    方法 读短整数字段 <公开 静态 类型 = 短整数 注释 = "返回本数据包内所指定名称短整数字段的值" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 默认值 <类型 = 短整数 注释 = "如果该名称字段不存在或者其中数据的类型不为短整数,则返回此参数值." @默认值 = 0>
+    {
+        @ @<欲操作的本对象>.getShort (@<字段名称>, @<默认值>)
+    }
+
+    方法 读短整数数组字段 <公开 静态 类型 = "短整数 []" 注释 = "返回本数据包内所指定名称短整数数组字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为短整数数组,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getShortArray (@<字段名称>)
+    }
+
+    方法 读文本字段 <公开 静态 类型 = 文本型 注释 = "返回本数据包内所指定名称文本字段的值" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 默认值 <类型 = 文本型 注释 = "如果该名称字段不存在或者其中数据的类型不为文本型,则返回此参数值." @默认值 = "">
+    {
+        @ @<欲操作的本对象>.getString (@<字段名称>, @<默认值>)
+    }
+
+    方法 读文本数组字段 <公开 静态 类型 = "文本型 []" 注释 = "返回本数据包内所指定名称文本数组字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为文本型数组,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getStringArray (@<字段名称>)
+    }
+
+    方法 读文本数组类字段 <公开 静态 类型 = 文本数组类 注释 = "返回本数据包内所指定名称文本数组类字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为文本数组类,则返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getStringArrayList (@<字段名称>)
+    }
+
+    # --
+
+    方法 加入数据包 <公开 静态 注释 = "将所指定数据包中的所有内容插入到本数据包中" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 欲加入的数据包 <类型 = 数据包类 注释 = "提供所欲加入到本对象中的数据包">
+    {
+        @ @<欲操作的本对象>.putAll (@<欲加入的数据包>)
+    }
+
+    方法 写逻辑型字段 <公开 静态 注释 = "写入本数据包内所指定名称逻辑型字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 逻辑型 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putBoolean (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写逻辑型数组字段 <公开 静态 注释 = "写入本数据包内所指定名称逻辑型数组字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = "逻辑型 []" 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putBooleanArray (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写数据包字段 <公开 静态 注释 = "写入本数据包内所指定名称数据包字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 数据包类 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putBundle (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写字节字段 <公开 静态 注释 = "写入本数据包内所指定名称字节字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 字节 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putByte (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写字节数组字段 <公开 静态 注释 = "写入本数据包内所指定名称字节数组字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = "字节 []" 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putByteArray (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写字符字段 <公开 静态 注释 = "写入本数据包内所指定名称字符字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 字符 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putChar (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写字符数组字段 <公开 静态 注释 = "写入本数据包内所指定名称字符数组字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = "字符 []" 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putCharArray (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写字符串字段 <公开 静态 注释 = "写入本数据包内所指定名称字符串类字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 字符串类 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putCharSequence (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写字符串数组字段 <公开 静态 注释 = "写入本数据包内所指定名称字符串数组字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = "字符串类 []" 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putCharSequenceArray (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写单精度小数字段 <公开 静态 注释 = "写入本数据包内所指定名称单精度小数字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 单精度小数 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putFloat (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写单精度小数数组字段 <公开 静态 注释 = "写入本数据包内所指定名称单精度小数数组字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = "单精度小数 []" 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putFloatArray (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写小数字段 <公开 静态 注释 = "写入本数据包内所指定名称小数字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 小数 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putDouble (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写小数数组字段 <公开 静态 注释 = "写入本数据包内所指定名称小数数组字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = "小数 []" 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putDoubleArray (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写整数字段 <公开 静态 注释 = "写入本数据包内所指定名称整数字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 整数 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putInt (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写整数数组字段 <公开 静态 注释 = "写入本数据包内所指定名称整数数组字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = "整数 []" 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putIntArray (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写整数数组类字段 <公开 静态 注释 = "写入本数据包内所指定名称整数数组类字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 整数数组类 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putIntegerArrayList (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写长整数字段 <公开 静态 注释 = "写入本数据包内所指定名称长整数字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 长整数 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putLong (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写长整数数组字段 <公开 静态 注释 = "写入本数据包内所指定名称长整数数组字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = "长整数 []" 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putLongArray (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写短整数字段 <公开 静态 注释 = "写入本数据包内所指定名称短整数字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 短整数 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putShort (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写短整数数组字段 <公开 静态 注释 = "写入本数据包内所指定名称短整数数组字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = "短整数 []" 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putShortArray (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写文本字段 <公开 静态 注释 = "写入本数据包内所指定名称文本字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 文本型 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putString (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写文本数组字段 <公开 静态 注释 = "写入本数据包内所指定名称文本数组字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = "文本型 []" 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putStringArray (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写文本数组类字段 <公开 静态 注释 = "写入本数据包内所指定名称文本数组类字段的值,如果不存在,则创建该字段." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 文本数组类 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putStringArrayList (@<字段名称>, @<欲写入值>)
+    }
+
+    # ---
+
+    方法 取字段名集合 <公开 静态 类型 = 文本数据集类 注释 = "返回当前数据包中所有字段名的集合." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<欲操作的本对象>.keySet()
+    }
+
+    方法 浅克隆 <公开 静态 类型 = 对象类 注释 = "根据当前数据包对象克隆出另一数据包对象." 注释 = "注意:该方法不会对数据包内已存在字段数据进行克隆,字段数据虽相同,但其仅为当前数据包内字段数据的一个引用." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<欲操作的本对象>.clone()
+    }
+
+    方法 深克隆 <公开 静态 类型 = 数据包类 注释 = "根据当前数据包对象克隆出另一数据包对象." 注释 = "注意:该方法将会对数据包内所有已存在字段数据进行克隆,即所有字段都将创建出新对象而不是引用." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<欲操作的本对象>.deepCopy()
+    }
+
+    方法 取类加载器 <公开 静态 类型 = 对象类加载器 注释 = "获取与当前数据包对象所关联的类加载器." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<欲操作的本对象>.getClassLoader()
+    }
+
+    方法 置类加载器 <公开 静态 注释 = "设置与当前数据包对象所关联的类加载器." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 加载器对象 <类型 = 对象类加载器>
+    {
+        @ @<欲操作的本对象>.setClassLoader(@<加载器对象>)
+    }
+
+    方法 是否存在分区文件描述符 <公开 静态 类型 = 逻辑型 注释 = "获取当前数据包对象是否包含任何分区文件描述符." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<欲操作的本对象>.hasFileDescriptors()
+    }
+
+    方法 写尺寸字段 <公开 静态 注释 = "写入本数据包内所指定名称尺寸字段的值,如果不存在,则创建该字段." @嵌入式方法 = "" @安卓.系统需求 = 21>
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 安卓尺寸类 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putSize (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 写小数尺寸字段 <公开 静态 注释 = "写入本数据包内所指定名称小数尺寸字段的值,如果不存在,则创建该字段." @嵌入式方法 = "" @安卓.系统需求 = 21>
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    参数 欲写入值 <类型 = 安卓小数尺寸类 注释 = "提供所欲写入的字段值">
+    {
+        @ @<欲操作的本对象>.putSizeF (@<字段名称>, @<欲写入值>)
+    }
+
+    方法 读尺寸字段 <公开 静态 类型 = 安卓尺寸类 注释 = "返回本数据包内所指定名称尺寸字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为尺寸类型,则返回空对象." @嵌入式方法 = "" @安卓.系统需求 = 21>
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getSize (@<字段名称>)
+    }
+
+    方法 读小数尺寸字段 <公开 静态 类型 = 安卓小数尺寸类 注释 = "返回本数据包内所指定名称小数尺寸字段的值" 注释 = "如果该名称字段不存在或者其中数据的类型不为小数尺寸类型,则返回空对象." @嵌入式方法 = ""
+            @安卓.系统需求 = 21>
+    参数 欲操作的本对象 <类型 = 数据包类 注释 = "提供所欲操作的本类对象">
+    参数 字段名称 <类型 = 文本型 注释 = "提供所欲访问字段的名称">
+    {
+        @ @<欲操作的本对象>.getSizeF (@<字段名称>)
+    }
+}
+
+# ===
+
+类 唯一标识符类 <公开 注释 = "表示不可变通的唯一标识符(UUID)的类" 折叠 @文档 = "category = \"杂类.数据封装\"" @别名 = "java.util.UUID" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 创建对象 <公开 静态 类型 = 唯一标识符类 注释 = "创建本类对象实例" 返回值注释 = "返回本类对象" @嵌入式方法 = "">
+    参数 最多有效 <类型 = 长整数 注释 = "最多有效位">
+    参数 最少有效 <类型 = 长整数 注释 = "最少有效位">
+    {
+        @ new java.util.UUID(@<最多有效>,@<最少有效>)
+    }
+
+    方法 创建对象2 <公开 静态 类型 = 唯一标识符类 注释 = "字符串创建本类对象实例" 返回值注释 = "返回本类对象" @嵌入式方法 = "">
+    参数 创建字符 <类型 = 文本型 注释 = "欲使用的解析字符以创建本类对象">
+    {
+        @ java.util.UUID.fromString(@<创建字符>)
+    }
+
+    方法 创建对象3 <公开 静态 类型 = 唯一标识符类 注释 = "字节数组创建本类对象实例" 返回值注释 = "返回本类对象" @嵌入式方法 = "">
+    参数 字节数组 <类型 = "字节 []" 注释 = "欲使用的解析的字节数组.">
+    {
+        @ java.util.UUID.nameUUIDFromBytes(@<字节数组>)
+    }
+
+    方法 创建对象4 <公开 静态 类型 = 唯一标识符类 注释 = "伪随机生成UUID对象." 返回值注释 = "返回本类对象" @嵌入式方法 = "">
+    {
+        @ java.util.UUID.randomUUID()
+    }
+
+    # 属性 ---
+
+    方法 时钟序列值 <公开 静态 属性读 类型 = 整数 注释 = "获取与此UUID关联的时钟序列值." 返回值注释 = "如果此UUID非基于时间的UUID,将返回-1." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 唯一标识符类>
+    {
+        @ @m<R_RUN_E>( -1, @<欲操作本对象>.clockSequence() )
+    }
+
+    方法 低64位 <公开 静态 属性读 类型 = 长整数 注释 = "返回此UUID的128位值的最低64位." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 唯一标识符类>
+    {
+        @ @<欲操作本对象>.getLeastSignificantBits()
+    }
+
+    方法 高64位 <公开 静态 属性读 类型 = 长整数 注释 = "返回此UUID的128位值的最高64位." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 唯一标识符类>
+    {
+        @ @<欲操作本对象>.getMostSignificantBits()
+    }
+
+    方法 节点值 <公开 静态 属性读 类型 = 长整数 注释 = "返回与此UUID关联的节点值." 返回值注释 = "如果此UUID非基于时间的UUID,将返回-1." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 唯一标识符类>
+    {
+        @ @m<R_RUN_E>( -1, @<欲操作本对象>.node() )
+    }
+
+    方法 时间戳 <公开 静态 属性读 类型 = 长整数 注释 = "返回与此UUID关联的时间戳值." 返回值注释 = "如果此UUID非基于时间的UUID,将返回-1." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 唯一标识符类>
+    {
+        @ @m<R_RUN_E>( -1, @<欲操作本对象>.timestamp() )
+    }
+
+    方法 变种编号 <公开 静态 属性读 类型 = 整数 注释 = "与此UUID相关联的变种编号." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 唯一标识符类>
+    {
+        @ @<欲操作本对象>.variant()
+    }
+
+    方法 版本号 <公开 静态 属性读 类型 = 整数 注释 = "与此UUID关联的版本号." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 唯一标识符类>
+    {
+        @ @<欲操作本对象>.version()
+    }
+
+    # 方法 ---
+
+    方法 对比 <公开 静态 类型 = 整数 注释 = "与另一标识符对象做比较." 返回值注释 = "返回1 则该对象大于比较对象" 返回值注释 = "返回0 则等于比较对象." 返回值注释 = "返回-1 则小于比较对象."
+            @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 唯一标识符类>
+    参数 标识符 <类型 = 唯一标识符类 注释 = "欲与之比较的另一标识符对象">
+    {
+        @ @<欲操作本对象>.compareTo(@<标识符>)
+    }
+}
+
+# ===
+
+类 唯一标识符包装类 <公开 注释 = "该类是唯一标识符类的包装器" 折叠 @文档 = "category = \"杂类.数据封装\"" @别名 = "android.os.ParcelUuid" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 创建对象 <公开 静态 类型 = 唯一标识符包装类 注释 = "根据给定标识符创建本类实例对象" 返回值注释 = "返回本类实例对象" @嵌入式方法 = "">
+    参数 参_标识符 <类型 = 唯一标识符类 注释 = "欲包装的标识符对象">
+    {
+        @ new android.os.ParcelUuid(@<参_标识符>)
+    }
+
+    方法 创建对象2 <公开 静态 类型 = 唯一标识符包装类 注释 = "以字符串形式表示创建本类对象实例" 返回值注释 = "返回本类实例对象,如果提供字符为空/格式不正确将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 唯一标识符包装类>
+    参数 创建字符 <类型 = 文本型 注释 = "欲使用的解析字符以创建本类对象">
+    {
+        @ @m<R_RUN_E>(null,android.os.ParcelUuid.fromString(@<创建字符>))
+    }
+
+    方法 标识符 <公开 静态 属性读 类型 = 唯一标识符类 注释 = "返回本对象所包装的唯一标识符实例对象." 返回值注释 = "返回标识符对象" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 唯一标识符包装类>
+    {
+        @ return @<欲操作本对象>.getUuid();
+    }
+}
+
+# ===
+
+类 资源标识符集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"杂类.数据封装.辅助类\"" @模板实现类 = "资源标识符类,资源标识符枚举器类">
+
+类 资源标识符枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"杂类.数据封装.辅助类\"" @模板实现类 = "资源标识符类">
+
+类 资源标识符列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"杂类.数据封装.辅助类\"" @模板实现类 = "资源标识符类, 资源标识符集合类, 资源标识符列表枚举器类">
+
+类 资源标识符列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"杂类.数据封装.辅助类\"" @模板实现类 = "资源标识符类, 资源标识符枚举器类">
+
+类 资源标识符数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"杂类.数据封装.辅助类\"" @模板实现类 = "资源标识符类, 资源标识符列表类">
+
+类 资源标识符类 <公开 注释 = "提供资源相关定位信息" 注释 = "资源标识符(URI)文本分为以下几类:" 注释 = "" 注释 = "1. 绝对分层URI. 由以下几部分顺序组成:"
+        注释 = "   1. 协议名称. 如: \"http\"/\"file\"/\"content\"等等;" 注释 = "   2. 协议内容. 与协议名称之间使用\"://\"文本分隔,其又由以下几部分顺序组成:"
+        注释 = "      1. 主机名称. 由以下几部分顺序组成:" 注释 = "         1. 主机地址" 注释 = "            如: \"www.voldp.com\""
+        注释 = "         2. 主机端口. 以\':\'字符开头" 注释 = "            如: \":80\"" 注释 = "      2. 绝对资源路径. 以\'/\'字符开头."
+        注释 = "         如: \"/bbs/index.php\"" 注释 = "      3. 查询参数. 以\'?\'字符开头,如果有多个参数,则之间以\'&\'字符分隔."
+        注释 = "         如: \"?user=wutao&password=123\"" 注释 = "   3. 片段内容. 以\'#\'字符开头的一段文本." 注释 = "      如: \"#my_fragment\""
+        注释 = "" 注释 = "  以上示例的组合结果:" 注释 = "    http://www.voldp.com:80/bbs/index.php?user=wutao&password=123#my_fragment" 注释 = ""
+        注释 = "2. 相对URI. 有以下两种格式:" 注释 = "   1. 相对所指定主机: \"<相对/绝对资源路径>?<查询参数>#<片段内容>\""
+        注释 = "      如: \"bbs/index.php?user=wutao&password=123#my_fragment\""
+        注释 = "          \"/bbs/index.php?user=wutao&password=123#my_fragment\""
+        注释 = "   2. 相对所指定协议: \"//<主机名称><绝对资源路径>?<查询参数>#<片段内容>\""
+        注释 = "      如: \"//www.voldp.com:80/bbs/index.php?user=wutao&password=123#my_fragment\"" 注释 = ""
+        注释 = "3. 不透明URI. 由以下几部分顺序组成:" 注释 = "   1. 协议名称. 如: \"mailto\", \"tel\", \"geo\"等;"
+        注释 = "   2. 协议内容. 由一段文本组成,与协议名称之间使用\':\'字符分隔." 注释 = "      如: \"wutao@vip.163.com\"" 注释 = "   3. 片段内容. 以\'#\'字符开头的一段文本."
+        注释 = "      如: \"#my_fragment\"" 注释 = "" 注释 = "   以上示例的组合结果: \"mailto:wutao@vip.163.com#my_fragment\""
+        注释 = "   用作拨打电话的不透明URI: \"tel:10086\"" 注释 = "   打开地图并定位: \"geo:51.23,-66.12\"" 折叠2 @文档 = "category = \"杂类.数据封装\""
+        @别名 = "android.net.Uri" @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 协议名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回本对象中保存的协议名称部分. 如: \"http\"." 注释 = "如果本对象中保存的是相对URI或者本对象内容无效,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getScheme ()
+    }
+
+    方法 协议内容 <公开 静态 属性读 类型 = 文本型 注释 = "返回本对象中保存的解码后的协议内容部分"
+            注释 = "如: \"//www.voldp.com:80/bbs/index.php?user=wutao&password=123\"" 注释 = "如果本对象内容无效,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getSchemeSpecificPart ()
+    }
+
+    方法 片段内容 <公开 静态 属性读 类型 = 文本型 注释 = "返回本对象中保存的解码后的片段内容部分. 如: \"my_fragment\"." 注释 = "如果不存在此部分或者本对象内容无效,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getFragment ()
+    }
+
+    方法 主机名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回本对象中保存的解码后的主机名称部分. 如: \"www.voldp.com:80\"." 注释 = "如果不存在此部分或者本对象内容无效,将返回空对象."
+            @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getAuthority ()
+    }
+
+    方法 主机地址 <公开 静态 属性读 类型 = 文本型 注释 = "返回本对象中保存的解码后的主机地址部分. 如: \"www.voldp.com\"." 注释 = "如果不存在此部分或者本对象内容无效,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getHost ()
+    }
+
+    方法 资源路径 <公开 静态 属性读 类型 = 文本型 注释 = "返回本对象中保存的解码后的资源路径部分. 如: \"/bbs/index.php\"."
+            注释 = "如果不存在此部分/所保存的不是绝对分层URI/本对象内容无效,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getPath ()
+    }
+
+    方法 末尾资源路径 <公开 静态 属性读 类型 = 文本型 注释 = "返回本对象中保存的解码后的资源路径的最后一个部分(通常为文件名). 如: \"index.php\"."
+            注释 = "如果不存在此部分/所保存的不是绝对分层URI/本对象内容无效,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getLastPathSegment ()
+    }
+
+    方法 主机端口 <公开 静态 属性读 类型 = 整数 注释 = "返回本对象中保存的主机端口部分. 如: \"80\"." 注释 = "如果不存在此部分/本对象内容无效,将返回-1." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getPort ()
+    }
+
+    方法 查询参数 <公开 静态 属性读 类型 = 文本型 注释 = "返回本对象中保存的解码后的查询参数部分. 如: \"user=wutao&password=123\"." 注释 = "如果不存在此部分/本对象内容无效,将返回空对象."
+            @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getQuery ()
+    }
+
+    方法 用户名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回本对象中保存的解码后的用户名称部分." 注释 = "如: 假设主机名称为\"wutao@vip.163.com\",将返回\"wutao\"."
+            注释 = "如果不存在此部分/本对象内容无效,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.getUserInfo ()
+    }
+
+    方法 为绝对分层URI <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本对象中保存的URI是否为绝对分层URI" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.isHierarchical ()
+    }
+
+    方法 为相对URI <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本对象中保存的URI是否为相对URI" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.isRelative ()
+    }
+
+    方法 为不透明URI <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本对象中保存的URI是否为不透明URI" @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @<欲操作的本对象>.isOpaque ()
+    }
+
+    # 普通方法 ---
+
+    方法 删除文件 <公开 静态 类型 = 逻辑型 注释 = "如果当前资源指向了一个文件,可通过本方法删除此文件.">
+    参数 当前对象 <类型 = 资源标识符类>
+    {
+        如果 (当前对象 == 空对象)
+        {
+            返回 (假)
+        }
+        返回 (安卓窗口.取内容访问对象 (安卓环境.取环境 ()).删除 (当前对象) > 0)
+    }
+
+    方法 写出数据 <公开 静态 类型 = 逻辑型 注释 = "当通过\"创建共享文件\"或\"创建临时共享文件\"创建空文件后可通过本方法写入数据." 返回值注释 = "返回是否写入数据成功">
+    参数 当前对象 <类型 = 资源标识符类>
+    参数 数据内容 <类型 = "字节 []">
+    {
+        如果 (当前对象 == 空对象)
+        {
+            返回 (假)
+        }
+        变量 流 <参考 类型 = 输出流>
+        流 = 安卓窗口.取内容访问对象 (安卓环境.取环境 ()).打开输出流 (当前对象)
+        如果 (流 == 空对象)
+        {
+            返回 (假)
+        }
+        流.写出数据2 (数据内容)
+        变量 是否成功 <类型 = 逻辑型>
+        是否成功 = 流.写出缓存 ()
+        流.关闭 ()
+        返回 (是否成功)
+    }
+
+    方法 到位图 <公开 静态 类型 = 位图类 注释 = "如果当前的资源标识符是图像数据,通过本方法可将其转换为位图." 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 资源标识符类>
+    {
+        @ @m<R_RUN_E> (null,android.provider.MediaStore.Images.Media.getBitmap(@dt<应用程序>.sGetApp().getContentResolver(), @<当前对象>))
+    }
+
+    方法 取原始资源 <公开 静态 类型 = 资源标识符类 注释 = "告诉安卓系统,求访问这个图片的原始、未修改、高质量的版本." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 资源标识符类>
+    {
+        @ android.provider.MediaStore.setRequireOriginal(@<当前对象>)
+    }
+
+    方法 取外部图片资源 <公开 静态 类型 = 资源标识符类 注释 = "指向设备上所有\"共享的\"图片集合资源." @嵌入式方法 = "">
+    {
+        @ android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+    }
+
+    方法 追加创建 <公开 静态 类型 = 资源标识符类 注释 = "给当前资源标识符追加文本后创建当前对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 资源标识符类>
+    参数 欲追加的文本 <类型 = 文本型>
+    {
+        @ android.net.Uri.withAppendedPath(@<当前对象>,@<欲追加的文本>)
+    }
+
+    方法 创建 <公开 静态 类型 = 资源标识符类 注释 = "从指定URI文本创建本类对象" 折叠 @嵌入式方法 = "">
+    参数 已编码URI文本 <类型 = 文本型 注释 = "提供用来创建本类对象的URI文本,必须为已编码格式(即不支持直接在URI文本中使用的字符均已经被编码).">
+    {
+        @ android.net.Uri.parse (@<已编码URI文本>)
+    }
+
+    方法 从文件创建 <公开 静态 类型 = 资源标识符类 注释 = "依据所指定的文件名对象创建本类对象" 注释 = "所创建的URI以\"file\"为协议名称,文件路径部分使用\'/\'字符分隔."
+            注释 = "如: \"file:///tmp/android.txt\" (由于其中没有主机名称,故\"/tmp/android.txt\"与前面的\"file://\"连接在了一起.)" 折叠 @嵌入式方法 = "">
+    参数 文件名对象 <类型 = 文件名类 注释 = "提供所依据的文件名对象,不能为空对象.">
+    {
+        @ android.net.Uri.fromFile (@<文件名对象>)
+    }
+
+    方法 从文件创建2 <公开 静态 类型 = 资源标识符类 注释 = "本方法与 \"从文件创建\" 基本一致,但处理了API24以上无法正常从文件创建资源标识符的问题."
+            注释 = "注意:如果编译应用程序时所使用的API等级>=24,请使用本方法进行创建." @禁止流程检查 = 真
+            @安卓.附加清单.安卓X忽略 = "<\\@manifest\\@application> \n<provider\n    android:name=\"android.support.v4.content.FileProvider\"\n    android:authorities=\"@sn<startup_package>.fileprovider\"\n    android:exported=\"false\"\n    android:grantUriPermissions=\"true\">\n<meta-data\n        android:name=\"android.support.FILE_PROVIDER_PATHS\"\n        android:resource=\"@xml/voldev_file_paths\" />\n</provider>\n</@application>"
+            @安卓.附加清单.安卓X = "<\\@manifest\\@application>\n<provider android:name=\"androidx.core.content.FileProvider\" android:authorities=\"@sn<startup_package>.fileprovider\" \nandroid:exported=\"false\" \nandroid:grantUriPermissions=\"true\">\n<meta-data android:name=\"android.support.FILE_PROVIDER_PATHS\" android:resource=\"@xml/voldev_file_paths\" />\n</provider>\n</@application>"
+            @安卓.外部资源.XML数据 = "res\\xml\\voldev_file_paths.xml"
+            @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar" @强制依赖 = "高级兼容系列基础类"
+            @安卓.编译时系统需求 = 28 @java.导入.安卓X忽略 = "android.support.v4.content.FileProvider"
+            @java.导入.安卓X = "androidx.core.content.FileProvider">
+    参数 当前所处窗口 <类型 = 安卓环境 编辑时信息 = "1D2FE2, 0, 0, 0">
+    参数 文件名对象 <类型 = 文件名类 注释 = "提供所依据的文件名对象,不能为空对象." 编辑时信息 = "1D2FE2, 0, 0, 0">
+    {
+        @ android.net.Uri fileUri = null;
+        @ if (android.os.Build.VERSION.SDK_INT >= 24)
+        @     fileUri = FileProvider.getUriForFile(@<当前所处窗口>, @<当前所处窗口>.getPackageName() + ".fileprovider", @<文件名对象>);
+        @ else
+        @     fileUri = android.net.Uri.fromFile(@<文件名对象>);
+        @ return fileUri;
+    }
+
+    方法 从文件创建X <公开 静态 类型 = 资源标识符类 注释 = "本方法为安卓X版本的\"从文件创建\",处理了API24以上无法正常从文件创建资源标识符的问题."
+            注释 = "注意:如果编译应用程序时所使用的API等级>=24,请使用本方法进行创建." @禁止流程检查 = 真
+            @安卓.附加清单.安卓X忽略 = "<\\@manifest\\@application> \n<provider\n    android:name=\"android.support.v4.content.FileProvider\"\n    android:authorities=\"@sn<startup_package>.fileprovider\"\n    android:exported=\"false\"\n    android:grantUriPermissions=\"true\">\n<meta-data\n        android:name=\"android.support.FILE_PROVIDER_PATHS\"\n        android:resource=\"@xml/voldev_file_paths\" />\n</provider>\n</@application>"
+            @安卓.附加清单.安卓X = "<\\@manifest\\@application>\n<provider android:name=\"androidx.core.content.FileProvider\" android:authorities=\"@sn<startup_package>.fileprovider\" \nandroid:exported=\"false\" \nandroid:grantUriPermissions=\"true\">\n<meta-data android:name=\"android.support.FILE_PROVIDER_PATHS\" android:resource=\"@xml/voldev_file_paths\" />\n</provider>\n</@application>"
+            @安卓.外部资源.XML数据 = "res\\xml\\voldev_file_paths.xml"
+            @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar" @强制依赖 = "高级兼容系列基础类"
+            @java.导入.安卓X忽略 = "android.support.v4.content.FileProvider" @java.导入.安卓X = "androidx.core.content.FileProvider"
+            @安卓.编译时系统需求 = 28>
+    参数 当前所处窗口 <类型 = 安卓环境 编辑时信息 = "17BFE8, 0, 0, 0">
+    参数 文件名对象 <类型 = 文件名类 注释 = "提供所依据的文件名对象,不能为空对象." 编辑时信息 = "17BFE8, 0, 0, 0">
+    {
+        @ android.net.Uri fileUri = null;
+        @ if (android.os.Build.VERSION.SDK_INT >= 24)
+        @     fileUri = FileProvider.getUriForFile(@<当前所处窗口>, @<当前所处窗口>.getPackageName() + ".fileprovider", @<文件名对象>);
+        @ else
+        @     fileUri = android.net.Uri.fromFile(@<文件名对象>);
+        @ return fileUri;
+    }
+
+    方法 编码URI文本 <公开 静态 类型 = 文本型 注释 = "编码所指定的URI文本,将其中不支持直接在URI文本中使用的字符替换为对应的八进制转义字符." 折叠 @嵌入式方法 = "">
+    参数 未编码URI文本 <类型 = 文本型 注释 = "提供用来编码的URI文本内容">
+    {
+        @ android.net.Uri.encode (@<未编码URI文本>)
+    }
+
+    方法 取查询参数值 <公开 静态 类型 = 文本型 注释 = "返回本对象中保存的第一个为所指定名称的查询参数解码后的值." 注释 = "如果不存在此名称的查询参数/本对象内容无效,将返回空对象." 折叠 @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    参数 参数名称 <类型 = 文本型 注释 = "提供欲获得其值的参数名称">
+    {
+        @ @m<R_RUN_E> (null, @<欲操作的本对象>.getQueryParameter (@<参数名称>))
+    }
+
+    方法 取逻辑型查询参数值 <公开 静态 类型 = 逻辑型 注释 = "返回本对象中保存的第一个为所指定名称的逻辑型查询参数解码后的值." 注释 = "参数值文本如果为\"false\"或\"0\",将被认为是假,其它所有文本均被认为是真." 折叠
+            @嵌入式方法 = "">
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    参数 参数名称 <类型 = 文本型 注释 = "提供欲获得其值的逻辑型参数名称">
+    参数 默认值 <类型 = 逻辑型 注释 = "如果不存在此名称的查询参数,将返回此处所指定值." @默认值 = 假>
+    {
+        @ @<欲操作的本对象>.getBooleanQueryParameter (@<参数名称>, @<默认值>)
+    }
+
+    方法 取所有查询参数名称 <公开 静态 类型 = 文本数据集类 注释 = "返回本对象中保存的所有查询参数解码后的不重复名称." 注释 = "如果不存在查询参数部分/本对象内容无效,将返回空对象." 折叠 @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @m<R_RUN_E> (null, @<欲操作的本对象>.getQueryParameterNames ())
+    }
+
+    方法 取所有路径部分 <公开 静态 类型 = 文本列表类 注释 = "将本对象中保存的资源路径解码后根据\'/\'字符进行分割,返回分割后的结果文本数组." 注释 = "如果不存在资源路径部分/本对象内容无效,将返回空对象." 折叠
+            @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 资源标识符类 注释 = "提供所欲操作的本对象">
+    {
+        @ @m<R_RUN_E> (null, @<欲操作的本对象>.getPathSegments ())
+    }
+
+    方法 取存储卡路径 <公开 静态 类型 = 文本型 注释 = "取出资源标识符对应的存储卡路径." 折叠>
+    参数 欲操作的本对象 <类型 = 资源标识符类 编辑时信息 = "2FFFD, 0, 0, 0">
+    参数 复制的私有路径 <类型 = 文件名类 注释 = "在安卓10(包含)以上版本系统中,已经禁止软件获取文件真实路径,解决办法就是将其复制到软件的私有目录中." 注释 = "本参数就是提供复制到的私有目录名称."
+            注释 = "例如: 取外部私有缓存目录 () 或 取内部私有缓存目录 () ." 注释 = "注意: 务必提供软件私有目录才能正常复制,否则无法复制." 注释 = "留空则使用默认路径." @默认值 = 空对象>
+    {
+        返回 (文件操作类.取资源标识符绝对路径 (应用程序.取环境 (), 欲操作的本对象, 复制的私有路径))
+    }
+
+    方法 "// 取存储卡路径" <公开 静态 类型 = 文本型 注释 = "取出资源标识符对应的存储卡路径,失败返回空文本." 折叠 @禁止流程检查 = 真>
+    参数 欲操作的本对象 <类型 = 资源标识符类>
+    {
+        @    if ( null == @<欲操作的本对象> ) return "";
+        @    final String scheme = @<欲操作的本对象>.getScheme();
+        @    String data = "";
+        @    if ( scheme == null || android.content.ContentResolver.SCHEME_FILE.equals( scheme )) {
+        @      data = @<欲操作的本对象>.getPath();
+        @    } else if ( android.content.ContentResolver.SCHEME_CONTENT.equals( scheme ) ) {
+        @      android.database.Cursor cursor = @dt<应用程序>.sGetApp().getContentResolver().query( @<欲操作的本对象>, new String[] { android.provider.MediaStore.Images.ImageColumns.DATA }, null, null, null );
+        @      if ( null != cursor ) {
+        @        if ( cursor.moveToFirst() ) {
+        @          int index = cursor.getColumnIndex( android.provider.MediaStore.Images.ImageColumns.DATA );
+        @          if ( index > -1 )
+        @            data = cursor.getString( index );
+        @        }
+        @        cursor.close();
+        @      }
+        @    }
+        @    return data;
+    }
+
+    方法 取文件信息 <公开 静态 类型 = 安卓共享文件信息 注释 = "取出资源标识符对应的真实文件信息" 返回值注释 = "失败返回空对象" 折叠>
+    参数 欲操作的本对象 <类型 = 资源标识符类>
+    {
+        变量 记录集 <参考 类型 = 记录集类>
+        记录集 = 安卓窗口.取内容访问对象 (安卓环境.取环境 ()).查询 (欲操作的本对象)
+        如果 (记录集 != 空对象 && 记录集.移动至首行 ())
+        {
+            变量 信息 <类型 = 安卓共享文件信息>
+            信息.ID = 记录集.取列长整数值 (记录集.取列索引 ("_id"))
+            信息.完整路径 = 记录集.取列文本值 (记录集.取列索引 ("_data"))
+            如果 (信息.完整路径 == 空对象)
+            {
+                信息.完整路径 = ""  // 防止出现空对象
+            }
+            信息.文件名 = 记录集.取列文本值 (记录集.取列索引 ("_display_name"))
+            信息.文件标题 = 记录集.取列文本值 (记录集.取列索引 ("title"))
+            信息.MIME类型 = 记录集.取列文本值 (记录集.取列索引 ("mime_type"))
+            信息.文件尺寸 = 记录集.取列长整数值 (记录集.取列索引 ("_size"))
+            信息.添加时间 = 记录集.取列长整数值 (记录集.取列索引 ("date_added"))
+            信息.修改时间 = 记录集.取列长整数值 (记录集.取列索引 ("date_modified"))
+            信息.目录ID = 记录集.取列文本值 (记录集.取列索引 ("bucket_id"))
+            信息.目录名称 = 记录集.取列文本值 (记录集.取列索引 ("bucket_display_name"))
+            信息.相对目录 = 记录集.取列文本值 (记录集.取列索引 ("relative_path"))
+            信息.文件资源 = 欲操作的本对象
+            返回 (信息)
+        }
+        返回 (空对象)
+    }
+
+    方法 到字节数组 <公开 静态 类型 = "字节[]" 注释 = "将资源对象转换为字节数组" 折叠>
+    参数 欲操作的本对象 <类型 = 资源标识符类>
+    参数 缓冲区尺寸 <类型 = 整数 注释 = "尺寸越大速度越快,默认为4096字节." @默认值 = 4096>
+    {
+        开始俘获异常 ()
+        {
+            返回 (文件输入流.从资源标识符创建 (欲操作的本对象).到字节数组 (缓冲区尺寸, 真))
+        }
+        俘获所有异常 ()
+        返回 (新建数组 (字节, 0))
+    }
+}
+
+# ===
+
+类 序列化类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"杂类\"" @别名 = "java.io.Serializable">
+
+类 启动信息类 <公开 注释 = "用作提供各类安卓程序部件的启动信息" 折叠 @文档 = "category = \"杂类.数据封装.启动信息\"" @别名 = "android.content.Intent">
+{
+    常量 覆盖操作 <公开 类型 = 整数 值 = 0x00000001>
+    常量 覆盖类别 <公开 类型 = 整数 值 = 0x00000004>
+    常量 覆盖剪贴数据 <公开 类型 = 整数 值 = 0x00000080>
+    常量 覆盖组件值 <公开 类型 = 整数 值 = 0x00000008>
+    常量 覆盖数据 <公开 类型 = 整数 值 = 0x00000002>
+    常量 覆盖包值 <公开 类型 = 整数 值 = 0x00000010>
+    常量 覆盖选择器 <公开 类型 = 整数 值 = 0x00000040>
+    常量 覆盖边界 <公开 类型 = 整数 值 = 0x00000020>
+
+    方法 创建自操作 <公开 静态 类型 = 启动信息类 注释 = "根据指定操作类型创建本类实例." @嵌入式方法 = "">
+    参数 操作类型 <类型 = 文本型 注释 = "请参考\"启动操作类型\"所定义常量.">
+    {
+        @ new android.content.Intent(@<操作类型>)
+    }
+
+    方法 创建自操作及资源 <公开 静态 类型 = 启动信息类 注释 = "根据指定操作类型以及给定资源URL创建本类实例." @嵌入式方法 = "">
+    参数 操作类型 <类型 = 文本型 注释 = "请参考\"启动操作类型\"所定义常量.">
+    参数 资源 <类型 = 资源标识符类>
+    {
+        @ new android.content.Intent(@<操作类型>, @<资源>)
+    }
+
+    方法 创建自资源文本 <公开 静态 类型 = 启动信息类 注释 = "根据指定资源URL创建本类实例." @嵌入式方法 = "">
+    参数 资源 <类型 = 文本型>
+    参数 标志 <类型 = 启动信息到资源类型>
+    {
+        @ android.content.Intent.parseUri(@<资源>, @<标志>)
+    }
+
+    方法 创建自指定程序组件 <公开 静态 类型 = 启动信息类 注释 = "为特定程序组件创建实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    参数 目标类 <类型 = 对象类信息>
+    {
+        @ new android.content.Intent(@<环境对象>, @<目标类>)
+    }
+
+    方法 创建自指定操作及程序组件 <公开 静态 类型 = 启动信息类 注释 = "使用指定的操作和数据为特定组件创建本类实例." @嵌入式方法 = "">
+    参数 操作类型 <类型 = 文本型>
+    参数 资源 <类型 = 资源标识符类>
+    参数 环境对象 <类型 = 安卓环境>
+    参数 目标类 <类型 = 对象类信息>
+    {
+        @ new android.content.Intent(@<操作类型>, @<资源>, @<环境对象>, @<目标类>)
+    }
+
+    方法 创建选择器 <公开 静态 类型 = 启动信息类 注释 = "创建选择器启动信息对象." @嵌入式方法 = "">
+    参数 启动信息 <类型 = 启动信息类>
+    参数 标题 <类型 = 文本型 注释 = "提供选择器所欲显示的标题文本">
+    {
+        @ android.content.Intent.createChooser(@<启动信息>, @<标题>)
+    }
+
+    方法 创建自主窗口 <公开 静态 类型 = 启动信息类 注释 = "创建启动任务的主(根)活动的启动信息对象." @嵌入式方法 = "">
+    参数 主窗口 <类型 = 程序组件名称类>
+    {
+        @ android.content.Intent.makeMainActivity(@<主窗口>)
+    }
+
+    方法 创建自重启窗口任务 <公开 静态 类型 = 启动信息类 注释 = "创建一个可用于在基本状态下重新启动应用程序任务的启动信息对象." @嵌入式方法 = "">
+    参数 主窗口 <类型 = 程序组件名称类>
+    {
+        @ android.content.Intent.makeRestartActivityTask(@<主窗口>)
+    }
+
+    方法 创建自主选择器窗口 <公开 静态 类型 = 启动信息类 注释 = "为应用程序的主要活动创建一个启动信息对象,不指定要运行的特定窗口,让选择器查找窗口." @嵌入式方法 = "">
+    参数 操作类型 <类型 = 文本型>
+    参数 类别 <类型 = 文本型>
+    {
+        @ android.content.Intent.makeMainSelectorActivity(@<操作类型>, @<类别>)
+    }
+
+    # 方法 ---
+
+    方法 置附带数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带数据,支持所有基本类型." 注释 = "注意:不支持对象传递." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <@匹配类型 = 所有类型>
+    {
+        @ @<当前对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 取动作文本 <公开 静态 类型 = 文本型 注释 = "返回启动信息中存储的动作文本内容" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<所操作本对象>.getAction ()
+    }
+
+    方法 置动作文本 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息的动作文本内容" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 动作类型 <类型 = 文本型 注释 = "请参考\"启动操作类型\"所提供的常量.">
+    {
+        @ @<所操作本对象>.setAction (@<动作类型>)
+    }
+
+    方法 置对象类信息 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息的对象类信息." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 环境对象 <类型 = 安卓环境>
+    参数 目标类 <类型 = 对象类信息>
+    {
+        @ @<所操作本对象>.setClass (@<环境对象>, @<目标类>)
+    }
+
+    方法 置对象类名称 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息的对象类信息." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 程序包名 <类型 = 文本型>
+    参数 目标类名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.setClassName (@<程序包名>, @<目标类名>)
+    }
+
+    方法 取附带数据包 <公开 静态 类型 = 数据包类 注释 = "返回启动信息中存储的附带数据包内容" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<所操作本对象>.getExtras ()
+    }
+
+    方法 置附带数据包 <公开 静态 类型 = 启动信息类 注释 = "数组启动信息中存储的附带数据包内容" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 数据对象 <类型 = 数据包类>
+    {
+        @ @<所操作本对象>.putExtras (@<数据对象>)
+    }
+
+    方法 取附带逻辑数据 <公开 静态 类型 = 逻辑型 注释 = "返回启动信息中存储的附带逻辑型内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 默认值 <类型 = 逻辑型 @默认值 = 假>
+    {
+        @ @<所操作本对象>.getBooleanExtra (@<字段名>, @<默认值>)
+    }
+
+    方法 置附带整数列表数据 <公开 静态 类型 = 启动信息类 注释 = "返回启动信息中存储的附带整数数组列表内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 整数数组类>
+    {
+        @ @<所操作本对象>.putIntegerArrayListExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带文本列表数据 <公开 静态 类型 = 启动信息类 注释 = "返回启动信息中存储的附带文本数组列表内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 文本数组类>
+    {
+        @ @<所操作本对象>.putStringArrayListExtra (@<字段名>, @<数据>)
+    }
+
+    方法 取附带逻辑数组数据 <公开 静态 类型 = "逻辑型[]" 注释 = "返回启动信息中存储的附带逻辑型数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getBooleanArrayExtra (@<字段名>)
+    }
+
+    方法 取附带指定数据包 <公开 静态 类型 = 数据包类 注释 = "返回启动信息中存储的指定附带数据包内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getBundleExtra (@<字段名>)
+    }
+
+    方法 置附带指定数据包 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带数据包内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 数据包类>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 取附带字节数组数据 <公开 静态 类型 = "字节[]" 注释 = "返回启动信息中存储的附带字节数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getByteArrayExtra (@<字段名>)
+    }
+
+    方法 取附带字符数组数据 <公开 静态 类型 = "字符[]" 注释 = "返回启动信息中存储的附带字符数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getCharArrayExtra (@<字段名>)
+    }
+
+    方法 取附带字符串数组数据 <公开 静态 类型 = "字符串类[]" 注释 = "返回启动信息中存储的附带字符串数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getCharSequenceArrayExtra (@<字段名>)
+    }
+
+    方法 取附带字符串数据 <公开 静态 类型 = 字符串类 注释 = "返回启动信息中存储的附带字符串内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getCharSequenceExtra (@<字段名>)
+    }
+
+    方法 取附带字节数据 <公开 静态 类型 = 字节 注释 = "返回启动信息中存储的附带字节内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getByteExtra (@<字段名>)
+    }
+
+    方法 取附带字符数据 <公开 静态 类型 = 字符 注释 = "返回启动信息中存储的附带字符内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getCharExtra (@<字段名>)
+    }
+
+    方法 取资源数据 <公开 静态 类型 = 资源标识符类 注释 = "返回启动信息中存储的资源URI数据" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<所操作本对象>.getData ()
+    }
+
+    方法 置资源数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的资源URI数据" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 资源 <类型 = 资源标识符类>
+    {
+        @ @<所操作本对象>.setData (@<资源>)
+    }
+
+    方法 置指定类型资源数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的资源URI数据并为其指定类型" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 资源 <类型 = 资源标识符类>
+    参数 类型 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.setDataAndType (@<资源>, @<类型>)
+    }
+
+    方法 置规范化资源数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的资源URI数据并且将其规范化." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 资源 <类型 = 资源标识符类>
+    {
+        @ @<所操作本对象>.setDataAndNormalize (@<资源>)
+    }
+
+    方法 置反序列类加载器 <公开 静态 注释 = "设置启动信息中存储的序列化数据在反序列时所欲使用的类加载器." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 加载器对象 <类型 = 对象类加载器>
+    {
+        @ @<所操作本对象>.setExtrasClassLoader (@<加载器对象>)
+    }
+
+    方法 置指定类型规范化资源数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的资源URI数据并且将其规范化以及设置指定类型." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 资源 <类型 = 资源标识符类>
+    参数 类型 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.setDataAndTypeAndNormalize (@<资源>, @<类型>)
+    }
+
+    方法 取显示类型 <公开 静态 类型 = 文本型 注释 = "返回启动信息的显示媒体类型" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<所操作本对象>.getType ()
+    }
+
+    方法 是否存在指定类别 <公开 静态 类型 = 逻辑型 注释 = "检查当前启动信息对象中是否存在指定类别." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 类别 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.hasCategory (@<类别>)
+    }
+
+    方法 是否存在指定字段 <公开 静态 类型 = 逻辑型 注释 = "检查当前启动信息对象中是否存在指定字段的内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.hasExtra (@<字段名>)
+    }
+
+    方法 是否存在文件描述符 <公开 静态 类型 = 逻辑型 注释 = "检查当前启动信息对象中是否存在文件描述符." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<所操作本对象>.hasFileDescriptors ()
+    }
+
+    方法 取资源数据文本 <公开 静态 类型 = 文本型 注释 = "返回启动信息中存储的资源URI数据的文本编码格式" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<所操作本对象>.getDataString ()
+    }
+
+    方法 取剪贴数据 <公开 静态 类型 = 剪贴数据类 注释 = "返回启动信息中所关联的剪贴数据对象" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<所操作本对象>.getClipData ()
+    }
+
+    方法 置剪贴数据 <公开 静态 注释 = "设置启动信息中所关联的剪贴数据对象" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 数据对象 <类型 = 剪贴数据类>
+    {
+        @ @<所操作本对象>.setClipData (@<数据对象>)
+    }
+
+    方法 取关联组件 <公开 静态 类型 = 程序组件名称类 注释 = "返回启动信息中所关联的具体组件对象" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<所操作本对象>.getComponent ()
+    }
+
+    方法 置关联组件 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中所关联的具体组件对象" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 组件对象 <类型 = 程序组件名称类>
+    {
+        @ @<所操作本对象>.setComponent (@<组件对象>)
+    }
+
+    方法 取附带单精度小数数组数据 <公开 静态 类型 = "单精度小数[]" 注释 = "返回启动信息中存储的附带单精度小数数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getFloatArrayExtra (@<字段名>)
+    }
+
+    方法 取附带单精度小数数据 <公开 静态 类型 = 单精度小数 注释 = "返回启动信息中存储的附带单精度小数内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 默认值 <类型 = 单精度小数 注释 = "当启动信息中不存在所指定名称的单精度小数类型字段时的默认返回值" @默认值 = 0>
+    {
+        @ @<所操作本对象>.getFloatExtra (@<字段名>, @<默认值>)
+    }
+
+    方法 取附带小数数组数据 <公开 静态 类型 = "小数[]" 注释 = "返回启动信息中存储的附带小数数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getDoubleArrayExtra (@<字段名>)
+    }
+
+    方法 取附带小数数据 <公开 静态 类型 = 小数 注释 = "返回启动信息中存储的附带小数内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 默认值 <类型 = 小数 注释 = "当启动信息中不存在所指定名称的小数类型字段时的默认返回值" @默认值 = 0>
+    {
+        @ @<所操作本对象>.getDoubleExtra (@<字段名>, @<默认值>)
+    }
+
+    方法 取附带整数数组数据 <公开 静态 类型 = "整数[]" 注释 = "返回启动信息中存储的附带整数数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getIntArrayExtra (@<字段名>)
+    }
+
+    方法 取附带整数数据 <公开 静态 类型 = 整数 注释 = "返回启动信息中存储的附带整数内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 默认值 <类型 = 整数 注释 = "当启动信息中不存在所指定名称的整数类型字段时的默认返回值" @默认值 = 0>
+    {
+        @ @<所操作本对象>.getIntExtra (@<字段名>, @<默认值>)
+    }
+
+    方法 取附带整数列表数据 <公开 静态 类型 = 整数数组类 注释 = "返回启动信息中存储的附带整数数组列表内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getIntegerArrayListExtra (@<字段名>)
+    }
+
+    方法 置附带字符串数组数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带字符串数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = "字符串类 []">
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 取附带长整数数组数据 <公开 静态 类型 = "长整数[]" 注释 = "返回启动信息中存储的附带长整数数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getLongArrayExtra (@<字段名>)
+    }
+
+    方法 置附带长整数数组数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带长整数数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = "长整数 []">
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带单精度小数数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带单精度小数内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 单精度小数>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带小数数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带小数内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 小数>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带逻辑数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带逻辑型内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 逻辑型>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带整数数组数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带整数数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = "整数 []">
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带短整数数组数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带短整数数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = "短整数 []">
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带长整数数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带长整数内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 长整数>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带字符数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带字符内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 字符>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带文本数组数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带文本数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = "文本型 []">
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带文本数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带文本内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带字节数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带字节内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 字节>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带单精度小数数组数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带单精度小数数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = "单精度小数 []">
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带小数数组数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带小数数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = "小数 []">
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带字符串数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带字符串内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 字符串类>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带逻辑数组数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带逻辑型数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = "逻辑型 []">
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带整数数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带整数内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 整数>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带短整数数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带短整数内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 短整数>
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带字符数组数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带字符数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = "字符 []">
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 置附带字节数组数据 <公开 静态 类型 = 启动信息类 注释 = "设置启动信息中存储的附带字节数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = "字节 []">
+    {
+        @ @<所操作本对象>.putExtra (@<字段名>, @<数据>)
+    }
+
+    方法 取附带长整数数据 <公开 静态 类型 = 长整数 注释 = "返回启动信息中存储的附带长整数内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 默认值 <类型 = 长整数 注释 = "当启动信息中不存在所指定名称的长整数类型字段时的默认返回值" @默认值 = 0>
+    {
+        @ @<所操作本对象>.getLongExtra (@<字段名>, @<默认值>)
+    }
+
+    方法 取附带文本列表数据 <公开 静态 类型 = 文本数组类 注释 = "返回启动信息中存储的附带文本数组列表内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getStringArrayListExtra (@<字段名>)
+    }
+
+    方法 取附带文本数组数据 <公开 静态 类型 = "长整数[]" 注释 = "返回启动信息中存储的附带文本内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getStringArrayExtra (@<字段名>)
+    }
+
+    方法 取附带文本数据 <公开 静态 类型 = 文本型 注释 = "返回启动信息中存储的附带文本内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getStringExtra (@<字段名>)
+    }
+
+    方法 取附带短整数数组数据 <公开 静态 类型 = "短整数[]" 注释 = "返回启动信息中存储的附带短整数数组内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getShortArrayExtra (@<字段名>)
+    }
+
+    方法 取附带短整数数据 <公开 静态 类型 = 短整数 注释 = "返回启动信息中存储的附带短整数内容." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getShortExtra (@<字段名>)
+    }
+
+    方法 取资源边界 <公开 静态 类型 = 矩形类 注释 = "以屏幕坐标为参照获取此启动信息对象的发送者的边界" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<所操作本对象>.getSourceBounds ()
+    }
+
+    方法 置资源边界 <公开 静态 注释 = "以屏幕坐标为参照设置此启动信息对象的发送者的边界" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 边界 <类型 = 矩形类>
+    {
+        @ @<所操作本对象>.setSourceBounds (@<边界>)
+    }
+
+    方法 取资源数据类型 <公开 静态 类型 = 文本型 注释 = "  返回启动信息中所存储资源数据的MIME(多用途互联网邮件扩展," 注释 = "多用于指定某种特定数据的打开方式)类型"
+            注释 = "  注意: 如果数据类型未被设置,将返回空对象." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    {
+        @ @<所操作本对象>.getType ()
+    }
+
+    方法 置资源数据类型 <公开 静态 类型 = 启动信息类 注释 = "  设置启动信息中所存储资源数据的MIME(多用途互联网邮件扩展," 注释 = "多用于指定某种特定数据的打开方式)类型" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 类型 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.setType (@<类型>)
+    }
+
+    方法 置规范化资源数据类型 <公开 静态 类型 = 启动信息类 注释 = "  设置启动信息中所存储资源数据的MIME(多用途互联网邮件扩展," 注释 = "多用于指定某种特定数据的打开方式)类型并将其规范化." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 类型 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.setTypeAndNormalize (@<类型>)
+    }
+
+    方法 取分包附带数据 <公开 静态 类型 = 对象类 注释 = "返回启动信息中存储的分包附带数据" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 欲取数据名 <类型 = 文本型 注释 = "提供所欲取数据的数据名称">
+    {
+        @ @<所操作本对象>.getParcelableExtra (@<欲取数据名>)
+    }
+
+    方法 取序列化对象数据 <公开 静态 类型 = 序列化类 注释 = "返回启动信息中存储的附带序列化对象内容" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.getSerializableExtra (@<字段名>)
+    }
+
+    方法 置序列化对象数据 <公开 静态 类型 = 启动信息类 注释 = "数组启动信息中存储的附带序列化对象内容" @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类 注释 = "提供所欲操作的本类对象">
+    参数 字段名 <类型 = 文本型>
+    参数 数据 <类型 = 序列化类>
+    {
+        @ @<所操作本对象>.putExtra (@<数据>)
+    }
+
+    方法 到资源标识符文本 <公开 静态 类型 = 文本型 注释 = "将此启动信息对象转换为包含URI表示形式的文本数据." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 转换类型 <类型 = 启动信息到资源类型>
+    {
+        @ @<所操作本对象>.toUri(@<转换类型>)
+    }
+
+    方法 添加类别 <公开 静态 类型 = 启动信息类 注释 = "为当前启动信息添加新类别信息." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 类别 <类型 = 文本型 注释 = "请参考\"启动信息类别\"所提供的常量.">
+    {
+        @ @<所操作本对象>.addCategory(@<类别>)
+    }
+
+    方法 删除类别 <公开 静态 注释 = "删除当前启动信息已添加的类别信息." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 类别 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.removeCategory (@<类别>)
+    }
+
+    方法 删除指定附带数据 <公开 静态 注释 = "删除当前启动信息已添加的指定字段的附带数据." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 字段名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.removeExtra (@<字段名>)
+    }
+
+    方法 添加标志 <公开 静态 类型 = 启动信息类 注释 = "为当前启动信息添加新标志(Flag)信息." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 标志 <类型 = 启动信息标志类型>
+    {
+        @ @<所操作本对象>.addFlags(@<标志>)
+    }
+
+    方法 删除标志 <公开 静态 注释 = "删除当前启动信息已添加的标志信息." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 标志 <类型 = 启动信息标志类型>
+    {
+        @ @<所操作本对象>.removeFlags (@<标志>)
+    }
+
+    方法 取标志 <公开 静态 类型 = 整数 注释 = "返回当前启动信息的标志(Flag)信息." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    {
+        @ @<所操作本对象>.getFlags()
+    }
+
+    方法 置标志 <公开 静态 类型 = 启动信息类 注释 = "设置当前启动信息的标志(Flag)信息." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 标志 <类型 = 整数>
+    {
+        @ @<所操作本对象>.setFlags(@<标志>)
+    }
+
+    方法 取限定包名 <公开 静态 类型 = 文本型 注释 = "返回当前启动信息的限定应用程序包名称." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    {
+        @ @<所操作本对象>.getPackage()
+    }
+
+    方法 置限定包名 <公开 静态 类型 = 启动信息类 注释 = "设置当前启动信息的限定应用程序包名称." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 包名 <类型 = 文本型>
+    {
+        @ @<所操作本对象>.setPackage(@<包名>)
+    }
+
+    方法 浅克隆 <公开 静态 类型 = 启动信息类 注释 = "创建并返回此对象的副本,注意此方法仅为浅克隆,即其中所包含的数据对象将不会被克隆." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    {
+        @ @<所操作本对象>.clone()
+    }
+
+    方法 克隆过滤器 <公开 静态 类型 = 启动信息类 注释 = "仅克隆与过滤器匹配相关的启动信息部分:操作,数据,类型,组件和类别." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    {
+        @ @<所操作本对象>.cloneFilter()
+    }
+
+    方法 覆盖其他对象字段 <公开 静态 类型 = 整数 注释 = "将其他启动信息对象的内容复制到此对象." 返回值注释 = "返回已覆盖了哪些内容,请参考本类所提供常量." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 其他对象 <类型 = 启动信息类>
+    参数 标志 <类型 = 整数 注释 = "提供所欲覆盖的内容,请参考本类所提供常量.">
+    {
+        @ @<所操作本对象>.fillIn(@<其他对象>, @<标志>)
+    }
+
+    方法 过滤器比较 <公开 静态 类型 = 逻辑型 注释 = "将此启动信息对象与其他启动信息对象比较,确定两者的过滤器信息部分是否相同." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 其他对象 <类型 = 启动信息类>
+    {
+        @ @<所操作本对象>.filterEquals(@<其他对象>)
+    }
+
+    方法 过滤器哈希值 <公开 静态 类型 = 整数 注释 = "返回操作,数据,类型,类和类别的哈希值." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 其他对象 <类型 = 启动信息类>
+    {
+        @ @<所操作本对象>.filterHashCode()
+    }
+
+    方法 取所有类别 <公开 静态 类型 = 文本数据集类 注释 = "返回该启动信息对象所有类别的集合." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    {
+        @ @<所操作本对象>.getCategories()
+    }
+
+    方法 取协议名称 <公开 静态 类型 = 文本型 注释 = "返回该启动信息对象的协议部分." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    {
+        @ @<所操作本对象>.getScheme()
+    }
+
+    方法 取选择器对象 <公开 静态 类型 = 启动信息类 注释 = "返回该启动信息对象关联的选择器启动对象." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    {
+        @ @<所操作本对象>.getSelector()
+    }
+
+    方法 置选择器对象 <公开 静态 注释 = "设置该启动信息对象关联的选择器启动对象." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 选择器 <类型 = 启动信息类>
+    {
+        @ @<所操作本对象>.setSelector(@<选择器>)
+    }
+
+    方法 替换附带数据 <公开 静态 类型 = 启动信息类 注释 = "将指定数据包数据替换至当前启动信息的附带数据." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 数据对象 <类型 = 数据包类>
+    {
+        @ @<所操作本对象>.replaceExtras (@<数据对象>)
+    }
+
+    方法 取隐式处理类 <公开 静态 类型 = 程序组件名称类 注释 = "返回应该用于处理此启动信息的窗口组件,即隐式确定." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 包管理器 <类型 = 程序包管理器类>
+    {
+        @ @<所操作本对象>.resolveActivity(@<包管理器>)
+    }
+
+    方法 取隐式处理窗口信息 <公开 静态 类型 = 窗口信息类 注释 = "返回应该用于处理此启动信息的窗口组件,即隐式确定." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 包管理器 <类型 = 程序包管理器类>
+    参数 标志 <类型 = 整数>
+    {
+        @ @<所操作本对象>.resolveActivityInfo(@<包管理器>)
+    }
+
+    方法 取数据类型 <公开 静态 类型 = 文本型 注释 = "返回此启动信息对象的MIME数据类型." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ @<所操作本对象>.resolveType(@<环境对象>)
+    }
+
+    方法 取数据类型2 <公开 静态 类型 = 文本型 注释 = "返回此启动信息对象的MIME数据类型." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 访问对象 <类型 = 内容访问类>
+    {
+        @ @<所操作本对象>.resolveType(@<访问对象>)
+    }
+
+    方法 取解析必要数据类型 <公开 静态 类型 = 文本型 注释 = "仅当启动信息解析需要时,才返回此启动信息的MIME数据类型." @嵌入式方法 = "">
+    参数 所操作本对象 <类型 = 启动信息类>
+    参数 访问对象 <类型 = 内容访问类>
+    {
+        @ @<所操作本对象>.resolveTypeIfNeeded(@<访问对象>)
+    }
+
+    # 静态方法 ---
+
+    方法 取规范化类型 <公开 静态 类型 = 文本型 注释 = "规范化MIME数据类型." 注释 = "例如:\"text/plain; charset=utf-8\"将规范化为\"text/plain\"" @嵌入式方法 = "">
+    参数 类型 <类型 = 文本型>
+    {
+        @ android.content.Intent.normalizeMimeType(@<类型>)
+    }
+}
+
+类 启动信息到资源类型 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"杂类.数据封装.启动信息.辅助类\"" @常量类 = 整数>
+{
+    常量 允许非安全信息 <公开 值 = 0x00000004 注释 = "允许解析不安全的信息">
+    常量 安卓应用方案 <公开 值 = 0x00000002>
+    常量 启动信息方案 <公开 值 = 0x00000001>
+}
+
+类 启动操作类型 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类定义了启动信息对象的所有操作类型以及广播动作类型." 折叠 @文档 = "category = \"杂类.数据封装.启动信息.辅助类\"">
+{
+    常量 主入口 <公开 类型 = 文本型 值 = "android.intent.action.MAIN" 注释 = "程序开始的主入口点.">
+    常量 切换飞行模式 <公开 类型 = 文本型 值 = "android.intent.action.AIRPLANE_MODE" 注释 = "广播操作:用户已将手机切换到飞机模式或从飞机模式切换时发送"
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 所有应用程序 <公开 类型 = 文本型 值 = "android.intent.action.ALL_APPS" 注释 = "列出所有可用的应用程序" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 应答来电 <公开 类型 = 文本型 值 = "android.intent.action.ANSWER" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 调整首选界面 <公开 类型 = 文本型 值 = "android.intent.action.APPLICATION_PREFERENCES" 注释 = "提供用于调整应用程序首选项的用户界面"
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 更改程序限制 <公开 类型 = 文本型 值 = "android.intent.action.APPLICATION_RESTRICTIONS_CHANGED" 注释 = "广播操作:更改应用程序限制后发送"
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 程序错误报告 <公开 类型 = 文本型 值 = "android.intent.action.APP_ERROR" 注释 = "用户按下了崩溃/ANR对话框中的\"报告\"按钮" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 执行辅助操作 <公开 类型 = 文本型 值 = "android.intent.action.ASSIST" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 附加数据 <公开 类型 = 文本型 值 = "android.intent.action.ATTACH_DATA" 注释 = "用于表示某些数据应附加到其他位置" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 电池状态改变 <公开 类型 = 文本型 值 = "android.intent.action.BATTERY_CHANGED" 注释 = "广播操作:电池的充电状态或其他状态发生改变时发送" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 电池电量不足 <公开 类型 = 文本型 值 = "android.intent.action.BATTERY_LOW" 注释 = "广播操作:表示设备电池电量不足" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 电池恢复可用 <公开 类型 = 文本型 值 = "android.intent.action.BATTERY_OKAY" 注释 = "广播操作:表示电池电量低后现在可以正常运行" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 系统引导完成 <公开 类型 = 文本型 值 = "android.intent.action.BOOT_COMPLETED" 注释 = "广播操作:在用户完成系统启动引导后,将会发送一次该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 显示错误报告 <公开 类型 = 文本型 值 = "android.intent.action.BUG_REPORT" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 拨打电话 <公开 类型 = 文本型 值 = "android.intent.action.CALL" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 呼叫按钮 <公开 类型 = 文本型 值 = "android.intent.action.CALL_BUTTON" 注释 = "用户按下\"呼叫\"按钮转到拨号器或其他适当的UI以拨打电话."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 相机按钮 <公开 类型 = 文本型 值 = "android.intent.action.CAMERA_BUTTON" 注释 = "用户按下\"相机按钮\"" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 运营商服务设置 <公开 类型 = 文本型 值 = "android.intent.action.CARRIER_SETUP" 注释 = "运营商设置应用程序的主要入口点" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 显示窗口选择 <公开 类型 = 文本型 值 = "android.intent.action.CHOOSER" 注释 = "显示活动选择器,允许用户在继续之前选择他们想要的内容." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 关闭系统对话框 <公开 类型 = 文本型 值 = "android.intent.action.CLOSE_SYSTEM_DIALOGS" 注释 = "广播操作:当用户操作请求临时系统对话框关闭时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 设备配置改变 <公开 类型 = 文本型 值 = "android.intent.action.CONFIGURATION_CHANGED" 注释 = "广播操作:当前设备的方向,区域设置等改变时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 创建新文档 <公开 类型 = 文本型 值 = "android.intent.action.CREATE_DOCUMENT" 注释 = "允许用户创建新文档" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 创建快捷方式 <公开 类型 = 文本型 值 = "android.intent.action.CREATE_SHORTCUT" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 日期改变 <公开 类型 = 文本型 值 = "android.intent.action.DATE_CHANGED" 注释 = "广播操作:当设备日期改变时,将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 显示数据 <公开 类型 = 文本型 值 = "android.intent.action.VIEW" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 启动语音命令 <公开 类型 = 文本型 值 = "android.intent.action.VOICE_COMMAND" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 启动网络搜索 <公开 类型 = 文本型 值 = "android.intent.action.WEB_SEARCH" 注释 = "执行Web搜索">
+    常量 删除指定数据 <公开 类型 = 文本型 值 = "android.intent.action.DELETE" 注释 = "从其容器中删除给定数据" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 储存空间不足 <公开 类型 = 文本型 值 = "android.intent.action.DEVICE_STORAGE_LOW" 注释 = "广播操作:当设备上的存储空间不足时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 储存空间恢复 <公开 类型 = 文本型 值 = "android.intent.action.DEVICE_STORAGE_OK" 注释 = "广播操作:当设备上的存储空间不足情况已经恢复时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 拨打指定号码 <公开 类型 = 文本型 值 = "android.intent.action.DIAL" 注释 = "拨打数据指定的号码" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 物理设备连接改变 <公开 类型 = 文本型 值 = "android.intent.action.DOCK_EVENT" 注释 = "广播操作:当有其他物理设备连接状态改变时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 开始屏保模式 <公开 类型 = 文本型 值 = "android.intent.action.DREAMING_STARTED" 注释 = "广播操作:当设备上屏幕保护模式启动时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 结束屏保模式 <公开 类型 = 文本型 值 = "android.intent.action.DREAMING_STOPPED" 注释 = "广播操作:当设备上屏幕保护模式结束时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 编辑访问 <公开 类型 = 文本型 值 = "android.intent.action.EDIT" 注释 = "提供对给定数据的显式可编辑访问" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 软件资源可用 <公开 类型 = 文本型 值 = "android.intent.action.EXTERNAL_APPLICATIONS_AVAILABLE" 注释 = "广播操作:当指定的一组资源可用时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 软件资源不可用 <公开 类型 = 文本型 值 = "android.intent.action.EXTERNAL_APPLICATIONS_UNAVAILABLE" 注释 = "广播操作:当指定的一组资源不可用时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 出厂测试 <公开 类型 = 文本型 值 = "android.intent.action.FACTORY_TEST" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 获取指定内容 <公开 类型 = 文本型 值 = "android.intent.action.GET_CONTENT" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 GTalk已连接 <公开 类型 = 文本型 值 = "android.intent.action.GTALK_CONNECTED" 注释 = "GTalk:谷歌的一款IM工具."
+            注释 = "广播操作:当GTalk已成功建立连接时,将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 GTalk已断开 <公开 类型 = 文本型 值 = "android.intent.action.GTALK_DISCONNECTED" 注释 = "GTalk:谷歌的一款IM工具."
+            注释 = "广播操作:当GTalk已断开连接时,将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 有线耳机连接改变 <公开 类型 = 文本型 值 = "android.intent.action.HEADSET_PLUG" 注释 = "广播操作:当有线耳机插入或拔出时,将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 输入法改变 <公开 类型 = 文本型 值 = "android.intent.action.INPUT_METHOD_CHANGED" 注释 = "广播操作:当输入法改变时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 插入空数据 <公开 类型 = 文本型 值 = "android.intent.action.INSERT" 注释 = "将空项插入到给定容器中" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 插入数据并编辑 <公开 类型 = 文本型 值 = "android.intent.action.INSERT_OR_EDIT" 注释 = "选择现有项目,或插入新项目,然后进行编辑." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 启动安装程序 <公开 类型 = 文本型 值 = "android.intent.action.INSTALL_PACKAGE" 注释 = "启动应用程序安装程序" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 区域设置改变 <公开 类型 = 文本型 值 = "android.intent.action.LOCALE_CHANGED" 注释 = "广播操作:当设备的区域设置改变时,将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 系统引导完毕 <公开 类型 = 文本型 值 = "android.intent.action.LOCKED_BOOT_COMPLETED" 注释 = "广播操作:当设备系统引导完毕(开机)时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 添加托管配置文件 <公开 类型 = 文本型 值 = "android.intent.action.MANAGED_PROFILE_AVAILABLE" 注释 = "广播操作:当关联的托管配置文件可用时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 删除托管配置文件 <公开 类型 = 文本型 值 = "android.intent.action.MANAGED_PROFILE_REMOVED" 注释 = "广播操作:当关联的托管配置文件删除时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 禁用托管配置文件 <公开 类型 = 文本型 值 = "android.intent.action.MANAGED_PROFILE_UNAVAILABLE" 注释 = "广播操作:当关联的托管配置文件变得不可用时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 解锁托管配置文件 <公开 类型 = 文本型 值 = "android.intent.action.MANAGED_PROFILE_UNLOCKED" 注释 = "广播操作:当解锁关联的托管配置文件的凭据加密的专用存储时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 显示网络使用情况 <公开 类型 = 文本型 值 = "android.intent.action.MANAGE_NETWORK_USAGE" 注释 = "用于管理特定应用程序的网络数据使用情况的设置"
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已确认低内存通知 <公开 类型 = 文本型 值 = "android.intent.action.MANAGE_PACKAGE_STORAGE" 注释 = "广播操作:当用户已经确认低内存条件通知时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已删除外部介质 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_BAD_REMOVAL" 注释 = "广播操作:已从SD卡插槽中删除外部介质,但未卸载安装点,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 按下媒体按钮 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_BUTTON" 注释 = "广播操作:已按下媒体按钮,将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 正在检查媒体 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_CHECKING" 注释 = "广播操作:系统正在检查媒体储存时,将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 欲删除外部媒体 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_EJECT" 注释 = "广播操作:用户希望删除外部媒体储存介质时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已挂载外部媒体 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_MOUNTED" 注释 = "广播操作:已挂载外部媒体时,将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 不兼容外部媒体 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_NOFS" 注释 = "广播操作:已存在外部媒体,但无法兼容时,将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已移除外部媒体 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_REMOVED" 注释 = "广播操作:已删除外部媒体时将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已完成媒体扫描 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_SCANNER_FINISHED" 注释 = "广播操作:已完成外部媒体扫描时将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 请求媒体扫描 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_SCANNER_SCAN_FILE" 注释 = "广播操作:请求外部媒体扫描时将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 开始扫描外部媒体 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_SCANNER_STARTED" 注释 = "广播操作:媒体扫描程序已开始扫描目录时将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已卸载外部媒体 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_SHARED" 注释 = "广播操作:已卸载外部媒体,因为它是通过USB大容量存储共享的."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 外部媒体无法安装 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_UNMOUNTABLE" 注释 = "广播操作:存在外部媒体但无法安装." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 外部媒体无法挂载 <公开 类型 = 文本型 值 = "android.intent.action.MEDIA_UNMOUNTED" 注释 = "广播操作:存在外部媒体,但未安装在其挂载点." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 程序包已安装新版 <公开 类型 = 文本型 值 = "android.intent.action.MY_PACKAGE_REPLACED" 注释 = "广播操作:已在现有版本上安装新版本的应用程序."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 程序包已挂起 <公开 类型 = 文本型 值 = "android.intent.action.MY_PACKAGE_SUSPENDED"
+            注释 = "广播操作:每当程序包处于挂起状态或其任何附加程序在处于挂起状态时发生更改时,将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 程序包已取消挂起 <公开 类型 = 文本型 值 = "android.intent.action.MY_PACKAGE_UNSUSPENDED" 注释 = "广播操作:当程序包已取消挂起状态时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 即将拨出电话 <公开 类型 = 文本型 值 = "android.intent.action.NEW_OUTGOING_CALL" 注释 = "广播操作:即将拨打电话时将会发送该广播." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 打开文档 <公开 类型 = 文本型 值 = "android.intent.action.OPEN_DOCUMENT" 注释 = "允许用户选择并返回一个或多个现有文档" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 打开文档目录树 <公开 类型 = 文本型 值 = "android.intent.action.OPEN_DOCUMENT_TREE" 注释 = "允许用户选择目录子树" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 多程序包已挂起 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGES_SUSPENDED" 注释 = "广播操作:当多个程序包处于挂起状态时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 多程序包已取消挂起 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGES_UNSUSPENDED" 注释 = "广播操作:当多个程序包已取消挂起状态时,将会发送该广播."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已安装新程序包 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGE_ADDED" 注释 = "广播操作:设备上已安装新的应用程序包." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 程序包已改变 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGE_CHANGED" 注释 = "广播操作:现有应用程序包已改变(例如,已启用或禁用某个组件)."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 程序包数据已清除 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGE_DATA_CLEARED" 注释 = "广播操作:用户已清除程序包的数据." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 首次启动程序包 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGE_FIRST_LAUNCH" 注释 = "广播操作:首次启动该应用程序时(即第一次将其移出停止状态)."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已完全删除程序包 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGE_FULLY_REMOVED" 注释 = "广播操作:已从设备中完全删除现有的应用程序包."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 程序包需验证 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGE_NEEDS_VERIFICATION" 注释 = "广播操作:在需要验证包时发送到系统包验证程序."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已删除程序包 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGE_REMOVED" 注释 = "广播操作:已从设备中删除现有的应用程序包." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已安装新版程序包 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGE_REPLACED" 注释 = "广播操作:已安装新版本的应用程序包,替换以前安装的现有版本."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 已重启程序包 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGE_RESTARTED" 注释 = "广播操作:用户已重新启动程序包,并且其所有进程都已被终止."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 程序包验证 <公开 类型 = 文本型 值 = "android.intent.action.PACKAGE_VERIFIED" 注释 = "广播操作:验证包时发送到系统包验证程序." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 粘贴 <公开 类型 = 文本型 值 = "android.intent.action.PASTE" 注释 = "在给定容器中创建一个新项目,从剪贴板的当前内容初始化它." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 选择 <公开 类型 = 文本型 值 = "android.intent.action.PICK" 注释 = "从数据中选择一个项目,返回所选内容." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 选择窗口 <公开 类型 = 文本型 值 = "android.intent.action.PICK_ACTIVITY" 注释 = "选择给定意图的窗口." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 电源已连接 <公开 类型 = 文本型 值 = "android.intent.action.ACTION_POWER_CONNECTED" 注释 = "广播操作:外部电源已连接到设备." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 电源已断开连接 <公开 类型 = 文本型 值 = "android.intent.action.ACTION_POWER_DISCONNECTED" 注释 = "广播操作:设备的外部电源已断开连接."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 显示电源使用信息 <公开 类型 = 文本型 值 = "android.intent.action.POWER_USAGE_SUMMARY" 注释 = "向用户显示电源使用信息" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 处理文本 <公开 类型 = 文本型 值 = "android.intent.action.PROCESS_TEXT" 注释 = "处理一段文字" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 内容提供改变 <公开 类型 = 文本型 值 = "android.intent.action.PROVIDER_CHANGED" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 快捷时钟 <公开 类型 = 文本型 值 = "android.intent.action.QUICK_CLOCK" 注释 = "广播操作:当用户点击系统\"快速设置\"区域中的时钟小部件时发送."
+            编辑时信息 = "32AA7, 0, 0, 0">
+    常量 快捷查看数据 <公开 类型 = 文本型 值 = "android.intent.action.QUICK_VIEW" 注释 = "快速查看数据.为URI或URI列表启动快速查看器." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 重启设备 <公开 类型 = 文本型 值 = "android.intent.action.REBOOT" 注释 = "广播操作:让设备重启,仅供系统代码使用." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 设备进入休眠状态 <公开 类型 = 文本型 值 = "android.intent.action.SCREEN_OFF" 注释 = "广播操作:当设备进入休眠状态并变为非交互式时发送." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 设备恢复唤醒状态 <公开 类型 = 文本型 值 = "android.intent.action.SCREEN_ON" 注释 = "广播操作:当设备唤醒并变为交互式时发送." 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 执行搜索 <公开 类型 = 文本型 值 = "android.intent.action.SEARCH" 注释 = "执行搜索" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 长按搜索 <公开 类型 = 文本型 值 = "android.intent.action.SEARCH_LONG_PRESS" 注释 = "启动与长按搜索键相关的操作" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 发送数据 <公开 类型 = 文本型 值 = "android.intent.action.SEND" 注释 = "向其他人提供一些数据" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 发送数据至 <公开 类型 = 文本型 值 = "android.intent.action.SENDTO" 注释 = "向数据指定的某人发送消息" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 发送多个数据 <公开 类型 = 文本型 值 = "android.intent.action.SEND_MULTIPLE" 注释 = "将多个数据传递给其他人" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 壁纸设置 <公开 类型 = 文本型 值 = "android.intent.action.SET_WALLPAPER" 注释 = "显示选择壁纸的设置" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 显示应用信息 <公开 类型 = 文本型 值 = "android.intent.action.SHOW_APP_INFO" 注释 = "启动显示应用程序信息的活动" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 设备正在关闭 <公开 类型 = 文本型 值 = "android.intent.action.ACTION_SHUTDOWN" 注释 = "广播操作:设备正在关闭" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 执行数据同步 <公开 类型 = 文本型 值 = "android.intent.action.SYNC" 注释 = "执行数据同步" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 系统教程 <公开 类型 = 文本型 值 = "android.intent.action.SYSTEM_TUTORIAL" 注释 = "启动系统平台定义的教程" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 时区已改变 <公开 类型 = 文本型 值 = "android.intent.action.TIMEZONE_CHANGED" 注释 = "广播操作:设备所在时区已经改变" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 时间已确定 <公开 类型 = 文本型 值 = "android.intent.action.TIME_SET" 注释 = "广播操作:时间已经确定" 编辑时信息 = "32AA7, 0, 0, 0">
+    常量 时间已改变 <公开 类型 = 文本型 值 = "android.intent.action.TIME_TICK" 注释 = "广播操作:当前时间已经改变">
+    常量 用户标识已删除 <公开 类型 = 文本型 值 = "android.intent.action.UID_REMOVED" 注释 = "广播操作:已从系统中删除用户标识.">
+    常量 进入USB储存模式 <公开 类型 = 文本型 值 = "android.intent.action.UMS_CONNECTED" 注释 = "广播操作:设备已进入USB大容量存储模式.">
+    常量 退出USB储存模式 <公开 类型 = 文本型 值 = "android.intent.action.UMS_DISCONNECTED" 注释 = "广播操作:设备已退出USB大容量存储模式.">
+    常量 启动卸载程序 <公开 类型 = 文本型 值 = "android.intent.action.UNINSTALL_PACKAGE" 注释 = "启动应用程序卸载程序">
+    常量 用户已后台切换 <公开 类型 = 文本型 值 = "android.intent.action.USER_BACKGROUND" 注释 = "广播操作:在用户切换发生时发送,导致进程的用户被发送到后台.">
+    常量 用户已前台切换 <公开 类型 = 文本型 值 = "android.intent.action.USER_FOREGROUND" 注释 = "广播操作:在用户切换发生时发送,导致进程的用户被带到前台.">
+    常量 用户首次初始化 <公开 类型 = 文本型 值 = "android.intent.action.USER_INITIALIZE" 注释 = "广播操作:在用户第一次启动时发送,以允许系统应用程序执行一次初始化.">
+    常量 唤醒用户出现 <公开 类型 = 文本型 值 = "android.intent.action.USER_PRESENT" 注释 = "广播操作:在设备唤醒后用户出现时发送.">
+    常量 用户已解锁 <公开 类型 = 文本型 值 = "android.intent.action.USER_UNLOCKED" 注释 = "广播操作:在为目标用户解锁凭据加密的专用存储时发送.">
+    常量 壁纸已改变 <公开 类型 = 文本型 值 = "android.intent.action.WALLPAPER_CHANGED" 注释 = "广播操作:当前系统壁纸已更改.">
+}
+
+类 启动信息标志类型 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类定义了启动信息类所支持的各种标志(Flag)类型." 折叠 @文档 = "category = \"杂类.数据封装.启动信息.辅助类\""
+        @常量类 = 整数>
+{
+    常量 清除窗口任务栈 <公开 值 = 0x00008000 注释 = "FLAG_ACTIVITY_CLEAR_TASK">
+    常量 清除栈顶窗口 <公开 值 = 0x04000000 注释 = "FLAG_ACTIVITY_CLEAR_TOP">
+    常量 禁止任务列表出现 <公开 值 = 0x00800000 注释 = "FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS">
+    常量 回复窗口结果 <公开 值 = 0x02000000 注释 = "FLAG_ACTIVITY_FORWARD_RESULT">
+    常量 分屏多窗口模式 <公开 值 = 0x00001000 注释 = "FLAG_ACTIVITY_LAUNCH_ADJACENT">
+    常量 匹配外部即时应用 <公开 值 = 0x00000800 注释 = "FLAG_ACTIVITY_MATCH_EXTERNAL">
+    常量 创建多任务 <公开 值 = 0x08000000 注释 = "FLAG_ACTIVITY_MULTIPLE_TASK">
+    常量 创建新窗口任务 <公开 值 = 0x10000000 注释 = "FLAG_ACTIVITY_NEW_TASK">
+    常量 禁止过渡动画 <公开 值 = 0x00010000 注释 = "FLAG_ACTIVITY_NO_ANIMATION,禁用窗口过渡动画.">
+    常量 禁止历史栈保留 <公开 值 = 0x40000000 注释 = "FLAG_ACTIVITY_NO_HISTORY">
+    常量 禁止用户操作 <公开 值 = 0x00040000 注释 = "FLAG_ACTIVITY_NO_USER_ACTION">
+    常量 预保留栈顶窗口 <公开 值 = 0x01000000 注释 = "FLAG_ACTIVITY_PREVIOUS_IS_TOP">
+    常量 历史记录至最前 <公开 值 = 0x00020000 注释 = "FLAG_ACTIVITY_REORDER_TO_FRONT">
+    常量 重置窗口任务 <公开 值 = 0x00200000 注释 = "FLAG_ACTIVITY_RESET_TASK_IF_NEEDED">
+    常量 文档保留重启 <公开 值 = 0x00002000 注释 = "FLAG_ACTIVITY_RETAIN_IN_RECENTS">
+    常量 栈顶窗口复用 <公开 值 = 0x20000000 注释 = "FLAG_ACTIVITY_SINGLE_TOP">
+    常量 窗口至最前 <公开 值 = 0x00004000 注释 = "FLAG_ACTIVITY_TASK_ON_HOME">
+    常量 启用调试日志 <公开 值 = 0x00000008 注释 = "FLAG_DEBUG_LOG_RESOLUTION">
+    常量 不匹配停用程序包 <公开 值 = 0x00000010 注释 = "FLAG_EXCLUDE_STOPPED_PACKAGES">
+    常量 匹配停用程序包 <公开 值 = 0x00000020 注释 = "FLAG_INCLUDE_STOPPED_PACKAGES">
+    常量 来自后台操作 <公开 值 = 0x00000004 注释 = "FLAG_FROM_BACKGROUND">
+    常量 跨设备持久化授权 <公开 值 = 0x00000040 注释 = "FLAG_GRANT_PERSISTABLE_URI_PERMISSION">
+    常量 匹配授权资源前缀 <公开 值 = 0x00000080 注释 = "FLAG_GRANT_PREFIX_URI_PERMISSION">
+    常量 资源读授权 <公开 值 = 0x00000001 注释 = "FLAG_GRANT_READ_URI_PERMISSION">
+    常量 资源写授权 <公开 值 = 0x00000002 注释 = "FLAG_GRANT_WRITE_URI_PERMISSION">
+    常量 允许广播接收优先 <公开 值 = 0x10000000 注释 = "FLAG_RECEIVER_FOREGROUND">
+    常量 不允许广播中止 <公开 值 = 0x08000000 注释 = "FLAG_RECEIVER_NO_ABORT">
+    常量 仅用动态广播接收 <公开 值 = 0x40000000 注释 = "FLAG_RECEIVER_REGISTERED_ONLY">
+    常量 替换现有待定广播 <公开 值 = 0x20000000 注释 = "FLAG_RECEIVER_REPLACE_PENDING">
+    常量 启用即使应用广播接收 <公开 值 = 0x00200000 注释 = "FLAG_RECEIVER_VISIBLE_TO_INSTANT_APPS">
+}
+
+类 启动信息类别 <公开 注释 = "提供启动信息的可选类别." 折叠 编辑时信息 = "112A99, 0, 0, 0" @文档 = "category = \"杂类.数据封装.启动信息.辅助类\"">
+{
+    常量 默认操作 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_DEFAULT 注释 = "设置指定活动是否应为对某条数据执行的默认操作(即房子键)的选项.">
+    常量 插入扩展坞 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_DESK_DOCK 注释 = "将设备插入普通扩展坞时运行的活动.">
+    常量 插入数字扩展坞 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_HE_DESK_DOCK 注释 = "将设备插入高级(数字)扩展坞时运行的活动.">
+    常量 插入模拟扩展坞 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_LE_DESK_DOCK 注释 = "将设备插入低级(模拟)扩展坞时运行的活动.">
+    常量 自动化测试 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_MONKEY 注释 = "可通过Monkey或其他测试工具来启动该活动.">
+    常量 开发者选项 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_DEVELOPMENT_PREFERENCE 注释 = "开发首选项面板活动.">
+    常量 嵌入运行 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_EMBED 注释 = "能够在父活动容器中运行的活动.">
+    常量 框架工具测试 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_FRAMEWORK_INSTRUMENTATION_TEST 注释 = "用作框架工具测试的测试代码.">
+    常量 首窗口 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_HOME 注释 = "设备启动时显示的第一个活动.">
+    常量 信息 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_INFO 注释 = "提供有关其所在包装的信息.">
+    常量 启动器 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_LAUNCHER 注释 = "指示应该显示在顶层启动器中.">
+    常量 可打开 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_OPENABLE 注释 = "用于表示意图希望使用可以打开的资源标识符.">
+    常量 首选项 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_PREFERENCE 注释 = "首选项面板活动.">
+    常量 示例代码 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_SAMPLE_CODE 注释 = "用作示例代码示例(不属于正常用户体验).">
+    常量 辅助显示器首窗口 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_SECONDARY_HOME 注释 = "在辅助显示器上显示的首窗口活动.">
+    常量 替代选择 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_SELECTED_ALTERNATIVE 注释 = "设置是否将活动视为用户当前选择的数据的替代选择操作.">
+    常量 选择夹窗口 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_TAB 注释 = "用作包含选择夹窗口.">
+    常量 测试 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_TEST 注释 = "用作测试(不是正常用户体验的一部分).">
+    常量 可接受文件类型 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_TYPED_OPENABLE 注释 = "用于表示意向过滤器可以接受的文件类型.">
+    常量 单元测试 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_UNIT_TEST 注释 = "用作单元测试.">
+    常量 语音交互 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_VOICE 注释 = "可以参与语音交互的活动的类别.">
+    常量 VR启动器 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_VR_HOME 注释 = "将设备放置在VR耳机查看器中时用于启动器的活动.">
+    常量 汽车环境窗口 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_CAR_MODE 注释 = "用于指示该活动可以在汽车环境中使用.">
+    常量 插入汽车扩展坞 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_CAR_DOCK 注释 = "将设备插入汽车坞时运行的活动.">
+    常量 可调用浏览器 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_BROWSABLE 注释 = "可以从浏览器安全调用的活动必须支持此类别.">
+    常量 播放音乐文件 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_MUSIC 注释 = "该活动应该能够播放,浏览或操纵存储在设备上的音乐文件.">
+    常量 短信收发 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_MESSAGING 注释 = "该活动应该能够发送和接收短信.">
+    常量 应用市场 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_MARKET 注释 = "该活动允许用户浏览和下载新的应用程序.">
+    常量 地图程序 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_MAPS 注释 = "该活动应能够显示用户的当前位置和周围环境.">
+    常量 图库程序 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_GALLERY 注释 = "该活动应该能够查看和操作存储在设备上的图像和视频文件.">
+    常量 文件管理程序 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_FILES 注释 = "该活动应该能够浏览和管理存储在设备上的文件.">
+    常量 电子邮件程序 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_EMAIL 注释 = "该活动应该能够发送和接收电子邮件.">
+    常量 电话簿程序 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_CONTACTS 注释 = "该活动应该能够查看和处理通讯录联系人.">
+    常量 日历程序 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_CALENDAR 注释 = "该活动应该能够查看和操作日历条目.">
+    常量 计算器程序 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_CALCULATOR 注释 = "该活动应该能够执行标准算术运算.">
+    常量 浏览器程序 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_APP_BROWSER 注释 = "该活动应该能够浏览Internet.">
+    常量 无障碍快捷方式 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_ACCESSIBILITY_SHORTCUT_TARGET
+            注释 = "可访问性快捷方式是残障用户的全球手势,可触发对他们而言重要的可访问性功能,以帮助开发人员确定他们是否要将其活动作为快捷方式目标.">
+    常量 可替代操作 <公开 类型 = 文本型 值 = @android.content.Intent.CATEGORY_ALTERNATIVE 注释 = "设置是否应将活动视为用户当前正在查看的数据的替代操作.">
+}
+
+# ===
+
+类 延迟启动信息类 <公开 注释 = "用作提供各类安卓程序部件的延迟启动信息." 注释 = "与启动信息类不同的是,本类用于发送不会立即被处理的延迟启动请求." 折叠 @文档 = "category = \"杂类.数据封装.启动信息\""
+        @别名 = "android.app.PendingIntent" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+
+    # 标志常量 ---
+
+    常量 取消已存在 <公开 类型 = 整数 值 = 0x10000000 注释 = "指示如果所描述的延迟启动信息已存在的标志,则应在生成新的延迟启动信息之前取消当前的延迟启动信息.">
+    常量 不创建 <公开 类型 = 整数 值 = 0x20000000 注释 = "表示如果描述的延迟启动信息尚不存在的标志,则只返回空对象而不是创建它.">
+    常量 仅使用一次 <公开 类型 = 整数 值 = 0x40000000 注释 = "表示此延迟启动信息只能使用一次的标志.">
+    常量 替换已存在信息 <公开 类型 = 整数 值 = 0x08000000 注释 = "表示如果所描述的延迟启动信息已存在的标志,则保留它,但将其额外数据替换为此新启动信息中的内容.">
+    常量 不可变标志 <公开 类型 = 整数 值 = 67108864 注释 = "如果不需要接收方对启动信息进行任何修改,应该使用本标志.">
+    常量 可变标志 <公开 类型 = 整数 值 = 33554432 注释 = "如果场景需要接收方能够修改启动信息,应该使用本标志.">
+
+    # 属性 ---
+
+    方法 所创建包名 <公开 静态 属性读 类型 = 文本型 注释 = "返回创建此延迟启动信息的应用程序的包名称." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 延迟启动信息类>
+    {
+        @ @<欲操作本对象>.getCreatorPackage()
+    }
+
+    方法 所创建UID <公开 静态 类型 = 整数 注释 = "返回创建此延迟启动信息的应用程序的UID." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 延迟启动信息类>
+    {
+        @ @<欲操作本对象>.getCreatorUid()
+    }
+
+    # 方法 ---
+
+    方法 创建当前窗口延迟启动 <公开 静态 类型 = 延迟启动信息类 注释 = "创建将启动新窗口的延迟启动信息" 返回值注释 = "返回本类对象." @禁止流程检查 = 真>
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前程序上下文对象">
+    参数 请求码 <类型 = 整数 注释 = "请求代码">
+    参数 标志 <类型 = 整数 注释 = "具体标志请查看本类 \"标志\" 常量.">
+    {
+        @ return android.app.PendingIntent.getActivity(@<当前所处窗口>, @<请求码>, new android.content.Intent(@<当前所处窗口>,@<当前所处窗口>.getClass()), @<标志>);
+    }
+
+    方法 创建延迟启动窗口 <公开 静态 类型 = 延迟启动信息类 注释 = "创建将启动新窗口的延迟启动信息" 返回值注释 = "返回本类对象." @嵌入式方法 = "">
+    参数 当前所处窗口 <类型 = 安卓环境 注释 = "提供当前程序上下文对象">
+    参数 请求码 <类型 = 整数 注释 = "请求代码">
+    参数 欲启动信息 <类型 = 启动信息类 注释 = "提供所欲启动信息对象">
+    参数 标志 <类型 = 整数 注释 = "具体标志请查看本类 \"标志\" 常量.">
+    {
+        @ android.app.PendingIntent.getActivity(@<当前所处窗口>, @<请求码>, @<欲启动信息>, @<标志>)
+    }
+
+    方法 创建延迟启动窗口2 <公开 静态 类型 = 延迟启动信息类 注释 = "创建将启动新窗口的延迟启动信息" 返回值注释 = "返回本类对象." @嵌入式方法 = "">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前程序上下文对象">
+    参数 请求码 <类型 = 整数 注释 = "请求代码">
+    参数 欲启动信息 <类型 = 启动信息类 注释 = "提供所欲启动信息对象">
+    参数 标志 <类型 = 整数 注释 = "具体标志请查看本类 \"标志\" 常量.">
+    参数 可选数据 <类型 = 数据包类 注释 = "如不提供可传入空对象.">
+    {
+        @ android.app.PendingIntent.getActivity(@<当前所处窗口>, @<请求码>, @<欲启动信息>, @<标志>)
+    }
+
+    方法 创建延迟启动窗口3 <公开 静态 类型 = 延迟启动信息类 注释 = "创建将启动新窗口的延迟启动信息" 返回值注释 = "返回本类对象." @嵌入式方法 = "">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前程序上下文对象">
+    参数 请求码 <类型 = 整数 注释 = "请求代码">
+    参数 欲启动信息 <类型 = "启动信息类 []" 注释 = "提供所欲启动信息对象">
+    参数 标志 <类型 = 整数 注释 = "具体标志请查看本类 \"标志\" 常量.">
+    {
+        @ android.app.PendingIntent.getActivities(@<当前所处窗口>, @<请求码>, @<欲启动信息>, @<标志>)
+    }
+
+    方法 创建延迟启动窗口4 <公开 静态 类型 = 延迟启动信息类 注释 = "创建将启动新窗口的延迟启动信息" 返回值注释 = "返回本类对象." @嵌入式方法 = "">
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "提供当前程序上下文对象">
+    参数 请求码 <类型 = 整数 注释 = "请求代码">
+    参数 欲启动信息 <类型 = "启动信息类 []" 注释 = "提供所欲启动信息对象">
+    参数 标志 <类型 = 整数 注释 = "具体标志请查看本类 \"标志\" 常量.">
+    参数 可选数据 <类型 = 数据包类 注释 = "如不提供可传入空对象.">
+    {
+        @ android.app.PendingIntent.getActivities(@<当前所处窗口>, @<请求码>, @<欲启动信息>, @<标志>, @<可选数据>)
+    }
+
+    方法 创建延迟启动广播 <公开 静态 类型 = 延迟启动信息类 注释 = "创建将启动新广播的延迟启动信息" 返回值注释 = "返回本类对象." @嵌入式方法 = "">
+    参数 当前所处窗口 <类型 = 安卓环境 注释 = "提供当前程序上下文对象">
+    参数 请求码 <类型 = 整数 注释 = "请求代码">
+    参数 欲启动信息 <类型 = 启动信息类 注释 = "提供所欲启动信息对象">
+    参数 标志 <类型 = 整数 注释 = "具体标志请查看本类 \"标志\" 常量.">
+    {
+        @ android.app.PendingIntent.getBroadcast(@<当前所处窗口>, @<请求码>, @<欲启动信息>, @<标志>)
+    }
+
+    方法 创建延迟启动前台服务 <公开 静态 类型 = 延迟启动信息类 注释 = "创建将启动前台服务的延迟启动信息" 返回值注释 = "返回本类对象." @嵌入式方法 = "" @安卓.系统需求 = 26>
+    参数 当前所处窗口 <类型 = 安卓环境 注释 = "提供当前程序上下文对象">
+    参数 请求码 <类型 = 整数 注释 = "请求代码">
+    参数 欲启动信息 <类型 = 启动信息类 注释 = "提供所欲启动信息对象">
+    参数 标志 <类型 = 整数 注释 = "具体标志请查看本类 \"标志\" 常量.">
+    {
+        @ android.app.PendingIntent.getForegroundService(@<当前所处窗口>, @<请求码>, @<欲启动信息>, @<标志>)
+    }
+
+    方法 创建延迟启动服务 <公开 静态 类型 = 延迟启动信息类 注释 = "创建将启动服务的延迟启动信息" 返回值注释 = "返回本类对象." @嵌入式方法 = "" @安卓.系统需求 = 26>
+    参数 当前所处窗口 <类型 = 安卓环境 注释 = "提供当前程序上下文对象">
+    参数 请求码 <类型 = 整数 注释 = "请求代码">
+    参数 欲启动信息 <类型 = 启动信息类 注释 = "提供所欲启动信息对象">
+    参数 标志 <类型 = 整数 注释 = "具体标志请查看本类 \"标志\" 常量.">
+    {
+        @ android.app.PendingIntent.getService(@<当前所处窗口>, @<请求码>, @<欲启动信息>, @<标志>)
+    }
+
+    方法 取消 <公开 静态 注释 = "取消当前有效的延迟启动信息" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 延迟启动信息类>
+    {
+        @ @<欲操作本对象>.cancel()
+    }
+
+    方法 发送 <公开 静态 注释 = "执行改延迟启动信息对象的相关操作.">
+    参数 欲操作本对象 <类型 = 延迟启动信息类>
+    {
+        @ @m<RUN_E>(@<欲操作本对象>.send())
+    }
+}
+
+# ===
+
+类 启动信息过滤器类 <公开 注释 = "用作提供对启动信息特征的过滤,也可以用于匹配启动信息." 折叠 @文档 = "category = \"杂类.数据封装.启动信息.辅助类\""
+        @别名 = "android.content.IntentFilter">
+{
+
+    # 属性 ---
+
+    方法 操作 <公开 静态 属性读 类型 = 文本枚举器类 注释 = "取该过滤器的操作." 返回值注释 = "如果没有任何操作将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    {
+        @ return @<欲操作本对象>.actionsIterator();
+    }
+
+    方法 类别 <公开 静态 属性读 类型 = 文本枚举器类 注释 = "取该过滤器的类别." 返回值注释 = "如果没有任何类别将返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    {
+        @ return @<欲操作本对象>.categoriesIterator();
+    }
+
+    方法 操作数量 <公开 静态 属性读 类型 = 整数 注释 = "取该过滤器的操作数量." 返回值注释 = "返回该过滤器的操作数量." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    {
+        @ @<欲操作本对象>.countActions()
+    }
+
+    方法 类别数量 <公开 静态 属性读 类型 = 整数 注释 = "取该过滤器的类别数量." 返回值注释 = "返回该过滤器的类别数量." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    {
+        @ @<欲操作本对象>.countCategories()
+    }
+
+    方法 数据路径数量 <公开 静态 属性读 类型 = 整数 注释 = "取该过滤器的数据路径数量." 返回值注释 = "返回该过滤器的数据路径数量." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    {
+        @ @<欲操作本对象>.countDataPaths()
+    }
+
+    方法 数据方案数量 <公开 静态 属性读 类型 = 整数 注释 = "取该过滤器的数据方案数量." 返回值注释 = "返回该过滤器的数据方案数量." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    {
+        @ @<欲操作本对象>.countDataSchemes()
+    }
+
+    方法 数据类型数量 <公开 静态 属性读 类型 = 整数 注释 = "取该过滤器的数据类型数量." 返回值注释 = "返回该过滤器的数据类型数量." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    {
+        @ @<欲操作本对象>.countDataTypes()
+    }
+
+    方法 优先级 <公开 静态 属性读 类型 = 整数 注释 = "取该过滤器的优先级." 返回值注释 = "返回该过滤器优先级." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    {
+        @ @<欲操作本对象>.getPriority()
+    }
+
+    方法 优先级 <公开 静态 属性写 注释 = "设置该过滤器的优先级.">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    参数 优先 <类型 = 整数 注释 = "最大值1000,最小值-1000.">
+    {
+        @ @<欲操作本对象>.setPriority(@<优先>);
+    }
+
+    # 方法 ---
+
+    方法 添加操作 <公开 静态 注释 = "添加要与之匹配的新启动信息操作">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    参数 参_操作 <类型 = 文本型 注释 = "欲匹配的操作的名称">
+    {
+        @ @<欲操作本对象>.addAction(@<参_操作>);
+    }
+
+    方法 添加类别 <公开 静态 注释 = "添加要与之匹配的新启动信息类别">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    参数 参_类别 <类型 = 文本型 注释 = "欲匹配的类别">
+    {
+        @ @<欲操作本对象>.addCategory(@<参_类别>);
+    }
+
+    方法 添加数据路径 <公开 静态 注释 = "添加要与之匹配的新启动信息数据路径">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    参数 路径 <类型 = 文本型 注释 = "提供欲匹配的数据路径">
+    参数 匹配类型 <类型 = 整数 注释 = "0:全字匹配,1:开头匹配,2:通配符匹配">
+    {
+        @ @<欲操作本对象>.addDataPath(@<路径>,@<匹配类型>);
+    }
+
+    方法 添加数据方案 <公开 静态 注释 = "添加要与之匹配的新启动信息数据方案">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    参数 方案名 <类型 = 文本型 注释 = "提供欲匹配的数据方案名,例如:\"http\".">
+    {
+        @ @<欲操作本对象>.addDataScheme(@<方案名>);
+    }
+
+    方法 添加数据类型 <公开 静态 类型 = 逻辑型 注释 = "添加要与之匹配的新启动信息数据类型" 返回值注释 = "成功返回真,失败返回假." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    参数 类型 <类型 = 文本型 注释 = "提供欲匹配的数据类型.">
+    {
+        @ @m<BOOL_RUN_E> (@<欲操作本对象>.addDataType(@<类型>))
+    }
+
+    方法 取指定动作 <公开 静态 类型 = 文本型 注释 = "取该过滤器给定索引的动作." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    参数 索引 <类型 = 整数 注释 = "提供欲取动作索引">
+    {
+        @ @<欲操作本对象>.getAction(@<索引>)
+    }
+
+    方法 取指定类别 <公开 静态 类型 = 文本型 注释 = "取该过滤器给定索引的类别." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    参数 索引 <类型 = 整数 注释 = "提供欲取类别索引">
+    {
+        @ @<欲操作本对象>.getCategory(@<索引>)
+    }
+
+    方法 取指定数据类型 <公开 静态 类型 = 文本型 注释 = "取该过滤器给定索引的数据类型." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    参数 索引 <类型 = 整数 注释 = "提供欲取数据类型索引">
+    {
+        @ @<欲操作本对象>.getDataType(@<索引>)
+    }
+
+    方法 取指定数据方案 <公开 静态 类型 = 文本型 注释 = "取该过滤器给定索引的数据方案." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 启动信息过滤器类>
+    参数 索引 <类型 = 整数 注释 = "提供欲取数据方案索引">
+    {
+        @ @<欲操作本对象>.getDataScheme(@<索引>)
+    }
+}
+
+# ===
+
+类 程序组件名称类 <公开 注释 = "本类为特定的应用程序组件(窗口,服务,广播,内容提供者)的名称/标识符类." 折叠 @文档 = "category = \"杂类\""
+        @别名 = "android.content.ComponentName" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 类名 <公开 静态 属性读 类型 = 文本型 注释 = "返回此组件的类名" 返回值注释 = "保证不为空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序组件名称类>
+    {
+        @ @<欲操作本对象>.getClassName()
+    }
+
+    方法 包名 <公开 静态 属性读 类型 = 文本型 注释 = "返回此组件的包名" 返回值注释 = "保证不为空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序组件名称类>
+    {
+        @ @<欲操作本对象>.getPackageName()
+    }
+
+    方法 精简类名 <公开 静态 属性读 类型 = 文本型 注释 = "返回此组件的精简后的类名" 返回值注释 = "保证不为空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序组件名称类>
+    {
+        @ @<欲操作本对象>.getShortClassName()
+    }
+
+    # 方法 ---
+
+    方法 创建对象 <公开 静态 类型 = 程序组件名称类 注释 = "创建一个新的组件标识符,其中类名可以指定为包含包的绝对名称或相对名称." 返回值注释 = "返回本类对象实例,保证不为空对象." @嵌入式方法 = "">
+    参数 所在包名 <类型 = 文本型 注释 = "组件所在的包的名称,禁止提供空对象.">
+    参数 所在类名 <类型 = 文本型 注释 = "组件所在的类的名称,禁止提供空对象.">
+    {
+        @ android.content.ComponentName.createRelative(@<所在包名>, @<所在类名>)
+    }
+}
+
+# ===
+
+类 字体信息 <公开 注释 = "提供安卓字体信息" 折叠 @文档 = "category = \"杂类.数据封装\"">
+{
+    变量 类型 <公开 类型 = 常用字体类型>
+    变量 风格 <公开 类型 = 字体风格>
+    变量 尺寸 <公开 类型 = 小数 注释 = "字体尺寸的单位为sp,该单位的具体说明请见\"尺寸单位.SP\"常量说明.">
+
+    方法 置入文本框 <公开 注释 = "将本字体信息设置进文本框">
+    参数 欲置入文本框 <类型 = 文本框>
+    {
+        欲置入文本框.文本字体 = 类型
+        欲置入文本框.文本字体风格 = 风格
+        如果 (小数绝对大于0 (尺寸))  // 不为使用默认尺寸?
+        {
+            欲置入文本框.文本字体尺寸 = 尺寸
+        }
+    }
+}
+
+# ===
+
+类 地址集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "地址类, 地址枚举器类">
+
+类 地址数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "地址类, 地址集合类">
+
+类 地址枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "地址类">
+
+类 地址列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "地址类, 地址集合类, 地址列表枚举器类">
+
+类 地址列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "地址类, 地址枚举器类">
+
+类 地址数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "地址类, 地址列表类">
+
+# --
+
+类 地址类 <公开 注释 = "存储地址信息" 折叠 @禁止创建对象 = 真 @别名 = "android.location.Address">
+{
+    方法 创建 <公开 静态 类型 = 地址类 @嵌入式方法 = "">
+    参数 区域 <类型 = 语言区域类>
+    {
+        @ new android.location.Address(@<区域>)
+    }
+
+    方法 删除纬度 <公开 静态 注释 = "删除与此地址相关的任何纬度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.clearLatitude()
+    }
+
+    方法 删除经度 <公开 静态 注释 = "删除与此地址相关的任何经度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.clearLongitude()
+    }
+
+    方法 取地址行内容 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    参数 索引 <类型 = 整数 注释 = "可通过\"最大地址行\"屬性取最大行数\'.">
+    {
+        @ @<当前对象>.getAddressLine(@<索引>)
+    }
+
+    方法 置地址行内容 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    参数 索引 <类型 = 整数>
+    参数 行内容 <类型 = 文本型>
+    {
+        @ @<当前对象>.setAddressLine(@<索引>, @<行内容>)
+    }
+
+    # --
+
+    方法 邮政编码 <公开 静态 属性读 类型 = 文本型 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getPostalCode()
+    }
+
+    方法 邮政编码 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 编码 <类型 = 文本型>
+    {
+        @ @<当前对象>.setPostalCode(@<编码>);
+    }
+
+    方法 电话 <公开 静态 属性读 类型 = 文本型 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getPhone()
+    }
+
+    方法 电话 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 号码 <类型 = 文本型>
+    {
+        @ @<当前对象>.setPhone(@<号码>);
+    }
+
+    方法 最大地址行 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getMaxAddressLineIndex()
+    }
+
+    方法 省级名称 <公开 静态 属性读 类型 = 文本型 注释 = "如\"河北省\"这样的省级行政单位." 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getAdminArea()
+    }
+
+    方法 省级名称 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 名称 <类型 = 文本型 注释 = "如\"河北省\"这样的省级行政单位.">
+    {
+        @ @<当前对象>.setAdminArea(@<名称>);
+    }
+
+    方法 市级名称 <公开 静态 属性读 类型 = 文本型 注释 = "如\"成都市\"这样的市级行政单位." 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getLocality()
+    }
+
+    方法 市级名称 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 名称 <类型 = 文本型 注释 = "如\"成都市\"这样的市级行政单位.">
+    {
+        @ @<当前对象>.setLocality(@<名称>);
+    }
+
+    方法 二级行政区 <公开 静态 属性读 类型 = 文本型 注释 = "比省小一级,比区县大一级." 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getSubAdminArea()
+    }
+
+    方法 二级行政区 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 名称 <类型 = 文本型 注释 = "比省小一级,比区县大一级.">
+    {
+        @ @<当前对象>.setSubAdminArea(@<名称>);
+    }
+
+    方法 区县名称 <公开 静态 属性读 类型 = 文本型 注释 = "比如\"南山区\"." 返回值注释 = "不存在返回空对象" 编辑时信息 = "3CFFC, 0, 0, 0" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类 编辑时信息 = "3CFFC, 0, 0, 0">
+    {
+        @ @<当前对象>.getSubLocality()
+    }
+
+    方法 区县名称 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 名称 <类型 = 文本型 注释 = "比如\"南山区\".">
+    {
+        @ @<当前对象>.setSubLocality(@<名称>);
+    }
+
+    方法 街道详细名称 <公开 静态 属性读 类型 = 文本型 注释 = "通常是街道门牌号,比如\"888号\"." 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getSubThoroughfare()
+    }
+
+    方法 街道详细名称 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 名称 <类型 = 文本型 注释 = "通常是街道门牌号,比如\"888号\".">
+    {
+        @ @<当前对象>.setSubThoroughfare(@<名称>);
+    }
+
+    方法 街道名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回具体的街道地址比如\"人民路\"." 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getThoroughfare()
+    }
+
+    方法 街道名称 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 名称 <类型 = 文本型 注释 = "具体的街道地址比如\"人民路\".">
+    {
+        @ @<当前对象>.setThoroughfare(@<名称>);
+    }
+
+    方法 场所名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回通常是一个复合建筑、小区、园区、大型商场或标志性建筑的名称." 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getPremises()
+    }
+
+    方法 场所名称 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 名称 <类型 = 文本型 注释 = "通常是一个复合建筑、小区、园区、大型商场或标志性建筑的名称.">
+    {
+        @ @<当前对象>.setPremises(@<名称>);
+    }
+
+    方法 国家代码 <公开 静态 属性读 类型 = 文本型 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getCountryCode()
+    }
+
+    方法 国家代码 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 代码 <类型 = 文本型>
+    {
+        @ @<当前对象>.setCountryCode(@<代码>);
+    }
+
+    方法 国家名称 <公开 静态 属性读 类型 = 文本型 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getCountryName()
+    }
+
+    方法 国家名称 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 名称 <类型 = 文本型>
+    {
+        @ @<当前对象>.setCountryName(@<名称>);
+    }
+
+    方法 主要地名 <公开 静态 属性读 类型 = 文本型 注释 = "获取地址中的主要地名,例如街道名称、兴趣点名称（POI）等." 返回值注释 = "不存在返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getFeatureName()
+    }
+
+    方法 主要地名 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 名称 <类型 = 文本型 注释 = "地址中的主要地名,例如街道名称、兴趣点名称（POI）等.">
+    {
+        @ @<当前对象>.setFeatureName(@<名称>);
+    }
+
+    方法 附加信息 <公开 静态 属性读 类型 = 数据包类 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ return @<当前对象>.getExtras();
+    }
+
+    方法 附加信息 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 数据包 <类型 = 数据包类>
+    {
+        @ @<当前对象>.setExtras(@<数据包>);
+    }
+
+    方法 纬度 <公开 静态 属性读 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getLatitude()
+    }
+
+    方法 纬度 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 度数 <类型 = 小数>
+    {
+        @ @<当前对象>.setLatitude(@<度数>);
+    }
+
+    方法 经度 <公开 静态 属性写>
+    参数 当前对象 <类型 = 地址类>
+    参数 度数 <类型 = 小数>
+    {
+        @ @<当前对象>.setLongitude(@<度数>);
+    }
+
+    方法 经度 <公开 静态 属性读 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.getLongitude()
+    }
+
+    方法 语言区域 <公开 静态 属性读 类型 = 语言区域类 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ return @<当前对象>.getLocale();
+    }
+
+    方法 是否有纬度 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.hasLatitude()
+    }
+
+    方法 是否有经度 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地址类>
+    {
+        @ @<当前对象>.hasLongitude()
+    }
+}
+
+类 地理位置编码类 <公开 注释 = "可用于将经纬度转换为地址" 折叠 @别名 = "android.location.Geocoder" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 地理位置编码类 @嵌入式方法 = "">
+    参数 区域 <类型 = 语言区域类>
+    {
+        @ new android.location.Geocoder(@dt<应用程序>.sGetApp(),@<区域>)
+    }
+
+    方法 是否可编码 <公开 静态 类型 = 逻辑型 返回值注释 = "返回设备上是否存在地理位置编码器" @嵌入式方法 = "">
+    {
+        @ android.location.Geocoder.isPresent()
+    }
+
+    方法 从经纬度取地址 <公开 静态 类型 = 地址列表类 注释 = "本方法为同步方法,建议在线程下使用." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地理位置编码类>
+    参数 纬度 <类型 = 小数>
+    参数 经度 <类型 = 小数>
+    参数 最大数量 <类型 = 整数 @默认值 = 1>
+    {
+        @ @<当前对象>.getFromLocation(@<纬度>,@<经度>,@<最大数量>)
+    }
+
+    方法 从名称取地址 <公开 静态 类型 = 地址列表类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 地理位置编码类>
+    参数 地名 <类型 = 文本型>
+    参数 最大数量 <类型 = 整数 @默认值 = 1>
+    {
+        @ @<当前对象>.getFromLocationName(@<地名>,@<最大数量>)
+    }
+}
+
+类 地理位置来源 <公开 折叠 @常量类 = 文本型>
+{
+    常量 被动定位 <公开 值 = @android.location.LocationManager.PASSIVE_PROVIDER 注释 = "被动接收其他应用的位置">
+    常量 融合定位 <公开 值 = @android.location.LocationManager.FUSED_PROVIDER 注释 = "卫星 + 网络 + 传感器综合定位">
+    常量 卫星定位 <公开 值 = @android.location.LocationManager.GPS_PROVIDER 注释 = "卫星定位">
+    常量 网络定位 <公开 值 = @android.location.LocationManager.NETWORK_PROVIDER 注释 = "基站/Wi-Fi/蓝牙等网络方式定位">
+}
+
+类 地理位置类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "表示地理位置的数据类,一个位置对象可以包括纬度,经度,时间戳和其他信息,例如方位,海拔高度和速度." 折叠
+        @别名 = "android.location.Location" @禁止创建对象 = 真>
+{
+    方法 复制创建 <公开 静态 类型 = 地理位置类 注释 = "将指定地理对象复制并创建" @嵌入式方法 = "">
+    参数 欲复制的对象 <类型 = 地理位置类>
+    {
+        @ new android.location.Location(@<欲复制的对象>)
+    }
+
+    方法 创建 <公开 静态 类型 = 地理位置类 注释 = "从指定数据来源创建当前对象" @嵌入式方法 = "">
+    参数 数据来源 <类型 = 地理位置来源>
+    {
+        @ new android.location.Location((String)@<数据来源>)
+    }
+
+    方法 纬度 <公开 静态 属性写 注释 = "设置此位置的纬度.">
+    参数 欲操作本对象 <类型 = 地理位置类>
+    参数 位置 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.setLatitude(@<位置>);
+    }
+
+    方法 经度 <公开 静态 属性写 注释 = "设置此位置的经度.">
+    参数 欲操作本对象 <类型 = 地理位置类>
+    参数 位置 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.setLongitude(@<位置>);
+    }
+
+    方法 附带数据包 <公开 静态 属性写 注释 = "设置此位置对象所携带的附加数据包.">
+    参数 欲操作本对象 <类型 = 地理位置类>
+    参数 数据 <类型 = 数据包类>
+    {
+        @ @<欲操作本对象>.setExtras(@<数据>);
+    }
+
+    方法 计算距离 <公开 静态 类型 = 小数 注释 = "返回此位置与给定位置之间的近似距离." 返回值注释 = "单位:米." 折叠 @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 地理位置类>
+    参数 目标位置 <类型 = 地理位置类>
+    {
+        @ return (double)@<欲操作本对象>.distanceTo(@<目标位置>);
+    }
+
+    方法 水平精度 <公开 静态 属性读 类型 = 小数 注释 = "获取此位置的近似水平精度." 返回值注释 = "单位:米." 折叠 @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 地理位置类>
+    {
+        @ return (double)@<欲操作本对象>.getAccuracy();
+    }
+
+    方法 海拔高度 <公开 静态 属性读 类型 = 小数 注释 = "获取此位置的海拔高度(如果有)." 返回值注释 = "单位:米." 折叠 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 地理位置类>
+    {
+        @ @<欲操作本对象>.getAltitude()
+    }
+
+    方法 方向角度 <公开 静态 属性读 类型 = 小数 注释 = "获取此位置的方向角度." 折叠 @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 地理位置类>
+    {
+        @ return (double)@<欲操作本对象>.getBearing();
+    }
+
+    方法 方向精度 <公开 静态 属性读 类型 = 小数 注释 = "获取此位置方向角度的精度." 折叠 @禁止流程检查 = 真 @安卓.系统需求 = 26>
+    参数 欲操作本对象 <类型 = 地理位置类>
+    {
+        @ return (double)@<欲操作本对象>.getBearingAccuracyDegrees();
+    }
+
+    方法 附带数据包 <公开 静态 属性读 类型 = 数据包类 注释 = "获取此位置对象所携带的附加数据包." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 地理位置类>
+    {
+        @ return @<欲操作本对象>.getExtras();
+    }
+
+    方法 纬度 <公开 静态 属性读 类型 = 小数 注释 = "获取此位置的纬度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 地理位置类>
+    {
+        @ @<欲操作本对象>.getLatitude()
+    }
+
+    方法 经度 <公开 静态 属性读 类型 = 小数 注释 = "获取此位置的经度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 地理位置类>
+    {
+        @ @<欲操作本对象>.getLongitude()
+    }
+
+    方法 速度 <公开 静态 属性读 类型 = 小数 注释 = "获取此位置对象所包含的速度信息." 返回值注释 = "单位:米/秒." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 地理位置类>
+    {
+        @ return (double)@<欲操作本对象>.getSpeed();
+    }
+}
+
+类 可序列化模板基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "提供对数据序列化相关支持的模板基础类."
+        注释 = "实现类必须接收\"恢复数据\"/\"保存数据\"事件,将所欲支持其序列化/反序列化的数据进行恢复或保存." 折叠 @模板基础类 = 真 @java.后缀文本 = "implements android.os.Parcelable">
+{
+
+    # @begin
+    #
+    # protected @sn<current_class>(android.os.Parcel in) {
+    #     @<恢复数据>(in);
+    # }
+    #
+    # public static final Creator<@sn<current_class>> CREATOR = new Creator<@sn<current_class>>() {
+    #     @Override
+    #     public @sn<current_class> createFromParcel(android.os.Parcel in) {
+    #         return new @sn<current_class>(in);
+    #     }
+    #
+    #     @Override
+    #     public @sn<current_class>[] newArray(int size) {
+    #         return new @sn<current_class>[size];
+    #     }
+    # };
+    #
+    # @Override
+    # public int describeContents() {
+    #     return 0;
+    # }
+    #
+    # @Override
+    # public void writeToParcel(android.os.Parcel dest, int flags) {
+    #     @<保存数据>(dest, flags);
+    # }
+    #
+    # @end
+
+    方法 恢复数据 <公开 定义事件 类型 = 整数>
+    参数 数据包装 <类型 = 序列化包装类>
+
+    方法 保存数据 <公开 定义事件 类型 = 整数>
+    参数 数据包装 <类型 = 序列化包装类>
+    参数 标记选项 <类型 = 整数>
+
+    方法 写入包装对象 <公开 注释 = "将当前对象中数据写出到指定包装对象中" @嵌入式方法 = "">
+    参数 包装对象 <类型 = 序列化包装类 注释 = "提供所欲装载对象数据内容的包装对象,可通过\"序列化包装类.获取()\"创建.">
+    {
+        @ @sn<this>.writeToParcel(@<包装对象>, 0)
+    }
+
+    方法 创建自包装对象 <公开 静态 类型 = 模板类型1 注释 = "从指定包装对象中创建本类实例(反序列化)." @嵌入式方法 = "">
+    参数 包装对象 <类型 = 序列化包装类 注释 = "提供装载了当前类型对象数据的包装对象">
+    {
+        @ (@dt<模板类型1>)@dt<模板类型1>.CREATOR.createFromParcel(@<包装对象>)
+    }
+}
+
+类 序列化包装类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "  本类实例表示装载了可序列化的数据包装对象,将数据写入该" 注释 = "对象以进行序列化,或从中读取指定的数据(反序列化)."
+        @别名 = "android.os.Parcel" @禁止继承 = 真 @禁止创建对象 = 真>
+{
+    方法 获取 <公开 静态 类型 = 序列化包装类 注释 = "从对象池中获取一个包装对象" @嵌入式方法 = "">
+    {
+        @ android.os.Parcel.obtain()
+    }
+
+    方法 释放 <公开 静态 注释 = "包装对象不再使用时应调用本方法进行回收释放" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.recycle()
+    }
+
+    方法 取数据尺寸 <公开 静态 类型 = 整数 注释 = "获取当前包装中的数据尺寸" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.dataSize()
+    }
+
+    方法 取剩余应读数据尺寸 <公开 静态 类型 = 整数 注释 = "获取要从当前包装中读取的剩余数据量" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.dataAvail()
+    }
+
+    方法 取当前数据位置 <公开 静态 类型 = 整数 注释 = "获取当前的数据位置" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.dataPosition()
+    }
+
+    方法 置当前数据位置 <公开 静态 注释 = "设置当前的数据位置" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 位置 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setDataPosition(@<位置>)
+    }
+
+    方法 取当前数据容量 <公开 静态 类型 = 整数 注释 = "获取当前的数据容量" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.dataCapacity()
+    }
+
+    方法 取序列化数据 <公开 静态 类型 = "字节[]" 注释 = "以原始数据形式返回当前包装对象中的数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.marshall()
+    }
+
+    方法 反序列化数据 <公开 静态 注释 = "以原始数据形式设置当前包装对象中的数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = "字节[]">
+    参数 偏移 <类型 = 整数>
+    参数 长度 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.unmarshall(@<数据>, @<偏移>, @<长度>)
+    }
+
+    方法 从另一对象追加 <公开 静态 注释 = "从另一个包装对象中追加数据至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = 序列化包装类>
+    参数 偏移 <类型 = 整数>
+    参数 长度 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.appendFrom(@<数据>, @<偏移>, @<长度>)
+    }
+
+    方法 写入字节数组 <公开 静态 注释 = "将指定字节数组数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = "字节 []">
+    {
+        @ @<欲操作本对象>.writeByteArray(@<数据>)
+    }
+
+    方法 读出字节数组 <公开 静态 注释 = "从当前包装对象中读出指定的字节数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 缓冲区 <类型 = "字节 []" 注释 = "提供所欲装载该数组数据的数组变量">
+    {
+        @ @<欲操作本对象>.readByteArray(@<缓冲区>)
+    }
+
+    方法 写入整数 <公开 静态 注释 = "将指定整数数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.writeInt(@<数据>)
+    }
+
+    方法 写入长整数 <公开 静态 注释 = "将指定长整数数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = 长整数>
+    {
+        @ @<欲操作本对象>.writeLong(@<数据>)
+    }
+
+    方法 写入浮点数 <公开 静态 注释 = "将指定小数数据以浮点类型写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.writeFloat((float)@<数据>)
+    }
+
+    方法 写入小数 <公开 静态 注释 = "将指定小数数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = 小数>
+    {
+        @ @<欲操作本对象>.writeDouble(@<数据>)
+    }
+
+    方法 写入文本 <公开 静态 注释 = "将指定文本数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.writeString(@<数据>)
+    }
+
+    方法 写入逻辑值 <公开 静态 注释 = "将指定逻辑值数据写入至当前包装对象中" @嵌入式方法 = "" @安卓.编译时系统需求 = 29>
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.writeBoolean(@<数据>)
+    }
+
+    方法 写入字节 <公开 静态 注释 = "将指定字节数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = 字节>
+    {
+        @ @<欲操作本对象>.writeByte(@<数据>)
+    }
+
+    方法 写入数据包 <公开 静态 注释 = "将指定数据包数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = 数据包类>
+    {
+        @ @<欲操作本对象>.writeBundle(@<数据>)
+    }
+
+    方法 写入列表对象 <公开 静态 注释 = "将指定数据包数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <注释 = "  可提供\"列表模板类\"的任意实现类对象,注意如果成员为对象类" 注释 = "型,该对象也必须是实现了可序列化的对象,否则将无法正常写入数据." @匹配类型 = 通用类>
+    {
+        @ @<欲操作本对象>.writeList(@<数据>)
+    }
+
+    方法 写入文本列表 <公开 静态 注释 = "将指定文本列表数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = 文本列表类 注释 = "提供所欲写入的文本列表对象">
+    {
+        @ @<欲操作本对象>.writeStringList(@<数据>)
+    }
+
+    方法 读出文本列表 <公开 静态 注释 = "从当前包装对象中读出指定的文本列表数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 缓冲区 <类型 = 文本列表类 注释 = "提供所欲装载文本列表数据的变量">
+    {
+        @ @<欲操作本对象>.readStringList(@<缓冲区>)
+    }
+
+    方法 写入数组 <公开 静态 注释 = "将指定数组数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <注释 = "  可提供任意类型数组数据,如果为对象类型数组,该对象" 注释 = "也必须是实现了可序列化的对象,否则将无法正常写入数据." @匹配类型 = 通用型数组>
+    {
+        @ @<欲操作本对象>.writeArray(@<数据>)
+    }
+
+    方法 写入逻辑值数组 <公开 静态 注释 = "将指定逻辑型数组数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = "逻辑型 []">
+    {
+        @ @<欲操作本对象>.writeBooleanArray(@<数据>)
+    }
+
+    方法 读出逻辑型数组 <公开 静态 注释 = "从当前包装对象中读出指定的逻辑型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 缓冲区 <类型 = "逻辑型 []" 注释 = "提供所欲装载数组数据的变量">
+    {
+        @ @<欲操作本对象>.readBooleanArray(@<缓冲区>)
+    }
+
+    方法 写入字符数组 <公开 静态 注释 = "将指定字符型数组数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = "字符 []">
+    {
+        @ @<欲操作本对象>.writeCharArray(@<数据>)
+    }
+
+    方法 读出字符数组 <公开 静态 注释 = "从当前包装对象中读出指定的字符型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 缓冲区 <类型 = "字符 []" 注释 = "提供所欲装载数组数据的变量">
+    {
+        @ @<欲操作本对象>.readCharArray(@<缓冲区>)
+    }
+
+    方法 写入整数数组 <公开 静态 注释 = "将指定整数型数组数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = "整数 []">
+    {
+        @ @<欲操作本对象>.writeIntArray(@<数据>)
+    }
+
+    方法 读出整数数组 <公开 静态 注释 = "从当前包装对象中读出指定的整数型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 缓冲区 <类型 = "整数 []" 注释 = "提供所欲装载数组数据的变量">
+    {
+        @ @<欲操作本对象>.readIntArray(@<缓冲区>)
+    }
+
+    方法 写入长整数数组 <公开 静态 注释 = "将指定长整数型数组数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = "长整数 []">
+    {
+        @ @<欲操作本对象>.writeLongArray(@<数据>)
+    }
+
+    方法 读出长整数数组 <公开 静态 注释 = "从当前包装对象中读出指定的长整数型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 缓冲区 <类型 = "长整数 []" 注释 = "提供所欲装载数组数据的变量">
+    {
+        @ @<欲操作本对象>.readLongArray(@<缓冲区>)
+    }
+
+    方法 写入小数数组 <公开 静态 注释 = "将指定小数型数组数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = "小数 []">
+    {
+        @ @<欲操作本对象>.writeLongArray(@<数据>)
+    }
+
+    方法 读出小数数组 <公开 静态 注释 = "从当前包装对象中读出指定的小数型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 缓冲区 <类型 = "小数 []" 注释 = "提供所欲装载数组数据的变量">
+    {
+        @ @<欲操作本对象>.readLongArray(@<缓冲区>)
+    }
+
+    方法 写入文本数组 <公开 静态 注释 = "将指定文本型数组数据写入至当前包装对象中" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 数据 <类型 = "文本型 []">
+    {
+        @ @<欲操作本对象>.writeStringArray(@<数据>)
+    }
+
+    方法 读出文本数组 <公开 静态 注释 = "从当前包装对象中读出指定的文本型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    参数 缓冲区 <类型 = "文本型 []" 注释 = "提供所欲装载数组数据的变量">
+    {
+        @ @<欲操作本对象>.readStringArray(@<缓冲区>)
+    }
+
+    方法 读出整数 <公开 静态 类型 = 整数 注释 = "从当前包装对象中读出指定的整数数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.readInt()
+    }
+
+    方法 读出长整数 <公开 静态 类型 = 长整数 注释 = "从当前包装对象中读出指定的长整数数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.readLong()
+    }
+
+    方法 读出浮点数 <公开 静态 类型 = 小数 注释 = "从当前包装对象中读出指定的浮点型数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ (double)@<欲操作本对象>.readFloat()
+    }
+
+    方法 读出小数 <公开 静态 类型 = 小数 注释 = "从当前包装对象中读出指定的小数型数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.readDouble()
+    }
+
+    方法 读出文本 <公开 静态 类型 = 文本型 注释 = "从当前包装对象中读出指定的文本型数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.readString()
+    }
+
+    方法 读出逻辑值 <公开 静态 类型 = 逻辑型 注释 = "从当前包装对象中读出指定的逻辑型数据" @嵌入式方法 = "" @安卓.编译时系统需求 = 29>
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.readBoolean()
+    }
+
+    方法 读出字节 <公开 静态 类型 = 字节 注释 = "从当前包装对象中读出指定的字节型数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.readByte()
+    }
+
+    方法 读出数据包 <公开 静态 类型 = 数据包类 注释 = "从当前包装对象中读出指定的数据包" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.readBundle()
+    }
+
+    方法 创建读出文本数组 <公开 静态 类型 = "文本型 []" 注释 = "从当前包装对象中读出指定的文本型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.createStringArray()
+    }
+
+    方法 创建读出字节数组 <公开 静态 类型 = "字节 []" 注释 = "从当前包装对象中读出指定的字节型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.createByteArray()
+    }
+
+    方法 创建读出字符数组 <公开 静态 类型 = "字符 []" 注释 = "从当前包装对象中读出指定的字符型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.createCharArray()
+    }
+
+    方法 创建读出逻辑值数组 <公开 静态 类型 = "逻辑型 []" 注释 = "从当前包装对象中读出指定的逻辑型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.createBooleanArray()
+    }
+
+    方法 创建读出整数数组 <公开 静态 类型 = "整数 []" 注释 = "从当前包装对象中读出指定的整数型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.createIntArray()
+    }
+
+    方法 创建读出长整数数组 <公开 静态 类型 = "长整数 []" 注释 = "从当前包装对象中读出指定的长整数型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.createLongArray()
+    }
+
+    方法 创建读出小数数组 <公开 静态 类型 = "小数 []" 注释 = "从当前包装对象中读出指定的小数型数组数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.createDoubleArray()
+    }
+
+    方法 创建读出文本数组对象 <公开 静态 类型 = 文本数组类 注释 = "从当前包装对象中读出指定的文本数组对象数据" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 序列化包装类>
+    {
+        @ @<欲操作本对象>.createStringArrayList()
+    }
+}
+
+#

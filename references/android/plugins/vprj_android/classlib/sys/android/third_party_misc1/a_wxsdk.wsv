@@ -1,0 +1,504 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.微信 <注释 = "基本信息：" 注释 = " SDK名称：微信Open SDK for Android"
+        注释 = " 接入文档：https://developers.weixin.qq.com/doc/oplatform/Mobile_App/Access_Guide/Android.html" 注释 = " SDK版本号：6.8.34"
+        注释 = " SDK介绍：微信Open SDK是一款为开发者开发运营的APP提供实现分享与收藏、微信登录和微信支付功能的相关能力的软件开发工具包" 注释 = " 开发者：深圳市腾讯计算机系统有限公司"
+        注释 = " 个人信息处理规则：https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/RYiYJkLOrQwu0nb8"
+        @输出名 = "@sn<startup_package>.wxapi">
+
+类 微信类 <公开 注释 = "-- 本类由\"飞翔的企鹅\"封装." 注释 = "本类集成微信分享以及微信授权登录相关方法." 折叠 编辑时信息 = "17AA93, 0, 0, 0" @文档 = "category = \"第三方支持\""
+        @输出名 = "WXEntryActivity"
+        @安卓.附加清单 = "<\\@manifest>\n <queries>\n    <!--允许查询QQ和微信app-->\n    <package android:name=\"com.tencent.mm\" />\n    <package android:name=\"com.tencent.mobileqq\" />\n  </queries>\n </@manifest>"
+        @安卓.附加清单 = "<\\@manifest\\@application > \n<activity android:name=\".wxapi.WXEntryActivity\"\nandroid:configChanges=\"keyboardHidden|orientation|screenSize\" \nandroid:exported=\"true\"\nandroid:launchMode=\"singleTop\"\nandroid:screenOrientation=\"portrait\"\nandroid:theme=\"@android:style/Theme.Translucent\" \n/> </@application>"
+        @安卓.权限需求 = "android.permission.INTERNET\nandroid.permission.ACCESS_NETWORK_STATE\nandroid.permission.ACCESS_WIFI_STATE\nandroid.permission.READ_PHONE_STATE\nandroid.permission.WRITE_EXTERNAL_STORAGE"
+        @外部基础类 = "android.app.Activity" @安卓.外部库 = "wx_libs\\wechat-sdk-android-6.8.34.aar"
+        "//@安卓.Gradle依赖" = "dependencies { api \'com.tencent.mm.opensdk:wechat-sdk-android:+\'}"
+        @java.后缀文本 = "implements com.tencent.mm.opensdk.openapi.IWXAPIEventHandler" @安卓.使用D8生成DEX = 真 @禁止创建对象 = 真>
+{
+    变量 事件对象 <静态 参考 类型 = 微信事件类>
+
+    # 方法 ---
+
+    方法 初始化服务 <公开 静态 注释 = "调用本类任何方法前请先使用本方法以初始化微信SDK服务." 折叠>
+    参数 当前所处窗口 <类型 = 安卓环境 注释 = "可空,默认为当前窗口环境." @默认值 = 空对象>
+    参数 APPID <类型 = 文本型 注释 = "微信开放平台获取的APPID(https://open.weixin.qq.com/),查看应用 即可获取应用APPID.">
+    参数 参_事件对象 <类型 = 微信事件类 注释 = "提供所欲响应事件的事件对象.">
+    {
+        @ sApi = com.tencent.mm.opensdk.openapi.WXAPIFactory.createWXAPI(@<当前所处窗口> == null ? @dt<应用程序>.sGetApp() : @<当前所处窗口>, @<APPID>, true);
+        @ sApi.registerApp(@<APPID>);
+        事件对象 = 参_事件对象
+    }
+
+    方法 进入小程序 <公开 静态 注释 = "进入微信小程序,需要首先初始化服务." 折叠>
+    参数 小程序原始id <类型 = 文本型 注释 = "小程序原始id">
+    参数 小程序路径 <类型 = 文本型 注释 = "拉起小程序页面的可带参路径，不填默认拉起小程序首页" @默认值 = "">
+    参数 小程序类型 <类型 = 整数 注释 = "小程序共有三个类型:" 注释 = "   正式版  0" 注释 = "   测试版(体验版)  1" 注释 = "   开发版  2" @默认值 = 0>
+    {
+        @ com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram.Req req = new com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram.Req();
+        @ req.userName = @<小程序原始id>;  // 小程序原始id
+        @ req.path = @<小程序路径>;  // 拉起小程序页面的可带参路径,不填默认拉起小程序首页
+        如果 (小程序类型 == 0)
+        {
+            @ req.miniprogramType = com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram.Req.MINIPTOGRAM_TYPE_RELEASE;
+        }
+        否则 (小程序类型 == 1)
+        {
+            @ req.miniprogramType = com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram.Req.MINIPROGRAM_TYPE_TEST;
+        }
+        否则 (小程序类型 == 2)
+        {
+            @ req.miniprogramType = com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram.Req.MINIPROGRAM_TYPE_PREVIEW;
+        }
+        @ sApi.sendReq(req);
+    }
+
+    方法 是否已安装微信 <公开 静态 类型 = 逻辑型 注释 = "检测当前设备是否已安装微信客户端." 折叠 @禁止流程检查 = 真>
+    {
+        @ return sApi.isWXAppInstalled();
+    }
+
+    方法 开始登录 <公开 静态 类型 = 逻辑型 注释 = "调用该方法将会唤醒微信授权登录界面." 返回值注释 = "唤醒微信成功返回真." 折叠 @禁止流程检查 = 真>
+    {
+        @ com.tencent.mm.opensdk.modelmsg.SendAuth.Req req = new com.tencent.mm.opensdk.modelmsg.SendAuth.Req();
+        @ req.scope = "snsapi_userinfo";
+        @ req.state = "app_wechat";
+        @ return sApi.sendReq(req);
+    }
+
+    方法 分享到微信朋友圈 <公开 静态 类型 = 逻辑型 注释 = "调用该方法将会唤醒微信分享朋友圈界面." 返回值注释 = "唤醒微信成功返回真." 折叠 @禁止流程检查 = 真>
+    参数 分享标题 <类型 = 文本型 注释 = "提供本次分享的标题文本" @默认值 = 空对象>
+    参数 网址 <类型 = 文本型 注释 = "欲分享的网址类型数据" @默认值 = 空对象>
+    参数 内容描述 <类型 = 文本型 注释 = "提供本次分享的内容简要." @默认值 = 空对象>
+    参数 缩略图 <类型 = "字节 []" 注释 = "欲分享的图片类型数据" @默认值 = 空对象>
+    {
+        @ com.tencent.mm.opensdk.modelmsg.WXWebpageObject webpageObject = new com.tencent.mm.opensdk.modelmsg.WXWebpageObject();
+        @ if (@<网址> != null)
+        @     webpageObject.webpageUrl = @<网址>;
+        @ com.tencent.mm.opensdk.modelmsg.WXMediaMessage mediaMessage = new com.tencent.mm.opensdk.modelmsg.WXMediaMessage(webpageObject);
+        @ if (@<分享标题> != null)
+        @     mediaMessage.title = @<分享标题>;
+        @ if (@<内容描述> != null)
+        @     mediaMessage.description = @<内容描述>;
+        @ if (@<缩略图> != null){
+        @     mediaMessage.thumbData = @<缩略图>;
+        @ }
+        @ com.tencent.mm.opensdk.modelmsg.SendMessageToWX.Req req = new com.tencent.mm.opensdk.modelmsg.SendMessageToWX.Req();
+        @ req.transaction = String.valueOf(System.currentTimeMillis());
+        @ req.message = mediaMessage;
+        @ req.scene = com.tencent.mm.opensdk.modelmsg.SendMessageToWX.Req.WXSceneTimeline;
+        @ return sApi.sendReq(req);
+    }
+
+    方法 分享到微信朋友 <公开 静态 类型 = 逻辑型 注释 = "调用该方法将会唤醒微信分享朋友界面." 返回值注释 = "唤醒微信成功返回真." 折叠 @禁止流程检查 = 真>
+    参数 分享标题 <类型 = 文本型 注释 = "提供本次分享的标题文本,限制长度不超过 512Bytes ." @默认值 = 空对象>
+    参数 网址 <类型 = 文本型 注释 = "欲分享的网址类型数据" @默认值 = 空对象>
+    参数 内容描述 <类型 = 文本型 注释 = "提供本次分享的内容简要,限制长度不超过 1KB ." @默认值 = 空对象>
+    参数 缩略图 <类型 = "字节 []" 注释 = "设置显示的缩略图,限制内容大小不超过 32KB ." @默认值 = 空对象>
+    {
+        @ com.tencent.mm.opensdk.modelmsg.WXWebpageObject webpageObject = new com.tencent.mm.opensdk.modelmsg.WXWebpageObject();
+        @ if (@<网址> != null)
+        @     webpageObject.webpageUrl = @<网址>;
+        @ com.tencent.mm.opensdk.modelmsg.WXMediaMessage mediaMessage = new com.tencent.mm.opensdk.modelmsg.WXMediaMessage(webpageObject);
+        @ if (@<分享标题> != null)
+        @     mediaMessage.title = @<分享标题>;
+        @ if (@<内容描述> != null)
+        @     mediaMessage.description = @<内容描述>;
+        @ if (@<缩略图> != null)
+        @     mediaMessage.thumbData = @<缩略图>;
+        @ com.tencent.mm.opensdk.modelmsg.SendMessageToWX.Req req = new com.tencent.mm.opensdk.modelmsg.SendMessageToWX.Req();
+        @ req.transaction = String.valueOf(System.currentTimeMillis());
+        @ req.message = mediaMessage;
+        @ req.scene = com.tencent.mm.opensdk.modelmsg.SendMessageToWX.Req.WXSceneSession;
+        @ return sApi.sendReq(req);
+    }
+
+    方法 分享到微信收藏 <公开 静态 类型 = 逻辑型 注释 = "调用该方法将会唤醒微信分享收藏界面." 返回值注释 = "唤醒微信成功返回真." 折叠 @禁止流程检查 = 真>
+    参数 分享标题 <类型 = 文本型 注释 = "提供本次分享的标题文本" @默认值 = 空对象>
+    参数 网址 <类型 = 文本型 注释 = "欲分享的网址类型数据" @默认值 = 空对象>
+    参数 内容描述 <类型 = 文本型 注释 = "提供本次分享的内容简要." @默认值 = 空对象>
+    {
+        @ com.tencent.mm.opensdk.modelmsg.WXWebpageObject webpageObject = new com.tencent.mm.opensdk.modelmsg.WXWebpageObject();
+        @ if (@<网址> != null)
+        @     webpageObject.webpageUrl = @<网址>;
+        @ com.tencent.mm.opensdk.modelmsg.WXMediaMessage mediaMessage = new com.tencent.mm.opensdk.modelmsg.WXMediaMessage(webpageObject);
+        @ if (@<分享标题> != null)
+        @     mediaMessage.title = @<分享标题>;
+        @ if (@<内容描述> != null)
+        @     mediaMessage.description = @<内容描述>;
+        @ com.tencent.mm.opensdk.modelmsg.SendMessageToWX.Req req = new com.tencent.mm.opensdk.modelmsg.SendMessageToWX.Req();
+        @ req.transaction = String.valueOf(System.currentTimeMillis());
+        @ req.message = mediaMessage;
+        @ req.scene = com.tencent.mm.opensdk.modelmsg.SendMessageToWX.Req.WXSceneFavorite;
+        @ return sApi.sendReq(req);
+    }
+
+    # 嵌入行 ---
+    # @begin
+    #
+    # private static com.tencent.mm.opensdk.openapi.IWXAPI sApi;
+    #
+    # @Override public void onResp(com.tencent.mm.opensdk.modelbase.BaseResp baseResp) {
+    #     switch (baseResp.getType()){
+    #         case com.tencent.mm.opensdk.constants.ConstantsAPI.COMMAND_SENDAUTH:
+    #             if (baseResp.errCode == com.tencent.mm.opensdk.modelbase.BaseResp.ErrCode.ERR_OK){
+    #                 String code = ((com.tencent.mm.opensdk.modelmsg.SendAuth.Resp) baseResp).code;
+    #                     @<事件对象.登录获得返回>(true,code);
+    #             }else{
+    #                     @<事件对象.登录获得返回>(false,"");
+    #                 }
+    #             finish();
+    #             break;
+    #         case com.tencent.mm.opensdk.constants.ConstantsAPI.COMMAND_SENDMESSAGE_TO_WX:
+    #             if (baseResp.errCode == com.tencent.mm.opensdk.modelbase.BaseResp.ErrCode.ERR_OK){
+    #                 @<事件对象.分享获得返回>(true);
+    #             }else { 
+    #                 @<事件对象.分享获得返回>(false);
+    #             }
+    #             finish();
+    #             break;
+    #         default:
+    #             finish();
+    #             break;
+    #     }
+    # }
+    #
+    # @Override public void onReq(com.tencent.mm.opensdk.modelbase.BaseReq baseReq) {}
+    #
+    # @Override protected void onCreate(android.os.Bundle savedInstanceState) { super.onCreate(savedInstanceState); sApi.handleIntent(getIntent(), this); }
+    #
+    # @Override protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) { 
+    #     super.onActivityResult(requestCode, resultCode, data); 
+    #     sApi.handleIntent(data,this);
+    # }
+    #
+    # @Override protected void onNewIntent(android.content.Intent intent) {
+    #     super.onNewIntent(intent);
+    #     setIntent(intent);
+    #     sApi.handleIntent(intent, this);
+    #     finish();
+    # }
+    #
+    # @end
+}
+
+类 微信支付类 <公开 注释 = "-- 本类由\"飞翔的企鹅\"封装." 注释 = "本类集成微信支付相关方法." 折叠 编辑时信息 = "13DDCA, 0, 0, 0" @文档 = "category = \"第三方支持\""
+        @输出名 = "WXPayEntryActivity"
+        @安卓.附加清单 = "<\\@manifest>\n <queries>\n    <!--允许查询QQ和微信app-->\n    <package android:name=\"com.tencent.mm\" />\n    <package android:name=\"com.tencent.mobileqq\" />\n  </queries>\n </@manifest>"
+        @安卓.附加清单 = "<\\@manifest\\@application > \n<activity android:name=\".wxapi.WXPayEntryActivity\"\nandroid:configChanges=\"keyboardHidden|orientation|screenSize\" \nandroid:exported=\"true\"\nandroid:screenOrientation=\"portrait\"\nandroid:theme=\"@android:style/Theme.Translucent\" \n/> </@application>"
+        @安卓.权限需求 = "android.permission.INTERNET\nandroid.permission.ACCESS_NETWORK_STATE\nandroid.permission.ACCESS_WIFI_STATE\nandroid.permission.READ_PHONE_STATE\nandroid.permission.WRITE_EXTERNAL_STORAGE"
+        @外部基础类 = "android.app.Activity" @java.后缀文本 = "implements com.tencent.mm.opensdk.openapi.IWXAPIEventHandler" @强制依赖 = "微信类"
+        @安卓.使用D8生成DEX = 真 @禁止创建对象 = 真>
+{
+    变量 事件对象 <静态 参考 类型 = 微信事件类>
+    变量 APPID <静态 类型 = 文本型>
+
+    # 方法 ---
+
+    方法 初始化服务 <公开 静态 注释 = "调用本类任何方法前请先使用本方法以初始化微信SDK服务.">
+    参数 当前所处窗口 <类型 = 安卓环境 注释 = "提供当前所处窗口">
+    参数 局_APPID <类型 = 文本型 注释 = "微信开放平台获取的APPID">
+    参数 参_事件对象 <类型 = 微信事件类 注释 = "提供所欲响应事件的事件对象.">
+    {
+        @ sApi = com.tencent.mm.opensdk.openapi.WXAPIFactory.createWXAPI(@<当前所处窗口>, @<局_APPID>, true);
+        @ sApi.registerApp(@<局_APPID>);
+        事件对象 = 参_事件对象
+        APPID = 局_APPID
+    }
+
+    方法 本地生成订单 <公开 静态 注释 = "本方法需要请求微信接口以获取预支付订单ID,这是一个异步过程,生成结果将在本地生成订单完毕中返回."
+            注释 = "注意:在实际开发过程中,不建议使用本方法生成订单,官方建议该方法流程应由开发者服务器完成."
+            注释 = "具体情况请查阅微信官方API文档(https://pay.weixin.qq.com/wiki/doc/api/app/app.php?chapter=9_1)."
+            注释 = "注意: 请通过服务器的方式处理订单,本地方式已经废弃." @废弃 = 警告>
+    参数 订单金额 <类型 = 文本型 注释 = "单位:分" @常量参数 = 真>
+    参数 商品描述 <类型 = 文本型 注释 = "设置付款时欲显示的商品描述." @常量参数 = 真>
+    参数 商户号 <类型 = 文本型 注释 = "在微信商户平台(https://pay.weixin.qq.com)的\"账户概览-->基本信息\"里查看." @常量参数 = 真>
+    参数 AppSecret <类型 = 文本型 注释 = "注意:该参数不是微信开放平台看到的那个AppSecret,"
+            注释 = "而是在微信商户平台(https://pay.weixin.qq.com) 的\"账户设置-->API安全-->设置API秘钥\"里查看." @常量参数 = 真>
+    参数 回调地址 <类型 = 文本型 注释 = "用于接收微信收款的异步回调通知地址" @常量参数 = 真>
+    参数 订单号 <类型 = 文本型 注释 = "默认空则生成随机订单号." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ Runnable runnable = new Runnable() {
+        @    @Override
+        @    public void run() {
+        @        final String res = post(@<组合数据>(@<商品描述>,@<商户号>,@<回调地址>,@<订单号>,@<订单金额>,@<AppSecret>));
+        @        @m<RUN_ON_UI_THREAD>(@<事件对象.生成预支付订单完毕>(res,@<解析预支付ID>(res)))
+        @    }
+        @ };
+        @ Thread thread = new Thread(runnable);
+        @ thread.start();
+    }
+
+    方法 本地生成订单_同步 <公开 静态 类型 = 文本型 注释 = "本方法请求微信接口以获取预支付订单ID,这是一个同步方法,禁止直接在主线程中调用."
+            注释 = "注意:在实际开发过程中,不建议使用本方法生成订单,官方建议该方法流程应由开发者服务器完成."
+            注释 = "具体情况请查阅微信官方API文档(https://pay.weixin.qq.com/wiki/doc/api/app/app.php?chapter=9_1)."
+            注释 = "注意: 请通过服务器的方式处理订单,本地方式已经废弃." 返回值注释 = "返回微信原始XML数据,需自己解析相应内容,如需直接获取预支付订单ID,请使用 本地生成订单() 异步方法." @禁止流程检查 = 真 @废弃 = 警告>
+    参数 订单金额 <类型 = 文本型 注释 = "单位:分">
+    参数 商品描述 <类型 = 文本型 注释 = "设置付款时欲显示的商品描述.">
+    参数 商户号 <类型 = 文本型 注释 = "在微信商户平台(https://pay.weixin.qq.com)的\"账户概览-->基本信息\"里查看.">
+    参数 AppSecret <类型 = 文本型 注释 = "注意:该参数不是微信开放平台看到的那个AppSecret,"
+            注释 = "而是在微信商户平台(https://pay.weixin.qq.com) 的\"账户设置-->API安全-->设置API秘钥\"里查看.">
+    参数 回调地址 <类型 = 文本型 注释 = "用于接收微信收款的异步回调通知地址">
+    参数 订单号 <类型 = 文本型 注释 = "默认空则生成随机订单号." @默认值 = 空对象>
+    {
+        @ return post(@<组合数据>(@<商品描述>,@<商户号>,@<回调地址>,@<订单号>,@<订单金额>,@<AppSecret>));
+    }
+
+    方法 取数据摘要 <静态 类型 = 文本型 注释 = "取数据摘要(MD5)" @禁止流程检查 = 真>
+    参数 数据 <类型 = "字节 []">
+    {
+        @ char[] hexDigits = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
+        @ try {
+        @     java.security.MessageDigest mdTemp = java.security.MessageDigest.getInstance("MD5");
+        @     mdTemp.update(@<数据>);
+        @     byte[] md = mdTemp.digest();
+        @     int j = md.length;
+        @     char[] str = new char[j * 2];
+        @     int k = 0;
+        @     for (int i = 0; i < j; i++) {
+        @         byte byte0 = md[i];
+        @         str[(k++)] = hexDigits[(byte0 >>> 4 & 0xF)];
+        @         str[(k++)] = hexDigits[(byte0 & 0xF)]; }
+        @       return new String(str); }catch (Exception e) {}
+        @ return null;
+    }
+
+    方法 取随机字符串 <静态 类型 = 文本型 注释 = "取一个随机字符串.">
+    {
+        @ java.util.Random random = new java.util.Random();
+        变量 临时数据 <类型 = "字节 []" 值 = 空对象>
+        @ @<临时数据> = String.valueOf(random.nextInt(10000)).getBytes();
+        返回 (取数据摘要 (临时数据))
+    }
+
+    方法 组合数据 <静态 类型 = 文本型 注释 = "生成请求微信接口所需的xml数据,并完成加签过程.">
+    参数 商品描述 <类型 = 文本型>
+    参数 商户号 <类型 = 文本型>
+    参数 回调地址 <类型 = 文本型>
+    参数 订单号 <类型 = 文本型>
+    参数 金额 <类型 = 文本型>
+    参数 AppSecret <类型 = 文本型>
+    {
+        变量 缓冲区 <类型 = 文本缓冲区>
+        变量 参数文本 <类型 = 文本型>
+        变量 随机字符串 <类型 = 文本型>
+        变量 局_订单号 <类型 = 文本型>
+        随机字符串 = 取随机字符串 ()
+        如果 (订单号 == 空对象)
+        {
+            局_订单号 = 取随机字符串 ()
+        }
+        否则
+        {
+            局_订单号 = 订单号
+        }
+        参数文本 = "appid=" + APPID + "&body=" + 商品描述 + "&mch_id=" + 商户号 + "&nonce_str=" + 随机字符串 + "&notify_url=" + 回调地址 + "&out_trade_no=" + 局_订单号 + "&spbill_create_ip=127.0.0.1&total_fee=" + 金额 + "&trade_type=APP&key=" + AppSecret
+        缓冲区.添加 ("<xml>")
+        缓冲区.添加 ("<appid>" + APPID + "</appid>")
+        缓冲区.添加 ("<body>" + 商品描述 + "</body>")
+        缓冲区.添加 ("<mch_id>" + 商户号 + "</mch_id>")
+        缓冲区.添加 ("<nonce_str>" + 随机字符串 + "</nonce_str>")
+        缓冲区.添加 ("<notify_url>" + 回调地址 + "</notify_url>")
+        缓冲区.添加 ("<out_trade_no>" + 局_订单号 + "</out_trade_no>")
+        缓冲区.添加 ("<spbill_create_ip>127.0.0.1</spbill_create_ip>")
+        缓冲区.添加 ("<total_fee>" + 金额 + "</total_fee>")
+        缓冲区.添加 ("<trade_type>APP</trade_type>")
+        缓冲区.添加 ("<sign>" + 文本到大写 (取数据摘要 (文本到字节数组 (参数文本))) + "</sign>")
+        缓冲区.添加 ("</xml>")
+        返回 (到文本 (缓冲区))
+    }
+
+    方法 解析预支付ID <公开 静态 类型 = 文本型 注释 = "将微信接口返回的原始XML数据内的预支付订单ID解析出来." 返回值注释 = "解析成功则返回预支付订单ID,否则返回空文本." @禁止流程检查 = 真>
+    参数 原始XML数据 <类型 = 文本型 注释 = "欲解析的微信接口返回的原始XML数据.">
+    {
+        @ try {  java.util.Map<String, String> xml = new java.util.HashMap();
+        @        org.xmlpull.v1.XmlPullParser parser = android.util.Xml.newPullParser();
+        @        parser.setInput(new java.io.StringReader(@<原始XML数据>));
+        @        int event = parser.getEventType();
+        @        while (event != 1) {
+        @            String nodeName = parser.getName();
+        @            switch (event) {
+        @                case 0: 
+        @                  break;
+        @                case 2: 
+        @                  if (!"xml".equals(nodeName))
+        @                      xml.put(nodeName, parser.nextText());
+        @                  break; }
+        @            event = parser.next(); }
+        @            return (String)xml.get("prepay_id"); } catch (Exception e) {}
+        @ return "";
+    }
+
+    方法 开始支付 <公开 静态 注释 = "本方法直接在本地完成支付参数加签过程,并发起支付请求." 注释 = "如加签过程由服务器完成,请使用 开始支付2()." 注释 = "注意: 请通过服务器的方式处理订单,本地方式已经废弃."
+            @废弃 = 警告>
+    参数 商户号 <类型 = 文本型 注释 = "在微信商户平台的\"账户概览-->基本信息\"里查看." @常量参数 = 真>
+    参数 预支付订单ID <类型 = 文本型 注释 = "该参数可以使用 本地生成订单() 方法获取,或由开发者服务器返回." @常量参数 = 真>
+    参数 AppSecret <类型 = 文本型 注释 = "注意:该参数不是微信开放平台看到的那个AppSecret,"
+            注释 = "而是在微信商户平台(https://pay.weixin.qq.com) 的\"账户设置-->API安全-->设置API秘钥\"里查看." @常量参数 = 真>
+    {
+        @ Runnable payRunnable = new Runnable() { 
+        @     @Override
+        @     public void run() {
+        @         com.tencent.mm.opensdk.modelpay.PayReq request = new com.tencent.mm.opensdk.modelpay.PayReq(); 
+        @         request.appId = @<APPID>;
+        @         request.partnerId = @<商户号>;
+        @         request.prepayId = @<预支付订单ID>;
+        @         request.packageValue = "Sign=WXPay";
+        @         request.nonceStr = @<取随机字符串>();
+        @         request.timeStamp = String.valueOf(System.currentTimeMillis() / 1000);
+        @         java.util.LinkedHashMap<String, String> signParams = new java.util.LinkedHashMap<String, String>();
+        @         signParams.put("appid", request.appId);
+        @         signParams.put("noncestr", request.nonceStr);
+        @         signParams.put("package", request.packageValue);
+        @         signParams.put("partnerid", request.partnerId);
+        @         signParams.put("prepayid", request.prepayId);
+        @         signParams.put("timestamp", request.timeStamp);
+        @         request.sign = genPackageSign(signParams,@<AppSecret>);
+        @         sApi.sendReq(request);//发送调起微信的请求
+        @     }
+        @ };
+        @ Thread payThread = new Thread(payRunnable);
+        @ payThread.start();
+    }
+
+    方法 是否已安装微信 <公开 静态 类型 = 逻辑型 注释 = "检测当前设备是否已安装微信客户端." @禁止流程检查 = 真>
+    {
+        @ return sApi.isWXAppInstalled();
+    }
+
+    方法 开始支付2 <公开 静态 注释 = "本方法需要由开发者服务器完成参数加签过程,并返回签名参数,才可以发起支付."
+            注释 = "注意:使用本方法将最大程度提高支付安全,但是需要与服务器配合,生成预支付订单ID() 过程最好也是由服务器生成."
+            注释 = "但需要一定的开发基础,请勿随意使用,如不懂服务器完成的,请尽量使用 本地生成订单() 与 开始支付() 纯本地完成加签过程并支付.">
+    参数 商户号 <类型 = 文本型 注释 = "在微信商户平台的\"账户概览-->基本信息\"里查看." @常量参数 = 真>
+    参数 预支付订单ID <类型 = 文本型 注释 = "该参数可以使用 本地生成订单() 方法获取,或由开发者服务器返回." @常量参数 = 真>
+    参数 packageValue <类型 = 文本型 注释 = "固定值\"Sign=WXPay\";" @常量参数 = 真>
+    参数 timeStamp <类型 = 文本型 注释 = "时间戳(必须是由服务器与sign字段同时返回,请勿随意生成,否则与sign字段无法同步)." @常量参数 = 真>
+    参数 nonceStr <类型 = 文本型 注释 = "随机字符串(必须是由服务器与sign字段同时返回,请勿随意生成,否则与sign字段无法同步)." @常量参数 = 真>
+    参数 sign <类型 = 文本型 注释 = "签名字段参数" @常量参数 = 真>
+    {
+        @ Runnable payRunnable = new Runnable() { 
+        @     @Override
+        @     public void run() {
+        @         com.tencent.mm.opensdk.modelpay.PayReq request = new com.tencent.mm.opensdk.modelpay.PayReq(); 
+        @         request.appId = @<APPID>;
+        @         request.partnerId = @<商户号>;
+        @         request.prepayId = @<预支付订单ID>;
+        @         request.packageValue = @<packageValue>;
+        @         request.nonceStr = @<nonceStr>;
+        @         request.timeStamp = @<timeStamp>;
+        @         request.sign = @<sign>;
+        @         sApi.sendReq(request);//发送调起微信的请求
+        @     }
+        @ };
+        @ Thread payThread = new Thread(payRunnable);
+        @ payThread.start();
+    }
+
+    # 嵌入行 ---
+    # @begin
+    #
+    # private static com.tencent.mm.opensdk.openapi.IWXAPI sApi;
+    #
+    # @Override protected void onCreate(android.os.Bundle savedInstanceState) { super.onCreate(savedInstanceState); sApi.handleIntent(getIntent(), this); }
+    #
+    # @Override protected void onNewIntent(android.content.Intent intent) {
+    #     super.onNewIntent(intent);
+    #     setIntent(intent);
+    #     sApi.handleIntent(intent, this);
+    #     finish();
+    # }
+    #
+    # @Override protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) { 
+    #     super.onActivityResult(requestCode, resultCode, data); 
+    #     sApi.handleIntent(data,this);
+    # }
+    #
+    # @Override public void onReq(com.tencent.mm.opensdk.modelbase.BaseReq baseReq) {}
+    #
+    # @Override public void onResp(com.tencent.mm.opensdk.modelbase.BaseResp baseResp) {
+    #         if (baseResp.errCode == com.tencent.mm.opensdk.modelbase.BaseResp.ErrCode.ERR_OK){ 
+    #             @<事件对象.支付获得返回>(true); } else {
+    #                 @<事件对象.支付获得返回>(false); }
+    #         finish();
+    # }
+    #
+    # private static String getStringFromInputStream(java.io.InputStream is) throws java.io.IOException { //读微信接口返回数据
+    #      java.io.ByteArrayOutputStream os = new java.io.ByteArrayOutputStream();
+    #      byte[] buffer = new byte[1024];
+    #      int len = -1;
+    #      while ((len = is.read(buffer)) != -1) {
+    #           os.write(buffer, 0, len); }
+    #      is.close();
+    #      String state = os.toString();
+    #      os.close();
+    #      return state;
+    # }
+    #
+    # private static String post(String content) { //网络请求微信接口
+    #      java.net.HttpURLConnection conn = null;
+    #      try {
+    #          java.net.URL mURL = new java.net.URL("https://api.mch.weixin.qq.com/pay/unifiedorder");
+    #          conn = (java.net.HttpURLConnection) mURL.openConnection();
+    #          conn.setRequestMethod("POST");
+    #          conn.setReadTimeout(5000);
+    #          conn.setConnectTimeout(10000);
+    #          conn.setDoOutput(true);
+    #          String data = content;
+    #          java.io.OutputStream out = conn.getOutputStream();
+    #          out.write(data.getBytes());
+    #          out.flush();
+    #          out.close();
+    #          int responseCode = conn.getResponseCode();
+    #          if (responseCode == 200) {
+    #              java.io.InputStream is = conn.getInputStream();
+    #              String response = getStringFromInputStream(is);
+    #              return response;
+    #                 } else {
+    #                     throw new android.accounts.NetworkErrorException("response status is " + responseCode);
+    #                 }
+    #             } catch (Exception e) {
+    #                 e.printStackTrace();
+    #             } finally {
+    #                 if (conn != null) {
+    #                     conn.disconnect();
+    #                 }
+    #             }
+    #      return null;        
+    # }
+    #
+    # private static String genPackageSign(java.util.LinkedHashMap<String, String> params,String key) {
+    #         StringBuilder sb = new StringBuilder();
+    #         for (java.util.Map.Entry<String,String> entry: params.entrySet()) {
+    #             sb.append(entry.getKey());
+    #             sb.append('=');
+    #             sb.append(entry.getValue());
+    #             sb.append('&');
+    #         }
+    #         sb.append("key=");
+    #         sb.append(key);
+    #         String packageSign = @<取数据摘要>(sb.toString().getBytes()).toUpperCase();
+    #         return packageSign;
+    # }
+    #
+    # @end
+    #
+}
+
+# 事件类定义 ===
+
+类 微信事件类 <公开 注释 = "-- 本类由\"飞翔的企鹅\"封装." 注释 = "本类用作提供微信相关回调事件." @文档 = "category = \"辅助类\"">
+{
+    方法 登录获得返回 <公开 定义事件 类型 = 整数 注释 = "成功发起微信授权登录后,用户登录成功将会响应该事件.">
+    参数 登录结果 <类型 = 逻辑型 注释 = "登录成功返回真,否则假.">
+    参数 授权码 <类型 = 文本型 注释 = "该授权码只有登录成功才会返回,获取授权码后,需要自行发起网络请求,递交授权码到微信官方接口,以获取账号相关参数."
+            注释 = "具体接口请查看(其中的第二步,该授权码即为\"code\"参数),(https://open.weixin.qq.com/cgi-bin/showdocument?action=dir_list&t=resource/res_list&verify=1&id=open1419317851&token=&lang=zh_CN).">
+
+    方法 分享获得返回 <公开 定义事件 类型 = 整数 注释 = "成功发起微信分享后,用户分享结束后将会响应该事件.">
+    参数 分享结果 <类型 = 逻辑型 注释 = "分享成功返回真.">
+
+    方法 支付获得返回 <公开 定义事件 类型 = 整数 注释 = "成功发起微信支付后,用户支付结束后将会响应该事件.">
+    参数 支付结果 <类型 = 逻辑型 注释 = "支付成功返回真.">
+
+    方法 生成预支付订单完毕 <公开 定义事件 类型 = 整数 注释 = "成功发起微信支付后,用户支付结束后将会响应该事件.">
+    参数 返回数据 <类型 = 文本型 注释 = "返回微信原始XML数据.">
+    参数 预支付订单ID <类型 = 文本型 注释 = "生成订单成功将返回预支付订单ID,如生成失败将返回空文本.">
+}

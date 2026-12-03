@@ -1,0 +1,1475 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "安卓环境及基本程序部件支持" @文档 = "category = \"安卓环境\"">
+
+#   安卓应用程序中存在4类程序部件: 窗口,服务,广播接收器,数据提供者. 任何时候如果安卓系统发现某个应用程序中一个
+# 程序部件实例都不存在,就有可能将其销毁. 因此用户程序必须确保在任何时候都有一个程序部件实例存在.
+#   数据提供者目前火山版本尚不支持,广播接收器的生存周期时间太短(仅在接收到广播时存在),因此用户程序必须确保任何
+# 时候都有至少一个窗口或服务实例存在,才能保证不会被安卓系统销毁.
+
+类 安卓应用程序 <公开 基础类 = 安卓非窗口环境 注释 = "\"应用程序\"安卓程序基础类" @文档 = "category = \"应用程序.辅助类\"" @输出名 = "@AndComApplication"
+        @别名 = "android.app.Application" @禁止创建对象 = 真>
+
+# ===
+
+类 安卓窗口 <公开 基础类 = 安卓窗口环境 注释 = "\"窗口\"安卓程序部件基础类" 注释 = "注意: 本类或其继承类可以用作用户程序\"启动类\"的基础类." 编辑时信息 = "103FEF, 0, 0, 0"
+        @文档 = "category = \"窗口.辅助类\"" @输出名 = "@AndComActivity" @别名 = "android.app.Activity"
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n-keep public class * extends android.app.Activity\n-keep public class * extends android.app.Application\n-keep public class * extends android.app.Service\n-keep public class * extends android.content.BroadcastReceiver\n-keep public class * extends android.content.ContentProvider\n-keep public class * extends android.app.backup.BackupAgentHelper\n-keep public class * extends android.preference.Preference\n-keep public class * extends android.view.View\n#如果有引用v4包可以添加下面这行\n-keep public class * extends androidx.v4.app.Fragment\n-keep public class * extends android.view.View {*;}\n-keep class androidx.v4.**{ *; }\n-keep class androidx.v7.**{ *; }\n-keep class android.webkit.**{*;}\n-keep interface androidx.v4.app.** { *; }\n# 保留Activity中的方法参数是view的方法，\n# 从而我们在layout里面编写onClick就不会影响\n-keepclassmembers class * extends android.app.Activity {\n    public void * (android.view.View);\n}\n# 枚举类不能被混淆\n-keepclassmembers enum * {\n    public static **[] values();\n    public static ** valueOf(java.lang.String);\n}\n# 保留自定义控件(继承自View)不能被混淆\n-keep public class * extends android.view.View {\n    public <init>(android.content.Context);\n    public <init>(android.content.Context, android.util.AttributeSet);\n    public <init>(android.content.Context, android.util.AttributeSet, int);\n    public void set*(***);\n    *** get* ();\n}\n\n# 保留Parcelable序列化的类不能被混淆\n-keep class * implements android.os.Parcelable{\n    public static final android.os.Parcelable$Creator *;\n}\n\n# 保留Serializable 序列化的类不被混淆\n-keepclassmembers class * implements java.io.Serializable {\n   static final long serialVersionUID;\n   private static final java.io.ObjectStreamField[] serialPersistentFields;\n   !static !transient <fields>;\n   private void writeObject(java.io.ObjectOutputStream);\n   private void readObject(java.io.ObjectInputStream);\n   java.lang.Object writeReplace();\n   java.lang.Object readResolve();\n}\n# 处理 error_prone_annotations 相关的缺失类问题\n-dontwarn javax.lang.model.**\n-dontwarn com.google.errorprone.annotations.**\n\n# 保留相关注解\n-keep class com.google.errorprone.annotations.** { *; }\n\n-keep class android.voldp.** { *; }\n# 关键：保留所有R类中的内部类和字段（特别是styleable）\n-keep class **.R\n-keep class **.R$* {\n    <fields>;\n}\n# 特别注意：保留styleable数组和属性\n-keepclassmembers class **.R$styleable {\n    public static int[] *;\n    public static int *;\n}"
+        @安卓.Gradle附加脚本 = "app\\build.gradle, android,  \npackagingOptions {\n    pickFirst \'META-INF/INDEX.LIST\'\n    pickFirst \'META-INF/DEPENDENCIES\'\n    pickFirst \'META-INF/LICENSE\'\n    pickFirst \'META-INF/NOTICE\'\n    exclude \'META-INF/*.md\'\n    exclude \'META-INF/*.kotlin_module\'\n}"
+        @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 正在关闭 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断当前窗口是否正在被关闭" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 安卓窗口>
+    {
+        @ @<当前对象>.isFinishing()
+    }
+
+    方法 屏幕方向 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断屏幕方向是否为纵向" 返回值注释 = "返回真则设置为纵向,返回假表示横向." @嵌入式方法 = "">
+    参数 当前窗口 <类型 = 安卓窗口>
+    {
+        @ @<当前窗口>.getResources().getConfiguration().orientation != android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    }
+
+    方法 已经销毁 <公开 静态 属性读 类型 = 逻辑型 注释 = "判断当前窗口是否已经进入销毁流程" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 安卓窗口>
+    {
+        @ @<当前对象>.isDestroyed()
+    }
+
+    方法 禁止截屏 <公开 静态 属性写 注释 = " 禁止系统截屏当前窗口,如果想要让所有窗口禁止截屏,需要给所有窗口都设置此属性为真." 注释 = " 本属性同时也可以禁止录屏,如果手机被root了,本操作可能会无效.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否将本窗口设置为禁止截屏模式.">
+    {
+        @ if (@<启用>)
+        @     @<欲操作本对象>.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        @ else
+        @     @<欲操作本对象>.getWindow ().clearFlags (android.view.WindowManager.LayoutParams.FLAG_SECURE);
+    }
+
+    方法 常亮模式 <公开 静态 属性写 注释 = "设置本窗口当前是否处于常亮模式(屏幕保持不息屏).">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否将本窗口设置为常亮模式.">
+    {
+        @ if (@<启用>)
+        @     @<欲操作本对象>.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        @ else
+        @     @<欲操作本对象>.getWindow ().clearFlags (android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+
+    方法 导航栏颜色 <公开 静态 属性写 注释 = "设置窗口最下方虚拟导航栏背景颜色." 注释 = "注意:" 注释 = "  当设置\"常用窗口附加清单.全面屏\"清单时,本属性修改虚拟按键的图标颜色,仅能修改为黑色或白色."
+            注释 = "  当设置\"常用窗口附加清单.全面屏2\"清单时,本属性修改虚拟按键的背景颜色,背景色可任意设置,图标颜色会自动适配." 注释 = "  无论是哪个全面屏清单,只要设置沉浸模式,本属性将只能修改图标颜色."
+            @安卓.系统需求 = 21>
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 所欲设置颜色 <类型 = 整数 注释 = "所欲设置的颜色值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.getWindow().setNavigationBarColor (@<所欲设置颜色>))
+    }
+
+    方法 导航栏颜色 <公开 静态 属性读 类型 = 整数 注释 = "取得窗口最下方虚拟导航栏背景颜色" @安卓.系统需求 = 21 @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ @<欲操作本对象>.getWindow().getNavigationBarColor()
+    }
+
+    方法 导航栏高度 <公开 静态 属性读 类型 = 整数 注释 = "用获取虚拟导航按键的高度(像素单位)" 返回值注释 = "失败返回0" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ android.view.View decorView = @<欲操作本对象>.getWindow().getDecorView();
+        @ if (decorView == null) {
+        @    return 0;
+        @ }
+        @ if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.KITKAT_WATCH) {
+        @    android.view.WindowInsets windowInsets = decorView.getRootWindowInsets();
+        @    if (windowInsets != null) {
+        @        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {  
+        @            android.graphics.Insets insets = windowInsets.getInsets(android.view.WindowInsets.Type.navigationBars());
+        @            return insets.bottom;
+        @        } else {
+        @            return windowInsets.getStableInsetBottom();
+        @        }
+        @    }
+        @ }
+        @ return 0;
+    }
+
+    方法 亮度 <公开 静态 属性写 注释 = "设置当前窗口亮度,参数为小数型,1.0为最大亮度.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 所欲设置亮度 <类型 = 小数 注释 = "所欲设置亮度,可选值0.0-1.0">
+    {
+        @ final android.view.Window window = @<欲操作本对象>.getWindow();
+        @ android.view.WindowManager.LayoutParams params = window.getAttributes();
+        @ params.alpha = (float) @<所欲设置亮度>;
+        @ window.setAttributes(params);
+    }
+
+    方法 亮度 <公开 静态 属性读 类型 = 小数 注释 = "获取当前窗口亮度" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ final android.view.Window window = @<欲操作本对象>.getWindow();
+        @ android.view.WindowManager.LayoutParams params = window.getAttributes();
+        @ return params.alpha;
+    }
+
+    方法 标题 <公开 静态 属性读 类型 = 文本型 注释 = "返回本窗口的标题" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ String.valueOf (@<欲操作本对象>.getTitle ())
+    }
+
+    方法 标题 <公开 静态 属性写 注释 = "设置本窗口的标题">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 所欲设置标题 <类型 = 文本型 注释 = "提供所欲设置的窗口标题内容" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.setTitle (@<所欲设置标题>))
+    }
+
+    方法 标题颜色 <公开 静态 属性读 类型 = 整数 注释 = "返回本窗口的标题颜色" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ @<欲操作本对象>.getTitleColor ()
+    }
+
+    方法 标题颜色 <公开 静态 属性写 注释 = "设置本窗口的标题颜色" @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 所欲设置标题颜色 <类型 = 整数 注释 = "提供所欲设置的窗口标题颜色" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.setTitleColor (@<所欲设置标题颜色>))
+    }
+
+    方法 是否有焦点 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本窗口当前是否拥有焦点" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ @<欲操作本对象>.hasWindowFocus ()
+    }
+
+    方法 是否已销毁 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本窗口当前是否已经被销毁(\"通知_将被销毁\"已经被调用)." 注释 = "被销毁的窗口对象实例将处于\"死亡\"状态." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ @<欲操作本对象>.isDestroyed ()
+    }
+
+    方法 沉浸模式 <公开 静态 属性写 注释 = "设置本窗口当前是否处于沉浸式体验模式" @安卓.系统需求 = 19>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 是否置为沉浸模式 <类型 = 逻辑型 注释 = "设置是否将本窗口设置为沉浸模式">
+    {
+        @ @<欲操作本对象>.setImmersive (@<是否置为沉浸模式>);
+        @ if (@<是否置为沉浸模式>) {
+        @     @<欲操作本对象>.getWindow ().addFlags (android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+        @     @<欲操作本对象>.getWindow ().addFlags (android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+        @ }
+        @ else {
+        @     @<欲操作本对象>.getWindow ().clearFlags (android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+        @     @<欲操作本对象>.getWindow ().clearFlags (android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+        @ }
+    }
+
+    方法 沉浸模式1 <公开 静态 属性写 注释 = "  设置本窗口当前是否处于沉浸式体验模式,和\"沉浸模式\"属性不同" 注释 = "的是设置本属性不会隐藏导航栏." @安卓.系统需求 = 19>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 是否置为沉浸模式 <类型 = 逻辑型 注释 = "设置是否将本窗口设置为沉浸模式">
+    {
+        @ @<欲操作本对象>.setImmersive (@<是否置为沉浸模式>);
+        @ if (@<是否置为沉浸模式>) {
+        // @     getWindow ().addFlags (android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+        @     @<欲操作本对象>.getWindow ().addFlags (android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+        @ }
+        @ else {
+        // @     getWindow ().clearFlags (android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+        @     @<欲操作本对象>.getWindow ().clearFlags (android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+        @ }
+    }
+
+    方法 是否被激活 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回本窗口是否已经进入前台准备好与用户交互前(\"通知_被激活\"方法已经被调用)" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ return (@<欲操作本对象>.getWindow () != null ? @<欲操作本对象>.getWindow ().isActive () : false);
+    }
+
+    方法 窗口启动信息 <公开 静态 属性读 类型 = 启动信息类 注释 = "返回本窗口被载入时的启动信息对象,如无则返回空对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ return @<欲操作本对象>.getIntent ();
+    }
+
+    方法 界外触摸关闭 <公开 静态 属性写 注释 = "设置是否在本窗口所处区域之外触摸时关闭窗口">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 是否关闭 <类型 = 逻辑型 注释 = "设置是否允许在本窗口所处区域之外触摸的时候关闭窗口">
+    {
+        @ @<欲操作本对象>.setFinishOnTouchOutside (@<是否关闭>);
+    }
+
+    方法 全屏模式 <公开 静态 属性写 注释 = "设置本窗口的全屏模式." 注释 = "使用本方法设置窗口的全屏模式不需要修改窗口的主题.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 是否全屏 <类型 = 逻辑型 注释 = "是否设置为全屏模式" @常量参数 = 真>
+    {
+        @ if (@<欲操作本对象>.getWindow () != null) {
+        @     @m<RUN_UI_ACTION> (@<欲操作本对象>.getWindow ().setFlags ((@<是否全屏> ? android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN : 0), android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN))
+        @ }
+    }
+
+    方法 屏幕方向 <公开 静态 属性写 注释 = "设置屏幕的当前方向">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 是否为纵向 <类型 = 逻辑型 注释 = "为真则设置为纵向,为假则设置为横向." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.setRequestedOrientation (@<是否为纵向> ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE))
+    }
+
+    方法 屏幕方向2 <公开 静态 属性写 注释 = "设置当前屏幕方向">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 欲设置的方向 <类型 = 窗口方向 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.setRequestedOrientation (@<欲设置的方向>))
+    }
+
+    方法 是否可视 <公开 静态 属性写 注释 = "设置本窗口的当前可视状态">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 是否设置为可视 <类型 = 逻辑型 注释 = "为真则设置为可视状态,为假则设置为隐藏状态." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.setVisible (@<是否设置为可视>))
+    }
+
+    方法 所调节音频类型 <公开 静态 属性读 类型 = 音频类型 注释 = "返回当本窗口显示时用户使用设备的音量调节按钮所实际调节其音量的音频类型" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ @<欲操作本对象>.getVolumeControlStream ()
+    }
+
+    方法 所调节音频类型 <公开 静态 属性写 注释 = "设置当本窗口显示时用户使用设备的音量调节按钮所实际调节其音量的音频类型">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 所欲调节音频类型 <类型 = 音频类型 注释 = "提供所欲调节的音频类型" "">
+    {
+        @ @<欲操作本对象>.setVolumeControlStream (@<所欲调节音频类型>);
+    }
+
+    方法 背景图 <公开 静态 属性写 注释 = "设置窗口的当前背景,注意本设置将覆盖以其它方式所设置的背景.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 窗口背景资源 <类型 = 可绘制资源 注释 = "提供窗口的当前背景资源" @常量参数 = 真>
+    {
+        @ if (@<欲操作本对象>.getWindow () != null)
+        {
+            @ @m<RUN_UI_ACTION> (@<欲操作本对象>.getWindow ().setBackgroundDrawableResource (@<窗口背景资源>))
+        }
+    }
+
+    方法 背景色 <公开 静态 属性写 注释 = "设置窗口的当前背景色,注意本设置将覆盖以其它方式所设置的背景." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 欲设置颜色 <类型 = 整数 注释 = "提供所欲设置的背景颜色,可以使用颜色类中定义的常量颜色值." @常量参数 = 真>
+    {
+        @ if (@<欲操作本对象>.getWindow () != null)
+        {
+            @ @m<RUN_UI_ACTION> (@<欲操作本对象>.getWindow ().setBackgroundDrawable (new android.graphics.drawable.ColorDrawable (@<欲设置颜色>)))
+        }
+    }
+
+    方法 前景主题颜色 <公开 静态 属性读 类型 = 整数 注释 = "返回应用到本窗口上主题的前景颜色">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        返回 (欲操作本对象.取主题颜色 (前景颜色))
+    }
+
+    方法 背景主题颜色 <公开 静态 属性读 类型 = 整数 注释 = "返回应用到本窗口上主题的背景颜色">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        返回 (欲操作本对象.取主题颜色 (背景颜色))
+    }
+
+    方法 状态栏高度 <公开 静态 属性读 类型 = 整数 注释 = "返回本窗口状态栏高度,单位像素.如获取失败将返回0." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ final int resourceId = @<欲操作本对象>.getResources ().getIdentifier ("status_bar_height", "dimen", "android");
+        @ return (resourceId > 0 ? @<欲操作本对象>.getResources ().getDimensionPixelSize (resourceId) : 0);
+    }
+
+    方法 动作条可视 <公开 静态 属性写 注释 = "设置本窗口动作条(标题栏)的可视状态" 注释 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 是否可视 <类型 = 逻辑型 注释 = "指定动作条是否可视">
+    {
+        @ android.app.ActionBar bar = @<欲操作本对象>.getActionBar ();
+        @ if (bar != null) {
+        @     if (@<是否可视>)
+        @         bar.show ();
+        @     else
+        @         bar.hide ();
+        @ }
+    }
+
+    方法 状态栏颜色 <公开 静态 属性写 注释 = "设置窗口状态栏颜色. 可使用\"透明色\"实现沉浸模式." @安卓.系统需求 = 21>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.getWindow ().setStatusBarColor (@<颜色>);
+    }
+
+    方法 状态栏字体深色 <公开 静态 属性写 注释 = "设置窗口状态栏字体是否显示为深色,仅在6.0或以上系统版本生效." 注释 = "注意:安卓状态栏字体颜色无法自定义,仅支持设置深色或白色." @安卓.编译时系统需求 = 23>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 启用 <类型 = 逻辑型 注释 = "默认情况下为假,即为白色,提供真则改变状态栏字体颜色为深色." @默认值 = 假>
+    {
+        @ if (android.os.Build.VERSION.SDK_INT > 23) {
+        @     if (@<启用>)
+        @         @<欲操作本对象>.getWindow().getDecorView().setSystemUiVisibility(android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR); //深色.
+        @     else
+        @         @<欲操作本对象>.getWindow().getDecorView().setSystemUiVisibility(android.view.View.SYSTEM_UI_FLAG_VISIBLE); //恢复浅色.
+        @ }
+    }
+
+    # 方法 ---
+
+    方法 取窗口根组件 <公开 静态 类型 = 窗口容器组件 注释 = "取当前窗口根组件" @嵌入式方法 = "">
+    参数 当前窗口 <类型 = 安卓窗口>
+    {
+        @ @dt<窗口容器组件>.GetToViewGroup((@dt<安卓窗口容器组件>)@<当前窗口>.getWindow().getDecorView())
+    }
+
+    方法 浏览图片 <公开 静态 注释 = "在\"通知_获得返回数据\"方法下调用\"所返回结果信息.取资源数据()\"获取被选择的图片资源.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 请求码 <类型 = 整数>
+    {
+        @ android.content.Intent pickIntent = new android.content.Intent(android.content.Intent.ACTION_PICK,android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        @ pickIntent.setDataAndType(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
+        @ @<欲操作本对象>.startActivityForResult(pickIntent, @<请求码>);
+    }
+
+    方法 创建窗口组件1 <公开 静态 注释 = "动态创建并返回一个指定数据类型的窗口组件对象" 注释 = "如果所指定窗口组件数据类型不能创建实例,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲创建窗口组件类 <类型 = 窗口组件 注释 = "提供所欲创建窗口组件的数据类型" @需求类型 = 数据类型 @返回值类型 = 0>
+    参数 初始化数据对象 <类型 = 对象类 注释 = "提供用来初始化被创建窗口组件内容的数据对象,为空对象表示无." @默认值 = 空对象>
+    {
+        @ @<欲创建窗口组件类>.@m<NEW_INSTANCE_METHOD_NAME> (@<欲操作本对象>, @<初始化数据对象>)
+    }
+
+    方法 置亮度 <公开 静态 注释 = "设置窗口亮度,并且在设置亮度时以动画效果展示." 注释 = "本方法等同于属性\"亮度\",但是本方法提供了从亮到暗,从暗到亮的动画效果.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 起始亮度值 <类型 = 小数 注释 = "所欲设置起始亮度值,本参数可用属性\"亮度\"获取.">
+    参数 目标亮度值 <类型 = 小数 注释 = "所欲设置目标亮度值,可选范围为0.0-1.0">
+    参数 动画持续时长 <类型 = 整数 注释 = "设置动画持续时长.">
+    {
+        @ final android.view.Window window = @<欲操作本对象>.getWindow();
+        @ android.animation.ValueAnimator valueAnimator = android.animation.ValueAnimator.ofFloat((float)@<起始亮度值>, (float)@<目标亮度值>);
+        @ valueAnimator.setDuration (@<动画持续时长>);
+        @ valueAnimator.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener () {
+        @     @Override
+        @     public void onAnimationUpdate(android.animation.ValueAnimator animation) {
+        @         android.view.WindowManager.LayoutParams params = window.getAttributes();
+        @         params.alpha = (Float) animation.getAnimatedValue();
+        @         window.setAttributes(params);
+        @     }
+        @ });
+        @ valueAnimator.start();
+    }
+
+    方法 返回桌面 <公开 静态 注释 = "返回至桌面,此时应用程序将不会被退出,效果等同于按下手机Home键.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ android.content.Intent home = new android.content.Intent(android.content.Intent.ACTION_MAIN);
+        @ home.setAction (android.content.Intent.ACTION_MAIN);
+        @ home.addCategory (android.content.Intent.CATEGORY_HOME);
+        @ @<欲操作本对象>.startActivity (home);
+    }
+
+    方法 置背景图 <公开 静态 注释 = "设置窗口的当前背景图像对象,注意本设置将覆盖以其它方式所设置的背景.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 窗口背景对象 <类型 = 可绘制对象类 注释 = "提供窗口的当前背景可绘制图像对象,为空对象表示设置为默认不透明背景." @常量参数 = 真>
+    {
+        @ if (@<欲操作本对象>.getWindow () != null)
+        {
+            @ @m<RUN_UI_ACTION> (@<欲操作本对象>.getWindow ().setBackgroundDrawable (@<窗口背景对象>))
+        }
+    }
+
+    方法 取窗口标题栏 <公开 静态 类型 = 窗口标题栏 注释 = "返回本窗口所使用的标题栏对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ @<欲操作本对象>.getActionBar ()
+    }
+
+    方法 载入窗口 <公开 静态 注释 = "载入另外一个窗口" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 附带数据包 <类型 = 数据包类 注释 = "  提供欲传递到被载入窗口的\"通知_被创建\"方法的\"启动信息\"参数内的附带数据" 注释 = "包(可调用其\"取附带数据包\"方法取出),空对象表示无." @默认值 = 空对象>
+    参数 返回值请求码 <类型 = 整数 注释 = "  指定是否期待所载入窗口对象返回数据到本窗口对象." 注释 = "  如果本参数值不为0,则本窗口将等待所载入窗口的返回数据,该窗口在关闭前如果调用"
+            注释 = "\"置返回数据\"方法设置了返回到本窗口的返回数据,在该窗口被关闭后,将触发" 注释 = "\"通知_获得返回数据\"通知方法,用户程序可以覆盖此方法以获得该窗口的返回数据."
+            注释 = "  不同的请求码值可以用作区分来自不同被载入窗口的返回数据." @默认值 = 0>
+    {
+        @ @dt<安卓窗口>.sStartNewActivity (@<欲操作本对象>, @<欲载入窗口类>.class, @<附带数据包>, @<返回值请求码>, 0)
+    }
+
+    方法 载入窗口2 <公开 静态 注释 = "载入另外一个窗口,支持传递指定载入参数数据过去." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 欲传递参数 <注释 = "提供欲传递到被载入窗口的\"通知_被创建\"方法的所有参数数据." 注释 = "如果所传递数据不涉及到对象型数据,尽量使用\"载入窗口\"方法的\"附带数据包\"参数传递." @匹配类型 = 所有类型
+            @可扩展 = "">
+    {
+        @ @dt<安卓窗口>.sStartNewActivity (@<欲操作本对象>, @<欲载入窗口类>.class, null, 0, 0, @<欲传递参数>)
+    }
+
+    方法 载入窗口3 <公开 静态 注释 = "载入另外一个窗口,支持传递指定载入参数数据过去." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 返回值请求码 <类型 = 整数 注释 = "  指定是否期待所载入窗口对象返回数据到本窗口对象." 注释 = "  如果本参数值不为0,则本窗口将等待所载入窗口的返回数据,该窗口在关闭前如果调用"
+            注释 = "\"置返回数据\"方法设置了返回到本窗口的返回数据,在该窗口被关闭后,将触发" 注释 = "\"通知_获得返回数据\"通知方法,用户程序可以覆盖此方法以获得该窗口的返回数据."
+            注释 = "  不同的请求码值可以用作区分来自不同被载入窗口的返回数据." @默认值 = 0>
+    参数 欲传递参数 <注释 = "提供欲传递到被载入窗口的\"通知_被创建\"方法的所有参数数据." 注释 = "如果所传递数据不涉及到对象型数据,尽量使用\"载入窗口\"方法的\"附带数据包\"参数传递." @匹配类型 = 所有类型
+            @可扩展 = "">
+    {
+        @ @dt<安卓窗口>.sStartNewActivity (@<欲操作本对象>, @<欲载入窗口类>.class, null, @<返回值请求码>, 0, @<欲传递参数>)
+    }
+
+    方法 动画载入窗口 <公开 静态 注释 = "载入另外一个窗口,使用动画切换方式过渡显示." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 切换模式 <类型 = 整数 注释 = "提供窗口的动画切换模式,为\"窗口切换模式\"类中定义的常量值.">
+    参数 附带数据包 <类型 = 数据包类 注释 = "  提供欲传递到被载入窗口的\"通知_被创建\"方法的\"启动信息\"参数内的附带数据" 注释 = "包(可调用其\"取附带数据包\"方法取出),空对象表示无." @默认值 = 空对象>
+    参数 返回值请求码 <类型 = 整数 注释 = "  指定是否期待所载入窗口对象返回数据到本窗口对象." 注释 = "  如果本参数值不为0,则本窗口将等待所载入窗口的返回数据,该窗口在关闭前如果调用"
+            注释 = "\"置返回数据\"方法设置了返回到本窗口的返回数据,在该窗口被关闭后,将触发" 注释 = "\"通知_获得返回数据\"通知方法,用户程序可以覆盖此方法以获得该窗口的返回数据."
+            注释 = "  不同的请求码值可以用作区分来自不同被载入窗口的返回数据." @默认值 = 0>
+    {
+        @ {
+        @     @dt<安卓窗口> win = @<欲操作本对象>;
+        @     @dt<安卓窗口>.sStartNewActivity (win, @<欲载入窗口类>.class, @<附带数据包>, @<返回值请求码>, 0);
+        @     @dt<安卓窗口>.@<播放窗口切换动画> (win, @<切换模式>);
+        @ }
+    }
+
+    方法 动画载入窗口2 <公开 静态 注释 = "载入另外一个窗口,支持传递指定载入参数数据过去,使用动画切换方式过渡显示." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 切换模式 <类型 = 整数 注释 = "提供窗口的动画切换模式,为\"窗口切换模式\"类中定义的常量值.">
+    参数 欲传递参数 <注释 = "提供欲传递到被载入窗口的\"通知_被创建\"方法的所有参数数据." 注释 = "如果所传递数据不涉及到对象型数据,尽量使用\"载入窗口\"方法的\"附带数据包\"参数传递." @匹配类型 = 所有类型
+            @可扩展 = "">
+    {
+        @ {
+        @     @dt<安卓窗口> win = @<欲操作本对象>;
+        @     @dt<安卓窗口>.sStartNewActivity (win, @<欲载入窗口类>.class, null, 0, 0, @<欲传递参数>);
+        @     @dt<安卓窗口>.@<播放窗口切换动画> (win, @<切换模式>);
+        @ }
+    }
+
+    方法 动画载入窗口3 <公开 静态 注释 = "载入另外一个窗口,支持传递指定载入参数数据过去,使用动画切换方式过渡显示." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 切换模式 <类型 = 整数 注释 = "提供窗口的动画切换模式,为\"窗口切换模式\"类中定义的常量值.">
+    参数 返回值请求码 <类型 = 整数 注释 = "  指定是否期待所载入窗口对象返回数据到本窗口对象." 注释 = "  如果本参数值不为0,则本窗口将等待所载入窗口的返回数据,该窗口在关闭前如果调用"
+            注释 = "\"置返回数据\"方法设置了返回到本窗口的返回数据,在该窗口被关闭后,将触发" 注释 = "\"通知_获得返回数据\"通知方法,用户程序可以覆盖此方法以获得该窗口的返回数据."
+            注释 = "  不同的请求码值可以用作区分来自不同被载入窗口的返回数据." @默认值 = 0>
+    参数 欲传递参数 <注释 = "提供欲传递到被载入窗口的\"通知_被创建\"方法的所有参数数据." 注释 = "如果所传递数据不涉及到对象型数据,尽量使用\"载入窗口\"方法的\"附带数据包\"参数传递." @匹配类型 = 所有类型
+            @可扩展 = "">
+    {
+        @ {
+        @     @dt<安卓窗口> win = @<欲操作本对象>;
+        @     @dt<安卓窗口>.sStartNewActivity (win, @<欲载入窗口类>.class, null, @<返回值请求码>, 0, @<欲传递参数>);
+        @     @dt<安卓窗口>.@<播放窗口切换动画> (win, @<切换模式>);
+        @ }
+    }
+
+    方法 置返回数据 <公开 静态 注释 = "  如果本窗口被启动时,\"返回值请求码\"参数值不为0,则可以通过调用本方法在关闭前设置返回" 注释 = "数据,该返回数据将被以\"通知_获得返回数据\"通知方法返回到载入本窗口的窗口对象.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 所返回结果码 <类型 = 整数 注释 = "  提供返回到载入窗口方的\"通知_获得返回数据\"通知方法的\"所返回结果码\"参数的值">
+    参数 所返回结果数据 <类型 = 数据包类 注释 = "  提供返回到载入窗口方的\"通知_获得返回数据\"通知方法的\"所返回结果信息\"参数的附带数据" 注释 = "包中的内容">
+    {
+        @ android.content.Intent objIntent = new android.content.Intent ();
+        @ objIntent.putExtras (@<所返回结果数据>);
+        @ @<欲操作本对象>.setResult (@<所返回结果码>, objIntent);
+    }
+
+    方法 置返回数据并关闭 <公开 静态 注释 = "  如果本窗口被启动时,\"返回值请求码\"参数值不为0,则可以通过调用本方法在关闭前设置返回"
+            注释 = "数据,该返回数据将被以\"通知_获得返回数据\"通知方法返回到载入本窗口的窗口对象,同时关闭本窗口.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 所返回结果码 <类型 = 整数 注释 = "  提供返回到载入窗口方的\"通知_获得返回数据\"通知方法的\"所返回结果码\"参数的值">
+    参数 所返回结果信息 <类型 = 启动信息类 注释 = "  提供返回到载入窗口方的\"通知_获得返回数据\"通知方法的\"所返回结果信息\"参数的值">
+    参数 关闭动画 <类型 = 整数 注释 = "提供窗口的动画切换模式,为\"窗口切换模式\"类中定义的常量值." @默认值 = 窗口切换模式.无>
+    {
+        @ @<欲操作本对象>.setResult (@<所返回结果码>, @<所返回结果信息>);
+        欲操作本对象.动画关闭 (关闭动画)
+    }
+
+    方法 创建窗口组件 <公开 静态 注释 = "动态创建并返回一个指定数据类型的窗口组件对象" 注释 = "如果所指定窗口组件数据类型不能创建实例,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲创建窗口组件类 <类型 = 窗口组件 注释 = "提供所欲创建窗口组件的数据类型" @需求类型 = 数据类型 @返回值类型 = 0>
+    参数 初始化数据对象 <类型 = 对象类 注释 = "提供用来初始化被创建窗口组件内容的数据对象,为空对象表示无." @默认值 = 空对象>
+    {
+        @ @<欲创建窗口组件类>.@m<NEW_INSTANCE_METHOD_NAME> (@<欲操作本对象>, @<初始化数据对象>)
+    }
+
+    方法 关闭 <公开 静态 注释 = "关闭本窗口">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.finish ())
+    }
+
+    方法 动画关闭 <公开 静态 注释 = "关闭本窗口,使用动画切换方式过渡显示.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 切换模式 <类型 = 整数 注释 = "提供窗口的动画切换模式,为\"窗口切换模式\"类中定义的常量值.">
+    {
+        欲操作本对象.关闭 ()
+        欲操作本对象.播放窗口切换动画 (切换模式)
+    }
+
+    方法 重建 <公开 静态 注释 = "重建本窗口,本窗口的先前实例将被自动关闭.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.recreate ())
+    }
+
+    方法 重建选项菜单 <公开 静态 注释 = "  通知窗口在显示其选项菜单前再发送一次\"初始化选项菜单\"事件," 注释 = "以重新初始化窗口选项菜单内容.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.invalidateOptionsMenu ())
+    }
+
+    方法 打开选项菜单 <公开 静态 注释 = "打开当前窗口的选项菜单,如果选项菜单已经被打开,将直接返回.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.openOptionsMenu ())
+    }
+
+    方法 关闭选项菜单 <公开 静态 注释 = "关闭当前窗口的选项菜单,如果选项菜单已经被关闭,将直接返回.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.closeOptionsMenu ())
+    }
+
+    方法 开启上下文菜单支持 <公开 静态 注释 = "开启针对指定子组件的上下文菜单支持" 注释 = "如果窗口组件需要支持上下文菜单,必须首先调用本方法开启该功能支持." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲开启支持的子组件 <类型 = 窗口组件 注释 = "提供欲开启其上下文菜单支持功能的窗口组件">
+    {
+        @ @<欲操作本对象>.registerForContextMenu (@<欲开启支持的子组件>.GetView ())
+    }
+
+    方法 关闭上下文菜单支持 <公开 静态 注释 = "关闭针对指定子组件的上下文菜单支持,关闭后该窗口组件将不再支持上下文菜单." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲关闭支持的子组件 <类型 = 窗口组件 注释 = "提供欲关闭其上下文菜单支持功能的窗口组件">
+    {
+        @ @<欲操作本对象>.unregisterForContextMenu (@<欲关闭支持的子组件>.GetView ())
+    }
+
+    方法 打开组件上下文菜单 <公开 静态 注释 = "如果指定组件已经开启了上下文菜单支持,则打开其上下文菜单.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 欲打开其菜单的子组件 <类型 = 窗口组件 注释 = "提供欲打开其上下文菜单的窗口组件" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.openContextMenu (@<欲打开其菜单的子组件>.GetView ()))
+    }
+
+    方法 关闭组件上下文菜单 <公开 静态 注释 = "关闭最近显示的组件上下文菜单">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.closeContextMenu ())
+    }
+
+    方法 信息框 <公开 静态 注释 = "在屏幕上显示一个信息框">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 欲显示的图标资源 <类型 = 可绘制资源 注释 = "提供欲显示的图标,为\"空资源()\"表示无.">
+    参数 欲显示的内容文本 <类型 = 文本型 注释 = "提供欲显示的内容文本" @常量参数 = 真>
+    参数 欲显示的标题文本 <类型 = 文本型 注释 = "提供欲显示的标题文本" @默认值 = "信息:" @常量参数 = 真>
+    {
+        常量 关闭文本 <类型 = 文本资源 值 = "关闭" @安卓.值资源.en = "Close">
+        @ final android.graphics.drawable.Drawable objDrawable = @<资源管理器.载入可绘制资源> (@<欲显示的图标资源>);
+        @ @m<RUN_UI_ACTION> (new android.app.AlertDialog.Builder (@<欲操作本对象>).
+        @        setIcon (objDrawable).setPositiveButton (@<关闭文本>, null).
+        @        setTitle (@<欲显示的标题文本>).setMessage (@<欲显示的内容文本>).show ())
+    }
+
+    方法 提示信息框 <公开 静态 注释 = "在屏幕上显示一个提示信息框">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 欲显示的内容文本 <类型 = 文本型 注释 = "提供欲显示的内容文本" @常量参数 = 真>
+    {
+        常量 图标 <类型 = 可绘制资源 值 = "res\\info_icon.png">
+        常量 标题资源 <类型 = 文本资源 值 = "信息:" @安卓.值资源.en = "Message:">
+        欲操作本对象.信息框 (图标, 欲显示的内容文本, 取文本资源 (标题资源))
+    }
+
+    方法 错误信息框 <公开 静态 注释 = "在屏幕上显示一个错误信息框">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 欲显示的内容文本 <类型 = 文本型 注释 = "提供欲显示的内容文本" @常量参数 = 真>
+    {
+        常量 图标 <类型 = 可绘制资源 值 = "res\\error_icon.png">
+        常量 标题资源 <类型 = 文本资源 值 = "错误:" @安卓.值资源.en = "Error:">
+        欲操作本对象.信息框 (图标, 欲显示的内容文本, 取文本资源 (标题资源))
+    }
+
+    方法 警告信息框 <公开 静态 注释 = "在屏幕上显示一个警告信息框">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 欲显示的内容文本 <类型 = 文本型 注释 = "提供欲显示的内容文本" @常量参数 = 真>
+    {
+        常量 图标 <类型 = 可绘制资源 值 = "res\\warn_icon.png">
+        常量 标题资源 <类型 = 文本资源 值 = "警告:" @安卓.值资源.en = "Warning:">
+        欲操作本对象.信息框 (图标, 欲显示的内容文本, 取文本资源 (标题资源))
+    }
+
+    方法 查找子组件 <公开 静态 类型 = 窗口组件 注释 = "在本窗口内递归查找返回具有指定ID的子组件" 注释 = "注意:" 注释 = "  1. 本寻找操作是递归操作,也就是说,子组件内的子组件也会被查找;"
+            注释 = "  2. 如果未找到或者所找到的子组件不为火山窗口组件,将返回空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲查找组件ID <类型 = 整数 注释 = "提供所欲查找子组件的ID">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@<欲操作本对象>.findViewById (@<欲查找组件ID>))
+    }
+
+    方法 取当前焦点子组件 <公开 静态 类型 = 窗口组件 注释 = "返回本窗口内具有输入焦点的子组件,如果不存在将返回空对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ @dt<窗口组件>.sSafeGetVolView (@<欲操作本对象>.getCurrentFocus ())
+    }
+
+    方法 移动任务到后台 <公开 静态 注释 = "将本窗口所处任务移动到后台">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.moveTaskToBack (true))
+    }
+
+    方法 隐藏标题栏 <公开 静态 注释 = "将本窗口设置为无标题栏." 注释 = "注意: 本方法必须在\"通知_即将初始化内容\"覆盖方法中调用才有效果.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 是否置为全屏 <类型 = 逻辑型 注释 = "指定是否同时将窗口设置为全屏模式" @默认值 = 真>
+    {
+        @ @m<RUN_E> (
+        @     @<欲操作本对象>.requestWindowFeature (android.view.Window.FEATURE_NO_TITLE);
+        @     if (@<是否置为全屏> && @<欲操作本对象>.getWindow () != null)
+        @         @<欲操作本对象>.getWindow ().setFlags (android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN, android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN))
+    }
+
+    方法 启用标题栏进度条 <公开 静态 注释 = "启用指定类型的标题栏进度条." 注释 = "注意:" 注释 = "  1. 本方法必须在\"通知_即将初始化内容\"覆盖方法中调用才有效果;"
+            注释 = "  2. \"可确定进度条\"和\"不可确定进度条\"可以同时启用;" 注释 = "  3. 有一些设备默认主题不支持在标题栏中显示进度条,为了确保进度条能够显示,应强制"
+            注释 = "窗口使用必定能显示进度条的主题(如\"Holo\"),方法为在用户窗口继承类加入属性值为类似" 注释 = "\"常用窗口附加清单.Holo根主题\"的\"@安卓.附加清单\"属性.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 启用可确定进度条 <类型 = 逻辑型 注释 = "为真则启用可确定进度条,为假则启用不可确定进度条,两者可以同时启用." @默认值 = 真>
+    {
+        @ @m<RUN_E> (@<欲操作本对象>.requestWindowFeature (@<启用可确定进度条> ? android.view.Window.FEATURE_PROGRESS : android.view.Window.FEATURE_INDETERMINATE_PROGRESS))
+    }
+
+    方法 显示标题栏进度条 <公开 静态 注释 = "显示/隐藏所指定类型的标题栏进度条." 注释 = "注意: 该类型的标题栏进度条必须已经调用\"启用标题栏进度条\"方法启用.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 为可确定进度条 <类型 = 逻辑型 注释 = "为真则表示显示/隐藏可确定进度条,为假表示显示/隐藏不可确定进度条,两者可以同时显示.">
+    参数 是否显示 <类型 = 逻辑型 注释 = "为真则显示所指定类型的进度条,为假则隐藏所指定类型的进度条." @常量参数 = 真>
+    {
+        如果 (为可确定进度条)
+        {
+            @ @m<RUN_UI_ACTION> (@<欲操作本对象>.setProgressBarVisibility (@<是否显示>))
+        }
+        否则
+        {
+            @ @m<RUN_UI_ACTION> (@<欲操作本对象>.setProgressBarIndeterminateVisibility (@<是否显示>))
+        }
+    }
+
+    方法 置标题栏进度 <公开 静态 注释 = "设置标题栏可确定进度条的当前进度值" 注释 = "注意: 必须已经调用\"启用标题栏进度条(真)\"方法启用了标题栏可确定进度条.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 当前进度值 <类型 = 小数 注释 = "有效值从0到100. 如果设置为100,则标题栏进度条将被全部填充且自动淡出." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.setProgress (Math.min (Math.max ((int)(@<当前进度值> * 100), 0), 10000)))
+    }
+
+    方法 置标题栏第二进度 <公开 静态 注释 = "  设置标题栏可确定进度条的当前第二进度值." 注释 = "  有一些场合需要同时显示两个进度,譬如一个视频播放器,需要在进度条上同时"
+            注释 = "显示当前播放进度和当前已预载入进度,此时就可以使用当前进度显示播放进度," 注释 = "而第二进度显示预载入进度." 注释 = "  注意: 必须已经调用\"启用标题栏进度条(真)\"方法启用了标题栏可确定进度条.">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 当前第二进度值 <类型 = 小数 注释 = "有效值从0到100." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.setSecondaryProgress (Math.min (Math.max ((int)(@<当前第二进度值> * 100), 0), 10000)))
+    }
+
+    方法 置按键默认处理方式 <公开 静态 注释 = "设置当按键输入事件未被窗口及窗口中的组件处理时的默认处理方式" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 所欲设置的处理方式 <类型 = 按键默认处理方式>
+    {
+        @ @<欲操作本对象>.setDefaultKeyMode (@<所欲设置的处理方式>)
+    }
+
+    方法 置是否需要键盘输入事件 <公开 静态 注释 = "设置本窗口是否需要接收键盘输入事件." 注释 = "本方法仅在窗口中没有任何组件具有输入焦点而又希望获得按键输入事件时使用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 是否需要键盘输入事件 <类型 = 逻辑型 注释 = "指定是否需要键盘输入事件" "">
+    {
+        @ @<欲操作本对象>.takeKeyEvents (@<是否需要键盘输入事件>)
+    }
+
+    方法 取窗口配置表 <公开 静态 类型 = 程序配置表 注释 = "返回可以用作存储本窗口类相关信息的程序配置表对象." 注释 = "注意:" 注释 = "  1. 将自动使用本窗口类的本地名称作为所返回程序配置表的名称;"
+            注释 = "  2. 配置表中的内容在应用程序退出后不会被丢失." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 是否为添加写出 <类型 = 逻辑型 注释 = "  如果为假,则当在程序中首次对该程序配置表进行内容修改时,会先将原有内容清空," 注释 = "如果为真,则不会清空原有内容." @默认值 = 真>
+    {
+        @ @<欲操作本对象>.getPreferences ((@<是否为添加写出> ? (android.content.Context.MODE_APPEND | android.content.Context.MODE_PRIVATE) : android.content.Context.MODE_PRIVATE))
+    }
+
+    方法 播放窗口切换动画 <公开 静态 注释 = "播放所指定的窗口切换动画." 注释 = "注意: 本方法必须在本类的\"载入窗口\"/\"载入窗口2\"/\"关闭\"方法被调用后立即执行才有有效果">
+    参数 欲操作本对象 <类型 = 安卓窗口 @常量参数 = 真>
+    参数 切换模式 <类型 = 整数 注释 = "提供窗口的动画切换模式,为\"窗口切换模式\"类中定义的常量值.">
+    {
+        常量 淡入 <类型 = 居间动画资源 值 = "res\\alpha_in.xml">
+        常量 淡出 <类型 = 居间动画资源 值 = "res\\alpha_out.xml">
+        常量 底边滑入 <类型 = 居间动画资源 值 = "res\\slide_in_bottom.xml">
+        常量 左侧滑入 <类型 = 居间动画资源 值 = "res\\slide_in_left.xml">
+        常量 右侧滑入 <类型 = 居间动画资源 值 = "res\\slide_in_right.xml">
+        常量 顶边滑入 <类型 = 居间动画资源 值 = "res\\slide_in_top.xml">
+        常量 底边滑出 <类型 = 居间动画资源 值 = "res\\slide_out_bottom.xml">
+        常量 左侧滑出 <类型 = 居间动画资源 值 = "res\\slide_out_left.xml">
+        常量 右侧滑出 <类型 = 居间动画资源 值 = "res\\slide_out_right.xml">
+        常量 顶边滑出 <类型 = 居间动画资源 值 = "res\\slide_out_top.xml">
+        常量 缩放进入 <类型 = 居间动画资源 值 = "res\\zoom_in.xml">
+        常量 缩放退出 <类型 = 居间动画资源 值 = "res\\zoom_out.xml">
+        常量 旋转退出 <类型 = 居间动画资源 值 = "res\\rotate_out.xml">
+        变量 进入动画 <类型 = 居间动画资源>
+        变量 退出动画 <类型 = 居间动画资源>
+        如果 (切换模式 == 窗口切换模式.从左到右)
+        {
+            进入动画 = 左侧滑入
+            退出动画 = 右侧滑出
+        }
+        否则 (切换模式 == 窗口切换模式.从右到左)
+        {
+            进入动画 = 右侧滑入
+            退出动画 = 左侧滑出
+        }
+        否则 (切换模式 == 窗口切换模式.从上到下)
+        {
+            进入动画 = 顶边滑入
+            退出动画 = 底边滑出
+        }
+        否则 (切换模式 == 窗口切换模式.从下到上)
+        {
+            进入动画 = 底边滑入
+            退出动画 = 顶边滑出
+        }
+        否则 (切换模式 == 窗口切换模式.缩放)
+        {
+            进入动画 = 缩放进入
+            退出动画 = 缩放退出
+        }
+        否则 (切换模式 == 窗口切换模式.淡入)
+        {
+            进入动画 = 淡入
+            退出动画 = 淡出
+        }
+        否则 (切换模式 == 窗口切换模式.旋转)
+        {
+            进入动画 = (居间动画资源)空资源 ()
+            退出动画 = 旋转退出
+        }
+        否则
+        {
+            返回
+        }
+
+        @ final int nEnterAnim = @<进入动画>;
+        @ final int nExitAnim = @<退出动画>;
+        @ @m<RUN_UI_ACTION> (@<欲操作本对象>.overridePendingTransition (nEnterAnim, nExitAnim))
+    }
+
+    # 分享相关 ---
+
+    方法 分享文件资源 <公开 静态 注释 = "调用设备系统自带分享功能分享文件数据.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 欲分享的文件资源 <类型 = 资源标识符类 注释 = "欲分享的文件资源,可使用\"取共享文件\"方法获取.">
+    参数 对话框标题 <类型 = 文本型 注释 = "欲设置分享对话框的标题" @默认值 = "分享文件到">
+    参数 分享的文件类型 <类型 = 文本型 注释 = "  默认所有文件都可以分享,指定类型后将限定分享范围," 注释 = "例如限定音乐后会筛选出手机上所有的音乐软件进行分享,与系统分享和相对应软件设置有关系,可能并不会准确筛选音乐软件."
+            注释 = "  常用类型如下:" 注释 = "     1、image/* 分享图片类型." 注释 = "     2、audio/* 分享音乐." 注释 = "     3、video/* 分享视频."
+            注释 = "     4、*/* 任意类型文件" @默认值 = "*/*">
+    {
+        @ android.content.Intent intent = new android.content.Intent();
+        @ intent.setAction(android.content.Intent.ACTION_SEND);
+        @ intent.setType(@<分享的文件类型>);
+        @ intent.putExtra(android.content.Intent.EXTRA_STREAM, @<欲分享的文件资源>);
+        @ intent = android.content.Intent.createChooser(intent, @<对话框标题>);
+        @ @m<RUN_E>(@<欲操作本对象>.startActivity(intent))
+    }
+
+    方法 分享文件 <公开 静态 注释 = "调用设备系统自带分享功能分享图片数据." 注释 = "本方法不建议使用,高版本安卓系统会出现无法分享的问题,推荐使用\"分享文件资源\"方法." @废弃 = 警告>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 文件路径 <类型 = 文本型 注释 = "欲分享的完整的文件路径">
+    参数 对话框标题 <类型 = 文本型 注释 = "欲设置分享对话框的标题" @默认值 = "分享文件到">
+    参数 分享的文件类型 <类型 = 文本型 注释 = "  默认所有文件都可以分享,指定类型后将限定分享范围," 注释 = "例如限定音乐后会筛选出手机上所有的音乐软件进行分享,与系统分享和相对应软件设置有关系,可能并不会准确筛选音乐软件."
+            注释 = "  常用类型如下:" 注释 = "     1、image/* 分享图片类型." 注释 = "     2、audio/* 分享音乐." 注释 = "     3、video/* 分享视频."
+            注释 = "     4、*/* 任意类型文件" @默认值 = "*/*">
+    {
+        @ android.content.Intent intent = new android.content.Intent();
+        @ intent.setAction(android.content.Intent.ACTION_SEND);
+        @ intent.setType(@<分享的文件类型>);
+        @ intent.putExtra(android.content.Intent.EXTRA_STREAM, android.net.Uri.parse (@<文件路径>));
+        @ intent = android.content.Intent.createChooser(intent, @<对话框标题>);
+        @ @m<RUN_E>(@<欲操作本对象>.startActivity(intent))
+    }
+
+    方法 分享图片 <公开 静态 注释 = "调用设备系统自带分享功能分享图片数据.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 图片资源 <类型 = 资源标识符类 注释 = "欲分享的图片资源标识符对象.">
+    参数 对话框标题 <类型 = 文本型 注释 = "欲设置分享对话框的标题">
+    {
+        @ android.content.Intent intent = new android.content.Intent();
+        @ intent.setAction(android.content.Intent.ACTION_SEND);
+        @ intent.setType("image/*");
+        @ intent.putExtra(android.content.Intent.EXTRA_STREAM, @<图片资源>);
+        @ intent = android.content.Intent.createChooser(intent, @<对话框标题>);
+        @ @m<RUN_E>(@<欲操作本对象>.startActivity(intent))
+    }
+
+    方法 分享文字 <公开 静态 注释 = "调用设备系统自带分享功能分享文本数据.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 分享内容 <类型 = 文本型 注释 = "欲设置分享的文字内容">
+    参数 分享标题 <类型 = 文本型 注释 = "欲设置分享内容的标题">
+    参数 对话框标题 <类型 = 文本型 注释 = "欲设置分享对话框的标题">
+    参数 分享到软件包名 <类型 = 文本型 注释 = "提供要分享到的软件包名,前提是该软件支持接收分享功能,例如QQ、微信都是支持接收分享功能." @默认值 = "">
+    {
+        @ android.content.Intent intent = new android.content.Intent();
+        @ intent.setAction(android.content.Intent.ACTION_SEND);
+        如果 (文本是否为空 (分享到软件包名) == 假)
+        {
+            @  intent.setPackage(@<分享到软件包名>);
+        }
+        @ intent.setType("text/plain");
+        @ intent.putExtra(android.content.Intent.EXTRA_SUBJECT, @<分享标题>);
+        @ intent.putExtra(android.content.Intent.EXTRA_TEXT, @<分享内容>);
+        @ intent = android.content.Intent.createChooser(intent, @<对话框标题>);
+        @ @m<RUN_E>(@<欲操作本对象>.startActivity(intent))
+    }
+
+    方法 分享音乐 <公开 静态 注释 = "调用设备系统自带分享功能分享音乐数据.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 音乐资源 <类型 = 资源标识符类 注释 = "欲设置分享的音乐资源标识符对象">
+    参数 对话框标题 <类型 = 文本型 注释 = "欲设置分享对话框的标题">
+    {
+        @ android.content.Intent intent = new android.content.Intent();
+        @ intent.setAction(android.content.Intent.ACTION_SEND);
+        @ intent.setType("audio/*");
+        @ intent.putExtra(android.content.Intent.EXTRA_STREAM, @<音乐资源>);
+        @ intent = android.content.Intent.createChooser(intent, @<对话框标题>);
+        @ @m<RUN_E>(@<欲操作本对象>.startActivity(intent))
+    }
+
+    方法 分享视频 <公开 静态 注释 = "调用设备系统自带分享功能分享视频数据.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 视频资源 <类型 = 资源标识符类 注释 = "欲设置分享的视频资源标识符对象">
+    参数 对话框标题 <类型 = 文本型 注释 = "欲设置分享对话框的标题">
+    {
+        @ android.content.Intent intent = new android.content.Intent();
+        @ intent.setAction(android.content.Intent.ACTION_SEND);
+        @ intent.setType("video/*");
+        @ intent.putExtra(android.content.Intent.EXTRA_STREAM, @<视频资源>);
+        @ intent = android.content.Intent.createChooser(intent, @<对话框标题>);
+        @ @m<RUN_E>(@<欲操作本对象>.startActivity(intent))
+    }
+
+    方法 打开指定文件 <公开 静态 类型 = 逻辑型 注释 = "  调用系统所支持的程序打开指定文件." 注释 = "  请注意: 如果所欲打开的文件为APK(且安卓运行版本大于24),则需要静态注册权限\"请求安装应用程序\"("
+            注释 = "在窗口或包属性中,添加此权限),后续需要动态申请该权限.如果为其他文件,例如 图像,视频等,则只需要文" 注释 = "件读写权限,无需申请其他权限."
+            返回值注释 = "返回真则表示系统内有支持打开该类型文件的程序,返回假表示系统无法打开." 折叠 @禁止流程检查 = 真
+            @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar"
+            @安卓.附加清单.安卓X忽略 = "<\\@manifest\\@application> \n<provider\n    android:name=\"android.support.v4.content.FileProvider\"\n    android:authorities=\"@sn<startup_package>.fileprovider\"\n    android:exported=\"false\"\n    android:grantUriPermissions=\"true\">\n<meta-data\n        android:name=\"android.support.FILE_PROVIDER_PATHS\"\n        android:resource=\"@xml/voldev_file_paths\" />\n</provider>\n</@application>"
+            @安卓.附加清单.安卓X = "<\\@manifest\\@application> \n\n<provider\n    android:name=\"androidx.core.content.FileProvider\"\n    android:authorities=\"@sn<startup_package>.fileprovider\"\n    android:exported=\"false\"\n    android:grantUriPermissions=\"true\">\n<meta-data\n        android:name=\"android.support.FILE_PROVIDER_PATHS\"\n        android:resource=\"@xml/voldev_file_paths\" />\n</provider>\n\n\n</@application>"
+            @安卓.外部资源.XML数据 = "res\\xml\\voldev_file_paths.xml" @java.导入.安卓X忽略 = "android.support.v4.content.FileProvider"
+            @java.导入.安卓X = "androidx.core.content.FileProvider" @强制依赖 = "高级兼容系列基础类" @安卓.编译时系统需求 = 28>
+    参数 欲操作本对象 <类型 = 安卓窗口 编辑时信息 = "15FFEA, 0, 0, 0">
+    参数 文件路径 <类型 = 文本型 注释 = "提供所欲打开文件完整路径." 编辑时信息 = "15FFEA, 0, 0, 0">
+    参数 文件类型 <类型 = 常用文件类型 注释 = "提供欲打开文件的文件类型,具体类型请查看常量类 \"常用文件类型\"" 编辑时信息 = "15FFEA, 0, 0, 0">
+    {
+        @ try {
+        @     android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
+        @     intent.addCategory("android.intent.category.DEFAULT");
+        @     if(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+        @         intent.setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        @         intent.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION | android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        @         android.net.Uri contentUri =  FileProvider.getUriForFile(@<欲操作本对象>, @<欲操作本对象>.getPackageName () + ".fileprovider",  new java.io.File (@<文件路径>) );
+        @         intent.setDataAndType(contentUri, @<文件类型>);
+        @     }else{
+        @         intent.setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        @         intent.setDataAndType(android.net.Uri.fromFile(new java.io.File(@<文件路径>)), @<文件类型>);
+        @     }
+        @     @<欲操作本对象>.startActivity(intent);
+        @     return true;
+        @ }catch (Exception e) {
+        @     // android.util.Log.e ("VolDev", "openFileErrr：" + e.getMessage ());
+        @     return false;
+        @ }
+    }
+
+    方法 打开指定文件X <公开 静态 类型 = 逻辑型 注释 = "本方法为安卓X版本的打开指定文件,用法和\"打开指定文件\"方法相同." 返回值注释 = "返回真则表示系统内有支持打开该类型文件的程序,返回假表示系统无法打开." 折叠
+            @禁止流程检查 = 真 @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar"
+            @安卓.附加清单.安卓X忽略 = "<\\@manifest\\@application> \n<provider\n    android:name=\"android.support.v4.content.FileProvider\"\n    android:authorities=\"@sn<startup_package>.fileprovider\"\n    android:exported=\"false\"\n    android:grantUriPermissions=\"true\">\n<meta-data\n        android:name=\"android.support.FILE_PROVIDER_PATHS\"\n        android:resource=\"@xml/voldev_file_paths\" />\n</provider>\n</@application>"
+            @安卓.附加清单.安卓X = "<\\@manifest\\@application> \n\n<provider\n    android:name=\"androidx.core.content.FileProvider\"\n    android:authorities=\"@sn<startup_package>.fileprovider\"\n    android:exported=\"false\"\n    android:grantUriPermissions=\"true\">\n<meta-data\n        android:name=\"android.support.FILE_PROVIDER_PATHS\"\n        android:resource=\"@xml/voldev_file_paths\" />\n</provider>\n\n\n</@application>"
+            @安卓.外部资源.XML数据 = "res\\xml\\voldev_file_paths.xml" @java.导入.安卓X忽略 = "android.support.v4.content.FileProvider"
+            @java.导入.安卓X = "androidx.core.content.FileProvider" @强制依赖 = "高级兼容系列基础类" @安卓.编译时系统需求 = 28>
+    参数 欲操作本对象 <类型 = 安卓窗口 编辑时信息 = "110FEE, 0, 0, 0">
+    参数 文件路径 <类型 = 文本型 注释 = "提供所欲打开文件完整路径." 编辑时信息 = "110FEE, 0, 0, 0">
+    参数 文件类型 <类型 = 常用文件类型 注释 = "提供欲打开文件的文件类型,具体类型请查看常量类 \"常用文件类型\"" 编辑时信息 = "110FEE, 0, 0, 0">
+    {
+        @ try {
+        @     android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
+        @     intent.addCategory("android.intent.category.DEFAULT");
+        @     if(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+        @         intent.setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        @         intent.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION | android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        @         android.net.Uri contentUri =  FileProvider.getUriForFile(@<欲操作本对象>, @<欲操作本对象>.getPackageName () + ".fileprovider",  new java.io.File (@<文件路径>) );
+        @         intent.setDataAndType(contentUri, @<文件类型>);
+        @     }else{
+        @         intent.setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        @         intent.setDataAndType(android.net.Uri.fromFile(new java.io.File(@<文件路径>)), @<文件类型>);
+        @     }
+        @     @<欲操作本对象>.startActivity(intent);
+        @     return true;
+        @ }catch (Exception e) {
+        @     return false;
+        @ }
+    }
+
+    方法 打开指定网址 <公开 静态 注释 = "调用系统自带浏览器打开指定网址(如果系统设置了默认浏览器,将会使用该默认设置打开).">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 网址 <类型 = 文本型 注释 = "提供所欲打开网址,如\"https://www.baidu.com\".">
+    {
+        @ android.net.Uri uri = android.net.Uri.parse(@<网址>);
+        @ android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW, uri);
+        @ intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        @ @m<RUN_E>(@<欲操作本对象>.startActivity(intent) )
+    }
+
+    方法 打开指定网址2 <公开 静态 注释 = "调用系统中已安装的指定浏览器打开指定网址.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 浏览器包名 <类型 = 文本型 注释 = "提供所欲使用的浏览器包名,例如:\"com.android.browser\".">
+    参数 浏览器窗口类名 <类型 = 文本型 注释 = "提供所欲使用浏览器的首页窗口类名,例如:\"com.android.browser.BrowserActivity\".">
+    参数 网址 <类型 = 文本型 注释 = "提供所欲打开网址,如\"https://www.baidu.com\".">
+    {
+        @ android.net.Uri uri = android.net.Uri.parse(@<网址>);
+        @ android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW, uri);
+        @ intent.setClassName(@<浏览器包名>, @<浏览器窗口类名>);
+        @ intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        @ @m<RUN_E>( @<欲操作本对象>.startActivity(intent) )
+    }
+
+    方法 打开指定应用 <公开 静态 类型 = 逻辑型 注释 = "提供指定程序包名以启动指定应用程序." 注释 = "注意:必须是当前设备中已安装的程序包,否则将打开失败返回假."
+            注释 = "如果应用依旧无法打开,可以使用\"@安卓.附加清单\"属性解决." 注释 = " <\\@manifest>" 注释 = "  <queries>"
+            注释 = "    <package android:name=\"com.tencent.mm\" />" 注释 = "    <package android:name=\"com.tencent.mobileqq\" />"
+            注释 = "    <package android:name=\"com.xunmeng.pinduoduo\" />"
+            注释 = "    <package android:name=\"com.ss.android.ugc.aweme\" />" 注释 = "  </queries>" 注释 = " </@manifest>"
+            注释 = "上述清单清单中内置了QQ、微信、拼多多和抖音包名." 注释 = "如果要增加其它软件支持清单插入如下内容即可：" 注释 = "     <package android:name=\"目标程序包名\" />"
+            返回值注释 = "打开成功返回真,否则返回假." @禁止流程检查 = 真 @安卓.编译时系统需求 = 33 @安卓.附加清单 = 常用附加清单.权限_查询包信息>
+    参数 欲操作本对象 <类型 = 安卓窗口 注释 = "可空" @默认值 = 空对象>
+    参数 应用包名 <类型 = 文本型>
+    {
+        变量 环境 <参考 类型 = 安卓窗口环境>
+        环境 = (安卓窗口环境)取环境 ()
+        @ android.content.Intent intent = @<环境>.getPackageManager().getLaunchIntentForPackage(@<应用包名>);
+        @ intent.setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED | android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP); 
+        @ @m<BOOL_RUN_E>(@<环境>.startActivity(intent))
+    }
+
+    方法 打开设置页面 <公开 静态 注释 = "打开当前应用程序的设置页面.">
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ android.content.Intent intent = new android.content.Intent();
+        @ intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        @ if (android.os.Build.VERSION.SDK_INT >= 9){
+        @     intent.setAction("android.settings.APPLICATION_DETAILS_SETTINGS");
+        @     intent.setData(android.net.Uri.parse("package:" + @<欲操作本对象>.getPackageName()));
+        @ }else{
+        @     intent.setAction(android.content.Intent.ACTION_VIEW);
+        @     intent.setClassName("com.android.settings", "com.android.setting.InstalledAppDetails");
+        @     intent.putExtra("com.android.settings.ApplicationPkgName", @<欲操作本对象>.getPackageName());  
+        @ }
+        @ @<欲操作本对象>.startActivity(intent);
+    }
+
+    方法 申请文件管理权限 <公开 静态 注释 = "为当前应用程序申请管理外部文件的权限." 注释 = "注意:仅针对API30(安卓11)或以上系统有效." @安卓.权限需求 = 安卓权限.管理外部文件>
+    参数 欲操作本对象 <类型 = 安卓窗口 编辑时信息 = "4AFFB, 0, 0, 0">
+    参数 请求码 <类型 = 整数 注释 = "在\"通知_获得返回数据\"判断" 编辑时信息 = "4AFFB, 0, 0, 0" @默认值 = 95278>
+    {
+        如果 (取安卓系统版本号 () < 30)
+        {
+            返回
+        }
+        开始俘获异常 ()
+        {
+            @ android.content.Intent intent = new android.content.Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
+            @ intent.setData(android.net.Uri.parse("package:" + @<欲操作本对象>.getPackageName()));
+            @ @<欲操作本对象>.startActivityForResult(intent,@<请求码>);
+        }
+        俘获所有异常 ()
+    }
+
+    方法 是否处于分屏模式 <公开 静态 类型 = 逻辑型 注释 = "判断当前窗口是否处于分屏模式(小窗模式也可以判断)." 注释 = "注意:本方法在安卓7及以上系统中有效,安卓7以下均返回假." @安卓.编译时系统需求 = 24
+            @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    {
+        @ if (android.os.Build.VERSION.SDK_INT >= 24)
+        @    return @<欲操作本对象>.isInMultiWindowMode();
+        @ return false;
+    }
+
+    # 常用主题资源ID值 ---
+
+    常量 前景颜色 <公开 类型 = 整数 值 = @android.R.attr.colorForeground>
+    常量 前景反转颜色 <公开 类型 = 整数 值 = @android.R.attr.colorForegroundInverse>
+    常量 背景颜色 <公开 类型 = 整数 值 = @android.R.attr.colorBackground>
+    常量 按下高亮色 <公开 类型 = 整数 值 = @android.R.attr.colorPressedHighlight>
+    常量 长按高亮色 <公开 类型 = 整数 值 = @android.R.attr.colorLongPressedHighlight>
+    常量 焦点高亮色 <公开 类型 = 整数 值 = @android.R.attr.colorFocusedHighlight>
+    常量 多选高亮色 <公开 类型 = 整数 值 = @android.R.attr.colorMultiSelectHighlight>
+    常量 激活高亮色 <公开 类型 = 整数 值 = @android.R.attr.colorActivatedHighlight>
+    常量 ""
+    常量 "// 文本主要颜色"
+    常量 文本主颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorPrimary>
+    常量 文本反转主颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorPrimaryInverse>
+    常量 被禁止文本主颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorPrimaryDisableOnly>
+    常量 被禁止文本反转主颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorPrimaryInverseDisableOnly>
+    常量 未禁止文本主颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorPrimaryNoDisable>
+    常量 未禁止文本反转主颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorPrimaryInverseNoDisable>
+    常量 ""
+    常量 "// 文本副(第二)颜色"
+    常量 文本副颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorSecondary>
+    常量 文本反转副颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorSecondaryInverse>
+    常量 未禁止文本副颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorSecondaryNoDisable>
+    常量 未禁止文本反转副颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorSecondaryInverseNoDisable>
+    常量 ""
+    常量 "// 文本次(第三)颜色"
+    常量 文本次颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorTertiary>
+    常量 文本反转次颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorTertiaryInverse>
+    常量 ""
+    常量 "// 其它文本颜色"
+    常量 提示文本颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorHint>
+    常量 提示文本反转颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorHintInverse>
+    常量 高亮文本颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorHighlight>
+    常量 高亮文本反转颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorHighlightInverse>
+    常量 链接文本颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorLink>
+    常量 链接文本反转颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorLinkInverse>
+    常量 提示对话框列表项文本颜色 <公开 类型 = 整数 值 = @android.R.attr.textColorAlertDialogListItem>
+    常量 编辑框文本颜色 <公开 类型 = 整数 值 = @android.R.attr.editTextColor>
+
+    方法 取主题颜色 <公开 静态 类型 = 整数 注释 = "返回本窗口中所指定主题颜色资源所对应的颜色值" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 安卓窗口>
+    参数 所欲获取颜色资源ID <类型 = 整数 注释 = "提供所欲获取其颜色值的颜色资源ID." 注释 = "常用主题颜色资源ID见本方法前方的相关常量定义.">
+    参数 默认颜色 <类型 = 整数 注释 = "提供当该ID的颜色资源不存在时所返回的颜色值." @默认值 = 颜色类.黑色>
+    {
+        @ android.content.res.TypedArray ary = null;
+        @ try {
+        @     ary = @<欲操作本对象>.getTheme ().obtainStyledAttributes (new int [] { @<所欲获取颜色资源ID> });
+        @     return ary.getColor (0, @<默认颜色>);
+        @ }
+        @ catch (Exception e) {
+        @     return @<默认颜色>;
+        @ }
+        @ finally {
+        @     if (ary != null)
+        @         ary.recycle ();
+        @ }
+
+    }
+
+    # 相关本地代码 ---
+    # @begin
+    #
+    # private static final String cs_strActivityLoadParams = "@activity_params";  // 用作传递参数到被载入窗口
+    #
+    # // 启动一个窗口
+    # public static void sStartNewActivity (final android.content.Context context, final Class clsActivity,
+    #         final android.os.Bundle bundle, final int nRequestCode, final int nAddFlags, final Object... params) {
+    #     @m<RUN_UI_ACTION> (_sStartNewActivity (context, clsActivity, bundle, nRequestCode, nAddFlags,  params))
+    # }
+    #
+    # public static boolean _sStartNewActivity (android.content.Context context, Class clsActivity,
+    #         android.os.Bundle bundle, int nRequestCode, int nAddFlags, Object... params) {
+    #     @dt<全局数据存储器类> objCache = @dt<应用程序>.sGetGlobalDataCache ();  // 获得全局缓冲区对象
+    #     int nParamDataIdentifier = 0;
+    #
+    #     @m<RUN_E> (
+    #         android.content.Intent objIntent = new android.content.Intent (context, clsActivity);
+    #         if (nAddFlags != 0)
+    #             objIntent.addFlags (nAddFlags);
+    #
+    #         if (bundle != null)
+    #             objIntent.putExtras (bundle);
+    #
+    #         if (params != null && params.length > 0) {
+    #             nParamDataIdentifier = objCache.Push (params);  // 压入待传递参数数据
+    #             objIntent.putExtra (cs_strActivityLoadParams, nParamDataIdentifier);  // 传递窗口载入参数数据
+    #         }
+    #
+    #         if (nRequestCode != 0 && context instanceof android.app.Activity)  // 需要返回值且调用方为窗口?
+    #             ((android.app.Activity)context).startActivityForResult (objIntent, nRequestCode);
+    #         else
+    #             context.startActivity (objIntent);
+    #         return true)
+    #
+    #     // 如果出错,清除可能被记录的所有数据.
+    #     objCache.Remove (nParamDataIdentifier);
+    #     return false;
+    # }
+    #
+    # @end
+}
+
+类 窗口方向 <公开 折叠 @文档 = "category = \"窗口.辅助类\"" @常量类 = 整数>
+{
+    常量 "//默认" <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSET 注释 = "由系统默认决定.">
+    常量 自动选择 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED 注释 = "未指定屏幕方向, 自动选择一个合适的方向.">
+    常量 横屏 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE 注释 = "设备宽度大于高度时的方向.">
+    常量 竖屏 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT 注释 = "设备高度大于宽度时的方向.">
+    常量 跟随设置 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_USER
+            注释 = "如果用户在系统设置中选择了自动旋转屏幕功能, 则 窗口 会随着设备的物理旋转而自动改变其屏幕方向(横屏或竖屏)."
+            注释 = "如果用户禁用了自动旋转屏幕并手动选择了一个固定的方向, 那么 窗口 将按照用户的这一选择来显示内容,即使设备实际物理位置发生变化.">
+    常量 与前窗口相同 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_BEHIND 注释 = "与前一个窗口保持相同的方向.">
+    常量 自动旋转 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR 注释 = "基于设备传感器(如陀螺仪)自动旋转屏幕方向.">
+    常量 禁止自动旋转 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_NOSENSOR 注释 = "禁止根据传感器改变屏幕方向, 只允许固定或用户设定的方向.">
+    常量 自动横屏 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE 注释 = "当设备处于横屏状态时, 根据传感器自动切换横屏方向.">
+    常量 自动竖屏 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT 注释 = "当设备处于竖屏状态时, 根据传感器自动切换竖屏方向.">
+    常量 反向横屏 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE 注释 = "反转横屏方向.">
+    常量 反向竖屏 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT 注释 = "反转竖屏方向.">
+    常量 自由旋转 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR 注释 = "允许全范围的自由旋转, 完全依赖于传感器."
+            注释 = "无论用户如何旋转设备,窗口 都会跟随设备的实际物理方向进行动态切换横竖屏, 并且可以包括所有可能的角度变化, 而不局限于传统意义上的四个主要方位(正常横屏、正常竖屏、反向横屏、反向竖屏)."
+            注释 = "这对于需要灵活适应任意手持或摆放角度的应用程序特别有用, 例如全景浏览应用、VR应用或其他依赖于全方位旋转交互的应用场景.">
+    常量 始终横屏 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE
+            注释 = "在用户开启了自动旋转屏幕功能的情况下, 无论手机方向如何窗口都始终为横向(无论正反)." 注释 = "如果用户关闭了自动旋转屏幕功能, 并手动选择了横屏方向, 则 窗口 会固定在用户选择的那个横屏方向上.">
+    常量 始终竖屏 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT
+            注释 = "在用户开启了自动旋转屏幕功能的情况下, 无论手机方向如何窗口都始终为竖屏(无论正反)." 注释 = "如果用户关闭了自动旋转屏幕功能, 并手动选择了竖屏方向, 则 窗口 会固定在用户选择的那个竖屏方向上.">
+    常量 自由选择 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+            注释 = "这意味着该 窗口 允许用户在所有可能的方向中自由切换, 包括但不限于正常横屏、正常竖屏、反向横屏、反向竖屏以及设备在三维空间中的任意旋转角度.">
+    常量 锁定 <公开 值 = @android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LOCKED 注释 = "锁定当前屏幕方向,不允许任何更改.">
+}
+
+# ===
+
+类 通知类 <公开 注释 = "调用\"通知管理器\"的\"创建通知()\"方法可以创建本对象." @别名 = "android.app.Notification" @禁止创建对象 = 真>
+
+类 安卓服务 <公开 基础类 = 安卓非窗口环境 注释 = "\"服务\"安卓程序部件基础类" 注释 = "注意: 本类或其继承类也可以用作用户程序\"启动类\"的基础类,但是由于此时应用程序没有启动窗口,"
+        注释 = "因此程序安装后在安卓设备桌面上将没有启动图标,这是正常的,此时用户程序只能依靠所监听的广播" 注释 = "或者其它应用程序主动调用来激活." @文档 = "category = \"服务.辅助类\""
+        @输出名 = "@AndComService" @别名 = "android.app.Service" @禁止创建对象 = 真>
+{
+    方法 启用前台通知 <公开 静态 注释 = "请注意:调用此方法不会将服务本身置于启动状态,虽然名称听起来很像." 注释 = "您必须始终首先调用\"启动服务()\"以告诉系统它应该保持服务运行,然后使用此方法告诉它让它更努力地运行."
+            @嵌入式方法 = "">
+    参数 当前对象 <类型 = 安卓服务>
+    参数 通知ID <类型 = 整数 注释 = "提供通知管理器中的通知ID.">
+    参数 通知对象 <类型 = 通知类 注释 = "调用\"通知管理器\"的\"创建通知()\"方法可以创建本对象.">
+    {
+        @ @<当前对象>.startForeground(@<通知ID>,@<通知对象>)
+    }
+
+    方法 停止前台通知 <公开 静态 注释 = "本方法主要用于操作由\"启用前台通知\"方法显示的通知消息." 折叠 @禁止流程检查 = 真 @安卓.编译时系统需求 = 24>
+    参数 当前对象 <类型 = 安卓服务>
+    参数 服务停止标记 <类型 = 整数 注释 = "可选值1、2." 注释 = "提供1：则\"启用前台通知\"显示的通知将被取消并从显示中删除."
+            注释 = "提供2：则\"启用前台通知\"显示的通知将将从服务的生命周期中分离,即使服务停止并被销毁,通知仍将显示.">
+    {
+        @ @m<RUN_API>(24,@<当前对象>.stopForeground(@<服务停止标记>))
+    }
+}
+
+# ===
+
+类 安卓广播接收器 <公开 注释 = "\"广播接收器\"安卓程序部件基础类" 注释 = "注意: 本类或其继承类也可以用作用户程序\"启动类\"的基础类,但是由于此时应用程序没有启动窗口,"
+        注释 = "因此程序安装后在安卓设备桌面上将没有启动图标,这是正常的,此时用户程序只能依靠所监听的广播" 注释 = "或者其它应用程序主动调用来激活." 折叠 @文档 = "category = \"广播接收.辅助类\""
+        @输出名 = "@AndComBroadcastReceiver" @别名 = "android.content.BroadcastReceiver" @禁止创建对象 = 真>
+{
+
+    # 属性 ---
+
+    方法 结果代码 <公开 静态 属性读 类型 = 整数 注释 = "  返回当前所设置的结果代码值,仅在当前广播为有序广播时有效." 注释 = "  结果代码值可以在发送有序广播时指定其初始值,还可以在广播接收器中直接设置."
+            注释 = "该值会被传递到下一个有序广播接收器." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 安卓广播接收器 注释 = "提供欲处理的安卓广播接收器对象">
+    {
+        @ @<欲处理的本对象>.getResultCode ()
+    }
+
+    方法 结果代码 <公开 静态 属性写 注释 = "设置当前结果代码值,仅在当前广播为有序广播时有效." 注释 = "所设置结果代码值会被传递到下一个有序广播接收器." "">
+    参数 欲处理的本对象 <类型 = 安卓广播接收器 注释 = "提供欲处理的安卓广播接收器对象">
+    参数 结果代码值 <类型 = 整数 注释 = "提供所欲设置的结果代码值,该值会被传递到下一个有序广播接收器." "">
+    {
+        如果 (欲处理的本对象.为有序广播 ())
+        {
+            @ @<欲处理的本对象>.setResultCode (@<结果代码值>);
+        }
+    }
+
+    方法 结果文本 <公开 静态 属性读 类型 = 文本型 注释 = "  返回当前所设置的结果文本值,仅在当前广播为有序广播时有效." 注释 = "  结果文本值可以在发送有序广播时指定其初始值,还可以在广播接收器中直接设置."
+            注释 = "该值会被传递到下一个有序广播接收器." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 安卓广播接收器 注释 = "提供欲处理的安卓广播接收器对象">
+    {
+        @ @<欲处理的本对象>.getResultData ()
+    }
+
+    方法 结果文本 <公开 静态 属性写 注释 = "设置当前结果文本值,仅在当前广播为有序广播时有效." 注释 = "所设置结果文本值会被传递到下一个有序广播接收器." "">
+    参数 欲处理的本对象 <类型 = 安卓广播接收器 注释 = "提供欲处理的安卓广播接收器对象">
+    参数 结果文本值 <类型 = 文本型 注释 = "提供所欲设置的结果文本值,该值会被传递到下一个有序广播接收器." "">
+    {
+        如果 (欲处理的本对象.为有序广播 ())
+        {
+            @ @<欲处理的本对象>.setResultData (@<结果文本值>);
+        }
+    }
+
+    方法 结果数据包 <公开 静态 属性读 类型 = 数据包类 注释 = "  返回当前所设置的结果数据包内容,仅在当前广播为有序广播时有效." 注释 = "  结果数据包值可以在发送有序广播时指定其初始内容,还可以在广播接收器中直接设置."
+            注释 = "该值会被传递到下一个有序广播接收器." @禁止流程检查 = 真>
+    参数 欲处理的本对象 <类型 = 安卓广播接收器 注释 = "提供欲处理的安卓广播接收器对象">
+    {
+        @ return @<欲处理的本对象>.getResultExtras (false);
+    }
+
+    方法 结果数据包 <公开 静态 属性写 注释 = "设置当前结果数据包内容,仅在当前广播为有序广播时有效." 注释 = "所设置结果数据包内容会被传递到下一个有序广播接收器." "">
+    参数 欲处理的本对象 <类型 = 安卓广播接收器 注释 = "提供欲处理的安卓广播接收器对象">
+    参数 结果数据包内容 <类型 = 数据包类 注释 = "提供所欲设置的结果数据包内容,该内容会被传递到下一个有序广播接收器." "">
+    {
+        如果 (欲处理的本对象.为有序广播 ())
+        {
+            @ @<欲处理的本对象>.setResultExtras (@<结果数据包内容>);
+        }
+    }
+
+    # 普通方法 ---
+
+    方法 为有序广播 <公开 静态 类型 = 逻辑型 注释 = "返回当前所接收到的广播是否为有序广播" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 安卓广播接收器 注释 = "提供欲处理的安卓广播接收器对象">
+    {
+        @ @<欲处理的本对象>.isOrderedBroadcast ()
+    }
+
+    方法 中止有序广播 <公开 静态 注释 = "如果当前所接收到的是有序广播,则中止其继续向下一个广播接收器传递.">
+    参数 欲处理的本对象 <类型 = 安卓广播接收器 注释 = "提供欲处理的安卓广播接收器对象">
+    {
+        @ if (@<欲处理的本对象>.isOrderedBroadcast ())
+        @     @<欲处理的本对象>.abortBroadcast ();
+    }
+
+    方法 广播是否已被中止 <公开 静态 注释 = "返回当前是否已经调用了\"中止有序广播\"中止了当前有序广播的传递" @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 安卓广播接收器 注释 = "提供欲处理的安卓广播接收器对象">
+    {
+        @ @<欲处理的本对象>.getAbortBroadcast ()
+    }
+}
+
+# ===
+
+类 安卓窗口环境 <公开 基础类 = 安卓环境 注释 = "提供安卓窗口类程序部件的上下文信息" @别名 = "android.content.Context" @禁止创建对象 = 真 @禁止静态 = 真>
+{
+    方法 启动安卓窗口 <公开 静态 注释 = "执行所指定的动作,启动一个安卓窗口.">
+    参数 欲处理的本对象 <类型 = 安卓窗口环境>
+    参数 启动信息 <类型 = 启动信息类 注释 = "提供所欲启动窗口的启动信息">
+    参数 启动参数 <类型 = 数据包类 注释 = "提供所欲启动窗口的相关启动参数,为空对象表示无." @默认值 = 空对象>
+    {
+        如果 (启动参数 == 空对象)
+        {
+            @ @<欲处理的本对象>.startActivity (@<启动信息>);
+        }
+        否则
+        {
+            @ @<欲处理的本对象>.startActivity (@<启动信息>, @<启动参数>);
+        }
+    }
+
+    方法 是否拥有权限 <公开 静态 类型 = 整数 注释 = "检查当前所运行的程序是否被系统授予指定权限." 返回值注释 = "返回0则表示权限被许可,非0则表示无权限." @嵌入式方法 = "">
+    参数 欲处理的本对象 <类型 = 安卓窗口环境>
+    参数 权限 <类型 = 文本型 注释 = "提供所欲检查的权限,例如 安卓权限.写外部储存">
+    {
+        @ @<欲处理的本对象>.checkPermission(@<权限>, android.os.Process.myPid(), android.os.Process.myUid())
+    }
+}
+
+# ---
+
+类 安卓非窗口环境 <公开 基础类 = 安卓环境 注释 = "提供安卓非窗口类程序部件的上下文信息" @别名 = "android.content.Context" @禁止创建对象 = 真 @禁止静态 = 真>
+{
+
+    # 方法 ---
+
+    方法 载入窗口 <公开 静态 类型 = 逻辑型 注释 = "从非窗口环境中载入一个窗口" 返回值注释 = "成功返回真,失败返回假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓非窗口环境>
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "  提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 附带数据包 <类型 = 数据包类 注释 = "  提供欲传递到被载入窗口的\"通知_被创建\"方法的\"启动信息\"参数内的附带数据" 注释 = "包(可调用其\"取附带数据包\"方法取出),空对象表示无." @默认值 = 空对象>
+    {
+        @ @dt<安卓窗口>.sStartNewActivity (@<欲操作本对象>, @<欲载入窗口类>.class, @<附带数据包>, 0, android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+
+    方法 载入窗口2 <公开 静态 类型 = 逻辑型 注释 = "从非窗口环境中载入一个窗口" 返回值注释 = "成功返回真,失败返回假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓非窗口环境>
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 欲传递参数 <注释 = "提供欲传递到被载入窗口的\"通知_被创建\"方法的所有参数数据" 注释 = "如果所传递数据不涉及到对象型数据,尽量使用\"载入窗口\"方法的\"附带数据包\"参数传递." @匹配类型 = 所有类型
+            @可扩展 = "">
+    {
+        @ @dt<安卓窗口>.sStartNewActivity (@<欲操作本对象>, @<欲载入窗口类>.class, null, 0, android.content.Intent.FLAG_ACTIVITY_NEW_TASK, @<欲传递参数>)
+    }
+}
+
+# ---
+
+类 安卓环境 <公开 注释 = "提供安卓程序部件的上下文信息" 折叠 @别名 = "android.content.Context" @禁止创建对象 = 真 @禁止静态 = 真>
+{
+
+    # 服务类型常量---
+
+    常量 蓝牙服务 <公开 类型 = 文本型 值 = "bluetooth" 注释 = "注:API18或以上才可使用该常量.">
+    常量 NFC服务 <公开 类型 = 文本型 值 = "nfc">
+    常量 USB服务 <公开 类型 = 文本型 值 = "usb">
+    常量 WIFI服务 <公开 类型 = 文本型 值 = "wifi">
+    常量 WIFI管理服务 <公开 类型 = 文本型 值 = "wifiaware" 注释 = "注:API26或以上才可使用该常量.">
+    常量 WIFI测距服务 <公开 类型 = 文本型 值 = "wifirtt" 注释 = "注:API28或以上才可使用该常量.">
+    常量 WIFI对等网络服务 <公开 类型 = 文本型 值 = "wifip2p">
+    常量 网络状态服务 <公开 类型 = 文本型 值 = "netstats" 注释 = "注:API23或以上才可使用该常量.">
+    常量 网络连接服务 <类型 = 文本型 值 = "connectivity">
+    常量 网络服务发现 <公开 类型 = 文本型 值 = "servicediscovery">
+    常量 通知服务 <公开 类型 = 文本型 值 = "notification">
+    常量 电源服务 <公开 类型 = 文本型 值 = "power">
+    常量 打印机服务 <公开 类型 = 文本型 值 = "print" 注释 = "注:API19或以上才可使用该常量.">
+    常量 权限限制服务 <公开 类型 = 文本型 值 = "restrictions" 注释 = "注:API21或以上才可使用该常量.">
+    常量 搜索服务 <公开 类型 = 文本型 值 = "search">
+    常量 传感器服务 <公开 类型 = 文本型 值 = "sensor">
+    常量 快捷方式服务 <公开 类型 = 文本型 值 = "shortcut" 注释 = "注:API25或以上才可使用该常量.">
+    常量 系统储存服务 <公开 类型 = 文本型 值 = "storage">
+    常量 系统储存统计服务 <公开 类型 = 文本型 值 = "storagestats" 注释 = "注:API26或以上才可使用该常量.">
+    常量 系统健康指标服务 <公开 类型 = 文本型 值 = "systemhealth" 注释 = "注:API24或以上才可使用该常量.">
+    常量 电信服务 <公开 类型 = 文本型 值 = "telecom" 注释 = "注:API21或以上才可使用该常量.">
+    常量 电话服务 <公开 类型 = 文本型 值 = "phone">
+    常量 电话预订服务 <公开 类型 = 文本型 值 = "telephony_subscription_service" 注释 = "注:API22或以上才可使用该常量.">
+    常量 文本分类服务 <公开 类型 = 文本型 值 = "textclassification" 注释 = "注:API26或以上才可使用该常量.">
+    常量 文字服务 <公开 类型 = 文本型 值 = "textservices">
+    常量 电视交互服务 <公开 类型 = 文本型 值 = "tv_input" 注释 = "注:API21或以上才可使用该常量.">
+    常量 用户界面模式服务 <公开 类型 = 文本型 值 = "uimode">
+    常量 设备使用情况统计服务 <公开 类型 = 文本型 值 = "usagestats" 注释 = "注:API22或以上才可使用该常量.">
+    常量 多用户管理服务 <公开 类型 = 文本型 值 = "user">
+    常量 振动器服务 <公开 类型 = 文本型 值 = "vibrator">
+    常量 壁纸服务 <公开 类型 = 文本型 值 = "wallpaper">
+    常量 窗口管理器服务 <公开 类型 = 文本型 值 = "window">
+    常量 无障碍管理服务 <公开 类型 = 文本型 值 = "accessibility">
+    常量 账户控制服务 <公开 类型 = 文本型 值 = "account">
+    常量 窗口服务 <公开 类型 = 文本型 值 = "activity">
+    常量 闹钟服务 <公开 类型 = 文本型 值 = "alarm">
+    常量 桌面工具服务 <公开 类型 = 文本型 值 = "appwidget" 注释 = "注:API21或以上才可使用该常量.">
+    常量 应用跟踪服务 <公开 类型 = 文本型 值 = "appops" 注释 = "注:API19或以上才可使用该常量.">
+    常量 音频服务 <公开 类型 = 文本型 值 = "audio">
+    常量 电池管理服务 <公开 类型 = 文本型 值 = "batterymanager" 注释 = "注:API21或以上才可使用该常量.">
+    常量 相机服务 <公开 类型 = 文本型 值 = "camera" 注释 = "注:API21或以上才可使用该常量.">
+    常量 字幕管理服务 <公开 类型 = 文本型 值 = "captioning" 注释 = "注:API19或以上才可使用该常量.">
+    常量 阅读载体服务 <公开 类型 = 文本型 值 = "carrier_config" 注释 = "注:API23或以上才可使用该常量.">
+    常量 剪贴板服务 <公开 类型 = 文本型 值 = "clipboard">
+    常量 配套设备服务 <公开 类型 = 文本型 值 = "companiondevice" 注释 = "注:API26或以上才可使用该常量.">
+    常量 红外线服务 <公开 类型 = 文本型 值 = "consumer_ir" 注释 = "注:API19或以上才可使用该常量.">
+    常量 配置文件交叉服务 <公开 类型 = 文本型 值 = "crossprofileapps" 注释 = "注:API28或以上才可使用该常量.">
+    常量 设备策略服务 <公开 类型 = 文本型 值 = "device_policy">
+    常量 显示设备交互服务 <公开 类型 = 文本型 值 = "display">
+    常量 网络下载服务 <公开 类型 = 文本型 值 = "download">
+    常量 诊断记录日志服务 <公开 类型 = 文本型 值 = "dropbox">
+    常量 ESIM服务 <公开 类型 = 文本型 值 = "euicc" 注释 = "设备的eUICC(嵌入式SIM),国内通常不支持." 注释 = "注:API28或以上才可使用该常量.">
+    常量 指纹管理服务 <公开 类型 = 文本型 值 = "fingerprint" 注释 = "注:API23或以上才可使用该常量.">
+    常量 硬件性能服务 <公开 类型 = 文本型 值 = "hardware_properties" 注释 = "注:API24或以上才可使用该常量.">
+    常量 输入法服务 <公开 类型 = 文本型 值 = "input_method">
+    常量 输入设备交互服务 <公开 类型 = 文本型 值 = "input">
+    常量 IPSEC服务 <公开 类型 = 文本型 值 = "ipsec" 注释 = "注:API28或以上才可使用该常量.">
+    常量 后台任务管理服务 <公开 类型 = 文本型 值 = "jobscheduler" 注释 = "注:API21或以上才可使用该常量.">
+    常量 键盘锁服务 <公开 类型 = 文本型 值 = "keyguard">
+    常量 启动器程序服务 <公开 类型 = 文本型 值 = "launcherapps" 注释 = "注:API21或以上才可使用该常量.">
+    常量 布局服务 <公开 类型 = 文本型 值 = "layout_inflater">
+    常量 定位服务 <公开 类型 = 文本型 值 = "location">
+    常量 媒体投影服务 <公开 类型 = 文本型 值 = "media_projection" 注释 = "注:API21或以上才可使用该常量.">
+    常量 媒体路由服务 <公开 类型 = 文本型 值 = "media_router">
+    常量 媒体会话服务 <公开 类型 = 文本型 值 = "media_session" 注释 = "注:API21或以上才可使用该常量.">
+    常量 MIDI服务 <公开 类型 = 文本型 值 = "midi" 注释 = "注:API23或以上才可使用该常量.">
+
+    方法 取内容访问对象 <公开 静态 类型 = 内容访问类 注释 = "获取对内容模型访问的对象." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 安卓环境 @默认值 = 空对象>
+    {
+        @ return (@<欲操作本对象>==null ? @dt<应用程序>.sGetApp().getContentResolver() : @<欲操作本对象>.getContentResolver());
+    }
+
+    方法 取环境 <公开 静态 类型 = 安卓环境 注释 = "取当前安卓环境对象" @嵌入式方法 = "">
+    {
+        @ @dt<应用程序>.sGetApp()
+    }
+
+    方法 获取系统服务 <公开 静态 类型 = 对象类 注释 = "按名称获取系统级服务对象" 返回值注释 = "如果服务不存在,将返回空对象." @嵌入式方法 = "">
+    参数 欲处理本对象 <类型 = 安卓环境>
+    参数 服务名 <类型 = 文本型 注释 = "欲获取的服务名.">
+    {
+        @ @<欲处理本对象>.getSystemService (@<服务名>)
+    }
+
+    方法 取程序包管理器 <公开 静态 类型 = 程序包管理器类 注释 = "获取程序包管理器对象" @嵌入式方法 = "">
+    参数 欲处理本对象 <类型 = 安卓环境>
+    {
+        @ @<欲处理本对象>.getPackageManager ()
+    }
+
+    方法 取软件包名 <公开 静态 类型 = 文本型 注释 = "取当前软件包名." @嵌入式方法 = "">
+    参数 欲处理本对象 <类型 = 安卓环境>
+    {
+        @ @<欲处理本对象>.getPackageName ()
+    }
+
+    方法 取软件名称 <公开 静态 类型 = 文本型 注释 = "获取指定应用的程序名称">
+    参数 欲处理本对象 <类型 = 安卓环境>
+    参数 应用包名 <类型 = 文本型 注释 = "填写要取的应用包名,如果忽略默认填写当前程序包名." @默认值 = "">
+    {
+        如果 (文本是否为空 (应用包名))
+        {
+            应用包名 = 欲处理本对象.取软件包名 ()
+        }
+        返回 (取程序包管理器 (欲处理本对象).取指定程序信息 (应用包名).载入当前程序标签文本 ())
+    }
+
+    方法 应用是否安装 <公开 静态 类型 = 逻辑型 注释 = "判断某个应用是否安装,如果已经安装则返回真.">
+    参数 欲处理本对象 <类型 = 安卓环境>
+    参数 判断的应用包名 <类型 = 文本型 注释 = "比如\"com.autonavi.minimap\"用于判断高德地图是否安装.">
+    {
+        开始俘获异常 ()  // 必须抓异常
+        {
+            变量 程序包 <参考 类型 = 程序包信息类>
+            程序包 = 取程序包管理器 (欲处理本对象).取程序包信息 (判断的应用包名, 0)
+            返回 (程序包 != 空对象)
+        }
+        俘获所有异常 ()
+        返回 (假)
+    }
+
+    方法 取导航栏高度 <公开 静态 类型 = 整数 注释 = "获取虚拟按键导航栏高度." 注释 = "当不存在导航栏时会获取全面屏手势指示线的高度." @禁止流程检查 = 真>
+    参数 欲处理本对象 <类型 = 安卓环境>
+    {
+        @  int result = 0;
+        @  android.content.res.Resources res = @<欲处理本对象>.getResources();
+        @  int resourceId = res.getIdentifier("navigation_bar_height", "dimen", "android");
+        @  if (resourceId > 0) { result = res.getDimensionPixelSize(resourceId); }
+        @  return result;
+    }
+}
+
+类 安卓ID <公开 注释 = "记录了常用的安卓ID,某些第三方库会内置一些常用ID用于设置和获取信息." 注释 = "这些ID在火山中的使用方式为\"组件名称.ID=XXX\".">
+{
+    常量 添加到词典 <公开 类型 = 整数 值 = @android.R.id.addToDictionary 注释 = "用于\"添加到用户词典\"操作的视图 ID（如输入法建议）">
+    常量 自动填充 <公开 类型 = 整数 值 = @android.R.id.autofill 注释 = "用于自动填充（Autofill）功能的控件 ID">
+    常量 背景 <公开 类型 = 整数 值 = @android.R.id.background 注释 = "通用背景容器的 ID，常用于布局根视图.">
+    常量 按钮1 <公开 类型 = 整数 值 = @android.R.id.button1 注释 = "对话框中的第一个按钮">
+    常量 按钮2 <公开 类型 = 整数 值 = @android.R.id.button2 注释 = "对话框中的第二个按钮">
+    常量 按钮3 <公开 类型 = 整数 值 = @android.R.id.button3 注释 = "对话框中的第三个按钮">
+    常量 多选框 <公开 类型 = 整数 值 = @android.R.id.checkbox 注释 = "多选框组件ID">
+    常量 关闭按钮 <公开 类型 = 整数 值 = @android.R.id.closeButton 注释 = "用于关闭对话框或窗口的按钮">
+    常量 内容 <公开 类型 = 整数 值 = @android.R.id.content 注释 = "通常指对话框或窗口主要内容区域">
+    常量 复制 <公开 类型 = 整数 值 = @android.R.id.copy 注释 = "文本操作菜单中的复制按钮ID">
+    常量 复制链接 <公开 类型 = 整数 值 = @android.R.id.copyUrl 注释 = "用于复制 URL 的操作项">
+    常量 自定义区域 <公开 类型 = 整数 值 = @android.R.id.custom 注释 = "自定义对话框内容的容器 ID">
+    常量 剪切 <公开 类型 = 整数 值 = @android.R.id.cut 注释 = "文本操作菜单中的剪切按钮 ID">
+    常量 编辑 <公开 类型 = 整数 值 = @android.R.id.edit 注释 = "用于编辑操作的视图 ID">
+    常量 空视图 <公开 类型 = 整数 值 = @android.R.id.empty 注释 = "当数据为空时显示的占位组件">
+    常量 提示文本 <公开 类型 = 整数 值 = @android.R.id.hint 注释 = "显示输入提示的文本框ID">
+    常量 主页 <公开 类型 = 整数 值 = @android.R.id.home 注释 = "导航到主页的操作控件">
+    常量 图标 <公开 类型 = 整数 值 = @android.R.id.icon 注释 = "显示图标的图片框ID">
+    常量 图标1 <公开 类型 = 整数 值 = @android.R.id.icon1 注释 = "辅助图标1（如对话框左侧图标）">
+    常量 图标2 <公开 类型 = 整数 值 = @android.R.id.icon2 注释 = "辅助图标2（如右侧操作图标）">
+    常量 图标容器 <公开 类型 = 整数 值 = @android.R.id.icon_frame 注释 = "包裹图标的容器">
+    常量 输入框 <公开 类型 = 整数 值 = @android.R.id.input 注释 = "主输入控件">
+    常量 列表 <公开 类型 = 整数 值 = @android.R.id.list 注释 = "通用列表组件">
+    常量 列表容器 <公开 类型 = 整数 值 = @android.R.id.list_container 注释 = "包裹列表的容器组件">
+    常量 遮罩 <公开 类型 = 整数 值 = @android.R.id.mask 注释 = "用于蒙版或半透明覆盖层的组件ID">
+    常量 消息 <公开 类型 = 整数 值 = @android.R.id.message 注释 = "提示信息ID">
+    常量 导航栏背景 <公开 类型 = 整数 值 = @android.R.id.navigationBarBackground 注释 = "系统导航栏背景图层">
+    常量 粘贴 <公开 类型 = 整数 值 = @android.R.id.paste 注释 = "文本操作菜单中的\"粘贴\"按钮">
+    常量 以纯文本粘贴 <公开 类型 = 整数 值 = @android.R.id.pasteAsPlainText 注释 = "粘贴时去除格式的选项 ID">
+    常量 进度条 <公开 类型 = 整数 值 = @android.R.id.progress 注释 = "用于进度条组件">
+    常量 重做 <公开 类型 = 整数 值 = @android.R.id.redo 注释 = "编辑操作中的\"重做\"功能按钮">
+    常量 替换文本 <公开 类型 = 整数 值 = @android.R.id.replaceText 注释 = "查找与替换功能中的\"替换\"输入框">
+    常量 全选 <公开 类型 = 整数 值 = @android.R.id.selectAll 注释 = "文本选择中的\"全选\"操作项ID">
+    常量 已选图标 <公开 类型 = 整数 值 = @android.R.id.selectedIcon 注释 = "表示当前选中项的图标ID">
+    常量 分享文本 <公开 类型 = 整数 值 = @android.R.id.shareText 注释 = "分享操作的菜单项或按钮ID">
+    常量 状态栏背景 <公开 类型 = 整数 值 = @android.R.id.statusBarBackground 注释 = "系统状态栏的背景图层ID">
+    常量 摘要 <公开 类型 = 整数 值 = @android.R.id.summary 注释 = "显示摘要信息的组件ID">
+    常量 开关 <公开 类型 = 整数 值 = @android.R.id.switch_widget 注释 = "用于开关组件ID">
+    常量 文本1 <公开 类型 = 整数 值 = @android.R.id.text1 注释 = "通用文本控件1,常用于列表项主标题.">
+    常量 文本2 <公开 类型 = 整数 值 = @android.R.id.text2 注释 = "通用文本控件2,常用于副标题或描述.">
+    常量 文本辅助 <公开 类型 = 整数 值 = @android.R.id.textAssist 注释 = "辅助描述功能的组件ID">
+    常量 标题 <公开 类型 = 整数 值 = @android.R.id.title 注释 = "显示标题的组件ID">
+    常量 撤销 <公开 类型 = 整数 值 = @android.R.id.undo 注释 = "编辑操作中的\"撤销\"按钮ID">
+}
+
+类 安卓动画样式 <公开 注释 = "记录了安卓内置的动画效果">
+{
+    常量 窗口动画 <公开 类型 = 整数 值 = @android.R.style.Animation_Activity 注释 = "窗口切换默认动画效果">
+    常量 对话框动画 <公开 类型 = 整数 值 = @android.R.style.Animation_Dialog 注释 = "对话框显示和关闭的默认动画效果">
+    常量 输入法动画 <公开 类型 = 整数 值 = @android.R.style.Animation_InputMethod 注释 = "输入法弹出和关闭默认动画效果">
+    常量 提示框动画 <公开 类型 = 整数 值 = @android.R.style.Animation_Toast 注释 = "提示框弹出和关闭默认动画效果">
+    常量 淡入淡出动画 <公开 类型 = 整数 值 = @android.R.style.Animation_Translucent 注释 = "透明形式的淡入淡出动画">
+}

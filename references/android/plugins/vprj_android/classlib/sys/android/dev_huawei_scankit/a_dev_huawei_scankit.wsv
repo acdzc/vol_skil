@@ -1,0 +1,1138 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.设备.扫码服务 <注释 = "提供了二维码条码扫描和生成支持" 编辑时信息 = "208FDF, 0, 0, 0">
+
+类 华为扫码类 <公开 注释 = "华为统一扫码介绍："
+        注释 = "   1. 支持13种码格式: QR Code、Date Matrix、PDF417、Aztec、EAN-8、EAN-13、UPC-A、UPC-E、Codabar、Code 39、Code 93、Code 128、 ITF-14;"
+        注释 = "   2. 复杂场景识别增强: 在低光照、反光、污损、畸变/形变、模糊等场景下均能获得较好的识别效果;" 注释 = "   3. 自动放大: 支持对远距离码的检测和自适应放大等."
+        注释 = "   详情请看华为统一扫码服务官网：https://developer.huawei.com/consumer/cn/hms/huawei-scankit" 注释 = "   2025-8-4升级2.12.0.301版本." 折叠
+        编辑时信息 = "CEFF3, 0, 0, 0" @安卓.外部库.安卓X忽略 = "libs\\com.huawei.agconnect\\agconnect-core-1.7.2.300.aar"
+        @安卓.外部库.安卓X忽略 = "libs\\com.huawei.android.hms\\security-base-1.1.5.308.aar\nlibs\\com.huawei.android.hms\\security-encrypt-1.2.0.303.aar\nlibs\\com.huawei.android.hms\\security-ssl-1.2.0.300.aar"
+        @安卓.外部库.安卓X忽略 = "libs\\com.huawei.hms\\dynamic-api-1.0.24.300.aar\nlibs\\com.huawei.hms\\hatool-6.8.0.300.aar\nlibs\\com.huawei.hms\\network-common-6.0.7.300.aar\nlibs\\com.huawei.hms\\network-framework-compat-6.0.7.300.aar\nlibs\\com.huawei.hms\\network-grs-6.0.7.300.aar\nlibs\\com.huawei.hms\\scanplus-2.11.0.300.aar"
+        @安卓.使用D8生成DEX = 真 @安卓.权限需求 = 安卓权限.读外部照片 @安卓.权限需求 = 安卓权限.管理外部文件 @安卓.权限需求 = 安卓权限.访问摄像头 @安卓.权限需求 = 安卓权限.访问振动器
+        @安卓.附加清单 = 常用附加清单.摄像头 @安卓.附加清单 = 常用附加清单.摄像头自动对焦
+        @java.导入 = "com.huawei.hms.hmsscankit.ScanUtil\ncom.huawei.hms.ml.scan.HmsScanFrame\ncom.huawei.hms.ml.scan.HmsScanFrameOptions"
+        @强制依赖 = "兼容系列基础类\n高级兼容系列基础类" @安卓.外部库.安卓X = "androidX_libs\\com.huawei.agconnect\\agconnect-core-1.7.2.300.aar"
+        @安卓.外部库.安卓X = "androidX_libs\\com.huawei.android.hms\\security-base-1.2.0.306.aar\nandroidX_libs\\com.huawei.android.hms\\security-encrypt-1.2.0.307.aar\nandroidX_libs\\com.huawei.android.hms\\security-ssl-1.2.0.307.aar"
+        @安卓.外部库.安卓X = "androidX_libs\\com.huawei.hms\\dynamic-api-1.0.24.300.aar\nandroidX_libs\\com.huawei.hms\\hatool-6.11.0.301.aar\nandroidX_libs\\com.huawei.hms\\ml-computer-agc-inner-3.8.0.303.aar\nandroidX_libs\\com.huawei.hms\\ml-computer-commonutils-inner-3.8.0.303.aar\nandroidX_libs\\com.huawei.hms\\ml-computer-sdkbase-inner-3.8.0.303.aar\nandroidX_libs\\com.huawei.hms\\network-common-7.0.2.301.aar\nandroidX_libs\\com.huawei.hms\\network-framework-compat-7.0.2.301.aar\nandroidX_libs\\com.huawei.hms\\network-grs-7.0.2.301.aar\nandroidX_libs\\com.huawei.hms\\scanplus-2.12.0.301.aar"
+        @安卓.外部库.安卓X = "androidX_libs\\com.huawei.hmf\\tasks-1.5.2.206.jar">
+{
+    常量 结果 <公开 类型 = 文本型 值 = @com.huawei.hms.hmsscankit.ScanUtil.RESULT 注释 = "提供给\"通知_获得返回数据\"下的\"所返回结果信息.取分包附带数据\"使用">
+    常量 结果状态 <公开 类型 = 文本型 值 = @com.huawei.hms.hmsscankit.ScanUtil.RESULT_CODE 注释 = "提供给\"通知_获得返回数据\"下的\"所返回结果信息.取附带整数数据\"使用">
+
+    方法 使用安卓X <公开 静态 注释 = "本方法不再需要调用" 编辑时信息 = "BBFF4, 0, 0, 0" @废弃 = 警告>
+    {
+
+    }
+
+    方法 生成二维码 <公开 静态 类型 = 位图类 注释 = "生成一个可以带logo的二维码" 折叠>
+    参数 码内容 <类型 = 文本型>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    参数 logo图像 <类型 = 位图类 @默认值 = 空对象>
+    参数 码参数 <类型 = 华为生成码参数类 @默认值 = 空对象>
+    参数 错误信息 <类型 = 文本缓冲区 注释 = "生成错误返回错误信息" @默认值 = 空对象>
+    {
+        变量 二维码位图 <参考 类型 = 位图类>
+        二维码位图 = 生成码 (码内容, , 宽度, 高度, 码参数, 错误信息)
+        返回 (选择 (logo图像 == 空对象, 二维码位图, 私_二维码添加logo (二维码位图, logo图像)))
+    }
+
+    方法 私_二维码添加logo <静态 类型 = 位图类 注释 = "内部方法" 折叠 @禁止流程检查 = 真>
+    参数 二维码位图 <类型 = 位图类>
+    参数 logo位图 <类型 = 位图类>
+    {
+        @ int qrCodeWidth = @<二维码位图>.getWidth();
+        @ int qrCodeHeight = @<二维码位图>.getHeight();   
+        @ int logoWidth = qrCodeWidth / 4; 
+        @ int logoHeight = qrCodeHeight / 4;
+        @ int logoX = (qrCodeWidth - logoWidth) / 2;
+        @ int logoY = (qrCodeHeight - logoHeight) / 2;
+        @ android.graphics.Bitmap resultBitmap = android.graphics.Bitmap.createBitmap(qrCodeWidth, qrCodeHeight, @<二维码位图>.getConfig());
+        @ android.graphics.Canvas canvas = new android.graphics.Canvas(resultBitmap);
+        @ canvas.drawBitmap(@<二维码位图>, 0, 0, null);
+        @ android.graphics.Matrix matrix = new android.graphics.Matrix();
+        @ matrix.postScale((float) logoWidth / @<logo位图>.getWidth(), (float) logoHeight / @<logo位图>.getHeight());
+        @ android.graphics.Bitmap resizedLogoBitmap = android.graphics.Bitmap.createBitmap(@<logo位图>, 0, 0, @<logo位图>.getWidth(), @<logo位图>.getHeight(), matrix, true);
+        @ canvas.drawBitmap(resizedLogoBitmap, logoX, logoY, null);
+        @ return resultBitmap;
+    }
+
+    方法 生成码 <公开 静态 类型 = 位图类 注释 = "生成二维码或条码" 返回值注释 = "失败返回空对象" 折叠 @禁止流程检查 = 真>
+    参数 码内容 <类型 = 文本型>
+    参数 码格式 <类型 = 华为码类型 注释 = "当前支持：EAN-8、EAN-13、UPC-A、UPC-E、Codabar、Code 39、Code 93、Code 128、ITF14、QR、DataMatrix、PDF417、Aztec."
+            @默认值 = 华为码类型.二维码>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    参数 码参数 <类型 = 华为生成码参数类 @默认值 = 空对象>
+    参数 错误信息 <类型 = 文本缓冲区 注释 = "生成错误返回错误信息" @默认值 = 空对象>
+    {
+        @ @m<TRY_RET_EXPR_OR_ERR>(null,@<错误信息>,ScanUtil.buildBitmap(@<码内容>, (int)@<码格式>, @<宽度>, @<高度>, @<码参数>==null ? new @dt<华为生成码参数类>().creator.create() : @<码参数>.creator.create())) 
+    }
+
+    方法 压缩位图 <公开 静态 类型 = 位图类 注释 = "压缩一个本地图片" 返回值注释 = "返回压缩后的图片" @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口环境>
+    参数 位图文件路径 <类型 = 文本型>
+    {
+        @ return ScanUtil.compressBitmap(@<所处窗口>,@<位图文件路径>);
+    }
+
+    方法 解码 <公开 静态 类型 = 华为扫描结果 注释 = "解码一个图片数据,支持单码/多码场景." @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口环境>
+    参数 欲解码的图像数据 <类型 = 华为解码图像数据类>
+    参数 解码参数 <类型 = 华为解码图像参数类 @默认值 = 空对象>
+    {
+        @ @m<R_RUN_E>(null,ScanUtil.decode(@<所处窗口>,@<欲解码的图像数据>,@<解码参数>==null ? new @dt<华为解码图像参数类>().creator.create() : @<解码参数>.creator.create()))
+    }
+
+    方法 解码位图 <公开 静态 类型 = "华为扫码结果类[]" 注释 = "直接解码一个位图." @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口环境>
+    参数 欲解码的位图 <类型 = 位图类 注释 = "待解码的图片,为保证解码效果,建议图片分辨率为960px*540px～1920px*1080px,图片大小不要超过50M.">
+    参数 选项 <类型 = 华为扫码格式选项 @默认值 = 空对象>
+    {
+        @ return ScanUtil.decodeWithBitmap(@<所处窗口>,@<欲解码的位图>,@<选项>==null ? new @dt<华为扫码格式选项>().options.create() : @<选项>.options.create());
+    }
+
+    方法 解码帧 <公开 静态 类型 = "华为扫码结果类[]" 注释 = "解码一个帧数据,支持单码/多码场景." 折叠 @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口环境>
+    参数 欲解码的帧数据 <类型 = 华为机器学习帧类>
+    参数 选项 <类型 = 华为扫码格式选项 @默认值 = 空对象>
+    {
+        @ return ScanUtil.detectForHmsDector(@<所处窗口>,@<欲解码的帧数据>,@<选项>==null ? new @dt<华为扫码格式选项>().options.create() : @<选项>.options.create());
+    }
+
+    变量 成员请求码 <类型 = 整数>
+
+    方法 打开扫码窗口 <公开 类型 = 逻辑型 注释 = "打开内置的扫码窗口进行扫码." 注释 = "注意需要在窗口的\"通知_获得返回数据\"虚拟方法下调用本对象中的\"获得返回数据\"方法,才能触发本对象中的\"扫码完毕\"事件."
+            返回值注释 = "成功返回真,返回假表示没有相机权限." 折叠 编辑时信息 = "31FFC, 0, 0, 0" @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口 编辑时信息 = "31FFC, 0, 0, 0">
+    参数 请求码 <类型 = 整数 编辑时信息 = "31FFC, 0, 0, 0">
+    参数 选项 <类型 = 华为扫码格式选项 编辑时信息 = "31FFC, 0, 0, 0">
+    {
+        成员请求码 = 请求码
+        @ return ScanUtil.startScan(@<所处窗口>,@<请求码>,@<选项>==null ? new @dt<华为扫码格式选项>().options.create() : @<选项>.options.create()) == 0;
+    }
+
+    方法 获得返回数据 <公开 折叠>
+    参数 请求码 <类型 = 整数 注释 = "提供\"通知_获得返回数据\"中的\"请求码\"参数.">
+    参数 所返回结果码 <类型 = 整数 注释 = "提供\"通知_获得返回数据\"中的\"所返回结果码\"参数.">
+    参数 所返回结果信息 <类型 = 启动信息类 注释 = "提供\"通知_获得返回数据\"中的\"所返回结果信息\"参数.">
+    {
+        如果 (请求码 == 成员请求码 && 所返回结果信息 != 空对象)  // 扫码请求
+        {
+            变量 结果码 <类型 = 整数>
+            结果码 = 所返回结果信息.取附带整数数据 (华为扫码类.结果状态, 华为扫描错误码.成功)
+            如果 (结果码 == 华为扫描错误码.成功)
+            {
+                变量 扫码结果 <参考 类型 = 对象类>
+                扫码结果 = 所返回结果信息.取分包附带数据 (华为扫码类.结果)
+                如果 (扫码结果 != 空对象)
+                {
+                    扫码完毕 (结果码, (华为扫码结果类)扫码结果)
+                }
+                否则
+                {
+                    扫码完毕 (结果码, 空对象)
+                }
+            }
+            否则
+            {
+                扫码完毕 (结果码, 空对象)
+            }
+        }
+    }
+
+    方法 扫码完毕 <公开 定义事件 类型 = 整数 注释 = "注意需要在窗口的\"通知_获得返回数据\"虚拟方法下调用本对象中的\"获得返回数据\"方法,才能触发本事件.">
+    参数 结果码 <类型 = 整数 注释 = "参考\"华为扫码结果\"中的常量值">
+    参数 扫码结果 <类型 = 华为扫码结果类 注释 = "失败返回空对象">
+}
+
+类 华为机器学习帧类 <公开 折叠 编辑时信息 = "1B6FE4, 0, 0, 0" @文档 = "category = \"辅助类\"" @别名 = "com.huawei.hms.mlsdk.common.MLFrame"
+        @类用途 = 禁止创建对象 @强制依赖 = "华为扫码类">
+{
+    方法 从位图创建 <公开 静态 类型 = 华为机器学习帧类 折叠 @嵌入式方法 = "">
+    参数 欲解码的位图 <类型 = 位图类>
+    {
+        @ com.huawei.hms.mlsdk.common.MLFrame.fromBitmap(@<欲解码的位图>)
+    }
+
+    方法 从预览数据创建 <公开 静态 类型 = 华为机器学习帧类 注释 = "从摄像头的预览数据创建." 编辑时信息 = "3AFFC, 0, 0, 0"
+            @java.导入 = "com.huawei.hms.mlsdk.common.MLFrame" @禁止流程检查 = 真>
+    参数 预览数据 <类型 = "字节 []" 注释 = "NV21格式的摄像头预览数据" 编辑时信息 = "3AFFC, 0, 0, 0">
+    参数 宽度 <类型 = 整数 编辑时信息 = "3AFFC, 0, 0, 0">
+    参数 高度 <类型 = 整数 编辑时信息 = "3AFFC, 0, 0, 0">
+    {
+        @ MLFrame.Property property = new MLFrame.Property.Creator().setWidth(@<宽度>).setHeight(@<高度>).setFormatType(MLFrame.Property.IMAGE_FORMAT_NV21).create();
+        @ return MLFrame.fromByteArray(@<预览数据>, property); 
+    }
+}
+
+类 华为扫码分析器类 <公开 注释 = "相对于\"华为扫码类\"中的解码方法,使用本对象解码具备一定的解码分析能力,能够更快更好的进行解码,并且支持异步解码防止窗口卡顿." @强制依赖 = "华为扫码类"
+        @java.导入 = "com.huawei.hms.ml.scan.HmsScanAnalyzer\ncom.huawei.hmf.tasks.OnFailureListener">
+{
+
+    # @ public HmsScanAnalyzer analyzer = new HmsScanAnalyzer.Creator(@dt<应用程序>.sGetApp()).setHmsScanTypes(com.huawei.hms.ml.scan.HmsScanBase.ALL_SCAN_TYPE).create();
+
+    方法 置码类型 <公开 折叠 @嵌入式方法 = "">
+    参数 码类型 <类型 = 华为码类型 @可扩展 = "">
+    {
+        @ @sn<this>.analyzer = new HmsScanAnalyzer.Creator(@dt<应用程序>.sGetApp()).setHmsScanTypes(@<码类型>).create();
+    }
+
+    方法 异步解码 <公开 注释 = "在本方法的子语句体内调用\"取解码结果\"可以取出解码结果." 注释 = "注意:再本方法下需要配套调用\"解码失败\"方法." 编辑时信息 = "10AFEF, 0, 0, 0"
+            @嵌入式方法 = "name = addOnSuccessListener\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \" })\"\r\nnext = addOnFailureListener">
+    参数 欲解码的数据 <类型 = 华为机器学习帧类 编辑时信息 = "10AFEF, 0, 0, 0">
+    {
+        @ @sn<this>.analyzer.analyzInAsyn(@<欲解码的数据>).addOnSuccessListener(vol__hmsScans -> {
+    }
+
+    方法 取解码结果 <公开 类型 = 华为扫码结果列表类 注释 = "本方法只能在\"异步解码\"的子语句体内调用." 编辑时信息 = "FFFF0, 0, 0, 0"
+            @嵌入式方法 = "parent = \"addOnSuccessListener\"">
+    {
+        @ vol__hmsScans
+    }
+
+    方法 解码失败 <公开 注释 = "本方法只能紧跟着\"异步解码\"使用,在本方法的子语句体内调用\"取失败原因\"可以取出解码失败原因." 编辑时信息 = "E6FF1, 0, 0, 0"
+            @嵌入式方法 = "name = addOnFailureListener\r\nprev = addOnSuccessListener\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \" });\"">
+    {
+        @ .addOnFailureListener(e -> {
+    }
+
+    方法 取失败原因 <公开 类型 = 基本异常类 注释 = "本方法只能在\"解码失败\"方法的子语句体内使用" 编辑时信息 = "5FFFA, 0, 0, 0"
+            @嵌入式方法 = "parent = \"addOnFailureListener\"">
+    {
+        @ e
+    }
+
+    方法 解码 <公开 类型 = 华为扫码结果稀疏数组类 注释 = "通过本方法进行同步解码,使用本方法可能会卡软件界面." @禁止流程检查 = 真>
+    参数 欲解码的数据 <类型 = 华为机器学习帧类>
+    {
+        @ return analyzer.analyseFrame(@<欲解码的数据>);
+    }
+
+    方法 释放 <公开>
+    {
+        @ @m<RUN_E>(analyzer.destory())
+    }
+}
+
+类 华为扫码结果稀疏数组类 <公开 基础类 = 稀疏数组模板类 注释 = "提供关键字的值为\"华为扫码结果类\"的稀疏数组" @文档 = "category = \"辅助类\"" @模板实现类 = "华为扫码结果类">
+
+类 华为扫码格式选项 <公开 折叠 @文档 = "category = \"辅助类\"" @强制依赖 = "华为扫码类" @java.导入 = "com.huawei.hms.ml.scan.HmsScanAnalyzerOptions">
+{
+
+    # @ public HmsScanAnalyzerOptions.Creator options = new HmsScanAnalyzerOptions.Creator();
+
+    方法 置错误监听 <公开 折叠>
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        @ options.setErrorCheck(@<是否监听>);
+    }
+
+    方法 置扫描方式 <公开 注释 = "如果自行实现了一个相机进行扫码,建议将本方法参数设置为假.">
+    参数 方式 <类型 = 逻辑型 注释 = "真：设置位图扫码模式为图片扫码." 注释 = "假：设置位图扫码模式为相机扫码." @默认值 = 假>
+    {
+        @ options.setPhotoMode(@<方式>);
+    }
+
+    方法 置扫描格式 <公开 注释 = "设置扫描格式" @嵌入式方法 = "">
+    参数 码类型 <类型 = 华为码类型 @可扩展 = "">
+    {
+        @ @sn<this>.options.setHmsScanTypes((int)@<码类型>)
+    }
+
+    方法 置标题样式 <公开>
+    参数 样式 <类型 = 整数 注释 = "0：设置扫码标题为\"扫描二维码/条码\"，默认为0." 注释 = "1：设置扫码标题为\"扫描二维码\".">
+    {
+        @ options.setViewType(@<样式>);
+    }
+}
+
+类 华为扫描结果 <公开 折叠 @文档 = "category = \"辅助类\"" @强制依赖 = "华为扫码类" @别名 = "com.huawei.hms.ml.scan.HmsScanResult" @禁止创建对象 = 真>
+{
+    方法 取状态 <公开 静态 类型 = 华为扫描状态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫描结果>
+    {
+        @ (@dt<华为扫描状态>)@<当前对象>.getState()
+    }
+
+    方法 取结果 <公开 静态 类型 = "华为扫码结果类[]" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫描结果>
+    {
+        @ @<当前对象>.getHmsScans()
+    }
+}
+
+类 华为扫码结果类 <公开 折叠 @文档 = "category = \"辅助类\"" @强制依赖 = "华为扫码类" @别名 = "com.huawei.hms.ml.scan.HmsScan">
+{
+    方法 取边界 <公开 静态 类型 = 矩形类 注释 = "取出二维码上下左右边界位置" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getBorderRect()
+    }
+
+    方法 取顶点 <公开 静态 类型 = "坐标类[]" 注释 = "获取码范围矩形四个顶点坐标" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getCornerPoints()
+    }
+
+    方法 取位图 <公开 静态 类型 = 位图类 注释 = "取码图" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getOriginalBitmap()
+    }
+
+    方法 取删格文本 <公开 静态 类型 = 文本型 注释 = "获取经过场景化处理.删除格式信息字段后的条码内容信息,不包含全部信息." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getShowResult()
+    }
+
+    方法 置码缩放比例 <公开 静态 类型 = 华为扫码结果类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    参数 缩放值 <类型 = 小数>
+    {
+        @ @<当前对象>.setZoomValue(@<缩放值>)
+    }
+
+    方法 取联系人 <公开 静态 类型 = 华为码联系人信息 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getContactDetail()
+    }
+
+    方法 取驾照信息 <公开 静态 类型 = 华为码驾照信息 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getDriverInfo()
+    }
+
+    方法 取邮箱信息 <公开 静态 类型 = 华为码驾照信息 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getEmailContent()
+    }
+
+    方法 取日历信息 <公开 静态 类型 = 华为码日历信息 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getEventInfo()
+    }
+
+    方法 取URL信息 <公开 静态 类型 = 华为码URL信息 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getLinkUrl()
+    }
+
+    方法 取定位信息 <公开 静态 类型 = 华为码定位信息 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getLocationCoordinate()
+    }
+
+    方法 取短信信息 <公开 静态 类型 = 华为码短信信息 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getSmsContent()
+    }
+
+    方法 取电话信息 <公开 静态 类型 = 华为码电话信息 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getTelPhoneNumber()
+    }
+
+    方法 取WIFI信息 <公开 静态 类型 = 华为码WIFI信息 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getWiFiConnectionInfo()
+    }
+
+    方法 取结果 <公开 静态 类型 = 文本型 注释 = "获取码信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getOriginalValue()
+    }
+
+    方法 取字节数据 <公开 静态 类型 = "字节[]" 注释 = "获取码解码信息内容的字节数组" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getOriginValueByte()
+    }
+
+    方法 取类型 <公开 静态 类型 = 华为码类型 注释 = "获取码类型信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ (@dt<华为码类型>)@<当前对象>.getScanType()
+    }
+
+    方法 取内容类型 <公开 静态 类型 = 华为码内容类型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ (@dt<华为码内容类型>)@<当前对象>.getScanTypeForm()
+    }
+
+    方法 取展示信息 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getShowResult()
+    }
+
+    方法 取缩放比例 <公开 静态 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为扫码结果类>
+    {
+        @ @<当前对象>.getZoomValue()
+    }
+}
+
+类 华为码联系人信息 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @禁止创建对象 = 真
+        @别名 = "com.huawei.hms.ml.scan.HmsScan.ContactDetail">
+{
+    方法 取地址 <公开 静态 类型 = 华为码地址信息列表类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人信息>
+    {
+        @ @<当前对象>.getAddressesInfos()
+    }
+
+    方法 取公司信息 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人信息>
+    {
+        @ @<当前对象>.getCompany()
+    }
+
+    方法 取URL <公开 静态 类型 = "文本型[]" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人信息>
+    {
+        @ @<当前对象>.getContactLinks()
+    }
+
+    方法 取邮箱 <公开 静态 类型 = 华为码邮箱信息列表类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人信息>
+    {
+        @ @<当前对象>.getEmailContents()
+    }
+
+    方法 取联系人 <公开 静态 类型 = 华为码联系人姓名 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人信息>
+    {
+        @ @<当前对象>.getPeopleName()
+    }
+
+    方法 取电话列表 <公开 静态 类型 = 华为码电话信息列表类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人信息>
+    {
+        @ @<当前对象>.getTelPhoneNumbers()
+    }
+
+    方法 取职位 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人信息>
+    {
+        @ @<当前对象>.getTitle()
+    }
+}
+
+类 华为码联系人姓名 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @禁止创建对象 = 真
+        @别名 = "com.huawei.hms.ml.scan.HmsScan.PeopleName">
+{
+    方法 取姓 <公开 静态 类型 = 文本型 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人姓名>
+    {
+        @ @<当前对象>.getFamilyName()
+    }
+
+    方法 取全名 <公开 静态 类型 = 文本型 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人姓名>
+    {
+        @ @<当前对象>.getFullName()
+    }
+
+    方法 取名 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人姓名>
+    {
+        @ @<当前对象>.getGivenName()
+    }
+
+    方法 取中间名 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人姓名>
+    {
+        @ @<当前对象>.getMiddleName()
+    }
+
+    方法 取前缀 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人姓名>
+    {
+        @ @<当前对象>.getNamePrefix()
+    }
+
+    方法 取后缀 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人姓名>
+    {
+        @ @<当前对象>.getNameSuffix()
+    }
+
+    方法 取拼音 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码联系人姓名>
+    {
+        @ @<当前对象>.getSpelling()
+    }
+}
+
+类 华为码驾照信息 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @禁止创建对象 = 真 @别名 = "com.huawei.hms.ml.scan.HmsScan.DriverInfo">
+{
+    方法 取街道地址 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getAvenue()
+    }
+
+    方法 取类型 <公开 静态 类型 = 文本型 注释 = "获取驾照类型" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getCertificateType()
+    }
+
+    方法 取城市 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getCity()
+    }
+
+    方法 取发放国家 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getCountryOfIssue()
+    }
+
+    方法 取驾照号码 <公开 静态 类型 = 文本型 注释 = "获取驾照号码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getCertificateNumber()
+    }
+
+    方法 取年月日 <公开 静态 类型 = 文本型 注释 = "获取出生年月" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getDateOfBirth()
+    }
+
+    方法 取过期日期 <公开 静态 类型 = 文本型 注释 = "获取驾照过期日期" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getDateOfExpire()
+    }
+
+    方法 取获取日期 <公开 静态 类型 = 文本型 注释 = "获取驾照取得日期" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getDateOfIssue()
+    }
+
+    方法 取姓 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getFamilyName()
+    }
+
+    方法 取名 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getGivenName()
+    }
+
+    方法 取中间名 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getMiddleName()
+    }
+
+    方法 取省份 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getProvince()
+    }
+
+    方法 取性别 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getSex()
+    }
+
+    方法 取邮政编码 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码驾照信息>
+    {
+        @ @<当前对象>.getZipCode()
+    }
+}
+
+类 华为码邮箱信息 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @禁止创建对象 = 真
+        @别名 = "com.huawei.hms.ml.scan.HmsScan.EmailContent">
+{
+    常量 工作邮箱 <公开 类型 = 整数 值 = 0 注释 = "工作类型邮箱">
+    常量 未知 <公开 类型 = 整数 值 = -1 注释 = "未知类型邮箱">
+    常量 家庭邮箱 <公开 类型 = 整数 值 = 1 注释 = "家庭类型邮箱">
+
+    方法 取地址 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码邮箱信息>
+    {
+        @ @<当前对象>.getAddressInfo()
+    }
+
+    方法 取类型 <公开 静态 类型 = 整数 返回值注释 = "返回值参考本类中的常量值" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码邮箱信息>
+    {
+        @ @<当前对象>.getAddressType()
+    }
+
+    方法 取内容 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码邮箱信息>
+    {
+        @ @<当前对象>.getBodyInfo()
+    }
+
+    方法 取主题 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码邮箱信息>
+    {
+        @ @<当前对象>.getSubjectInfo()
+    }
+}
+
+类 华为码日历活动时间 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @禁止创建对象 = 真
+        @别名 = "com.huawei.hms.ml.scan.HmsScan.EventTime">
+{
+    方法 取日 <公开 静态 类型 = 整数 注释 = "获取日期中的日" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码日历活动时间>
+    {
+        @ @<当前对象>.
+    }
+
+    方法 取小时 <公开 静态 类型 = 整数 注释 = "获取日期中的小时" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码日历活动时间>
+    {
+        @ @<当前对象>.getHours()
+    }
+
+    方法 取分钟 <公开 静态 类型 = 整数 注释 = "获取日期中的分钟" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码日历活动时间>
+    {
+        @ @<当前对象>.getMinutes()
+    }
+
+    方法 取月 <公开 静态 类型 = 整数 注释 = "获取日期中的月" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码日历活动时间>
+    {
+        @ @<当前对象>.getMonth()
+    }
+
+    方法 取扫描内容 <公开 静态 类型 = 文本型 注释 = "获取扫描内容" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码日历活动时间>
+    {
+        @ @<当前对象>.getOriginalValue()
+    }
+
+    方法 取秒 <公开 静态 类型 = 整数 注释 = "获取日期中的秒" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码日历活动时间>
+    {
+        @ @<当前对象>.getSeconds()
+    }
+
+    方法 取年 <公开 静态 类型 = 整数 注释 = "获取日期中的年" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码日历活动时间>
+    {
+        @ @<当前对象>.getYear()
+    }
+
+    方法 是否为UTF时间 <公开 静态 类型 = 逻辑型 注释 = "是否为UTC时间" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码日历活动时间>
+    {
+        @ @<当前对象>.isUTCTime()
+    }
+}
+
+类 华为码日历信息 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @禁止创建对象 = 真 @别名 = "com.huawei.hms.ml.scan.HmsScan.EventInfo">
+{
+    方法 取日历描述 <公开 静态 类型 = 文本型 注释 = "获取日历事件描述信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码URL信息>
+    {
+        @ @<当前对象>.getAbstractInfo()
+    }
+
+    方法 取开始时间 <公开 静态 类型 = 华为码日历活动时间 注释 = "获取日历事件开始日期" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码URL信息>
+    {
+        @ @<当前对象>.getBeginTime()
+    }
+
+    方法 取结束时间 <公开 静态 类型 = 华为码日历活动时间 注释 = "获取日历事件结束日期" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码URL信息>
+    {
+        @ @<当前对象>.getCloseTime()
+    }
+
+    方法 取状态 <公开 静态 类型 = 文本型 注释 = "获取日历事件状态信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码URL信息>
+    {
+        @ @<当前对象>.getCondition()
+    }
+
+    方法 取地点 <公开 静态 类型 = 文本型 注释 = "获取日历事件地点信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码URL信息>
+    {
+        @ @<当前对象>.getPlaceInfo()
+    }
+
+    方法 取组织者 <公开 静态 类型 = 文本型 注释 = "获取日历事件组织者信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码URL信息>
+    {
+        @ @<当前对象>.getSponsor()
+    }
+
+    方法 取摘要 <公开 静态 类型 = 文本型 注释 = "获取日历事件摘要信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码URL信息>
+    {
+        @ @<当前对象>.getTheme()
+    }
+}
+
+类 华为码URL信息 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @禁止创建对象 = 真 @别名 = "com.huawei.hms.ml.scan.HmsScan.LinkUrl">
+{
+    方法 取URL <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码URL信息>
+    {
+        @ @<当前对象>.getLinkValue()
+    }
+
+    方法 取标题 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码URL信息>
+    {
+        @ @<当前对象>.getTheme()
+    }
+}
+
+类 华为码定位信息 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @别名 = "com.huawei.hms.ml.scan.HmsScan.LocationCoordinate"
+        @禁止创建对象 = 真>
+{
+    方法 取纬度 <公开 静态 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码定位信息>
+    {
+        @ @<当前对象>.getLatitude()
+    }
+
+    方法 取经度 <公开 静态 类型 = 小数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码定位信息>
+    {
+        @ @<当前对象>.getLongitude()
+    }
+}
+
+类 华为码短信信息 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @别名 = "com.huawei.hms.ml.scan.HmsScan.SmsContent" @禁止创建对象 = 真>
+{
+    方法 取号码 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码短信信息>
+    {
+        @ @<当前对象>.getDestPhoneNumber()
+    }
+
+    方法 取短信 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码短信信息>
+    {
+        @ @<当前对象>.getMsgContent()
+    }
+}
+
+类 华为码电话信息 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @禁止创建对象 = 真
+        @别名 = "com.huawei.hms.ml.scan.HmsScan.TelPhoneNumber">
+{
+    常量 移动电话 <公开 类型 = 整数 值 = 2 折叠>
+    常量 传真电话 <公开 类型 = 整数 值 = 0>
+    常量 工作电话 <公开 类型 = 整数 值 = 3>
+    常量 未知 <公开 类型 = 整数 值 = -1>
+    常量 家庭电话 <公开 类型 = 整数 值 = 1>
+
+    方法 取电话类型 <公开 静态 类型 = 整数 返回值注释 = "返回值参考本类中的常量值" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码电话信息>
+    {
+        @ @<当前对象>.getUseType()
+    }
+
+    方法 取号码 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码电话信息>
+    {
+        @ @<当前对象>.getTelPhoneNumber()
+    }
+}
+
+类 华为码WIFI信息 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @禁止创建对象 = 真
+        @别名 = "com.huawei.hms.ml.scan.HmsScan.WiFiConnectionInfo">
+{
+    常量 开放 <公开 类型 = 整数 值 = 0 编辑时信息 = "31FFC, 0, 0, 0">
+    常量 WPA <公开 类型 = 整数 值 = 1>
+    常量 WEP <公开 类型 = 整数 值 = 2 编辑时信息 = "31FFC, 0, 0, 0">
+
+    方法 取WIFI加密方式 <公开 静态 类型 = 整数 返回值注释 = "返回值参考本类中的常量值" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码WIFI信息>
+    {
+        @ @<当前对象>.getCipherMode()
+    }
+
+    方法 取WIFI密码 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码WIFI信息>
+    {
+        @ @<当前对象>.getPassword()
+    }
+
+    方法 取SSID <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码WIFI信息>
+    {
+        @ @<当前对象>.getSsidNumber()
+    }
+}
+
+类 华为码地址信息 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"二维码信息\"" @别名 = "com.huawei.hms.ml.scan.HmsScan.AddressInfo"
+        @禁止创建对象 = 真>
+{
+    常量 工作地址 <公开 类型 = 整数 值 = 1>
+    常量 未知 <公开 类型 = 整数 值 = -1>
+    常量 家庭地址 <公开 类型 = 整数 值 = 0>
+
+    方法 取地址数组 <公开 静态 类型 = "文本型[]" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码地址信息>
+    {
+        @ @<当前对象>.getAddressDetails()
+    }
+
+    方法 取地址类型 <公开 静态 类型 = 整数 返回值注释 = "返回值参考本类中的常量值" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为码地址信息>
+    {
+        @ @<当前对象>.getAddressType()
+    }
+}
+
+类 华为解码图像参数类 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"辅助类\"" @java.导入 = "com.huawei.hms.ml.scan.HmsScanFrameOptions">
+{
+
+    # @ public HmsScanFrameOptions.Creator creator = new HmsScanFrameOptions.Creator();
+
+    方法 置扫描格式 <公开 @嵌入式方法 = "">
+    参数 类型 <类型 = 华为码类型 @可扩展 = "" @默认值 = 华为码类型.二维码>
+    {
+        @ @sn<this>.creator.setHmsScanTypes((int)@<类型>);
+    }
+
+    方法 置多码解码 <公开 注释 = "设置解码模式是否为多码">
+    参数 是否多码 <类型 = 逻辑型 @默认值 = 假>
+    {
+        @ creator.setMultiMode(@<是否多码>);
+    }
+
+    方法 置解析扫码结果 <公开 注释 = "设置是否解析扫码结果." 注释 = "若只需要原始码值结果,需设置为假,可提高扫码速度.">
+    参数 是否解析 <类型 = 逻辑型 注释 = "提供真则解析码值结果,否则只解析纯文本.">
+    {
+        @ creator.setParseResult(@<是否解析>);
+    }
+
+    方法 置扫描方式 <公开 注释 = "如果自行实现了一个相机进行扫码,需要将本方法参数设置为假.">
+    参数 是否为图片 <类型 = 逻辑型 注释 = "真:图片扫码;" 注释 = "假:相机扫码.">
+    {
+        @ creator.setPhotoMode(@<是否为图片>);
+    }
+}
+
+类 华为解码图像数据类 <公开 折叠 @强制依赖 = "华为扫码类" @文档 = "category = \"辅助类\"" @别名 = "com.huawei.hms.ml.scan.HmsScanFrame" @禁止创建对象 = 真>
+{
+    方法 从Yuv创建 <公开 静态 类型 = 华为解码图像数据类 折叠 @嵌入式方法 = "">
+    参数 Yuv图像 <类型 = Yuv图像类>
+    {
+        @ new com.huawei.hms.ml.scan.HmsScanFrame(@<Yuv图像>)
+    }
+
+    方法 从预览数据创建 <公开 静态 类型 = 华为解码图像数据类 折叠>
+    参数 预览数据 <类型 = "字节[]" 注释 = "提供相机预览数据">
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        返回 (从Yuv创建 (Yuv图像类.创建 (预览数据, 宽度, 高度)))
+    }
+
+    方法 创建 <公开 静态 类型 = 华为解码图像数据类 @嵌入式方法 = "">
+    参数 位图对象 <类型 = 位图类>
+    {
+        @ new com.huawei.hms.ml.scan.HmsScanFrame(@<位图对象>)
+    }
+
+    方法 取位图 <公开 静态 类型 = 位图类 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为解码图像数据类>
+    {
+        @ @<当前对象>.getBitmap()
+    }
+
+    方法 取宽度 <公开 静态 类型 = 整数 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为解码图像数据类>
+    {
+        @ @<当前对象>.getWidth()
+    }
+
+    方法 取高度 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 华为解码图像数据类>
+    {
+        @ @<当前对象>.getHeight()
+    }
+}
+
+类 华为扫码预览组件 <公开 基础类 = 帧布局器 注释 = "用于预览扫描界面." 注释 = "注意:本组件虽然是窗口组件但是不支持直接在界面设计器上使用,需要通过\"创建\"方法创建组件." 折叠
+        编辑时信息 = "151FEA, 0, 0, 0" @强制依赖 = "华为扫码类" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "hidden = true\nnative_class = com.huawei.hms.hmsscankit.RemoteView\nhelper = \"layout_helper.FrameLayout.1\""
+        @禁止创建对象 = 真>
+{
+
+    # @begin
+    #  @m<DEFINE_ABS_CONTROL2> (华为扫码预览组件, RemoteView, com.huawei.hms.hmsscankit.RemoteView)
+    #  public static @dt<华为扫码预览组件> create(android.app.Activity activity,android.graphics.Rect rect,boolean var1,int format, int... format2) {
+    #     com.huawei.hms.hmsscankit.RemoteView view = new com.huawei.hms.hmsscankit.RemoteView.Builder().setContext(activity).setContinuouslyScan(var1).enableReturnBitmap().setBoundingBox(rect).setFormat(format,format2).build();
+    #     return new @dt<华为扫码预览组件> (activity,view , null);
+    #  }
+    # @end
+
+    方法 创建2 <公开 静态 类型 = 华为扫码预览组件 注释 = "创建当前组件" 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 扫码边界 <类型 = 矩形类>
+    参数 是否为连续扫码 <类型 = 逻辑型 @默认值 = 假>
+    参数 扫码格式 <类型 = 华为码类型 @默认值 = 华为码类型.所有类型>
+    参数 其他格式 <类型 = 华为码类型 注释 = "欲扫描的其它格式" @可扩展 = "">
+    {
+        @ @dt<华为扫码预览组件>.create(@<所处窗口>,@<扫码边界>,@<是否为连续扫码>,@<扫码格式>,@<其他格式>)
+    }
+
+    方法 创建 <公开 静态 类型 = 华为扫码预览组件 注释 = "创建当前组件" @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 扫码边界 <类型 = 矩形类>
+    参数 是否为连续扫码 <类型 = 逻辑型 @默认值 = 假>
+    参数 扫码格式 <类型 = 华为码类型 @默认值 = 华为码类型.所有类型>
+    {
+        @ @dt<华为扫码预览组件>.create(@<所处窗口>,@<扫码边界>,@<是否为连续扫码>,@<扫码格式>)
+    }
+
+    方法 取闪光灯状态 <公开 类型 = 逻辑型 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRemoteView().getLightStatus()
+    }
+
+    方法 被创建 <公开 注释 = "初始化预览组件,需要在所处窗口的虚拟方法\"通知_被创建\"内调用本方法.">
+    参数 数据包 <类型 = 数据包类 @默认值 = 空对象>
+    {
+        @ GetRemoteView ().onCreate (@<数据包>);
+        @  GetRemoteView ().setOnLightVisibleCallback (new com.huawei.hms.hmsscankit.OnLightVisibleCallBack () {
+        @             @Override public void onVisibleChanged(boolean visible){      @<光线被改变> (visible);     }
+        @      } );
+        @   GetRemoteView ().setOnResultCallback (new com.huawei.hms.hmsscankit.OnResultCallback () {
+        @             @Override public void onResult(final com.huawei.hms.ml.scan.HmsScan[] result){    @<扫码完毕> (result);    }
+        @    } );
+    }
+
+    方法 将被销毁 <公开 注释 = "销毁预览组件,需要在所处窗口的虚拟方法\"通知_将被销毁\"内调用本方法." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRemoteView ().onDestroy ()
+    }
+
+    方法 被激活 <公开 注释 = "预览组件将会重绘,需要在所处窗口的虚拟方法\"通知_被激活\"内调用本方法." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRemoteView ().onResume ()
+    }
+
+    方法 失去激活 <公开 注释 = "预览组件将会停止预览,需要在所处窗口的虚拟方法\"通知_失去激活\"内调用本方法." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRemoteView ().onPause ()
+    }
+
+    方法 被启动 <公开 注释 = "预览组件将会启动,需要在所处窗口的虚拟方法\"通知_被启动\"内调用本方法." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRemoteView ().onStart ()
+    }
+
+    方法 被停止 <公开 注释 = "预览组件将会停止,需要在所处窗口的虚拟方法\"通知_被停止\"内调用本方法." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRemoteView ().onStop ()
+    }
+
+    方法 暂停扫码 <公开 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRemoteView ().pauseContinuouslyScan()
+    }
+
+    方法 恢复扫码 <公开 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRemoteView ().resumeContinuouslyScan()
+    }
+
+    方法 切换闪光灯 <公开 类型 = 逻辑型 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRemoteView ().switchLight()
+    }
+
+    方法 扫码完毕 <公开 定义事件 类型 = 整数 注释 = "扫码完毕触发本事件">
+    参数 扫描结果 <类型 = "华为扫码结果类 []">
+
+    方法 光线被改变 <公开 定义事件 类型 = 整数 注释 = "光线发生变化触发本事件">
+    参数 光线变化 <类型 = 逻辑型 注释 = "真表示场景昏暗,否则表示场景明亮.">
+}
+
+类 华为生成码参数类 <公开 折叠 编辑时信息 = "2FFFD0, 0, 0, 0" @强制依赖 = "华为扫码类" @文档 = "category = \"辅助类\""
+        @java.导入 = "com.huawei.hms.ml.scan.HmsBuildBitmapOption\ncom.huawei.hms.ml.scan.HmsBuildBitmapOption.Creator">
+{
+
+    # @ public HmsBuildBitmapOption.Creator creator = new HmsBuildBitmapOption.Creator();
+
+    方法 置背景色 <公开>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ creator.setBitmapBackgroundColor(@<颜色值>);
+    }
+
+    方法 置颜色 <公开 折叠>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ creator.setBitmapColor(@<颜色值>);
+    }
+
+    方法 置边距 <公开 折叠>
+    参数 值 <类型 = 整数>
+    {
+        @ creator.setBitmapMargin(@<值>);
+    }
+
+    方法 置纠错率 <公开 注释 = "设置QR码纠错率" 折叠>
+    参数 纠错率 <类型 = 华为码纠错率>
+    {
+        @ creator.setQRErrorCorrection(@dt<流程控制类>.choose((int)@<纠错率>,com.huawei.hms.ml.scan.HmsBuildBitmapOption.ErrorCorrectionLevel.L,com.huawei.hms.ml.scan.HmsBuildBitmapOption.ErrorCorrectionLevel.M,com.huawei.hms.ml.scan.HmsBuildBitmapOption.ErrorCorrectionLevel.Q,com.huawei.hms.ml.scan.HmsBuildBitmapOption.ErrorCorrectionLevel.H));
+    }
+
+    方法 置图标 <公开 注释 = "设置二维码的中心图标">
+    参数 中心图标 <类型 = 位图类>
+    {
+        @ creator.setQRLogoBitmap(@<中心图标>);
+    }
+}
+
+# 列表==
+
+类 华为扫码结果集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为扫码结果类, 华为扫码结果枚举器类">
+
+类 华为扫码结果数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为扫码结果类, 华为扫码结果集合类">
+
+类 华为扫码结果枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为扫码结果类">
+
+类 华为扫码结果列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为扫码结果类, 华为扫码结果集合类, 华为扫码结果列表枚举器类">
+
+类 华为扫码结果列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为扫码结果类, 华为扫码结果枚举器类">
+
+类 华为扫码结果数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为扫码结果类, 华为扫码结果列表类">
+
+# --
+
+类 华为码地址信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码地址信息, 华为码地址信息枚举器类">
+
+类 华为码地址信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码地址信息, 华为码地址信息集合类">
+
+类 华为码地址信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码地址信息">
+
+类 华为码地址信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码地址信息, 华为码地址信息集合类, 华为码地址信息列表枚举器类">
+
+类 华为码地址信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码地址信息, 华为码地址信息枚举器类">
+
+类 华为码地址信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码地址信息, 华为码地址信息列表类">
+
+# --
+
+类 华为码邮箱信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码邮箱信息, 华为码邮箱信息枚举器类">
+
+类 华为码邮箱信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码邮箱信息, 华为码邮箱信息集合类">
+
+类 华为码邮箱信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码邮箱信息">
+
+类 华为码邮箱信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码邮箱信息, 华为码邮箱信息集合类, 华为码邮箱信息列表枚举器类">
+
+类 华为码邮箱信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码邮箱信息, 华为码邮箱信息枚举器类">
+
+类 华为码邮箱信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码邮箱信息, 华为码邮箱信息列表类">
+
+# --
+
+类 华为码电话信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码电话信息, 华为码电话信息枚举器类">
+
+类 华为码电话信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码电话信息, 华为码电话信息集合类">
+
+类 华为码电话信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码电话信息">
+
+类 华为码电话信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码电话信息, 华为码电话信息集合类, 华为码电话信息列表枚举器类">
+
+类 华为码电话信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码电话信息, 华为码电话信息枚举器类">
+
+类 华为码电话信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "华为码电话信息, 华为码电话信息列表类">
+
+# 常量==
+
+类 华为码内容类型 <公开 注释 = "存储有各种条码二维码内容类型" 折叠 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 产品 <公开 值 = @com.huawei.hms.ml.scan.HmsScan.ARTICLE_NUMBER_FORM 注释 = "产品信息条码内容类型">
+    常量 联系人 <公开 值 = @com.huawei.hms.ml.scan.HmsScan.CONTACT_DETAIL_FORM 注释 = "联系人信息条码内容类型">
+    常量 驾照 <公开 值 = @com.huawei.hms.ml.scan.HmsScan.DRIVER_INFO_FORM 注释 = "驾照信息条码内容类型">
+    常量 邮箱 <公开 值 = @com.huawei.hms.ml.scan.HmsScan.EMAIL_CONTENT_FORM 注释 = "邮箱条码内容类型">
+    常量 日历 <公开 值 = @com.huawei.hms.ml.scan.HmsScan.EVENT_INFO_FORM 注释 = "日历事件条码内容类型">
+    常量 ISBN <公开 值 = @com.huawei.hms.ml.scan.HmsScan.ISBN_NUMBER_FORM 注释 = "ISBN号条码内容类型">
+    常量 定位 <公开 值 = @com.huawei.hms.ml.scan.HmsScan.LOCATION_COORDINATE_FORM 注释 = "定位信息条码内容类型">
+    常量 文本 <公开 值 = @com.huawei.hms.ml.scan.HmsScan.PURE_TEXT_FORM 注释 = "文本条码内容类型">
+    常量 短信 <公开 值 = @com.huawei.hms.ml.scan.HmsScan.SMS_FORM 注释 = "短信条码内容类型">
+    常量 电话 <公开 值 = @com.huawei.hms.ml.scan.HmsScan.TEL_PHONE_NUMBER_FORM 注释 = "电话号码条码内容类型">
+    常量 URL <公开 值 = @com.huawei.hms.ml.scan.HmsScan.URL_FORM 注释 = "URL链接条码内容类型">
+    常量 WIFI <公开 值 = @com.huawei.hms.ml.scan.HmsScan.WIFI_CONNECT_INFO_FORM 注释 = "Wi-Fi条码内容类型">
+}
+
+类 华为码类型 <公开 注释 = "存储有各种条码二维码类型" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 所有类型 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.ALL_SCAN_TYPE>
+    常量 DataMatrix二维码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.DATAMATRIX_SCAN_TYPE>
+    常量 Aztec二维码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.AZTEC_SCAN_TYPE>
+    常量 二维码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.QRCODE_SCAN_TYPE>
+    常量 PDF417二维码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.PDF417_SCAN_TYPE>
+    常量 其它二维码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.OTHER_FORM 注释 = "未知格式二维码">
+    常量 Codabar条码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.CODABAR_SCAN_TYPE>
+    常量 Code39条码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.CODE39_SCAN_TYPE 注释 = "Code39只接受如下43个有效输入字符："
+            注释 = "1、26个大写字母（A - Z）;" 注释 = "2、十个数字（0 - 9）;" 注释 = "3、连接号(-),句号（.）,空格,美圆符号($),斜扛(/),加号(+)以及百分号(%).">
+    常量 Code93条码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.CODE93_SCAN_TYPE 注释 = "Code93条形码所支持的字符有:" 注释 = "1、(0-9)十个数字;"
+            注释 = "2、(A-Z)二十六个英文大写字母;" 注释 = "3、空格符、连接号(-)、句号（.）、星号(*)美圆符号($),斜扛(/),加号(+)以及百分号(%).">
+    常量 Code128条码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.CODE128_SCAN_TYPE 注释 = "可提供任意位数字、字母和符号字符.">
+    常量 EAN8条码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.EAN8_SCAN_TYPE 注释 = "需要提供7位数字">
+    常量 EAN13条码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.EAN13_SCAN_TYPE 注释 = "需要提供12位数字">
+    常量 其它条码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.FORMAT_UNKNOWN>
+    常量 多功能码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.MULTI_FUNCTIONAL_SCAN_TYPE 注释 = "\"所有类型\"不包含\"多功能码\"类型">
+    常量 ITF14条码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.ITF14_SCAN_TYPE 注释 = "需要提供14位数字">
+    常量 UPCA条码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.UPCCODE_A_SCAN_TYPE 注释 = "11位数字">
+    常量 UPCE条码 <公开 值 = @com.huawei.hms.ml.scan.HmsScanBase.UPCCODE_E_SCAN_TYPE 注释 = "7位数字">
+}
+
+类 华为扫描状态 <公开 折叠 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 需要放大 <公开 值 = 4098>
+    常量 环境光过曝 <公开 值 = 4099>
+    常量 解析失败 <公开 值 = 4097>
+    常量 环境光过暗 <公开 值 = 4100>
+    常量 成功 <公开 值 = 0>
+}
+
+类 华为扫描错误码 <公开 @文档 = "category = \"辅助类\"">
+{
+    常量 "//相机初始化异常" <公开 类型 = 整数 值 = @com.huawei.hms.hmsscankit.ScanUtil.CAMERA_ININT_ERROR>
+    常量 没有相机权限 <公开 类型 = 整数 值 = @com.huawei.hms.hmsscankit.ScanUtil.ERROR_NO_CAMERA_PERMISSION>
+    常量 没有读写权限 <公开 类型 = 整数 值 = @com.huawei.hms.hmsscankit.ScanUtil.ERROR_NO_READ_PERMISSION>
+    常量 未检测到条码 <公开 类型 = 整数 值 = @com.huawei.hms.hmsscankit.ScanUtil.SCAN_NO_DETECTED>
+    常量 成功 <公开 类型 = 整数 值 = @com.huawei.hms.hmsscankit.ScanUtil.SUCCESS>
+}
+
+类 华为码纠错率 <公开 注释 = "QR码纠错等级和数值如下：" 注释 = "L：7%" 注释 = "M：15%" 注释 = "Q：25%" 注释 = "H：30%" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 L <公开 值 = 0 注释 = "7%">
+    常量 M <公开 值 = 1 注释 = "15%">
+    常量 Q <公开 值 = 2 注释 = "25%">
+    常量 H <公开 值 = 3 注释 = "30%">
+}

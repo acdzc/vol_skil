@@ -1,0 +1,247 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓
+
+类 友盟统计类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "该库可用于统计APP的用户,各个窗口的留存分析以及自定义事件代码的触发,具体可实现的统计分析功能请参考其官网说明."
+        注释 = "友盟统计官网:https://www.umeng.com/analytics" 注释 = "友盟统计SDK：2025年10月08升级至9.8.8版." 注释 = "" 注释 = "隐私政策标准模板："
+        注释 = "   SDK名称：友盟统计分析SDK" 注释 = "   SDK服务商：友盟同欣（北京）科技有限公司"
+        注释 = "   收集个人信息类型：设备信息（IMEI/MAC/Android ID/IDFA/OAID/OpenUDID/GUID/SIM卡IMSI/ICCID）、位置信息、网络信息"
+        注释 = "   隐私权政策链接：https://www.umeng.com/page/policy" 编辑时信息 = "F6FF0, 0, 0, 0"
+        @安卓.外部库 = "newlibs\\umeng-abtest-v1.0.1.aar\nnewlibs\\umeng-asms-v1.8.7.aar\nnewlibs\\umeng-common-9.8.8.aar\nnewlibs\\uyumao-1.1.4.aar"
+        @安卓.权限需求 = "android.permission.ACCESS_NETWORK_STATE\nandroid.permission.ACCESS_WIFI_STATE\nandroid.permission.READ_PHONE_STATE\nandroid.permission.INTERNET"
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n-keep class com.umeng.** {*;}\n-keep class org.repackage.** {*;}\n-keep class com.uyumao.** { *; }\n-keepclassmembers class * {\n   public <init> (org.json.JSONObject);\n}\n-keepclassmembers enum * {\n    public static **[] values();\n    public static ** valueOf(java.lang.String);\n}">
+{
+    方法 集成OAID库 <公开 静态 注释 = "本方法废弃,最新版已经内置OAID库." 编辑时信息 = "B6FF4, 0, 0, 0" @废弃 = 错误>
+
+    方法 反作弊权限 <公开 静态 注释 = "调用该方法以加入两个可选权限." 注释 = "通过获取位置信息,为开发者提供反作弊功能,剔除作弊设备;同时校正用户的地域分布数据,使报表数据更加准确." 编辑时信息 = "DFFF2, 0, 0, 0"
+            @安卓.权限需求 = "android.permission.ACCESS_FINE_LOCATION\nandroid.permission.ACCESS_COARSE_LOCATION">
+
+    方法 预初始化 <公开 静态 注释 = "本方法需要在\"启动程序\"的\"通知_被创建\"虚拟方法下调用." 注释 = "使用方法看自带案例." 注释 = "注:预初始化函数不会采集设备信息,也不会向友盟后台上报数据." @嵌入式方法 = "">
+    参数 应用ID <类型 = 文本型 注释 = "appkey申请地址:https://mobile.umeng.com/platform/config/apps ." 注释 = "创建应用后即可获取appKey.">
+    参数 渠道标识 <类型 = 文本型 注释 = "提供应用的渠道标识." @默认值 = "Voldev">
+    {
+        @ com.umeng.commonsdk.UMConfigure.preInit(@dt<应用程序>.sGetApp(),@<应用ID>,@<渠道标识>)
+    }
+
+    方法 是否采集隐私 <公开 静态 注释 = "您可以将您用户的授权的结果使用该方法传入并记录." 注释 = "友盟+会自动校验在用户不同意隐私政策时,是否采集其信息." @嵌入式方法 = "">
+    参数 是否采集 <类型 = 逻辑型 注释 = "是否采集隐私">
+    {
+        @ com.umeng.commonsdk.UMConfigure.submitPolicyGrantResult(@dt<应用程序>.sGetApp (), @<是否采集>)
+    }
+
+    方法 取UMID <公开 静态 类型 = 文本型 注释 = "UMID是基于友盟+自己的设备ID生产算法." 注释 = "在APP的生命周期保持稳定性和唯一性." @禁止流程检查 = 真>
+    {
+        @ String umid = com.umeng.commonsdk.UMConfigure.getUMIDString(@dt<应用程序>.sGetApp ());
+        @ return umid==null ? "" : umid;//防止返回空对象引发异常.
+    }
+
+    方法 取OAID <公开 注释 = "匿名设备标识符,一种非永久性设备标识符,通常用于广告跟踪." 注释 = "使用OAID可在保护用户个人数据隐私安全的前提下,向用户提供个性化广告."
+            注释 = "OAID将通过\"OAID被获取\"事件获取.">
+    {
+        @ com.umeng.commonsdk.UMConfigure.getOaid(@dt<应用程序>.sGetApp (),new com.umeng.commonsdk.listener.OnGetOaidListener() {
+        @   @Override public void onGetOaid(final String oaid) {
+        @      @m<RUN_UI_ACTION> (@<OAID被获取>(oaid))
+        @    }});
+    }
+
+    方法 OAID被获取 <公开 定义事件 类型 = 整数 注释 = "当调用\"取OAID\"方法后将触发本事件.">
+    参数 OAID <类型 = 文本型 注释 = "返回被获取的广告标识符">
+
+    方法 初始化 <公开 静态 注释 = "初始化友盟统计SDK,必须在调用SDK任何方法之前调用本方法.">
+    参数 应用ID <类型 = 文本型 注释 = "appkey申请地址:https://mobile.umeng.com/platform/config/apps ." 注释 = "创建应用后即可获取appKey." @常量参数 = 真>
+    参数 渠道标识 <类型 = 文本型 注释 = "提供应用的渠道标识." @默认值 = "Voldev" @常量参数 = 真>
+    参数 页面自动采集 <类型 = 逻辑型 注释 = "是否使用页面自动埋点模式,即无需在窗口被激活以及窗口失去激活下埋点." 注释 = "注意:如果启用该功能则禁止手动埋点,否则可能出现重复统计."
+            注释 = "如果需要统计Android4.0系统以下的设备,自动埋点功能无法使用,必须使用手动埋点." @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( com.umeng.commonsdk.UMConfigure.init(@dt<应用程序>.sGetApp (), @<应用ID>, @<渠道标识>, 1, null) ) //必须在主线程初始化
+        如果 (页面自动采集)
+        {
+            @ com.umeng.analytics.MobclickAgent.setPageCollectionMode(com.umeng.analytics.MobclickAgent.PageMode.AUTO);
+        }
+        否则
+        {
+            @ com.umeng.analytics.MobclickAgent.setPageCollectionMode(com.umeng.analytics.MobclickAgent.PageMode.MANUAL);
+        }
+    }
+
+    方法 窗口被激活 <公开 静态 注释 = "如果没有启用页面自动采集,必须在每个窗口的\"通知_被激活()\"下调用该方法以进行基础会话统计."
+            注释 = "注意:如果目标窗口存在继承或控制关系,请勿在同一条继承链中的多个窗口多次调用该方法,否则会造成重复统计." @嵌入式方法 = "">
+    参数 窗口对象 <类型 = 安卓窗口>
+    {
+        @ com.umeng.analytics.MobclickAgent.onResume(@<窗口对象>)
+    }
+
+    方法 窗口失去激活 <公开 静态 注释 = "如果没有启用页面自动采集,必须在每个窗口的\"通知_失去激活()\"下调用该方法以进行基础会话统计."
+            注释 = "注意:如果目标窗口存在继承或控制关系,请勿在同一条继承链中的多个窗口多次调用该方法,否则会造成重复统计." 折叠2 @嵌入式方法 = "">
+    参数 窗口对象 <类型 = 安卓窗口>
+    {
+        @ com.umeng.analytics.MobclickAgent.onPause(@<窗口对象>)
+    }
+
+    方法 页面被激活 <公开 静态 注释 = "如果欲统计非窗口类的页面,则在页面被显示时调用本方法,即可统计到自定义的非窗口页面启动." @嵌入式方法 = "">
+    参数 页面名称 <类型 = 文本型 注释 = "自定义的页面名称.">
+    {
+        @ com.umeng.analytics.MobclickAgent.onPageStart(@<页面名称>)
+    }
+
+    方法 页面失去激活 <公开 静态 注释 = "如果欲统计非窗口类的页面,则在页面被销毁或隐藏时调用本方法,即可统计到自定义的非窗口页面关闭." @嵌入式方法 = "">
+    参数 页面名称 <类型 = 文本型 注释 = "自定义的页面名称.">
+    {
+        @ com.umeng.analytics.MobclickAgent.onPageEnd(@<页面名称>)
+    }
+
+    方法 置会话间隔时长 <公开 静态 注释 = "Session间隔时长设置接口(一般情况下不用修改)." 注释 = "不设置则默认为30000毫秒."
+            注释 = "会话:当应用在后台运行超过30秒(默认)再回到前台,将被认为是两次独立的会话(启动)." @嵌入式方法 = "">
+    参数 间隔 <类型 = 长整数 注释 = "单位:毫秒.">
+    {
+        @ com.umeng.analytics.MobclickAgent.setSessionContinueMillis(@<间隔>)
+    }
+
+    # ---
+
+    方法 账号登入 <公开 静态 注释 = "友盟在统计用户时默认以设备为标准,如果需要统计应用自身的账号,请使用本方法." 注释 = "注意:使用前需要在友盟官网中将应用设置项\"使用账号统计报表\"设置为启用,否则统计无效."
+            @嵌入式方法 = "">
+    参数 账号来源 <类型 = 文本型 注释 = "账号来源.如果用户通过第三方账号登陆,可以调用此接口进行统计." 注释 = "支持自定义,不能以下划线\"_\"开头.使用大写字母和数字标识,长度小于32 字节." @默认值 = "Voldp">
+    参数 账号 <类型 = 文本型 注释 = "用户账号ID,长度小于64字节.">
+    {
+        @ com.umeng.analytics.MobclickAgent.onProfileSignIn(@<账号来源>, @<账号>)
+    }
+
+    方法 账号登出 <公开 静态 注释 = "账号登出时需调用此接口,调用之后不再统计账号相关内容." @嵌入式方法 = "">
+    {
+        @ com.umeng.analytics.MobclickAgent.onProfileSignOff()
+    }
+
+    方法 置用户号码 <公开 静态 注释 = "在账号登入方法执行后,可调用本方法设置用户号码信息,用于统计." @嵌入式方法 = "">
+    参数 手机号 <类型 = 文本型>
+    {
+        @ com.umeng.analytics.MobclickAgent.userProfileMobile(@<手机号>)
+    }
+
+    方法 置用户邮箱 <公开 静态 注释 = "在账号登入方法执行后,可调用本方法设置用户邮箱信息,用于统计." @嵌入式方法 = "">
+    参数 邮箱 <类型 = 文本型>
+    {
+        @ com.umeng.analytics.MobclickAgent.userProfileEMail(@<邮箱>)
+    }
+
+    方法 置用户其它信息 <公开 静态 注释 = "在账号登入方法执行后,可调用本方法设置用户其它信息,用于统计." 注释 = "本方法最多调用三次,重复的键名会覆盖." @嵌入式方法 = "">
+    参数 键名 <类型 = 文本型>
+    参数 键值 <注释 = "可提供文本型、整数、长整数、短整数、小数、单精度小数等基本数据类型" @匹配类型 = 通用基本型>
+    {
+        @ com.umeng.analytics.MobclickAgent.userProfile(@<键名>,@<键值>)
+    }
+
+    # ---
+
+    方法 发生计数事件 <公开 静态 注释 = "使用计数事件需要在友盟的应用后台添加事件时选择\"多参数类型事件\"." 注释 = "例如本类型事件可统计某一处代码(事件)被执行了多少次." 注释 = "在需要跟踪指定代码的地方调用本方法."
+            @嵌入式方法 = "">
+    参数 事件ID <类型 = 文本型 注释 = "提供当前统计的事件ID,必须与在友盟应用后台已添加的事件ID对应.">
+    {
+        @ com.umeng.analytics.MobclickAgent.onEvent(@dt<应用程序>.sGetApp (), @<事件ID>)
+    }
+
+    方法 发生计数事件2 <公开 静态 注释 = "使用计数事件需要在友盟的应用后台添加事件时选择\"多参数类型事件\"." 注释 = "例如本类型事件可统计某一处代码(事件)被执行了多少次." 注释 = "在需要跟踪指定代码的地方调用本方法."
+            @嵌入式方法 = "">
+    参数 事件ID <类型 = 文本型 注释 = "提供当前统计的事件ID,必须与在友盟应用后台已添加的事件ID对应.">
+    参数 标签 <类型 = 文本型 注释 = "事件所欲打上的自定义标签文本.">
+    {
+        @ com.umeng.analytics.MobclickAgent.onEvent(@dt<应用程序>.sGetApp (), @<事件ID>, @<标签>)
+    }
+
+    方法 发生计数事件3 <公开 静态 注释 = "使用计数事件需要在友盟的应用后台添加事件时选择\"多参数类型事件\"." 注释 = "例如本类型事件可统计某一处代码(事件)被执行了多少次,并且可传入并统计与该事件相关的各个属性及其值."
+            注释 = "在需要跟踪指定代码的地方调用本方法." @嵌入式方法 = "">
+    参数 事件ID <类型 = 文本型 注释 = "提供当前统计的事件ID,必须与在友盟应用后台已添加的事件ID对应.">
+    参数 事件属性 <类型 = 文本到文本哈希表类 注释 = "提供当前事件的属性和取值,自定义.">
+    {
+        @ com.umeng.analytics.MobclickAgent.onEvent(@dt<应用程序>.sGetApp (), @<事件ID>, @<事件属性>)
+    }
+
+    方法 发生计算事件 <公开 静态 注释 = "使用计算事件需要在友盟的应用后台添加事件时选择\"计算事件\"." 注释 = "本类型事件用于统计一个数值类型的连续变量(该变量必须为整数)."
+            注释 = "用户每次触发的数值的分布情况,如事件持续时间.每次付款金额等." 注释 = "在需要跟踪指定代码的地方调用本方法." @嵌入式方法 = "">
+    参数 事件ID <类型 = 文本型 注释 = "提供当前统计的事件ID,必须与在友盟应用后台已添加的事件ID对应.">
+    参数 事件属性 <类型 = 文本到文本哈希表类 注释 = "提供当前事件的属性和取值,自定义.">
+    参数 当前数值 <类型 = 整数 注释 = "当前事件的数值,取值范围是-2,147,483,648 到 +2,147,483,647 之间的有符号整数,超出该范围将造成数据丢包,影响统计准确性.">
+    {
+        @ com.umeng.analytics.MobclickAgent.onEventValue(@dt<应用程序>.sGetApp (), @<事件ID>, @<事件属性>, @<当前数值>)
+    }
+
+    方法 注册预置事件属性 <公开 静态 注释 = "用户注册预置事件属性后,该用户后续触发的所有预置事件都将自动包含这些属性;且这些属性存入系统文件,APP重启后仍然存在." 注释 = "客户在分析数据时,可根据此属性进行查看和筛选."
+            @嵌入式方法 = "">
+    参数 事件属性 <类型 = JSON对象类 注释 = "包含多个预置事件属性的键值对,全部添加至该JSON对象中,最多支持10个属性." 注释 = "属性名只支持大小写字母;数字及下划线.">
+    {
+        @ com.umeng.analytics.MobclickAgent.registerPreProperties(@dt<应用程序>.sGetApp (), @<事件属性>)
+    }
+
+    方法 清除指定事件属性 <公开 静态 注释 = "注销指定预置事件属性" @嵌入式方法 = "">
+    参数 属性名 <类型 = 文本型 注释 = "提供所欲反注册属性的属性名.">
+    {
+        @ com.umeng.analytics.MobclickAgent.unregisterPreProperty(@dt<应用程序>.sGetApp (), @<属性名>)
+    }
+
+    方法 清除所有预置事件属性 <公开 静态 注释 = "清空全部预置事件属性." @嵌入式方法 = "">
+    {
+        @ com.umeng.analytics.MobclickAgent.clearPreProperties(@dt<应用程序>.sGetApp ())
+    }
+
+    方法 取所有预置事件属性 <公开 静态 类型 = JSON对象类 注释 = "返回包含所有预置事件属性的JSON对象." @嵌入式方法 = "">
+    {
+        @ com.umeng.analytics.MobclickAgent.getPreProperties(@dt<应用程序>.sGetApp ())
+    }
+
+    方法 置首次触发事件监听 <公开 静态 注释 = "如果需要统计特定自定义事件首次触发时机,可调用本方法设置所欲监听的自定义事件." @嵌入式方法 = "">
+    参数 事件列表 <类型 = 文本列表类 注释 = "提供所欲监听其首次触发的自定义事件ID列表." 注释 = "在此列表中的自定义事件,友盟将会对其首次触发进行统计.">
+    {
+        @ com.umeng.analytics.MobclickAgent.setFirstLaunchEvent(@dt<应用程序>.sGetApp (), @<事件列表>)
+    }
+
+    # ---
+
+    方法 取测试设备信息 <公开 静态 类型 = 文本型 注释 = "用于友盟集成测试注册测试设备时使用." @禁止流程检查 = 真>
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ String[] deviceInfo = new String[2];
+        开始俘获异常 ()
+        {
+            @ deviceInfo[0] = com.umeng.commonsdk.statistics.common.DeviceConfig.getDeviceIdForGeneral(@<环境对象>);
+            @ deviceInfo[1] = com.umeng.commonsdk.statistics.common.DeviceConfig.getMac(@<环境对象>);
+        }
+        俘获所有异常 ()
+        @ return "{\"device_id\": \"" + deviceInfo[0] + "\", \"mac\": \"" + deviceInfo[1] + "\"}";
+    }
+
+    方法 置调试模式 <公开 静态 注释 = "设置是否启用SDK的调试模式,用于排除集成异常." 注释 = "默认禁用." @嵌入式方法 = "">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ com.umeng.commonsdk.UMConfigure.setLogEnabled(@<启用>)
+    }
+
+    方法 置错误异常统计 <公开 静态 注释 = "设置是否将自动捕获到的程序异常传回友盟服务器." 注释 = "默认启用." @嵌入式方法 = "">
+    参数 启用 <类型 = 逻辑型 注释 = "假:关闭错误统计功能" 注释 = "真:打开错误统计功能(默认)">
+    {
+        @ com.umeng.analytics.MobclickAgent.setCatchUncaughtExceptions(@<启用>)
+    }
+
+    方法 上传已俘获错误文本 <公开 静态 注释 = "如果开发过程中自行俘获了错误,可调用本方法手动上传错误至友盟进行统计." @嵌入式方法 = "">
+    参数 错误信息 <类型 = 文本型>
+    {
+        @ com.umeng.analytics.MobclickAgent.reportError(@dt<应用程序>.sGetApp (), @<错误信息>)
+    }
+
+    方法 上传已俘获错误对象 <公开 静态 注释 = "如果开发过程中自行俘获了错误,可调用本方法手动上传错误至友盟进行统计." @嵌入式方法 = "">
+    参数 错误对象 <类型 = 可俘获异常类>
+    {
+        @ com.umeng.analytics.MobclickAgent.reportError(@dt<应用程序>.sGetApp (), @<错误对象>)
+    }
+
+    方法 保存统计信息 <公开 静态 注释 = "如果开发过程中调用了kill或exit之类的直接杀死进程的方法时,请务必在调用前使用本方法用来保存统计数据." 注释 = "如果未调用上述方法时无需手动调用本方法." @嵌入式方法 = "">
+    {
+        @ com.umeng.analytics.MobclickAgent.onKillProcess(@dt<应用程序>.sGetApp ())
+    }
+
+    方法 置位置信息 <公开 静态 注释 = "手动设置经纬度值,将其传回服务器用以统计." @嵌入式方法 = "">
+    参数 纬度 <类型 = 小数>
+    参数 经度 <类型 = 小数>
+    {
+        @ com.umeng.analytics.MobclickAgent.setLocation(@<纬度>, @<经度>)
+    }
+}

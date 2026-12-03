@@ -1,0 +1,384 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓
+
+类 提示条 <公开 注释 = "快速实现一个漂亮的窗口提示条,使用本对象之前必须首先调用\"创建\"方法进行创建." 注释 = "注意：使用提示条的时候,请定义局部变量去使用,以防止出现不可预料的问题."
+        注释 = "开源地址：https://github.com/Tapadoo/Alerter" 编辑时信息 = "CAFF3, 0, 0, 0" @强制依赖 = "兼容系列基础类"
+        @安卓.外部库 = "lib\\alerter-7.2.4.aar" @强制依赖 = "Kotlin基础类"
+        "//@安卓.外部库" = "..\\..\\..\\shared\\extern_lib\\common\\kotlin\\kotlin-stdlib-1.6.20.jar\n..\\..\\..\\shared\\extern_lib\\common\\kotlin\\kotlin-stdlib-common-1.6.20.jar"
+        @安卓.使用D8生成DEX = 真 @java.导入 = "com.tapadoo.alerter.Alerter" @禁止创建对象 = 真>
+{
+
+    # @begin
+    #  public Alerter alerter = null;
+    #  public @sn<current_class> (Alerter alt) {
+    #     alerter=alt;
+    #  }
+    # @def_macro ON_CLICK(method,INT,object)  \   
+    #  new android.view.View.OnClickListener() {   \    
+    #      @Override public void onClick(android.view.View view) {   method(INT,object,@dt<窗口组件>.sSafeGetVolView(view)) ;    }  \   
+    #  }
+    # @end
+
+    方法 按钮被单击 <公开 定义事件 类型 = 整数 注释 = "通过\"添加按钮\"方法可以添加按钮.">
+    参数 整数标记 <类型 = 整数>
+    参数 对象标记 <类型 = 对象类>
+    参数 按钮组件 <类型 = 窗口组件 注释 = "返回被添加的按钮组件">
+
+    方法 被显示 <公开 定义事件 类型 = 整数 注释 = "当提示条被显示时触发本事件">
+
+    方法 被隐藏 <公开 定义事件 类型 = 整数 注释 = "当提示条被隐藏时触发本事件">
+
+    方法 被单击 <公开 定义事件 类型 = 整数 注释 = "当提示条被单击时触发本事件">
+    参数 整数标记 <类型 = 整数>
+    参数 对象标记 <类型 = 对象类>
+    参数 提示条组件 <类型 = 窗口组件>
+
+    # 属性--
+
+    方法 支持显示监听 <公开 属性写 折叠>
+    参数 监听 <类型 = 逻辑型>
+    {
+        @ com.tapadoo.alerter.OnShowAlertListener listener1 = new com.tapadoo.alerter.OnShowAlertListener() {
+        @    @Override public void onShow() {    @<被显示>();   }
+        @ };
+        @ com.tapadoo.alerter.OnHideAlertListener listener2 = new com.tapadoo.alerter.OnHideAlertListener() {
+        @    @Override public void onHide() {     @<被隐藏>();   }
+        @  };
+        @ alerter.setOnShowListener(@<监听> ? listener1 : null).setOnHideListener(@<监听> ? listener2 : null);
+    }
+
+    方法 支持图标动画 <公开 属性写 注释 = "启用或禁用图标脉冲动画">
+    参数 支持 <类型 = 逻辑型>
+    {
+        @ alerter.enableIconPulse(@<支持>);
+    }
+
+    方法 支持右侧图标动画 <公开 属性写 注释 = "启用或禁用右侧图标脉冲动画" 折叠>
+    参数 支持 <类型 = 逻辑型>
+    {
+        @ alerter.enableRightIconPulse(@<支持>);
+    }
+
+    方法 支持焦点动画 <公开 属性写 注释 = "设置是否在\"焦点/按下\"状态下显示动画" 折叠>
+    参数 支持 <类型 = 逻辑型>
+    {
+        @ alerter.enableClickAnimation(@<支持>);
+    }
+
+    方法 支持震动 <公开 属性写 折叠>
+    参数 支持 <类型 = 逻辑型>
+    {
+        @ alerter.enableVibration(@<支持>);
+    }
+
+    方法 支持单击关闭 <公开 属性写 注释 = "设置提示条是否可单击关闭." 注释 = "注意:如果设置了\"支持单击\"属性,本属性将无效.">
+    参数 支持 <类型 = 逻辑型>
+    {
+        @ alerter.setDismissable(@<支持>);
+    }
+
+    方法 始终显示 <公开 属性写 注释 = "启用后将不会自动关闭提示条" 折叠>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ alerter.enableInfiniteDuration(@<启用>);
+    }
+
+    方法 显示图标 <公开 属性写 注释 = "设置是否显示图标" 折叠>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ alerter.showIcon(@<显示>);
+    }
+
+    方法 显示进度圈 <公开 属性写 注释 = "显示后默认的图标会隐藏,替换为一个进度圈组件." 折叠>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ alerter.enableProgress(@<显示>);
+    }
+
+    方法 显示右侧图标 <公开 属性写 注释 = "设置是否显示右侧图标" 折叠>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ alerter.showRightIcon(@<显示>);
+    }
+
+    # 方法--
+
+    方法 支持单击 <公开 注释 = "支持提示条单击,注意设置本属性后提示条将无法实现单击后自动隐藏.">
+    参数 支持单击 <类型 = 逻辑型 @默认值 = 真>
+    参数 整数标记 <类型 = 整数 注释 = "本参数将传递给\"被单击\"事件中" @默认值 = 0>
+    参数 对象标记 <类型 = 对象类 注释 = "本参数将传递给\"被单击\"事件中" @默认值 = 空对象>
+    {
+        @ alerter.setOnClickListener(@<支持单击> ? @m<ON_CLICK>(@<被单击>,@<整数标记>,@<对象标记>) : null);
+    }
+
+    方法 创建 <公开 静态 类型 = 提示条 注释 = "调用本方法后才能使用其他方法设置标题等数据,最后调用\"显示()\"方法即可显示." @禁止流程检查 = 真>
+    参数 所处窗口 <类型 = 安卓窗口>
+    {
+        @ return new @dt<提示条>(Alerter.create(@<所处窗口>));
+    }
+
+    方法 关闭 <公开 静态 注释 = "关闭提示条,注意隐藏后必须重新创建才能使用." @嵌入式方法 = "">
+    {
+        @ com.tapadoo.alerter.Alerter.hide()
+    }
+
+    方法 显示 <公开 类型 = 提示条元素类 注释 = "显示当前提示条" @禁止流程检查 = 真>
+    {
+        @ return alerter.show();
+    }
+
+    方法 启用滑动关闭 <公开 注释 = "启用后将可通过手势滑动关闭提示条">
+    {
+        @ alerter.enableSwipeToDismiss();
+    }
+
+    方法 置标题资源 <公开 注释 = "设置提示框标题">
+    参数 标题内容 <类型 = 文本资源>
+    {
+        @ alerter.setTitle(@<标题内容>);
+    }
+
+    方法 置标题 <公开 注释 = "设置提示框标题">
+    参数 标题内容 <类型 = 文本型>
+    {
+        @ alerter.setTitle(@<标题内容>);
+    }
+
+    方法 置标题字体 <公开>
+    参数 字体 <类型 = 字体类>
+    {
+        @ alerter.setTitleTypeface(@<字体>);
+    }
+
+    方法 置对齐方式 <公开>
+    参数 对齐方式 <类型 = 垂直对齐方式>
+    {
+        @ alerter.setLayoutGravity((int)@<对齐方式>);
+    }
+
+    方法 置内容对齐方式 <公开>
+    参数 对齐方式 <类型 = 整数 注释 = "使用\"水平对齐方式.XX\"或\"垂直对齐方式.XX\"">
+    {
+        @ alerter.setContentGravity(@<对齐方式>);
+    }
+
+    方法 置内容资源 <公开 注释 = "设置内容信息">
+    参数 内容 <类型 = 文本资源>
+    {
+        @ alerter.setText(@<内容>);
+    }
+
+    方法 置内容 <公开 注释 = "设置内容信息">
+    参数 内容 <类型 = 文本型>
+    {
+        @ alerter.setText(@<内容>);
+    }
+
+    方法 置内容字体 <公开>
+    参数 字体 <类型 = 字体类>
+    {
+        @ alerter.setTextTypeface(@<字体>);
+    }
+
+    方法 置背景颜色 <公开>
+    参数 颜色 <类型 = 整数>
+    {
+        @ alerter.setBackgroundColorInt(@<颜色>);
+    }
+
+    方法 置背景颜色资源 <公开>
+    参数 颜色 <类型 = 颜色值资源>
+    {
+        @ alerter.setBackgroundColorRes(@<颜色>);
+    }
+
+    方法 置背景图对象 <公开>
+    参数 背景图 <类型 = 可绘制对象类>
+    {
+        @ alerter.setBackgroundDrawable(@<背景图>);
+    }
+
+    方法 置背景图资源 <公开>
+    参数 背景图 <类型 = 可绘制资源>
+    {
+        @ alerter.setBackgroundResource(@<背景图>);
+    }
+
+    方法 置图标资源 <公开>
+    参数 图标 <类型 = 可绘制资源>
+    {
+        @ alerter.setIcon(@<图标>);
+    }
+
+    方法 置图标位图 <公开>
+    参数 图标 <类型 = 位图类>
+    {
+        @ alerter.setIcon(@<图标>);
+    }
+
+    方法 置图标对象 <公开>
+    参数 图标 <类型 = 可绘制对象类>
+    {
+        @ alerter.setIcon(@<图标>);
+    }
+
+    方法 置图标尺寸DP <公开 注释 = "DP单位设置图标宽度和高度">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ alerter.setIconSize(@<尺寸>);
+    }
+
+    方法 置图标尺寸 <公开 注释 = "像素单位设置图标宽度和高度">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ alerter.setIconPixelSize(@<尺寸>);
+    }
+
+    方法 置图标颜色 <公开>
+    参数 颜色 <类型 = 整数>
+    {
+        @ alerter.setIconColorFilter(@<颜色>);
+    }
+
+    方法 置图标颜色过滤器 <公开>
+    参数 颜色 <类型 = 颜色过滤器类>
+    {
+        @ alerter.setIconColorFilter(@<颜色>);
+    }
+
+    方法 隐藏图标 <公开>
+    {
+        @ alerter.hideIcon();
+    }
+
+    方法 置右侧图标资源 <公开 注释 = "设置提示条右侧\"可绘制资源\"图标">
+    参数 图标 <类型 = 可绘制资源>
+    {
+        @ alerter.setRightIcon(@<图标>);
+    }
+
+    方法 置右侧图标位图 <公开 注释 = "设置提示条右侧\"位图类\"图标">
+    参数 图标 <类型 = 位图类>
+    {
+        @ alerter.setRightIcon(@<图标>);
+    }
+
+    方法 置右侧图标对象 <公开 注释 = "设置提示条右侧\"可绘制对象类\"图标">
+    参数 图标 <类型 = 可绘制对象类>
+    {
+        @ alerter.setRightIcon(@<图标>);
+    }
+
+    方法 置右侧图标尺寸DP <公开 注释 = "DP单位设置图标宽度和高度">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ alerter.setRightIconSize(@<尺寸>);
+    }
+
+    方法 置右侧图标尺寸 <公开 注释 = "像素单位设置图标宽度和高度">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ alerter.setRightIconPixelSize(@<尺寸>);
+    }
+
+    方法 置右侧图标颜色 <公开>
+    参数 颜色 <类型 = 整数>
+    {
+        @ alerter.setRightIconColorFilter(@<颜色>);
+    }
+
+    方法 置右侧图标颜色过滤器 <公开>
+    参数 颜色 <类型 = 颜色过滤器类>
+    {
+        @ alerter.setRightIconColorFilter(@<颜色>);
+    }
+
+    方法 置右侧图标对齐方式 <公开>
+    参数 对齐方式 <类型 = 整数 注释 = "使用\"水平对齐方式.XX\"或\"垂直对齐方式.XX\"">
+    {
+        @ alerter.setRightIconPosition(@<对齐方式>);
+    }
+
+    方法 置显示时间 <公开 注释 = "单位毫秒">
+    参数 时间 <类型 = 长整数>
+    {
+        @ alerter.setDuration(@<时间>);
+    }
+
+    方法 置声音提示 <公开>
+    参数 资源 <类型 = 资源标识符类 注释 = "空对象将禁用声音" @默认值 = 空对象>
+    {
+        @ alerter.setSound(@<资源>);
+    }
+
+    方法 禁用外部触摸 <公开 注释 = "禁用提示条外部区域的触摸">
+    {
+        @ alerter.disableOutsideTouch();
+    }
+
+    方法 置进度圈颜色资源 <公开 注释 = "调用\"显示进度圈=真\"可以显示进度圈">
+    参数 颜色 <类型 = 颜色值资源>
+    {
+        @ alerter.setProgressColorRes(@<颜色>);
+    }
+
+    方法 置进度圈颜色 <公开 注释 = "调用\"显示进度圈=真\"可以显示进度圈">
+    参数 颜色 <类型 = 整数>
+    {
+        @ alerter.setProgressColorInt(@<颜色>);
+    }
+
+    方法 置显示动画 <公开>
+    参数 动画 <类型 = 居间动画资源>
+    {
+        @ alerter.setEnterAnimation(@<动画>);
+    }
+
+    方法 置关闭动画 <公开>
+    参数 动画 <类型 = 居间动画资源>
+    {
+        @ alerter.setEnterAnimation(@<动画>);
+    }
+
+    方法 置高度 <公开 注释 = "设置对话框高度" @安卓.编译时系统需求 = 21>
+    参数 尺寸 <类型 = 小数>
+    {
+        @ @m<RUN_API>(21,alerter.setElevation((float)@<尺寸>)) 
+    }
+
+    方法 取布局容器 <公开 类型 = 窗口组件 @禁止流程检查 = 真>
+    {
+        @ return @dt<窗口组件>.sSafeGetVolView(alerter.getLayoutContainer());
+    }
+
+    方法 添加按钮 <公开 注释 = "在提示条中添加一个按钮,按钮位于提示条右下角位置.">
+    参数 标题 <类型 = 文本型>
+    参数 样式 <类型 = 整数 注释 = "提供按钮样式资源id,留空则使用默认样式,设置0取消样式." @默认值 = -1>
+    参数 整数标记 <类型 = 整数 注释 = "传递一个标记值到\"按钮被单击\"事件中." @默认值 = 0>
+    参数 对象标记 <类型 = 对象类 注释 = "传递一个标记对象到\"按钮被单击\"事件中." @默认值 = 空对象>
+    {
+        @ alerter.addButton(@<标题>,@<样式> == -1 ? @<资源反射工具类.取样式资源ID>("AlertButton") : @<样式>,@m<ON_CLICK>(@<按钮被单击>,@<整数标记>,@<对象标记>));
+    }
+
+    方法 置按钮字体 <公开>
+    参数 字体 <类型 = 字体类>
+    {
+        @ alerter.setButtonTypeface(@<字体>);
+    }
+}
+
+类 提示条元素类 <公开 @文档 = "category = \"辅助类\"" @别名 = "com.tapadoo.alerter.Alert" @禁止创建对象 = 真>
+{
+    方法 标题组件 <公开 静态 属性读 类型 = 文本框 注释 = "获取标题组件" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 提示条元素类>
+    {
+        @ @m<ToVolview>(@<当前对象>.getTitle(),@dt<文本框>)
+    }
+
+    方法 内容组件 <公开 静态 属性读 类型 = 文本框 注释 = "获取内容组件" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 提示条元素类>
+    {
+        @ @m<ToVolview>(@<当前对象>.getText(),@dt<文本框>)
+    }
+}

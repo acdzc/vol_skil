@@ -1,0 +1,1194 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "安卓基本程序部件支持" @文档 = "category = \"应用程序\"">
+
+类 前台服务类 <公开 注释 = "前台服务操作" @全局类 = 真>
+{
+
+    # @  public static boolean sMyStartForegroundService (Class clsService, android.os.Bundle bundle, Object... params) {
+    # @    @dt<全局数据存储器类> objCache = @dt<应用程序>.sGetGlobalDataCache ();  // 获得全局缓冲区对象
+    # @     int nParamDataIdentifier = 0;
+    # @     @m<RUN_E> (
+    # @         android.content.Intent objIntent = new android.content.Intent (@<应用程序.取程序>(), clsService);
+    # @         if (bundle != null){objIntent.putExtras (bundle);}
+    # @         if (params != null && params.length > 0) {
+    # @             nParamDataIdentifier = objCache.Push (params);  // 压入待传递参数数据
+    # @             objIntent.putExtra (@dt<应用程序>.cs_strServiceStartParams, nParamDataIdentifier);  // 传递服务启动参数数据
+    # @         }
+    # @      if (android.os.Build.VERSION.SDK_INT >= 26) { //大于等于安卓8.0 ?
+    # @        return @<应用程序.取程序>().startForegroundService(objIntent) != null; 
+    # @       } 
+    # @      return @<应用程序.取程序>().startService (objIntent) != null
+    # @      )
+    # @     objCache.Remove (nParamDataIdentifier); // 如果出错,清除可能被记录的所有数据.
+    # @     return false;
+    # @ }
+
+    方法 启动前台服务 <公开 静态 类型 = 逻辑型 注释 = "启动所指定类名的服务" 注释 = "注意:" 注释 = "  1. 每次调用本方法,所启动服务的\"通知_被启动一次\"方法都会被调用一次;"
+            注释 = "  2. 启动服务后在服务的工作完成后必须调用\"停止服务\"或者服务对象自身的\"停止\"" 注释 = "方法停止掉服务(异步服务除外)." 返回值注释 = "成功返回真,失败返回假." @安卓.编译时系统需求 = 26
+            @嵌入式方法 = "" @禁止流程检查 = 真 @安卓.权限需求 = 安卓权限.前台服务>
+    参数 所欲启动服务类 <类型 = 安卓服务 注释 = "  提供欲启动服务的定义类" @需求类型 = 数据类型>
+    参数 附带数据包 <类型 = 数据包类 注释 = "  提供欲传递到被启动服务的\"通知_被启动一次\"方法的\"启动信息\"参数内的附带数据" 注释 = "包(可调用其\"取附带数据包\"方法取出),空对象表示无." @默认值 = 空对象>
+    参数 欲传递参数 <注释 = "提供欲传递到欲启动服务的所有参数数据,该参数数据将在\"通知_被启动一次\"方法中传递给被启动服务对象." 注释 = "如果所传递数据不涉及到对象型数据,尽量使用方法的\"附带数据包\"参数传递."
+            @匹配类型 = 所有类型 @可扩展 = "">
+    {
+        @ @dt<前台服务类>.sMyStartForegroundService (@<所欲启动服务类>.class, @<附带数据包>,@<欲传递参数>)
+    }
+}
+
+类 应用程序 <公开 基础类 = 安卓应用程序 注释 = "  安卓应用程序的基础类" 注释 = "  在安卓程序启动后安卓操作系统会自动创建一个本类的实例对象,该对象在整个程序生存期间均有效," 注释 = "用户不要自行创建本类的实例对象."
+        注释 = "  由于无论用户程序启动类是否直接/间接使用到了本类,都需要将本类编译输出,所以在属性中指定了" 注释 = "需要将本类强制编译输出." 注释 = "  默认需求安卓操作系统4.2版本."
+        注释 = "  由于大部分安卓应用程序均可能去读写外部存储,所以将该权限需求作为标配." @全局类 = 真 @强制输出 = 真 @安卓.系统需求 = 17 @安卓.权限需求 = 安卓权限.读外部存储 @安卓.权限需求 = 安卓权限.写外部存储>
+{
+    变量 全局变量表 <类型 = 文本到对象哈希表类 注释 = "用作为用户提供一个可以用作存储全局数据的对象表" 注释 = "注意:" 注释 = "  1. 不需要的全局数据记得及时清除,避免占用空间;"
+            注释 = "  2. 绝对不要存储窗口对象/其它清单成员对象/窗口组件对象到本表中," 注释 = "这样会导致安卓系统无法将其回收,从而造成大量内存垃圾.">
+
+    # @ private static @dt<应用程序> ms_objApp;  // 用作存储当前安卓应用程序的唯一实例
+    #
+    # 虚拟方法 ---
+
+    方法 通知_被创建 <公开 注释 = "当应用被启动时本方法将被发送." @虚拟方法 = 可覆盖>
+
+    方法 通知_清理全局数据 <公开 注释 = "通知用户程序清理所有全局数据" @虚拟方法 = 可覆盖>
+
+    # 普通方法 ---
+
+    方法 启动服务 <公开 静态 类型 = 逻辑型 注释 = "启动所指定类名的服务" 注释 = "注意:" 注释 = "  1. 每次调用本方法,所启动服务的\"通知_被启动一次\"方法都会被调用一次;"
+            注释 = "  2. 启动服务后在服务的工作完成后必须调用\"停止服务\"或者服务对象自身的\"停止\"" 注释 = "方法停止掉服务(异步服务除外)." 返回值注释 = "成功返回真,失败返回假." @嵌入式方法 = "">
+    参数 所欲启动服务类 <类型 = 安卓服务 注释 = "  提供欲启动服务的定义类" @需求类型 = 数据类型>
+    参数 附带数据包 <类型 = 数据包类 注释 = "  提供欲传递到被启动服务的\"通知_被启动一次\"方法的\"启动信息\"参数内的附带数据" 注释 = "包(可调用其\"取附带数据包\"方法取出),空对象表示无." @默认值 = 空对象>
+    {
+        @ @dt<应用程序>.sMyStartService (@<所欲启动服务类>.class, @<附带数据包>)
+    }
+
+    方法 启动服务2 <公开 静态 类型 = 逻辑型 注释 = "启动所指定类名的服务" 注释 = "注意:" 注释 = "  1. 每次调用本方法,所启动服务的\"通知_被启动一次\"方法都会被调用一次;"
+            注释 = "  2. 启动服务后在服务的工作完成后必须调用\"停止服务\"或者服务对象自身的\"停止\"" 注释 = "方法停止掉服务(异步服务除外)." 返回值注释 = "成功返回真,失败返回假." @嵌入式方法 = "">
+    参数 所欲启动服务类 <类型 = 安卓服务 注释 = "提供欲启动服务的定义类" @需求类型 = 数据类型>
+    参数 欲传递参数 <注释 = "提供欲传递到欲启动服务的所有参数数据,该参数数据将在\"通知_被启动一次\"方法中传递给被启动服务对象." 注释 = "如果所传递数据不涉及到对象型数据,尽量使用\"启动服务\"方法的\"附带数据包\"参数传递."
+            @匹配类型 = 所有类型 @可扩展 = "">
+    {
+        @ @dt<应用程序>.sMyStartService (@<所欲启动服务类>.class, null, @<欲传递参数>)
+    }
+
+    方法 停止服务 <公开 静态 类型 = 逻辑型 注释 = "停止先前所启动的服务" 注释 = "注意:" 注释 = "  1. \"启动服务\"/\"启动服务2\"方法的调用次数并不和\"停止服务\"方法的调用次数对应,无论"
+            注释 = "先前调用了多少次\"启动服务\"/\"启动服务2\"方法,只需要调用\"停止服务\"方法一次即可停止服务;" 注释 = "  2. 如果服务已经被绑定,则在其被解绑之前,将无法停止服务."
+            返回值注释 = "如果当前存在所指定类的服务正在运行,则将其停止后返回真,否则返回假." @嵌入式方法 = "">
+    参数 所欲停止服务类 <类型 = 安卓服务 注释 = "提供欲停止服务的定义类" @需求类型 = 数据类型>
+    {
+        @ @dt<应用程序>.sMyStopService (@<所欲停止服务类>.class)
+    }
+
+    方法 服务是否启用 <公开 静态 类型 = 逻辑型 注释 = "判断服务是否启用,防止重复运行服务." 注释 = "例如:您的服务类名为\"测试服务类\"则将\"取类名(测试服务类)\"填入方法参数即可." @禁止流程检查 = 真>
+    参数 服务类名 <类型 = 文本型 注释 = "将\"取类名(测试服务类)\"填入方法参数即可.">
+    {
+        @  android.app.ActivityManager activityManager = (android.app.ActivityManager) @dt<应用程序>.sGetApp().getSystemService(android.content.Context.ACTIVITY_SERVICE);
+        @  java.util.List<android.app.ActivityManager.RunningServiceInfo> serviceList = activityManager.getRunningServices(30);
+        @  for (int i = 0; i < serviceList.size(); i++)
+        @     if(serviceList.get(i).service.getClassName().contains(@<服务类名>) == true)  return true;
+        @ return false;
+    }
+
+    # --
+
+    方法 发送无序广播 <公开 静态 注释 = "  发送所指定的无序全局广播到安卓系统中登记的所有匹配广播接收器上." 注释 = "  安卓系统的广播分为有序和无序两种:"
+            注释 = "  有序广播会根据广播接收器所设置的优先权顺序发送到所有登记到安卓系统中的匹配广播接收器上," 注释 = "上一个接收到广播的接收器可以终止该广播消息继续向后面的广播接收器发送,并且可以设置需要传递"
+            注释 = "到下一个广播接收器的数据." 注释 = "  无序广播会被发送到所有匹配广播接收器上,接收到广播的接收器不能终止该广播继续传递到其它接" 注释 = "收器上,也不能设置传递到下一个广播接收器的数据."
+            注释 = "  本方法会立即返回,对应广播接收器的启动由安卓系统自动异步处理.">
+    参数 所需求动作文本 <类型 = 文本型 注释 = "  提供用作匹配具体广播接收器的动作文本,只有定义了该动作文本的广播接收器才会被启动.">
+    参数 附带数据包 <类型 = 数据包类 注释 = "  提供欲传递到被启动广播接收器的\"通知_接收到广播\"方法/\"接收到全局广播\"事件的\"启动信息\"参数"
+            注释 = "内的附带数据包(可调用其\"取附带数据包\"方法取出),空对象表示无." @默认值 = 空对象>
+    参数 所需求权限文本 <类型 = 文本型 注释 = "  提供所匹配广播接收器所处程序需要定义的权限文本,只有所处程序具有该权限的广播接收器才会被启" 注释 = "动.为空对象表示无." @默认值 = 空对象>
+    {
+        @ android.content.Intent intent = new android.content.Intent (@<所需求动作文本>);
+        @ if (@<附带数据包> != null)
+        @     intent.putExtras (@<附带数据包>);
+        @ @dt<应用程序>.sGetApp ().sendBroadcast (intent, @<所需求权限文本>);
+    }
+
+    方法 发送无序广播2 <公开 静态 注释 = "发送所指定的无序全局广播到安卓系统中登记的所有匹配广播接收器上." 注释 = "  安卓系统的广播分为有序和无序两种:"
+            注释 = "  有序广播会根据广播接收器所设置的优先权顺序发送到所有登记到安卓系统中的匹配广播接收器上," 注释 = "上一个接收到广播的接收器可以终止该广播消息继续向后面的广播接收器发送,并且可以设置需要传递"
+            注释 = "到下一个广播接收器的数据." 注释 = "  无序广播会被发送到所有匹配广播接收器上,接收到广播的接收器不能终止该广播继续传递到其它接" 注释 = "收器上,也不能设置传递到下一个广播接收器的数据."
+            注释 = "  本方法会立即返回,对应广播接收器的启动由安卓系统自动异步处理.">
+    参数 广播信息 <类型 = 启动信息类 注释 = "欲发送的广播信息">
+    参数 所需求权限文本 <类型 = 文本型 注释 = "  提供所匹配广播接收器所处程序需要定义的权限文本,只有所处程序具有该权限的广播接收器才会被启" 注释 = "动.为空对象表示无." @默认值 = 空对象>
+    {
+        @ @dt<应用程序>.sGetApp ().sendBroadcast (@<广播信息>, @<所需求权限文本>);
+    }
+
+    方法 发送有序广播 <公开 静态 注释 = "  发送所指定的有序全局广播到安卓系统中登记的所有匹配广播接收器上." 注释 = "  安卓系统的广播分为有序和无序两种:"
+            注释 = "  有序广播会根据广播接收器所设置的优先权顺序发送到所有登记到安卓系统中的匹配广播接收器上," 注释 = "上一个接收到广播的接收器可以终止该广播消息继续向后面的广播接收器发送,并且可以设置需要传递"
+            注释 = "到下一个广播接收器的数据." 注释 = "  无序广播会被发送到所有匹配广播接收器上,接收到广播的接收器不能终止该广播继续传递到其它接" 注释 = "收器上,也不能设置传递到下一个广播接收器的数据."
+            注释 = "  本方法会立即返回,对应广播接收器的启动由安卓系统自动异步处理.">
+    参数 所需求动作文本 <类型 = 文本型 注释 = "  提供用作匹配具体广播接收器的动作文本,只有定义了该动作文本的广播接收器才会被启动.">
+    参数 附带数据包 <类型 = 数据包类 注释 = "  提供欲传递到被启动广播接收器的\"通知_接收到广播\"方法/\"接收到全局广播\"事件的\"启动信息\"参数"
+            注释 = "内的附带数据包(可调用其\"取附带数据包\"方法取出),空对象表示无." @默认值 = 空对象>
+    参数 所需求权限文本 <类型 = 文本型 注释 = "  提供所匹配广播接收器所处程序需要定义的权限文本,只有所处程序具有该权限的广播接收器才会被启" 注释 = "动.为空对象表示无." @默认值 = 空对象>
+    参数 初始结果代码值 <类型 = 整数 注释 = "  提供传递到有序广播接收器的初始结果代码值" @默认值 = 0>
+    参数 初始结果文本值 <类型 = 文本型 注释 = "  提供传递到有序广播接收器的初始结果文本值" @默认值 = "">
+    参数 初始结果数据包 <类型 = 数据包类 注释 = "  提供传递到有序广播接收器的初始结果数据包内容" @默认值 = 空对象>
+    {
+        @ android.content.Intent intent = new android.content.Intent (@<所需求动作文本>);
+        @ if (@<附带数据包> != null)
+        @     intent.putExtras (@<附带数据包>);
+
+        @ @dt<应用程序>.sGetApp ().sendOrderedBroadcast (intent, @<所需求权限文本>,
+        @        null, null, @<初始结果代码值>, @<初始结果文本值>, @<初始结果数据包>);
+    }
+
+    # --
+
+    方法 全局变量是否存在 <公开 静态 类型 = 逻辑型 注释 = "返回全局变量表中是否存在所指定名称的全局变量" "">
+    参数 欲检查变量名称 <类型 = 文本型 注释 = "提供欲检查的全局变量名称">
+    {
+        返回 (取程序 ().全局变量表.关键字是否存在 (欲检查变量名称))
+    }
+
+    方法 读全局变量 <公开 静态 类型 = 对象类 注释 = "返回全局变量表中存储的所指定名称的全局变量值,如果没有找到,将返回空对象.">
+    参数 欲获取变量名称 <类型 = 文本型 注释 = "提供欲获取的全局变量名称">
+    {
+        返回 (取程序 ().全局变量表.读取 (欲获取变量名称))
+    }
+
+    方法 写全局变量 <公开 静态 类型 = 对象类 注释 = "向全局变量表中写入所指定名称变量的值" 注释 = "注意:" 注释 = "  1. 如果所写入的值是安卓环境对象或窗口组件对象,将失败并抛出异常;"
+            注释 = "  2. 不需要的全局数据记得及时清除,避免占用空间." 返回值注释 = "如果所指定名称全局变量已经存在,返回其先前值,否则返回空对象." "">
+    参数 欲写入变量名称 <类型 = 文本型 注释 = "提供欲写入的全局变量名称">
+    参数 欲写入值 <类型 = 对象类 注释 = "提供欲写入全局变量所对应的值">
+    {
+        @ if (@<欲写入值> != null) {
+        @     if (@<欲写入值> instanceof @dt<安卓环境> ||
+        @             @<欲写入值> instanceof @dt<窗口组件> ||
+        @             @<欲写入值> instanceof android.view.View ||
+        @             @<欲写入值> instanceof android.content.Context ||
+        @             @<欲写入值> instanceof android.content.BroadcastReceiver) {
+        @        @m<THROW_VOL_EXCEPTION> ("can't write global object with this class.");
+        @     }
+        @ }
+
+        返回 (取程序 ().全局变量表.置入 (欲写入变量名称, 欲写入值))
+    }
+
+    方法 删除全局变量 <公开 静态 类型 = 对象类 注释 = "删除全局变量表中所指定名称的变量" 返回值注释 = "如果所指定名称的全局变量存在,返回其当前值,否则返回空对象.">
+    参数 欲删除变量名称 <类型 = 文本型 注释 = "提供欲删除的全局变量名称">
+    {
+        返回 (取程序 ().全局变量表.删除 (欲删除变量名称))
+    }
+
+    方法 清除全局变量表 <公开 静态 注释 = "清空全局变量表中的所有内容">
+    {
+        取程序 ().全局变量表.清除 ()
+    }
+
+    # --
+
+    方法 系统是否为深色模式 <公开 静态 类型 = 逻辑型 注释 = " 判断系统是否为深色模式,部分手机可能叫暗夜模式." 注释 = " 本方法只有在大于等于安卓10的手机上可以使用,低于安卓10的返回假."
+            @java.导入 = "android.content.res.Configuration" @安卓.编译时系统需求 = 29 @禁止流程检查 = 真>
+    {
+        @ int mode = @<应用程序.取程序>().getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        @ return mode == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    方法 取程序 <公开 静态 类型 = 应用程序 注释 = "返回用户的应用程序实例对象,该对象为程序全局唯一对象,并且必定不为空对象." @禁止流程检查 = 真>
+    {
+        @ return ms_objApp;
+    }
+
+    方法 "// 取所需运行时权限" <公开 静态 类型 = "文本型 []" 注释 = "返回用户应用程序正常运行所需要的所有运行时权限项列表数组,本方法内容由编译器自动填写." @禁止流程检查 = 真
+            @输出名 = "@GetRuntimePermissions">
+
+    方法 提示框 <公开 静态 注释 = "在屏幕上显示提示框">
+    参数 欲显示的文本 <类型 = 文本型 注释 = "提供欲显示的文本" @常量参数 = 真>
+    参数 长时间显示 <类型 = 逻辑型 注释 = "指定提示框是否显示更长的时间" @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (android.widget.Toast.makeText (ms_objApp, @<欲显示的文本>,
+        @     (@<长时间显示> ? android.widget.Toast.LENGTH_LONG : android.widget.Toast.LENGTH_SHORT)).show ())
+    }
+
+    方法 拨打电话 <公开 静态 类型 = 逻辑型 注释 = "跳转到系统的拨号页面并填充指定的电话号码" 返回值注释 = "返回是否跳转成功" @禁止流程检查 = 真>
+    参数 号码 <类型 = 文本型 注释 = "提供所欲填充的电话号码内容">
+    {
+        @ android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_DIAL);
+        @ android.net.Uri data = android.net.Uri.parse("tel:" + @<号码>);
+        @ intent.setData(data);
+        @ intent.setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);    //某些品牌系统不加会导致异常
+        @ if (intent.resolveActivity(ms_objApp.getPackageManager()) != null) {
+        @     ms_objApp.startActivity(intent);
+        @     return true;
+        @ } else { return false; }
+    }
+
+    方法 为界面线程 <公开 静态 类型 = 逻辑型 注释 = "返回当前线程是否为界面线程(安卓主线程)" @嵌入式方法 = "">
+    {
+        @ @dt<应用程序>.sIsUiThread ()
+    }
+
+    方法 开始提交到主线程等待执行 <公开 静态 注释 = "将本方法所处语句的子语句体提交到UI主线程中等待执行." 注释 = "注意:"
+            注释 = "  1. 在该子语句体如果欲访问当前类的成员,必须使用\"外部本对象 (当前类名).所欲访问成员名\"格式;"
+            注释 = "     注意输入时可能没有成员提示列表,不过不影响代码的正常编译.可以将\"外部本对象 (当前类名)\"" 注释 = "     赋值到一个类型为当前类名的参考变量,然后使用该变量来访问其中的成员."
+            注释 = "  2. 在该子语句体中不能访问其外部的局部变量或参数(除非设置为常量参数);" 注释 = "  3. 该子语句体中的代码不会在当前线程中被立即执行,而会等到主线程有空闲时再自动执行."
+            编辑时信息 = "CAA9E, 0, 0, 0" @嵌入式方法 = "name = run_on_ui_thread_begin\nhas_body = true\nnext = run_on_ui_thread_end">
+    {
+        @ @dt<应用程序>.sRunOnUiThread (new Runnable () { @Override public void run ()
+    }
+
+    方法 外部本对象 <公开 静态 注释 = "本方法用作访问所指定类的本对象."
+            "//@嵌入式方法" = "parent=\"run_on_ui_thread_begin, run_on_child_thread_begin, run_on_ui_thread, run_on_child_thread\""
+            @嵌入式方法 = "">
+    参数 所欲访问类 <类型 = 对象类 注释 = "提供所欲访问其本对象的类名" 编辑时信息 = "14AA96, 0, 0, 0" @需求类型 = 数据类型 @返回值类型 = 0>
+    {
+        @ @<所欲访问类>.this
+    }
+
+    方法 结束提交到主线程等待执行 <公开 静态 注释 = "必须放在\"开始提交到主线程等待执行\"语句的后面,用作结束提交工作." 注释 = "" 编辑时信息 = "14FFEB, 0, 0, 0"
+            @嵌入式方法 = "name = run_on_ui_thread_end\nprev = run_on_ui_thread_begin">
+    {
+        @ } );
+    }
+
+    方法 开始提交到子线程等待执行 <公开 静态 注释 = "将本方法所处语句的子语句体提交到一个新的子线程中等待执行." 注释 = "注意:"
+            注释 = "  1. 在该子语句体如果欲访问当前类的成员,必须使用\"外部本对象 (当前类名).所欲访问成员名\"格式;"
+            注释 = "     注意输入时可能没有成员提示列表,不过不影响代码的正常编译.可以将\"外部本对象 (当前类名)\"" 注释 = "     赋值到一个类型为当前类名的参考变量,然后使用该变量来访问其中的成员."
+            注释 = "  2. 在该子语句体中不能访问其外部的局部变量或参数(除非设置为常量参数);"
+            注释 = "  3. 注意不要在此语句体中进行一些UI操作,譬如:\"文本框1.内容 = xxx\",如有必要进行这些操作请使用\"开始提交到主线程等待执行/结束提交到主线程等待执行\"语句包裹."
+            编辑时信息 = "116655, 0, 0, 0" @嵌入式方法 = "name = run_on_child_thread_begin\nhas_body = true\nnext = run_on_child_thread_end">
+    {
+        @ new Thread (new Runnable () { @Override public void run ()
+    }
+
+    方法 结束提交到子线程等待执行 <公开 静态 注释 = "必须放在\"开始提交到子线程等待执行\"语句的后面,用作结束提交工作." 注释 = "" 编辑时信息 = "FEEDF, 0, 0, 0"
+            @嵌入式方法 = "name = run_on_child_thread_end\nprev = run_on_child_thread_begin">
+    {
+        @ } ).start ();
+    }
+
+    方法 提交到主线程等待执行 <公开 静态 注释 = "将本方法所处语句的子语句体提交到UI主线程中等待执行." 注释 = "注意:"
+            注释 = "  1. 在该子语句体如果欲访问当前类的成员,必须使用\"外部本对象 (当前类名).所欲访问成员名\"格式;"
+            注释 = "     注意输入时可能没有成员提示列表,不过不影响代码的正常编译.可以将\"外部本对象 (当前类名)\"" 注释 = "     赋值到一个类型为当前类名的参考变量,然后使用该变量来访问其中的成员."
+            注释 = "  2. 在该子语句体中不能访问其外部的局部变量或参数(除非设置为常量参数);" 注释 = "  3. 该子语句体中的代码不会在当前线程中被立即执行,而会等到主线程有空闲时再自动执行."
+            编辑时信息 = "111544, 0, 0, 0"
+            @嵌入式方法 = "name = run_on_ui_thread\nhas_body = true\nbody_header = \"@Override public void run () {\"\nbody_tail = \"} } );\"">
+    {
+        @ @dt<应用程序>.sRunOnUiThread (new Runnable () {
+    }
+
+    方法 提交到子线程等待执行 <公开 静态 注释 = "将本方法所处语句的子语句体提交到一个新的子线程中等待执行." 注释 = "注意:"
+            注释 = "  1. 在该子语句体如果欲访问当前类的成员,必须使用\"外部本对象 (当前类名).所欲访问成员名\"格式;"
+            注释 = "     注意输入时可能没有成员提示列表,不过不影响代码的正常编译.可以将\"外部本对象 (当前类名)\"" 注释 = "     赋值到一个类型为当前类名的参考变量,然后使用该变量来访问其中的成员."
+            注释 = "  2. 在该子语句体中不能访问其外部的局部变量或参数(除非设置为常量参数);" 注释 = "  3. 注意不要在此语句体中进行一些UI操作,譬如:\"文本框1.内容 = xxx\",如有必要进行这些操作请放在"
+            注释 = "一个\"开始提交到主线程等待执行\"/\"提交到主线程等待执行\"语句的子语句体中." 编辑时信息 = "F3FF0, 0, 0, 0"
+            @嵌入式方法 = "name = run_on_child_thread\nhas_body = true\nbody_header = \"@Override public void run () {\"\nbody_tail = \"} } ).start ();\"">
+    {
+        @ new Thread (new Runnable () {
+    }
+
+    方法 等待界面更新 <公开 静态 注释 = "  如果在非安卓主线程中更新了窗口界面内容,该更新操作是滞后执行的(因为要通知到主线程去实际执行),"
+            注释 = "如果更新后需要马上读取界面内容以获取实际结果,可以调用本方法强制等待界面进行实际更新." 注释 = "  本方法仅在非安卓主线程中调用有效,在安卓主线程中调用将直接返回.">
+    {
+        @ ms_objApp.@n<应用程序.动作执行器>.WaitAllUiActionDown ();
+    }
+
+    方法 取资源管理器 <公开 静态 类型 = 资源管理器 注释 = "返回程序资源管理器对象" @禁止流程检查 = 真>
+    {
+        @ return ms_objApp.getResources ();
+    }
+
+    方法 取资产管理器 <公开 静态 类型 = 资产管理器 注释 = "返回程序资产管理器对象" @禁止流程检查 = 真>
+    {
+        @ return ms_objApp.getAssets ();
+    }
+
+    方法 取程序配置表 <公开 静态 类型 = 程序配置表 注释 = "返回指定名称的程序配置表对象" 注释 = "程序配置表中的内容在应用程序退出后不会被丢失" @禁止流程检查 = 真>
+    参数 程序配置表名称 <类型 = 文本型 注释 = "  指定程序配置表的名称,最好是英文名称,因为该名称+\".xml\"就是此程序配置表在" 注释 = "存储空间中所保存的xml文件名称." @默认值 = "volapp">
+    参数 是否为添加写出 <类型 = 逻辑型 注释 = "  如果为假,则当在程序中首次对该程序配置表进行内容修改时,会先将原有内容清空," 注释 = "如果为真,则不会清空原有内容." @默认值 = 真>
+    {
+        @ return ms_objApp.getSharedPreferences (@<程序配置表名称>,
+        @     (@<是否为添加写出> ? (android.content.Context.MODE_APPEND | android.content.Context.MODE_PRIVATE) : android.content.Context.MODE_PRIVATE));
+    }
+
+    # --
+
+    方法 取程序目标API级别 <公开 静态 类型 = 整数 注释 = "项目属性中的\"目标安卓平台SDK的API级别\"可通过本方法获取.">
+    参数 应用包名 <类型 = 文本型 注释 = "填写要取的应用包名,如果忽略默认填写当前程序包名." @默认值 = "">
+    {
+        返回 (取程序包管理器 (应用程序.取环境 ()).取指定程序信息 (选择 (文本是否为空 (应用包名), 取软件包名 (应用程序.取环境 ()), 应用包名)).最小需求等级)
+    }
+
+    方法 取用户程序版本号 <公开 静态 类型 = 整数 注释 = "返回当前用户程序的版本号,如果失败则返回0." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> (0, ms_objApp.getPackageManager ().getPackageInfo (ms_objApp.getPackageName (), 0).versionCode)
+    }
+
+    方法 取用户程序版本名 <公开 静态 类型 = 文本型 注释 = "返回当前用户程序的版本名称,如果失败则返回空文本." @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E> ("", ms_objApp.getPackageManager ().getPackageInfo (ms_objApp.getPackageName (), 0).versionName)
+    }
+
+    方法 取安卓系统版本号 <公开 静态 类型 = 整数 注释 = "返回当前安卓系统的API级别" @嵌入式方法 = "">
+    {
+        @ android.os.Build.VERSION.SDK_INT
+    }
+
+    方法 取安卓系统版本名 <公开 静态 类型 = 文本型 注释 = "返回当前安卓系统的版本名称" @嵌入式方法 = "">
+    {
+        @ android.os.Build.VERSION.RELEASE
+    }
+
+    方法 取JAVA核心库版本号 <公开 静态 类型 = 文本型 注释 = "返回当前Java核心库的版本号文本" @嵌入式方法 = "">
+    {
+        @ System.getProperty ("java.specification.version")
+    }
+
+    方法 取JAVA核心库名称 <公开 静态 类型 = 文本型 注释 = "返回当前Java核心库的名称" @嵌入式方法 = "">
+    {
+        @ System.getProperty ("java.specification.name")
+    }
+
+    方法 取JAVA核心库供应商 <公开 静态 类型 = 文本型 注释 = "返回当前Java核心库供应商的名称" @嵌入式方法 = "">
+    {
+        @ System.getProperty ("java.specification.vendor")
+    }
+
+    方法 取JAVA虚拟机版本号 <公开 静态 类型 = 文本型 注释 = "返回当前Java虚拟机的版本号文本" @嵌入式方法 = "">
+    {
+        @ System.getProperty ("java.vm.specification.version")
+    }
+
+    方法 取JAVA虚拟机名称 <公开 静态 类型 = 文本型 注释 = "返回当前Java虚拟机的名称" @嵌入式方法 = "">
+    {
+        @ System.getProperty ("java.vm.specification.name")
+    }
+
+    方法 取JAVA虚拟机供应商 <公开 静态 类型 = 文本型 注释 = "返回当前Java虚拟机供应商的名称" @嵌入式方法 = "">
+    {
+        @ System.getProperty ("java.vm.specification.vendor")
+    }
+
+    # 相关本地代码 ---
+
+    变量 全局数据存储器 <类型 = 全局数据存储器类 注释 = "程序部件类的载入参数和所返回结果数据的临时存储器">
+    变量 动作执行器 <类型 = UI动作执行器类 注释 = "用作支持在UI线程中执行所指定的功能">
+
+    # @begin
+    #
+    # public void onCreate () {
+    #     super.onCreate ();
+    #     
+    #     sPermitDiskAndNetworkOperInsideUIThread ();
+    #     ms_objApp = this;  // 记录应用程序实例对象
+    #     @<动作执行器>.init ();  // 将其初始化
+    #     @<通知_被创建> ();
+    # }
+    #
+    # // 允许在主线程中执行磁盘超时读写和网络操作(由于火山的目标用户群是初级用户,好过让程序崩溃).
+    # public static void sPermitDiskAndNetworkOperInsideUIThread () {
+    #     android.os.StrictMode.setThreadPolicy (new android.os.StrictMode.ThreadPolicy.Builder ().permitAll ().build ());
+    # }
+    #
+    # // 在UI线程中执行所指定的动作
+    # public static void sRunOnUiThread (Runnable action) {
+    #     ms_objApp.@n<动作执行器>.RunOnUiThread (action);
+    # }
+    #
+    # // 返回当前应用程序对象
+    # public static @dt<应用程序> sGetApp () {
+    #     return ms_objApp;
+    # }
+    #
+    # // 返回当前全局数据存储器对象
+    # public static @dt<全局数据存储器类> sGetGlobalDataCache () {
+    #     return ms_objApp.@n<全局数据存储器>;
+    # }
+    #
+    # // 返回当前线程是否为UI线程
+    # public static boolean sIsUiThread () {
+    #     return ms_objApp.@n<动作执行器>.IsUiThread ();
+    # }
+    #
+    # // 清除所有已有全局数据
+    # private void CleanupGlobalData () {
+    #     @<通知_清理全局数据> ();
+    #     @<全局变量表>.clear ();
+    #     @<全局数据存储器>.Cleanup ();
+    # }
+    #
+    # //--
+    #
+    # //  0: 进程刚初始化,尚未载入启动类;
+    # //  1: 启动类已经被载入;
+    # // -1: 启动类已经被载入,但是已经进入了重启模式(调用了sForceRestart).
+    # private int m_nStartupState = 0;  // 用作监控全局数据的正常状态
+    # private static int ms_nStartupState = 0;  // 用作监控静态数据的正常状态
+    #
+    # // 本方法当启动类进入的时候被自动调用
+    # public static void sOnStartupClassEnter () {
+    #     ms_objApp.m_nStartupState = ms_nStartupState = 1;  // 记录已经载入了启动类
+    #     ms_objApp.CleanupGlobalData ();  // 启动时自动清除所有全局数据,由于可能存在进程残留问题,所以此步骤是必需的.
+    # }
+    #
+    # // 检查是否重启,如果需要重启则重新启动然后返回假.
+    # public static boolean sCheckRestart (android.content.Context context) {
+    #     // 由于启动类一旦进入会将StartupState设置为1,如果此时不为1,有以下两种可能:
+    #     //   1. 安卓系统先前已经将本进程销毁了重建;
+    #     //   2. 先前调用了sForceRestart
+    #     if (ms_objApp.m_nStartupState == 1 && ms_nStartupState == 1)  // 不需要重新启动?
+    #         return true;
+    #     
+    #     // 转去载入启动类
+    #     Class<?> clsStartup = @sn<startup_class>.class;  // 获得启动类
+    #     if (android.app.Activity.class.isAssignableFrom (clsStartup)) {  // 启动类为Activity?
+    #         @m<RUN_E> (
+    #             android.content.Intent intent = new android.content.Intent (context, clsStartup);
+    #             intent.addFlags (android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP |
+    #                     android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK |
+    #                     android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+    #             context.startActivity (intent))
+    #     }
+    #
+    #     return false;  // 返回需要重新启动
+    # }
+    #
+    # // 强制重新启动
+    # public static void sForceRestart () {
+    #     ms_objApp.m_nStartupState = ms_nStartupState = -1;
+    # }
+    #
+    # private static final String cs_strServiceStartUserData = "@service_start_user_data";  // 用作传递参数到被启动服务
+    #
+    # // 返回启动服务时提供的用户标记值
+    # public static int sGetServiceStartUserData (android.content.Intent objIntent) {
+    #     return objIntent.getIntExtra (cs_strServiceStartUserData, 0);
+    # }
+    #
+    # public static final String cs_strServiceStartParams = "@service_start_params";  // 用作传递参数到被启动服务
+    #
+    # public static boolean sMyStartService (Class clsService, android.os.Bundle bundle, Object... params) {
+    #     @dt<全局数据存储器类> objCache = sGetGlobalDataCache ();  // 获得全局缓冲区对象
+    #     int nParamDataIdentifier = 0;
+    #
+    #     @m<RUN_E> (
+    #         android.content.Intent objIntent = new android.content.Intent (ms_objApp, clsService);
+    #
+    #         if (bundle != null)
+    #             objIntent.putExtras (bundle);
+    #
+    #         if (params != null && params.length > 0) {
+    #             nParamDataIdentifier = objCache.Push (params);  // 压入待传递参数数据
+    #             objIntent.putExtra (cs_strServiceStartParams, nParamDataIdentifier);  // 传递服务启动参数数据
+    #         }
+    #
+    #         if (ms_objApp.startService (objIntent) != null)
+    #             return true)
+    #
+    #     // 如果出错,清除可能被记录的所有数据.
+    #     objCache.Remove (nParamDataIdentifier);
+    #     return false;
+    # }
+    #
+    # public static boolean sMyStopService (Class clsService) {
+    #     android.content.Intent objIntent = new android.content.Intent (ms_objApp, clsService);
+    #     @m<R_RUN_E> (false, ms_objApp.stopService (objIntent))
+    # }
+    #
+    # @end
+}
+
+# ---
+
+类 全局数据存储器类 <公开 注释 = "用作支持存储相关全局数据,仅在系统内部使用." 编辑时信息 = "1310FE, 0, 0, 0" @文档 = "category = \"应用程序.内部使用\"">
+{
+
+    # @begin
+    #
+    # private int m_nFreeDataIdentifier;  // 当前可用的数据标识符整数值,始终递增. 由于此值一直递增存在溢出的可能,所以本类不能在非常频繁的场合使用.
+    # private java.util.HashMap<Integer, Object[]> m_mapCachedData = new java.util.HashMap<Integer, Object[]> ();  // 用作记录当前所存储的所有数据
+    #
+    # // 存储所指定的数据,如果数据不为空,返回一个必定不为0的唯一性标志整数值,否则返回0.
+    # synchronized public int Push (Object[] aryData) {
+    #     if (aryData == null || aryData.length == 0)
+    #         return 0;
+    #
+    #     m_nFreeDataIdentifier++;
+    #     if (m_nFreeDataIdentifier == 0)  // 确保不为0
+    #         m_nFreeDataIdentifier++;
+    #
+    #     m_mapCachedData.put (m_nFreeDataIdentifier, aryData);
+    #     return m_nFreeDataIdentifier;
+    # }
+    #
+    # // 清空本对象的内容
+    # synchronized public void Cleanup () {
+    #     m_nFreeDataIdentifier = 0;
+    #     m_mapCachedData.clear ();
+    # }
+    #
+    # // 返回本对象的内容是否为空
+    # synchronized public boolean IsEmpty () {
+    #     return m_mapCachedData.isEmpty ();
+    # }
+    #
+    # // 清除先前所存储的指定数据
+    # synchronized public void Remove (int nDataIdentifier) {
+    #     if (nDataIdentifier != 0)  // 为有效的标识符?
+    #         m_mapCachedData.remove (nDataIdentifier);
+    # }
+    #
+    # // 修改先前所存储的指定数据,如果所指定数据不存在则抛出异常.
+    # synchronized public void Modify (int nDataIdentifier, Object[] aryNewData) {
+    #     if (nDataIdentifier != 0) {  // 为有效的标识符?
+    #         if (m_mapCachedData.containsKey (nDataIdentifier))  // 该数据存在?
+    #             m_mapCachedData.put (nDataIdentifier, aryNewData);
+    #         else
+    #             @m<THROW_VOL_EXCEPTION> ("the modified data not found.");
+    #     }
+    # }
+    #
+    # // 返回所指定数据标识符是否存在
+    # synchronized public boolean IsDataIdentifierExist (int nDataIdentifier) {
+    #     return (nDataIdentifier != 0 && m_mapCachedData.containsKey (nDataIdentifier));
+    # }
+    #
+    # // 返回并删除先前所存储的指定数据
+    # synchronized public Object[] Pop (int nReqDataIdentifier) {
+    #     if (nReqDataIdentifier == 0)
+    #         return null;
+    #
+    #     Object[] aryData = m_mapCachedData.remove (nReqDataIdentifier);
+    #     // if (aryData == null)  // 在Push方法中不可能压入null对象
+    #     //    @m<THROW_VOL_EXCEPTION> ("the poping data not found.");
+    #
+    #     return aryData;
+    # }
+    #
+    # @end
+}
+
+类 UI动作执行器类 <注释 = "用作支持在UI线程中执行所指定的动作,仅在系统内部使用." @文档 = "category = \"应用程序.内部使用\"">
+{
+
+    # @begin
+    #
+    # private android.os.Looper m_objMainLooper;
+    # private android.os.Handler m_objHandler;
+    #
+    # // 初始化本对象
+    # public void init () {
+    #     m_objMainLooper = android.os.Looper.getMainLooper ();  // 记录下主线程(也就是UI线程)的Looper
+    #     if (m_objMainLooper == null)
+    #         @m<THROW_VOL_EXCEPTION> ("Must call on main thread.");
+    #     m_objHandler = new android.os.Handler (m_objMainLooper);
+    # }
+    #
+    # // 返回当前线程是否为UI线程
+    # public boolean IsUiThread () {
+    #     return (android.os.Looper.myLooper () == m_objMainLooper);
+    # }
+    #
+    # // 在UI线程中执行所指定的动作
+    # public void RunOnUiThread (Runnable action) {
+    #     if (IsUiThread ())  // 当前位于UI线程中?
+    #         action.run ();  // 直接执行即可
+    #     else
+    #         m_objHandler.post (action);  // 必须使用post,以和下面UIActionDoneWaiter中的算法对应.
+    # }
+    #
+    # // 等待前面所有调用RunOnUiThread可能压入到UI线程中处理的动作结束
+    # public void WaitAllUiActionDown () {
+    #     if (IsUiThread () == false)  // 当前不位于UI线程中?
+    #         new UIActionDoneWaiter ().Wait (m_objHandler);
+    # }
+    #
+    # // 压入一个消息等待先前所压入的所有UI执行动作结束
+    # private static final class UIActionDoneWaiter implements Runnable {
+    #     private boolean m_blDone;
+    #
+    #     @Override public void run () {
+    #         //   到此处说明所压入的消息已经得到处理,由于前面所有UI动作同样使用post方法压入,
+    #         // 根据MessageQueue.enqueueMessage中的算法,本消息必定压在所有UI动作消息的后面,
+    #         // 既然本消息已经得到处理,则说明前面的所有UI动作消息也必定已经被处理.
+    #         synchronized (this) {
+    #             m_blDone = true;
+    #             notifyAll ();
+    #         }
+    #     }
+    #
+    #     public boolean Wait (android.os.Handler handler) {
+    #         if (handler.post (this) == false)
+    #             return false;
+    #
+    #         synchronized (this) {
+    #             while (m_blDone == false) {
+    #                 try {
+    #                     wait ();
+    #                 } catch (InterruptedException ex) { }
+    #             }
+    #         }
+    #
+    #         return true;
+    #     }
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 应用安装类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对安装本地应用程序文件(apk)做了相应处理,适配安卓操作系统7.0及以上版本.">
+{
+    方法 安装自文件 <公开 静态 注释 = "提供指定文件名对象进行APK安装" 编辑时信息 = "6EFF9, 0, 0, 0">
+    参数 当前所处窗口 <类型 = 安卓窗口 编辑时信息 = "6EFF9, 0, 0, 0">
+    参数 文件 <类型 = 文件名类 编辑时信息 = "6EFF9, 0, 0, 0">
+    {
+        如果 (取安卓系统版本号 () >= 24)
+        {
+            变量 文件资源 <参考 类型 = 资源标识符类>
+            文件资源 = 资源标识符类.从文件创建2 (当前所处窗口, 文件)
+            安装自资源标识符2 (当前所处窗口, 文件资源)
+        }
+        否则
+        {
+            安装自资源标识符 (当前所处窗口, 文件)
+        }
+    }
+
+    方法 安装自文件X <公开 静态 注释 = "提供指定文件名对象进行APK安装">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    参数 文件 <类型 = 文件名类>
+    {
+        如果 (取安卓系统版本号 () >= 24)
+        {
+            变量 文件资源 <参考 类型 = 资源标识符类>
+            文件资源 = 资源标识符类.从文件创建X (当前所处窗口, 文件)
+            安装自资源标识符2 (当前所处窗口, 文件资源)
+        }
+        否则
+        {
+            安装自资源标识符 (当前所处窗口, 文件)
+        }
+    }
+
+    方法 安装自资源标识符 <公开 静态 注释 = "提供指定资源标识符对象进行APK安装">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    参数 文件 <类型 = 文件名类>
+    {
+        @ android.content.Intent intentInstall = new android.content.Intent(android.content.Intent.ACTION_VIEW);
+        @ intentInstall.setDataAndType(android.net.Uri.fromFile(@<文件>), "application/vnd.android.package-archive");
+        @ intentInstall.setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        @ @<当前所处窗口>.startActivity(intentInstall);
+    }
+
+    方法 安装自资源标识符2 <公开 静态 注释 = "提供指定资源标识符对象进行APK安装" 注释 = "API24+" @安卓.权限需求 = "android.permission.REQUEST_INSTALL_PACKAGES">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    参数 文件资源 <类型 = 资源标识符类>
+    {
+        @ android.content.Intent intentInstall = new android.content.Intent(android.content.Intent.ACTION_VIEW);
+        @ intentInstall.setFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        @ intentInstall.setDataAndType(@<文件资源>, "application/vnd.android.package-archive");
+        @ @<当前所处窗口>.startActivity(intentInstall);
+    }
+}
+
+# ===
+
+类 应用程序信息类 <公开 基础类 = 程序包项目信息类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类可用于检索有关特定应用程序的信息,即在清单文件中<application>标记所包含的信息."
+        编辑时信息 = "C665A, 0, 0, 0" @别名 = "android.content.pm.ApplicationInfo">
+{
+
+    # 标记值 ---
+
+    常量 VM安全模式运行 <公开 类型 = 整数 值 = 0x00004000 注释 = "此应用程序要请求VM在安全模式下运行">
+    常量 内置应用更新 <公开 类型 = 整数 值 = 0x00000080>
+    常量 仅测试应用 <公开 类型 = 整数 值 = 0x00000100>
+    常量 系统应用 <公开 类型 = 整数 值 = 0x00000001>
+    常量 暂停状态 <公开 类型 = 整数 值 = 0x40000000>
+    常量 停止状态 <公开 类型 = 整数 值 = 0x00200000>
+    常量 放大屏幕窗口 <公开 类型 = 整数 值 = 0x00080000>
+    常量 缩放屏幕窗口 <公开 类型 = 整数 值 = 0x00000200>
+    常量 支持RTL <公开 类型 = 整数 值 = 0x00400000>
+    常量 普通屏幕显示 <公开 类型 = 整数 值 = 0x00000400>
+    常量 大屏幕适应 <公开 类型 = 整数 值 = 0x00000800>
+    常量 将来版本 <公开 类型 = 整数 值 = 0x00020000>
+    常量 自适应屏幕大小 <公开 类型 = 整数 值 = 0x00001000>
+    常量 持久化程序 <公开 类型 = 整数 值 = 0x00000008>
+    常量 模块式程序 <公开 类型 = 整数 值 = 0x80000000>
+    常量 请求大堆栈 <公开 类型 = 整数 值 = 0x00100000>
+    常量 还原保留 <公开 类型 = 整数 值 = 0x00010000>
+    常量 游戏应用 <公开 类型 = 整数 值 = 0x02000000>
+    常量 仅安装数据 <公开 类型 = 整数 值 = 0x01000000>
+    常量 已安装程序 <公开 类型 = 整数 值 = 0x00800000>
+    常量 关联代码 <公开 类型 = 整数 值 = 0x00000004>
+    常量 硬件加速 <公开 类型 = 整数 值 = 0x20000000>
+
+    方法 "// 版本名称" <公开 静态 属性读 类型 = 文本型 注释 = "返回程序包信息中的软件版本名称(versionName)" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.versionName
+    }
+
+    方法 "// 版本名称" <公开 静态 属性写 注释 = "设置程序包信息中的软件版本名称(versionName)">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 所欲设置版本名称 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.versionName = @<所欲设置版本名称>;
+    }
+
+    方法 "//版本号" <公开 静态 属性读 类型 = 整数 注释 = "返回程序包信息中的软件版本号(versionCode)" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.versionCode
+    }
+
+    方法 "//版本号" <公开 静态 属性写 注释 = "设置程序包信息中的软件版本号(versionCode)">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 所欲设置版本号 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.versionCode = @<所欲设置版本号>;
+    }
+
+    方法 开发公司 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的开发公司名称(appComponentFactory)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.appComponentFactory
+    }
+
+    方法 开发公司 <公开 静态 属性写 注释 = "设置此程序包信息的开发公司名称(appComponentFactory).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 参_名称 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.appComponentFactory = @<参_名称>;
+    }
+
+    方法 备份类 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的实现应用程序备份功能的类名(backupAgentName)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.backupAgentName
+    }
+
+    方法 备份类 <公开 静态 属性写 注释 = "设置此程序包信息的实现应用程序备份功能的类名(backupAgentName).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 类名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.backupAgentName = @<类名>;
+    }
+
+    方法 程序类别 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的应用程序的类别(category)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.category
+    }
+
+    方法 程序类别 <公开 静态 属性写 注释 = "设置此程序包信息的应用程序的类别(category).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 类别 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.category = @<类别>;
+    }
+
+    方法 应用程序类 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的应用程序(Application)类名(className)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.className
+    }
+
+    方法 应用程序类 <公开 静态 属性写 注释 = "设置此程序包信息的应用程序(Application)类名(className).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 类名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.className = @<类名>;
+    }
+
+    方法 管理空间类 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的应用程序空间管理类名(manageSpaceActivityName)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.manageSpaceActivityName
+    }
+
+    方法 管理空间类 <公开 静态 属性写 注释 = "设置此程序包信息的应用程序空间管理类名(manageSpaceActivityName).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 类名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.manageSpaceActivityName = @<类名>;
+    }
+
+    方法 最大设计宽度 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的设计最大宽度(compatibleWidthLimitDp)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.compatibleWidthLimitDp
+    }
+
+    方法 最大设计宽度 <公开 静态 属性写 注释 = "设置此程序包信息的设计最大宽度(compatibleWidthLimitDp).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 宽度 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.compatibleWidthLimitDp = @<宽度>;
+    }
+
+    方法 最小运行需求宽度 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的程序运行所需的最小屏幕宽度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.requiresSmallestWidthDp
+    }
+
+    方法 最小运行需求宽度 <公开 静态 属性写 注释 = "设置此程序包信息的程序运行所需的最小屏幕宽度.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 宽度 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.requiresSmallestWidthDp = @<宽度>;
+    }
+
+    方法 最大处理宽度 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的最大处理宽度(largestWidthLimitDp)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.largestWidthLimitDp
+    }
+
+    方法 最大处理宽度 <公开 静态 属性写 注释 = "设置此程序包信息的最大处理宽度(largestWidthLimitDp).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 宽度 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.largestWidthLimitDp = @<宽度>;
+    }
+
+    方法 默认任务关联 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的默认任务关联信息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.taskAffinity
+    }
+
+    方法 默认任务关联 <公开 静态 属性写 注释 = "设置此程序包信息的默认任务关联信息.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 关联信息 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.taskAffinity = @<关联信息>;
+    }
+
+    方法 数据储存路径 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的数据持久储存目录(dataDir)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.dataDir
+    }
+
+    方法 数据储存路径 <公开 静态 属性写 注释 = "设置此程序包信息的数据持久储存目录(dataDir).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.dataDir = @<路径>;
+    }
+
+    方法 Jni库储存路径 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的JNI库储存目录(nativeLibraryDir)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.nativeLibraryDir
+    }
+
+    方法 Jni库储存路径 <公开 静态 属性写 注释 = "设置此程序包信息的JNI库储存目录(nativeLibraryDir).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.nativeLibraryDir = @<路径>;
+    }
+
+    方法 数据保护储存路径 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的数据保护储存目录(deviceProtectedDataDir)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.deviceProtectedDataDir
+    }
+
+    方法 数据保护储存路径 <公开 静态 属性写 注释 = "设置此程序包信息的数据保护储存目录(deviceProtectedDataDir).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.deviceProtectedDataDir = @<路径>;
+    }
+
+    方法 基本资源储存路径 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的基本储存路径." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.sourceDir
+    }
+
+    方法 基本资源储存路径 <公开 静态 属性写 注释 = "设置此程序包信息的基本储存路径.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.sourceDir = @<路径>;
+    }
+
+    方法 公共资源储存路径 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的数据保护储存目录(publicSourceDir)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.publicSourceDir
+    }
+
+    方法 公共资源储存路径 <公开 静态 属性写 注释 = "设置此程序包信息的数据保护储存目录(publicSourceDir).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.publicSourceDir = @<路径>;
+    }
+
+    方法 权限 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的权限文本(permission)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.permission
+    }
+
+    方法 权限 <公开 静态 属性写 注释 = "设置此程序包信息的权限文本(permission).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 权限文本 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.permission = @<权限文本>;
+    }
+
+    方法 进程名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包信息所指定的进程名称(processName)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.processName
+    }
+
+    方法 进程名称 <公开 静态 属性写 注释 = "设置此程序包信息的进程名称(processName).">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 参_名称 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.processName = @<参_名称>;
+    }
+
+    方法 样式资源描述符 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的样式资源标识符." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.descriptionRes
+    }
+
+    方法 样式资源描述符 <公开 静态 属性写 注释 = "设置此程序包信息的样式资源标识符.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 描述符 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.descriptionRes = @<描述符>;
+    }
+
+    方法 是否启用 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回此程序包信息所指定的程序组件启用状态." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.enabled
+    }
+
+    方法 是否启用 <公开 静态 属性写 注释 = "设置此程序包信息的程序组件启用状态.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.enabled = @<启用>;
+    }
+
+    方法 标记 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的标记信息." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.flags
+    }
+
+    方法 标记 <公开 静态 属性写 注释 = "设置此程序包信息的程序组件启用状态.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 参_标记 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.flags = @<参_标记>;
+    }
+
+    方法 UI选项 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的默认UI选项." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.uiOptions
+    }
+
+    方法 UI选项 <公开 静态 属性写 注释 = "设置此程序包信息的默认UI选项.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 选项 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.uiOptions = @<选项>;
+    }
+
+    方法 内核用户标识 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的内核用户标识ID." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.uid
+    }
+
+    方法 内核用户标识 <公开 静态 属性写 注释 = "返回此程序包信息的内核用户标识ID.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 标识 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.uid = @<标识>;
+    }
+
+    方法 主题资源 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的主题资源ID." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.theme
+    }
+
+    方法 主题资源 <公开 静态 属性写 注释 = "设置此程序包信息的主题资源ID.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 资源 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.theme = @<资源>;
+    }
+
+    方法 最小运行等级 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的最小运行SDK等级." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.minSdkVersion
+    }
+
+    方法 最小运行等级 <公开 静态 属性写 注释 = "设置此程序包信息的最小运行SDK等级.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 等级 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.minSdkVersion = @<等级>;
+    }
+
+    方法 最小需求等级 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包信息所指定的最小需求SDK等级." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.targetSdkVersion
+    }
+
+    方法 最小需求等级 <公开 静态 属性写 注释 = "设置此程序包信息的最小需求SDK等级.">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 等级 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.targetSdkVersion = @<等级>;
+    }
+
+    方法 取共享库路径 <公开 静态 类型 = "文本型[]" 注释 = "返回此程序包信息所指定的共享库路径." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    {
+        @ @<欲操作本对象>.sharedLibraryFiles
+    }
+
+    方法 置共享库路径 <公开 静态 注释 = "设置此程序包信息的共享库路径." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用程序信息类>
+    参数 路径 <类型 = "文本型 []">
+    {
+        @ @<欲操作本对象>.sharedLibraryFiles = @<路径>
+    }
+}
+
+# ===
+
+类 程序包项目信息类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "包含程序包管理器持有的所有程序包项共有的信息,例如图标." @别名 = "android.content.pm.PackageItemInfo">
+{
+    方法 横幅资源 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包项目的横幅(banner)资源标识符." 注释 = "如未设置过则返回0." @嵌入式方法 = "" @安卓.系统需求 = 20>
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ @<欲操作本对象>.banner
+    }
+
+    方法 横幅资源 <公开 静态 属性写 注释 = "设置此程序包项目的横幅(banner)资源标识符." @安卓.系统需求 = 20>
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    参数 资源 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.banner = @<资源>;
+    }
+
+    方法 名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包项目的名称(name)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ @<欲操作本对象>.name
+    }
+
+    方法 名称 <公开 静态 属性写 注释 = "设置此程序包项目的名称(name).">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    参数 参_名称 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.name = @<参_名称>;
+    }
+
+    方法 包名 <公开 静态 属性读 类型 = 文本型 注释 = "返回此程序包项目的包名称(packagename)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ @<欲操作本对象>.packageName
+    }
+
+    方法 包名 <公开 静态 属性写 注释 = "设置此程序包项目的包名称(packagename).">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    参数 参_名称 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.packageName = @<参_名称>;
+    }
+
+    方法 图标资源 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包项目的图标(icon)资源标识符." 注释 = "如未设置过则返回0." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ @<欲操作本对象>.icon
+    }
+
+    方法 图标资源 <公开 静态 属性写 注释 = "设置此程序包项目的图标(icon)资源标识符.">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    参数 资源 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.icon = @<资源>;
+    }
+
+    方法 标签资源 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包项目的标签(label)资源标识符." 注释 = "如未设置过则返回0." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ @<欲操作本对象>.labelRes
+    }
+
+    方法 标签资源 <公开 静态 属性写 注释 = "设置此程序包项目的标签(label)资源标识符.">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    参数 资源 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.labelRes = @<资源>;
+    }
+
+    方法 商标资源 <公开 静态 属性读 类型 = 整数 注释 = "返回此程序包项目的商标(logo)资源标识符." 注释 = "如未设置过则返回0." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ @<欲操作本对象>.logo
+    }
+
+    方法 商标资源 <公开 静态 属性写 注释 = "设置此程序包项目的商标(logo)资源标识符.">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    参数 资源 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.logo = @<资源>;
+    }
+
+    # 方法 ---
+
+    方法 取元数据 <公开 静态 类型 = 数据包类 注释 = "返回此程序包项目的元数据对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ @<欲操作本对象>.metaData
+    }
+
+    方法 置元数据 <公开 静态 注释 = "设置此程序包项目的元数据对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    参数 数据 <类型 = 数据包类>
+    {
+        @ @<欲操作本对象>.metaData = @<数据>
+    }
+
+    方法 载入当前程序横幅 <公开 静态 类型 = 可绘制对象类 注释 = "载入当前应用程序定义的横幅资源." @嵌入式方法 = "" @安卓.系统需求 = 20>
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ @<欲操作本对象>.loadBanner(@dt<应用程序>.sGetApp().getPackageManager())
+    }
+
+    方法 载入当前程序图标 <公开 静态 类型 = 可绘制对象类 注释 = "载入当前应用程序定义的图标资源." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ @<欲操作本对象>.loadIcon(@dt<应用程序>.sGetApp().getPackageManager())
+    }
+
+    方法 载入当前程序商标 <公开 静态 类型 = 可绘制对象类 注释 = "载入当前应用程序定义的商标资源." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ @<欲操作本对象>.loadLogo(@dt<应用程序>.sGetApp().getPackageManager())
+    }
+
+    方法 载入当前程序标签文本 <公开 静态 类型 = 文本型 注释 = "载入当前应用程序定义的标签文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 程序包项目信息类>
+    {
+        @ String.valueOf(@<欲操作本对象>.loadLabel(@dt<应用程序>.sGetApp().getPackageManager()))
+    }
+}
+
+#

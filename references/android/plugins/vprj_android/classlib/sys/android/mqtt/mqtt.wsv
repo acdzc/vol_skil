@@ -1,0 +1,318 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.MQTT客户端 <注释 = "mqtt安卓客户端." 注释 = "开源地址：https://github.com/eclipse/paho.mqtt.android"
+        注释 = "          https://github.com/eclipse/paho.mqtt.java" 编辑时信息 = "1A3FE5, 0, 0, 0"
+        @安卓.外部库 = "libs\\MqttAndroidClient.jar\nlibs\\mqttv3-1.2.0.jar" @安卓.使用D8生成DEX = 真>
+
+类 MQTT客户端 <公开 注释 = "用于连接MQTT服务" 编辑时信息 = "1D6FE2, 0, 0, 0" @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.唤醒锁定 @安卓.权限需求 = 安卓权限.获取网络状态
+        @安卓.附加清单 = "<\\@manifest\\@application > \n<service android:name=\"org.eclipse.paho.android.service.MqttService\" android:exported=\"true\">\n            <intent-filter android:priority=\"1000\">\n                <action android:name=\"org.eclipse.paho.android.service.MqttService\"/>\n            </intent-filter>\n        </service>\n</@application>"
+        @强制依赖 = "兼容系列基础类"
+        @java.导入 = "org.eclipse.paho.android.service.MqttAndroidClient\norg.eclipse.paho.client.mqttv3.MqttCallbackExtended">
+{
+
+    # @ MqttAndroidClient mqtt;
+
+    方法 连接 <公开 注释 = "连接mqtt服务器">
+    参数 服务器地址 <类型 = 文本型 注释 = "提供欲连接的地址,例如:tcp://192.168.1.159:1883">
+    参数 连接参数 <类型 = MQTT连接参数 注释 = "设置账号密码等连接参数信息.">
+    参数 客户ID <类型 = 文本型 注释 = "连接所使用的客户端id,留空将使用安卓ID和毫秒时间混合值,以保证连接id的唯一性." @默认值 = "">
+    {
+        如果 (文本是否为空 (客户ID))
+        {
+            @ @<客户ID> = android.provider.Settings.System.getString(@dt<应用程序>.sGetApp().getContentResolver(), android.provider.Settings.Secure.ANDROID_ID) + String.valueOf (System.currentTimeMillis ());
+        }
+        @  this.mqtt = new MqttAndroidClient(@dt<应用程序>.sGetApp(), @<服务器地址>, @<客户ID>);
+        @  this.mqtt.setCallback(new org.eclipse.paho.client.mqttv3.MqttCallbackExtended() {
+        @             public void connectComplete(boolean z, String str) {  }
+        @             public void connectionLost(final Throwable th) { @m<RUN_UI_ACTION> (@<连接断开>(th)) }
+        @             public void messageArrived(final String str,final @dt<MQTT消息> msg) throws Exception {  @m<RUN_UI_ACTION> (@<收到消息>(str, msg))    }
+        @             public void deliveryComplete(final @dt<MQTT发送令牌> token) {    @m<RUN_UI_ACTION> (@<发送完毕>(token))  }
+        @         });
+        @ @m<RUN_E>(
+        @             this.mqtt.connect(@<连接参数>, (Object) null, new org.eclipse.paho.client.mqttv3.IMqttActionListener() {
+        @                 public void onSuccess(final @dt<MQTT令牌> token) {    @m<RUN_UI_ACTION> (@<连接成功>(token))  }
+        @                 public void onFailure(final @dt<MQTT令牌> token,final Throwable th) {     @m<RUN_UI_ACTION> (@<连接失败>(token,th))   }     });
+        @  )
+    }
+
+    方法 置缓冲区选项 <公开>
+    参数 缓冲区选项 <类型 = MQTT断开连接缓冲区选项>
+    {
+        @ this.mqtt.setBufferOpts(@<缓冲区选项>);
+    }
+
+    方法 订阅消息 <公开 注释 = "订阅指定主题">
+    参数 主题 <类型 = 文本型>
+    参数 策略 <类型 = MQTT策略 注释 = "设置mqtt策略" @默认值 = MQTT策略.最多一次>
+    {
+        @ @m<RUN_E>(
+        @  this.mqtt.subscribe(@<主题>, (int)@<策略>, (Object) null, new org.eclipse.paho.client.mqttv3.IMqttActionListener() {
+        @           public void onSuccess(@dt<MQTT令牌> token) { @m<RUN_UI_ACTION> (@<订阅成功>(token))   }
+        @             public void onFailure(@dt<MQTT令牌>  token, Throwable th) {  @m<RUN_UI_ACTION>(@<订阅失败>(token,th))   }  }) 
+        @  )
+    }
+
+    方法 取消订阅 <公开 注释 = "取消订阅指定主题">
+    参数 取消的主题 <类型 = 文本型>
+    {
+        @ @m<RUN_E>(this.mqtt.unsubscribe(@<取消的主题>))
+    }
+
+    方法 发送 <公开 注释 = "发送消息到服务器">
+    参数 发送主题 <类型 = 文本型>
+    参数 消息内容 <类型 = "字节[]">
+    参数 策略 <类型 = MQTT策略 @默认值 = MQTT策略.最多一次>
+    {
+        @ @m<RUN_E>(this.mqtt.publish(@<发送主题>, @<消息内容>, (int)@<策略>, true))
+    }
+
+    方法 是否连接 <公开 类型 = 逻辑型 注释 = "判断是否已经连接" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(false,this.mqtt.isConnected())
+    }
+
+    方法 断开连接 <公开 注释 = "断开与服务器的连接">
+    参数 延时断开 <类型 = 长整数 注释 = "单位毫秒" @默认值 = 100>
+    {
+        @ @m<RUN_E>(this.mqtt.disconnect(@<延时断开>))
+    }
+
+    方法 强制断开 <公开 注释 = "强制断开与服务器连接." 注释 = "Mqtt基于Tcp协议,在关闭时候,有4次握手机会,为了最后一次不会超时,造成服务资源泄露,强制关闭.">
+    参数 延时断开 <类型 = 长整数 注释 = "单位毫秒" @默认值 = 100>
+    {
+        @ @m<RUN_E>(this.mqtt.disconnectForcibly(@<延时断开>))
+    }
+
+    方法 关闭并释放 <公开 注释 = "释放mqtt服务,释放后将无法连接.">
+    {
+        @ @m<RUN_E>(this.mqtt.close())
+    }
+
+    方法 订阅失败 <公开 定义事件 类型 = 整数 注释 = "订阅主题失败时触发本事件">
+    参数 令牌 <类型 = MQTT令牌>
+    参数 错误原因 <类型 = 可俘获异常类>
+
+    方法 订阅成功 <公开 定义事件 类型 = 整数 注释 = "订阅主题成功后触发本事件">
+    参数 令牌 <类型 = MQTT令牌>
+
+    方法 连接失败 <公开 定义事件 类型 = 整数 注释 = "连接失败触发本事件">
+    参数 令牌 <类型 = MQTT令牌>
+    参数 错误原因 <类型 = 可俘获异常类>
+
+    方法 连接成功 <公开 定义事件 类型 = 整数 注释 = "连接成功后触发本事件">
+    参数 令牌 <类型 = MQTT令牌>
+
+    方法 连接断开 <公开 定义事件 类型 = 整数 注释 = "当连接被断开后触发本事件">
+    参数 错误原因 <类型 = 可俘获异常类>
+
+    方法 收到消息 <公开 定义事件 类型 = 整数 注释 = "收到消息后触发本事件">
+    参数 消息主题 <类型 = 文本型>
+    参数 消息内容 <类型 = MQTT消息>
+
+    方法 发送完毕 <公开 定义事件 类型 = 整数 注释 = "发送消息完毕触发本事件">
+    参数 令牌 <类型 = MQTT发送令牌>
+}
+
+类 MQTT策略 <公开 注释 = "设置mqtt策略" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 最多一次 <公开 值 = 0 注释 = "表示只会发送一次推送消息,收到不收到都不关心.">
+    常量 至少一次 <公开 值 = 1 注释 = "保证能收到消息,但不一定只收到一条.">
+    常量 仅一次 <公开 值 = 2 注释 = "保证收到且只能收到一条消息.">
+}
+
+类 MQTT异常 <公开 基础类 = 基本异常类 编辑时信息 = "170FE8, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "org.eclipse.paho.client.mqttv3.MqttException">
+{
+    方法 取错误代码 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT异常>
+    {
+        @ @<当前对象>.getReasonCode()
+    }
+
+    方法 取错误原因 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT异常>
+    {
+        @ @<当前对象>.getMessage()
+    }
+}
+
+类 MQTT令牌 <公开 @文档 = "category = \"辅助类\"" @别名 = "org.eclipse.paho.client.mqttv3.IMqttToken">
+{
+    方法 取授权QOS <公开 静态 类型 = "整数[]" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT令牌>
+    {
+        @ @<当前对象>.getGrantedQos()
+    }
+
+    方法 取消息ID <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT令牌>
+    {
+        @ @<当前对象>.getMessageId()
+    }
+
+    方法 取主题 <公开 静态 类型 = "文本型[]" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT令牌>
+    {
+        @ @<当前对象>.getTopics()
+    }
+}
+
+类 MQTT发送令牌 <公开 基础类 = MQTT令牌 编辑时信息 = "159FEA, 0, 0, 0" @禁止创建对象 = 真 @文档 = "category = \"辅助类\""
+        @别名 = "org.eclipse.paho.client.mqttv3.IMqttDeliveryToken">
+{
+    方法 取消息 <公开 静态 类型 = MQTT消息 注释 = "失败返回空对象" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = MQTT发送令牌>
+    {
+        @ @m<R_RUN_E>(null,@<当前对象>.getMessage()) 
+    }
+}
+
+类 MQTT消息 <公开 注释 = "存储有mqtt消息数据" @文档 = "category = \"辅助类\"" @禁止创建对象 = 真 @别名 = "org.eclipse.paho.client.mqttv3.MqttMessage">
+{
+    方法 取消息 <公开 静态 类型 = "字节[]" 注释 = "获取服务器返回的消息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT消息>
+    {
+        @ @<当前对象>.getPayload()
+    }
+
+    方法 清除消息 <公开 静态 注释 = "清除消息内容" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT消息>
+    {
+        @ @<当前对象>.clearPayload()
+    }
+
+    方法 取QOS <公开 静态 类型 = 整数 注释 = "获取消息策略" 返回值注释 = "返回以下内容:" 返回值注释 = "0 表示只会发送一次推送消息,收到不收到都不关心." 返回值注释 = "1 保证能收到消息,但不一定只收到一条."
+            返回值注释 = "2 保证收到且只能收到一条消息." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT消息>
+    {
+        @ @<当前对象>.getQos()
+    }
+
+    方法 取消息ID <公开 静态 类型 = 整数 注释 = "获取消息id" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT消息>
+    {
+        @ @<当前对象>.getId()
+    }
+}
+
+类 MQTT连接参数 <公开 编辑时信息 = "110FEE, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "org.eclipse.paho.client.mqttv3.MqttConnectOptions">
+{
+    方法 密码 <公开 静态 属性写 注释 = "提供mqtt服务器密码">
+    参数 当前对象 <类型 = MQTT连接参数>
+    参数 服务器密码 <类型 = 文本型>
+    {
+        @ @<当前对象>.setPassword(@<服务器密码>.toCharArray());
+    }
+
+    方法 账号 <公开 静态 属性写 注释 = "提供mqtt服务器账号">
+    参数 当前对象 <类型 = MQTT连接参数>
+    参数 服务器账号 <类型 = 文本型>
+    {
+        @ @<当前对象>.setUserName(@<服务器账号>);
+    }
+
+    方法 心跳包 <公开 静态 属性写 注释 = "设置心跳包">
+    参数 当前对象 <类型 = MQTT连接参数>
+    参数 心跳间隔 <类型 = 整数 注释 = "单位秒">
+    {
+        @ @<当前对象>.setKeepAliveInterval(@<心跳间隔>);
+    }
+
+    方法 最大同时消息数 <公开 静态 属性写 注释 = "支持同时发送的消息数">
+    参数 当前对象 <类型 = MQTT连接参数>
+    参数 最大消息数 <类型 = 整数>
+    {
+        @ @<当前对象>.setMaxInflight(@<最大消息数>);
+    }
+
+    方法 超时时间 <公开 静态 属性写 注释 = "设置连接超时时间">
+    参数 当前对象 <类型 = MQTT连接参数>
+    参数 超时 <类型 = 整数 注释 = "单位毫秒">
+    {
+        @ @<当前对象>.setConnectionTimeout(@<超时>);
+    }
+
+    方法 删除Session会话 <公开 静态 属性写 注释 = "是否删除Session会话">
+    参数 当前对象 <类型 = MQTT连接参数>
+    参数 是否删除 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setCleanSession(@<是否删除>);
+    }
+
+    方法 自动重连 <公开 静态 属性写 注释 = "设置是否自动重连">
+    参数 当前对象 <类型 = MQTT连接参数>
+    参数 是否自动重连 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setAutomaticReconnect(@<是否自动重连>);
+    }
+
+    方法 置SSL属性 <公开 静态 注释 = "设置ssl属性" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT连接参数>
+    参数 欲设置的属性 <类型 = 属性表类>
+    {
+        @ @<当前对象>.setSSLProperties(@<欲设置的属性>)
+    }
+
+    方法 置遗嘱消息 <公开 静态 注释 = "设置遗嘱消息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT连接参数>
+    参数 主题 <类型 = 文本型>
+    参数 要发送的内容 <类型 = "字节 []">
+    参数 QOS <类型 = 整数>
+    参数 遗嘱消息保留标志 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setWill(@<主题>,@<要发送的内容>,@<QOS>,@<遗嘱消息保留标志>)
+    }
+}
+
+类 MQTT断开连接缓冲区选项 <公开 注释 = "设置断开连接的选项" 编辑时信息 = "B8FF4, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "org.eclipse.paho.client.mqttv3.DisconnectedBufferOptions">
+{
+    方法 缓冲区尺寸 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = MQTT断开连接缓冲区选项>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<当前对象>.setBufferSize(@<尺寸>);
+    }
+
+    方法 启用缓冲区 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = MQTT断开连接缓冲区选项>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setBufferEnabled(@<是否启用>);
+    }
+
+    方法 持久缓冲区 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = MQTT断开连接缓冲区选项>
+    参数 是否设置 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setPersistBuffer(@<是否设置>);
+    }
+
+    方法 删除旧消息 <公开 静态 属性写 "">
+    参数 当前对象 <类型 = MQTT断开连接缓冲区选项>
+    参数 是否删除 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setDeleteOldestMessages(@<是否删除>);
+    }
+}
+
+类 MQTT_SSL配置 <公开 @文档 = "category = \"辅助类\"" @别名 = "SSLSocketFactoryFactory">
+{
+    常量 密码套件 <公开 类型 = 文本型 值 = "com.ibm.ssl.enabledCipherSuites" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 客户端身份验证 <公开 类型 = 文本型 值 = "com.ibm.ssl.clientAuthentication" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 默认协议 <公开 类型 = 文本型 值 = "TLS" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 签名文件 <公开 类型 = 文本型 值 = "com.ibm.ssl.keyStore" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 签名管理器 <公开 类型 = 文本型 值 = "com.ibm.ssl.keyManager" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 签名文件密码 <公开 类型 = 文本型 值 = "com.ibm.ssl.keyStorePassword" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 签名文件类型 <公开 类型 = 文本型 值 = "com.ibm.ssl.keyStoreType" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 SYS签名文件 <公开 类型 = 文本型 值 = "javax.net.ssl.keyStore" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 SYS签名文件密码 <公开 类型 = 文本型 值 = "javax.net.ssl.keyStorePassword" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 SYS签名文件类型 <公开 类型 = 文本型 值 = "javax.net.ssl.keyStoreType" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 SYS受信任证书 <公开 类型 = 文本型 值 = "javax.net.ssl.trustStore" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 SYS受信任证书密码 <公开 类型 = 文本型 值 = "javax.net.ssl.trustStorePassword" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 SYS受信任证书类型 <公开 类型 = 文本型 值 = "javax.net.ssl.trustStoreType" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 受信任根证书 <公开 类型 = 文本型 值 = "com.ibm.ssl.trustStore" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 受信任根证书密码 <公开 类型 = 文本型 值 = "com.ibm.ssl.trustStorePassword" 编辑时信息 = "0, 137FEC, 0, 0">
+    常量 受信任根证书类型 <公开 类型 = 文本型 值 = "com.ibm.ssl.trustStoreType" 编辑时信息 = "0, 137FEC, 0, 0">
+}

@@ -1,0 +1,165 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.功能.图片压缩 <注释 = "提供图片压缩处理支持" 编辑时信息 = "F8879, 0, 0, 0">
+
+类 图像压缩类 <公开 注释 = "鲁班图片压缩处理算法,仿微信朋友圈压缩策略." 注释 = "开源地址: https://github.com/Curzibn/Luban"
+        注释 = "镜像地址：https://gitee.com/dozen729/Luban" 注释 = "注意: \"图像压缩类\"和\"高级图片选择器\"两者可以一起使用;"
+        注释 = "      \"图像压缩类X\"和\"高级图片选择器X\"两者可以一起使用;" 注释 = "      两者不允许混用." 折叠 编辑时信息 = "1D2FE2, 0, 0, 0"
+        @安卓.外部库 = "Luban\\Luban-release.jar"
+        @java.导入 = "top.zibin.luban.CompressionPredicate\ntop.zibin.luban.Luban\ntop.zibin.luban.OnCompressListener\ntop.zibin.luban.OnRenameListener\ntop.zibin.luban.Luban.Builder"
+        @独有标识 = "Luban.compress,Luban.compress.support">
+{
+
+    # @ public Builder mBuilder;
+
+    方法 类_初始化
+    {
+        @ mBuilder = Luban.with(@dt<应用程序>.sGetApp());
+    }
+
+    方法 置最小压缩尺寸 <公开 注释 = "设置忽略的图片尺寸,单位k.">
+    参数 最小尺寸 <类型 = 整数>
+    {
+        @ mBuilder.ignoreBy(@<最小尺寸>);
+    }
+
+    方法 置透明通道 <公开 注释 = "设置是否保留透明通道">
+    参数 是否保留 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ mBuilder.setFocusAlpha(@<是否保留>);
+    }
+
+    方法 置保存位置 <公开 注释 = "设置压缩后的保存位置" "">
+    参数 保存位置 <类型 = 文本型 注释 = "注意是保存位置,路径不要带文件名." 注释 = "例如提供:取外部私有数据子目录 (\"\").取文件名 ()">
+    参数 新文件名 <类型 = 文本型 注释 = "提供压缩后的文件名,留空则自动创建." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ mBuilder.setTargetDir(@<保存位置>);
+        如果 (文本是否为空 (新文件名))
+        {
+            返回
+        }
+        @ mBuilder.setRenameListener(new OnRenameListener() {
+        @   @Override public String rename(String filePath) {
+        @        return @<新文件名>;
+        @    }  });
+    }
+
+    方法 压缩 <公开 注释 = "压缩成功后将触发\"压缩成功\"事件.">
+    参数 本地图片路径 <类型 = 文本型 注释 = "提供要压缩的图片路径">
+    {
+        @ mBuilder.load(@<本地图片路径>);
+        @ mBuilder.setCompressListener(new OnCompressListener() {
+        @ @Override  public void onStart() { //开始压缩
+        @     @<开始压缩>(); 
+        @  }
+        @ @Override public void onSuccess(java.io.File file) { //压缩成功
+        @     @<压缩成功>(file);        
+        @  }
+        @ @Override public void onError(java.lang.Throwable e) {//当压缩过程出现问题时调用
+        @     @<压缩失败>(e);
+        @ } }).launch();    //启动压缩
+    }
+
+    方法 压缩失败 <公开 定义事件 类型 = 整数 注释 = "压缩失败后触发本事件">
+    参数 异常对象 <类型 = 可俘获异常类 注释 = "返回压缩失败的异常对象">
+
+    方法 压缩成功 <公开 定义事件 类型 = 整数 注释 = "当压缩成功后触发本事件">
+    参数 文件路径 <类型 = 文件名类 注释 = "返回压缩后的文件路径">
+
+    方法 开始压缩 <公开 定义事件 类型 = 整数 注释 = "当开始压缩后触发本事件">
+}
+
+类 图像压缩类X <公开 注释 = "安卓X版本的图像压缩类." 注释 = "开源地址:https://github.com/LuckSiege/PictureSelector"
+        注释 = "注意: \"图像压缩类\"和\"高级图片选择器\"两者可以一起使用;" 注释 = "      \"图像压缩类X\"和\"高级图片选择器X\"两者可以一起使用;" 注释 = "      两者不允许混用."
+        编辑时信息 = "18AFE7, 0, 0, 0"
+        @java.导入 = "top.zibin.luban.CompressionPredicate\ntop.zibin.luban.Luban\ntop.zibin.luban.OnCompressListener\ntop.zibin.luban.OnRenameListener\ntop.zibin.luban.Luban.Builder\ntop.zibin.luban.OnNewCompressListener"
+        "//@安卓.Gradle依赖" = "implementation 'io.github.lucksiege:compress:v3.11.2'" @安卓.外部库 = "Luban\\compress-v3.11.2.aar"
+        @独有标识 = "Luban.compress,Luban.compress.androidx" @强制依赖 = "高级兼容系列基础类">
+{
+
+    # @ public Builder mBuilder;
+
+    方法 类_初始化 <折叠>
+    {
+        @ mBuilder = Luban.with(@dt<应用程序>.sGetApp());
+    }
+
+    方法 置最小压缩尺寸 <公开 注释 = "设置忽略的图片尺寸,单位k." 折叠>
+    参数 最小尺寸 <类型 = 整数>
+    {
+        @ mBuilder.ignoreBy(@<最小尺寸>);
+    }
+
+    方法 置透明通道 <公开 注释 = "设置是否保留透明通道" 折叠>
+    参数 是否保留 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ mBuilder.setFocusAlpha(@<是否保留>);
+    }
+
+    方法 置保存位置 <公开 注释 = "设置压缩后的保存位置" 折叠 "">
+    参数 保存位置 <类型 = 文本型 注释 = "注意是保存位置,路径不要带文件名." 注释 = "例如提供:取外部私有数据子目录 (\"\").取文件名 ()">
+    参数 新文件名 <类型 = 文本型 注释 = "提供压缩后的文件名,留空则自动创建." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ mBuilder.setTargetDir(@<保存位置>);
+        如果 (文本是否为空 (新文件名))
+        {
+            返回
+        }
+        @ mBuilder.setRenameListener(new OnRenameListener() {
+        @   @Override public String rename(String filePath) {
+        @        return @<新文件名>;
+        @    }  });
+    }
+
+    方法 置压缩文件 <公开 注释 = "设置需要压缩的文件,设置后调用\"压缩\"方法即可开始压缩." @嵌入式方法 = "">
+    参数 欲压缩的文件 <注释 = "支持\"文本型,文件名类,资源标识符类,资源标识符列表类\",除此之外其它类型不支持." @匹配类型 = 通用型>
+    {
+        @ @sn<this>.mBuilder.load(@<欲压缩的文件>)
+    }
+
+    方法 压缩 <公开 注释 = "压缩前注意首先调用\"置压缩文件\"设置需要压缩的文件." 注释 = "压缩成功后将触发\"压缩成功\"事件.">
+    {
+        @ mBuilder.setCompressListener(new OnCompressListener() {
+        @ @Override  public void onStart() { //开始压缩
+        @     @<开始压缩>(); 
+        @  }
+        @ @Override public void onSuccess(int index, java.io.File file) { //压缩成功
+        @     @<压缩成功>(index,file);        
+        @  }
+        @ @Override public void onError(int index,java.lang.Throwable e) {//当压缩过程出现问题时调用
+        @     @<压缩失败>(index,e);
+        @ } }).launch();    //启动压缩
+    }
+
+    方法 压缩2 <公开 注释 = "压缩前注意首先调用\"置压缩文件\"设置需要压缩的文件." 注释 = "压缩成功后将触发\"压缩成功2\"事件,本事件可以获取被压缩的原文件路径.">
+    {
+        @ mBuilder.setCompressListener(new OnNewCompressListener() {
+        @ @Override  public void onStart() { //开始压缩
+        @     @<开始压缩>(); 
+        @  }
+        @ @Override public void onSuccess(String source, java.io.File file) { //压缩成功
+        @     @<压缩成功2>(source,file);        
+        @  }
+        @ @Override public void onError(String source,java.lang.Throwable e) {//当压缩过程出现问题时调用
+        @     @<压缩失败2>(source,e);
+        @ } }).launch();    //启动压缩
+    }
+
+    方法 压缩失败2 <公开 定义事件 类型 = 整数 注释 = "当调用\"压缩2\",压缩失败后触发本事件" 折叠>
+    参数 原文件路径 <类型 = 文本型 注释 = "压缩的原文件路径">
+    参数 异常对象 <类型 = 可俘获异常类 注释 = "返回压缩失败的异常对象">
+
+    方法 压缩成功2 <公开 定义事件 类型 = 整数 注释 = "当调用\"压缩2\",压缩成功后触发本事件." 折叠>
+    参数 原文件路径 <类型 = 文本型 注释 = "压缩的原文件路径">
+    参数 文件路径 <类型 = 文件名类 注释 = "返回压缩后的文件路径">
+
+    方法 压缩失败 <公开 定义事件 类型 = 整数 注释 = "当调用\"压缩\"方法,压缩失败后触发本事件." 编辑时信息 = "35FFC, 0, 0, 0">
+    参数 索引 <类型 = 整数 注释 = "如果\"置压缩文件\"方法提供的为\"资源标识符列表类\",则本参数返回压缩失败的成员索引." 编辑时信息 = "35FFC, 0, 0, 0">
+    参数 异常对象 <类型 = 可俘获异常类 注释 = "返回压缩失败的异常对象" 编辑时信息 = "35FFC, 0, 0, 0">
+
+    方法 压缩成功 <公开 定义事件 类型 = 整数 注释 = "当调用\"压缩\"方法,压缩成功后触发本事件.">
+    参数 索引 <类型 = 整数 注释 = "如果\"置压缩文件\"方法提供的为\"资源标识符列表类\",则本参数返回压缩成功的成员索引.">
+    参数 文件路径 <类型 = 文件名类 注释 = "返回压缩后的文件路径">
+
+    方法 开始压缩 <公开 定义事件 类型 = 整数 注释 = "当开始压缩后触发本事件">
+}

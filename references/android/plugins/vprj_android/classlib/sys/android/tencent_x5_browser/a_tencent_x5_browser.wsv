@@ -1,0 +1,1650 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.第三方.腾讯X5浏览器 <注释 = "提供腾讯X5浏览器组件支持">
+
+类 腾讯X5浏览器 <公开 基础类 = 窗口组件 注释 = " 腾讯x5官网：https://x5.tencent.com/tbs/index.html"
+        注释 = " 腾讯x5隐私政策：https://rule.tencent.com/rule/preview/1c4e2b4b-d0f6-4a75-a5c6-1cfce00a390d" 注释 = "" 注释 = "" 注释 = ""
+        注释 = "" 注释 = "" 注释 = "" 注释 = "新版sdk已取消电话状态权限" 编辑时信息 = "D6FF2, 0, 0, 0" @安卓.外部资产 = "assets\\x5.tbs.org"
+        @文档 = "category = \"窗口组件\"" @安卓.窗口组件.布局配置 = "native_class = com.tencent.smtt.sdk.WebView\ndefault_event = \"加载完毕\""
+        @java.导入 = "com.tencent.smtt.sdk.QbSdk\ncom.tencent.smtt.export.external.interfaces.GeolocationPermissionsCallback\ncom.tencent.smtt.export.external.interfaces.JsPromptResult\ncom.tencent.smtt.sdk.ValueCallback\ncom.tencent.smtt.sdk.WebSettings.PluginState\ncom.tencent.smtt.sdk.WebStorage.QuotaUpdater\ncom.tencent.smtt.sdk.WebView.WebViewTransport\ncom.tencent.smtt.sdk.WebViewClient\ncom.tencent.smtt.sdk.WebSettings.LayoutAlgorithm\ncom.tencent.smtt.sdk.WebSettings\ncom.tencent.smtt.sdk.TbsVideo\ncom.tencent.smtt.sdk.WebView\ncom.tencent.smtt.sdk.VideoActivity"
+        @安卓.外部库 = "tbs_libs\\tbs_sdk_thirdapp_v4.3.0.375_44275_sharewithdownloadwithfile_withoutGame_obfs_20230104_145521.jar"
+        @安卓.权限需求 = 安卓权限.获取网络状态 @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.获取WiFi状态 "//@安卓.权限需求" = 安卓权限.读电话状态
+        @安卓.附加清单 = "<\\@manifest\\@application android:usesCleartextTraffic=\"true\">\n<activity\n    android:name=\"com.tencent.smtt.sdk.VideoActivity\"\n    android:configChanges=\"orientation|screenSize|keyboardHidden\"\n    android:exported=\"false\"\n    android:hardwareAccelerated=\"true\"\n    android:launchMode=\"singleTask\"\n    android:alwaysRetainTaskState=\"true\">\n    <intent-filter>\n        <action android:name=\"com.tencent.smtt.tbs.video.PLAY\" />\n        <category android:name=\"android.intent.category.DEFAULT\" />\n    </intent-filter>\n</activity>\n<service\nandroid:name=\"com.tencent.smtt.export.external.DexClassLoaderProviderService\"\nandroid:label=\"dexopt\"\nandroid:process=\":dexopt\" >\n</service>\n<provider           \n android:name=\"com.tencent.smtt.utils.FileProvider\"\n android:authorities=\"@sn<startup_package>.provider\"\n android:exported=\"false\"\n android:grantUriPermissions=\"true\">\n    <meta-data  \n   android:name=\"android.support.FILE_PROVIDER_PATHS\"         \n    android:resource=\"@xml/vol_x5webview\" />\n</provider>\n\n</@application>"
+        @安卓.外部资源.XML数据 = "res\\vol_x5webview.xml" @安卓.编译时系统需求 = 26>
+{
+
+    # @ @m<DEFINE_CONTROL> (腾讯X5浏览器, WebView)
+    # 浏览器加载错误常量-----
+
+    常量 认证错误 <公开 类型 = 整数 值 = -4 注释 = "服务器上的用户身份验证失败.">
+    常量 地址无效 <公开 类型 = 整数 值 = -12 注释 = "无效的页面地址.">
+    常量 无法连接服务器 <公开 类型 = 整数 值 = -6 注释 = "无法连接到服务器.">
+    常量 SSL握手失败 <公开 类型 = 整数 值 = -11 注释 = "执行SSL握手失败.">
+    常量 文件错误 <公开 类型 = 整数 值 = -13 注释 = "通常文件访问错误.">
+    常量 文件未找到 <公开 类型 = 整数 值 = -14 注释 = "没有找到文件.">
+    常量 查找失败 <公开 类型 = 整数 值 = -2 注释 = "服务器或代理主机名查找失败.">
+    常量 读写失败 <公开 类型 = 整数 值 = -7 注释 = "无法读取或写入服务.">
+    常量 代理认证失败 <公开 类型 = 整数 值 = -5 注释 = "代理上的用户身份验证失败.">
+    常量 过多重定向 <公开 类型 = 整数 值 = -9 注释 = "太多重定向.">
+    常量 连接超时 <公开 类型 = 整数 值 = -8 注释 = "连接超时.">
+    常量 过多请求 <公开 类型 = 整数 值 = -15 注释 = "重载期间太多请求.">
+    常量 未知错误 <公开 类型 = 整数 值 = -1 注释 = "未知的错误.">
+    常量 错误认证方案 <公开 类型 = 整数 值 = -3 注释 = "不支持的身份验证方案.">
+    常量 错误URL方案 <公开 类型 = 整数 值 = -10 注释 = "不支持的URL方案.">
+
+    # 事件 ---
+
+    方法 加载失败 <公开 定义事件 类型 = 整数 注释 = "当浏览网页发生加载失败时触发本事件.">
+    参数 失败代码 <类型 = 整数 注释 = "错误代码,为本类中定义的浏览器加载错误常量之一.">
+    参数 失败描述 <类型 = 文本型 注释 = "错误描述文本.">
+    参数 失败URL地址 <类型 = 文本型 注释 = "发生错误的URL地址.">
+
+    方法 即将加载 <公开 定义事件 类型 = 整数 注释 = "当用户点击了页面中的链接即将跳转到另一URL地址时触发本事件." 返回值注释 = "返回0表示在本组件内打开此地址所对应页面,返回1表示用户程序自行处理此跳转,本组件不再跳转.">
+    参数 即将跳到URL地址 <类型 = 文本型 注释 = "提供即将跳转到页面的URL地址">
+
+    方法 获取标题 <公开 定义事件 类型 = 整数 注释 = "加载页面时在获取标题后触发本事件.">
+    参数 所获取标题 <类型 = 文本型 注释 = "所获取的标题文本">
+
+    方法 获取图标 <公开 定义事件 类型 = 整数 注释 = "加载网页时在获取图标后触发本事件.">
+    参数 所获取图标 <类型 = 对象类 注释 = "所获取的图标对象">
+
+    方法 即将被销毁 <公开 定义事件 类型 = 整数 注释 = "在腾讯X5即将被销毁前触发本事件.">
+
+    方法 缩放被改变 <公开 定义事件 类型 = 整数 注释 = "当本组件的缩放大小比例被改变后触发本事件.">
+    参数 先前缩放比 <类型 = 小数 注释 = "之前的缩放比例">
+    参数 现在缩放比 <类型 = 小数 注释 = "改变到的缩放比例">
+
+    方法 载入网络资源 <公开 定义事件 类型 = 整数 注释 = "载入网络资源时触发本事件.">
+    参数 网络资源URL地址 <类型 = 文本型 注释 = "所载入网络资源的URL地址">
+
+    方法 开始加载 <公开 定义事件 类型 = 整数 注释 = "当网页开始加载时触发本事件.">
+    参数 URL地址 <类型 = 文本型 注释 = "将要载入网页的URL地址">
+    参数 该页面的图标 <类型 = 对象类 注释 = "提供该网页的图标对象">
+
+    方法 加载完毕 <公开 定义事件 类型 = 整数 注释 = "当网页加载完毕时触发本事件.">
+    参数 URL地址 <类型 = 文本型 注释 = "已完成载入的页面URL地址">
+
+    方法 加载进度被改变 <公开 定义事件 类型 = 整数 注释 = "当前网页加载过程中进度发生改变时触发本事件,返回进度百分比." "">
+    参数 现行进度 <类型 = 整数>
+
+    方法 获取触摸图标地址 <公开 定义事件 类型 = 整数 注释 = "获取到被触摸的网页图标地址时触发本事件.">
+    参数 所对应地址 <类型 = 文本型 注释 = "所触摸图标对应的URL地址">
+    参数 是否已预处理 <类型 = 逻辑型 注释 = "提供图标是否已经被预先处理好,不再需要系统为其添加圆角和高亮效果.">
+
+    方法 下载事件 <公开 定义事件 类型 = 整数 注释 = "当网页有下载文件事件时触发本事件.">
+    参数 文件URL地址 <类型 = 文本型 注释 = "提供即将被下载文件的网络资源地址">
+    参数 用户UA代理 <类型 = 文本型 注释 = "提供用作下载的用户代理">
+    参数 内容HTTP配置头 <类型 = 文本型 注释 = "提供HTTP内容配置头信息">
+    参数 文件类型 <类型 = 文本型 注释 = "提供即将下载文件的媒体类型">
+    参数 文件大小 <类型 = 长整数 注释 = "提供即将下载文件的尺寸,以KB为单位.">
+
+    方法 网页对话框被单击 <公开 定义事件 类型 = 整数 注释 = "当网页内有对话框被单击时触发本事件.">
+    参数 URL地址 <类型 = 文本型 注释 = "反馈回来的地址">
+    参数 信息 <类型 = 文本型 注释 = "网页对话框反馈回来的信息">
+    参数 索引 <类型 = 整数 注释 = "网页对话框按钮索引">
+
+    方法 上传文件事件 <公开 定义事件 类型 = 整数 注释 = "当网页上传文件时会触发本事件.">
+
+    方法 腾讯X5內核初始化完成 <公开 定义事件 类型 = 整数 注释 = "腾讯x5內核初始化完成的回调,为真表示x5内核加载成功,否则表示x5内核加载失败,会自动切换到系统内核.">
+    参数 结果 <类型 = 逻辑型 注释 = "初始化成功=真.失败=假">
+
+    方法 打开文件返回结果 <公开 定义事件 类型 = 整数 注释 = "调用\"打开文件阅读\"方法后将会响应本事件,以返回结果信息.">
+    参数 打开结果 <类型 = 文本型 注释 = "具体的内容规则以及错误请前往X5文档(https://x5.tencent.com/)查阅.">
+
+    方法 已打开全屏视频 <公开 定义事件 类型 = 整数>
+    参数 渲染组件 <类型 = 窗口组件>
+
+    方法 已关闭全屏视频 <公开 定义事件 类型 = 整数>
+
+    # ====JS事件回调====
+
+    方法 JS接口事件 <公开 定义事件 类型 = 整数 注释 = "当网页内有JS接口调用时触发本事件.前提必须先启用JS." 注释 = "如需自己增加JS接口,请调用\"添加JS接口\"命令,调用后会触发本事件返回相应参数.">
+    参数 消息ID <类型 = 整数 注释 = "JS接口调用后所传递过来的整数消息ID代码值.">
+    参数 文本消息1 <类型 = 文本型 注释 = "JS接口调用后所传递过来的文本消息1.">
+    参数 文本消息2 <类型 = 文本型 注释 = "JS接口调用后所传递过来的文本消息2.">
+
+    # @begin
+    # @android.webkit.JavascriptInterface
+    # public int SendMsg (int nCode) {
+    #     return @<JS接口事件> (nCode, "", "");
+    # }
+    # @android.webkit.JavascriptInterface
+    # public int SendMsg (int nCode, String param1) {
+    #     return @<JS接口事件> (nCode, param1, "");
+    # }
+    # @android.webkit.JavascriptInterface
+    # public int SendMsg (int nCode, String param1, String param2) {
+    #     return @<JS接口事件> (nCode, param1, param2);
+    # }
+    # @end
+    # 腾讯X5播放器区=====
+
+    方法 TBS云播放 <公开 注释 = "调用TBS云视频播放,播放成功返回真,否则返回假." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口 注释 = "当前所在窗口下调用此命令填写\"本对象\"即可. 如:"
+            注释 = "  腾讯X5浏览器1.TBS云播放(本对象,\"http://www.baidu.com/video/123.mp4\",键值数据,键数据).">
+    参数 视频地址 <类型 = 文本型 注释 = "提供视频直链链接：\"http://www.baidu.com/video/123.mp4\".">
+    参数 视频名称 <类型 = 文本型 注释 = "提供视频名称：\"我爱我家\".">
+    {
+        变量 数据 <类型 = 数据包类>
+        数据.写文本字段 ("title", 视频名称)
+        @ com.tencent.smtt.sdk.TbsVideo.openVideo(@<窗口对象>,@<视频地址>,@<数据>);
+    }
+
+    方法 TBS播放是否可用 <公开 类型 = 逻辑型 注释 = "判断TBS视频播放器是否可以使用." 注释 = "方法无效." 返回值注释 = "返回是否可以使用." @嵌入式方法 = "" @废弃 = 错误>
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "在浏览器调用窗口下直接填写\"本对象\"命令即可.">
+    {
+        @ com.tencent.smtt.sdk.TbsVideo.canUseTbsPlayer(@<当前所在窗口>)
+    }
+
+    方法 初始化X5内核 <公开 注释 = "初始化X5内核" 注释 = "附加清单中加了自动初始化清单." 注释 = "由于部分手机不能自动初始化的情况调用此命令进行初始化X5内核">
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "在浏览器调用窗口下直接填写\"本对象\"命令即可.">
+    {
+        @ com.tencent.smtt.sdk.QbSdk.initX5Environment(@<当前所在窗口>,cb);
+    }
+
+    方法 打开文件阅读 <公开 注释 = "该方法调用后会优先调起QQ浏览器打开文件,如未安装将会使用X5内核简版阅读器打开." 注释 = "注意:该方法目前仅支持打开本地文件.">
+    参数 环境对象 <类型 = 安卓窗口>
+    参数 文件路径 <类型 = 文本型 注释 = "例如:/sdcard/voldp.doc">
+    参数 浏览器模式 <类型 = 逻辑型 注释 = "提供真则进入文件查看器,否则进入miniqb浏览器模式." @默认值 = 假>
+    参数 微信风格 <类型 = 逻辑型 注释 = "真则表示文件查看器使用微信UI风格,否则使用默认UI风格." @默认值 = 假>
+    参数 顶部栏背景色 <类型 = 文本型 注释 = "定义文件查看器顶部菜单栏的背景颜色,例如:#2CFC47." @默认值 = "">
+    {
+        @ com.tencent.smtt.sdk.ValueCallback<String> cb = new com.tencent.smtt.sdk.ValueCallback<String>(){
+        @     @Override
+        @     public void onReceiveValue(String s) {
+        @         @<打开文件返回结果>(s);
+        @     }
+        @ };
+        @ java.util.HashMap<String, String> map = new java.util.HashMap<String, String>();
+        如果 (浏览器模式)
+        {
+            @ map.put("local", "false");
+        }
+        如果 (微信风格)
+        {
+            @ map.put("style", "1");
+        }
+        如果 (文本是否为空 (顶部栏背景色) == 假 && 以指定文本开始 (顶部栏背景色, "#"))
+        {
+            @ map.put("topBarBgColor", @<顶部栏背景色>);
+        }
+        如果 (浏览器模式 == 假 && 微信风格 == 假 && 文本是否为空 (顶部栏背景色))  // 全部默认?
+        {
+            @ com.tencent.smtt.sdk.QbSdk.openFileReader(@<环境对象>, @<文件路径>, null, cb);
+        }
+        否则
+        {
+            @ com.tencent.smtt.sdk.QbSdk.openFileReader(@<环境对象>, @<文件路径>, map, cb);
+        }
+
+    }
+
+    # 属性设置======
+
+    方法 设置 <公开 属性读 类型 = 腾讯X5设置 注释 = "获取X5内核浏览器当前设置信息." @禁止流程检查 = 真>
+    {
+        @ return GetWebView().getSettings ();
+    }
+
+    方法 地址 <公开 属性写 注释 = "调用X5内核浏览器加载网页页面信息.">
+    参数 地址 <类型 = 文本型 注释 = "欲载入页面的URL地址." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().loadUrl (@<地址>))
+    }
+
+    方法 地址 <公开 属性读 类型 = 文本型 注释 = "获取浏览器当前页面的地址信息." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getUrl()
+    }
+
+    方法 置地址 <公开 注释 = "调用X5内核浏览器通过地址和请求头加载网页信息." "">
+    参数 地址 <类型 = 文本型 注释 = "欲载入页面的URL地址." @常量参数 = 真>
+    参数 请求头 <类型 = 文本到文本键值对集合类 注释 = "请求头信息." @常量参数 = 真 @默认值 = 空对象>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().loadUrl (@<地址>,@<请求头>))
+    }
+
+    方法 加载数据 <公开 注释 = "调用X5内核浏览器加载所指定的HTML代码文本内容" 编辑时信息 = "9D54B, 0, 0, 0">
+    参数 默认目录 <类型 = 文本型 注释 = "如果加载的是assets的html文件,则需要填写 \"file:///android_asset/+文件名.html\"." @常量参数 = 真 @默认值 = 空对象>
+    参数 数据文本 <类型 = 文本型 注释 = "欲加载的HTML文本,如:"
+            注释 = "\"<html><body bgcolor=\\\"black\\\"> <br/><embed src=\\\"http://voldp.com/\\\" width=\\\"100%\\\" height=\\\"90%\\\" scale=\\\"noscale\\\" type=\\\"application/x-shockwave-flash\\\"> </embed></body></html>\""
+            编辑时信息 = "9D54B, 0, 0, 0" @常量参数 = 真>
+    参数 数据类型 <类型 = 文本型 注释 = "欲加载文本的数据类型,默认为\"text/html\"." 编辑时信息 = "9D54B, 0, 0, 0" @常量参数 = 真 @默认值 = "text/html">
+    参数 编码类型 <类型 = 文本型 注释 = "欲加载文本的编码类型,默认为UTF-8,一般网页编码类型有GBK/UTF-8等." 编辑时信息 = "9D54B, 0, 0, 0" @常量参数 = 真 @默认值 = "UTF-8">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().loadDataWithBaseURL(@<默认目录>,@<数据文本>,@<数据类型>,@<编码类型>,null))
+    }
+
+    方法 检测内核是否已加载 <公开 类型 = 逻辑型 注释 = "返回X5内核是否已经被加载,返回真表示使用的是腾讯X5内核,返回假表示使用的是原生Webview内核." @禁止流程检查 = 真>
+    {
+        @ return GetWebView ().getX5WebViewExtension () != null;
+    }
+
+    方法 添加JS接口 <公开 注释 = "添加JS接口事件信息.">
+    参数 JS对象 <类型 = 对象类 注释 = "欲操作的JS对象." @常量参数 = 真>
+    参数 JS接口名 <类型 = 文本型 注释 = "要添加的JS接口名称." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().addJavascriptInterface(@<JS对象>,@<JS接口名>))
+    }
+
+    方法 删除JS接口 <公开 注释 = "删除已添加的JS接口事件信息.">
+    参数 JS接口名 <类型 = 文本型 注释 = "已添加的JS接口名称." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().removeJavascriptInterface(@<JS接口名>))
+    }
+
+    方法 可否后退 <公开 属性读 类型 = 逻辑型 注释 = "判断当前浏览页面是否可以返回上一页." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().canGoBack()
+    }
+
+    方法 可否前进 <公开 属性读 类型 = 逻辑型 注释 = "判断当前浏览页面是否可以前进下一页." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().canGoForward()
+    }
+
+    方法 前进 <公开 注释 = "当前浏览页面前进一页.">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().goForward())
+    }
+
+    方法 后退 <公开 注释 = "当前浏览页面后退一页.">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().goBack())
+    }
+
+    方法 可否缩小 <公开 属性读 类型 = 逻辑型 注释 = "判断当前页面是否可缩小." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().canZoomOut()
+    }
+
+    方法 可否放大 <公开 属性读 类型 = 逻辑型 注释 = "判断当前页面是否可放大." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().canZoomIn()
+    }
+
+    方法 置播放模式 <公开 注释 = "方法无效废弃" 注释 = "网页视频播放模式设置." 注释 = "X5默认:全屏模式=假,小窗模式=真,全屏播放模式=1." 注释 = "如需更改调用此方法即可." @废弃 = 错误>
+    参数 全屏模式 <类型 = 逻辑型 注释 = "为真则表示标准全屏,为假则表示X5全屏. 默认值为假." @默认值 = 假>
+    参数 小窗模式 <类型 = 逻辑型 注释 = "为真则开启小窗模式,为假则关闭小窗模式. 默认值为真." @默认值 = 真>
+    参数 全屏播放模式 <类型 = 整数 注释 = "1: 页面内全屏播放模式; 2: 以全屏开始播放. 默认值为1." @默认值 = 1>
+    {
+        @ if (GetWebView().getX5WebViewExtension() != null) {
+        @ final android.os.Bundle data = new android.os.Bundle();
+        @ data.putBoolean("standardFullScreen", @<全屏模式>);
+        @ data.putBoolean("supportLiteWnd", @<小窗模式>);
+        @ data.putInt("DefaultVideoScreen", @<全屏播放模式>);
+        @ @m<RUN_UI_ACTION> (GetWebView().getX5WebViewExtension().invokeMiscMethod("setVideoParams",data));
+        @ }
+    }
+
+    方法 释放内存 <公开 注释 = "释放浏览器内存">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().freeMemory())
+    }
+
+    方法 清除缓存 <公开 注释 = "清除浏览器缓存数据">
+    参数 是否清除 <类型 = 逻辑型 注释 = "为真则清除,为假则不清除" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().clearCache(@<是否清除>))
+    }
+
+    方法 清除表单数据 <公开 注释 = "清除浏览器保存的表单数据">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().clearFormData())
+    }
+
+    方法 清除历史 <公开 注释 = "清除浏览器浏览的历史记录">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().clearHistory())
+    }
+
+    方法 清除SSL选项 <公开 注释 = "清除浏览器SSL选项">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().clearSslPreferences())
+    }
+
+    方法 清除匹配 <公开 注释 = "清除浏览器查找匹配字符">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().clearMatches())
+    }
+
+    方法 清空 <公开 注释 = "清除浏览器当前浏览页面视图内容">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().clearView())
+    }
+
+    方法 暂停 <公开 注释 = "暂停当前网页数据加载">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().onPause())
+    }
+
+    方法 恢复计时器 <公开 注释 = "恢复当前计时器">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().resumeTimers())
+    }
+
+    方法 暂停计时器 <公开 注释 = "暂停当前计时器" 编辑时信息 = "31552, 0, 0, 0">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().pauseTimers())
+    }
+
+    方法 创建打印文档适配器 <公开 类型 = 对象类 注释 = "创建并返回一个打印文档适配器对象" @嵌入式方法 = "">
+    参数 打印内容 <类型 = 文本型 注释 = "所打印的内容.">
+    {
+        @ @sn<this>.GetWebView().createPrintDocumentAdapter(@<打印内容>)
+    }
+
+    方法 水平滚动偏移 <公开 属性读 类型 = 整数 注释 = "取当前水平滚动偏移." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().computeHorizontalScrollOffset()
+    }
+
+    方法 垂直滚动偏移 <公开 属性读 类型 = 整数 注释 = "取当前垂直滚动偏移." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().computeVerticalScrollOffset()
+    }
+
+    方法 垂直滚动长度 <公开 属性读 类型 = 整数 注释 = "取当前垂直滚动范围." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().computeVerticalScrollExtent()
+    }
+
+    方法 水平滚动范围 <公开 属性读 类型 = 整数 注释 = "取当前水平滚动范围." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().computeHorizontalScrollRange()
+    }
+
+    方法 水平滚动长度 <公开 属性读 类型 = 整数 注释 = "取当前水平滚动范围." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().computeHorizontalScrollExtent()
+    }
+
+    方法 垂直滚动范围 <公开 属性读 类型 = 整数 注释 = "取当前垂直滚动范围." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().computeVerticalScrollRange()
+    }
+
+    方法 水平滚动条覆盖 <公开 属性写 注释 = "设置水平滚动条覆盖.">
+    参数 是否覆盖 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().setHorizontalScrollbarOverlay(@<是否覆盖>))
+    }
+
+    方法 垂直滚动条覆盖 <公开 属性写 注释 = "设置垂直滚动条覆盖.">
+    参数 是否覆盖 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().setVerticalScrollbarOverlay(@<是否覆盖>))
+    }
+
+    方法 水平滚动条覆盖 <公开 属性读 类型 = 逻辑型 注释 = "读取覆盖水平滚动条." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().overlayHorizontalScrollbar()
+    }
+
+    方法 垂直滚动条覆盖 <公开 属性读 类型 = 逻辑型 注释 = "读取覆盖垂直滚动条." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().overlayVerticalScrollbar()
+    }
+
+    方法 可见标题高度 <公开 属性读 类型 = 整数 注释 = "读取当前浏览器的可见标题高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getVisibleTitleHeight()
+    }
+
+    方法 可见标题宽度 <公开 属性读 类型 = 整数 注释 = "读取当前浏览器的可见标题宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getVisibleTitleWidth()
+    }
+
+    方法 标题 <公开 属性读 类型 = 文本型 注释 = "获取浏览器标题." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getTitle()
+    }
+
+    方法 启用平台通知 <公开 注释 = "启用当前平台通知操作.">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().enablePlatformNotifications())
+    }
+
+    方法 禁用平台通知 <公开 注释 = "禁用当前平台通知操作.">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().enablePlatformNotifications())
+    }
+
+    方法 是否可以使用网络 <公开 注释 = "设置当前是否可以使用网络.">
+    参数 是否可以使用 <类型 = 逻辑型 注释 = "为真则允许使用网络,为假则禁止网络连接." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().setNetworkAvailable(@<是否可以使用>))
+    }
+
+    方法 保存状态 <公开 注释 = "保存当前数据状态.">
+    参数 数据包 <类型 = 数据包类 注释 = "状态数据包." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().saveState(@<数据包>))
+    }
+
+    方法 提交数据 <公开 注释 = "浏览器post进行提交数据.">
+    参数 地址 <类型 = 文本型 @常量参数 = 真>
+    参数 数据 <类型 = "字节 []" 注释 = "所提交的数据." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().postUrl(@<地址>,@<数据>))
+    }
+
+    方法 停止加载 <公开 注释 = "停止浏览器的当前加载网页行为.">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().stopLoading())
+    }
+
+    方法 销毁 <公开 注释 = "对当前浏览器执行销毁操作.">
+    参数 是否销毁 <类型 = 逻辑型>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().destroy())
+    }
+
+    方法 查找地址 <公开 类型 = 文本型 注释 = "获取所指定物理位置的地址描述文本." 注释 = "目前,仅支持检测美国境内的地址,包括:" 注释 = "  1. 门牌号码,不得超过五位数."
+            注释 = "  2. 街道名称,必须是标准USPS拼写或缩写." 注释 = "  3. 街道类型(道路,圆圈等),使用拼写或缩写." 注释 = "  4. 城市名称" 注释 = "  5. 国家或地区,可以使用拼写或双字母缩写."
+            注释 = "  6. 可选的5位数或9位邮政编码." 注释 = "  所有名称必须正确大写,并且邮政编码(如果存在)必须对州有效," 注释 = "州或地区也必须使用USPS标准拼写或缩写." @嵌入式方法 = "">
+    参数 搜索地址 <类型 = 文本型 注释 = "搜索地址的字符串">
+    {
+        @ @sn<this>.GetWebView().findAddress(@<搜索地址>)
+    }
+
+    方法 查找全部 <公开 类型 = 整数 注释 = "  在当前浏览器浏览页面视图内容内查找全部匹配" 注释 = "文本,返回所匹配文本的数量." @嵌入式方法 = "">
+    参数 欲查找文本 <类型 = 文本型 注释 = "提供所欲查找的文本">
+    {
+        @ @sn<this>.GetWebView().findAll(@<欲查找文本>)
+    }
+
+    方法 查找文件 <公开 注释 = "在当前浏览器浏览页面视图内容内查找所有匹配文件.">
+    参数 关键词 <类型 = 文本型 注释 = "所查找的关键词." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().findAllAsync(@<关键词>))
+    }
+
+    方法 重载 <公开 注释 = "重新加载当前网页,和浏览器中的刷新一样.">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().reload())
+    }
+
+    方法 到上一页 <公开 注释 = "将当前所浏览文档翻阅到上一页">
+    参数 是否执行 <类型 = 逻辑型 注释 = "为真则执行,为假则不执行." @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().pageUp(@<是否执行>))
+    }
+
+    方法 到下一页 <公开 注释 = "将当前所浏览文档翻阅到下一页">
+    参数 是否执行 <类型 = 逻辑型 注释 = "为真则执行,为假则不执行." @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().pageDown(@<是否执行>))
+    }
+
+    方法 查找下一个 <公开 注释 = "在当前浏览器浏览页面视图内容内查找下一个">
+    参数 是否查找 <类型 = 逻辑型 @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().findNext(@<是否查找>))
+    }
+
+    方法 滚动视图 <公开 注释 = "滚动浏览器当前视图页面">
+    参数 横向距离 <类型 = 整数 注释 = "左右横向滚动距离(正数向右,负数向左)" @常量参数 = 真>
+    参数 纵向距离 <类型 = 整数 注释 = "上下纵向滚动距离(正数向下,负数向上)" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().flingScroll (@<横向距离>, @<纵向距离>))
+    }
+
+    方法 获取插件列表 <公开 类型 = 对象类 注释 = "获取当前浏览器内已安装的插件列表" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getPluginList()
+    }
+
+    方法 刷新插件 <公开 注释 = "刷新插件">
+    参数 是否刷新 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().refreshPlugins(@<是否刷新>))
+    }
+
+    方法 恢复状态 <公开 注释 = "根据之前保存的状态数据,恢复浏览器框的当前状态.">
+    参数 所保存状态数据 <类型 = 数据包类 注释 = "提供先前由\"保存状态\"方法所保存的\"保存到数据包\"数据." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().restoreState (@<所保存状态数据>))
+    }
+
+    方法 显示查找对话框 <公开 注释 = "显示对话框进行查找">
+    参数 欲查找文本 <类型 = 文本型 注释 = "是否查找全部." @常量参数 = 真>
+    参数 是否自动关闭 <类型 = 逻辑型 注释 = "为真则查找完毕自动关闭对话框,为假则手动关闭." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().showFindDialog(@<欲查找文本>,@<是否自动关闭>))
+    }
+
+    方法 清除查找 <公开 注释 = "清除当前所有被查找到的匹配位置" 返回值注释 = "返回内容宽度">
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().clearMatches())
+    }
+
+    方法 原始地址 <公开 属性读 类型 = 文本型 注释 = "获取浏览器当前页面原始地址." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getOriginalUrl()
+    }
+
+    方法 网页图标 <公开 属性读 类型 = 位图类 注释 = "获取当前网页图标" @禁止流程检查 = 真>
+    {
+        @ return GetWebView().getFavicon();
+    }
+
+    方法 加载进度 <公开 属性读 类型 = 整数 注释 = "获取当前网页加载进度" 返回值注释 = "返回加载进度百分比例整数" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getProgress()
+    }
+
+    方法 页面比例 <公开 属性读 类型 = 整数 注释 = "获取当前页面大小尺寸比例" 返回值注释 = "返回缩放百分比例整数" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getScale()
+    }
+
+    方法 夜间模式 <公开 属性写 注释 = "开启/关闭夜间模式">
+    参数 是否开启 <类型 = 逻辑型 注释 = "为真则为夜间模式,为假则为白天模式." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().switchNightMode(@<是否开启>))
+    }
+
+    方法 护眼模式 <公开 属性写 注释 = "开启/关闭护眼模式">
+    参数 是否禁止 <类型 = 逻辑型 注释 = "为真则为正常模式,为假则为护眼模式." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().setDayOrNight(@<是否禁止>))
+    }
+
+    方法 获取TBS核心版本 <公开 类型 = 整数 注释 = "获取腾讯X5浏览器核心版本号" @嵌入式方法 = "">
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "在腾讯X5浏览器同级窗口下直接使用\"本对象\"命令即可.">
+    {
+        @ @sn<this>.GetWebView().getTbsCoreVersion(@<当前所在窗口>)
+    }
+
+    方法 置视频全屏播放 <公开 类型 = 逻辑型 注释 = "开启视频全屏播放模式,返回是否开启成功." @嵌入式方法 = "">
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "在腾讯X5浏览器同级窗口下直接使用\"本对象\"命令即可.">
+    参数 是否全屏 <类型 = 逻辑型 注释 = "为真则开启全屏,为假则关闭全屏.">
+    {
+        @ @sn<this>.GetWebView().setVideoFullScreen(@<当前所在窗口>,@<是否全屏>)
+    }
+
+    方法 网页水平滚动位置 <公开 属性读 类型 = 整数 注释 = "返回网页当前水平滚动位置" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getWebScrollX()
+    }
+
+    方法 网页垂直滚动位置 <公开 属性读 类型 = 整数 注释 = "返回网页当前垂直滚动位置" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getWebScrollY()
+    }
+
+    方法 白天模式 <公开 属性读 类型 = 逻辑型 注释 = "返回当前是否为白天模式." 注释 = "本方法同时也可以用作判断护眼模式,为假则为护眼模式,为真则为正常模式." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().isDayMode()
+    }
+
+    方法 是否启用无痕浏览 <公开 属性读 类型 = 逻辑型 注释 = "返回是否启用了无痕浏览模式" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().isPrivateBrowsingEnabled()
+    }
+
+    方法 显示方式 <公开 属性写 注释 = "设置浏览页面的显示方式">
+    参数 方式 <类型 = 整数 注释 = "0. 通常显示模式;" 注释 = "1. 适应内容,内容将按实际尺寸显示;" 注释 = "2. 适应屏幕,内容将被自动缩放以适应屏幕大小.">
+    {
+        @ com.tencent.smtt.sdk.WebSettings localWebSettings = GetWebView().getSettings();
+        @ if (@<方式> == 1) {
+        @ localWebSettings.setLayoutAlgorithm(com.tencent.smtt.sdk.WebSettings.LayoutAlgorithm.SINGLE_COLUMN);
+        @ }else if(@<方式> == 2){
+        @ localWebSettings.setLayoutAlgorithm(com.tencent.smtt.sdk.WebSettings.LayoutAlgorithm.NARROW_COLUMNS);
+        @ } else {
+        @ localWebSettings.setLayoutAlgorithm(com.tencent.smtt.sdk.WebSettings.LayoutAlgorithm.NORMAL);
+        @ }
+    }
+
+    方法 保存网页档案 <公开 注释 = "保存当前网页信息">
+    参数 网页内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().saveWebArchive(@<网页内容>))
+    }
+
+    方法 设置AR模式 <公开 注释 = "设置是否开启AR模式功能">
+    参数 是否开启 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().setARModeEnable(@<是否开启>))
+    }
+
+    方法 置页面背景颜色 <公开 属性写 注释 = "设置浏览器网页的背景颜色,X5默认白色." @值细节类型 = 颜色>
+    参数 背景颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().setBackgroundColor(@<背景颜色>))
+    }
+
+    方法 取Cookie <公开 类型 = 文本型 注释 = "获取指定网页的cookie内容" @禁止流程检查 = 真>
+    参数 域名地址 <类型 = 文本型 注释 = "欲获取其值的Cookie名称" @默认值 = "">
+    {
+        @ return com.tencent.smtt.sdk.CookieManager.getInstance().getCookie(@<文本型类.文本是否为空>(@<域名地址>) ? GetWebView().getUrl() : @<域名地址>);
+    }
+
+    方法 置Cookie <公开 注释 = "给指定域名设置Cookie">
+    参数 Cookie内容 <类型 = 文本型 注释 = "例如: key=value; Max-Age=123 提供的ck格式要遵循规范." 注释 = "每条Cookie之间必须要有个空格.">
+    参数 域名地址 <类型 = 文本型 注释 = "例如:www.baidu.com,留空则取当前地址" @默认值 = "">
+    {
+        如果 (文本是否为空 (Cookie内容) == 假)
+        {
+            @ com.tencent.smtt.sdk.CookieManager cm;
+            @ cm = com.tencent.smtt.sdk.CookieManager.getInstance();
+            @ cm.setAcceptCookie(true);
+            @ cm.setAcceptThirdPartyCookies(GetWebView(),true);
+            如果 (查找子文本 (Cookie内容, ";") != -1)
+            {
+                变量 分割后 <类型 = "文本型 []">
+                变量 计次 <类型 = 整数>
+                分割后 = 正则文本分割 (Cookie内容, ";")
+                循环 (, 取数组成员数 (分割后), 计次)
+                {
+                    @ cm.setCookie(@<文本型类.文本是否为空>(@<域名地址>) ? GetWebView().getUrl() : @<域名地址>,@<分割后>[@<计次>].trim ());
+                }
+            }
+            否则
+            {
+                @ cm.setCookie(@<文本型类.文本是否为空>(@<域名地址>) ? GetWebView().getUrl() : @<域名地址>,@<Cookie内容>);
+            }
+            @ cm.flush();
+        }
+    }
+
+    方法 清空Cookie <公开 注释 = "清空当前网页所有的Cookie信息" @安卓.编译时系统需求 = 21 @嵌入式方法 = "">
+    {
+        @ com.tencent.smtt.sdk.CookieManager().getInstance().removeAllCookies(null)
+    }
+
+    方法 启用插件 <公开 注释 = "启用插件支持功能">
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则启用,为假则关闭." @默认值 = 真>
+    {
+        @ com.tencent.smtt.sdk.WebSettings localWebSettings = GetWebView().getSettings();
+        @ if (@<是否启用> == true){
+        @ localWebSettings.setPluginState(com.tencent.smtt.sdk.WebSettings.PluginState.ON);}
+        @ localWebSettings.setPluginState(com.tencent.smtt.sdk.WebSettings.PluginState.OFF);
+    }
+
+    方法 启用日夜模式 <公开 注释 = "启用手机系统时间控制白天和夜晚模式">
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则启用,为假则关闭." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().setSysDayOrNight(@<是否启用>))
+    }
+
+    方法 启用调试模式 <公开 注释 = "启用或关闭web内容调试模式">
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则启用调试模式,为假则关闭调试." @常量参数 = 真 @默认值 = 假>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().setWebContentsDebuggingEnabled(@<是否启用>))
+    }
+
+    方法 显示调试视图 <公开 类型 = 逻辑型 注释 = "指定显示调试视图" @嵌入式方法 = "">
+    参数 调试内容 <类型 = 文本型 @默认值 = "">
+    {
+        @ @sn<this>.GetWebView().showDebugView(@<调试内容>)
+    }
+
+    方法 放大 <公开 属性读 类型 = 逻辑型 注释 = "返回当前页面是否是放大页面" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().zoomIn()
+    }
+
+    方法 缩小 <公开 属性读 类型 = 逻辑型 注释 = "返回当前页面是否是缩小页面" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().zoomOut()
+    }
+
+    方法 内容高度 <公开 属性读 类型 = 整数 注释 = "获取当前页面内容高度" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getContentHeight()
+    }
+
+    方法 内容宽度 <公开 属性读 类型 = 整数 注释 = "获取当前页面内容宽度" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetWebView().getContentWidth()
+    }
+
+    方法 取崩溃附加消息 <公开 类型 = 文本型 注释 = "获取崩溃日志" @嵌入式方法 = "">
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "和浏览器同级窗口下直接填写\"本对象\"命令即可.">
+    {
+        @ @sn<this>.GetWebView().getCrashExtraMessage(@<当前所在窗口>)
+    }
+
+    # @ private android.net.Uri imageUri;
+
+    方法 打开图片选择器 <公开 类型 = 逻辑型 注释 = "在上传文件事件处理时可以调用此命令来选择所欲上传的图片文件."
+            注释 = "注意: 调用本方法后即可在其所处窗口类中的\"通知_获得返回数据\"虚拟方法下处理程序中调用\"获得所选择文件名\"方法获取用户所选择的文件名.">
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "和浏览器同级窗口下直接填写\"本对象\"命令即可.">
+    参数 标题内容 <类型 = 文本型 @默认值 = "选择图片">
+    参数 保存位置 <类型 = 文本型 注释 = "使用相机拍照时的照片存储位置,如果留空则不显示相机." @默认值 = "">
+    {
+        @ imageUri = null;
+        开始俘获异常 ()
+        {
+            @ android.content.Intent captureIntent = null;
+            如果 (文本是否为空 (保存位置) == 假)
+            {
+                @ captureIntent = new android.content.Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+                @ imageUri = android.net.Uri.fromFile(new java.io.File(@<保存位置>));
+                @ captureIntent.putExtra(android.provider.MediaStore.EXTRA_OUTPUT,imageUri);
+            }
+            @ android.content.Intent Photo = new android.content.Intent(android.content.Intent.ACTION_PICK,android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+            @ android.content.Intent chooserIntent = android.content.Intent.createChooser(Photo, @<标题内容>);
+            如果 (文本是否为空 (保存位置) == 假)
+            {
+                @ chooserIntent.putExtra(android.content.Intent.EXTRA_INITIAL_INTENTS, new android.os.Parcelable[]{captureIntent});
+            }
+            @ @<当前所在窗口>.startActivityForResult(chooserIntent, FILE_CHOOSER_RESULT_CODE);
+            返回 (真)
+        }
+        俘获所有异常 ()
+        返回 (假)
+    }
+
+    方法 打开文件选择器 <公开 注释 = "在上传文件事件处理时可以调用此命令来选择所欲上传的任意类型文件." 注释 = "注意: 调用本方法后即可在其所处窗口类中的\"\"事件处理程序中调用\"获得所选择文件名\"方法获取用户所选择的文件名.">
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "和浏览器同级窗口下直接填写\"本对象\"命令即可.">
+    参数 文件类型 <类型 = 文本型 注释 = "默认任意类型文件." @默认值 = "*/*">
+    参数 支持多选 <类型 = 逻辑型 注释 = "是否支持多选文件." @默认值 = 假>
+    参数 标题内容 <类型 = 文本型 注释 = "所欲显示的标题内容." @默认值 = "文件选择">
+    {
+        @ imageUri = null;
+        @ android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_GET_CONTENT);
+        @ i.setType(@<文件类型>);
+        @ i.putExtra("android.intent.extra.ALLOW_MULTIPLE", @<支持多选>);  //API>=18生效
+        @ i.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+        @ @<当前所在窗口>.startActivityForResult(android.content.Intent.createChooser(i, @<标题内容>),FILE_CHOOSER_RESULT_CODE);
+    }
+
+    方法 获得窗口返回数据 <公开 注释 = "在网页场景中出现文件上传时,通过选择器选取文件后必须在所处窗口的\"通知_获得返回数据\"下执行本方法并传入原参数.">
+    参数 请求码 <类型 = 整数>
+    参数 所返回结果码 <类型 = 整数>
+    参数 所返回结果信息 <类型 = 启动信息类>
+    {
+        @ if (@<请求码> == FILE_CHOOSER_RESULT_CODE){
+        @     if (@<所返回结果码> == -1) {
+        @         android.net.Uri result = @<所返回结果信息> == null ? null : @<所返回结果信息>.getData();
+        @         if (uploadMessage != null){
+        @             uploadMessage.onReceiveValue(result==null ? imageUri : result);
+        @             uploadMessage = null;
+        @         }
+        @         if (uploadMessageAboveL != null){
+        @             uploadMessageAboveL.onReceiveValue(new android.net.Uri[]{result==null ? imageUri : result});
+        @             uploadMessageAboveL = null;
+        @         }
+        @     }else{
+        @         if (uploadMessage != null)uploadMessage.onReceiveValue(null);
+        @         if (uploadMessageAboveL != null)uploadMessageAboveL.onReceiveValue(null);
+        @     }
+        @ }
+    }
+
+    方法 获得所选择文件名 <公开 类型 = 文本型 注释 = "  本方法必须在当前所处窗口虚拟方法\"通知_获得返回数据\"下调用," 注释 = "并传入该事件的相关参数." 注释 = "  成功返回所获得文件的真实路径,失败返回空文本."
+            @禁止流程检查 = 真>
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "和浏览器同级窗口下直接填写\"本对象\"命令即可.">
+    参数 请求码 <类型 = 整数>
+    参数 所返回结果码 <类型 = 整数>
+    参数 所返回结果信息 <类型 = 启动信息类>
+    {
+        如果 (所返回结果信息 != 空对象)
+        {
+            变量 文件信息 <参考 类型 = 资源标识符类>
+            文件信息 = 所返回结果信息.取资源数据 ()
+            如果 (文件信息 != 空对象 && 文件信息.为绝对分层URI)
+            {
+                @ return getRealFilePath(@<当前所在窗口>, @<文件信息>);
+            }
+        }
+        返回 ("")
+    }
+
+    方法 初始化 <公开 静态 注释 = "用于安装x5内核,优化x5启动速度." 注释 = "注意:本方法务必在创建组件之前调用,全局调用一次即可." 编辑时信息 = "1DFFE, 0, 0, 0">
+    {
+        @ final String tbsFile = @<应用程序.取程序>().getExternalFilesDir ("tbs").getPath () + "/x5.tbs.apk";//初始化本地内核路径
+        @ final String tbsFile1 = @<应用程序.取程序>().getExternalFilesDir ("tbs").getPath () + "/x5.tbs";
+        @ if(new java.io.File (tbsFile1).exists () == false){  // 判断内核是否已经拷贝.
+        @     new Thread(new Runnable(){  // 当内核文件不存拷贝内核
+        @       @Override   public void run() {               
+        @            @m<RUN_E> ( @dt<输入流> inputStream = @<应用程序.取资产管理器> ().open("x5.tbs.org"); 
+        @                 @dt<文件输出流> fileOutputStream = new @dt<文件输出流>(tbsFile);
+        @                 int len = -1;
+        @                 byte[] buffer = new byte[10240];
+        @                 while ((len = inputStream.read(buffer)) != -1) {
+        @                     fileOutputStream.write(buffer, 0, len);
+        @                 }
+        @                 fileOutputStream.flush ();
+        @                 inputStream.close();//用完了,记得关闭  
+        @                 fileOutputStream.close();//用完了,记得关闭      
+        @                @<文件读写操作类.写出文本文件> (tbsFile1,"1",true,"UTF-8");//内核安装后会删除,设置额外的拷贝标记,防止重复拷贝安装.
+        @                com.tencent.smtt.sdk.QbSdk.installLocalTbsCore(@dt<应用程序>.sGetApp(), 46141, tbsFile)
+        @   )       }//调用内置函数安装内核,注意首次安装并不能立即生效,下次启动才生效. 
+        @     }).start ();
+        @  }
+        @ java.util.HashMap map = new java.util.HashMap();
+        @ map.put(com.tencent.smtt.export.external.TbsCoreSettings.TBS_SETTINGS_USE_SPEEDY_CLASSLOADER, true);
+        @ map.put(com.tencent.smtt.export.external.TbsCoreSettings.TBS_SETTINGS_USE_DEXLOADER_SERVICE, true);
+        @ com.tencent.smtt.sdk.QbSdk.initTbsSettings(map);//TBS内核首次使用和加载时,ART虚拟机会将Dex文件转为Oat,该过程由系统底层触发且耗时较长,通过此配置优化.
+    }
+
+    方法 执行JS方法 <公开 注释 = "执行所指定的JavaScript方法">
+    参数 JS方法名 <类型 = 文本型 注释 = "提供所欲执行的JavaScript方法名称" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().loadUrl ("javascript:" + @<JS方法名>))
+    }
+
+    方法 执行JS方法2 <公开 注释 = "执行指定JavaScript方法,执行后通过发送\"JS返回数据\"事件通知返回数据." @安卓.系统需求 = 19>
+    参数 JS方法名 <类型 = 文本型 注释 = "请确保方法名与JS中一致,例如:getValue()" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetWebView().evaluateJavascript ("javascript:" + @<JS方法名>, new ValueCallback<String> () {
+        @     @Override public void onReceiveValue (String value) {
+        @         @<JS返回数据> (value);
+        @      } } ) )
+    }
+
+    方法 JS返回数据 <公开 定义事件 类型 = 整数 注释 = "本事件用于通过\"执行JS方法2\"执行JS方法后获得其所返回文本数据">
+    参数 所返回数据 <类型 = 文本型 注释 = "JS方法所返回的文本数据">
+
+    # ---
+
+    方法 是否启用无痕浏览 <公开 属性写 注释 = "指定当前浏览框是否启用无痕浏览模式">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetWebView().getSettingsExtension().setShouldTrackVisitedLinks(@<启用>);
+    }
+
+    方法 适配刘海屏 <公开 属性写 注释 = "在刘海屏设备上如果浏览框被遮挡会自动添加边距以确保内容完整显示.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetWebView().getSettingsExtension().setDisplayCutoutEnable(@<启用>);
+    }
+
+    方法 支持强制缩放 <公开 属性写 注释 = "对于无法缩放的页面当用户双指缩放时会提示强制缩放,再次操作将触发缩放功能.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetWebView().getSettingsExtension().setForcePinchScaleEnabled(@<启用>);
+    }
+
+    方法 支持前进后退缓存 <公开 属性写 注释 = "开启后前进后退的页面将不再重新加载,将使用缓存显示.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetWebView().getSettingsExtension().setContentCacheEnable(@<启用>);
+    }
+
+    # java代码区-----
+    # @begin 
+    # private com.tencent.smtt.sdk.ValueCallback<android.net.Uri> uploadMessage;
+    # private com.tencent.smtt.sdk.ValueCallback<android.net.Uri[]> uploadMessageAboveL;
+    # private final static int FILE_CHOOSER_RESULT_CODE = 10000;
+    # private android.view.View mCustomView;
+    # private com.tencent.smtt.export.external.interfaces.IX5WebChromeClient.CustomViewCallback mCustomViewCallback;
+    # com.tencent.smtt.sdk.QbSdk.PreInitCallback cb = new QbSdk.PreInitCallback() {
+    #    @Override   public void onViewInitFinished (boolean arg0) {
+    #    @<腾讯X5內核初始化完成>(arg0);
+    #    }
+    #     @Override  public void onCoreInitFinished() {
+    #     }     
+    #    }; 
+    # public static String getRealFilePath( final android.content.Context context, final android.net.Uri uri ) {
+    #    if ( null == uri ) return null;
+    #    final String scheme = uri.getScheme();
+    #    String data = null;
+    #    if ( scheme == null )
+    #      data = uri.getPath();
+    #    else if ( android.content.ContentResolver.SCHEME_FILE.equals( scheme ) ) {
+    #      data = uri.getPath();
+    #    } else if ( android.content.ContentResolver.SCHEME_CONTENT.equals( scheme ) ) {
+    #      android.database.Cursor cursor = context.getContentResolver().query( uri, new String[] { android.provider.MediaStore.Images.ImageColumns.DATA }, null, null, null );
+    #      if ( null != cursor ) {
+    #        if ( cursor.moveToFirst() ) {
+    #          int index = cursor.getColumnIndex( android.provider.MediaStore.Images.ImageColumns.DATA );
+    #          if ( index > -1 ) {
+    #            data = cursor.getString( index );
+    #          }
+    #        }
+    #        cursor.close();
+    #      }
+    #    }
+    #    return data;
+    #    } 
+    #
+    # @Override protected void OnInitView (android.content.Context context, Object objInitData) {
+    #     super.OnInitView (context, objInitData);
+    #     // 开启硬件加速
+    #     ((android.app.Activity) GetWebView().getContext ()).getWindow().setFlags(android.view.WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, android.view.WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
+    #
+    #     GetWebView().setWebChromeClient (new com.tencent.smtt.sdk.WebChromeClient () {
+    #         // 当有上传文件时会被调用
+    #         // For Android < 3.0
+    #         //不能使用 @Override 标志,使用会无法编译
+    #         public void openFileChooser(com.tencent.smtt.sdk.ValueCallback<android.net.Uri> valueCallback) {
+    #             uploadMessage = valueCallback;
+    #             @<上传文件事件>();
+    #         }
+    #
+    #         // For Android  >= 3.0
+    #         //不能使用 @Override 标志,使用会无法编译
+    #         public void openFileChooser(com.tencent.smtt.sdk.ValueCallback valueCallback, String acceptType) {
+    #             uploadMessage = valueCallback;
+    #             @<上传文件事件>();
+    #         }
+    #
+    #         //For Android  >= 4.1
+    #         //不能使用 @Override 标志,使用会无法编译
+    #         public void openFileChooser(com.tencent.smtt.sdk.ValueCallback<android.net.Uri> valueCallback, String acceptType, String capture) {
+    #             uploadMessage = valueCallback;
+    #             @<上传文件事件>();
+    #         }
+    #
+    #         // For Android >= 5.0
+    #         //5.0的可以使用 @Override 标志
+    #         @Override public boolean onShowFileChooser(com.tencent.smtt.sdk.WebView webView, com.tencent.smtt.sdk.ValueCallback<android.net.Uri[]> filePathCallback, com.tencent.smtt.sdk.WebChromeClient.FileChooserParams fileChooserParams) {
+    #             uploadMessageAboveL = filePathCallback;
+    #             @<上传文件事件>();
+    #             return true;
+    #         }
+    #
+    #         @Override public void onProgressChanged (com.tencent.smtt.sdk.WebView view, int newProgress) {
+    #             @<加载进度被改变> (newProgress);
+    #             super.onProgressChanged(view, newProgress);
+    #         }
+    #
+    #         @Override public void onReceivedTitle (com.tencent.smtt.sdk.WebView view, String title) {
+    #             @<获取标题> (title);
+    #             super.onReceivedTitle (view, title);
+    #         }
+    #
+    #         @Override public boolean onJsAlert(com.tencent.smtt.sdk.WebView paramWebView,final String sawurl,final String message, com.tencent.smtt.export.external.interfaces.JsResult result) {
+    #             android.app.AlertDialog.Builder localBuilder = new  android.app.AlertDialog.Builder(paramWebView.getContext());
+    #             localBuilder.setMessage(message)
+    #             .setNeutralButton("确定", new  android.content.DialogInterface.OnClickListener() {
+    #                 @Override public void onClick(android.content.DialogInterface arg0, int arg1) {
+    #                     arg0.dismiss();
+    #                     @<网页对话框被单击>(sawurl,message,arg1);
+    #                 }
+    #             }).show();
+    #             result.cancel();
+    #             return true;
+    #         }
+    #
+    #         @Override public boolean onJsConfirm(com.tencent.smtt.sdk.WebView view, String url,String message, final com.tencent.smtt.export.external.interfaces.JsResult result) {
+    #             return true;
+    #         }
+    #
+    #         @Override public void onReceivedIcon (com.tencent.smtt.sdk.WebView view, android.graphics.Bitmap icon) {
+    #             @<获取图标> (icon);
+    #             super.onReceivedIcon (view, icon);
+    #         }
+    #
+    #         @Override public void onReceivedTouchIconUrl (com.tencent.smtt.sdk.WebView view, String url, boolean precomposed) {
+    #             @<获取触摸图标地址> (url, precomposed);
+    #             super.onReceivedTouchIconUrl (view, url, precomposed);
+    #         }
+    #
+    #         @Override public void onCloseWindow (com.tencent.smtt.sdk.WebView window) {
+    #             @<即将被销毁> ();
+    #             super.onCloseWindow (window);
+    #         } 
+    #         //处理视频全屏播放
+    #         @Override        public void onShowCustomView(android.view.View view, com.tencent.smtt.export.external.interfaces.IX5WebChromeClient.CustomViewCallback callback) {
+    #             super.onShowCustomView(view, callback);
+    #             if (mCustomView != null) {
+    #                 callback.onCustomViewHidden();
+    #                 return;
+    #             }
+    #             mCustomView = view;
+    #             mCustomViewCallback = callback;
+    #             mCustomView.setVisibility(android.view.View.VISIBLE);
+    #             @dt<窗口组件> volView = new @dt<窗口组件> (mCustomView.getContext(), mCustomView, null);
+    #             volView.@an<onInitControlContent> (mCustomView.getContext(), null);
+    #             @<已打开全屏视频>(volView);
+    #         }
+    #         @Override      public void onHideCustomView() {
+    #             super.onHideCustomView();
+    #             if (mCustomView == null) {
+    #                 return;
+    #             }
+    #             mCustomView.setVisibility(android.view.View.GONE);
+    #             @<已关闭全屏视频>();
+    #             mCustomView = null;
+    #             try {
+    #                 mCustomViewCallback.onCustomViewHidden();
+    #               } catch (Exception e) {     }
+    #          }
+    #     });
+    #
+    #     GetWebView().setWebViewClient (new com.tencent.smtt.sdk.WebViewClient (){
+    #         @Override public boolean shouldOverrideUrlLoading (com.tencent.smtt.sdk.WebView view, String url) {
+    #             return (@<即将加载> (url) != 0);
+    #         }
+    #         @Override public void onPageStarted (com.tencent.smtt.sdk.WebView view, String url, android.graphics.Bitmap favicon) {
+    #              @<开始加载> (url, favicon);
+    #         } 
+    #         @Override public void onPageFinished (com.tencent.smtt.sdk.WebView view, String url) {
+    #              @<加载完毕> (url);
+    #         }
+    #         @Override public void onLoadResource (com.tencent.smtt.sdk.WebView view, String url) {
+    #             @<载入网络资源> (url);
+    #         }
+    #         @Override public void onReceivedError (com.tencent.smtt.sdk.WebView view, int errorCode, String description, String failingUrl) {
+    #             @<加载失败> (errorCode, description, failingUrl);
+    #         }
+    #         @Override public void onScaleChanged (com.tencent.smtt.sdk.WebView view, float oldScale, float newScale) {
+    #             @<缩放被改变> (oldScale, newScale);
+    #         } 
+    #     });
+    #
+    #     GetWebView().addJavascriptInterface (this, "VolDev");
+    #
+    #     GetWebView().setDownloadListener (new com.tencent.smtt.sdk.DownloadListener() {
+    #         @Override public void onDownloadStart (String url, String userAgent, String contentDisposition, String mimetype, long contentLength) {
+    #             if (@<下载事件> (url, userAgent, contentDisposition, mimetype, contentLength) == 0) {
+    #                 final android.content.Context ct =  GetWebView().getContext ();
+    #                 if (ct instanceof android.app.Activity) {
+    #                     final android.content.Intent intent = new android.content.Intent (android.content.Intent.ACTION_VIEW, android.net.Uri.parse (url));
+    #                     @m<RUN_UI_ACTION> (((android.app.Activity)ct).startActivity (intent))
+    #                 }
+    #             }
+    #         } } ); 
+    # }
+    # @end
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        设置.启用JS = 真
+        设置.启用内存储存 = 真
+        设置.允许文件访问 = 真
+        设置.允许内容访问 = 真
+        设置.允许JS打开窗口 = 真
+    }
+}
+
+类 腾讯X5设置 <公开 注释 = "本类实现了对腾讯X5设置信息的封装,使用时请阅读方法/属性注释内容." @别名 = "com.tencent.smtt.sdk.WebSettings" @禁止创建对象 = 真
+        @文档 = "category = \"辅助类\"">
+{
+
+    # 允许访问内容设置-----
+
+    方法 允许内容访问 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回\"腾讯X5浏览器\"是否启用了本地内容访问" @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getAllowContentAccess()
+    }
+
+    方法 允许内容访问 <公开 静态 属性写 注释 = "设置\"腾讯X5浏览器\"是否启用了本地内容访问">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否允许 <类型 = 逻辑型 注释 = "为真表示允许浏览器访问内容,为假表示禁止浏览器访问内容." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setAllowContentAccess (@<是否允许>))
+    }
+
+    # 允许访问文件内容设置-----
+
+    方法 允许文件访问 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回在腾讯X5内核浏览器中是否启用或禁用文件访问,默认为启用."
+            注释 = "请注意,这只启用或禁用文件系统访问.资产和资源仍可通过file:///android_asset/和file:///android_res/访问." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getAllowFileAccess ()
+    }
+
+    方法 允许文件访问 <公开 静态 属性写 注释 = "设置在腾讯X5内核浏览器中是否启用或禁用文件访问,默认为启用."
+            注释 = "请注意,这只启用或禁用文件系统访问.资产和资源仍可通过file:///android_asset/和file:///android_res/访问.">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否允许 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setAllowFileAccess (@<是否允许>))
+    }
+
+    # 允许从JS访问文件设置-----
+
+    方法 允许从JS文件访问 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回是否允许通过载入的JavaScript读取本地资源,android 16之前默认为真,android 16之后默认为假." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getAllowFileAccessFromFileURLs ()
+    }
+
+    方法 允许从JS文件访问 <公开 静态 属性写 注释 = "设置是否允许通过载入的JavaScript读取本地资源,android 16之前默认为真,android 16之后默认为假.">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否允许 <类型 = 逻辑型 注释 = "为真则允许,为假则不允许." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setAllowFileAccessFromFileURLs (@<是否允许>))
+    }
+
+    # 允许从JS访问文件2设置-----
+
+    方法 允许从JS文件访问2 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回是否允许通过载入的JavaScript读取全部资源(包括文件,http,https),android 16之前默认为真.android 16之后默认为真."
+            @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getAllowUniversalAccessFromFileURLs()
+    }
+
+    方法 允许从JS文件访问2 <公开 静态 属性写 注释 = "设置是否允许通过载入的JavaScript读取全部资源(包括文件,http,https),android 16之前默认为真.android 16之后默认为真." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否允许 <类型 = 逻辑型 注释 = "为真则允许,为假则不允许." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setAllowUniversalAccessFromFileURLs (@<是否允许>))
+    }
+
+    方法 网络图像 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回\"腾讯X5浏览器\"是否阻止载入网络图片资源,默认值为假.真表示禁止载入网络图像,假表示允许载入网络资源." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getBlockNetworkImage()
+    }
+
+    方法 启用内置缩放机制 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取是否使用腾讯X5内核内置的缩放机制." 注释 = "内置的缩放机制包括屏幕上的缩放组件(腾讯X5内核内容之上)和缩放手势的运用." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getBuiltInZoomControls ()
+    }
+
+    方法 启用内置缩放机制 <公开 静态 属性写 注释 = "设置腾讯X5内核是否使用其内置的缩放机制,内置的缩放机制包括屏幕上的缩放组件(浮于网页内容之上)和缩放手势的运用." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setBuiltInZoomControls (@<是否启用>))
+    }
+
+    方法 显示缩放组件 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回\"腾讯X5浏览器\"使用内置缩放机制时,是否启用缩放组件(浏览框之上的放大缩小按钮)." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getDisplayZoomControls ()
+    }
+
+    方法 显示缩放组件 <公开 静态 属性写 注释 = "设置\"腾讯X5浏览器\"使用内置缩放机制时,是否启用缩放组件(浏览框之上的放大缩小按钮)." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setDisplayZoomControls (@<是否显示>))
+    }
+
+    方法 缓存模式 <公开 静态 属性读 类型 = 腾讯X5缓存模式 注释 = "返回当前浏览框所使用的缓存模式" @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getCacheMode ()
+    }
+
+    方法 缓存模式 <公开 静态 属性写 注释 = "设置当前浏览框所使用的缓存模式" "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 缓存模式 <类型 = 腾讯X5缓存模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setCacheMode (@<缓存模式>))
+    }
+
+    方法 启用数据库 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回是否启用数据库" @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getDatabaseEnabled ()
+    }
+
+    方法 启用数据库 <公开 静态 属性写 注释 = "设置是否启用数据库" "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setDatabaseEnabled (@<是否启用>))
+    }
+
+    方法 默认固定字体大小 <公开 静态 属性读 类型 = 整数 注释 = "返回腾讯X5内核当前默认等宽字体尺寸" 返回值注释 = "返回1-72之间的整数." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getDefaultFixedFontSize ()
+    }
+
+    方法 默认固定字体大小 <公开 静态 属性写 注释 = "设置腾讯X5内核默认等宽字体大小,默认16." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 大小 <类型 = 整数 注释 = "取值区间[1-72]之间的整数,超过范围,则使用其上/下限值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setDefaultFixedFontSize (@<大小>))
+    }
+
+    方法 默认字体大小 <公开 静态 属性读 类型 = 整数 注释 = "返回腾讯X5内核当前默认字体尺寸" 返回值注释 = "返回1-72之间的整数" @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getDefaultFontSize ()
+    }
+
+    方法 默认字体大小 <公开 静态 属性写 注释 = "设置腾讯X5内核默认字体大小,默认16." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 大小 <类型 = 整数 注释 = "取值区间[1-72]之间的整数,超过范围,使用其上/下限值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setDefaultFontSize (@<大小>))
+    }
+
+    方法 默认文本编码名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回编码名称,如\"UTF-8\"." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getDefaultTextEncodingName ()
+    }
+
+    方法 默认文本编码名称 <公开 静态 属性写 注释 = "设置腾讯X5内核页面默认使用编码名称" "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 默认编码 <类型 = 文本型 注释 = "默认使用\"UTF-8\"" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setDefaultTextEncodingName (@<默认编码>))
+    }
+
+    方法 默认用户代理 <公开 静态 属性读 类型 = 文本型 注释 = "取得腾讯X5内核默认使用的代理" @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getDefaultUserAgent (@dt<应用程序>.sGetApp ())
+    }
+
+    方法 启用内存储存 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回DOM存储是否可用,默认值为假." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getDomStorageEnabled ()
+    }
+
+    方法 启用内存储存 <公开 静态 属性写 注释 = "设置DOM存储是否可用,默认值为假." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则启用,为假则不启用." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setDomStorageEnabled (@<是否启用>))
+    }
+
+    方法 标准字体族 <公开 静态 属性读 类型 = 文本型 注释 = "返回本组件所使用标准字体名称,默认为\"sans-serif\"." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getStandardFontFamily ()
+    }
+
+    方法 标准字体族 <公开 静态 属性写 注释 = "设置本组件所使用标准字体家族名,默认为\"sans-serif\"." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 名称 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setStandardFontFamily (@<名称>))
+    }
+
+    方法 草体字体族 <公开 静态 属性读 类型 = 文本型 注释 = "返回本组件所使用手写字体(草书)名称,默认为\"cursive\"." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getCursiveFontFamily ()
+    }
+
+    方法 草体字体族 <公开 静态 属性写 注释 = "设置本组件所使用手写字体(草书)名称,默认为\"cursive\"." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 字体名称 <类型 = 文本型 注释 = "默认为\"cursive\"" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setCursiveFontFamily (@<字体名称>))
+    }
+
+    方法 幻想字体系列 <公开 静态 属性读 类型 = 文本型 注释 = "返回本组件所使用梦幻字体名称,默认为\"Fantasy\"." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getFantasyFontFamily ()
+    }
+
+    方法 梦幻字体系列 <公开 静态 属性写 注释 = "设置本组件所使用梦幻字体名称,默认为\"Fantasy\"." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 名称 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setFantasyFontFamily (@<名称>))
+    }
+
+    方法 固定字体族 <公开 静态 属性读 类型 = 文本型 注释 = "返回本组件所使用等宽字体名称,默认为\"monospace\"." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getFixedFontFamily ()
+    }
+
+    方法 固定字体族 <公开 静态 属性写 注释 = "设置本组件所使用等宽字体名称,默认为\"monospace\"." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 名称 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setFixedFontFamily (@<名称>))
+    }
+
+    方法 衬线字体族 <公开 静态 属性读 类型 = 文本型 注释 = "返回本组件所使用衬线字体名称,默认为\"serif\"." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getSerifFontFamily ()
+    }
+
+    方法 衬线字体族 <公开 静态 属性写 注释 = "设置本组件所使用衬线字体名称,默认为\"serif\"." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 名称 <类型 = 文本型 注释 = "欲设置名称" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setSerifFontFamily (@<名称>))
+    }
+
+    方法 无衬线字体族 <公开 静态 属性写 注释 = "设置本组件所使用无衬线字体家族名,默认\"sans-serif\"." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 名称 <类型 = 文本型 注释 = "欲设置名称" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setSansSerifFontFamily (@<名称>))
+    }
+
+    方法 无衬线字体族 <公开 静态 属性读 类型 = 文本型 注释 = "返回本组件所使用无衬线字体家族名,默认\"sans-serif\"." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getSansSerifFontFamily ()
+    }
+
+    方法 允许JS打开窗口 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回\"腾讯X5浏览器\"是否支持JS打开新窗口,例如JS中Window.open()." 返回值注释 = "支持打开新窗口则返回真,不支持返回假."
+            @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getJavaScriptCanOpenWindowsAutomatically ()
+    }
+
+    方法 允许JS打开窗口 <公开 静态 属性写 注释 = "设置\"腾讯X5浏览器\"是否支持JS打开新窗口,例如JS中Window.open()." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setJavaScriptCanOpenWindowsAutomatically (@<是否启用>))
+    }
+
+    方法 启用JS <公开 静态 属性读 类型 = 逻辑型 注释 = "返回浏览框是否已启用JS功能" 返回值注释 = "启用则返回真,没启用返回假." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getJavaScriptEnabled ()
+    }
+
+    方法 启用JS <公开 静态 属性写 注释 = "设置浏览框是否已启用JS功能" "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则允许执行JS代码,为假则禁止执行." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setJavaScriptEnabled (@<是否启用>))
+    }
+
+    方法 加载图像 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回腾讯X5内核浏览器是否自动载入图片资源." 返回值注释 = "为真则自动加载图像,为假则禁止自动加载图像." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getLoadsImagesAutomatically ()
+    }
+
+    方法 加载图像 <公开 静态 属性写 注释 = "设置腾讯X5内核浏览器是否自动载入图片资源." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则自动加载图像,为假则禁止自动加载图像." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setLoadsImagesAutomatically (@<是否启用>))
+    }
+
+    方法 预览模式 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回腾讯X5内核浏览器是否以预览模式载入页面.预览模式下页面超过浏览框宽度之后,浏览框自动进行缩放." 返回值注释 = "为真则开启预览模式,为假则关闭预览模式."
+            @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getLoadWithOverviewMode ()
+    }
+
+    方法 预览模式 <公开 静态 属性写 注释 = "设置腾讯X5内核浏览器是否以预览模式载入页面.预览模式下页面超过浏览框宽度之后,浏览框自动进行缩放." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则开启预览模式,为假则关闭预览模式." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setLoadWithOverviewMode (@<是否启用>))
+    }
+
+    方法 需手动播放媒体 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回浏览器是否需要手势激活播放媒体,手势激活意味着不自动播放媒体,需要用户手动." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getMediaPlaybackRequiresUserGesture ()
+    }
+
+    方法 需手动播放媒体 <公开 静态 属性写 注释 = "设置浏览器是否需要手势激活播放媒体,手势激活意味着不自动播放媒体,需要用户手动." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则用户激活手势,为假则关闭激活." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setMediaPlaybackRequiresUserGesture (@<是否启用>))
+    }
+
+    方法 最小逻辑字体尺寸 <公开 静态 属性读 类型 = 整数 注释 = "返回最小的本地逻辑字体尺寸,默认值是8." 返回值注释 = "返回1-72之间的整数" @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getMinimumLogicalFontSize ()
+    }
+
+    方法 最小逻辑字体尺寸 <公开 静态 属性写 注释 = "设置最小本地逻辑字体尺寸,默认值是8." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 字体大小 <类型 = 整数 注释 = "取值区间[1-72]之间的整数,超过范围,使用其上/下限值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setMinimumLogicalFontSize (@<字体大小>))
+    }
+
+    方法 最小字体尺寸 <公开 静态 属性读 类型 = 整数 注释 = "返回最小的本地字体尺寸,默认值是8." 返回值注释 = "返回1-72之间的整数" @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getMinimumFontSize ()
+    }
+
+    方法 最小字体尺寸 <公开 静态 属性写 注释 = "设置最小的本地字体尺寸,默认值是8." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 字体大小 <类型 = 整数 注释 = "取值区间[1-72]之间的整数,超过范围,使用其上/下限值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setMinimumFontSize (@<字体大小>))
+    }
+
+    方法 支持保存表单数据 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回浏览框是否支持保存表单数据.默认值为真." 返回值注释 = "为真则保存表单数据,为假则不保存表单数据." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getSaveFormData ()
+    }
+
+    方法 支持保存表单数据 <公开 静态 属性写 注释 = "设置浏览框是否支持保存表单数据.默认值为真." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否保存 <类型 = 逻辑型 注释 = "为真则保存表单数据,为假则不保存表单数据." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setSaveFormData (@<是否保存>))
+    }
+
+    方法 是否保存密码 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回腾讯X5是否开启密码保存功能." 返回值注释 = "为真则保存密码,为假则不保存密码." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getSavePassword ()
+    }
+
+    方法 是否保存密码 <公开 静态 属性写 注释 = "设置腾讯X5是否开启密码保存功能." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否保存 <类型 = 逻辑型 注释 = "为真则保存密码,为假则不保存密码." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setSavePassword (@<是否保存>))
+    }
+
+    常量 字体缩放_最小 <公开 类型 = 整数 值 = 50>
+    常量 字体缩放_小号 <公开 类型 = 整数 值 = 75>
+    常量 字体缩放_正常 <公开 类型 = 整数 值 = 100>
+    常量 字体缩放_大号 <公开 类型 = 整数 值 = 125>
+    常量 字体缩放_最大 <公开 类型 = 整数 值 = 150>
+
+    方法 文本缩放 <公开 静态 属性读 类型 = 整数 注释 = "获取页面文本字体缩放百分比,默认为100." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getTextZoom ()
+    }
+
+    方法 文本缩放 <公开 静态 属性写 注释 = "设置浏览框页面字体缩放百分比,默认是100." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 缩放比例 <类型 = 整数 注释 = "欲设置缩放比例,可以使用本类中定义的\"字体缩放_xx\"常量值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setTextZoom (@<缩放比例>))
+    }
+
+    方法 使用宽视口 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回腾讯X5内核浏览器是否以宽视口载入网页" @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getUseWideViewPort ()
+    }
+
+    方法 使用宽视口 <公开 静态 属性写 注释 = "设置腾讯X5内核浏览器是否以宽视口载入网页" 编辑时信息 = "47FFB, 0, 0, 0" "">
+    参数 对象自身 <类型 = 腾讯X5设置 编辑时信息 = "47FFB, 0, 0, 0" @常量参数 = 真>
+    参数 是否支持 <类型 = 逻辑型 注释 = "为真则开启宽视口,为假则关闭宽视口." 编辑时信息 = "47FFB, 0, 0, 0" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setUseWideViewPort (@<是否支持>))
+    }
+
+    方法 用户代理 <公开 静态 属性读 类型 = 文本型 注释 = "返回腾讯X5内核浏览器当前正在使用的用户UA代理文本." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getUserAgentString ()
+    }
+
+    方法 用户代理 <公开 静态 属性写 注释 = "设置腾讯X5内核浏览器当前正在使用的用户UA代理文本." 注释 = "请注意,从Android KITKAT (19) 版本开始,在加载网页时更改用户代理会导致浏览器再次加载页面." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 UA内容 <类型 = 文本型 注释 = "欲设置的新UA内容. 如果为空,系统将使用默认值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setUserAgentString (@<UA内容>))
+    }
+
+    方法 禁止网络载入 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取浏览器是否不从网络载入资源,默认值为\"假\"." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getBlockNetworkLoads ()
+    }
+
+    方法 禁止网络载入 <公开 静态 属性写 注释 = "设置浏览器是否不从网络载入资源,默认值为\"假\".">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否载入 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setBlockNetworkLoads (@<是否载入>))
+    }
+
+    方法 支持多窗口 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回\"腾讯X5浏览器\"是否支持多个窗口,默认值为假." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.supportMultipleWindows ()
+    }
+
+    方法 支持多窗口 <公开 静态 属性写 注释 = "设置\"腾讯X5浏览器\"是否支持多个窗口,默认值为假." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否支持 <类型 = 逻辑型 注释 = "为真则支持打开新窗口,为假则不支持." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setSupportMultipleWindows (@<是否支持>))
+    }
+
+    方法 支持缩放 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回\"腾讯X5浏览器\"是否支持在屏幕上通过缩放组件和手势进行页面缩放" 返回值注释 = "为真则开启缩放,为假则关闭缩放." @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.supportZoom ()
+    }
+
+    方法 支持缩放 <公开 静态 属性写 注释 = "设置\"腾讯X5浏览器\"是否支持在屏幕上通过缩放组件和手势进行页面缩放" "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否支持 <类型 = 逻辑型 注释 = "为真则启用缩放,为假则关闭缩放." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setSupportZoom (@<是否支持>))
+    }
+
+    方法 混合内容模式 <公开 静态 属性写 注释 = "设置当前\"腾讯X5浏览器\"在安全来源尝试加载不安全资源时的行为." 注释 = "https=安全,http=不安全. 如果https请求的网页内有http数据的话,需要设置此属性."
+            注释 = "默认情况下,Android KITKAT(19)或更低的版本默认使用\"始终允许\",高于Android KITKAT(19)的版本默认使用\"禁止混合\"." @安卓.系统需求 = 21>
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 模式 <类型 = 腾讯X5混合模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setMixedContentMode(@<模式>))
+    }
+
+    方法 混合内容模式 <公开 静态 属性读 类型 = 腾讯X5混合模式 注释 = "返回当前\"腾讯X5浏览器\"在安全来源尝试加载不安全资源时的行为."
+            注释 = "https=安全,http=不安全. 如果https请求的网页内有http数据的话,需要设置此属性."
+            注释 = "默认情况下,Android KITKAT(19)或更低的版本默认使用\"始终允许\",高于Android KITKAT(19)的版本默认使用\"禁止混合\"." @安卓.系统需求 = 21 @嵌入式方法 = "">
+    参数 对象自身 <类型 = 腾讯X5设置>
+    {
+        @ @<对象自身>.getMixedContentMode()
+    }
+
+    方法 启用程序缓存 <公开 静态 属性写 注释 = "设置\"腾讯X5浏览器\"是否启用应用程序缓存,默认值是假." 注释 = "请注意,为了启用程序缓存,还必调用\"置程序缓存路径\"来提供有效的路径." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则启用程序缓存,为假则关闭程序缓存." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setAppCacheEnabled (@<是否启用>))
+    }
+
+    方法 置程序缓存路径 <公开 静态 属性写 注释 = "设置浏览器应用程序缓存文件的存放路径." 注释 = "注意: 本方法只支持执行一次,重复调用会被忽略." "">
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 储存路径 <类型 = 文本型 注释 = "为了让应用缓存可用,一定要确保路径可写." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setAppCachePath (@<储存路径>))
+    }
+
+    方法 启用地理定位 <公开 静态 属性写 注释 = "是否启用地理位置信息" @安卓.权限需求 = 安卓权限.获取粗略位置>
+    参数 对象自身 <类型 = 腾讯X5设置 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<对象自身>.setGeolocationEnabled (@<是否启用>))
+    }
+}
+
+类 腾讯X5缓存模式 <公开 注释 = "本类提供了缓存模式常量" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 默认 <公开 值 = -1 注释 = "默认缓存模式">
+    常量 离线模式 <公开 值 = 1 注释 = "离线载入,优先载入缓存(即使已经过期)">
+    常量 从网络载入 <公开 值 = 2 注释 = "不使用缓存,从网络载入.">
+    常量 从缓存载入 <公开 值 = 3 注释 = "不使用网络,从缓存中载入.">
+}
+
+类 腾讯X5混合模式 <公开 注释 = "本类提供了内容混合模式常量" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 始终允许 <公开 值 = 0 注释 = "在此模式下,浏览框将允许在安全来源中加载任何其他来源的内容,即使该来源不安全." 注释 = "这是浏览框最不安全的操作模式,官方声明建议不使用此模式."
+            编辑时信息 = "45551, 0, 0, 0">
+    常量 禁止混合 <公开 值 = 1 注释 = "在此模式下,浏览框将不允许在安全来源中加载来任何不安全来源的内容." 注释 = "这是浏览框的首选和最安全的操作模式,强烈建议应用程序使用此模式.">
+    常量 兼容模式 <公开 值 = 2 注释 = "在此模式下,一些不安全的内容可能被允许通过,而其他类型的内容将被阻止." 编辑时信息 = "45551, 0, 0, 0">
+}
+
+类 腾讯X5文件阅读器 <公开 基础类 = 自定义窗口容器组件 注释 = "使用前请确保X5内核已被加载成功,否则无法载入对应文档." 编辑时信息 = "16553F, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @强制依赖 = "腾讯X5浏览器" @java.导入 = "android.view.ViewGroup"
+        @java.后缀文本 = "implements com.tencent.smtt.sdk.TbsReaderView.ReaderCallback"
+        @安卓.窗口组件.布局配置 = "native_class = \"@安卓自定义窗口容器组件\"\nicon = \"icon\\TbsReaderView.bmp\"\ncategory = \"扩展组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (腾讯X5文件阅读器, TbsReaderView, @dt<安卓自定义窗口容器组件>)
+    #
+    # @ private android.widget.LinearLayout getNativeView(){
+    # @     return GetCustomContainerControl ().GetLayouter ().GetLinearLayout ();
+    # @ }
+    #
+    # @ @Override
+    # @ public void onCallBackAction(Integer num, Object obj, Object obj2){}  //未知使用方案.
+    #
+    # @ public com.tencent.smtt.sdk.TbsReaderView tbView;
+    #
+    # @ private String getFileExtStr(String paramString) {
+    # @     String str = "";
+    # @     if (android.text.TextUtils.isEmpty(paramString)) {
+    # @         return str;
+    # @     }
+    # @     int i = paramString.lastIndexOf('.');
+    # @     if (i <= -1) {
+    # @         return str;
+    # @     }
+    # @     str = paramString.substring(i + 1);
+    # @     return str;
+    # @ }
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        变量 腾讯X5 <参考 类型 = 腾讯X5浏览器>
+        腾讯X5 = 创建窗口组件 (腾讯X5浏览器)
+        腾讯X5.初始化X5内核 ((安卓窗口)环境对象)  // 初始化x5内核,防止加载失败。
+        @ tbView = new com.tencent.smtt.sdk.TbsReaderView(getNativeView().getContext(), this);
+        @ getNativeView().addView(tbView, new android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    方法 关闭 <公开 注释 = "在窗口结束后调用本方法以关闭阅读器服务,避免内存泄露." @嵌入式方法 = "">
+    {
+        @ @sn<this>.tbView.onStop()
+    }
+
+    方法 载入文件 <公开>
+    参数 文件路径 <类型 = 文本型 注释 = "例如:/sdcard/voldp.doc">
+    参数 缓存路径 <类型 = 文本型 注释 = "定义缓存数据的储存位置,为空则使用系统缓存目录." @默认值 = 空对象>
+    {
+        如果 (文本是否为空 (文件路径) == 假)
+        {
+            变量 数据包 <类型 = 数据包类>
+            数据包.写文本字段 ("filePath", 文件路径)
+            如果 (文本是否为空 (缓存路径))
+            {
+                创建子目录 (取外部私有缓存目录 ().取文件名 () + "/TbsReaderTemp")
+                数据包.写文本字段 ("tempPath", 取外部私有缓存目录 ().取文件名 () + "/TbsReaderTemp")
+            }
+            否则
+            {
+                数据包.写文本字段 ("tempPath", 缓存路径)
+            }
+            @ if (this.tbView.preOpen(getFileExtStr(@<文件路径>), false)){
+            @     this.tbView.openFile(@<数据包>);
+            @ }
+        }
+    }
+
+    #
+}

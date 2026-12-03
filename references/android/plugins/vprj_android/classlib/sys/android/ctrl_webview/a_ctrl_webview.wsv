@@ -1,0 +1,1567 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.浏览框 <编辑时信息 = "10EA99, 0, 0, 0"
+        @java.导入 = "android.webkit.*\nandroid.webkit.ValueCallback\nandroid.graphics.Bitmap\nandroid.os.Message">
+
+类 浏览框 <公开 基础类 = 窗口组件 注释 = "  本类实现了对网页浏览器的封装." 注释 = "  关于对JavaScript与APK相互沟通的支持:"
+        注释 = "  本类中预先定义并登记了名为\"VolDev\"的接口,其中目前包括以下三个方法:" 注释 = "    int SendMsg (int nCode);"
+        注释 = "    int SendMsg (int nCode, String param1);" 注释 = "    int SendMsg (int nCode, String param1, String param2);"
+        注释 = "  在Html页面的JavaScript中可以以\"VolDev.SendMsg\"的形式调用,JS调用这些方法时,本组件会发" 注释 = "送\"来自的JS调用\"事件给用户,用户程序进行相应的处理并返回值即可."
+        注释 = "  如果这3个方法无法满足您的需求,可以定义自己的JavaScript方法,具体方法如下:" 注释 = "    1. 调用本对象的\"登记JS接口\"方法登记您准备暴露到JavaScript中的接口对象;"
+        注释 = "    2. 在您所暴露的类中按下面的\"您的JS方法示例\"格式定义需要暴露到JavaScript中的接口方法."
+        注释 = "  按以上步骤处理完毕后,即可在Html页面的JavaScript中调用您所暴露的方法,具体格式为:" 注释 = "    您所登记的类接口名.您所暴露的方法输出名 (...)" 注释 = "  在相关例程中对此流程有示例."
+        @文档 = "category = \"窗口组件\"" @安卓.窗口组件.布局配置 = "native_class = android.webkit.WebView\ndefault_event = \"页面载入完毕\""
+        @安卓.附加清单 = "<\\@manifest\\@application android:usesCleartextTraffic=\"true\"></@application>" @安卓.权限需求 = 安卓权限.访问网络
+        @安卓.编译时系统需求 = 23 "">
+{
+
+    # @ @m<DEFINE_CONTROL> (浏览框, WebView)
+    #
+    # JavaScript相关 ---
+
+    常量 JS方法 <公开 类型 = 文本型 值 = "@android.webkit.JavascriptInterface" 注释 = "本常量用作为您需要暴露到JavaScript的方法提供必需前缀"
+            编辑时信息 = "0, DFFF2, 0, 0">
+
+    方法 "// 您的JS方法示例" <公开 注释 = "本方法为您的JavaScript方法的模板." 注释 = "当您需要在类中定义自己的可以被JavaScript访问的方法时,需要定义这两个属性:"
+            注释 = "  1. \"@输出名\": 提供一个独有的英文名称,方便在JS中调用;" 注释 = "  2. 定义一个值为\"浏览框.JS方法\"的\"@java.前缀文本\"属性,为该方法加上所需要的前缀;"
+            注释 = "  3. 由于本方法不会在APK程序中被使用,而火山是按需编译的,因此为了确保火山将其编译" 注释 = "输出,需要将其强制输出." 返回值注释 = "您的方法可以返回任意数据类型的值到JavaScript中,也可以不返回值."
+            @输出名 = "MyJSMethod" @java.前缀文本 = 浏览框.JS方法 @强制输出 = 真>
+
+    方法 登记JS接口 <公开 注释 = "在本组件中登记一个JS接口,以支持通过该名称的接口调用APK中的对应方法.">
+    参数 接口对应的对象 <类型 = 对象类 注释 = "提供欲登记JS接口所对应的对象">
+    参数 JS接口名称 <类型 = 文本型 注释 = "所登记的JS接口名称,注意必须唯一." 注释 = "在JavaScript中,将以此名称来引用接口所对应的对象.">
+    {
+        @ m_view.addJavascriptInterface (@<接口对应的对象>, @<JS接口名称>);
+    }
+
+    方法 执行JS方法 <公开 注释 = "执行所指定的JavaScript方法">
+    参数 JS方法名 <类型 = 文本型 注释 = "提供所欲执行的JavaScript方法名称" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.loadUrl ("javascript:" + @<JS方法名>))
+    }
+
+    方法 执行JS方法2 <公开 注释 = "执行指定JavaScript方法,执行后通过发送\"JS返回数据\"事件通知返回数据." @安卓.系统需求 = 19>
+    参数 JS方法名 <类型 = 文本型 注释 = "请确保方法名与JS中一致,例如:getValue()" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.evaluateJavascript ("javascript:" + @<JS方法名>, new ValueCallback<String> () {
+        @     @Override public void onReceiveValue (String value) {
+        @         @<JS返回数据> (value);
+        @      } } ) )
+    }
+
+    方法 来自的JS调用 <公开 定义事件 类型 = 整数 注释 = "当HTML中的JavaScript脚本中调用本类中预先定义的VolDev.SendMsg系列方法时,发送本事件." 注释 = "用户可以在接收到此事件后进行相关处理."
+            返回值注释 = "本事件所返回的整数值将被传递回JavaScript.">
+    参数 消息代码 <类型 = 整数 注释 = "JS代码所传递过来的整数消息代码值">
+    参数 消息参数1 <类型 = 文本型 注释 = "JS代码传递过来的参数1">
+    参数 消息参数2 <类型 = 文本型 注释 = "JS代码传递过来的参数2">
+
+    方法 JS返回数据 <公开 定义事件 类型 = 整数 注释 = "本事件用于通过\"执行JS方法2\"执行JS方法后获得其所返回文本数据">
+    参数 所返回数据 <类型 = 文本型 注释 = "JS方法所返回的文本数据">
+
+    # @begin
+    #
+    # // 预先登记可以在JS中调用的方法:
+    #
+    # @android.webkit.JavascriptInterface
+    # public int SendMsg (int nCode) {
+    #     return @<来自的JS调用> (nCode, "", "");
+    # }
+    #
+    # @android.webkit.JavascriptInterface
+    # public int SendMsg (int nCode, String param1) {
+    #     return @<来自的JS调用> (nCode, param1, "");
+    # }
+    #
+    # @android.webkit.JavascriptInterface
+    # public int SendMsg (int nCode, String param1, String param2) {
+    #     return @<来自的JS调用> (nCode, param1, param2);
+    # }
+    #
+    # @end
+    #
+    # 事件 ---
+
+    方法 拦截请求 <公开 定义事件 类型 = 整数 注释 = "当需要拦截网页元素时,添加本事件通过\"资源响应\"参数进行拦截操作.">
+    参数 欲拦截资源 <类型 = 浏览器欲拦截资源 注释 = "通过此参数控制拦截,使用方法参考例子.">
+    参数 即将跳到资源 <类型 = 浏览器资源请求 注释 = "\"到文本 (即将跳到资源.取URL())\"即可转换成文本网址.">
+
+    方法 即将跳转资源 <公开 定义事件 类型 = 整数 注释 = "当用户单击了页面中的链接即将跳转到另一URL地址时发送本事件." 返回值注释 = "返回0表示在本组件内打开此地址所对应页面,返回1表示用户程序自行处理此跳转,本组件不再跳转.">
+    参数 即将跳到资源 <类型 = 浏览器资源请求 注释 = "\"到文本 (即将跳到资源.取URL())\"即可转换成文本网址.">
+
+    方法 即将跳转 <公开 定义事件 类型 = 整数 注释 = "当用户单击了页面中的链接即将跳转到另一URL地址时发送本事件." 返回值注释 = "返回0表示在本组件内打开此地址所对应页面,返回1表示用户程序自行处理此跳转,本组件不再跳转.">
+    参数 即将跳到地址 <类型 = 文本型 注释 = "提供即将跳转到页面的URL地址">
+
+    方法 获得标题 <公开 定义事件 类型 = 整数 注释 = "载入页面时在获得标题后发送本事件">
+    参数 所获得标题 <类型 = 文本型 注释 = "所获得的标题文本">
+
+    方法 获得图标 <公开 定义事件 类型 = 整数 注释 = "载入页面时在获得图标后发送本事件">
+    参数 所获得图标 <类型 = 对象类 注释 = "所获得的图标对象">
+
+    方法 即将被关闭 <公开 定义事件 类型 = 整数 注释 = "在浏览框被关闭前发送此事件">
+
+    方法 缩放比例被改变 <公开 定义事件 类型 = 整数 注释 = "当本组件的缩放比例被改变后发送此事件">
+    参数 先前缩放比 <类型 = 小数 注释 = "之前的缩放比例">
+    参数 现在缩放比 <类型 = 小数 注释 = "改变到的缩放比例">
+
+    方法 SSL发生错误 <公开 定义事件 类型 = 整数 注释 = "当本组件加载网页过程中出现SSL错误时将发送此事件" 返回值注释 = "返回1则表示忽略所有SSL错误.">
+
+    常量 认证错误 <公开 类型 = 整数 值 = -4 注释 = "服务器上的用户身份验证失败">
+    常量 地址无效 <公开 类型 = 整数 值 = -12 注释 = "无效的页面地址">
+    常量 无法连接服务器 <公开 类型 = 整数 值 = -6 注释 = "无法连接到服务器">
+    常量 SSL握手失败 <公开 类型 = 整数 值 = -11 注释 = "执行SSL握手失败">
+    常量 文件错误 <公开 类型 = 整数 值 = -13 注释 = "通常文件访问错误">
+    常量 文件未找到 <公开 类型 = 整数 值 = -14 注释 = "没有找到文件">
+    常量 查找失败 <公开 类型 = 整数 值 = -2 注释 = "服务器或代理主机名查找失败">
+    常量 读写失败 <公开 类型 = 整数 值 = -7 注释 = "无法读取或写入服务">
+    常量 代理认证失败 <公开 类型 = 整数 值 = -5 注释 = "代理上的用户身份验证失败">
+    常量 过多重定向 <公开 类型 = 整数 值 = -9 注释 = "太多重定向">
+    常量 连接超时 <公开 类型 = 整数 值 = -8 注释 = "连接超时">
+    常量 过多请求 <公开 类型 = 整数 值 = -15 注释 = "重载期间太多请求">
+    常量 未知错误 <公开 类型 = 整数 值 = -1 注释 = "未知的错误">
+    常量 错误认证方案 <公开 类型 = 整数 值 = -3 注释 = "不支持的身份验证方案">
+    常量 错误URL方案 <公开 类型 = 整数 值 = -10 注释 = "不支持的URI方案">
+
+    方法 发生错误 <公开 定义事件 类型 = 整数 注释 = "当所浏览页面发生不可恢复的错误时发送本事件">
+    参数 错误代码 <类型 = 整数 注释 = "错误代码,为以上常量之一.">
+    参数 错误描述 <类型 = 文本型 注释 = "错误描述文本">
+    参数 错误页面地址 <类型 = 文本型 注释 = "发生错误的页面地址">
+
+    方法 载入资源 <公开 定义事件 类型 = 整数 注释 = "载入网络资源时发送本事件">
+    参数 资源地址 <类型 = 文本型 注释 = "所载入资源的URL地址">
+
+    方法 页面开始载入 <公开 定义事件 类型 = 整数 注释 = "开始载入页面时发送事件">
+    参数 页面地址 <类型 = 文本型 注释 = "将要载入的页面URL地址">
+    参数 该页面的图标 <类型 = 对象类 注释 = "提供该页面的图标对象">
+
+    方法 页面载入完毕 <公开 定义事件 类型 = 整数 注释 = "当所指定页面载入完毕之后发送本事件">
+    参数 页面地址 <类型 = 文本型 注释 = "已完成载入的页面URL地址">
+
+    方法 载入进度被改变 <公开 定义事件 类型 = 整数 注释 = "当现行页面的载入进度发生改变后发送本事件" "">
+    参数 现行进度 <类型 = 整数>
+
+    方法 获得触摸图标地址 <公开 定义事件 类型 = 整数 注释 = "得到被触摸的桌面页面图标地址时发送本事件">
+    参数 所对应地址 <类型 = 文本型 注释 = "所触摸图标对应的URL地址">
+    参数 是否已预处理 <类型 = 逻辑型 注释 = "提供图标是否已经被预先处理好,不再需要系统为其添加圆角和高亮效果.">
+
+    方法 开始下载文件 <公开 定义事件 类型 = 整数 注释 = "当即将开始下载文件时,将发送本事件." 返回值注释 = "当未处理本下载事件时,返回0进行默认处理.返回1表示已经处理不再需要默认处理.">
+    参数 文件地址 <类型 = 文本型 注释 = "提供即将被下载文件的网络资源地址">
+    参数 用户代理 <类型 = 文本型 注释 = "提供用作下载的用户代理">
+    参数 内容配置头 <类型 = 文本型 注释 = "提供HTTP内容配置头信息">
+    参数 文件媒体类型 <类型 = 文本型 注释 = "提供即将下载文件的媒体类型">
+    参数 文件尺寸 <类型 = 长整数 注释 = "提供即将下载文件的尺寸,以KB为单位.">
+
+    方法 已打开全屏视频 <公开 定义事件 类型 = 整数>
+    参数 渲染组件 <类型 = 窗口组件>
+
+    方法 已关闭全屏视频 <公开 定义事件 类型 = 整数>
+
+    方法 正在查找 <公开 定义事件 类型 = 整数 注释 = "当调用\"查找全部\"或\"查找下一个\"方法时本事件将被触发.">
+    参数 当前匹配索引 <类型 = 整数 注释 = "从0开始">
+    参数 当前匹配数量 <类型 = 整数 注释 = "返回所有找到的数量">
+
+    # 属性 ---
+
+    方法 能否后退 <公开 属性读 类型 = 逻辑型 注释 = "返回当前浏览框是否可以后退" 返回值注释 = "如果可以后退,则返回真,否则返回假" @禁止流程检查 = 真>
+    {
+        @ return m_view.canGoBack ();
+    }
+
+    方法 能否前进 <公开 属性读 类型 = 逻辑型 注释 = "返回当前浏览框是否可以前进" 返回值注释 = "如果可以前进,则返回真,否则返回假" @禁止流程检查 = 真>
+    {
+        @ return m_view.canGoForward ();
+    }
+
+    方法 前进后退列表 <公开 属性读 类型 = 浏览历史类 注释 = "取得浏览框中前进和后退地址列表" 返回值注释 = "返回浏览框中前进和后退地址列表" @禁止流程检查 = 真>
+    {
+        @ return m_view.copyBackForwardList ();
+    }
+
+    方法 内容高度 <公开 属性读 类型 = 整数 注释 = "取得浏览器当前页面的高度" 返回值注释 = "返回页面内容高度" @禁止流程检查 = 真>
+    {
+        @ return  m_view.getContentHeight ();
+    }
+
+    方法 图标 <公开 属性读 类型 = 对象类 注释 = "取浏览框当前网站的图标" 返回值注释 = "返回浏览框当前网站的图标对象" @禁止流程检查 = 真>
+    {
+        @ return  m_view.getFavicon ();
+    }
+
+    方法 进度 <公开 属性读 类型 = 整数 注释 = "返回浏览框当前页面的载入进度" @禁止流程检查 = 真>
+    {
+        @ return  m_view.getProgress ();
+    }
+
+    方法 设置 <公开 属性读 类型 = 浏览器设置类 注释 = "取得浏览框当前设置信息" 返回值注释 = "返回\"浏览设置类\"对象" @禁止流程检查 = 真>
+    {
+        @ return m_view.getSettings ();
+    }
+
+    方法 标题 <公开 属性读 类型 = 文本型 注释 = "取得浏览框当前页面的标题" @禁止流程检查 = 真>
+    {
+        @ return  m_view.getTitle ();
+    }
+
+    方法 地址 <公开 属性读 类型 = 文本型 注释 = "返回浏览框当前页面的URL地址" @禁止流程检查 = 真>
+    {
+        @ return m_view.getUrl ();
+    }
+
+    方法 地址 <公开 属性写 注释 = "通知浏览框跳转到所指定的新页面" @安卓.权限需求 = 安卓权限.读外部存储>
+    参数 页面地址 <类型 = 文本型 注释 = "欲载入页面的URL地址" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.loadUrl (@<页面地址>))
+    }
+
+    方法 网络可用 <公开 属性写 注释 = "设置浏览框是否可用网络">
+    参数 是否可用 <类型 = 逻辑型 注释 = "真为可用,假为不可用." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setNetworkAvailable (@<是否可用>))
+    }
+
+    方法 覆盖水平滚动条 <公开 属性读 类型 = 逻辑型 注释 = "返回水平滚动条是否为覆盖模式" @禁止流程检查 = 真>
+    {
+        @ return m_view.overlayHorizontalScrollbar ();
+    }
+
+    方法 覆盖水平滚动条 <公开 属性写 注释 = "指定是否将水平滚动条设置为覆盖模式">
+    参数 是否覆盖 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setHorizontalScrollbarOverlay (@<是否覆盖>))
+    }
+
+    方法 覆盖垂直滚动条 <公开 属性读 类型 = 逻辑型 注释 = "返回垂直滚动条是否为覆盖模式" @禁止流程检查 = 真>
+    {
+        @ return m_view.overlayVerticalScrollbar ();
+    }
+
+    方法 覆盖垂直滚动条 <公开 属性写 注释 = "指定是否将垂直滚动条设置为覆盖模式">
+    参数 是否覆盖 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setVerticalScrollbarOverlay (@<是否覆盖>))
+    }
+
+    方法 初始缩放比例 <公开 属性写 注释 = "设置浏览框页面的初始缩放比例百分比,0表示默认.">
+    参数 欲设置缩放比例 <类型 = 整数 注释 = "提供所欲设置的初始缩放比例百分比,25最小,100最大." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.setInitialScale (@<欲设置缩放比例>))
+    }
+
+    # 方法 ---
+
+    方法 清空表单 <公开 注释 = "本方法仅清除自动完成填充的表单数据,并不会清除浏览框存储到本地的数据.">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.clearFormData ())
+    }
+
+    方法 清空历史 <公开 注释 = "本方法清除浏览历史记录.注意,执行本方法后浏览框将不能再前进后退.">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.clearHistory ())
+    }
+
+    方法 清空SSL选项 <公开 注释 = "清除SSL表单中当前进程中错误的SSL证书">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.clearSslPreferences ())
+    }
+
+    方法 销毁 <公开 注释 = "销毁本浏览框">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.destroy ())
+    }
+
+    方法 取HTTP认证信息 <公开 类型 = "文本型[]" 注释 = "取得HTTP认证的用户名和密码" 返回值注释 = "获取主机和域的身份验证信息,返回空意味着未发现." @禁止流程检查 = 真>
+    参数 主机 <类型 = 文本型>
+    参数 域 <类型 = 文本型>
+    {
+        @ return m_view.getHttpAuthUsernamePassword (@<主机>, @<域>);
+    }
+
+    方法 后退 <公开 注释 = "浏览框前进到上一个页面内容">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.goBack ())
+    }
+
+    方法 前进 <公开 注释 = "浏览框前进到下一个页面内容">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.goForward ())
+    }
+
+    方法 前进或后退 <公开 注释 = "浏览框前进或后退指定步数">
+    参数 步数 <类型 = 整数 注释 = "欲前进或后退的步数" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.goBackOrForward (@<步数>))
+    }
+
+    方法 显示缩放组件 <公开 注释 = "通知浏览框显示内置的缩放页面组件">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.invokeZoomPicker ())
+    }
+
+    方法 载入数据 <公开 注释 = "载入所指定的HTML文档数据">
+    参数 欲载入数据 <类型 = 文本型 注释 = "  所欲载入的文档数据HTML文本" 注释 = "  注意: 文本中不能直接包括\'#\', \'%\', \'\\\', \'?\'四种特殊字符,如果需要使用,请转换"
+            注释 = "成对应的HTML标记文本. 一些症状如下:" 注释 = "  \'%\': 会报找不到页面错误,页面全是乱码;" 注释 = "  \'#\': 会让本组件的\"后退\"功能失效." 编辑时信息 = "CD548, 0, 0, 0"
+            @常量参数 = 真>
+    参数 文档类型 <类型 = 文本型 注释 = "  指定文档的媒体类型,例如\"text/html\'\"." 编辑时信息 = "CD548, 0, 0, 0" @默认值 = "text/html" @常量参数 = 真>
+    参数 文档编码 <类型 = 文本型 注释 = "  指定文档数据编码,例如\"GBK\"或\"UTF-8\"." 编辑时信息 = "CD548, 0, 0, 0" @默认值 = "utf-8" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.loadData (@<欲载入数据>, @<文档类型>, @<文档编码>))
+    }
+
+    方法 载入数据2 <公开 注释 = "载入所指定的HTML文档数据">
+    参数 基准地址 <类型 = 文本型 注释 = "  为欲载入数据内容中的相对URL地址资源提供根URL地址,本组件将在此根地址下去获取" 注释 = "被载入数据中的所有相对URL资源数据."
+            注释 = "  譬如,假设所载入数据中存在类似以下数据:" 注释 = "    <img src=\"images/my_pic.gif\" />"
+            注释 = "  而该图片位于网站\"http://www.voldp.com\"根目录下,则你必须将此网站URL提供作" 注释 = "基准地址." 编辑时信息 = "B7FF4, 0, 0, 0" @默认值 = "about:blank"
+            @常量参数 = 真>
+    参数 欲载入数据 <类型 = 文本型 注释 = "  所欲载入的文档数据HTML文本" 注释 = "  注意: 文本中不能直接包括\'#\', \'%\', \'\\\', \'?\'四种特殊字符,如果需要使用,请转换"
+            注释 = "成对应的HTML标记文本. 一些症状如下:" 注释 = "  \'%\': 会报找不到页面错误,页面全是乱码;" 注释 = "  \'#\': 会让本组件的\"后退\"功能失效." @常量参数 = 真>
+    参数 文档类型 <类型 = 文本型 注释 = "  指定文档的媒体类型,例如\"text/html\'\"." 编辑时信息 = "B7FF4, 0, 0, 0" @默认值 = "text/html" @常量参数 = 真>
+    参数 文档编码 <类型 = 文本型 注释 = "  指定文档数据编码,例如\"GBK\"或\"UTF-8\"." 编辑时信息 = "B7FF4, 0, 0, 0" @默认值 = "utf-8" @常量参数 = 真>
+    参数 历史地址 <类型 = 文本型 注释 = "  用作历史记录条目的URL地址,可为空对象,如果不为空则必须指定一个有效的URL地址." 编辑时信息 = "B7FF4, 0, 0, 0" @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.loadDataWithBaseURL (@<基准地址>, @<欲载入数据>, @<文档类型>, @<文档编码>, @<历史地址>))
+    }
+
+    方法 提交数据 <公开 注释 = "向指定URL地址提交数据">
+    参数 URL地址 <类型 = 文本型 注释 = "欲提交数据的URL地址" @常量参数 = 真>
+    参数 欲提交数据 <类型 = "字节 []" 注释 = "欲提交的数据" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.postUrl (@<URL地址>, @<欲提交数据>))
+    }
+
+    方法 下滚一页 <公开 注释 = "浏览器页面向下滚动一页" "">
+    参数 是否到底部 <类型 = 逻辑型 注释 = "是否滚动到该页面的底部" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.pageDown (@<是否到底部>))
+    }
+
+    方法 上滚 <公开 注释 = "浏览器页面向上滚动一页" "">
+    参数 是否到顶部 <类型 = 逻辑型 注释 = "是否滚动到该页面的顶部" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.pageUp (@<是否到顶部>))
+    }
+
+    方法 刷新 <公开 注释 = "重新载入当前页面的内容">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.reload ())
+    }
+
+    方法 保存状态 <公开 类型 = 浏览历史类 注释 = "保存浏览器框的当前状态" 返回值注释 = "返回当前浏览历史列表对象,如果本方法保存失败,将返回空对象." @禁止流程检查 = 真>
+    参数 保存到数据包 <类型 = 数据包类 注释 = "用作存储所保存的状态数据" @常量参数 = 真>
+    {
+        @ return m_view.saveState (@<保存到数据包>);
+    }
+
+    方法 恢复状态 <公开 注释 = "根据之前保存的状态数据恢复浏览器框的当前状态" @禁止流程检查 = 真>
+    参数 所保存状态数据 <类型 = 数据包类 注释 = "提供先前由\"保存状态\"方法所保存的\"保存到数据包\"数据" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.restoreState (@<所保存状态数据>))
+    }
+
+    方法 暂停计时器 <公开 注释 = "暂停所有浏览框的布局/解析和JavaScript计时器.">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.pauseTimers ())
+    }
+
+    方法 恢复定时器 <公开 注释 = "恢复由\"暂停计时器\"所暂停的计时器,这将恢复页面解析和JavaScript计时器.">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.resumeTimers ())
+    }
+
+    方法 停止载入 <公开 注释 = "停止载入当前正在载入的页面">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.stopLoading ())
+    }
+
+    方法 放大页面 <公开 注释 = "放大浏览框当前的页面" @禁止流程检查 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.zoomIn ())
+    }
+
+    方法 缩小页面 <公开 注释 = "缩小浏览框当前的页面" @禁止流程检查 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.zoomOut ())
+    }
+
+    方法 滚动视图 <公开 注释 = "滚动浏览框视图">
+    参数 横向距离 <类型 = 整数 注释 = "左右横向滚动距离" @常量参数 = 真>
+    参数 纵向距离 <类型 = 整数 注释 = "上下纵向滚动距离" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.flingScroll (@<横向距离>, @<纵向距离>))
+    }
+
+    方法 查找全部 <公开 注释 = "以异步方式查找浏览框页面中指定的文本">
+    参数 欲查找文本 <类型 = 文本型 注释 = "提供欲查找的文本" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( m_view.findAllAsync (@<欲查找文本>))
+    }
+
+    方法 查找下一个 <公开 注释 = "在浏览框页面中查找并且高亮显示下一个匹配项">
+    参数 搜索方向 <类型 = 逻辑型 注释 = "真为向前,假为向后." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.findNext (@<搜索方向>))
+    }
+
+    方法 取Cookie <公开 类型 = 文本型 注释 = "取指定域名的Cookie." 返回值注释 = "返回例如: key=value; Max-Age=123" @安卓.编译时系统需求 = 21>
+    参数 域名地址 <类型 = 文本型 注释 = "例如:www.baidu.com,留空则取当前地址" @默认值 = "">
+    {
+        变量 管理器1 <类型 = 浏览框Cookie管理器>
+        返回 (管理器1.取Cookie (选择 (文本是否为空 (域名地址), 地址, 域名地址)))
+    }
+
+    方法 置Cookie <公开 注释 = "给指定域名设置Cookie" @安卓.编译时系统需求 = 21>
+    参数 Cookie内容 <类型 = 文本型 注释 = "例如: key=value; Max-Age=123 提供的ck格式要遵循规范." 注释 = "每条Cookie之间必须要有个空格.">
+    参数 域名地址 <类型 = 文本型 注释 = "例如:www.baidu.com,留空则取当前地址" @默认值 = "">
+    {
+        变量 管理器 <类型 = 浏览框Cookie管理器>
+        如果 (文本是否为空 (Cookie内容) == 假)
+        {
+            管理器.允许Cookie = 真
+            管理器.置是否允许第三方Cookie (本对象, 真)
+            如果真 (查找子文本 (Cookie内容, ";") != -1)
+            {
+                变量 分割后 <类型 = "文本型 []">
+                分割后 = 正则文本分割 (Cookie内容, ";")
+                计次循环 (取数组成员数 (分割后))
+                {
+                    管理器.置Cookie (选择 (文本是否为空 (域名地址), 地址, 域名地址), 删除首尾空白 (分割后 [取循环索引 ()]))
+                }
+            }
+            管理器.写出缓存 ()
+        }
+    }
+
+    方法 清空Cookie <公开 注释 = "清空所有Cookie,本方法为异步执行清空完毕后会触发\"清空Cookie完成\"事件." @安卓.编译时系统需求 = 21>
+    {
+        变量 管理器 <类型 = 浏览框Cookie管理器>
+        挂接事件 (管理器)
+        管理器.清空Cookie ()
+    }
+
+    方法 浏览框Cookie管理器_清空Cookie完成 <接收事件 类型 = 整数>
+    参数 来源对象 <类型 = 浏览框Cookie管理器>
+    参数 标记值 <类型 = 整数>
+    参数 是否清空 <类型 = 逻辑型>
+    {
+        清空Cookie完成 (是否清空)
+        返回 (0)
+    }
+
+    方法 清空Cookie完成 <公开 定义事件 类型 = 整数 注释 = "调用\"清空Cookie\"会触发本事件.">
+    参数 是否清空 <类型 = 逻辑型 注释 = "返回时候被清空">
+
+    方法 清空匹配高亮 <公开 注释 = "清除浏览框中对匹配文本的高亮显示">
+    {
+        @ @m<RUN_UI_ACTION> (m_view.clearMatches ())
+    }
+
+    # @ private android.net.Uri imageUri;
+
+    方法 打开图片选择器 <公开 类型 = 逻辑型 注释 = "在上传文件事件处理时可以调用此命令来选择所欲上传的图片文件."
+            注释 = "注意: 调用本方法后即可在其所处窗口类中的\"通知_获得返回数据\"虚拟方法处理程序中调用\"获得所选择文件名\"方法获取用户所选择的文件名." 返回值注释 = "成功返回真">
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "和浏览器同级窗口下直接填写\"本对象\"命令即可.">
+    参数 标题内容 <类型 = 文本型 @默认值 = "选择图片">
+    参数 保存位置 <类型 = 文本型 注释 = "使用相机拍照时的照片存储位置,如果留空则不显示相机." @默认值 = "">
+    {
+        @ imageUri = null;
+        开始俘获异常 ()
+        {
+            @ android.content.Intent captureIntent = null;
+            如果 (文本是否为空 (保存位置) == 假)
+            {
+                @ captureIntent = new android.content.Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+                @ imageUri = android.net.Uri.fromFile(new java.io.File(@<保存位置>));
+                @ captureIntent.putExtra(android.provider.MediaStore.EXTRA_OUTPUT,imageUri);
+            }
+            @ android.content.Intent Photo = new android.content.Intent(android.content.Intent.ACTION_PICK,android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+            @ android.content.Intent chooserIntent = android.content.Intent.createChooser(Photo, @<标题内容>);
+            如果 (文本是否为空 (保存位置) == 假)
+            {
+                @ chooserIntent.putExtra(android.content.Intent.EXTRA_INITIAL_INTENTS, new android.os.Parcelable[]{captureIntent});
+            }
+            @ @<当前所在窗口>.startActivityForResult(chooserIntent, FILE_CHOOSER_RESULT_CODE);
+            返回 (真)
+        }
+        俘获所有异常 ()
+        返回 (假)
+    }
+
+    方法 打开文件选择器 <公开 注释 = "在上传文件事件处理时可以调用此命令来选择所欲上传的任意类型文件." 注释 = "注意: 调用本方法后即可在其所处窗口类中的\"\"事件处理程序中调用\"获得所选择文件名\"方法获取用户所选择的文件名.">
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "和浏览器同级窗口下直接填写\"本对象\"命令即可.">
+    参数 文件类型 <类型 = 文本型 注释 = "默认任意类型文件." @默认值 = "*/*">
+    参数 支持多选 <类型 = 逻辑型 注释 = "是否支持多选文件." @默认值 = 假>
+    参数 标题内容 <类型 = 文本型 注释 = "所欲显示的标题内容." @默认值 = "文件选择">
+    {
+        @ imageUri = null;
+        @ android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_GET_CONTENT);
+        @ i.setType(@<文件类型>);
+        @ i.putExtra("android.intent.extra.ALLOW_MULTIPLE", @<支持多选>);  //API>=18生效
+        @ i.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+        @ @<当前所在窗口>.startActivityForResult(android.content.Intent.createChooser(i, @<标题内容>),FILE_CHOOSER_RESULT_CODE);
+    }
+
+    方法 获得所选择文件名 <公开 类型 = 文本型 注释 = "  本方法必须在当前所处窗口虚拟方法\"通知_获得返回数据\"下调用," 注释 = "并传入该事件的相关参数." 注释 = "  成功返回所获得文件的真实路径,失败返回空文本."
+            @禁止流程检查 = 真>
+    参数 请求码 <类型 = 整数>
+    参数 所返回结果码 <类型 = 整数>
+    参数 所返回结果信息 <类型 = 启动信息类>
+    {
+        如果 (所返回结果信息 != 空对象)
+        {
+            返回 (所返回结果信息.取资源数据 ().取存储卡路径 ())
+        }
+        返回 ("")
+    }
+
+    方法 上传文件 <公开 注释 = "在网页中文件上传时,用于上传指定文件." 注释 = "本方法需要在\"上传文件事件\"下执行才有效.">
+    参数 欲上传的文件 <类型 = 资源标识符类 "">
+    {
+        @ if (uploadMessage != null)
+        @    uploadMessage.onReceiveValue(@<欲上传的文件>);
+        @    uploadMessage = null;
+        @ if (uploadMessageAboveL != null)
+        @     uploadMessageAboveL.onReceiveValue(new android.net.Uri[]{@<欲上传的文件>});
+        @     uploadMessageAboveL = null;
+    }
+
+    方法 获得窗口返回数据 <公开 注释 = "在网页场景中出现文件上传时,通过选择器选取文件后必须在所处窗口的\"通知_获得返回数据\"下执行本方法并传入原参数.">
+    参数 请求码 <类型 = 整数>
+    参数 所返回结果码 <类型 = 整数>
+    参数 所返回结果信息 <类型 = 启动信息类>
+    {
+        @ if (@<请求码> == FILE_CHOOSER_RESULT_CODE){
+        @     if (@<所返回结果码> == -1) {
+        @         android.net.Uri result = @<所返回结果信息> == null ? null : @<所返回结果信息>.getData();
+        @         if (uploadMessage != null){
+        @             uploadMessage.onReceiveValue(result==null ? imageUri : result);
+        @             uploadMessage = null;
+        @         }
+        @         if (uploadMessageAboveL != null){
+        @             uploadMessageAboveL.onReceiveValue(new android.net.Uri[]{result==null ? imageUri : result});
+        @             uploadMessageAboveL = null;
+        @         }
+        @     }else{
+        @         if (uploadMessage != null)uploadMessage.onReceiveValue(null);
+        @         if (uploadMessageAboveL != null)uploadMessageAboveL.onReceiveValue(null);
+        @     }
+        @ }
+    }
+
+    方法 清空缓存 <公开 注释 = "清空资源缓存." 注释 = "注:本方法并不能清空Cookie,Cookie需要使用\"清空Cookie\"方法.">
+    参数 是否清理存储卡缓存 <类型 = 逻辑型 注释 = "提供假则只清理内存缓存,否则同时清理存储卡缓存." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.clearCache (@<是否清理存储卡缓存>))
+    }
+
+    方法 从协议头加载 <公开 注释 = "从指定协议头加载指定网址">
+    参数 URL地址 <类型 = 文本型 注释 = "不能为空" @常量参数 = 真>
+    参数 协议头 <类型 = 文本到文本键值对集合类 注释 = "不能为空" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_view.loadUrl(@<URL地址>,@<协议头>))
+    }
+
+    方法 原始地址 <公开 属性读 类型 = 文本型 注释 = "取当前页面原始地址,返回空文本表示当前页面没有加载任何地址." @禁止流程检查 = 真>
+    {
+        @ return m_view.getOriginalUrl () == null ? "" : m_view.getOriginalUrl ();
+    }
+
+    方法 取触摸结果 <公开 类型 = 浏览框触摸结果 注释 = "获取触摸浏览器时,所触摸的元素结果." 注释 = "如果想要触摸时获得图片地址：需要将浏览框组件的\"支持触摸\"属性设置为真,并添加\"被触摸\"事件."
+            注释 = "如果想要长按组件时获取图片地址：需要将本组件设置\"支持长按\"属性设置为真,并添加\"被长按\"事件." 编辑时信息 = "3EFFC, 0, 0, 0" @禁止流程检查 = 真>
+    {
+        @ return m_view.getHitTestResult(); 
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin 
+    #
+    # private final static int FILE_CHOOSER_RESULT_CODE = 10000;
+    # private android.webkit.ValueCallback<android.net.Uri[]> uploadMessageAboveL;
+    # private android.webkit.ValueCallback<android.net.Uri> uploadMessage;
+    # private android.view.View mCustomView;
+    # private android.webkit.WebChromeClient.CustomViewCallback mCustomViewCallback;
+    #
+    # @Override protected void OnInitView (android.content.Context context, Object objInitData) {
+    #     super.OnInitView (context, objInitData);
+    #     m_view = GetWebView();
+    #     // 开启硬件加速
+    #     ((android.app.Activity) m_view.getContext ()).getWindow().setFlags(android.view.WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, android.view.WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
+    #   //注册查找文本事件 
+    #   m_view.setFindListener(new android.webkit.WebView.FindListener(){
+    #        @Override public void  onFindResultReceived ( int activeMatchOrdinal, int numberOfMatches, boolean  isDoneCounting) {
+    #            if (isDoneCounting == true){
+    #               @<正在查找> (activeMatchOrdinal,numberOfMatches);  //当查找文本时本事件触发
+    #             }
+    #         } });  
+    #     
+    #     // 下面是WebChromeClient和WebViewClient中的常用事件和通知.
+    #     m_view.setWebChromeClient (new WebChromeClient () {
+    #         @Override public void onProgressChanged (WebView view, int newProgress) {
+    #             @<载入进度被改变> (newProgress);
+    #             super.onProgressChanged(view, newProgress);
+    #         }
+    #
+    #         @Override public void onReceivedTitle (WebView view, String title) {
+    #             @<获得标题> (title);
+    #             super.onReceivedTitle (view, title);
+    #         }
+    #
+    #         @Override public void onReceivedIcon (WebView view, Bitmap icon) {
+    #             @<获得图标> (icon);
+    #             super.onReceivedIcon (view, icon);
+    #         }
+    #
+    #         @Override public void onReceivedTouchIconUrl (WebView view, String url, boolean precomposed) {
+    #             @<获得触摸图标地址> (url, precomposed);
+    #             super.onReceivedTouchIconUrl (view, url, precomposed);
+    #         }
+    #
+    #         @Override public void onCloseWindow (WebView window) {
+    #             @<即将被关闭> ();
+    #             super.onCloseWindow (window);
+    #         }
+    #
+    #         // @Override public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+    #         //     @<创建新窗口> (isDialog, isUserGesture, resultMsg);
+    #         //     return super.onCreateWindow(view, isDialog, isUserGesture, resultMsg);
+    #         // }
+    #         @Override
+    #         public boolean onShowFileChooser(WebView webView, android.webkit.ValueCallback<android.net.Uri[]> filePathCallback, FileChooserParams fileChooserParams) {
+    #             uploadMessageAboveL = filePathCallback;
+    #             return @<上传文件事件>() == 0;
+    #         }
+    #         public void openFileChooser(android.webkit.ValueCallback<android.net.Uri> valueCallback) {
+    #             uploadMessage = valueCallback;
+    #             @<上传文件事件>();
+    #         }
+    #         public void openFileChooser(android.webkit.ValueCallback valueCallback, String acceptType) {
+    #             uploadMessage = valueCallback;
+    #             @<上传文件事件>();
+    #         }
+    #         public void openFileChooser(android.webkit.ValueCallback<android.net.Uri> valueCallback, String acceptType, String capture) {
+    #             uploadMessage = valueCallback;
+    #             @<上传文件事件>();
+    #         }
+    #
+    #         @Override
+    #         public void onShowCustomView(android.view.View view, android.webkit.WebChromeClient.CustomViewCallback callback) {
+    #             super.onShowCustomView(view, callback);
+    #             if (mCustomView != null) {
+    #                 callback.onCustomViewHidden();
+    #                 return;
+    #             }
+    #             mCustomView = view;
+    #             mCustomViewCallback = callback;
+    #             mCustomView.setVisibility(android.view.View.VISIBLE);
+    #             @dt<窗口组件> volView = new @dt<窗口组件> (mCustomView.getContext(), mCustomView, null);
+    #             volView.@an<onInitControlContent> (mCustomView.getContext(), null);
+    #             @<已打开全屏视频>(volView);
+    #         }
+    #
+    #         @Override
+    #         public void onHideCustomView() {
+    #             super.onHideCustomView();
+    #             if (mCustomView == null) {
+    #                 return;
+    #             }
+    #             mCustomView.setVisibility(android.view.View.GONE);
+    #             @<已关闭全屏视频>();
+    #             mCustomView = null;
+    #             try {
+    #                 mCustomViewCallback.onCustomViewHidden();
+    #               } catch (Exception e) {
+    #               }
+    #         }
+    #     });
+    #    
+    #     // WebViewClient中的常用通知事件在这里,
+    #     m_view.setWebViewClient (new WebViewClient (){
+    #         @Override public boolean shouldOverrideUrlLoading (WebView view, String url) {
+    #             return (@<即将跳转> (url) != 0); //安卓5.0已弃用
+    #         }
+    #         /*@Override*/ public boolean shouldOverrideUrlLoading (WebView view, @dt<浏览器资源请求> request) {
+    #             return (@<即将跳转资源> (request) != 0);//安卓5.0新增
+    #         }
+    #         @Override public @dt<浏览器资源响应> shouldInterceptRequest (WebView view, @dt<浏览器资源请求> request) {  //安卓5.0新增
+    #            @dt<浏览器欲拦截资源> response = new @dt<浏览器欲拦截资源>();  
+    #             @<拦截请求> (response,request);
+    #             return response.mWebResourceResponse;            
+    #         }
+    #
+    #         @Override public void onPageStarted (WebView view, String url, Bitmap favicon) {
+    #              @<页面开始载入> (url, favicon);
+    #         } 
+    #
+    #         @Override public void onPageFinished (WebView view, String url) {
+    #              @<页面载入完毕> (url);
+    #         }
+    #
+    #         @Override public void onLoadResource (WebView view, String url) {
+    #             @<载入资源> (url);
+    #         }
+    #
+    #         @Override public void onReceivedError (WebView view, int errorCode, String description, String failingUrl) {
+    #             @<发生错误> (errorCode, description, failingUrl);
+    #         }
+    #
+    #         @Override public void onScaleChanged (WebView view, float oldScale, float newScale) {
+    #             @<缩放比例被改变> (oldScale, newScale);
+    #         } 
+    #     
+    #         @Override public void onReceivedSslError (WebView view, android.webkit.SslErrorHandler handler, android.net.http.SslError error) {
+    #             if (@<SSL发生错误>() == 1)
+    #                 handler.proceed();
+    #             else
+    #                 super.onReceivedSslError(view, handler, error);
+    #         }
+    #     });
+    #
+    #     // 注册默认的JavaScript接口
+    #     m_view.addJavascriptInterface (this, "VolDev");
+    #
+    #     m_view.setDownloadListener (new android.webkit.DownloadListener() {
+    #         @Override public void onDownloadStart (String url, String userAgent, String contentDisposition, String mimetype, long contentLength) {
+    #             if (@<开始下载文件> (url, userAgent, contentDisposition, mimetype, contentLength) == 0) {  // 需要进行默认处理?
+    #                 final android.content.Context ct = m_view.getContext ();
+    #                 if (ct instanceof android.app.Activity) {
+    #                     final android.content.Intent intent = new android.content.Intent (android.content.Intent.ACTION_VIEW, android.net.Uri.parse (url));
+    #                     @m<RUN_UI_ACTION> (((android.app.Activity)ct).startActivity (intent))
+    #                 }
+    #             }
+    #         } } ); 
+    # }
+    #
+    # private WebView m_view;
+    #
+    # @end
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        设置.启用JS = 真
+        设置.启用DOM储存 = 真
+        设置.允许访问文件 = 真
+        设置.允许访问文件2 = 真
+        设置.允许JS打开窗口 = 真
+        可获得焦点 = 真
+    }
+
+    方法 上传文件事件 <公开 定义事件 类型 = 整数 注释 = "当网页上传文件时会触发本事件,可在本事件下打开文件选择器." 返回值注释 = "返回非0表示未处理该事件.">
+}
+
+类 浏览器欲拦截资源 <公开 注释 = "用于在\"拦截请求\"事件中返回要拦截的数据." @文档 = "category = \"辅助类\"">
+{
+    变量 资源 <公开 参考 类型 = 浏览器资源响应 注释 = "用于在\"拦截请求\"事件中返回要拦截的数据." @输出名 = "mWebResourceResponse">
+}
+
+类 浏览器资源响应 <公开 注释 = "用于在\"拦截请求\"事件中控制要拦截的数据." @文档 = "category = \"辅助类\"" @禁止创建对象 = 真
+        @别名 = "android.webkit.WebResourceResponse">
+{
+    方法 创建 <公开 静态 类型 = 浏览器资源响应 @嵌入式方法 = "">
+    参数 MIME类型 <类型 = 文本型 注释 = "例如:text/html">
+    参数 编码 <类型 = 文本型 注释 = "例如:utf-8" @默认值 = "utf-8">
+    参数 数据 <类型 = 输入流>
+    {
+        @ new android.webkit.WebResourceResponse(@<MIME类型>,@<编码>,@<数据>)
+    }
+
+    方法 从请求头创建 <公开 静态 类型 = 浏览器资源响应 @嵌入式方法 = "" @安卓.编译时系统需求 = 21>
+    参数 MIME类型 <类型 = 文本型 注释 = "例如:text/html">
+    参数 编码 <类型 = 文本型 注释 = "例如:utf-8" @默认值 = "utf-8">
+    参数 状态码 <类型 = 整数>
+    参数 状态文本 <类型 = 文本型 注释 = "不能为空" @默认值 = "OK">
+    参数 请求头 <类型 = 文本到文本键值对集合类>
+    参数 数据 <类型 = 输入流>
+    {
+        @ new android.webkit.WebResourceResponse(@<MIME类型>,@<编码>,@<状态码>,@<状态文本>,@<请求头>,@<数据>)
+    }
+
+    方法 取响应数据 <公开 静态 类型 = 输入流 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    {
+        @ @<当前对象>.getData()
+    }
+
+    方法 置响应数据 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    参数 数据 <类型 = 输入流>
+    {
+        @ @<当前对象>.setData(@<数据>)
+    }
+
+    方法 取编码 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    {
+        @ @<当前对象>.getEncoding()
+    }
+
+    方法 置编码 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    参数 编码 <类型 = 文本型>
+    {
+        @ @<当前对象>.setEncoding(@<编码>)
+    }
+
+    方法 取MIME类型 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    {
+        @ @<当前对象>.getMimeType()
+    }
+
+    方法 置MIEI类型 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    参数 类型 <类型 = 文本型>
+    {
+        @ @<当前对象>.setMimeType(@<类型>)
+    }
+
+    方法 取状态文本 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    {
+        @ @<当前对象>.getReasonPhrase()
+    }
+
+    方法 取请求头 <公开 静态 类型 = 文本到文本键值对集合类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    {
+        @ @<当前对象>.getResponseHeaders()
+    }
+
+    方法 置请求头 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    参数 请求头 <类型 = 文本到文本键值对集合类>
+    {
+        @ @<当前对象>.setResponseHeaders(@<请求头>)
+    }
+
+    方法 取状态码 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    {
+        @ @<当前对象>.getStatusCode()
+    }
+
+    方法 置状态码和描述 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源响应>
+    参数 状态码 <类型 = 整数>
+    参数 状态描述 <类型 = 文本型 @默认值 = "OK">
+    {
+        @ @<当前对象>.setStatusCodeAndReasonPhrase(@<状态码>,@<状态描述>)
+    }
+}
+
+类 浏览器资源请求 <公开 注释 = "如果想要将其转换成文本,调用\"取URL()\"方法后\"到文本()\"进行转换即可." 注释 = "例如: 到文本 (即将跳到资源.取URL ())" @文档 = "category = \"辅助类\""
+        @别名 = "android.webkit.WebResourceRequest" @禁止创建对象 = 真 @安卓.编译时系统需求 = 21>
+{
+    方法 取请求方式 <公开 静态 类型 = 文本型 注释 = "返回GET或POST" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源请求>
+    {
+        @ @<当前对象>.getMethod()
+    }
+
+    方法 取请求头 <公开 静态 类型 = 文本到文本键值对集合类 注释 = "返回请求头信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源请求>
+    {
+        @ @<当前对象>.getRequestHeaders()
+    }
+
+    方法 取URL <公开 静态 类型 = 资源标识符类 注释 = "取URL资源对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源请求>
+    {
+        @ @<当前对象>.getUrl()
+    }
+
+    方法 是否有手势 <公开 静态 类型 = 逻辑型 注释 = "获取手势(如单击)是否和请求关联." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源请求>
+    {
+        @ @<当前对象>.hasGesture()
+    }
+
+    方法 是否为主框架 <公开 静态 类型 = 逻辑型 注释 = "获取当前请求是否为主框架" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源请求>
+    {
+        @ @<当前对象>.isForMainFrame()
+    }
+
+    方法 是否为重定向 <公开 静态 类型 = 逻辑型 注释 = "获取当前地址是否为重定向结果" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览器资源请求>
+    {
+        @ @<当前对象>.isRedirect()
+    }
+}
+
+类 浏览框触摸结果 <公开 @文档 = "category = \"辅助类\"" @别名 = "android.webkit.WebView.HitTestResult" @禁止创建对象 = 真>
+{
+    方法 取文本 <公开 静态 类型 = 文本型 注释 = "取出触摸元素的结果内容." 注释 = "例如:触摸图片将可以拿到图片地址." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览框触摸结果>
+    {
+        @ @<当前对象>.getExtra()
+    }
+
+    方法 取类型 <公开 静态 类型 = 浏览框触摸类型 注释 = "取出触摸元素的类型" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览框触摸结果>
+    {
+        @ (@dt<浏览框触摸类型>)@<当前对象>.getType()
+    }
+}
+
+类 浏览框触摸类型 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 可编辑 <公开 值 = 9 注释 = "表示触摸区域可编辑(EDIT_TEXT_TYPE)">
+    常量 邮件 <公开 值 = 4 注释 = "表示触摸区域为邮件(EMAIL_TYPE)">
+    常量 地图 <公开 值 = 3 注释 = "表示触摸区域为地图(GEO_TYPE)">
+    常量 图片 <公开 值 = 5 注释 = "表示触摸区域为图片(IMAGE_TYPE)">
+    常量 电话 <公开 值 = 2 注释 = "表示触摸区域为电话(PHONE_TYPE)">
+    常量 超链接 <公开 值 = 7 注释 = "表示触摸区域为超链接(SRC_ANCHOR_TYPE)">
+    常量 超链接图片 <公开 值 = 8 注释 = "表示触摸区域为带超链接的图片(SRC_IMAGE_ANCHOR_TYPE)">
+    常量 未知 <公开 值 = 0 注释 = "表示触摸区域为未知类型(UNKNOWN_TYPE)">
+}
+
+# ===
+
+类 浏览框Cookie管理器 <公开 @文档 = "category = \"辅助类\"">
+{
+
+    # @ public android.webkit.CookieManager ck;
+
+    方法 类_初始化
+    {
+        @ ck =  android.webkit.CookieManager.getInstance();
+    }
+
+    方法 写出缓存 <公开 静态 注释 = "确保当前通过\"置Cookie()\"访问的所有Cookie都写入浏览框中." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览框Cookie管理器>
+    {
+        @ @<当前对象>.ck.flush()
+    }
+
+    方法 是否有Cookie <公开 静态 注释 = "获取当前是否存在Cookie" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览框Cookie管理器>
+    {
+        @ @<当前对象>.ck.hasCookies()
+    }
+
+    方法 置是否允许第三方Cookie <公开 静态 注释 = "设置浏览框是否允许第三方Cookie" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览框Cookie管理器>
+    参数 浏览框组件 <类型 = 浏览框 注释 = "提供浏览框组件">
+    参数 是否允许 <类型 = 逻辑型 注释 = "是否允许">
+    {
+        @ @<当前对象>.ck.setAcceptThirdPartyCookies(@<浏览框组件>.GetWebView(), @<是否允许>)
+    }
+
+    方法 取是否允许第三方Cookie <公开 类型 = 逻辑型 注释 = "取浏览框是否允许第三方Cookie" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览框Cookie管理器>
+    参数 浏览框组件 <类型 = 浏览框 注释 = "提供浏览框组件">
+    {
+        @ @<当前对象>.ck.acceptThirdPartyCookies(@<浏览框组件>.GetWebView())
+    }
+
+    方法 允许Cookie <公开 静态 属性写 注释 = "是否允许发送和接收Cookie">
+    参数 当前对象 <类型 = 浏览框Cookie管理器>
+    参数 是否允许 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.ck.setAcceptCookie(@<是否允许>);
+    }
+
+    方法 允许Cookie <公开 静态 属性读 类型 = 逻辑型 注释 = "获取是否允许发送和接收Cookie" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览框Cookie管理器>
+    {
+        @ @<当前对象>.ck.acceptCookie()
+    }
+
+    方法 置Cookie <公开 静态 注释 = "给指定URL设置Cookie,调用本方法后注意使用\"写出缓存\"保证Cookie被存储." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览框Cookie管理器>
+    参数 域名地址 <类型 = 文本型 注释 = "例如:www.baidu.com">
+    参数 Cookies键值 <类型 = 文本型 注释 = " 例如: key=value;提供的cookie格式要遵循规范,只能一条一条设置." 注释 = " 多条Cookie重复调用本方法.">
+    {
+        @ @<当前对象>.ck.setCookie(@<域名地址>, @<Cookies键值>);
+    }
+
+    方法 取Cookie <公开 静态 类型 = 文本型 注释 = "取指定URL的Cookie." 返回值注释 = "返回例如: key=value; Max-Age=123" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 浏览框Cookie管理器>
+    参数 域名地址 <类型 = 文本型>
+    {
+        @ @<当前对象>.ck.getCookie(@<域名地址>)
+    }
+
+    方法 清空Cookie <公开 注释 = " 清空当前网页的Cookie信息." 注释 = " 系统版本大于等于安卓5.0时将进行异步清空,将触发\"清空Cookie完成\"事件.">
+    {
+        @ if(android.os.Build.VERSION.SDK_INT < 21){ ck.removeAllCookie();  return;}
+        @ @m<RUN_UI_ACTION> (ck.removeAllCookies(new android.webkit.ValueCallback<Boolean> () {
+        @     @Override public void onReceiveValue (Boolean value) {
+        @         @<清空Cookie完成> (value);
+        @      } } ) )
+    }
+
+    方法 清空Cookie完成 <公开 定义事件 类型 = 整数 注释 = "调用\"清空Cookie\"方法后清空完成将触发本事件.">
+    参数 是否清空 <类型 = 逻辑型>
+}
+
+类 浏览历史类 <公开 注释 = "本类负责储存浏览框的前进后退历史地址信息" @文档 = "category = \"辅助类\"" @别名 = "android.webkit.WebBackForwardList">
+{
+    方法 当前条目 <公开 静态 属性读 类型 = 浏览历史条目类 注释 = "返回当前索引位置所处的条目" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 浏览历史类 注释 = "提供所欲操作的本对象">
+    {
+        @ return @<欲操作本对象>.getCurrentItem ();
+    }
+
+    方法 当前索引位置 <公开 静态 属性读 类型 = 整数 注释 = "返回当前索引位置" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 浏览历史类 注释 = "提供所欲操作的本对象">
+    {
+        @ return @<欲操作本对象>.getCurrentIndex ();
+    }
+
+    方法 条目数 <公开 静态 属性读 类型 = 整数 注释 = "返回当前浏览历史中的条目数" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 浏览历史类 注释 = "提供所欲操作的本对象">
+    {
+        @ return @<欲操作本对象>.getSize ();
+    }
+
+    方法 取指定条目 <公开 静态 类型 = 浏览历史条目类 注释 = "返回指定索引位置处的历史条目" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 浏览历史类 注释 = "提供所欲操作的本对象">
+    参数 索引 <类型 = 整数 注释 = "提供所欲取得条目的索引位置">
+    {
+        @ return (@<欲操作本对象>.getItemAtIndex (@<索引>));
+    }
+}
+
+# ===
+
+类 浏览历史条目类 <公开 注释 = "本类负责储存\"浏览历史类\"中的单个条目信息" @文档 = "category = \"辅助类\"" @别名 = "android.webkit.WebHistoryItem">
+{
+    方法 URL地址 <公开 静态 属性读 类型 = 文本型 注释 = "返回页面URL地址" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 浏览历史条目类 注释 = "提供所欲操作的本对象">
+    {
+        @ return @<欲操作本对象>.getUrl ();
+    }
+
+    方法 原始地址 <公开 静态 属性读 类型 = 文本型 注释 = "返回页面原始地址" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 浏览历史条目类 注释 = "提供所欲操作的本对象">
+    {
+        @ return @<欲操作本对象>.getOriginalUrl ();
+    }
+
+    方法 标题 <公开 静态 属性读 类型 = 文本型 注释 = "返回页面标题" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 浏览历史条目类 注释 = "提供所欲操作的本对象">
+    {
+        @ return @<欲操作本对象>.getTitle ();
+    }
+
+    方法 图标 <公开 静态 属性读 类型 = 对象类 注释 = "返回页面图标" @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 浏览历史条目类 注释 = "提供所欲操作的本对象">
+    {
+        @ return @<欲操作本对象>.getFavicon ();
+    }
+}
+
+# ===
+
+类 浏览器设置类 <公开 注释 = "本类实现了对浏览框高级设定,使用时请阅读方法/属性注释内容." @文档 = "category = \"辅助类\"" @别名 = "android.webkit.WebSettings">
+{
+    方法 允许访问文件 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回\"浏览框\"启用或禁用读取本地文件" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getAllowContentAccess ();
+    }
+
+    方法 允许访问文件 <公开 静态 属性写 注释 = "设置\"浏览框\"启用或禁用本地文件读取.." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否允许 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setAllowContentAccess (@<是否允许>))
+    }
+
+    方法 允许访问文件2 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回在浏览框中启用或禁用文件访问,文件访问默认启用."
+            注释 = "请注意,这只启用或禁用文件系统访问.资产和资源仍可通过file:///android_asset/和file:///android_res/访问." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getAllowFileAccess ();
+    }
+
+    方法 允许访问文件2 <公开 静态 属性写 注释 = "设置在浏览框中启用或禁用文件访问,文件访问默认启用."
+            注释 = "请注意,这只启用或禁用文件系统访问.资产和资源仍可通过file:///android_asset和file:///android_res访问." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否允许 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setAllowFileAccess (@<是否允许>))
+    }
+
+    方法 允许JS访问文件 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回是否允许通过载入的JavaScript读取本地资源,android 16之前为真,android 16之后为假." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getAllowFileAccessFromFileURLs ();
+    }
+
+    方法 允许JS访问文件 <公开 静态 属性写 注释 = "设置是否允许通过载入的JavaScript读取本地资源,android 16之前为真,android 16之后为假." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否允许 <类型 = 逻辑型 注释 = "为真则允许,为假则不允许." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setAllowFileAccessFromFileURLs (@<是否允许>))
+    }
+
+    方法 允许JS访问文件2 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回是否允许通过载入的JavaScript读取全部资源(包括文件,http,https),android 16之前 默认为真.android 16之后默认为真."
+            @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getAllowUniversalAccessFromFileURLs ();
+    }
+
+    方法 允许JS访问文件2 <公开 静态 属性写 注释 = "返回是否允许通过载入的JavaScript读取全部资源(包括文件,http,https),android 16之前 默认为真.android 16之后默认为真." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否允许 <类型 = 逻辑型 注释 = "为真则允许,为假则不允许." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setAllowUniversalAccessFromFileURLs (@<是否允许>))
+    }
+
+    方法 禁止网络图片 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回\"浏览框\"是否阻止载入网络图片资源,默认值为假." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getBlockNetworkImage();
+    }
+
+    方法 禁止网络资源 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回浏览框是否阻止载入所有网络资源" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getBlockNetworkLoads ();
+    }
+
+    方法 内置缩放 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取是否正在使用浏览框内置的缩放机制." 注释 = "内置的缩放机制包括屏幕上的缩放控件(浏览框内容之上)和缩放手势的运用." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getBuiltInZoomControls ();
+    }
+
+    方法 内置缩放 <公开 静态 属性写 注释 = "设置浏览框是否使用其内置的缩放机制,内置的缩放机制包括屏幕上的缩放控件（浮于WebView内容之上）和缩放手势的运用." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否使用 <类型 = 逻辑型 注释 = "通过\"置显示缩放控件(是否使用)\"可以控制显示这些控件，默认值为假." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setBuiltInZoomControls (@<是否使用>))
+    }
+
+    方法 缓存模式 <公开 静态 属性读 类型 = 浏览框缓存模式 注释 = "取得当前缓存模式" 返回值注释 = "返回当前浏览框所使用的缓存模式,返回值请参考\"浏览框缓存模式.***\"" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getCacheMode ();
+    }
+
+    方法 缓存模式 <公开 静态 属性写 注释 = "设置浏览框缓存模式" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 参_缓存模式 <类型 = 浏览框缓存模式 注释 = "默认为\"默认\"模式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setCacheMode (@<参_缓存模式>))
+    }
+
+    方法 启用数据库 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回是否启用数据库" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getDatabaseEnabled ();
+    }
+
+    方法 启用数据库 <公开 静态 属性写 注释 = "设置\"浏览框\"数据库是否启用" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否禁用 <类型 = 逻辑型 注释 = "为真则可用,为假则不可用." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setDatabaseEnabled (@<是否禁用>))
+    }
+
+    方法 默认等宽字体尺寸 <公开 静态 属性读 类型 = 整数 注释 = "返回浏览框当前默认等宽字体尺寸" 返回值注释 = "返回1-72之间的正整数." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getDefaultFixedFontSize ();
+    }
+
+    方法 默认等宽字体尺寸 <公开 静态 属性写 注释 = "设置浏览框默认等宽字体大小,默认16." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 尺寸 <类型 = 整数 注释 = "取值区间[1-72]之间的正整数,超过范围,使用其上限值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setDefaultFixedFontSize (@<尺寸>))
+    }
+
+    方法 默认字体尺寸 <公开 静态 属性读 类型 = 整数 注释 = "返回浏览框当前默认字体尺寸" 返回值注释 = "返回1-72之间的正整数" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getDefaultFontSize ();
+    }
+
+    方法 默认字体尺寸 <公开 静态 属性写 注释 = "设置浏览框默认字体大小,默认16." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 尺寸 <类型 = 整数 注释 = "取值区间[1-72]之间的正整数,超过范围,使用其上限值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setDefaultFontSize (@<尺寸>))
+    }
+
+    方法 默认编码 <公开 静态 属性读 类型 = 文本型 注释 = "返回编码名称,如\"UTF-8\"" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getDefaultTextEncodingName ();
+    }
+
+    方法 默认编码 <公开 静态 属性写 注释 = "设置浏览框页面默认使用编码" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 参_默认编码 <类型 = 文本型 注释 = "默认使用\"UTF-8\"" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setDefaultTextEncodingName (@<参_默认编码>))
+    }
+
+    方法 默认代理 <公开 静态 属性读 类型 = 文本型 注释 = "取得浏览框默认使用的代理" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getDefaultUserAgent (@dt<应用程序>.sGetApp ());
+    }
+
+    方法 显示缩放控件 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回\"浏览框\"使用内置缩放机制时,是否启用缩放控件(浏览框之上的放大缩小按钮)." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getDisplayZoomControls ();
+    }
+
+    方法 显示缩放控件 <公开 静态 属性写 注释 = "设置浏览框显示缩放控件" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否显示 <类型 = 逻辑型 注释 = "为真则显示,为假则不显示." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setDisplayZoomControls (@<是否显示>))
+    }
+
+    方法 启用DOM储存 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回DOM存储是否可用,默认假." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getDomStorageEnabled ();
+    }
+
+    方法 启用DOM储存 <公开 静态 属性写 注释 = "设置浏览框是否启用DOM存储" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则启用,为假则不启用." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setDomStorageEnabled (@<是否启用>))
+    }
+
+    方法 标准字体家族名 <公开 静态 属性读 类型 = 文本型 注释 = "返回标准字体名称,默认为\"sans-serif\"." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getStandardFontFamily ();
+    }
+
+    方法 标准字体家族名 <公开 静态 属性写 注释 = "设置标准字体家族名,默认\"sans-serif\"." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 名称 <类型 = 文本型 注释 = "欲设置名称" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setStandardFontFamily (@<名称>))
+    }
+
+    方法 手写字体家族名 <公开 静态 属性读 类型 = 文本型 注释 = "返回手写字体(草书)名称,默认为\"cursive\"." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getCursiveFontFamily ();
+    }
+
+    方法 手写字体家族名 <公开 静态 属性写 注释 = "设置\"浏览框\"手写体(草书)字体名" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 字体名称 <类型 = 文本型 注释 = "默认\"cursive\"" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setCursiveFontFamily (@<字体名称>))
+    }
+
+    方法 梦幻字体家族名 <公开 静态 属性读 类型 = 文本型 注释 = "返回字体库中梦幻体名称,默认为\"Fantasy\"." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getFantasyFontFamily ();
+    }
+
+    方法 梦幻字体家族名 <公开 静态 属性写 注释 = "设置梦幻字体名称,默认为\"fantasy\"." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 名称 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setFantasyFontFamily (@<名称>))
+    }
+
+    方法 等宽字体家族名 <公开 静态 属性读 类型 = 文本型 注释 = "返回字体库中等宽字体名称,默认为\"monospace\"." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getFixedFontFamily ();
+    }
+
+    方法 等宽字体家族名 <公开 静态 属性写 注释 = "设置等宽字体名称,默认为\"monospace\"." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 名称 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setFixedFontFamily (@<名称>))
+    }
+
+    方法 衬线字体家族名 <公开 静态 属性读 类型 = 文本型 注释 = "返回字体库中衬线字体名称,默认为\"serif\"." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getSerifFontFamily ();
+    }
+
+    方法 衬线字体家族名 <公开 静态 属性写 注释 = "设置衬线字体家族名,默认为\"sans-serif\"." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 名称 <类型 = 文本型 注释 = "欲设置名称" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setSerifFontFamily (@<名称>))
+    }
+
+    方法 无衬线字体家族名 <公开 静态 属性写 注释 = "设置无衬线字体家族名,默认\"sans-serif\"." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 名称 <类型 = 文本型 注释 = "欲设置名称" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setSansSerifFontFamily (@<名称>))
+    }
+
+    方法 无衬线字体家族名 <公开 静态 属性读 类型 = 文本型 注释 = "返回字体体库无衬线字体名称." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getSansSerifFontFamily ();
+    }
+
+    方法 允许JS打开窗口 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回\"浏览框\"是否支持JS自动打开新窗口,例如JS中Window.open()." 返回值注释 = "支持打开新窗口则返回真,不支持返回假." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getJavaScriptCanOpenWindowsAutomatically ();
+    }
+
+    方法 允许JS打开窗口 <公开 静态 属性写 注释 = "设置浏览框JS代码可否打开新窗口" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setJavaScriptCanOpenWindowsAutomatically (@<是否启用>))
+    }
+
+    方法 启用JS <公开 静态 属性读 类型 = 逻辑型 注释 = "返回浏览框是否已启用JS功能" 返回值注释 = "启用则返回真,没启用返回假." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getJavaScriptEnabled ();
+    }
+
+    方法 启用JS <公开 静态 属性写 注释 = "设置浏览框页面是否可以执行JS代码" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则允许执行JS代码,为假则禁止执行." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setJavaScriptEnabled (@<是否启用>))
+    }
+
+    方法 是否加载图像资源 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回浏览框是否自动载入图片资源" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getLoadsImagesAutomatically ();
+    }
+
+    方法 是否加载图像资源 <公开 静态 属性写 注释 = "设置浏览框能否载入本地与网络图片资源" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则载入,为假则不载入." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setLoadsImagesAutomatically (@<是否启用>))
+    }
+
+    方法 预览模式 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回浏览框是否以预览模式载入页面,预览模式下页面超过浏览框宽度之后,浏览框自动缩放页面." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getLoadWithOverviewMode ();
+    }
+
+    方法 预览模式 <公开 静态 属性写 注释 = "设置WebView是否以概览模式载入页面,即内容超出浏览框宽度时以缩小内容适应屏幕." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则启用,为假则不启用." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setLoadWithOverviewMode (@<是否启用>))
+    }
+
+    方法 手势播放 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回浏览框是否需要手势激活播放媒体,手势激活意味着不自动播放媒体,需手动." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getMediaPlaybackRequiresUserGesture ();
+    }
+
+    方法 手势播放 <公开 静态 属性写 注释 = "设置是否需要用户手势播放媒体" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则启用,为假则不启用,如果为真,不需点击即可自动播放." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setMediaPlaybackRequiresUserGesture (@<是否启用>))
+    }
+
+    方法 最小本地字体尺寸 <公开 静态 属性读 类型 = 整数 注释 = "获取最小的本地字号,默认为8" 返回值注释 = "返回1-72之间的正整数" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getMinimumLogicalFontSize ();
+    }
+
+    方法 最小本地字体尺寸 <公开 静态 属性写 注释 = "设置最小本地字体尺寸,默认值是8." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 字体尺寸 <类型 = 整数 注释 = "取值区间[1-72]之间的正整数,超过范围,使用其上限值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setMinimumLogicalFontSize (@<字体尺寸>))
+    }
+
+    方法 最小字体尺寸 <公开 静态 属性读 类型 = 整数 注释 = "获取最小字体尺寸.,默认为8" 返回值注释 = "返回1-72之间的正整数" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getMinimumFontSize ();
+    }
+
+    方法 最小字体尺寸 <公开 静态 属性写 注释 = "设置显示最小字体,默认值是8." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 字体尺寸 <类型 = 整数 注释 = "取值区间[1-72]之间的正整数,超过范围,使用其上限值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setMinimumFontSize (@<字体尺寸>))
+    }
+
+    方法 保存表单 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回浏览框是否保存表单数据.默认为真." 返回值注释 = "为真则保存,为假则不保存." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getSaveFormData ();
+    }
+
+    方法 保存表单 <公开 静态 属性写 注释 = "设置浏览框是否支持保存表单数据" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否保存 <类型 = 逻辑型 注释 = "为真则保存,为假则不保存." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setSaveFormData (@<是否保存>))
+    }
+
+    方法 字体缩放 <公开 静态 属性读 类型 = 整数 注释 = "获取页面文本字体缩放百分比.默认为100." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getTextZoom ();
+    }
+
+    方法 字体缩放 <公开 静态 属性写 注释 = "设置浏览框页面字体缩放百分比,默认是100." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 缩放比例 <类型 = 整数 注释 = "欲设置缩放比例" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setTextZoom (@<缩放比例>))
+    }
+
+    方法 宽视口 <公开 静态 属性读 类型 = 逻辑型 注释 = "取是否启用宽视口" @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getUseWideViewPort ();
+    }
+
+    方法 宽视口 <公开 静态 属性写 注释 = "设置浏览框是否以宽视口载入网页" 编辑时信息 = "47FFB, 0, 0, 0" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 编辑时信息 = "47FFB, 0, 0, 0" @常量参数 = 真>
+    参数 是否支持 <类型 = 逻辑型 注释 = "如果该值为真,则使用网页中定义的宽度,如果页面不提供宽度,将使用宽视口." 编辑时信息 = "47FFB, 0, 0, 0" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setUseWideViewPort (@<是否支持>))
+    }
+
+    方法 代理 <公开 静态 属性读 类型 = 文本型 注释 = "返回浏览框当前正在应用的用户代理文本." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getUserAgentString ();
+    }
+
+    方法 代理 <公开 静态 属性写 注释 = "设置浏览框用户代理,如果\"UA内容\"或空的,系统将使用默认值."
+            注释 = "请注意,从Android KITKAT (19) 版本开始,在加载网页时更改用户代理会导致\"浏览框\"再次加载页面." "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 UA内容 <类型 = 文本型 注释 = "欲设置新的UA内容" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setUserAgentString (@<UA内容>))
+    }
+
+    方法 禁止载入图像 <公开 静态 属性写 注释 = "设置浏览框是否不从网络载入图像资源" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否载入 <类型 = 逻辑型 注释 = "为真则禁止,为假则从网络载入资源." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setBlockNetworkImage (@<是否载入>))
+    }
+
+    方法 禁止载入资源 <公开 静态 属性写 注释 = "设置浏览框是否不从网络载入资源">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否载入 <类型 = 逻辑型 注释 = "为真则禁止,为假则从网络载入资源." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setBlockNetworkLoads (@<是否载入>))
+    }
+
+    方法 支持多窗口 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取\"浏览框\"是否支持多个窗口" 返回值注释 = "支持多窗口则返回真,不支持则返回假." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.supportMultipleWindows ();
+    }
+
+    方法 支持多窗口 <公开 静态 属性写 注释 = "设置\"浏览框\"是否支持多窗口,默认为假" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否支持 <类型 = 逻辑型 注释 = "为真则支持打开新窗口,为假则不支持." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setSupportMultipleWindows (@<是否支持>))
+    }
+
+    方法 缩放 <公开 静态 属性读 类型 = 逻辑型 注释 = "取当前浏览框是否支持页面缩放" 返回值注释 = "支持缩放则返回真,不支持则返回假." @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.supportZoom ();
+    }
+
+    方法 缩放 <公开 静态 属性写 注释 = "设置\"浏览框\"是否支持在屏幕上通过缩放控件和手势进行页面缩放" "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否支持 <类型 = 逻辑型 注释 = "为真则支持缩放,为假则不支持." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setSupportZoom (@<是否支持>))
+    }
+
+    方法 访问模式 <公开 静态 属性写 注释 = "设置当前\"浏览框\"在安全来源尝试加载不安全资源时的行为." 注释 = "https=安全,http=不安全.如果https请求的网页内有http数据的话,需要设置此属性."
+            注释 = "设置值请参考\"浏览框混合模式.****\"" 注释 = "以下翻译自官方文档,常量值已改成中文名,"
+            注释 = "默认情况下,Android KITKAT(19)或更低的版本默认使用\"混合_始终混合\".高于Android KITKAT(19)的版本默认使用\"混合_禁止混合\"." @安卓.编译时系统需求 = 21>
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 模式 <类型 = 浏览框混合模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setMixedContentMode(@<模式>))
+    }
+
+    方法 访问模式 <公开 静态 属性读 类型 = 浏览框混合模式 注释 = "获取当前\"浏览框\"关于从安全来源加载不安全内容的行为." 返回值注释 = "返回值请参考\"浏览框混合模式.****\"" @安卓.编译时系统需求 = 21
+            @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getMixedContentMode();
+    }
+
+    方法 "// 安全浏览" <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前\"浏览框\"是否开启安全模式" @安卓.系统需求 = 26 @禁止流程检查 = 真>
+    参数 浏览设置类1 <类型 = 浏览器设置类>
+    {
+        @ return @<浏览设置类1>.getSafeBrowsingEnabled();
+    }
+
+    方法 "// 安全浏览" <公开 静态 属性写 注释 = "设置是否启用安全浏览,安全浏览功能允许浏览框通过验证链接来防范恶意软件和网络钓鱼攻击." 折叠 @安卓.系统需求 = 26>
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否开启 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setSafeBrowsingEnabled (@<是否开启>))
+    }
+
+    方法 "//程序缓存" <公开 静态 属性写 注释 = "设置是否启用应用程序缓存,默认是假." 注释 = "请注意,为了启用程序缓存,还必调用\"缓存路径(String)\"提供有效的路径." 折叠 "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 注释 = "为真则启用缓存,为假则不启用." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setAppCacheEnabled (@<是否启用>))
+    }
+
+    方法 "//缓存路径" <公开 静态 属性写 注释 = "设置应用程序缓存文件的存放路径." 折叠 "">
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 储存路径 <类型 = 文本型 注释 = "为了让应用缓存可用,一定要确保路径可写,该方法只会执行一次,重复调用会被忽略." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setAppCachePath (@<储存路径>))
+    }
+
+    方法 地理定位 <公开 静态 属性写 注释 = "是否启用地理位置信息" @安卓.权限需求 = 安卓权限.获取粗略位置>
+    参数 浏览设置类1 <类型 = 浏览器设置类 @常量参数 = 真>
+    参数 是否启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (@<浏览设置类1>.setGeolocationEnabled (@<是否启用>))
+    }
+}
+
+# ===
+
+类 浏览框缓存模式 <公开 注释 = "本类提供了缓存模式常量." @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 默认 <公开 值 = -1 注释 = "默认缓存模式">
+    常量 离线模式 <公开 值 = 1 注释 = "离线载入,优先载入缓存(即使已经过期)">
+    常量 从网络载入 <公开 值 = 2 注释 = "不使用缓存,从网络载入.">
+    常量 从缓存载入 <公开 值 = 3 注释 = "不使用网络,从缓存中载入.">
+}
+
+类 浏览框混合模式 <公开 注释 = "本类提供了内容混合模式" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 始终允许 <公开 值 = 0 注释 = "在此模式下,浏览框将允许在安全来源中加载任何其他来源的内容,即使该来源不安全." 注释 = "这是浏览框最不安全的操作模式,官方声明建议不使用此模式." 注释 = ""
+            编辑时信息 = "45551, 0, 0, 0">
+    常量 兼容模式 <公开 值 = 2 注释 = "在此模式下,一些不安全的内容可能被允许通过,而其他类型的内容将被阻止." 注释 = "" 编辑时信息 = "45551, 0, 0, 0">
+    常量 禁止混合 <公开 值 = 1 注释 = "在此模式下,,浏览框将不允许在安全来源中加载来任何不安全来源的内容." 注释 = "这是浏览框的首选和最安全的操作模式,强烈建议应用程序使用此模式."
+            编辑时信息 = "45551, 0, 0, 0">
+}

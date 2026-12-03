@@ -1,0 +1,183 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.高级图片框
+
+类 安卓高级图片框 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "仅供内部使用,请使用\"高级图片框\"." 编辑时信息 = "16AFE9, 0, 0, 0"
+        @别名 = "com.github.chrisbanes.photoview.PhotoView" @安卓.外部库 = "lib\\photoView-2.0.0.jar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-annotations-28.0.0.jar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-core-utils-28.0.0.aar" @安卓.编译时系统需求 = 28>
+
+类 高级图片框 <公开 基础类 = 图片框 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于展示图片的组件,支持各种手势的响应,例如双指捏合缩放图片,双击放大图片等等."
+        注释 = "开源地址：https://github.com/Baseflow/PhotoView" 编辑时信息 = "122FED, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = @安卓高级图片框\nicon = \"icon\\PhotoView.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (高级图片框, PhotoView, @dt<安卓高级图片框>)
+
+    方法 缩放手势启用 <公开 属性读 类型 = 逻辑型 注释 = "获取当前高级图片框是否启用了手势缩放." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPhotoView ().isZoomEnabled ()
+    }
+
+    方法 缩放手势启用 <公开 属性写 注释 = "设置当前高级图片框是否启用手势缩放功能.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetPhotoView ().setZoomable (@<启用>);
+    }
+
+    方法 缩放效果持续时长 <公开 注释 = "设置此图片框的缩放效果所持续的时长,如不设置则默认200毫秒.">
+    参数 时长 <类型 = 整数 注释 = "效果持续的时间,单位:毫秒.">
+    {
+        @ GetPhotoView ().setZoomTransitionDuration (@<时长>);
+    }
+
+    方法 当前缩放比 <公开 属性读 类型 = 小数 注释 = "获取当前高级图片框所显示图片的缩放比例." @禁止流程检查 = 真>
+    {
+        @ return (double)GetPhotoView ().getScale ();
+    }
+
+    方法 最小缩放比 <公开 属性读 类型 = 小数 注释 = "获取当前高级图片框所使用的最小缩放百分比." @禁止流程检查 = 真>
+    {
+        @ return (double)GetPhotoView ().getMinimumScale ();
+    }
+
+    方法 最小缩放比 <公开 属性写 注释 = "设置当前高级图片框所使用的最小缩放百分比.">
+    参数 缩放比 <类型 = 小数 注释 = "不设置则默认为1.0,表示最小缩放级别为原图大小." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetPhotoView ().setMinimumScale ((float)@<缩放比>))
+    }
+
+    方法 中等缩放比 <公开 属性读 类型 = 小数 注释 = "获取当前高级图片框所使用的中等缩放百分比." @禁止流程检查 = 真>
+    {
+        @ return (double)GetPhotoView ().getMediumScale ();
+    }
+
+    方法 中等缩放比 <公开 属性写 注释 = "设置当前高级图片框所使用的中等缩放百分比.">
+    参数 缩放比 <类型 = 小数 注释 = "不设置则默认为1.75." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetPhotoView ().setMediumScale ((float)@<缩放比>))
+    }
+
+    方法 最大缩放比 <公开 属性读 类型 = 小数 注释 = "获取当前高级图片框所使用的最大缩放百分比." @禁止流程检查 = 真>
+    {
+        @ return (double)GetPhotoView ().getMaximumScale ();
+    }
+
+    方法 最大缩放比 <公开 属性写 注释 = "设置当前高级图片框所使用的最大缩放百分比.">
+    参数 缩放比 <类型 = 小数 注释 = "不设置则默认为3.0,表示最大缩放级别为原图的3倍大小." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetPhotoView ().setMaximumScale ((float)@<缩放比>))
+    }
+
+    方法 置当前旋转角度 <公开 注释 = "设置图片的旋转角度,将会覆盖原有旋转角度,如果需要相对旋转请使用\"旋转指定角度\".">
+    参数 旋转角度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetPhotoView ().setRotationTo ((float)@<旋转角度>))
+    }
+
+    方法 旋转指定角度 <公开 注释 = "相对于图片当前的旋转角度继续旋转指定角度.">
+    参数 旋转角度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetPhotoView ().setRotationBy ((float)@<旋转角度>))
+    }
+
+    方法 取显示区域 <公开 类型 = 小数矩形类 注释 = "获取当前高级图片框中图片的显示区域." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetPhotoView ().getDisplayRect ()
+    }
+
+    方法 取显示矩阵 <公开 注释 = "获取当前高级图片框中图片的显示矩阵." 编辑时信息 = "41551, 0, 0, 0" @嵌入式方法 = "">
+    参数 缓冲对象 <类型 = 矩阵类 注释 = "获取结果将会置入此缓冲对象中." 编辑时信息 = "41551, 0, 0, 0">
+    {
+        @ @sn<this>.GetPhotoView ().getDisplayMatrix (@<缓冲对象>)
+    }
+
+    方法 置显示矩阵 <公开 注释 = "设置当前高级图片框中图片所使用的显示矩阵.">
+    参数 显示矩阵 <类型 = 矩阵类 注释 = "图片的显示矩阵." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetPhotoView ().setDisplayMatrix (@<显示矩阵>) )
+    }
+
+    方法 置图片缩放 <公开 注释 = "设置当前图片框所显示图片的缩放比例." 注释 = "默认以所显示图片的中心位置为缩放原点进行放大或缩小.">
+    参数 缩放比 <类型 = 小数 注释 = "1.0表示原图大小." @常量参数 = 真>
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用缩放动画." @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetPhotoView ().setScale ((float)@<缩放比>, @<动画>))
+    }
+
+    方法 置图片原点缩放 <公开 注释 = "设置当前图片框所显示图片的缩放比例,本方法可自定义缩放操作的原点位置.">
+    参数 缩放比 <类型 = 小数 注释 = "1.0表示原图大小." @常量参数 = 真>
+    参数 水平原点 <类型 = 小数 注释 = "所欲进行缩放操作的水平原点位置." @常量参数 = 真>
+    参数 垂直原点 <类型 = 小数 注释 = "所欲进行缩放操作的垂直原点位置." @常量参数 = 真>
+    参数 动画 <类型 = 逻辑型 注释 = "是否启用缩放动画." @常量参数 = 真 @默认值 = 假>
+    {
+        @ @m<RUN_UI_ACTION> (GetPhotoView ().setScale ((float)@<缩放比>, (float)@<水平原点>, (float)@<垂直原点>, @<动画>))
+    }
+
+    方法 支持显示矩阵改变监听 <公开 属性写 注释 = "设置是否监听此图片框所显示图片的矩阵改变事件.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        如果 (启用)
+        {
+            @ GetPhotoView ().setOnMatrixChangeListener (new com.github.chrisbanes.photoview.OnMatrixChangedListener(){
+            @     @Override 
+            @     public void onMatrixChanged(android.graphics.RectF rect) {
+            @         @<显示矩阵已改变>(rect);
+            @     }
+            @ });
+        }
+        否则
+        {
+            @ GetPhotoView ().setOnMatrixChangeListener (null);
+        }
+
+    }
+
+    方法 支持图片点击监听 <公开 属性写 注释 = "设置是否监听此图片框中图片被点击的事件.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        如果 (启用)
+        {
+            @ GetPhotoView ().setOnPhotoTapListener (new com.github.chrisbanes.photoview.OnPhotoTapListener(){
+            @     @Override 
+            @     public void onPhotoTap(android.widget.ImageView view, float x, float y) {
+            @         @<图片被点击>((double)x, (double)y);
+            @     }
+            @ });
+        }
+        否则
+        {
+            @ GetPhotoView ().setOnPhotoTapListener (null);
+        }
+
+    }
+
+    方法 支持外部点击监听 <公开 属性写 注释 = "设置是否监听此图片框所显示图片之外的区域被点击的事件.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        如果 (启用)
+        {
+            @ GetPhotoView ().setOnOutsidePhotoTapListener (new com.github.chrisbanes.photoview.OnOutsidePhotoTapListener(){
+            @     @Override 
+            @     public void onOutsidePhotoTap(android.widget.ImageView view) {
+            @         @<外部被点击>();
+            @     }
+            @ });
+        }
+        否则
+        {
+            @ GetPhotoView ().setOnOutsidePhotoTapListener (null);
+        }
+
+    }
+
+    方法 显示矩阵已改变 <公开 定义事件 类型 = 整数 注释 = "当此图片框中显示图片的显示矩阵发生变化时将会响应本事件.">
+    参数 当前区域 <类型 = 小数矩形类>
+
+    方法 图片被点击 <公开 定义事件 类型 = 整数 注释 = "当此图片框中的图片被点击时将会响应本事件." 注释 = "注意:如果用户点击了未显示图片的区域本事件将不会响应.">
+    参数 水平位置 <类型 = 小数 注释 = "用户点击的水平位置.">
+    参数 垂直位置 <类型 = 小数 注释 = "用户点击的垂直位置.">
+
+    方法 外部被点击 <公开 定义事件 类型 = 整数 注释 = "当此图片框中所显示图片之外的区域被点击时将会响应本事件.">
+}

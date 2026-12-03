@@ -1,0 +1,163 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.嵌套滚动容器 <注释 = "提供支持嵌套滚动的容器组件.">
+
+类 安卓嵌套滚动容器 <基础类 = 安卓窗口容器组件 注释 = "安卓嵌套滚动容器基础类,仅供内部使用." 编辑时信息 = "DEFF2, 0, 0, 0" @文档 = "category = \"窗口组件.辅助类\""
+        @别名 = "android.support.v4.widget.NestedScrollView"
+        @扩展属性表 = "androidx_native_class=\"androidx.core.widget.NestedScrollView\"">
+
+类 安卓嵌套滚动容器本地类 <公开 基础类 = 安卓嵌套滚动容器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "仅供内部使用,请使用\"嵌套滚动容器\"." 折叠 编辑时信息 = "102FEF, 0, 0, 0"
+        @强制依赖 = "兼容系列基础类\n高级兼容系列基础类" @禁止创建对象 = 真 @安卓.使用D8生成DEX = 真>
+{
+
+    # @begin
+    #
+    # public @dt<安卓嵌套滚动容器本地类>(android.content.Context context) {
+    #     super(context);
+    # }
+    #
+    # public @dt<安卓嵌套滚动容器本地类>(android.content.Context context, android.util.AttributeSet attrs) {
+    #     super(context, attrs);
+    # }
+    #
+    # public @dt<安卓嵌套滚动容器本地类>(android.content.Context context, android.util.AttributeSet attrs, int defStyleAttr) {
+    #     super(context, attrs, defStyleAttr);
+    # }
+    #
+    # @end
+}
+
+类 嵌套滚动容器 <公开 基础类 = 帧布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "支持嵌套滑动的容器组件,使用此容器组件嵌套的子组件或父组件均会自动支持嵌套滑动功能." 编辑时信息 = "D9547, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = @安卓嵌套滚动容器本地类\none_child_enabled = true\nadd_child_enabled = true\n\nself\n{\n    attr\n    {\n        name = overScrollMode\n        shown_name = \"越界阴影模式\"\n        desc = \"指定本组件滑动至尽头时持续滑动时的阴影模式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = always\n            shown_name = \"总是显示\"\n            desc = \"指定越界滚动后总是显示阴影\"\n        }\n\n        item\n        {\n            name = ifContentScrolls\n            shown_name = \"仅内容超出显示\"\n            desc = \"指定越界滚动后仅在内容超出可滚动时显示阴影\"\n        }\n\n        item\n        {\n            name = never\n            shown_name = \"隐藏\"\n            desc = \"指定越界滚动时不显示任何阴影\"\n        }\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (嵌套滚动容器, NestedScrollView, @dt<安卓嵌套滚动容器本地类>)
+    # 属性 ---
+
+    方法 越界阴影模式 <公开 属性写 注释 = "设置当前滚动容器的越界滚动时的阴影模式.">
+    参数 模式 <类型 = 越界阴影模式>
+    {
+        @ GetNestedScrollView().setOverScrollMode(@<模式>);
+    }
+
+    方法 越界阴影模式 <公开 属性读 类型 = 越界阴影模式 注释 = "获取当前滚动容器的越界滚动时的阴影模式." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNestedScrollView().getOverScrollMode()
+    }
+
+    方法 最大可滚动次数 <公开 属性读 类型 = 整数 注释 = "返回此组件可使用\"光标上下滚动\"的最大次数." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNestedScrollView().getMaxScrollAmount()
+    }
+
+    方法 嵌套滚动轴 <公开 属性读 类型 = 整数 注释 = "获取此组件的嵌套滚动轴." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNestedScrollView().getNestedScrollAxes()
+    }
+
+    方法 内容拉伸填充 <公开 属性读 类型 = 逻辑型 注释 = "返回是否拉伸此组件以填充整个视区." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNestedScrollView().isFillViewport()
+    }
+
+    方法 内容拉伸填充 <公开 属性写 注释 = "设置是否拉伸此组件以填充整个视区.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNestedScrollView ().setNestedScrollingEnabled (@<启用>) )
+    }
+
+    方法 支持嵌套滚动 <公开 属性读 类型 = 逻辑型 注释 = "返回此组件是否已启用嵌套滚动." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNestedScrollView().isNestedScrollingEnabled()
+    }
+
+    方法 支持嵌套滚动 <公开 属性写 注释 = "设置是否启用嵌套滚动机制,默认启用.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNestedScrollView ().setNestedScrollingEnabled (@<启用>) )
+    }
+
+    方法 支持平滑滚动 <公开 属性读 类型 = 逻辑型 注释 = "返回此组件是否已启用平滑滚动效果." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNestedScrollView().isSmoothScrollingEnabled()
+    }
+
+    方法 支持平滑滚动 <公开 属性写 注释 = "设置此组件是否启用平滑滚动效果.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNestedScrollView ().setSmoothScrollingEnabled (@<启用>) )
+    }
+
+    方法 支持滚动监听 <公开 属性写 注释 = "定义当前滚动容器是否开始监听滚动事件." @java.导入.安卓X忽略 = "android.support.v4.widget.NestedScrollView"
+            @java.导入.安卓X = "androidx.core.widget.NestedScrollView">
+    参数 监听 <类型 = 逻辑型>
+    {
+        如果 (监听)
+        {
+            @ GetNestedScrollView().setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener(){
+            @     @Override public void onScrollChange(NestedScrollView nestedScrollView, int i, int i1, int i2, int i3) {
+            @         @<滚动位置改变>(i,i1,i2,i3);
+            @     }
+            @ });
+        }
+        否则
+        {
+            @ GetNestedScrollView().setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener)null);
+        }
+    }
+
+    # 方法 ---
+
+    方法 上下滚动 <公开 注释 = "处理所指定的光标上下键滚动操作,进行对应的滚动.">
+    参数 滚动方向 <类型 = 整数 注释 = "-1:向上滚动; 1:向下滚动" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNestedScrollView ().arrowScroll (@<滚动方向> < 0 ? android.view.View.FOCUS_UP : android.view.View.FOCUS_DOWN) )
+    }
+
+    方法 按键滚动 <公开 注释 = "解析所指定的按键事件,进行对应的滚动.">
+    参数 按键事件 <类型 = 按键事件类 注释 = "提供所欲处理的按键事件对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNestedScrollView ().executeKeyEvent (@<按键事件>) )
+    }
+
+    方法 扫动滚动 <公开 注释 = "处理所指定的扫动操作,进行对应的滚动.">
+    参数 垂直速度 <类型 = 整数 注释 = "扫动所触发的Y向滚动初始速度." 注释 = "正数表示扫动方向为从上到下,此时本组件的内容将向上滚动." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNestedScrollView ().fling (@<垂直速度>) )
+    }
+
+    方法 首尾滚动 <公开 注释 = "处理所指定的Home/End键滚动操作,进行对应的滚动.">
+    参数 滚动方向 <类型 = 整数 注释 = "-1:向上滚动滚动到首部; 1:向下滚动到尾部" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNestedScrollView ().fullScroll (@<滚动方向> < 0 ? android.view.View.FOCUS_UP : android.view.View.FOCUS_DOWN) )
+    }
+
+    方法 翻页滚动 <公开 注释 = "处理所指定的PageUp/PageDown键滚动操作,进行对应的滚动.">
+    参数 滚动方向 <类型 = 整数 注释 = "-1:向上滚动一页; 1:向下滚动一页" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNestedScrollView ().pageScroll (@<滚动方向> < 0 ? android.view.View.FOCUS_UP : android.view.View.FOCUS_DOWN) )
+    }
+
+    方法 平滑滚动内容 <公开 注释 = "将组件中的内容相对平滑滚动所指定的偏移量" 注释 = "注意本操作针对组件内容而不是组件自身">
+    参数 水平滚动量 <类型 = 整数 注释 = "提供水平方向欲滚动的增量,该增量值加上当前水平滚动位置即为最终滚到到的水平位置,单位像素." @常量参数 = 真>
+    参数 垂直滚动量 <类型 = 整数 注释 = "提供垂直方向欲滚动的增量,该增量值加上当前垂直滚动位置即为最终滚到到的垂直位置,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNestedScrollView ().smoothScrollBy (@<水平滚动量>, @<垂直滚动量>) )
+    }
+
+    方法 平滑滚动内容到 <公开 注释 = "将组件中的内容平滑滚到到所指定位置" 注释 = "注意本操作针对组件内容而不是组件自身">
+    参数 欲滚动到水平位置 <类型 = 整数 注释 = "提供欲滚动到的水平位置,单位像素." @常量参数 = 真>
+    参数 欲滚动到垂直位置 <类型 = 整数 注释 = "提供欲滚动到的垂直位置,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNestedScrollView ().smoothScrollTo (@<欲滚动到水平位置>, @<欲滚动到垂直位置>) )
+    }
+
+    # 事件 ---
+
+    方法 滚动位置改变 <公开 定义事件 类型 = 整数 注释 = "当此组件的滚动位置发生改变时本事件将被发送.">
+    参数 当前水平位置 <类型 = 整数 注释 = "本次滚动至该水平位置.">
+    参数 当前垂直位置 <类型 = 整数 注释 = "本次滚动至该水平位置.">
+    参数 先前水平位置 <类型 = 整数 注释 = "在本次事件发生之前的水平位置.">
+    参数 先前垂直位置 <类型 = 整数 注释 = "在本次事件发生之前的垂直位置">
+}

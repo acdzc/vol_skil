@@ -1,0 +1,564 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "安卓窗口组件自定义支持部分">
+
+类 "// 尺寸测量类型" <公开 注释 = "  用作记录在\"自定义安卓窗口组件\"的\"通知_测量尺寸\"方法中测量" 注释 = "自定义组件尺寸时的相关需求类型."
+        @文档 = "category = \"窗口组件.自定义组件.辅助类\"" @常量类 = 整数>
+{
+    常量 未指定 <公开 值 = @android.view.View.MeasureSpec.UNSPECIFIED 注释 = "没有具体要求,组件可以返回任意测量尺寸." 编辑时信息 = "0, 137764, 0, 0">
+    常量 精确 <公开 值 = @android.view.View.MeasureSpec.EXACTLY 注释 = "组件所返回的测量尺寸必须等于所提供的尺寸." 编辑时信息 = "0, 137764, 0, 0">
+    常量 最大 <公开 值 = @android.view.View.MeasureSpec.AT_MOST 注释 = "组件所返回的测量尺寸不能大于所提供的尺寸." 编辑时信息 = "0, 137764, 0, 0">
+}
+
+# ---
+
+类 安卓自定义窗口组件 <公开 基础类 = 安卓窗口组件 注释 = "用作用户自行定义安卓窗口组件时所使用的基础类." 注释 = "本类仅用作系统内部使用." @文档 = "category = \"窗口组件.自定义组件\""
+        @禁止创建对象 = 真>
+{
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # public interface CallbackListenner {
+    #     void onMeasure (boolean blNeedMeasureWidth, boolean blNeedMeasureHeight, @dt<尺寸类> sizeMeasure);
+    #     void onSizeChanged (int w, int h, int oldw, int oldh);
+    #     void onDraw (android.graphics.Canvas canvas);
+    #     boolean onTrackballEvent (android.view.MotionEvent event);
+    #     boolean onKeyEvent (int notifyType, int keyCode, android.view.KeyEvent event);
+    #     boolean onTouchEvent (android.view.MotionEvent event);
+    #     boolean onGenericMotionEvent (android.view.MotionEvent event);
+    #     void onFocusChanged (boolean gainFocus, int direction, android.graphics.Rect previouslyFocusedRect);
+    #     void onWindowFocusChanged (boolean hasFocus);
+    #     void onAttachedToWindow ();
+    #     void onDetachedFromWindow ();
+    #     void onWindowVisibilityChanged (int visibility);
+    # }
+    #
+    # public void setCallbackListenner (CallbackListenner callback) {
+    #     m_callback = callback;
+    # }
+    #
+    # CallbackListenner m_callback;
+    # @dt<尺寸类> m_sizeMeasure = new @dt<尺寸类> ();
+    #
+    # //--
+    #
+    # public @sn<current_class> (android.content.Context context) {
+    #     this (context, null, 0);
+    # }
+    #
+    # public @sn<current_class> (android.content.Context context, android.util.AttributeSet attrs) {
+    #     this (context, attrs, 0);
+    # }
+    #
+    # public @sn<current_class> (android.content.Context context, android.util.AttributeSet attrs, int defStyle) {
+    #     super (context, attrs, defStyle);
+    # }
+    #
+    # private static int myGetDefaultSize (int size, int specMode, int specSize) {
+    #     switch (specMode) {
+    #         case MeasureSpec.AT_MOST:
+    #             return Math.min (size, specSize);
+    #         case MeasureSpec.EXACTLY:
+    #             return specSize;
+    #         // case MeasureSpec.UNSPECIFIED:
+    #         default:
+    #             return size;
+    #     }
+    # }
+    #
+    # @Override protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+    #     // 获得测量参数
+    #     final int widthMode = android.view.View.MeasureSpec.getMode (widthMeasureSpec);  
+    #     final int widthSpec = android.view.View.MeasureSpec.getSize (widthMeasureSpec);
+    #     final int heightMode = android.view.View.MeasureSpec.getMode (heightMeasureSpec);  
+    #     final int heightSpec = android.view.View.MeasureSpec.getSize (heightMeasureSpec);
+    #
+    #     // 计算默认的新内容尺寸
+    #     int nNewWidth = myGetDefaultSize (getSuggestedMinimumWidth (), widthMode, widthSpec);
+    #     int nNewHeight = myGetDefaultSize (getSuggestedMinimumHeight (), heightMode, heightSpec);
+    #
+    #     if (m_callback != null) {
+    #         final boolean blNeedMeasureWidth = (widthMode != android.view.View.MeasureSpec.EXACTLY);
+    #         final boolean blNeedMeasureHeight = (heightMode != android.view.View.MeasureSpec.EXACTLY);
+    #
+    #         if (blNeedMeasureWidth || blNeedMeasureHeight) {
+    #             // 计算内容的实际尺寸
+    #             m_sizeMeasure.@n<尺寸类.宽度> = m_sizeMeasure.@n<尺寸类.高度> = -1;  // 为-1表示使用默认尺寸
+    #             m_callback.onMeasure (blNeedMeasureWidth, blNeedMeasureHeight, m_sizeMeasure);
+    #
+    #             // 获得所测量出来的新宽度
+    #             if (blNeedMeasureWidth && m_sizeMeasure.@n<尺寸类.宽度> >= 0) {
+    #                 nNewWidth = m_sizeMeasure.@n<尺寸类.宽度> + getPaddingLeft () + getPaddingRight ();
+    #
+    #                 if (widthMode == android.view.View.MeasureSpec.AT_MOST && nNewWidth > widthSpec)
+    #                     nNewWidth = widthSpec;
+    #             }
+    #
+    #             // 获得所测量出来的新高度
+    #             if (blNeedMeasureHeight && m_sizeMeasure.@n<尺寸类.高度> >= 0) {
+    #                 nNewHeight = m_sizeMeasure.@n<尺寸类.高度> + getPaddingTop () + getPaddingBottom ();
+    #
+    #                 if (heightMode == android.view.View.MeasureSpec.AT_MOST && nNewHeight > heightSpec)
+    #                     nNewHeight = heightSpec;
+    #             }
+    #         }
+    #     }
+    #
+    #     setMeasuredDimension (nNewWidth, nNewHeight);
+    # }
+    #
+    # @Override protected void onSizeChanged (int w, int h, int oldw, int oldh) {
+    #     super.onSizeChanged (w, h, oldw, oldh);
+    #     if (m_callback != null)
+    #         m_callback.onSizeChanged (w, h, oldw, oldh);
+    # }
+    #
+    # @Override protected void onDraw (android.graphics.Canvas canvas) {
+    #     super.onDraw (canvas);
+    #     if (m_callback != null)
+    #         m_callback.onDraw (canvas);
+    # }
+    #
+    # @Override public boolean onTrackballEvent (android.view.MotionEvent event) {
+    #     if (m_callback != null && m_callback.onTrackballEvent (event))
+    #         return true;
+    #     return super.onTrackballEvent (event);
+    # }
+    #
+    # @Override public boolean onKeyDown (int keyCode, android.view.KeyEvent event) {
+    #     if (m_callback != null && m_callback.onKeyEvent (@<按键通知类型.被按下>, keyCode, event))
+    #         return true;
+    #     return super.onKeyDown (keyCode, event);
+    # }
+    #
+    # @Override public boolean onKeyLongPress (int keyCode, android.view.KeyEvent event) {
+    #     if (m_callback != null && m_callback.onKeyEvent (@<按键通知类型.被长按>, keyCode, event))
+    #         return true;
+    #     return super.onKeyLongPress (keyCode, event);
+    # }
+    #
+    # @Override public boolean onKeyMultiple (int keyCode, int repeatCount, android.view.KeyEvent event) {
+    #     if (m_callback != null && m_callback.onKeyEvent (@<按键通知类型.多重按键>, keyCode, event))
+    #         return true;
+    #     return super.onKeyMultiple (keyCode, repeatCount, event);
+    # }
+    #
+    # @Override public boolean onKeyShortcut (int keyCode, android.view.KeyEvent event) {
+    #     if (m_callback != null && m_callback.onKeyEvent (@<按键通知类型.快捷键被按下>, keyCode, event))
+    #         return true;
+    #     return super.onKeyShortcut (keyCode, event);
+    # }
+    #
+    # @Override public boolean onKeyUp (int keyCode, android.view.KeyEvent event) {
+    #     if (m_callback != null && m_callback.onKeyEvent (@<按键通知类型.被放开>, keyCode, event))
+    #         return true;
+    #     return super.onKeyUp (keyCode, event);
+    # }
+    #
+    # @Override public boolean onTouchEvent (android.view.MotionEvent event) {
+    #     if (m_callback != null && m_callback.onTouchEvent (event))
+    #         return true;
+    #     return super.onTouchEvent (event);
+    # }
+    #
+    # @Override public boolean onGenericMotionEvent (android.view.MotionEvent event) {
+    #     if (m_callback != null && m_callback.onGenericMotionEvent (event))
+    #         return true;
+    #     return super.onGenericMotionEvent (event);
+    # }
+    #
+    # @Override protected void onFocusChanged (boolean gainFocus, int direction, android.graphics.Rect previouslyFocusedRect) {
+    #     super.onFocusChanged (gainFocus, direction, previouslyFocusedRect);
+    #     if (m_callback != null)
+    #         m_callback.onFocusChanged (gainFocus, direction, previouslyFocusedRect);
+    # }
+    #
+    # @Override public void onWindowFocusChanged (boolean hasFocus) {
+    #     super.onWindowFocusChanged (hasFocus);
+    #     if (m_callback != null)
+    #         m_callback.onWindowFocusChanged (hasFocus);
+    # }
+    #
+    # @Override protected void onAttachedToWindow () {
+    #     super.onAttachedToWindow ();
+    #     if (m_callback != null)
+    #         m_callback.onAttachedToWindow ();
+    # }
+    #
+    # @Override protected void onDetachedFromWindow () {
+    #     super.onDetachedFromWindow ();
+    #     if (m_callback != null)
+    #         m_callback.onDetachedFromWindow ();
+    # }
+    #
+    # @Override protected void onWindowVisibilityChanged (int visibility) {
+    #     super.onWindowVisibilityChanged (visibility);
+    #     if (m_callback != null)
+    #         m_callback.onWindowVisibilityChanged (visibility);
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 自定义窗口组件 <公开 基础类 = 窗口组件 注释 = "火山自定义窗口组件的基础类" @文档 = "category = \"窗口组件.自定义组件\""
+        @安卓.窗口组件.布局配置 = "native_class = \"@安卓自定义窗口组件\"" @禁止创建对象 = 真>
+{
+
+    # @ @m<DEFINE_ABS_CONTROL2> (自定义窗口组件, CustomControl, @dt<安卓自定义窗口组件>)
+    #
+    # 通知 ---
+
+    方法 通知_测量内容尺寸 <公开 注释 = "  通知继承类需要测量并返回本组件中当前内容的实际尺寸(注意不包括组件内" 注释 = "或外边距),所测量出来的结果尺寸需要存储到\"结果尺寸\"参数中."
+            注释 = "  在本方法中也可以不修改\"结果尺寸\"参数中的宽度/高度,此时表示对应的宽" 注释 = "度/高度将会使用默认尺寸." @虚拟方法 = 可覆盖>
+    参数 需要测量内容宽度 <类型 = 逻辑型 注释 = "指定是否需要测量内容宽度,为假则不用测量并填写内容宽度.">
+    参数 需要测量内容高度 <类型 = 逻辑型 注释 = "指定是否需要测量内容高度,为假则不用测量并填写内容高度.">
+    参数 结果尺寸 <类型 = 尺寸类 注释 = "用作存储所测量出来的组件实际内容尺寸(注意不包括组件内/外边距)">
+
+    方法 通知_尺寸被改变 <公开 注释 = "通知继承类当前组件的尺寸已经被改变" @虚拟方法 = 可覆盖>
+    参数 最新宽度 <类型 = 整数 注释 = "提供本组件当前的最新宽度">
+    参数 最新高度 <类型 = 整数 注释 = "提供本组件当前的最新高度">
+    参数 先前宽度 <类型 = 整数 注释 = "提供本组件当前的先前宽度,如果本组件刚刚加入窗口,则本参数值为0.">
+    参数 先前高度 <类型 = 整数 注释 = "提供本组件当前的先前高度,如果本组件刚刚加入窗口,则本参数值为0.">
+
+    方法 通知_绘制内容 <公开 注释 = "通知继承类需要绘制本组件中的内容" @虚拟方法 = 可覆盖>
+    参数 画板对象 <类型 = 画板类 注释 = "提供用作绘制的画板">
+
+    方法 通知_按键事件 <公开 类型 = 逻辑型 注释 = "当用户在本组件上使用设备真实/虚拟按键进行输入时,本方法被调用." 返回值注释 = "返回真表示本通知已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 通知类型 <类型 = 按键通知类型 注释 = "提供具体的按键通知类型">
+    参数 按键代码 <类型 = 整数 注释 = "提供按键的代码值,可能的代码值请见\"按键代码类\"中定义的常量表.">
+    参数 按键输入事件 <类型 = 按键事件类 注释 = "提供具体的按键输入事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_轨迹球事件 <公开 类型 = 逻辑型 注释 = "当用户基于轨迹球在本组件内进行输入时,本方法被调用." 返回值注释 = "返回真表示本通知已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 轨迹球动作事件 <类型 = 动作事件类 注释 = "提供具体的轨迹球动作信息">
+    {
+        返回 (假)
+    }
+
+    方法 通知_通用动作事件 <公开 类型 = 逻辑型 注释 = "  当用户在本组件上使用除开按键/触摸屏/鼠标/轨迹球以外的设备进行输入" 注释 = "时(譬如游戏控制杆等),本方法被调用."
+            返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 通用动作事件 <类型 = 动作事件类 注释 = "提供具体的通用动作事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_被触摸 <公开 类型 = 逻辑型 注释 = "当用户触摸了本组件所在区域时,本方法被调用." 返回值注释 = "返回真表示本通知已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 触摸动作事件 <类型 = 动作事件类 注释 = "提供具体的被触摸动作信息">
+    {
+        返回 (假)
+    }
+
+    方法 通知_焦点被改变 <公开 注释 = "当本组件的焦点状态发生改变后,本方法被调用." @虚拟方法 = 可覆盖>
+    参数 是否获得焦点 <类型 = 逻辑型 注释 = "  为真表示本组件获得了焦点,为假表示失去了焦点.">
+    参数 焦点移动方向 <类型 = 组件焦点移动方向 注释 = "  当本组件的焦点变化是因为方向键导航引起的时候,提供具体" 注释 = "的焦点移动方向.">
+    参数 先前焦点矩形 <类型 = 矩形类 注释 = "  当本组件的焦点变化是因为方向键导航引起的时候,提供先前" 注释 = "焦点组件所处的矩形坐标位置(相对本组件的左上角)." 注释 = "  注意: 如果没有此信息,本参数值键为空对象.">
+
+    方法 通知_挂接到窗口 <公开 注释 = "当本组件挂接进窗口后发送本通知." 注释 = "组件可以在此通知中进行绘制前的相关初始化操作." 注释 = "本通知必定在\"通知_绘制内容\"和\"通知_测量内容尺寸\"通知前被发送."
+            注释 = "本通知与\"通知_从窗口脱离\"对应发送." @虚拟方法 = 可覆盖>
+
+    方法 通知_从窗口脱离 <公开 注释 = "当本组件从所处窗口脱离后发送本通知." 注释 = "组件可以在此通知中进行绘制后的相关善后清理操作." 注释 = "本通知与\"通知_挂接到窗口\"对应发送." @虚拟方法 = 可覆盖>
+
+    方法 通知_所处窗口焦点改变 <公开 注释 = "当本组件所处窗口的焦点状态发生改变后,本方法被调用." 注释 = "一般情况下,处于被激活状态(\"窗口类.通知_被激活\"方法被调用)的窗口都会拥有焦点," 注释 = "以下情况除外:"
+            注释 = "  1. 该窗口自身显示了一个对话框或者弹出窗口;" 注释 = "  2. 安卓系统显示了一个系统窗口(譬如系统通知面板/系统警告窗口等),此时该窗口" 注释 = "将临时失去焦点但是不会失去被激活状态." @虚拟方法 = 可覆盖>
+    参数 是否获得焦点 <类型 = 逻辑型 注释 = "提供本组件所处窗口当前是否获得了焦点">
+
+    方法 通知_所处窗口可视改变 <公开 注释 = "  当本组件所处窗口的可视状态发生改变后,本方法被调用." 注释 = "  注意: 本通知仅当所处窗口的可视状态发生改变时被发送,而当所处"
+            注释 = "窗口被其它窗口完全遮盖时,并不会发送此通知." @虚拟方法 = 可覆盖>
+    参数 当前可视状态 <类型 = 组件可视状态 注释 = "提供本组件所处窗口的当前最新可视状态">
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # // 挂接相关事件
+    # @Override protected void OnInitView (android.content.Context context, Object objInitData) {
+    #     super.OnInitView (context, objInitData);
+    #
+    #     GetCustomControl ().setCallbackListenner (new @dt<安卓自定义窗口组件>.CallbackListenner () {
+    #             @Override public void onMeasure (boolean blNeedMeasureWidth, boolean blNeedMeasureHeight, @dt<尺寸类> sizeMeasure) {
+    #                 @<通知_测量内容尺寸> (blNeedMeasureWidth, blNeedMeasureHeight, sizeMeasure);
+    #             }
+    #
+    #             @Override public void onSizeChanged (int w, int h, int oldw, int oldh) {
+    #                 @<通知_尺寸被改变> (w, h, oldw, oldh);
+    #             }
+    #
+    #             @Override public void onDraw (android.graphics.Canvas canvas) {
+    #                 @<通知_绘制内容> (canvas);
+    #             }
+    #
+    #             @Override public boolean onTrackballEvent (android.view.MotionEvent event) {
+    #                 return @<通知_轨迹球事件> (event);
+    #             }
+    #
+    #             @Override public boolean onKeyEvent (int notifyType, int keyCode, android.view.KeyEvent event) {
+    #                 return @<通知_按键事件> (notifyType, keyCode, event);
+    #             }
+    #
+    #             @Override public boolean onTouchEvent (android.view.MotionEvent event) {
+    #                 return @<通知_被触摸> (event);
+    #             }
+    #
+    #             @Override public boolean onGenericMotionEvent (android.view.MotionEvent event) {
+    #                 return @<通知_通用动作事件> (event);
+    #             }
+    #
+    #             @Override public void onFocusChanged (boolean gainFocus, int direction, android.graphics.Rect previouslyFocusedRect) {
+    #                 @<通知_焦点被改变> (gainFocus, direction, previouslyFocusedRect);
+    #             }
+    #
+    #             @Override public void onWindowFocusChanged (boolean hasFocus) {
+    #                 @<通知_所处窗口焦点改变> (hasFocus);
+    #             }
+    #
+    #             @Override public void onAttachedToWindow () {
+    #                 @<通知_挂接到窗口> ();
+    #             }
+    #
+    #             @Override public void onDetachedFromWindow () {
+    #                 @<通知_从窗口脱离> ();
+    #             }
+    #
+    #             @Override public void onWindowVisibilityChanged (int visibility) {
+    #                 @<通知_所处窗口可视改变> (visibility);
+    #             } } );
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 安卓自定义窗口容器组件 <公开 注释 = "用作用户自行定义安卓窗口容器组件时所使用的基础类." 注释 = "本类仅用作系统内部使用." @文档 = "category = \"窗口组件.自定义组件\"" @禁止创建对象 = 真
+        @外部基础类 = "android.widget.LinearLayout">
+{
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # private @dt<线性布局器> m_layouter;
+    #
+    # public @sn<current_class> (android.content.Context context) {
+    #     this (context, null, 0);
+    # }
+    #
+    # public @sn<current_class> (android.content.Context context, android.util.AttributeSet attrs) {
+    #     this (context, attrs, 0);
+    # }
+    #
+    # public @sn<current_class> (android.content.Context context, android.util.AttributeSet attrs, int defStyle) {
+    #     super (context, attrs, defStyle);
+    #     setOrientation (android.widget.LinearLayout.VERTICAL);  // 将布局方向默认设置为纵向
+    #     m_layouter = new @dt<线性布局器> (context, this);
+    # }
+    #
+    # public @dt<线性布局器> GetLayouter () {
+    #     return m_layouter;
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 自定义窗口容器组件 <公开 基础类 = 窗口容器组件 注释 = "火山自定义窗口容器组件的基础类" 编辑时信息 = "115544, 0, 0, 0" @文档 = "category = \"窗口组件.自定义组件\""
+        @安卓.窗口组件.布局配置 = "native_class = \"@安卓自定义窗口容器组件\"" @禁止创建对象 = 真>
+{
+
+    # @ @m<DEFINE_ABS_CONTROL2> (自定义窗口容器组件, CustomContainerControl, @dt<安卓自定义窗口容器组件>)
+    #
+    # 属性 ---
+
+    方法 布局器 <公开 属性读 类型 = 线性布局器 注释 = "返回本组件所基于的线性布局器组件." 注释 = "用户自定义容器组件可以将自己的子组件组合后放入其中." @禁止流程检查 = 真>
+    {
+        @ return GetCustomContainerControl ().GetLayouter ();
+    }
+}
+
+# ===
+
+类 分隔线 <公开 基础类 = 自定义窗口组件 注释 = "  用作绘制横/纵向分隔线的窗口组件." 注释 = "  本组件用作演示如何定义自绘类自定义组件." 注释 = "  自定义方法: 类属性表内容照抄,首行宏定义照格式抄,"
+        注释 = "后面的内容根据需要自行书写." @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = \"@安卓自定义窗口组件\"\nicon = \"res\\Separator.bmp\"">
+{
+
+    # // 定义方法: 第1个参数等于类名,第2个参数为类名的英文名(自行随意提供),第3个参数不变.
+    # @ @m<DEFINE_CONTROL2> (分隔线, Separator, @dt<安卓自定义窗口组件>)
+    #
+    # 属性 ---
+
+    方法 画笔 <公开 属性读 类型 = 画笔类 注释 = "返回用作绘制线条的画笔对象">
+    {
+        返回 (成员_画笔对象)
+    }
+
+    方法 颜色 <公开 属性读 类型 = 整数 注释 = "返回线条当前所使用的颜色(注意包括透明度部分)">
+    {
+        返回 (成员_画笔对象.颜色)
+    }
+
+    方法 颜色 <公开 属性写 注释 = "设置线条当前所使用的颜色" @值细节类型 = 颜色>
+    参数 所欲设置的颜色 <类型 = 整数 注释 = "提供所欲设置的颜色值(注意包括透明度部分)">
+    {
+        成员_画笔对象.颜色 = 所欲设置的颜色
+        重新绘制 ()
+    }
+
+    方法 端点形状 <公开 属性读 类型 = 点形状类型 注释 = "返回线条端点的形状类型">
+    {
+        返回 (成员_画笔对象.点形状)
+    }
+
+    方法 端点形状 <公开 属性写 注释 = "设置线条端点的形状类型">
+    参数 所设置的形状类型 <类型 = 点形状类型 注释 = "提供所欲设置的形状类型">
+    {
+        成员_画笔对象.点形状 = 所设置的形状类型
+        重新绘制 ()
+    }
+
+    方法 宽度 <公开 属性读 类型 = 小数 注释 = "返回所设置的线条宽度值. 单位DP." 注释 = "注意:" 注释 = "  1. 如果宽度值设置为0,则画笔将进入极细模式,在此模式下," 注释 = "将始终绘制单像素宽度的线条;"
+            注释 = "  2. 有关\"DP\"单位的说明,请见\"尺寸单位.DP\"常量.">
+    {
+        返回 (成员_画笔对象.笔划宽度)
+    }
+
+    方法 宽度 <公开 属性写 注释 = "设置线条宽度值. 单位DP." 注释 = "注意:" 注释 = "  1. 如果宽度值设置为0,则画笔将进入极细模式,在此模式下," 注释 = "将始终绘制单像素宽度的线条;"
+            注释 = "  2. 有关\"DP\"单位的说明,请见\"尺寸单位.DP\"常量.">
+    参数 所欲设置的线条宽度 <类型 = 小数 注释 = "  提供所欲设置的笔划宽度值,单位DP. 如果为0,则画笔将进入" 注释 = "极细模式,在此模式下,将始终绘制单像素宽度的线条.">
+    {
+        成员_画笔对象.笔划宽度 = 所欲设置的线条宽度
+        重新绘制 ()
+    }
+
+    方法 纵向 <公开 属性读 类型 = 逻辑型 注释 = "返回当前所设置的分隔线方向.为真表示为纵向,为假表示为横向.">
+    {
+        返回 (成员_纵向线条)
+    }
+
+    方法 纵向 <公开 属性写 注释 = "设置分隔线的方向">
+    参数 所欲设置的方向 <类型 = 逻辑型 注释 = "用作指定分隔线的方向,为真表示为纵向,为假表示为横向.">
+    {
+        如果 (成员_纵向线条 != 所欲设置的方向)
+        {
+            成员_纵向线条 = 所欲设置的方向
+            重新布局 ()
+            // 重新绘制 ()
+        }
+    }
+
+    # 变量成员 ---
+
+    变量 成员_画笔对象 <类型 = 画笔类 注释 = "用作绘制线条的画笔对象" 点形状 = 方头 颜色 = 颜色类.灰色 笔划宽度 = 1>
+    变量 成员_纵向线条 <类型 = 逻辑型 注释 = "用作指定分隔线的方向,为真表示为纵向,为假表示为横向.">
+
+    # 内部方法 ---
+
+    方法 通知_测量内容尺寸 <公开 @虚拟方法 = 可覆盖>
+    参数 需要测量内容宽度 <类型 = 逻辑型>
+    参数 需要测量内容高度 <类型 = 逻辑型>
+    参数 结果尺寸 <类型 = 尺寸类>
+    {
+        如果 (成员_纵向线条)
+        {
+            如果 (需要测量内容宽度)
+            {
+                结果尺寸.宽度 = (整数)(DP到像素 (6) + 成员_画笔对象.笔划像素宽度)
+            }
+        }
+        否则
+        {
+            如果 (需要测量内容高度)
+            {
+                结果尺寸.高度 = (整数)(DP到像素 (6) + 成员_画笔对象.笔划像素宽度)
+            }
+        }
+    }
+
+    方法 通知_绘制内容 <公开 @虚拟方法 = 可覆盖>
+    参数 画板对象 <类型 = 画板类>
+    {
+        变量 起始点横坐标 <类型 = 小数>
+        变量 起始点纵坐标 <类型 = 小数>
+        变量 结束点横坐标 <类型 = 小数>
+        变量 结束点纵坐标 <类型 = 小数>
+        如果 (成员_纵向线条)
+        {
+            起始点横坐标 = (取宽度 () - 成员_画笔对象.笔划像素宽度) / 2
+            起始点纵坐标 = 0
+            结束点横坐标 = 起始点横坐标
+            结束点纵坐标 = 取高度 ()
+        }
+        否则
+        {
+            起始点横坐标 = 0
+            起始点纵坐标 = (取高度 () - 成员_画笔对象.笔划像素宽度) / 2
+            结束点横坐标 = 取宽度 ()
+            结束点纵坐标 = 起始点纵坐标
+        }
+
+        画板对象.画直线 (起始点横坐标, 起始点纵坐标, 结束点横坐标, 结束点纵坐标, 成员_画笔对象)
+    }
+
+    方法 "// 初始化内容" <注释 = "可以在本方法中对本组件的内容进行初始化" @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+
+        如果 (环境对象 属于 窗口)
+        {
+            成员_画笔对象.颜色 = ((窗口)环境对象).取主题颜色 (窗口.前景颜色)
+        }
+    }
+}
+
+# ===
+
+类 提示输入框 <公开 基础类 = 自定义窗口容器组件 注释 = "  组合了一个提示文本框和一个输入编辑框的自定义组合组件." 注释 = "  本组件用作演示如何定义组合类自定义组件."
+        注释 = "  自定义方法: 类属性表内容照抄,首行宏定义照格式抄,后面" 注释 = "的内容根据需要自行书写." 编辑时信息 = "126A98, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = \"@安卓自定义窗口容器组件\"\nicon = \"res\\TipEdit.bmp\"">
+{
+
+    # // 定义方法: 第1个参数等于类名,第2个参数为类名的英文名(自行随意提供),第3个参数不变.
+    # @ @m<DEFINE_CONTROL2> (提示输入框, TipEdit, @dt<安卓自定义窗口容器组件>)
+    #
+    # 属性 ---
+
+    方法 提示文本框 <公开 属性读 类型 = 文本框 注释 = "返回提示输入框中的文本框部分">
+    {
+        返回 (成员_提示文本框)
+    }
+
+    方法 内容编辑框 <公开 属性读 类型 = 编辑框 注释 = "返回提示输入框中用作输入内容的编辑框部分">
+    {
+        返回 (成员_输入编辑框)
+    }
+
+    # ---
+
+    变量 成员_提示文本框 <参考 类型 = 文本框>
+    变量 成员_输入编辑框 <参考 类型 = 编辑框>
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        成员_提示文本框 = 创建窗口组件 (文本框)
+        成员_提示文本框.置需求宽度 (窗口组件.填满父组件)
+
+        成员_输入编辑框 = 创建窗口组件 (编辑框)
+        成员_输入编辑框.置需求宽度 (窗口组件.填满父组件)
+
+        布局器.添加子组件 (成员_提示文本框)
+        布局器.添加子组件 (成员_输入编辑框)
+    }
+}
+
+#

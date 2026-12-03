@@ -1,0 +1,1087 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.MQTT <编辑时信息 = "52FFA, 0, 0, 0">
+
+类 MQTT服务器类 <公开 折叠 编辑时信息 = "1BAFE4, 0, 0, 0" @别名类型 = 本地类 @别名 = "mqtt.Server"
+        @服务器.导入 = "github.com/mochi-mqtt/server/v2 > mqtt\ngithub.com/mochi-mqtt/server/v2/listeners\ngithub.com/mochi-mqtt/server/v2/hooks/auth > mqAuth\ngithub.com/mochi-mqtt/server/v2/system > mqSystem\ngithub.com/mochi-mqtt/server/v2/packets"
+        @类用途 = 禁止创建对象>
+{
+    变量 信息 <公开 类型 = MQTT服务器信息类 注释 = "提供关于服务器的信息" @输出名 = "Info">
+    变量 日志 <公开 类型 = 结构化日志类 注释 = "用于记录服务器的日志信息" @输出名 = "Log">
+
+    方法 创建 <公开 静态 类型 = MQTT服务器类 @嵌入式方法 = "">
+    参数 选项设置 <类型 = MQTT服务器选项类 @默认值 = 空对象>
+    {
+        @ mqtt.New(@<选项设置>)
+    }
+
+    方法 允许所有连接 <公开 静态 类型 = 错误接口 注释 = "设置mqtt服务器允许所有连接进入." 注释 = "调用此方法时注意不要调用\"添加身份认证\"方法." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器类>
+    {
+        @ @<当前对象>.AddHook(new(mqAuth.AllowHook), nil)
+    }
+
+    方法 添加TCP监听器 <公开 静态 类型 = 错误接口 注释 = "向mqtt服务器添加一个tcp监听器,用于监听客户端连接." 返回值注释 = "成功返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器类>
+    参数 ID <类型 = 文本型 注释 = "监听id">
+    参数 地址 <类型 = 文本型 注释 = "提供欲监听的地址和端口,比如\":1883\".">
+    参数 TLS <类型 = TLS配置类 注释 = "配置tls,不需要留空即可." @默认值 = 空对象>
+    {
+        @ @<当前对象>.AddListener(listeners.NewTCP(listeners.Config{ID: @<ID>, Address: @<地址>,TLSConfig: @<TLS>}))
+    }
+
+    方法 添加套接字监听器 <公开 静态 类型 = 错误接口 注释 = "向mqtt服务器添加一个Unix套接字监听器,用于监听客户端连接." 返回值注释 = "成功返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器类>
+    参数 ID <类型 = 文本型>
+    参数 地址 <类型 = 文本型 注释 = "提供欲监听的地址和端口,比如\":1883\".">
+    参数 TLS <类型 = TLS配置类 注释 = "配置tls,不需要留空即可." @默认值 = 空对象>
+    {
+        @ @<当前对象>.AddListener(listeners.NewUnixSock(listeners.Config{ID: @<ID>, Address: @<地址>,TLSConfig: @<TLS>}))
+    }
+
+    方法 添加Websocket监听器 <公开 静态 类型 = 错误接口 注释 = "向mqtt服务器添加一个Websocket监听器,用于监听客户端连接." 返回值注释 = "成功返回空对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器类>
+    参数 ID <类型 = 文本型>
+    参数 地址 <类型 = 文本型 注释 = "提供欲监听的地址和端口,比如\":1883\".">
+    参数 TLS <类型 = TLS配置类 注释 = "配置tls,不需要留空即可." @默认值 = 空对象>
+    {
+        @ @<当前对象>.AddListener(listeners.NewWebsocket(listeners.Config{ID: @<ID>, Address: @<地址>,TLSConfig: @<TLS>}))
+    }
+
+    方法 添加网络监听器 <公开 静态 类型 = 错误接口 注释 = "向mqtt服务器添加一个网络监听器,用于监听客户端连接." 返回值注释 = "失败返回错误原因" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器类>
+    参数 ID <类型 = 文本型>
+    参数 监听器 <类型 = 网络监听器接口 注释 = "提供欲监听的地址和端口,比如\":1883\".">
+    {
+        @ @<当前对象>.AddListener(listeners.NewNet(@<ID>,@<监听器>))
+    }
+
+    方法 添加身份认证 <公开 静态 类型 = 错误接口 注释 = "添加身份验证,可用于设置账号密码登陆." 注释 = "调用此方法时注意不要同时调用\"允许所有连接\"方法." 返回值注释 = "失败返回错误原因" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器类>
+    参数 验证规则 <类型 = "MQTT身份验证规则类 []">
+    {
+        @ @<当前对象>.AddHook(new(mqAuth.Hook), &mqAuth.Options{Ledger: &mqAuth.Ledger{Auth: @<验证规则>}})
+    }
+
+    方法 添加Redis存储 <公开 静态 类型 = 错误接口 注释 = "用于为服务端提供数据持久性" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器类>
+    参数 地址 <类型 = 文本型 注释 = "提供Redis连接地址">
+    参数 账号 <类型 = 文本型 注释 = "提供redis账号">
+    参数 密码 <类型 = 文本型 注释 = "提供redis密码">
+    参数 数据库索引 <类型 = 整数 注释 = "默认为0" @默认值 = 0>
+    {
+        @ @<当前对象>.AddHook(new(mqttRedis.Hook), &mqttRedis.Options{Options: &rv8.Options{Addr: @<地址>,Username: @<账号>,Password: @<密码>,DB:@<数据库索引> }})
+    }
+
+    方法 运行 <公开 静态 类型 = 错误接口 注释 = "运行mqtt服务器" 返回值注释 = "失败返回错误原因" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器类>
+    {
+        @ @<当前对象>.Serve()
+    }
+
+    方法 启用事件监听 <公开 静态 类型 = 错误接口 注释 = "启用后支持监听mqtt服务器的各种事件">
+    参数 当前对象 <类型 = MQTT服务器类>
+    参数 事件监听器 <类型 = MQTT服务器事件监听器类>
+    {
+        变量 选项 <类型 = MQTT服务器事件选项类>
+        选项.服务器 = 当前对象
+        返回 (私有_添加钩子 (当前对象, 事件监听器.钩子接口, 选项))
+    }
+
+    方法 私有_添加钩子 <静态 类型 = 错误接口 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器类>
+    参数 钩子 <类型 = MQTT服务器钩子接口>
+    参数 配置 <@匹配类型 = 所有类型>
+    {
+        @ @<当前对象>.AddHook(@<钩子>,@<配置>)
+    }
+
+    方法 关闭 <公开 静态 类型 = 错误接口 注释 = "关闭当前服务器" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器类>
+    {
+        @ @<当前对象>.Close()
+    }
+
+    方法 取客户数量 <公开 静态 类型 = 整数 注释 = "取连接的客户数量" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = MQTT服务器类>
+    {
+        @ if @<当前对象>.Clients != nil {
+        @   return @<当前对象>.Clients.Len()
+        @ }
+        @ return 0
+    }
+
+    方法 取客户 <公开 静态 类型 = MQTT客户端信息类 注释 = "取出指定连接的客户" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = MQTT服务器类>
+    参数 客户ID <类型 = 文本型 注释 = "提供客户ID">
+    参数 结果地址 <类型 = 逻辑型地址 注释 = "如果不为空对象,成功则在其中填入是否获取客户成功." @默认值 = 空对象>
+    {
+        @ if @<当前对象>.Clients != nil {
+        @   return @m<CALL_RET_V_BOOL>(*mqtt.Client,@<结果地址>,@<当前对象>.Clients.Get(@<客户ID>))
+        @ }
+        @ return nil
+    }
+
+    方法 取所有客户 <公开 静态 类型 = 文本到MQTT客户哈希表 注释 = "取出所有连接的客户" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = MQTT服务器类>
+    {
+        @ if @<当前对象>.Clients != nil {
+        @    return @<当前对象>.Clients.GetAll()
+        @ }
+        @ return nil
+    }
+}
+
+类 文本到MQTT客户哈希表 <公开 基础类 = 哈希表模板类 @文档 = "category = \"服务器.哈希表操作\"" @模板实现类 = "文本型, MQTT客户端信息类">
+
+类 MQTT身份验证规则类 <公开 注释 = "使用本对象时,如果设置了账号密码后注意设置\"允许连接\"属性为真." 折叠 @别名 = "mqAuth.AuthRule"
+        @服务器.导入 = "github.com/mochi-mqtt/server/v2/hooks/auth > mqAuth" @文档 = "category = \"服务器.辅助类\"" @别名类型 = 本地值类型>
+{
+    变量 客户端ID <公开 类型 = 文本型 @输出名 = "Client" @属性变量 = 真>
+    变量 账号 <公开 类型 = 文本型 注释 = "如果设置了用户名,那么只有具有匹配用户名才能通过认证." @属性变量 = 真 @输出名 = "Username">
+    变量 密码 <公开 类型 = 文本型 注释 = "如果设置了密码,那么用户在尝试连接时必须提供匹配的密码才能通过认证." @属性变量 = 真 @输出名 = "Password">
+    变量 远程地址 <公开 类型 = 文本型 注释 = "如果设置了远程地址,则只允许此地址访问mqtt服务器." @属性变量 = 真 @输出名 = "Remote">
+    变量 允许连接 <公开 类型 = 逻辑型 注释 = "是否允许连接,如果提供假(无论是否满足上述条件)则拒绝连接." @属性变量 = 真 @输出名 = "Allow">
+}
+
+类 MQTT服务器信息类 <公开 折叠 @别名类型 = 本地类 @文档 = "category = \"服务器.辅助类\""
+        @服务器.导入 = "github.com/mochi-mqtt/server/v2/system > mqSystem" @别名 = "mqSystem.Info">
+{
+    变量 版本号 <公开 类型 = 文本型 注释 = "服务器当前版本号" @属性变量 = 真 @输出名 = "Version">
+    变量 启动时间 <公开 类型 = 长整数 注释 = "服务器启动的时间,以Unix时间戳（秒）表示." @属性变量 = 真 @输出名 = "Started">
+    变量 当前时间 <公开 类型 = 长整数 注释 = "服务器当前的时间,以Unix时间戳（秒）表示" @属性变量 = 真 @输出名 = "Time">
+    变量 在线时间 <公开 类型 = 长整数 注释 = "服务器在线的时间,以秒为单位." @属性变量 = 真 @输出名 = "Uptime">
+    变量 收到总尺寸 <公开 类型 = 长整数 注释 = "自从代理启动以来收到的总字节数" @属性变量 = 真 @输出名 = "BytesReceived">
+    变量 发送总尺寸 <公开 类型 = 长整数 注释 = "自从代理启动以来发送的总字节数" @属性变量 = 真 @输出名 = "BytesSent">
+    变量 客户连接数量 <公开 类型 = 长整数 注释 = "当前连接到服务器的客户端数量" @属性变量 = 真 @输出名 = "ClientsConnected">
+    变量 客户总数量 <公开 类型 = 长整数 注释 = "注册在服务器但当前断开连接的持久化客户端" @属性变量 = 真 @输出名 = "ClientsDisconnected">
+    变量 客户最大连接数量 <公开 类型 = 长整数 注释 = "曾经同时连接的最大客户端数量" @属性变量 = 真 @输出名 = "ClientsMaximum">
+    变量 客户持久会话总数 <公开 类型 = 长整数 注释 = "连接和断开连接但具有持久会话的客户端总数" @属性变量 = 真 @输出名 = "ClientsTotal">
+    变量 收到的发送消息总数 <公开 类型 = 长整数 注释 = "自从代理启动以来收到的发送消息总数" @属性变量 = 真 @输出名 = "MessagesReceived">
+    变量 发送的发送消息总数 <公开 类型 = 长整数 注释 = "自从代理启动以来发送的发送消息总数" @属性变量 = 真 @输出名 = "MessagesSent">
+    变量 丢弃的发送消息总数 <公开 类型 = 长整数 注释 = "因订阅者速度慢而丢弃的发送消息总数" @属性变量 = 真 @输出名 = "MessagesDropped">
+    变量 保留消息总数 <公开 类型 = 长整数 注释 = "代理上活跃的保留消息总数" @属性变量 = 真 @输出名 = "Retained">
+    变量 正在发送消息数量 <公开 类型 = 长整数 注释 = "当前处于发送状态的消息数量,即已经发送给客户端但还未被确认的消息." @属性变量 = 真 @输出名 = "Inflight">
+    变量 丢弃的发送消息数量 <公开 类型 = 长整数 注释 = "被丢弃的发送中的消息数量" @属性变量 = 真 @输出名 = "InflightDropped">
+    变量 活跃订阅总数 <公开 类型 = 长整数 注释 = "代理上活跃的订阅总数" @属性变量 = 真 @输出名 = "Subscriptions">
+    变量 收到消息总包数 <公开 类型 = 长整数 注释 = "自从代理启动以来收到的所有类型的消息包总数" @属性变量 = 真 @输出名 = "PacketsReceived">
+    变量 发送消息包总数 <公开 类型 = 长整数 注释 = "自从代理启动以来发送的所有类型的消息包总数" @属性变量 = 真 @输出名 = "PacketsSent">
+    变量 分配内存总量 <公开 类型 = 长整数 注释 = "当前分配的内存总量" @属性变量 = 真 @输出名 = "MemoryAlloc">
+    变量 活跃协程数量 <公开 类型 = 长整数 注释 = "活跃的协程数量" @属性变量 = 真 @输出名 = "Threads">
+
+    方法 复制创建 <公开 静态 类型 = MQTT服务器信息类 注释 = "将当前对象复制并创建一个新的对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器信息类>
+    {
+        @ @<当前对象>.Clone()
+    }
+}
+
+类 MQTT服务器选项类 <公开 折叠 @文档 = "category = \"服务器.辅助类\"" @别名 = "mqtt.Options" @服务器.导入 = "github.com/mochi-mqtt/server/v2 > mqtt"
+        @别名类型 = 本地类>
+{
+    变量 行为配置 <公开 类型 = MQTT服务器行为配置类 注释 = "定义了服务器的功能和行为,比如限制客户端待写的消息数量." @输出名 = "Capabilities">
+    变量 写缓冲区尺寸 <公开 类型 = 整数 @属性变量 = 真 @输出名 = "ClientNetWriteBufferSize">
+    变量 读缓冲区尺寸 <公开 类型 = 整数 @属性变量 = 真 @输出名 = "ClientNetReadBufferSize">
+    变量 日志 <公开 类型 = 结构化日志类 注释 = "一个自定义的日志记录器,用来覆盖默认的日志记录器配置." @输出名 = "Logger">
+    变量 主题更新间隔时间 <公开 类型 = 长整数 注释 = "主题更新之间的间隔时间（以秒为单位）" @属性变量 = 真 @输出名 = "SysTopicResendInterval">
+}
+
+类 MQTT服务器订阅信息类 <公开 折叠 @别名 = "packets.Subscription" @服务器.导入 = "github.com/mochi-mqtt/server/v2/packets"
+        @文档 = "category = \"服务器.辅助类\"" @别名类型 = 本地值类型>
+{
+    变量 主题名称 <公开 类型 = 文本型 @输出名 = "Filter">
+    变量 Qos级别 <公开 类型 = 字节 注释 = "0最多一次;1至少一次;2只有一次." @输出名 = "Qos">
+}
+
+类 MQTT服务器事件监听器类 <公开 折叠 编辑时信息 = "146FEB, 0, 0, 0" @文档 = "category = \"服务器.辅助类\""
+        @服务器.导入 = "github.com/mochi-mqtt/server/v2/system > mqSystem\ngithub.com/mochi-mqtt/server/v2/hooks/storage\ngithub.com/mochi-mqtt/server/v2/packets\ngithub.com/mochi-mqtt/server/v2 > mqtt\nlog/slog">
+{
+    变量 钩子接口 <公开 类型 = MQTT服务器钩子接口 @接口 = 真>
+    变量 选项 <类型 = MQTT服务器事件选项类 @输出名 = "config">
+
+    方法 服务器 <公开 静态 属性读 类型 = MQTT服务器类 注释 = "取出当前服务器对象" "">
+    参数 当前对象 <类型 = MQTT服务器事件监听器类>
+    {
+        返回 (当前对象.选项.服务器)
+    }
+
+    # @begin
+    # func (@an<pobjThis> @sn<current_class>) OnACLCheck(cl *mqtt.Client, topic string, write bool) bool { return false }
+    # func (@an<pobjThis> @sn<current_class>) OnAuthPacket(cl *mqtt.Client, pk packets.Packet) (packets.Packet, error) { return pk,nil;}
+    # func (@an<pobjThis> @sn<current_class>) OnPacketEncode(cl *mqtt.Client, pk packets.Packet) packets.Packet  { return pk; }
+    # func (@an<pobjThis> @sn<current_class>) OnPacketIDExhausted(cl *mqtt.Client, pk packets.Packet) { }
+    # func (@an<pobjThis> @sn<current_class>) OnPacketProcessed(cl *mqtt.Client, pk packets.Packet, err error) {  }
+    # func (@an<pobjThis> @sn<current_class>) OnPublishDropped(cl *mqtt.Client, pk packets.Packet) { }
+    # func (@an<pobjThis> @sn<current_class>) OnQosPublish(cl *mqtt.Client, pk packets.Packet, sent int64, resends int) {}
+    # func (@an<pobjThis> @sn<current_class>) OnQosComplete(cl *mqtt.Client, pk packets.Packet) {}
+    # func (@an<pobjThis> @sn<current_class>) OnQosDropped(cl *mqtt.Client, pk packets.Packet) {}
+    # func (@an<pobjThis> @sn<current_class>) OnRetainMessage(cl *mqtt.Client, pk packets.Packet, r int64) {}
+    # func (@an<pobjThis> @sn<current_class>) OnRetainPublished(cl *mqtt.Client, pk packets.Packet) {}
+    # func (@an<pobjThis> @sn<current_class>) OnRetainedExpired(filter string)  {}
+    # func (@an<pobjThis> @sn<current_class>) OnSysInfoTick(sys *mqSystem.Info)  {}
+    # func (@an<pobjThis> @sn<current_class>) OnSelectSubscribers(subs *mqtt.Subscribers, pk packets.Packet) *mqtt.Subscribers {  return subs; }
+    # func (@an<pobjThis> @sn<current_class>) OnWill(cl *mqtt.Client, will mqtt.Will)(mqtt.Will, error) {    return will,nil;}
+    # func (@an<pobjThis> @sn<current_class>) OnWillSent(cl *mqtt.Client, pk packets.Packet) {  }
+    # func (@an<pobjThis> @sn<current_class>) SetOpts(l *slog.Logger, opts *mqtt.HookOptions) {  }
+    # func (@an<pobjThis> @sn<current_class>) Stop() error { return nil; }
+    # func (@an<pobjThis> @sn<current_class>) StoredClients() (v []storage.Client, err error) {  return }
+    # func (@an<pobjThis> @sn<current_class>) StoredSubscriptions() (v []storage.Subscription, err error) {  return }
+    # func (@an<pobjThis> @sn<current_class>) StoredInflightMessages() (v []storage.Message, err error) {  return }
+    # func (@an<pobjThis> @sn<current_class>) StoredRetainedMessages() (v []storage.Message, err error) {  return }
+    # func (@an<pobjThis> @sn<current_class>) StoredSysInfo() (v storage.SystemInfo, err error) {  return }
+    # func(@an<pobjThis> @sn<current_class>) OnUnsubscribe(cl *mqtt.Client, pk packets.Packet) packets.Packet  { return pk;}
+    # func(@an<pobjThis> @sn<current_class>) OnSubscribe(cl *mqtt.Client, pk packets.Packet) packets.Packet  { return pk;}
+    # func(@an<pobjThis> @sn<current_class>) OnSessionEstablish(cl *mqtt.Client, pk packets.Packet) {  return; }
+    # func(@an<pobjThis> @sn<current_class>) OnPacketRead(cl *mqtt.Client, pk packets.Packet) (pk2 packets.Packet, err error)  { return pk, nil;}
+    # func(@an<pobjThis> @sn<current_class>) OnPacketSent(cl *mqtt.Client, pk packets.Packet, b []byte)  {   return;}
+    # func(@an<pobjThis> @sn<current_class>) Init(config any) error {
+    #      if _, ok := config.(*@dt<MQTT服务器事件选项类,n>); !ok && config != nil {
+    #           return mqtt.ErrInvalidConfigType
+    #      }
+    #      @an<pobjThis>.config = config.(*@dt<MQTT服务器事件选项类,n>)
+    #      if @an<pobjThis>.config.Server == nil {
+    #         return mqtt.ErrInvalidConfigType
+    #       }
+    #   return nil
+    # }
+    # func (@an<pobjThis> @sn<current_class>) Provides(b byte) bool { 
+    #     return bytes.Contains([]byte{mqtt.OnConnect,mqtt.OnDisconnect, mqtt.OnSubscribed, mqtt.OnUnsubscribed, mqtt.OnPublished, mqtt.OnPublish,mqtt.OnStarted,mqtt.OnClientExpired,mqtt.OnPacketSent,mqtt.OnStopped,mqtt.OnConnectAuthenticate,mqtt.OnSessionEstablished}, []byte{b})
+    # }
+    # func (@an<pobjThis> @sn<current_class>) ID() string {
+    #    return @<事件ID>()
+    # }
+    # func(@an<pobjThis> @sn<current_class>) OnStarted() {
+    #     @<被启动>()
+    #     return
+    # }
+    # func(@an<pobjThis> @sn<current_class>) OnStopped() {
+    #     @<被停止>()
+    #     return
+    # }
+    # func(@an<pobjThis> @sn<current_class>) OnConnectAuthenticate(cl *mqtt.Client, pk packets.Packet) bool {
+    #    return @<开始认证>(cl,&pk)
+    # }
+    # func(@an<pobjThis> @sn<current_class>) OnConnect(cl *mqtt.Client, pk packets.Packet) error {
+    #    return @<已连接>(cl,&pk)
+    # }
+    # func(@an<pobjThis> @sn<current_class>) OnSessionEstablished(cl *mqtt.Client, pk packets.Packet) {
+    #     @<会话建立成功>(cl,&pk)
+    #    return
+    # }
+    # func(@an<pobjThis> @sn<current_class>) OnDisconnect(cl *mqtt.Client, err error, expire bool) {
+    #     @<断开连接>(cl,err)
+    #    return
+    # }
+    # func(@an<pobjThis> @sn<current_class>) OnSubscribed(cl *mqtt.Client, pk packets.Packet, reasonCodes []byte)  {
+    #    @<订阅主题成功>(cl,&pk,reasonCodes)
+    #    return
+    # }
+    #
+    # func(@an<pobjThis> @sn<current_class>) OnUnsubscribed(cl *mqtt.Client, pk packets.Packet)  {
+    #    @<取消订阅主题成功>(cl,&pk)
+    #    return
+    # }
+    # func(@an<pobjThis> @sn<current_class>) OnClientExpired(cl *mqtt.Client)  {
+    #    @<客户端过期>(cl)
+    #    return
+    # }
+    # func(@an<pobjThis> @sn<current_class>) OnPublish(cl *mqtt.Client, pk packets.Packet) (pk2 packets.Packet, err error)  {
+    #    pk2 = *@<收到消息>(cl,&pk,&err)
+    #    return
+    # }
+    # func(@an<pobjThis> @sn<current_class>) OnPublished(cl *mqtt.Client, pk packets.Packet)  {
+    #    @<发送消息成功>(cl,&pk)
+    #    return
+    # }
+    # @end
+
+    方法 发送消息成功 <公开 定义事件 类型 = 整数 注释 = "向客户端发送消息成功后触发">
+    参数 客户端 <类型 = MQTT客户端信息类>
+    参数 数据包 <类型 = MQTT服务器数据包类>
+
+    方法 收到消息 <公开 定义事件 类型 = MQTT服务器数据包类 注释 = "收到客户发送的消息后触发本事件" 返回值注释 = "返回一个数据包给对应的客户端">
+    参数 客户端 <类型 = MQTT客户端信息类>
+    参数 数据包 <类型 = MQTT服务器数据包类>
+    参数 结果错误地址 <类型 = 错误接口地址>
+
+    方法 客户端过期 <公开 定义事件 类型 = 整数 注释 = "客户端过期时触发本事件">
+    参数 客户端 <类型 = MQTT客户端信息类>
+
+    方法 取消订阅主题成功 <公开 定义事件 类型 = 整数 注释 = "客户端取消订阅成功后触发本事件">
+    参数 客户端 <类型 = MQTT客户端信息类>
+    参数 数据包 <类型 = MQTT服务器数据包类>
+
+    方法 订阅主题成功 <公开 定义事件 类型 = 整数 注释 = "客户端订阅成功后触发本事件">
+    参数 客户端 <类型 = MQTT客户端信息类>
+    参数 数据包 <类型 = MQTT服务器数据包类>
+    参数 原因代码 <类型 = "字节 []">
+
+    方法 断开连接 <公开 定义事件 类型 = 整数 注释 = "客户端断开连接时触发本事件">
+    参数 客户端 <类型 = MQTT客户端信息类>
+    参数 错误信息 <类型 = 错误接口 注释 = "返回断开的错误原因">
+
+    方法 会话建立成功 <公开 定义事件 类型 = 整数 注释 = "会话成功建立后触发本事件">
+    参数 客户端 <类型 = MQTT客户端信息类>
+    参数 数据包 <类型 = MQTT服务器数据包类>
+
+    方法 已连接 <公开 定义事件 类型 = 错误接口 注释 = "客户端已经连接时触发本事件">
+    参数 客户端 <类型 = MQTT客户端信息类>
+    参数 数据包 <类型 = MQTT服务器数据包类>
+
+    方法 开始认证 <公开 定义事件 类型 = 逻辑型 注释 = "客户端开始连接认证时触发本事件" 返回值注释 = "返回真表示认证通过">
+    参数 客户端 <类型 = MQTT客户端信息类>
+    参数 数据包 <类型 = MQTT服务器数据包类>
+
+    方法 被停止 <公开 定义事件 类型 = 整数 注释 = "服务器停止时触发本事件">
+
+    方法 被启动 <公开 定义事件 类型 = 整数 注释 = "服务器启动时触发本事件">
+
+    方法 事件ID <公开 定义事件 类型 = 文本型 注释 = "用于定义事件ID">
+}
+
+类 MQTT服务器事件选项类 <注释 = "内部类" 折叠 @文档 = "category = \"服务器.辅助类\"" @本地类 = "">
+{
+    变量 服务器 <公开 参考 类型 = MQTT服务器类 @输出名 = "Server">
+}
+
+类 MQTT服务器钩子接口 <公开 基础类 = 基础接口 折叠 @服务器.导入 = "github.com/mochi-mqtt/server/v2 > mqtt" @别名 = "mqtt.Hook" @别名类型 = 本地参考类型
+        @文档 = "category = \"服务器.辅助类\"">
+{
+    方法 取钩子ID <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器钩子接口>
+    {
+        @ @<当前对象>.ID()
+    }
+
+    方法 停止钩子 <公开 静态 类型 = 错误接口 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT服务器钩子接口>
+    {
+        @ @<当前对象>.Stop()
+    }
+}
+
+类 MQTT服务器连接参数类 <公开 折叠 @别名类型 = 本地类 @服务器.导入 = "github.com/mochi-mqtt/server/v2/packets" @文档 = "category = \"服务器.辅助类\""
+        @别名 = "packets.ConnectParams">
+{
+    变量 密码 <公开 类型 = "字节 []" @输出名 = "Password">
+    变量 账号 <公开 类型 = "字节 []" @输出名 = "Username">
+    变量 协议名称 <公开 类型 = "字节 []" @输出名 = "ProtocolName">
+    变量 遗嘱消息内容 <公开 类型 = "字节 []" @输出名 = "WillPayload">
+    变量 客户端标识符 <公开 类型 = 文本型 @属性变量 = 真 @输出名 = "ClientIdentifier">
+    变量 遗嘱主题 <公开 类型 = 文本型 @属性变量 = 真 @输出名 = "WillTopic">
+    变量 心跳包时间间隔 <公开 类型 = 无符号短整数 注释 = "客户端在断开连接前应发送心跳包的时间间隔" @属性变量 = 真 @输出名 = "Keepalive">
+    变量 是否提供密码 <公开 类型 = 逻辑型 注释 = "表示是否提供了密码" @属性变量 = 真 @输出名 = "PasswordFlag">
+    变量 是否提供账号 <公开 类型 = 逻辑型 注释 = "表示是否提供了用户名" @属性变量 = 真 @输出名 = "UsernameFlag">
+    变量 遗嘱Qos <公开 类型 = 字节 @属性变量 = 真 @输出名 = "WillQos">
+    变量 是否设置遗嘱消息 <公开 类型 = 逻辑型 注释 = "表示是否设置了遗嘱消息" @属性变量 = 真 @输出名 = "WillFlag">
+    变量 保留遗嘱消息 <公开 类型 = 逻辑型 注释 = "表示遗嘱消息是否应该被保留" @属性变量 = 真 @输出名 = "WillRetain">
+    变量 清理会话 <公开 类型 = 逻辑型 注释 = "如果为真,则表示客户端希望清除之前的会话状态并开始一个新的会话." @属性变量 = 真 @输出名 = "Clean">
+
+    方法 账号文本 <公开 静态 属性读 类型 = 文本型 注释 = "返回账号文本">
+    参数 当前对象 <类型 = MQTT服务器连接参数类>
+    {
+        如果 (当前对象.账号 != 空对象)
+        {
+            返回 (字节数组到文本 (当前对象.账号))
+        }
+        返回 ("")
+    }
+
+    方法 密码文本 <公开 静态 属性读 类型 = 文本型 注释 = "返回密码文本">
+    参数 当前对象 <类型 = MQTT服务器连接参数类>
+    {
+        如果 (当前对象.密码 != 空对象)
+        {
+            返回 (字节数组到文本 (当前对象.密码))
+        }
+        返回 ("")
+    }
+}
+
+类 MQTT服务器数据包类 <公开 折叠 @别名类型 = 本地类 @服务器.导入 = "github.com/mochi-mqtt/server/v2/packets" @文档 = "category = \"服务器.辅助类\""
+        @别名 = "packets.Packet">
+{
+    变量 消息 <公开 类型 = "字节 []" 注释 = "发送的消息" @输出名 = "Payload">
+    变量 原因码数组 <公开 类型 = "字节 []" 注释 = "数据包响应的原因码数组" @输出名 = "ReasonCodes">
+    变量 订阅信息 <公开 类型 = "MQTT服务器订阅信息类 []" 注释 = "订阅（SUBSCRIBE）或取消订阅（UNSUBSCRIBE）数据包中的主题过滤器及其属性列表" @输出名 = "Filters">
+    变量 主题名称 <公开 类型 = 文本型 注释 = "消息发送到的主题名称" @属性变量 = 真 @输出名 = "TopicName">
+    变量 客户端ID <公开 类型 = 文本型 注释 = "发送该数据包的客户端ID" @属性变量 = 真 @输出名 = "Origin">
+    变量 创建时间 <公开 类型 = 长整数 @属性变量 = 真 @输出名 = "Created">
+    变量 过期时间 <公开 类型 = 长整数 @属性变量 = 真 @输出名 = "Expiry">
+    变量 数据包ID <公开 类型 = 无符号短整数 @属性变量 = 真 @输出名 = "PacketID">
+    变量 协议版本 <公开 类型 = 字节 注释 = "客户端所属的协议版本" @属性变量 = 真 @输出名 = "ProtocolVersion">
+    变量 会话是否存在 <公开 类型 = 逻辑型 注释 = "表示CONNACK数据包中的会话是否已经存在" @属性变量 = 真 @输出名 = "SessionPresent">
+    变量 原因码 <公开 类型 = 字节 注释 = "数据包响应的原因码" @属性变量 = 真 @输出名 = "ReasonCode">
+    变量 取消转发 <公开 类型 = 逻辑型 注释 = "如果为真,则不执行任何消息转发操作." @属性变量 = 真 @输出名 = "Ignore">
+
+    方法 连接参数 <公开 静态 属性读 类型 = MQTT服务器连接参数类 注释 = "包含了连接服务器的各种参数" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = MQTT服务器数据包类>
+    {
+        @ return &@<当前对象>.Connect
+    }
+}
+
+类 MQTT客户端信息类 <公开 基础类 = 同步读写锁类 折叠 @别名类型 = 本地类 @类用途 = 禁止创建对象 @服务器.导入 = "github.com/mochi-mqtt/server/v2/packets"
+        @文档 = "category = \"服务器.辅助类\"" @别名 = "mqtt.Client">
+{
+    变量 连接信息 <公开 类型 = MQTT客户端连接信息类 注释 = "包含了与客户端网络连接相关的信息,如读写缓冲区、连接类型（TCP/WebSocket）等." @输出名 = "Net">
+    变量 ID <公开 类型 = 文本型 注释 = "客户端ID" @属性变量 = 真 @输出名 = "ID">
+
+    方法 发送消息 <公开 静态 类型 = 错误接口 注释 = "向当前客户端发送消息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端信息类>
+    参数 欲发送的数据 <类型 = MQTT服务器数据包类>
+    {
+        @ @<当前对象>.WritePacket(*@<欲发送的数据>)
+    }
+}
+
+类 MQTT客户端连接信息类 <公开 折叠 @别名类型 = 本地类 @文档 = "category = \"服务器.辅助类\"" @服务器.导入 = "github.com/mochi-mqtt/server/v2/packets"
+        @别名 = "mqtt.ClientConnection">
+{
+    变量 网络接口 <公开 类型 = 网络连接接口 @输出名 = "Conn">
+    变量 远程地址 <公开 类型 = 文本型 @属性变量 = 真 @输出名 = "Remote">
+    变量 监听ID <公开 类型 = 文本型 @属性变量 = 真 @输出名 = "Listener">
+}
+
+类 MQTT服务器行为配置类 <公开 折叠 @文档 = "category = \"服务器.辅助类\"" @别名类型 = 本地类 @服务器.导入 = "github.com/mochi-mqtt/server/v2/packets"
+        @别名 = "mqtt.Capabilities">
+{
+    变量 最大连接数 <公开 类型 = 长整数 注释 = "服务器允许的最大连接客户端数量" @属性变量 = 真 @输出名 = "MaximumClients">
+    变量 过期时间 <公开 类型 = 长整数 注释 = "如果消息的过期时间设置为0或超过此值，则使用这个最大消息过期时间（以秒为单位）" @属性变量 = 真 @输出名 = "MaximumMessageExpiryInterval">
+    变量 最大消息写入数量 <公开 类型 = 有符号整数32 注释 = "每个客户端可以挂起的最大消息写入数量" @属性变量 = 真 @输出名 = "MaximumClientWritesPending">
+    变量 会话保留最大时间 <公开 类型 = 无符号整数32 注释 = "断开连接会话保留的最大时间（以秒为单位）" @属性变量 = 真 @输出名 = "MaximumSessionExpiryInterval">
+    变量 最大数据包尺寸 <公开 类型 = 无符号整数32 注释 = "允许的最大数据包大小（以字节为单位），如果设置为0则表示没有限制." @属性变量 = 真 @输出名 = "MaximumPacketSize">
+    变量 最大数据包ID <公开 类型 = 无符号整数32 注释 = "最大数据包ID，这是一个内部使用的字段，通常用于测试目的." @属性变量 = 真 @输出名 = "maximumPacketID">
+    变量 最大QoS消息数量 <公开 类型 = 无符号短整数 注释 = "每个客户端允许并发接收的最大QoS消息数量." @属性变量 = 真 @输出名 = "ReceiveMaximum">
+    变量 最大存储消息数量 <公开 类型 = 无符号短整数 注释 = "对于QoS大于0的消息,服务器可以存储的最大数量,范围是0（默认8192）到65535." @属性变量 = 真 @输出名 = "MaximumInflight">
+    变量 主题别名最大值 <公开 类型 = 无符号短整数 注释 = "主题别名支持的最大值" @属性变量 = 真 @输出名 = "TopicAliasMaximum">
+    变量 支持共享订阅 <公开 类型 = 字节 注释 = "表示是否支持共享订阅,用0表示不支持,1表示支持." @属性变量 = 真 @输出名 = "SharedSubAvailable">
+    变量 最小MQTT版本 <公开 类型 = 字节 注释 = "服务器支持的最小MQTT协议版本" @属性变量 = 真 @输出名 = "MinimumProtocolVersion">
+    变量 版本兼容性信息 <公开 类型 = MQTT服务器兼容性信息类 注释 = "服务器提供的版本兼容性信息" @输出名 = "Compatibilities">
+    变量 最大QoS级别 <公开 类型 = 字节 注释 = "客户端可用的最大QoS级别" @属性变量 = 真 @输出名 = "MaximumQos">
+    变量 支持保留消息 <公开 类型 = 字节 注释 = "表示是否支持保留消息,0表示不支持,1表示支持." @属性变量 = 真 @输出名 = "RetainAvailable">
+    变量 支持通配符订阅 <公开 类型 = 字节 注释 = "表示是否支持通配符订阅,0表示不支持,1表示支持." @属性变量 = 真 @输出名 = "WildcardSubAvailable">
+    变量 支持订阅标识符 <公开 类型 = 字节 注释 = "表示是否支持订阅标识符,0表示不支持,1表示支持." @属性变量 = 真 @输出名 = "SubIDAvailable">
+
+    方法 创建 <公开 静态 类型 = MQTT服务器行为配置类 注释 = "创建一个默认行为" @嵌入式方法 = "">
+    {
+        @ mqtt.NewDefaultServerCapabilities()
+    }
+}
+
+类 MQTT服务器兼容性信息类 <公开 折叠 @别名类型 = 本地类 @文档 = "category = \"服务器.辅助类\"" @服务器.导入 = "github.com/mochi-mqtt/server/v2/packets"
+        @别名 = "mqtt.Compatibilities">
+{
+    变量 隐藏未授权错误 <公开 类型 = 逻辑型 注释 = "如果为真,客户端尝试执行未授权的操作,服务器将返回一个模糊的错误信息而不是明确指出\"未授权\",这有助于防止潜在的安全信息泄露."
+            @输出名 = "ObscureNotAuthorized" @属性变量 = 真>
+    变量 不强制断开客户连接 <公开 类型 = 逻辑型 注释 = "如果为真,服务器在发送断开连接包后不会强制断开客户端连接." @属性变量 = 真 @输出名 = "PassiveClientDisconnect">
+    变量 始终返回响应信息 <公开 类型 = 逻辑型 注释 = "如果为真,服务器会始终返回响应信息,即使在正常操作中不需要这样做,这对于测试和调试非常有用." @属性变量 = 真 @输出名 = "AlwaysReturnResponseInfo">
+    变量 重启时恢复信息 <公开 类型 = 逻辑型 注释 = "如果为真,当服务器重启时,它会从存储中恢复系统信息,就像服务器从未停止过一样,这有助于保持监控数据的连续性." @属性变量 = 真
+            @输出名 = "RestoreSysInfoOnRestart">
+}
+
+# mqtt客户端===
+
+类 MQTT客户端类 <公开 折叠 @别名 = "mqttc.Client" @别名类型 = 本地参考类型 @类用途 = 禁止创建对象 @服务器.导入 = "github.com/eclipse/paho.mqtt.golang > mqttc">
+{
+    方法 创建 <公开 静态 类型 = MQTT客户端类 @嵌入式方法 = "">
+    参数 选项 <类型 = MQTT客户端选项类>
+    {
+        @ mqttc.NewClient(@<选项>)
+    }
+
+    方法 连接 <公开 静态 类型 = MQTT令牌接口 注释 = "开始连接服务器" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    {
+        @ @<当前对象>.Connect()
+    }
+
+    方法 是否已连接 <公开 静态 类型 = 逻辑型 注释 = "判断当前客户端是否已经连接" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    {
+        @ @<当前对象>.IsConnected()
+    }
+
+    方法 是否为活跃连接 <公开 静态 类型 = 逻辑型 注释 = "如果返回真,表示客户端是否与MQTT服务器有活跃的连接." 注释 = "即客户端不是处于断开连接或正在重新连接的状态." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    {
+        @ @<当前对象>.IsConnectionOpen()
+    }
+
+    方法 断开连接 <公开 静态 注释 = "用于断开与服务器的连接" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    参数 等待时间 <类型 = 无符号整数 注释 = "必须大于等于0,默认200毫秒后关闭." @默认值 = 200>
+    {
+        @ @<当前对象>.Disconnect(@<等待时间>)
+    }
+
+    方法 发送消息 <公开 静态 类型 = MQTT令牌接口 注释 = "向指定主题发送消息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    参数 主题名称 <类型 = 文本型>
+    参数 Qos级别 <类型 = 字节 注释 = "0最多一次;1至少一次;2只有一次.">
+    参数 保留消息 <类型 = 逻辑型>
+    参数 欲发送的数据 <@匹配类型 = 所有类型>
+    {
+        @ @<当前对象>.Publish(@<主题名称>,@<Qos级别>,@<保留消息>,@<欲发送的数据>)
+    }
+
+    方法 订阅主题 <公开 静态 类型 = MQTT令牌接口 注释 = "订阅一个主题,消息接收将通过\"MQTT客户端选项类\"的\"消息处理器\"方法返回." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    参数 主题名称 <类型 = 文本型>
+    参数 Qos级别 <类型 = 字节 注释 = "0最多一次;1至少一次;2只有一次.">
+    {
+        @ @<当前对象>.Subscribe(@<主题名称>,@<Qos级别>,nil)
+    }
+
+    方法 订阅主题2 <公开 静态 类型 = MQTT令牌接口 注释 = "订阅一个主题,如果收到主题返回的消息,则触发\"消息处理\"方法." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    参数 主题名称 <类型 = 文本型>
+    参数 Qos级别 <类型 = 字节 注释 = "0最多一次;1至少一次;2只有一次.">
+    参数 消息处理 <@匹配方法 = "消息处理模板方法">
+    {
+        @ @<当前对象>.Subscribe(@<主题名称>,@<Qos级别>,@<消息处理>)
+    }
+
+    方法 消息处理模板方法 <公开 静态>
+    参数 客户端 <类型 = MQTT客户端类>
+    参数 消息 <类型 = MQTT客户端消息接口>
+    {
+        抛出异常 ("请使用自己的消息处理方法")
+    }
+
+    方法 批量订阅主题 <公开 静态 类型 = MQTT令牌接口 注释 = "批量订阅主题,消息接收将通过\"MQTT客户端选项类\"的\"消息处理器\"方法返回." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    参数 欲订阅的主题 <类型 = 文本到字节哈希表>
+    {
+        @ @<当前对象>.SubscribeMultiple(@<欲订阅的主题>,nil)
+    }
+
+    方法 批量订阅主题2 <公开 静态 类型 = MQTT令牌接口 注释 = "批量订阅主题,如果收到主题返回的消息,则触发\"消息处理\"方法." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    参数 欲订阅的主题 <类型 = 文本到字节哈希表>
+    参数 消息处理 <@匹配方法 = "消息处理模板方法">
+    {
+        @ @<当前对象>.SubscribeMultiple(@<欲订阅的主题>,@<消息处理>)
+    }
+
+    方法 取消订阅 <公开 静态 类型 = MQTT令牌接口 注释 = "取消对指定主题的消息订阅" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    参数 欲取消的主题 <类型 = 文本型 @可扩展 = "">
+    {
+        @ @<当前对象>.Unsubscribe(@<欲取消的主题>)
+    }
+
+    方法 批量取消订阅 <公开 静态 类型 = MQTT令牌接口 注释 = "取消对指定主题的消息订阅" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    参数 欲取消的主题 <类型 = "文本型 []">
+    {
+        @ @<当前对象>.Unsubscribe(@<欲取消的主题>...)
+    }
+
+    方法 添加消息处理器 <公开 静态 注释 = "为指定主题添加消息处理器" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端类>
+    参数 主题名称 <类型 = 文本型>
+    参数 消息处理 <@匹配方法 = "消息处理模板方法">
+    {
+        @ @<当前对象>.AddRoute(@<主题名称>,@<消息处理>)
+    }
+
+    方法 添加消息处理器2 <公开 静态 注释 = "为指定主题添加消息处理器,在本方法的子语句体内处理消息." 注释 = "子语句体内调用\"取客户端\"可以取出客户端对象,\"取消息\"可以取出消息对象."
+            编辑时信息 = "70FF8, 0, 0, 0" @嵌入式方法 = "name = \"mqtt_Msg\"\nhas_body = true\nbody_header = \"@none\"\nbody_tail = \"})\"">
+    参数 当前对象 <类型 = MQTT客户端类 编辑时信息 = "70FF8, 0, 0, 0">
+    参数 主题名称 <类型 = 文本型 编辑时信息 = "70FF8, 0, 0, 0">
+    参数 消息处理 <编辑时信息 = "70FF8, 0, 0, 0" @匹配方法 = "消息处理模板方法">
+    {
+        @ @<当前对象>.AddRoute(@<主题名称>,func(vol_client mqttc.Client, vol_msg mqttc.Message) { 
+    }
+
+    方法 取客户端 <公开 静态 类型 = MQTT客户端类 注释 = "用于在\"添加消息处理器2\"子语句体内取出客户端对象." @嵌入式方法 = "parent = mqtt_Msg">
+    {
+        @ vol_client
+    }
+
+    方法 取消息 <公开 静态 类型 = MQTT客户端消息接口 注释 = "用于在\"添加消息处理器2\"子语句体内取出消息对象." @嵌入式方法 = "parent = mqtt_Msg">
+    {
+        @ vol_msg
+    }
+}
+
+类 MQTT令牌接口 <公开 折叠 @服务器.导入 = "github.com/eclipse/paho.mqtt.golang > mqttc" @别名 = "mqttc.Token" @别名类型 = 本地参考类型
+        @文档 = "category = \"客户端.辅助类\"" @类用途 = 禁止创建对象>
+{
+    方法 等待 <公开 静态 类型 = 逻辑型 注释 = "等待响应结果" 返回值注释 = "返回真表示已经响应" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT令牌接口>
+    {
+        @ @<当前对象>.Wait()
+    }
+
+    方法 等待2 <公开 静态 类型 = 逻辑型 注释 = "在指定时间内等待响应结果" 返回值注释 = "返回真表示已经响应" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT令牌接口>
+    参数 等待时间 <类型 = 整数 注释 = "单位毫秒">
+    {
+        @ @<当前对象>.WaitTimeout(time.Millisecond * time.Duration(@<等待时间>))
+    }
+
+    方法 取错误 <公开 静态 类型 = 错误接口 注释 = "如果连接失败取出错误原因." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT令牌接口>
+    {
+        @ @<当前对象>.Error()
+    }
+}
+
+类 MQTT客户端选项类 <公开 折叠 @服务器.导入 = "github.com/eclipse/paho.mqtt.golang > mqttc" @别名 = "mqttc.ClientOptions" @类用途 = 禁止创建对象
+        @文档 = "category = \"客户端.辅助类\"" @别名类型 = 本地类>
+{
+    方法 创建 <公开 静态 类型 = MQTT客户端选项类 注释 = "创建一个当前对象" @嵌入式方法 = "">
+    {
+        @ mqttc.NewClientOptions()
+    }
+
+    方法 置连接地址 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置欲连接的服务器地址" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 地址 <类型 = 文本型>
+    {
+        @ @<当前对象>.AddBroker(@<地址>)
+    }
+
+    方法 恢复订阅消息 <公开 静态 类型 = MQTT客户端选项类 注释 = "用于控制客户端在连接时是否恢复之前存储的订阅消息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 是否恢复 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.SetResumeSubs(@<是否恢复>)
+    }
+
+    方法 置客户端ID <公开 静态 类型 = MQTT客户端选项类 注释 = "设置客户端ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 ID <类型 = 文本型>
+    {
+        @ @<当前对象>.SetClientID(@<ID>)
+    }
+
+    方法 置账号密码 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置连接账号密码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 欲设置的账号 <类型 = 文本型>
+    参数 欲设置的密码 <类型 = 文本型>
+    {
+        @ @<当前对象>.SetUsername(@<欲设置的账号>).SetPassword(@<欲设置的密码>)
+    }
+
+    方法 置新会话 <公开 静态 类型 = MQTT客户端选项类 注释 = "本方法设置为真时,每次连接都是新的会话." 注释 = "如果设置为假,服务器会记住客户端的订阅列表,并在客户端重新连接时恢复这些订阅." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 新会话 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.SetCleanSession(@<新会话>)
+    }
+
+    方法 置TLS <公开 静态 类型 = MQTT客户端选项类 注释 = "设置tls连接服务器" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 tls <类型 = TLS配置类>
+    {
+        @ @<当前对象>.SetTLSConfig(@<tls>)
+    }
+
+    方法 置存储接口 <公开 静态 类型 = MQTT客户端选项类 注释 = "用于消息持久化存储,默认消息存储在内存中." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 存储接口 <类型 = MQTT客户端存储接口>
+    {
+        @ @<当前对象>.SetStore(@<存储接口>)
+    }
+
+    方法 置心跳包间隔时间 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置心跳包发送间隔时间" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 时间 <类型 = 时间段>
+    {
+        @ @<当前对象>.SetKeepAlive(@<时间>)
+    }
+
+    方法 置心跳包等待响应时间 <公开 静态 类型 = MQTT客户端选项类 注释 = "客户端在发送 PING请求到MQTT后等待响应的时间." 注释 = "如果在这个时间内没有收到 PING 响应,客户端将认为连接已经丢失."
+            注释 = "默认为10秒." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 时间 <类型 = 时间段>
+    {
+        @ @<当前对象>.SetPingTimeout(@<时间>)
+    }
+
+    方法 置连接版本号 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置客户端与 MQTT服务器连接时使用的MQTT协议版本." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 版本号 <类型 = 无符号整数 注释 = "3表示mqtt3.1" 注释 = "4表示mqtt3.1.1">
+    {
+        @ @<当前对象>.SetProtocolVersion(@<版本号>)
+    }
+
+    方法 取消遗嘱消息 <公开 静态 类型 = MQTT客户端选项类 注释 = "用于取消之前设置的遗嘱（Will）消息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    {
+        @ @<当前对象>.UnsetWill()
+    }
+
+    方法 置遗嘱消息 <公开 静态 类型 = MQTT客户端选项类 注释 = "用于设置遗嘱消息." 注释 = "这条消息会在客户端非正常断开连接时由MQTT服务器发送给其他订阅了特定主题的客户端." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 主题 <类型 = 文本型 注释 = "遗嘱消息发送的主题">
+    参数 消息内容 <类型 = 文本型>
+    参数 qos级别 <类型 = 字节 注释 = "遗嘱消息的 QoS 级别">
+    参数 保留遗嘱 <类型 = 逻辑型 注释 = "是否保留遗嘱消息">
+    {
+        @ @<当前对象>.SetWill(@<主题>,@<消息内容>,@<qos级别>,@<保留遗嘱>)
+    }
+
+    方法 置遗嘱消息2 <公开 静态 类型 = MQTT客户端选项类 注释 = "用于设置遗嘱消息." 注释 = "这条消息会在客户端非正常断开连接时由MQTT服务器发送给其他订阅了特定主题的客户端." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 主题 <类型 = 文本型 注释 = "遗嘱消息发送的主题">
+    参数 消息内容 <类型 = "字节 []">
+    参数 qos级别 <类型 = 字节 注释 = "遗嘱消息的 QoS 级别">
+    参数 保留遗嘱 <类型 = 逻辑型 注释 = "是否保留遗嘱消息">
+    {
+        @ @<当前对象>.SetBinaryWill(@<主题>,@<消息内容>,@<qos级别>,@<保留遗嘱>)
+    }
+
+    方法 置连接超时 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置连接超时时间" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 超时时间 <类型 = 时间段>
+    {
+        @ @<当前对象>.SetWriteTimeout(@<超时时间>)
+    }
+
+    方法 置写入超时 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置写入超时时间" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 超时时间 <类型 = 时间段>
+    {
+        @ @<当前对象>.SetConnectTimeout(@<超时时间>)
+    }
+
+    方法 置重连间隔时间 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置连接丢失后重连间隔时间" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 间隔时间 <类型 = 时间段>
+    {
+        @ @<当前对象>.SetMaxReconnectInterval(@<间隔时间>)
+    }
+
+    方法 置自动重连 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置连接丢失后是否自动重连" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 是否自动重连 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.SetAutoReconnect(@<是否自动重连>)
+    }
+
+    方法 置重连间隔时间2 <公开 静态 类型 = MQTT客户端选项类 注释 = "用于在初次连接mqtt服务器后,连接失败后自动重连的间隔时间." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 间隔时间 <类型 = 时间段>
+    {
+        @ @<当前对象>.SetConnectRetryInterval(@<间隔时间>)
+    }
+
+    方法 置自动重连2 <公开 静态 类型 = MQTT客户端选项类 注释 = "用于在初次连接mqtt服务器后,连接失败时是否自动重连." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 是否自动重连 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.SetConnectRetry(@<是否自动重连>)
+    }
+
+    方法 置HTTP请求头 <公开 静态 类型 = MQTT客户端选项类 注释 = "如果连接的地址为ws地址,此方法用于设置连接请求头信息." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 头信息 <类型 = HTTP头部类>
+    {
+        @ @<当前对象>.SetHTTPHeaders(@<头信息>)
+    }
+
+    方法 置Websocket选项 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置Websocket的其它选项" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 选项 <类型 = MQTT客户端WS选项类>
+    {
+        @ @<当前对象>.SetWebsocketOptions(@<选项>)
+    }
+
+    方法 置最大同时发送数量 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置在恢复连接时可以同时发送的最大发送消息数量" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 最大数量 <类型 = 整数>
+    {
+        @ @<当前对象>.SetMaxResumePubInFlight(@<最大数量>)
+    }
+
+    方法 置连接器对象 <公开 静态 类型 = MQTT客户端选项类 注释 = "设置tcp连接中使用的连接器对象." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 连接器 <类型 = 网络连接器类>
+    {
+        @ @<当前对象>.SetDialer(@<连接器>)
+    }
+
+    方法 禁用自动确认消息 <公开 静态 类型 = MQTT客户端选项类 注释 = "如果设置为假,当客户端接收到消息后,会自动向 MQTT服务器发送一个确认消息,表示消息已被成功接收." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 自动确认 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.SetAutoAckDisabled(@<自动确认>)
+    }
+
+    方法 消息处理器 <公开 静态 类型 = MQTT客户端选项类 注释 = "当客户端接收到一条消息,并且在订阅时没有提供消息处理器,这时\"消息方法\"将被调用." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 消息方法 <@匹配方法 = "消息处理模板方法">
+    {
+        @ @<当前对象>.SetDefaultPublishHandler(@<消息方法>)
+    }
+
+    方法 消息处理模板方法 <公开 静态>
+    参数 客户端 <类型 = MQTT客户端类>
+    参数 消息 <类型 = MQTT客户端消息接口>
+    {
+        抛出异常 ("请调用自己的消息处理方法")
+    }
+
+    方法 消息处理器2 <公开 静态 注释 = "当客户端接收到一条消息,并且在订阅时没有提供消息处理器,这时会触发本方法." 注释 = "在本方法子语句体内调用\"取客户端\"或\"取消息\"方法来处理收到的消息."
+            编辑时信息 = "C1FF3, 0, 0, 0" @嵌入式方法 = "name = \"mqtt_Msg\"\nhas_body = true\nbody_header = \"@none\"\nbody_tail = \"})\"">
+    参数 当前对象 <类型 = MQTT客户端选项类 编辑时信息 = "C1FF3, 0, 0, 0">
+    {
+        @ @<当前对象>.SetDefaultPublishHandler( func(vol_client mqttc.Client, vol_msg mqttc.Message) { 
+    }
+
+    方法 取客户端 <公开 静态 类型 = MQTT客户端类 注释 = "用于在\"置消息处理器2\"、\"连接成功2\"和\"断开连接2\"子语句体内取出客户端对象." 编辑时信息 = "163FE9, 0, 0, 0"
+            @嵌入式方法 = "parent = \"mqtt_Msg,mqtt_Connect,mqtt_Connection,mqtt_Reconnecting\"">
+    {
+        @ vol_client
+    }
+
+    方法 取消息 <公开 静态 类型 = MQTT客户端消息接口 注释 = "用于在\"置消息处理器2\"子语句体内取出消息对象." 编辑时信息 = "A8FF5, 0, 0, 0" @嵌入式方法 = "parent = mqtt_Msg">
+    {
+        @ vol_msg
+    }
+
+    方法 连接成功 <公开 静态 类型 = MQTT客户端选项类 注释 = "当客户端连接成功后,\"连接成功方法\"将被调用." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 连接成功方法 <@匹配方法 = "连接成功模板方法">
+    {
+        @ @<当前对象>.SetOnConnectHandler(@<连接成功方法>)
+    }
+
+    方法 连接成功模板方法 <公开 静态>
+    参数 客户端 <类型 = MQTT客户端类>
+    {
+        抛出异常 ("请调用自己的连接成功模板方法")
+    }
+
+    方法 连接成功2 <公开 静态 注释 = "当客户端连接成功后触发本方法,在本方法子语句体内调用\"取客户端\"方法可以取出客户端对象." 编辑时信息 = "EAFF1, 0, 0, 0"
+            @嵌入式方法 = "name = \"mqtt_Connect\"\nhas_body = true\nbody_header = \"@none\"\nbody_tail = \"})\"">
+    参数 当前对象 <类型 = MQTT客户端选项类 编辑时信息 = "EAFF1, 0, 0, 0">
+    {
+        @ @<当前对象>.SetOnConnectHandler(func(vol_client mqttc.Client) { 
+    }
+
+    方法 断开连接 <公开 静态 类型 = MQTT客户端选项类 注释 = "当客户端连接断开后,\"断开连接方法\"将被调用." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 断开连接方法 <@匹配方法 = "断开连接模板方法">
+    {
+        @ @<当前对象>.SetConnectionLostHandler(@<断开连接方法>)
+    }
+
+    方法 断开连接模板方法 <公开 静态>
+    参数 客户端 <类型 = MQTT客户端类>
+    参数 错误信息 <类型 = 错误接口>
+    {
+        抛出异常 ("请调用自己的断开连接模板方法")
+    }
+
+    方法 断开连接2 <公开 静态 注释 = "当客户端断开连接后触发本方法." 注释 = "在本方法子语句体内调用\"取客户端\"方法可以取出客户端对象,调用\"取错误\"方法可以取出断开的错误原因."
+            编辑时信息 = "198FE6, 0, 0, 0"
+            @嵌入式方法 = "name = \"mqtt_Connection\"\nhas_body = true\nbody_header = \"@none\"\nbody_tail = \"})\"">
+    参数 当前对象 <类型 = MQTT客户端选项类 编辑时信息 = "198FE6, 0, 0, 0">
+    {
+        @ @<当前对象>.SetConnectionLostHandler( func(vol_client mqttc.Client, vol_err error) { 
+    }
+
+    方法 取错误 <公开 静态 类型 = 错误接口 注释 = "在\"断开连接2\"方法的子语句体内调用." @嵌入式方法 = "parent = mqtt_Connection">
+    {
+        @ vol_err
+    }
+
+    方法 重新连接前 <公开 静态 类型 = MQTT客户端选项类 注释 = "客户端尝试重新连接到MQTT服务器之前,会调用\"重连方法\"." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 重连方法 <@匹配方法 = "重连前模板方法">
+    {
+        @ @<当前对象>.SetReconnectingHandler(@<重连方法>)
+    }
+
+    方法 重连前模板方法 <公开 静态>
+    参数 客户端 <类型 = MQTT客户端类>
+    参数 客户选项 <类型 = MQTT客户端选项类>
+    {
+        抛出异常 ("调用自己的重连前方法")
+    }
+
+    方法 重新连接前2 <公开 静态 注释 = "客户端尝试重新连接到MQTT服务器之前将调用本方法." 注释 = "在本方法子语句体内调用\"取客户端\"方法可以取出客户端对象,调用\"取选项\"方法可以取出\"MQTT客户端选项类\"."
+            @嵌入式方法 = "name = \"mqtt_Reconnecting\"\nhas_body = true\nbody_header = \"@none\"\nbody_tail = \"})\"">
+    参数 当前对象 <类型 = MQTT客户端选项类 编辑时信息 = "198FE6, 0, 0, 0">
+    {
+        @ @<当前对象>.SetReconnectingHandler( func(vol_client mqttc.Client, vol_opt *mqttc.ClientOptions) { 
+    }
+
+    方法 取选项 <公开 静态 类型 = MQTT客户端选项类 注释 = "在\"重新连接前2\"方法的子语句体内调用." @嵌入式方法 = "parent = mqtt_Reconnecting">
+    {
+        @ vol_opt
+    }
+
+    方法 连接前 <公开 静态 类型 = MQTT客户端选项类 注释 = "客户端尝试连接到MQTT服务器之前,会调用\"连接前方法\"." 注释 = "可用于需要动态调整 TLS 配置." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端选项类>
+    参数 连接前方法 <@匹配方法 = "连接前模板方法">
+    {
+        @ @<当前对象>.SetConnectionAttemptHandler(@<连接前方法>)
+    }
+
+    方法 连接前模板方法 <公开 静态 类型 = TLS配置类 返回值注释 = "返回新的tls配置">
+    参数 连接地址 <类型 = URL类>
+    参数 tls配置 <类型 = TLS配置类>
+    {
+        抛出异常 ("调用自己的连接前模板方法")
+        返回 (空对象)
+    }
+}
+
+类 MQTT客户端消息接口 <公开 折叠 @别名 = "mqttc.Message" @服务器.导入 = "github.com/eclipse/paho.mqtt.golang > mqttc"
+        @文档 = "category = \"客户端.辅助类\"" @别名类型 = 本地参考类型>
+{
+    方法 是否重复 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端消息接口>
+    {
+        @ @<当前对象>.Duplicate()
+    }
+
+    方法 是否保留 <公开 静态 属性读 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端消息接口>
+    {
+        @ @<当前对象>.Retained()
+    }
+
+    方法 主题 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端消息接口>
+    {
+        @ @<当前对象>.Topic()
+    }
+
+    方法 消息 <公开 静态 属性读 类型 = 字节数组 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = MQTT客户端消息接口>
+    {
+        @ return @<当前对象>.Payload()
+    }
+
+    方法 消息文本 <公开 静态 属性读 类型 = 文本型>
+    参数 当前对象 <类型 = MQTT客户端消息接口>
+    {
+        返回 (当前对象.消息.取文本 ())
+    }
+
+    方法 ID <公开 静态 属性读 类型 = 无符号短整数 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = MQTT客户端消息接口>
+    {
+        @ return @<当前对象>.MessageID()
+    }
+
+    方法 Qos级别 <公开 静态 属性读 类型 = 字节 返回值注释 = "0最多一次;1至少一次;2只有一次." @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端消息接口>
+    {
+        @ @<当前对象>.Qos()
+    }
+
+    方法 发送确认信号 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端消息接口>
+    {
+        @ @<当前对象>.Ack()
+    }
+}
+
+类 MQTT客户端存储接口 <公开 @文档 = "category = \"客户端.辅助类\"" @服务器.导入 = "github.com/eclipse/paho.mqtt.golang > mqttc"
+        @别名 = "mqttc.Store" @别名类型 = 本地参考类型>
+
+类 MQTT客户端存储类 <公开 注释 = "用于提供消息持久化的操作" 折叠 编辑时信息 = "207FDF, 0, 0, 0" @文档 = "category = \"客户端.辅助类\""
+        @服务器.导入 = "github.com/eclipse/paho.mqtt.golang/packets > cPackets">
+{
+    变量 接口 <公开 类型 = MQTT客户端存储接口 @接口 = 真>
+
+    # @begin
+    # func (@an<pobjThis> @sn<current_class>) Open() { 
+    #      @<打开>()
+    #      return
+    # }
+    # func (@an<pobjThis> @sn<current_class>) Put(key string, message cPackets.ControlPacket) { 
+    #      @<置消息>(key,message)
+    #      return
+    # }
+    # func (@an<pobjThis> @sn<current_class>) Get(key string) cPackets.ControlPacket { 
+    #     return @<取消息>(key)
+    # }
+    # func (@an<pobjThis> @sn<current_class>) All() []string { 
+    #     return @<取所有键名>()
+    # }
+    # func (@an<pobjThis> @sn<current_class>) Del(key string) { 
+    #     @<删除键>(key)
+    #     return
+    # }
+    # func (@an<pobjThis> @sn<current_class>) Close() { 
+    #      @<关闭>()
+    #      return
+    # }
+    # func (@an<pobjThis> @sn<current_class>) Reset() { 
+    #      @<重置>()
+    #      return
+    # }
+    # @end
+
+    方法 重置 <公开 定义事件 类型 = 整数 注释 = "重置存储数据">
+
+    方法 关闭 <公开 定义事件 类型 = 整数 注释 = "用于关闭存储">
+
+    方法 删除键 <公开 定义事件 类型 = 整数 注释 = "用于删除指定键对应的消息">
+    参数 欲删除的键 <类型 = 文本型>
+
+    方法 取所有键名 <公开 定义事件 类型 = 文本数组 注释 = "取存储中的所有键">
+
+    方法 取消息 <公开 定义事件 类型 = MQTT客户端数据包接口 注释 = "通过键名获取消息">
+    参数 键名 <类型 = 文本型>
+
+    方法 置消息 <公开 定义事件 类型 = 整数 注释 = "将指定的消息存储到给定的键下">
+    参数 键名 <类型 = 文本型>
+    参数 消息 <类型 = MQTT客户端数据包接口>
+
+    方法 打开 <公开 定义事件 类型 = 整数 注释 = "用于打开存储">
+}
+
+类 MQTT客户端数据包接口 <公开 折叠 @文档 = "category = \"客户端.辅助类\"" @别名 = "cPackets.ControlPacket"
+        @服务器.导入 = "github.com/eclipse/paho.mqtt.golang/packets > cPackets" @别名类型 = 本地参考类型>
+{
+    方法 写到接口 <公开 静态 类型 = 错误接口 注释 = "将当前对象中的数据写到指定的接口中" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端数据包接口>
+    参数 欲写到的接口 <类型 = 写接口>
+    {
+        @ @<当前对象>.Write(@<欲写到的接口>)
+    }
+
+    方法 解码 <公开 静态 类型 = 错误接口 注释 = "将指定接口中的数据解码为当前对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端数据包接口>
+    参数 欲解码的接口 <类型 = 读接口>
+    {
+        @ @<当前对象>.Unpack(@<欲解码的接口>)
+    }
+
+    方法 到文本 <公开 静态 类型 = 文本型 注释 = "将报文数据转换为文本显示" @嵌入式方法 = "">
+    参数 当前对象 <类型 = MQTT客户端数据包接口>
+    {
+        @ @<当前对象>.String() 
+    }
+
+    方法 取详细信息 <公开 静态 类型 = MQTT客户端数据信息 注释 = "返回报文的详细信息" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = MQTT客户端数据包接口>
+    {
+        @ d := @<当前对象>.Details()
+        @ return &d
+    }
+}
+
+类 MQTT客户端数据信息 <公开 折叠 @别名 = "cPackets.Details" @服务器.导入 = "github.com/eclipse/paho.mqtt.golang/packets > cPackets"
+        @文档 = "category = \"客户端.辅助类\"" @别名类型 = 本地类>
+{
+    变量 Qos级别 <公开 类型 = 字节 @输出名 = "Qos">
+    变量 消息ID <公开 类型 = 无符号短整数 @输出名 = "MessageID">
+}
+
+类 MQTT客户端WS选项类 <公开 @文档 = "category = \"客户端.辅助类\"" @别名 = "mqttc.WebsocketOptions"
+        @服务器.导入 = "github.com/eclipse/paho.mqtt.golang > mqttc" @别名类型 = 本地类>
+{
+    变量 读缓冲区尺寸 <公开 类型 = 整数 @输出名 = "ReadBufferSize" @属性变量 = 真>
+    变量 写缓冲区尺寸 <公开 类型 = 整数 @输出名 = "WriteBufferSize" @属性变量 = 真>
+}

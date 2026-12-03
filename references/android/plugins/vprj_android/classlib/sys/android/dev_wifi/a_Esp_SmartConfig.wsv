@@ -1,0 +1,53 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.乐鑫一键配网 <注释 = "乐鑫设备官网：https://www.espressif.com.cn/" 注释 = "GitHub：https://github.com/xuhongv/XSmartConfig"
+        注释 = "支持乐鑫8266的一键配网" 编辑时信息 = "26EFD9, 0, 0, 0" @安卓.外部库 = "libs\\XSmartConfig_V1.2.jar">
+
+类 乐鑫一键配网类 <公开 注释 = "支持乐鑫8266设备的一键配网" @安卓.权限需求 = 安卓权限.获取WiFi状态 @安卓.权限需求 = 安卓权限.获取网络状态 @安卓.权限需求 = 安卓权限.改变WiFi多播状态
+        @安卓.权限需求 = 安卓权限.改变WiFi状态 @安卓.权限需求 = 安卓权限.获取粗略位置 @安卓.权限需求 = 安卓权限.获取精确位置 @安卓.权限需求 = 安卓权限.访问网络
+        @java.导入 = "com.xuhong.xsmartconfiglib.api.xEspTouchTask">
+{
+
+    # @ public xEspTouchTask espTouchTask; 
+
+    方法 开始配网 <公开 注释 = "开始配网,如果\"超时\"和\"端口号\"参数均大于0,将在配网时进行UDP广播." "">
+    参数 wifi名称 <类型 = 文本型>
+    参数 wifi密码 <类型 = 文本型>
+    参数 超时 <类型 = 整数 注释 = "单位秒,当超时时间小于等于0时将忽略本参数及\"端口号\"参数." @默认值 = 30>
+    参数 端口号 <类型 = 整数 注释 = "填写连接端口,当端口号小于等于0时将忽略本参数及\"超时\"参数." @默认值 = 8989>
+    {
+        如果 (wifi名称 == 空对象 || wifi密码 == 空对象)
+        {
+            配网完毕 (乐鑫配网返回码.配网失败, "wifi名称或密码为空对象")
+            返回
+        }
+        @ espTouchTask = new com.xuhong.xsmartconfiglib.api.xEspTouchTask.Builder(@dt<应用程序>.sGetApp()).setSsid(@<wifi名称>).setPassWord(@<wifi密码>).creat();
+        如果 (超时 <= 0 || 端口号 <= 0)
+        {
+            @ espTouchTask.startSmartConfig ();
+        }
+        否则
+        {
+            @ espTouchTask.startSmartConfig (@<超时>,@<端口号>);
+        }
+        @ espTouchTask.setEspTouchTaskListener(new xEspTouchTask.EspTouchTaskListener() {
+        @     @Override 
+        @      public void EspTouchTaskCallback(final int code,final String message) {
+        @          @<配网完毕>((@dt<乐鑫配网返回码>)code,message);
+        @       }  
+        @  });
+    }
+
+    方法 配网完毕 <公开 定义事件 类型 = 整数>
+    参数 配网返回码 <类型 = 乐鑫配网返回码>
+    参数 返回信息 <类型 = 文本型 注释 = "返回配网后的信息">
+}
+
+类 乐鑫配网返回码 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 配网成功 <公开 值 = 0>
+    常量 正在配网多设备 <公开 值 = 1 注释 = "当返回码为此状态时,\"配网完毕\"事件\"返回信息\"参数返回刚刚配对成功的设备.">
+    常量 配网失败 <公开 值 = 2>
+    常量 连接服务器成功 <公开 值 = 3 注释 = "当返回码为此状态时,\"配网完毕\"事件\"返回信息\"参数返回UDP广播后收到的信息.">
+    常量 超时 <公开 值 = 4 注释 = "当返回码为此状态时,未接受到设备的UDP信息.">
+}

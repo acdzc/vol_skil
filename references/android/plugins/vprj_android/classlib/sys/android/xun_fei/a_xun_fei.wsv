@@ -1,0 +1,1010 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.第三方.讯飞语音 <注释 = "提供讯飞在线和离线语音支持">
+
+类 讯飞在线语音类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对讯飞语音(\"https://www.xfyun.cn\")开发平台的部分SDK工具包进行封装."
+        注释 = "注意:该类中仅含\"在线语音合成,以及语音听写\"两种能力,如需使用讯飞离线语音功能,请查看\"讯飞语音类\"以及其相关类."
+        注释 = "禁止同时使用\"讯飞在线语音类\"和\"讯飞语音类\",如果项目确需在线离线同时使用,请单独使用\"讯飞语音类\"."
+        注释 = "由于SDK所提供的SO库文件较大,对应用程序体积大小敏感的开发者,可根据项目需求自行删除一些无关紧要的平台库SO文件再进行打包." 折叠 编辑时信息 = "11FFEE, 0, 0, 0"
+        @安卓.外部库 = "online_libs\\Msc.jar\nonline_libs\\SparkChain.aar" @安卓.外部库 = "online_libs\\arm64-v8a\\libmsc.so" @禁止创建对象 = 真
+        @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.录音 @安卓.权限需求 = 安卓权限.获取网络状态 @安卓.权限需求 = 安卓权限.获取WiFi状态 @安卓.权限需求 = 安卓权限.改变网络状态
+        @安卓.权限需求 = 安卓权限.读电话状态 @安卓.权限需求 = 安卓权限.读写系统设置 @安卓.权限需求 = 安卓权限.获取精确位置
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n-keep class com.iflytek.**{*;}\n-keepattributes Signature"
+        @独有标识 = "com.xunfei">
+{
+
+    # 静态方法 ---
+
+    方法 初始化 <公开 静态 注释 = "在使用讯飞在线语音任何功能之前,必须调用本方法以初始化SDK,否则将无法正常工作."
+            注释 = "注:仅需在程序入口处初始化一次即可全局使用,如在程序的启动类下初始化后,即使启动类已关闭或销毁,在其他窗口也可正常使用.">
+    参数 初始化参数 <类型 = 文本型 注释 = "如:\"appid=5be003a2\"">
+    {
+        @ com.iflytek.cloud.SpeechUtility.createUtility(@dt<应用程序>.sGetApp (), @<初始化参数>);
+        @ com.iflytek.cloud.Setting.setLocationEnable(false); //默认关闭定位请求.
+    }
+
+    方法 日志输出 <公开 静态 注释 = "设置是否打印日志信息.">
+    参数 输出 <类型 = 逻辑型 注释 = "是否输出日志信息.">
+    {
+        @ com.iflytek.cloud.Setting.setShowLog(@<输出>);
+    }
+
+    方法 启用定位请求 <公开 静态 注释 = "设置SDK是否启用定位请求." 编辑时信息 = "8154D, 0, 0, 0" @安卓.权限需求 = "android.permission.ACCESS_FINE_LOCATION">
+    {
+        @ com.iflytek.cloud.Setting.setLocationEnable(true);
+    }
+}
+
+类 讯飞在线语音合成类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对讯飞在线语音的合成模块进行封装." 折叠 @强制依赖 = "讯飞在线语音类" @独有标识 = "com.xunfei2"
+        @java.后缀文本 = "implements com.iflytek.cloud.InitListener, com.iflytek.cloud.SynthesizerListener">
+{
+
+    # @begin
+    #
+    # private com.iflytek.cloud.SpeechSynthesizer mTts;
+    #
+    # @Override public void onInit(int i) {
+    #     @<语音合成初始化>(i);
+    # }
+    #
+    # @Override public void onSpeakBegin() {
+    #     @<语音朗读状态改变>(0);
+    # }
+    #
+    # @Override public void onSpeakPaused() {
+    #     @<语音朗读状态改变>(1);
+    # }
+    #
+    # @Override public void onSpeakResumed() {
+    #     @<语音朗读状态改变>(2);
+    # }
+    #
+    # @Override public void onCompleted(com.iflytek.cloud.SpeechError speechError) {
+    #     @<语音朗读状态改变>(3);
+    # }
+    #
+    # @Override public void onBufferProgress(int i, int i1, int i2, String s) {
+    #     @<语音合成缓存进度改变>(i, i1, i2);
+    # }
+    #
+    # @Override public void onSpeakProgress(int i, int i1, int i2) {
+    #     @<语音朗读进度改变>(i, i1, i2);
+    # }
+    #
+    # @Override public void onEvent(int i, int i1, int i2, android.os.Bundle bundle) {}
+    #
+    # void creatTts(){
+    #     if (null == mTts) mTts = com.iflytek.cloud.SpeechSynthesizer.createSynthesizer(@dt<应用程序>.sGetApp (), this);
+    # }
+    #
+    # @end
+    # 属性 ---
+
+    方法 发音人 <公开 属性写 注释 = "设置语音合成功能的发音人.">
+    参数 参_发音人 <类型 = 讯飞语音发音人类型 @默认值 = 讯飞语音发音人类型.小燕>
+    {
+        @ creatTts();
+        @ mTts.setParameter(com.iflytek.cloud.SpeechConstant.VOICE_NAME, @<参_发音人>);
+    }
+
+    方法 发音语速 <公开 属性写 注释 = "设置语音合成功能的发音语速.">
+    参数 语速 <类型 = 文本型 注释 = "范围[0-100],值越大语速越快." @默认值 = "50">
+    {
+        @ creatTts();
+        @ mTts.setParameter(com.iflytek.cloud.SpeechConstant.SPEED, @<语速>);
+    }
+
+    方法 是否处于语音合成 <公开 属性读 类型 = 逻辑型 注释 = "检测当前是否处于语音合成状态中,包括合成后的播放过程." @禁止流程检查 = 真>
+    {
+        @ if (null != mTts) 
+        @     return mTts.isSpeaking();
+        @ return false;
+    }
+
+    方法 发音语调 <公开 属性写 注释 = "设置合成返回音频的语调.">
+    参数 语调 <类型 = 文本型 注释 = "范围[0-100]." @默认值 = "50">
+    {
+        @ creatTts();
+        @ mTts.setParameter(com.iflytek.cloud.SpeechConstant.PITCH, @<语调>);
+    }
+
+    方法 发音音量 <公开 属性写 注释 = "设置合成返回音频的音量.">
+    参数 音量 <类型 = 文本型 注释 = "范围[0-100],值越大音量越高." @默认值 = "50">
+    {
+        @ creatTts();
+        @ mTts.setParameter(com.iflytek.cloud.SpeechConstant.VOLUME, @<音量>);
+    }
+
+    方法 发音背景音乐 <公开 属性写 注释 = "设置合成返回音频的背景音乐.">
+    参数 启用 <类型 = 逻辑型 注释 = "是否使用背景音乐." @默认值 = 假>
+    {
+        @ creatTts();
+        @ mTts.setParameter(com.iflytek.cloud.SpeechConstant.BACKGROUND_SOUND, (@<启用> ? "1" : "0"));
+    }
+
+    方法 发音音频采样率 <公开 属性写 注释 = "设置合成返回音频的采样率.">
+    参数 采样率 <类型 = 文本型 注释 = "可选值:8000,16000" @默认值 = "16000">
+    {
+        @ creatTts();
+        @ mTts.setParameter(com.iflytek.cloud.SpeechConstant.SAMPLE_RATE, @<采样率>);
+    }
+
+    方法 发音淡入淡出 <公开 属性写 注释 = "设置合成音频在播放,暂停,恢复播放时的淡入淡出声音效果.">
+    参数 启用 <类型 = 逻辑型 @默认值 = 假>
+    {
+        @ creatTts();
+        @ mTts.setParameter(com.iflytek.cloud.SpeechConstant.TTS_FADING, (@<启用> ? "true" : "false"));
+    }
+
+    方法 合成音频保存路径 <公开 属性写 注释 = "设置合成的音频所欲保存的路径.">
+    参数 路径 <类型 = 文本型>
+    {
+        @ creatTts();
+        @ mTts.setParameter(com.iflytek.cloud.SpeechConstant.TTS_AUDIO_PATH, @<路径>);
+    }
+
+    # 普通方法 ---
+
+    方法 暂停合成语音播放 <公开 注释 = "将正在播放的合成音频暂停.">
+    {
+        @ if (null != mTts) mTts.pauseSpeaking();
+    }
+
+    方法 恢复合成语音播放 <公开 注释 = "将处于暂停播放状态的合成音频恢复播放.">
+    {
+        @ if (null != mTts) mTts.resumeSpeaking();
+    }
+
+    方法 停止合成语音播放 <公开 注释 = "停止处于播放状态的合成音频.">
+    {
+        @ if (null != mTts) mTts.stopSpeaking();
+    }
+
+    方法 销毁语音合成对象 <公开 类型 = 逻辑型 注释 = "关闭并释放当前语音合成对象." @禁止流程检查 = 真>
+    {
+        @ if (null != mTts) 
+        @     return mTts.destroy();
+        @ return false;
+    }
+
+    方法 开始合成并播放 <公开 注释 = "将指定的文本进行语音合成并播放.">
+    参数 合成文本 <类型 = 文本型>
+    {
+        @ creatTts();
+        @ mTts.startSpeaking(@<合成文本>, this);
+    }
+
+    方法 开始合成并保存 <公开 注释 = "将指定的文本进行语音合成并保存到指定路径(不会播放).">
+    参数 合成文本 <类型 = 文本型>
+    参数 保存路径 <类型 = 文本型>
+    {
+        @ creatTts();
+        @ mTts.synthesizeToUri(@<合成文本>, @<保存路径>, this);
+    }
+
+    # 事件 ---
+
+    方法 语音合成初始化 <公开 定义事件 类型 = 整数 注释 = "语音合成初始化事件">
+    参数 状态码 <类型 = 整数 注释 = "如果状态码为0则表示初始化成功." 注释 = "其他错误码具体值请前往\"http://mscdoc.xfyun.cn/android/api/\"官方文档查看.">
+
+    方法 语音朗读状态改变 <公开 定义事件 类型 = 整数 注释 = "合成的语音朗读状态改变时将会响应本事件.">
+    参数 状态码 <类型 = 整数 注释 = "0,语音朗读开始;" 注释 = "1,语音朗读暂停;" 注释 = "2,语音朗读已恢复(被暂停后再次朗读);" 注释 = "3,语音朗读已完成.">
+
+    方法 语音合成缓存进度改变 <公开 定义事件 类型 = 整数 注释 = "合成的语音缓冲过程中进度改变时将会响应本事件.">
+    参数 百分比 <类型 = 整数 注释 = "缓冲的百分比值.">
+    参数 开始位置 <类型 = 整数>
+    参数 结束位置 <类型 = 整数>
+
+    方法 语音朗读进度改变 <公开 定义事件 类型 = 整数 注释 = "合成的语音朗读过程的进度改变时将会响应本事件.">
+    参数 百分比 <类型 = 整数 注释 = "朗读长度的百分比值.">
+    参数 开始位置 <类型 = 整数>
+    参数 结束位置 <类型 = 整数>
+}
+
+类 讯飞语音发音人类型 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 折叠 @文档 = "category = \"辅助类\"" @常量类 = 文本型>
+{
+    常量 小燕 <公开 值 = "xiaoyan" 注释 = "青年女声,中英文(普通话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小宇 <公开 值 = "xiaoyu" 注释 = "青年男声,中英文(普通话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 凯瑟琳 <公开 值 = "catherine" 注释 = "青年女声,英文." 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 亨利 <公开 值 = "henry" 注释 = "青年男声,英文." 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 玛丽 <公开 值 = "vimary" 注释 = "青年女声,英文." 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小研 <公开 值 = "vixy" 注释 = "青年女声,中英文(普通话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小琪 <公开 值 = "xiaoqi" 注释 = "青年女声,中英文(普通话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小峰 <公开 值 = "vixf" 注释 = "青年男声,中英文(普通话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小梅 <公开 值 = "xiaomei" 注释 = "青年女声,中英文(粤语)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小莉 <公开 值 = "vixl" 注释 = "青年女声,中英文(中国台湾省普通话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 晓琳 <公开 值 = "xiaolin" 注释 = "青年女声,中英文(中国台湾省普通话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小蓉 <公开 值 = "xiaorong" 注释 = "青年女声,中文(四川话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小芸 <公开 值 = "vixyun" 注释 = "青年女声,中文(东北话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小倩 <公开 值 = "xiaoqian" 注释 = "青年女声,中文(东北话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小坤 <公开 值 = "xiaokun" 注释 = "青年男声,中文(河南话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小强 <公开 值 = "xiaoqiang" 注释 = "青年男声,中文(湖南话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小莹 <公开 值 = "vixying" 注释 = "青年女声,中文(陕西话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 小新 <公开 值 = "xiaoxin" 注释 = "童年男声,中文(普通话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 楠楠 <公开 值 = "nannan" 注释 = "童年女声,中文(普通话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 老孙 <公开 值 = "vils" 注释 = "老年男声,中文(普通话)" 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 Mariane <公开 值 = "Mariane" 注释 = "法语,需要向讯飞语音申请授权才可使用,具体请查看\"https://www.xfyun.cn\"." 编辑时信息 = "0, 82AA2, 0, 0">
+    常量 Allabent <公开 值 = "Allabent" 注释 = "俄语,需要向讯飞语音申请授权才可使用,具体请查看\"https://www.xfyun.cn\".">
+    常量 Gabriela <公开 值 = "Gabriela" 注释 = "西班牙语,需要向讯飞语音申请授权才可使用,具体请查看\"https://www.xfyun.cn\".">
+    常量 Abha <公开 值 = "Abha" 注释 = "印地语,需要向讯飞语音申请授权才可使用,具体请查看\"https://www.xfyun.cn\".">
+    常量 XiaoYun <公开 值 = "XiaoYun" 注释 = "越南语,需要向讯飞语音申请授权才可使用,具体请查看\"https://www.xfyun.cn\".">
+}
+
+类 讯飞在线语音识别类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对讯飞在线语音的识别模块进行封装." 折叠 @强制依赖 = "讯飞在线语音类"
+        @安卓.权限需求 = "android.permission.RECORD_AUDIO" @独有标识 = "com.xunfei3"
+        @java.后缀文本 = "implements com.iflytek.cloud.InitListener,com.iflytek.cloud.RecognizerListener">
+{
+
+    # 音频源模式
+
+    常量 麦克风 <公开 类型 = 文本型 值 = "1" 注释 = "使用麦克风录音为音频输入源">
+    常量 音频流 <公开 类型 = 文本型 值 = "-1" 注释 = "使用写入音频流为输入源.">
+    常量 音频文件路径 <公开 类型 = 文本型 值 = "-2" 注释 = "传入音频文件路径为输入源.">
+
+    # @begin
+    #
+    # private com.iflytek.cloud.SpeechRecognizer mIat;
+    #
+    # void creatIat(){
+    #     if (null == mIat) mIat = com.iflytek.cloud.SpeechRecognizer.createRecognizer(@dt<应用程序>.sGetApp (), this);
+    # }
+    #
+    # @Override public void onInit(int i) {
+    #     @<语音识别初始化>(i);
+    # }
+    #
+    # @Override
+    # public void onBeginOfSpeech() {
+    #     @<录音过程已开始>();
+    # }
+    #
+    # @Override
+    # public void onEndOfSpeech() {
+    #     @<录音过程已结束>();
+    # }
+    #
+    # @Override
+    # public void onError(com.iflytek.cloud.SpeechError error) {
+    #     @<语音识别错误>(error);
+    # }
+    #
+    # @Override
+    # public void onEvent(int i, int i1, int i2, android.os.Bundle bundle) {}
+    #
+    # @Override
+    # public void onVolumeChanged(int volume, byte[] data) {
+    #     @<音量已改变>(volume, data);
+    # }
+    #
+    # @Override
+    # public void onResult(com.iflytek.cloud.RecognizerResult result, boolean islast){
+    #     if (result != null){ //这个结果对象可能为null,做一下判断.
+    #         @<语音识别返回>(result.getResultString(), islast);
+    #     }else{
+    #         @<语音识别返回>("", islast);
+    #     }
+    # }
+    #
+    # @end
+    # 属性 ---
+
+    方法 音频源 <公开 属性写 注释 = "设置所欲识别语音的输入源.">
+    参数 参_音频源 <类型 = 文本型 注释 = "请参考本类提供常量值进行设置.">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.AUDIO_SOURCE, @<参_音频源>);
+    }
+
+    方法 网络识别超时 <公开 属性写 注释 = "设置等待识别结果最长的时间.">
+    参数 超时时间 <类型 = 文本型 注释 = "范围[0,30000],单位:毫秒.">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.NET_TIMEOUT, @<超时时间>);
+    }
+
+    方法 语音输入超时 <公开 属性写 注释 = "设置录取音频的最长时间.">
+    参数 超时时间 <类型 = 文本型 注释 = "范围[-1,60000],单位:毫秒,-1表示不限制超时.">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.KEY_SPEECH_TIMEOUT, @<超时时间>);
+    }
+
+    方法 语言类型 <公开 属性写 注释 = "设置所欲使用的语言类型.">
+    参数 类型 <类型 = 文本型 注释 = "可选值:\"zh_cn\",\"en_us\"." 注释 = "\"zh_cn\"表示简体中文,\"en_us\"表示美式英语." @默认值 = "zh_cn">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.LANGUAGE, @<类型>);
+    }
+
+    方法 语言区域 <公开 属性写 注释 = "设置所欲使用的语言区域,该设置项仅在\"语言类型\"为简体中文时有效.">
+    参数 语言区域 <类型 = 文本型 注释 = "可选值:\"mandarin\",\"cantonese\",\"lmz\"." 注释 = "\"mandarin\"普通话,\"cantonese\"表示粤语,\"lmz\"表示四川话."
+            @默认值 = "mandarin">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.ACCENT, @<语言区域>);
+    }
+
+    方法 应用领域 <公开 属性写 注释 = "设置所欲使用的应用领域,以提高识别正确率.">
+    参数 领域 <类型 = 文本型 注释 = "可选值:\"iat\",\"video\",\"poi\",\"music\"."
+            注释 = "\"iat\"表示短信及日常用语,\"video\"表示视频电影电视,\"poi\"表示地图,\"music\"表示音乐." @默认值 = "iat">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.DOMAIN, @<领域>);
+    }
+
+    方法 蓝牙录音模式 <公开 属性写 注释 = "设置是否启用蓝牙录音模式." 注释 = "注意:使用前请确保当前设备已连接好蓝牙设备,SDK并不会提供任何蓝牙开启或连接功能."
+            @安卓.权限需求 = "android.permission.MODIFY_AUDIO_SETTINGS\nandroid.permission.BLUETOOTH\nandroid.permission.BROADCAST_STICKY">
+    参数 启用 <类型 = 逻辑型 注释 = "是否启用蓝牙录音模式." 编辑时信息 = "5AAA5, 0, 0, 0" @默认值 = 假>
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.BLUETOOTH, @<启用> ? "1" : "0");
+    }
+
+    方法 音源前端点静音超时 <公开 属性写 注释 = "设置VAD_BOS,请确保\"置静音抑制启用\"处于启用状态,否则设置无效."
+            注释 = "VAD(Voice Activity Detection,静音抑制)是用于在音频传输时,通过控制音频的静音时长,减少在网络传输没有意义的数据,以减少网络带宽使用等.">
+    参数 超时时间 <类型 = 文本型 注释 = "范围[1000,10000],单位:毫秒." 编辑时信息 = "5AAA5, 0, 0, 0" @默认值 = "5000">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.VAD_BOS, @<超时时间>);
+    }
+
+    方法 音源末端点静音超时 <公开 属性写 注释 = "设置VAD_EOS,请确保\"置静音抑制启用\"处于启用状态,否则设置无效."
+            注释 = "VAD(Voice Activity Detection,静音抑制)是用于在音频传输时,通过控制音频的静音时长,减少在网络传输没有意义的数据,以减少网络带宽使用等.">
+    参数 超时时间 <类型 = 文本型 注释 = "范围[0,10000],单位:毫秒." 编辑时信息 = "5AAA5, 0, 0, 0" @默认值 = "1800">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.VAD_EOS, @<超时时间>);
+    }
+
+    方法 静音抑制启用 <公开 属性写 注释 = "设置是否启用VAD功能."
+            注释 = "VAD(Voice Activity Detection,静音抑制)是用于在音频传输时,通过控制音频的静音时长,减少在网络传输没有意义的数据,以减少网络带宽使用等.">
+    参数 启用 <类型 = 逻辑型 注释 = "是否启用静音抑制功能." @默认值 = 真>
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.VAD_ENABLE, @<启用> ? "1" : "0");
+    }
+
+    方法 音频采样率 <公开 属性写 注释 = "设置音频采样率,一般来说,采样率越高音频的质量越好,识别的匹配率越高,但上传带宽消耗也越大.">
+    参数 采样率 <类型 = 文本型 注释 = "范围:8000或16000." @默认值 = "16000">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.SAMPLE_RATE, @<采样率>);
+    }
+
+    方法 听写标点符号 <公开 属性写 注释 = "设置语音识别功能是否返回带标点符号的结果.">
+    参数 是否携带 <类型 = 逻辑型 注释 = "是否需要携带标点符号." @默认值 = 真>
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.ASR_PTT, @<是否携带> ? "1" : "0");
+    }
+
+    方法 识别结果返回类型 <公开 属性写 注释 = "设置语音识别返回的结果值类型,可定义为json,xml或plain.">
+    参数 类型 <类型 = 文本型 注释 = "可选值:\"json\",\"xml\",\"plain\"." 注释 = "plain:即表示自然语言文本." @默认值 = "json">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.RESULT_TYPE, @<类型>);
+    }
+
+    方法 音频文件保存路径 <公开 属性写 注释 = "设置语音识别后音频文件保存的路径.">
+    参数 路径 <类型 = 文本型 注释 = "需提供完整路径,包括文件名.">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.ASR_AUDIO_PATH, @<路径>);
+    }
+
+    方法 是否处于语音识别 <公开 属性读 类型 = 逻辑型 注释 = "检测当前是否处于语音识别会话过程中." @禁止流程检查 = 真>
+    {
+        @ if (null != mIat)
+        @     return mIat.isListening();
+        @ return false;
+    }
+
+    # 普通方法 ---
+
+    方法 取消识别 <公开 注释 = "如果当前处于语音识别过程中,可调用本命令取消该过程.">
+    {
+        @ if (null != mIat) mIat.cancel();
+    }
+
+    方法 置翻译及语义功能 <公开 注释 = "设置识别翻译以及语义功能启用以及翻译的语言环境.">
+    参数 是否启用 <类型 = 逻辑型 注释 = "是否启用翻译及语义功能." @默认值 = 真>
+    参数 后处理结果 <类型 = 文本型 注释 = "所欲获取的后处理结果类型,可选值:\"translate\",\"kcloud\"." 注释 = "\"translate\"表示获取翻译结果,\"kcloud\"表示获取语义结果.">
+    参数 原始语种 <类型 = 文本型 注释 = "所欲翻译的原始语种类型,可选值\"en\",\"cn\"." 注释 = "\"en\"表示英语,\"cn\"表示中文.">
+    参数 目标语种 <类型 = 文本型 注释 = "所欲翻译的目标语种类型,可选值\"en\",\"cn\"." 注释 = "\"en\"表示英语,\"cn\"表示中文.">
+    {
+        @ creatIat();
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.ASR_SCH, @<是否启用> ? "1" : "0");
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.ORI_LANG, @<原始语种>);
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.TRANS_LANG, @<目标语种>);
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.ADD_CAP, @<后处理结果>);
+    }
+
+    方法 写入音频数据 <公开 类型 = 逻辑型 注释 = "将音频数据写入SDK,以进行识别." 注释 = "仅在\"音频源\"模式为\"音频流\"类型时,本方法才有效."
+            注释 = "即调用\"开始识别会话\"后,立即使用本方法进行音频数据的写入,以替代麦克风的录入." 返回值注释 = "返回是否写入成功." @禁止流程检查 = 真>
+    参数 数据 <类型 = "字节[]" 注释 = "要写入的录音数据.">
+    参数 首字节偏移 <类型 = 整数 注释 = "实际音频在传入数据的起始位置.">
+    参数 写入长度 <类型 = 整数 注释 = "音频数据的长度.">
+    {
+        @ creatIat();
+        @ return (mIat.writeAudio(@<数据>, @<首字节偏移>, @<写入长度>) == com.iflytek.cloud.ErrorCode.SUCCESS);
+    }
+
+    方法 开始识别会话 <公开 类型 = 逻辑型 注释 = "开始识别." @禁止流程检查 = 真>
+    {
+        @ creatIat();
+        @ return (mIat.startListening(this) == com.iflytek.cloud.ErrorCode.SUCCESS);
+    }
+
+    方法 结束识别会话 <公开 注释 = "调用本方法以通知SDK当前音频数据已录入完毕,可以上传识别了.">
+    {
+        @ if (null != mIat) mIat.stopListening();
+    }
+
+    # 事件 ---
+
+    方法 语音识别初始化 <公开 定义事件 类型 = 整数 注释 = "语音识别初始化事件">
+    参数 状态码 <类型 = 整数 注释 = "如果状态码为0则表示初始化成功." 注释 = "其他错误码具体值请前往\"http://mscdoc.xfyun.cn/android/api/\"官方文档查看.">
+
+    方法 录音过程已开始 <公开 定义事件 类型 = 整数 注释 = "在音频源为系统录音模式下,开始系统录音将会响应本事件.">
+
+    方法 录音过程已结束 <公开 定义事件 类型 = 整数 注释 = "在音频源为系统录音模式下,系统录音结束将会响应本事件.">
+
+    方法 语音识别错误 <公开 定义事件 类型 = 整数 注释 = "语音识别过程中有错误将会响应本事件.">
+    参数 错误对象 <类型 = 讯飞语音识别错误类>
+
+    方法 音量已改变 <公开 定义事件 类型 = 整数 注释 = "在录入/写入音频数据过程中,如果检测到音量改变时将会响应本事件." 注释 = "本方法在音频数据录入过程中将会多次被调用,可依赖此事件做出响应的UI改变,例如频谱跳动.">
+    参数 音量值 <类型 = 整数 注释 = "范围[0-30],值越大表示音量越大.">
+    参数 数据 <类型 = "字节 []" 注释 = "当前的音频数据.">
+
+    方法 语音识别返回 <公开 定义事件 类型 = 整数 注释 = "识别过程中本事件可能会多次响应,并不代表已识别结束.">
+    参数 返回结果 <类型 = 文本型 注释 = "返回识别结果文本.">
+    参数 最后结果 <类型 = 逻辑型 注释 = "获取本次响应是否为最后一次的识别结果.">
+}
+
+类 讯飞语音识别错误类 <公开 基础类 = 基本异常类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 折叠 @文档 = "category = \"辅助类\"" @别名 = "com.iflytek.cloud.SpeechError"
+        @禁止创建对象 = 真>
+{
+    方法 取错误码 <公开 静态 类型 = 整数 注释 = "获取错误代码." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 讯飞语音识别错误类>
+    {
+        @ @<欲操作本对象>.getErrorCode()
+    }
+
+    方法 取错误描述文本 <公开 静态 类型 = 文本型 注释 = "获取具体错误的描述文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 讯飞语音识别错误类>
+    参数 携带错误码 <类型 = 逻辑型 注释 = "指定描述内容中是否需要携带错误码.">
+    {
+        @ @<欲操作本对象>.getPlainDescription(@<携带错误码>)
+    }
+
+    方法 取HTML描述文本 <公开 静态 类型 = 文本型 注释 = "获取具体错误的HTML格式描述文本" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 讯飞语音识别错误类>
+    参数 携带错误码 <类型 = 逻辑型 注释 = "指定描述内容中是否需要携带错误码.">
+    {
+        @ @<欲操作本对象>.getHtmlDescription(@<携带错误码>)
+    }
+}
+
+# ===
+
+类 讯飞语音类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对讯飞语音(\"https://www.xfyun.cn\")开发平台的部分SDK工具包进行封装." 注释 = "注意:"
+        注释 = "  1. 该类同时包含并封装了在线以及离线讯飞语音合成/听写功能;" 注释 = "  2. 在项目中禁止将本类及其相关类与\"讯飞在线语音类\"同时使用,避免出现依赖库冲突;"
+        注释 = "  3. 由于使用本类所依赖包较大,如果仅需单独使用讯飞的在线合成/听写功能,请使用\"讯飞在线语音类\",可有效减少程序体积." 编辑时信息 = "14DFEB, 0, 0, 0"
+        @安卓.外部库 = "online_libs\\SparkChain.aar" @安卓.外部库 = "offline_libs\\Msc.jar" @安卓.外部库 = "offline_libs\\arm64-v8a\\libmsc.so"
+        @禁止创建对象 = 真
+        @安卓.权限需求 = "android.permission.INTERNET\nandroid.permission.ACCESS_NETWORK_STATE\nandroid.permission.ACCESS_WIFI_STATE\nandroid.permission.CHANGE_NETWORK_STATE\nandroid.permission.WRITE_SETTINGS"
+        @独有标识 = "com.xunfei,com.xunfei2,com.xunfei3"
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n-keep class com.iflytek.**{*;}\n-keepattributes Signature">
+{
+    方法 初始化 <公开 静态 注释 = "在使用讯飞任何功能之前,必须调用本方法以初始化SDK,否则将无法正常工作."
+            注释 = "注:仅需在程序入口处初始化一次即可全局使用,如在程序的启动类下初始化后,即使启动类已关闭或销毁,在其他窗口也可正常使用.">
+    参数 初始化参数 <类型 = 文本型 注释 = "如:\"appid=5be003a2\"">
+    {
+        @ com.iflytek.cloud.SpeechUtility.createUtility(@dt<应用程序>.sGetApp (), @<初始化参数>);
+        @ com.iflytek.cloud.Setting.setLocationEnable(false); //默认关闭定位请求.
+    }
+
+    方法 日志输出 <公开 静态 注释 = "设置是否打印日志信息.">
+    参数 输出 <类型 = 逻辑型 注释 = "是否输出日志信息.">
+    {
+        @ com.iflytek.cloud.Setting.setShowLog(@<输出>);
+    }
+
+    方法 启用定位请求 <公开 静态 注释 = "设置SDK是否启用定位请求." @安卓.权限需求 = "android.permission.ACCESS_FINE_LOCATION">
+    {
+        @ com.iflytek.cloud.Setting.setLocationEnable(true);
+    }
+}
+
+类 讯飞语音合成类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对讯飞离线/在线语音合成功能进行封装." 折叠 编辑时信息 = "14BBA7, 0, 0, 0" @强制依赖 = "讯飞语音类"
+        @安卓.外部资产 = "offline_libs\\assets_tts"
+        @java.后缀文本 = "implements com.iflytek.cloud.InitListener, com.iflytek.cloud.SynthesizerListener">
+{
+
+    # 属性 ---
+
+    方法 是否处于语音合成 <公开 属性读 类型 = 逻辑型 注释 = "检测当前是否处于语音合成状态中,包括合成后的播放过程." @禁止流程检查 = 真>
+    {
+        @ if (null != mTts)
+        @     return mTts.isSpeaking();
+        @ return false;
+    }
+
+    方法 发音语调 <公开 属性写 注释 = "设置合成返回音频的语调." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 语调 <类型 = 文本型 注释 = "范围[0-100]." @默认值 = "50">
+    {
+        @ if (null != mTts) mTts.setParameter(com.iflytek.cloud.SpeechConstant.PITCH, @<语调>);
+    }
+
+    方法 发音音频采样率 <公开 属性写 注释 = "设置合成返回音频的采样率." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 采样率 <类型 = 文本型 注释 = "可选值:8000,16000" @默认值 = "16000">
+    {
+        @ if (null != mTts) mTts.setParameter(com.iflytek.cloud.SpeechConstant.SAMPLE_RATE, @<采样率>);
+    }
+
+    方法 发音淡入淡出 <公开 属性写 注释 = "设置合成音频在播放,暂停,恢复播放时的淡入淡出声音效果." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 启用 <类型 = 逻辑型 @默认值 = 假>
+    {
+        @ if (null != mTts) mTts.setParameter(com.iflytek.cloud.SpeechConstant.TTS_FADING, (@<启用> ? "true" : "false"));
+    }
+
+    方法 合成音频保存路径 <公开 属性写 注释 = "设置合成的音频所欲保存的路径." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 路径 <类型 = 文本型>
+    {
+        @ if (null != mTts) mTts.setParameter(com.iflytek.cloud.SpeechConstant.TTS_AUDIO_PATH, @<路径>);
+    }
+
+    方法 合成音频保存格式 <公开 属性写 注释 = "设置合成的音频所欲保存的格式." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 格式类型 <类型 = 文本型 注释 = "仅支持两种格式:\"pcm\",\"wav\".">
+    {
+        @ if (null != mTts) mTts.setParameter(com.iflytek.cloud.SpeechConstant.AUDIO_FORMAT, @<格式类型>);
+    }
+
+    方法 中断其他音频播放 <公开 属性写 注释 = "设置朗读开始时如果当前设备中有其他音频在播放是否打断其播放状态." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 是否中断 <类型 = 逻辑型>
+    {
+        @ if (null != mTts) mTts.setParameter(com.iflytek.cloud.SpeechConstant.KEY_REQUEST_FOCUS, @<是否中断> ? "true" : "false");
+    }
+
+    方法 发音背景音乐 <公开 属性写 注释 = "设置合成返回音频的背景音乐." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 启用 <类型 = 逻辑型 注释 = "是否使用背景音乐." @默认值 = 假>
+    {
+        @ if (null != mTts) mTts.setParameter(com.iflytek.cloud.SpeechConstant.BACKGROUND_SOUND, (@<启用> ? "1" : "0"));
+    }
+
+    方法 发音音量 <公开 属性写 注释 = "设置合成返回音频的音量." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 音量 <类型 = 文本型 注释 = "范围[0-100],值越大音量越高." @默认值 = "50">
+    {
+        @ if (null != mTts) mTts.setParameter(com.iflytek.cloud.SpeechConstant.VOLUME, @<音量>);
+    }
+
+    方法 发音语速 <公开 属性写 注释 = "设置语音合成功能的发音语速." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 语速 <类型 = 文本型 注释 = "范围[0-100],值越大语速越快." @默认值 = "50">
+    {
+        @ if (null != mTts) mTts.setParameter(com.iflytek.cloud.SpeechConstant.SPEED, @<语速>);
+    }
+
+    方法 离线合成发音人 <公开 属性写 注释 = "设置离线合成引擎语音的发音人." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 参_发音人 <类型 = 讯飞语音离线发音人类型 @默认值 = 讯飞语音离线发音人类型.小燕>
+    {
+        @ if (null != mTts){
+        @     voicerLocal = @<参_发音人>;
+        @     mTts.setParameter(com.iflytek.cloud.util.ResourceUtil.TTS_RES_PATH, getResourcePath());
+        @     mTts.setParameter(com.iflytek.cloud.SpeechConstant.VOICE_NAME, voicerLocal); //本地引擎必须设置发音人,切换必须重置参数.
+        @ }
+    }
+
+    方法 在线合成发音人 <公开 属性写 注释 = "设置在线合成引擎语音的发音人." 注释 = "设置前确保已调用过初始化合成引擎并且成功,否则本方法设置无效.">
+    参数 参_发音人 <类型 = 讯飞语音发音人类型>
+    {
+        @ if (null != mTts) mTts.setParameter(com.iflytek.cloud.SpeechConstant.VOICE_NAME, @<参_发音人>);
+    }
+
+    # 普通方法 ---
+
+    方法 初始化合成引擎 <公开 注释 = "初始化语音合成引擎.">
+    参数 离线引擎 <类型 = 逻辑型 注释 = "是否使用离线引擎,如果使用在线引擎请提供假." @默认值 = 真>
+    {
+        @ if(@<离线引擎>)
+        @     creatOfflineTts();
+        @ else
+        @     creatOnlineTts();
+    }
+
+    方法 暂停合成语音播放 <公开 注释 = "将正在播放的合成音频暂停.">
+    {
+        @ if (null != mTts) mTts.pauseSpeaking();
+    }
+
+    方法 恢复合成语音播放 <公开 注释 = "将处于暂停播放状态的合成音频恢复播放.">
+    {
+        @ if (null != mTts) mTts.resumeSpeaking();
+    }
+
+    方法 停止合成语音播放 <公开 注释 = "停止处于播放状态的合成音频.">
+    {
+        @ if (null != mTts) mTts.stopSpeaking();
+    }
+
+    方法 销毁语音合成对象 <公开 类型 = 逻辑型 注释 = "关闭并释放当前语音合成对象." @禁止流程检查 = 真>
+    {
+        @ if (null != mTts) 
+        @     return mTts.destroy();
+        @ return false;
+    }
+
+    方法 开始合成并播放 <公开 注释 = "将指定的文本进行语音合成并播放.">
+    参数 合成文本 <类型 = 文本型>
+    {
+        @ if (null != mTts) mTts.startSpeaking(@<合成文本>, this);
+    }
+
+    方法 开始合成并保存 <公开 注释 = "将指定的文本进行语音合成并保存到指定路径(不会播放).">
+    参数 合成文本 <类型 = 文本型>
+    参数 保存路径 <类型 = 文本型>
+    {
+        @ if (null != mTts) mTts.synthesizeToUri(@<合成文本>, @<保存路径>, this);
+    }
+
+    # 事件 ---
+
+    方法 语音合成初始化 <公开 定义事件 类型 = 整数 注释 = "语音合成初始化事件">
+    参数 状态码 <类型 = 整数 注释 = "如果状态码为0则表示初始化成功." 注释 = "其他错误码具体值请前往\"http://mscdoc.xfyun.cn/android/api/\"官方文档查看.">
+
+    方法 语音朗读状态改变 <公开 定义事件 类型 = 整数 注释 = "合成的语音朗读状态改变时将会响应本事件.">
+    参数 状态码 <类型 = 整数 注释 = "0,语音朗读开始;" 注释 = "1,语音朗读暂停;" 注释 = "2,语音朗读已恢复(被暂停后再次朗读);" 注释 = "3,语音朗读已完成.">
+
+    方法 语音合成缓存进度改变 <公开 定义事件 类型 = 整数 注释 = "合成的语音缓冲过程中进度改变时将会响应本事件.">
+    参数 百分比 <类型 = 整数 注释 = "缓冲的百分比值.">
+    参数 开始位置 <类型 = 整数>
+    参数 结束位置 <类型 = 整数>
+
+    方法 语音朗读进度改变 <公开 定义事件 类型 = 整数 注释 = "合成的语音朗读过程的进度改变时将会响应本事件.">
+    参数 百分比 <类型 = 整数 注释 = "朗读长度的百分比值.">
+    参数 开始位置 <类型 = 整数>
+    参数 结束位置 <类型 = 整数>
+
+    # 相关嵌入行 ---
+    # @begin
+    #
+    # private String voicerLocal = "xiaoyan"; //默认本地发音人.
+    # private boolean isOffline = true; //合成模式.
+    #
+    # private com.iflytek.cloud.SpeechSynthesizer mTts; //语音合成对象.
+    #
+    # void creatOfflineTts(){ //创建默认离线引擎对象.
+    #     if (null == mTts){
+    #         mTts = com.iflytek.cloud.SpeechSynthesizer.createSynthesizer(@dt<应用程序>.sGetApp (), this);
+    #     }else{ //重置参数.
+    #         mTts.setParameter(com.iflytek.cloud.SpeechConstant.PARAMS, null);//避免与在线引擎冲突,清空设置参数.
+    #     }
+    #     isOffline = true;
+    #     mTts.setParameter(com.iflytek.cloud.SpeechConstant.ENGINE_TYPE, com.iflytek.cloud.SpeechConstant.TYPE_LOCAL);
+    #     mTts.setParameter(com.iflytek.cloud.util.ResourceUtil.TTS_RES_PATH, getResourcePath());
+    #     mTts.setParameter(com.iflytek.cloud.SpeechConstant.VOICE_NAME, voicerLocal); //本地引擎必须设置发音人,切换必须重置参数.
+    # }
+    #
+    # void creatOnlineTts(){ //创建在线引擎对象.
+    #     if (null == mTts)
+    #         mTts = com.iflytek.cloud.SpeechSynthesizer.createSynthesizer(@dt<应用程序>.sGetApp (), this);
+    #     else
+    #         mTts.setParameter(com.iflytek.cloud.SpeechConstant.PARAMS, null); //避免与离线引擎冲突,清空设置参数.
+    #     isOffline = false;
+    # }
+    #
+    # //获取发音人资源路径
+    # String getResourcePath(){
+    #     StringBuffer tempBuffer = new StringBuffer();
+    #     //合成通用资源
+    #     tempBuffer.append(com.iflytek.cloud.util.ResourceUtil.generateResourcePath(@dt<应用程序>.sGetApp (), com.iflytek.cloud.util.ResourceUtil.RESOURCE_TYPE.assets, "tts/common.jet"));
+    #     tempBuffer.append(";");
+    #     //发音人资源
+    #     tempBuffer.append(com.iflytek.cloud.util.ResourceUtil.generateResourcePath(@dt<应用程序>.sGetApp (), com.iflytek.cloud.util.ResourceUtil.RESOURCE_TYPE.assets, "tts/" + voicerLocal + ".jet"));
+    #     return tempBuffer.toString();
+    # }
+    #
+    # @Override public void onInit(int i) {
+    #     @<语音合成初始化>(i); 
+    # }
+    #
+    # @Override public void onSpeakBegin() {
+    #     @<语音朗读状态改变>(0);
+    # }
+    #
+    # @Override public void onSpeakPaused() {
+    #     @<语音朗读状态改变>(1);
+    # }
+    #
+    # @Override public void onSpeakResumed() {
+    #     @<语音朗读状态改变>(2);
+    # }
+    #
+    # @Override public void onCompleted(com.iflytek.cloud.SpeechError speechError) {
+    #     @<语音朗读状态改变>(3);
+    # }
+    #
+    # @Override public void onBufferProgress(int i, int i1, int i2, String s) {
+    #     @<语音合成缓存进度改变>(i, i1, i2);
+    # }
+    #
+    # @Override public void onSpeakProgress(int i, int i1, int i2) {
+    #     @<语音朗读进度改变>(i, i1, i2);
+    # }
+    #
+    # @Override public void onEvent(int i, int i1, int i2, android.os.Bundle bundle) {}
+    #
+    # @end
+}
+
+类 讯飞语音离线发音人类型 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 折叠 @文档 = "category = \"辅助类\"" @常量类 = 文本型>
+{
+    常量 小燕 <公开 值 = "xiaoyan" 注释 = "青年女声,中英文(普通话)">
+    常量 小峰 <公开 值 = "xiaofeng" 注释 = "青年男声,中英文(普通话)">
+}
+
+类 讯飞语音识别类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对讯飞离线/在线语音识别功能进行封装." 注释 = "注意:离线语音识别仅支持中文输入(识别)." 编辑时信息 = "193FE6, 0, 0, 0"
+        @强制依赖 = "讯飞语音类" @安卓.权限需求 = 安卓权限.录音 @安卓.外部资产 = "offline_libs\\assets_iat"
+        @java.后缀文本 = "implements com.iflytek.cloud.InitListener,com.iflytek.cloud.RecognizerListener">
+{
+
+    # 音频源模式 ---
+
+    常量 麦克风 <公开 类型 = 文本型 值 = "1" 注释 = "使用麦克风录音为音频输入源">
+    常量 音频流 <公开 类型 = 文本型 值 = "-1" 注释 = "使用写入音频流为输入源.">
+    常量 音频文件路径 <公开 类型 = 文本型 值 = "-2" 注释 = "传入音频文件路径为输入源.">
+
+    #
+    # 属性 ---
+
+    方法 音频源 <公开 属性写 注释 = "设置所欲识别语音的输入源.">
+    参数 参_音频源 <类型 = 文本型 注释 = "请参考本类提供常量值进行设置.">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.AUDIO_SOURCE, @<参_音频源>);
+    }
+
+    方法 网络识别超时 <公开 属性写 注释 = "设置等待识别结果最长的时间.">
+    参数 超时时间 <类型 = 文本型 注释 = "范围[0,30000],单位:毫秒.">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.NET_TIMEOUT, @<超时时间>);
+    }
+
+    方法 语音输入超时 <公开 属性写 注释 = "设置录取音频的最长时间.">
+    参数 超时时间 <类型 = 文本型 注释 = "范围[-1,60000],单位:毫秒,-1表示不限制超时.">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.KEY_SPEECH_TIMEOUT, @<超时时间>);
+    }
+
+    方法 语言类型 <公开 属性写 注释 = "设置所欲使用的语言类型.">
+    参数 类型 <类型 = 文本型 注释 = "可选值:\"zh_cn\",\"en_us\"." 注释 = "\"zh_cn\"表示简体中文,\"en_us\"表示美式英语." @默认值 = "zh_cn">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.LANGUAGE, @<类型>);
+    }
+
+    方法 语言区域 <公开 属性写 注释 = "设置所欲使用的语言区域,该设置项仅在\"语言类型\"为简体中文时有效.">
+    参数 语言区域 <类型 = 文本型 注释 = "可选值:\"mandarin\",\"cantonese\",\"lmz\"." 注释 = "\"mandarin\"普通话,\"cantonese\"表示粤语,\"lmz\"表示四川话."
+            @默认值 = "mandarin">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.ACCENT, @<语言区域>);
+    }
+
+    方法 应用领域 <公开 属性写 注释 = "设置所欲使用的应用领域,以提高识别正确率.">
+    参数 领域 <类型 = 文本型 注释 = "可选值:\"iat\",\"video\",\"poi\",\"music\"."
+            注释 = "\"iat\"表示短信及日常用语,\"video\"表示视频电影电视,\"poi\"表示地图,\"music\"表示音乐." @默认值 = "iat">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.DOMAIN, @<领域>);
+    }
+
+    方法 蓝牙录音模式 <公开 属性写 注释 = "设置是否启用蓝牙录音模式." 注释 = "注意:使用前请确保当前设备已连接好蓝牙设备,SDK并不会提供任何蓝牙开启或连接功能."
+            @安卓.权限需求 = "android.permission.MODIFY_AUDIO_SETTINGS\nandroid.permission.BLUETOOTH\nandroid.permission.BROADCAST_STICKY">
+    参数 启用 <类型 = 逻辑型 注释 = "是否启用蓝牙录音模式." 编辑时信息 = "5AAA5, 0, 0, 0" @默认值 = 假>
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.BLUETOOTH, @<启用> ? "1" : "0");
+    }
+
+    方法 音源前端点静音超时 <公开 属性写 注释 = "设置VAD_BOS,请确保\"置静音抑制启用\"处于启用状态,否则设置无效."
+            注释 = "VAD(Voice Activity Detection,静音抑制)是用于在音频传输时,通过控制音频的静音时长,减少在网络传输没有意义的数据,以减少网络带宽使用等.">
+    参数 超时时间 <类型 = 文本型 注释 = "范围[1000,10000],单位:毫秒." 编辑时信息 = "5AAA5, 0, 0, 0" @默认值 = "5000">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.VAD_BOS, @<超时时间>);
+    }
+
+    方法 音源末端点静音超时 <公开 属性写 注释 = "设置VAD_EOS,请确保\"置静音抑制启用\"处于启用状态,否则设置无效."
+            注释 = "VAD(Voice Activity Detection,静音抑制)是用于在音频传输时,通过控制音频的静音时长,减少在网络传输没有意义的数据,以减少网络带宽使用等.">
+    参数 超时时间 <类型 = 文本型 注释 = "范围[0,10000],单位:毫秒." 编辑时信息 = "5AAA5, 0, 0, 0" @默认值 = "1800">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.VAD_EOS, @<超时时间>);
+    }
+
+    方法 静音抑制启用 <公开 属性写 注释 = "设置是否启用VAD功能."
+            注释 = "VAD(Voice Activity Detection,静音抑制)是用于在音频传输时,通过控制音频的静音时长,减少在网络传输没有意义的数据,以减少网络带宽使用等.">
+    参数 启用 <类型 = 逻辑型 注释 = "是否启用静音抑制功能." @默认值 = 真>
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.VAD_ENABLE, @<启用> ? "1" : "0");
+    }
+
+    方法 音频采样率 <公开 属性写 注释 = "设置音频采样率,一般来说,采样率越高音频的质量越好,识别的匹配率越高,但上传带宽消耗也越大.">
+    参数 采样率 <类型 = 文本型 注释 = "范围:8000或16000." @默认值 = "16000">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.SAMPLE_RATE, @<采样率>);
+    }
+
+    方法 听写标点符号 <公开 属性写 注释 = "设置语音识别功能是否返回带标点符号的结果.">
+    参数 是否携带 <类型 = 逻辑型 注释 = "是否需要携带标点符号." @默认值 = 真>
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.ASR_PTT, @<是否携带> ? "1" : "0");
+    }
+
+    方法 识别结果返回类型 <公开 属性写 注释 = "设置语音识别返回的结果值类型,可定义为json,xml或plain.">
+    参数 类型 <类型 = 文本型 注释 = "可选值:\"json\",\"xml\",\"plain\"." 注释 = "plain:即表示自然语言文本." @默认值 = "json">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.RESULT_TYPE, @<类型>);
+    }
+
+    方法 音频文件保存路径 <公开 属性写 注释 = "设置语音识别后音频文件保存的路径.">
+    参数 路径 <类型 = 文本型 注释 = "需提供完整路径,包括文件名.">
+    {
+        @ if (null != mIat) mIat.setParameter(com.iflytek.cloud.SpeechConstant.ASR_AUDIO_PATH, @<路径>);
+    }
+
+    方法 是否处于语音识别 <公开 属性读 类型 = 逻辑型 注释 = "检测当前是否处于语音识别会话过程中." @禁止流程检查 = 真>
+    {
+        @ if (null != mIat)
+        @     return mIat.isListening();
+        @ return false;
+    }
+
+    # 普通方法 ---
+
+    方法 初始化识别引擎 <公开 注释 = "初始化语音识别引擎.">
+    参数 离线引擎 <类型 = 逻辑型 注释 = "是否使用离线引擎,如果使用在线引擎请提供假." @默认值 = 真>
+    {
+        @ if(@<离线引擎>)
+        @     creatOfflineIat();
+        @ else
+        @     creatOnlineIat();
+    }
+
+    方法 开始识别会话 <公开 类型 = 逻辑型 注释 = "开始进行识别会话." 注释 = "注意:如果当前引擎为离线模式,仅支持中文语音的输入." @禁止流程检查 = 真>
+    {
+        @ if (null != mIat){
+        @     return (mIat.startListening(this) == com.iflytek.cloud.ErrorCode.SUCCESS);
+        @ }else{
+        @     return false;
+        @ }
+    }
+
+    方法 结束识别会话 <公开 注释 = "调用本方法以通知SDK当前音频数据已录入完毕,可以进行识别了.">
+    {
+        @ if (null != mIat) mIat.stopListening();
+    }
+
+    方法 写入音频数据 <公开 类型 = 逻辑型 注释 = "将音频数据写入SDK,以进行识别." 注释 = "仅在\"音频源\"模式为\"音频流\"类型时,本方法才有效."
+            注释 = "即调用\"开始识别会话\"后,立即使用本方法进行音频数据的写入,以替代麦克风的录入." 返回值注释 = "返回是否写入成功." @禁止流程检查 = 真>
+    参数 数据 <类型 = "字节[]" 注释 = "要写入的录音数据.">
+    参数 首字节偏移 <类型 = 整数 注释 = "实际音频在传入数据的起始位置.">
+    参数 写入长度 <类型 = 整数 注释 = "音频数据的长度.">
+    {
+        @ if (null != mIat){
+        @     return (mIat.writeAudio(@<数据>, @<首字节偏移>, @<写入长度>) == com.iflytek.cloud.ErrorCode.SUCCESS);
+        @ }else{
+        @     return false;
+        @ }
+    }
+
+    方法 销毁语音识别对象 <公开 类型 = 逻辑型 注释 = "关闭并释放当前语音识别对象." @禁止流程检查 = 真>
+    {
+        @ if (null != mIat) 
+        @     return mIat.destroy();
+        @ return false;
+    }
+
+    方法 取消识别 <公开 注释 = "如果当前处于语音识别过程中,可调用本命令取消该过程.">
+    {
+        @ if (null != mIat) mIat.cancel();
+    }
+
+    方法 置翻译及语义功能 <公开 注释 = "设置识别翻译以及语义功能启用以及翻译的语言环境." 注释 = "注意:如果当前引擎为离线模式,仅支持中文输入.">
+    参数 是否启用 <类型 = 逻辑型 注释 = "是否启用翻译及语义功能." @默认值 = 真>
+    参数 后处理结果 <类型 = 文本型 注释 = "所欲获取的后处理结果类型,可选值:\"translate\",\"kcloud\"." 注释 = "\"translate\"表示获取翻译结果,\"kcloud\"表示获取语义结果.">
+    参数 原始语种 <类型 = 文本型 注释 = "所欲翻译的原始语种类型,可选值\"en\",\"cn\"." 注释 = "\"en\"表示英语,\"cn\"表示中文.">
+    参数 目标语种 <类型 = 文本型 注释 = "所欲翻译的目标语种类型,可选值\"en\",\"cn\"." 注释 = "\"en\"表示英语,\"cn\"表示中文.">
+    {
+        @ if (null == mIat) return;
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.ASR_SCH, @<是否启用> ? "1" : "0");
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.ORI_LANG, @<原始语种>);
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.TRANS_LANG, @<目标语种>);
+        @ mIat.setParameter(com.iflytek.cloud.SpeechConstant.ADD_CAP, @<后处理结果>);
+    }
+
+    # 事件 ---
+
+    方法 语音识别初始化 <公开 定义事件 类型 = 整数 注释 = "语音识别初始化事件.">
+    参数 状态码 <类型 = 整数 注释 = "如果状态码为0则表示初始化成功." 注释 = "其他错误码具体值请前往\"http://mscdoc.xfyun.cn/android/api/\"官方文档查看.">
+
+    方法 录音过程已开始 <公开 定义事件 类型 = 整数 注释 = "在音频源为系统录音模式下,开始系统录音将会响应本事件.">
+
+    方法 录音过程已结束 <公开 定义事件 类型 = 整数 注释 = "在音频源为系统录音模式下,系统录音结束将会响应本事件.">
+
+    方法 语音识别错误 <公开 定义事件 类型 = 整数 注释 = "语音识别过程中有错误将会响应本事件.">
+    参数 错误对象 <类型 = 讯飞语音识别错误类>
+
+    方法 音量已改变 <公开 定义事件 类型 = 整数 注释 = "在录入/写入音频数据过程中,如果检测到音量改变时将会响应本事件." 注释 = "本方法在音频数据录入过程中将会多次被调用,可依赖此事件做出响应的UI改变,例如频谱跳动.">
+    参数 音量值 <类型 = 整数 注释 = "范围[0-30],值越大表示音量越大.">
+    参数 数据 <类型 = "字节 []" 注释 = "当前的音频数据.">
+
+    方法 语音识别返回 <公开 定义事件 类型 = 整数 注释 = "识别过程中本事件可能会多次响应,并不代表已识别结束.">
+    参数 返回结果 <类型 = 文本型 注释 = "返回识别结果文本.">
+    参数 最后结果 <类型 = 逻辑型 注释 = "获取本次响应是否为最后一次的识别结果.">
+
+    # 相关嵌入行 ---
+    # @begin
+    #
+    # private com.iflytek.cloud.SpeechRecognizer mIat; //语音合成对象.
+    #
+    # void creatOnlineIat(){ //创建默认在线引擎对象.
+    #     if (null == mIat)
+    #         mIat = com.iflytek.cloud.SpeechRecognizer.createRecognizer(@dt<应用程序>.sGetApp (), this);
+    #     else
+    #         mIat.setParameter(com.iflytek.cloud.SpeechConstant.PARAMS, null); //避免与离线引擎冲突,清空设置参数.
+    # }
+    #
+    # void creatOfflineIat(){ //创建默认离线引擎对象.
+    #     if (null == mIat){
+    #         mIat = com.iflytek.cloud.SpeechRecognizer.createRecognizer(@dt<应用程序>.sGetApp (), this);
+    #     }else{ //重置参数.
+    #         mIat.setParameter(com.iflytek.cloud.SpeechConstant.PARAMS, null);//避免与在线引擎冲突,清空设置参数.
+    #     }
+    #     mIat.setParameter(com.iflytek.cloud.SpeechConstant.ENGINE_TYPE, com.iflytek.cloud.SpeechConstant.TYPE_LOCAL); //设置引擎离线类型.
+    #     mIat.setParameter(com.iflytek.cloud.util.ResourceUtil.ASR_RES_PATH, getResourcePath());
+    # }
+    #
+    # //获取离线资源路径
+    # String getResourcePath(){
+    #     StringBuffer tempBuffer = new StringBuffer();
+    #     //识别通用资源
+    #     tempBuffer.append(com.iflytek.cloud.util.ResourceUtil.generateResourcePath(@dt<应用程序>.sGetApp (), com.iflytek.cloud.util.ResourceUtil.RESOURCE_TYPE.assets, "iat/common.jet"));
+    #     tempBuffer.append(";");
+    #     tempBuffer.append(com.iflytek.cloud.util.ResourceUtil.generateResourcePath(@dt<应用程序>.sGetApp (), com.iflytek.cloud.util.ResourceUtil.RESOURCE_TYPE.assets, "iat/sms_16k.jet"));
+    #     return tempBuffer.toString();
+    # }
+    #
+    # @Override public void onInit(int i) {
+    #     @<语音识别初始化>(i);
+    # }
+    #
+    # @Override
+    # public void onBeginOfSpeech() {
+    #     @<录音过程已开始>();
+    # }
+    #
+    # @Override
+    # public void onEndOfSpeech() {
+    #     @<录音过程已结束>();
+    # }
+    #
+    # @Override
+    # public void onError(com.iflytek.cloud.SpeechError error) {
+    #     @<语音识别错误>(error);
+    # }
+    #
+    # @Override
+    # public void onEvent(int i, int i1, int i2, android.os.Bundle bundle) {}
+    #
+    # @Override
+    # public void onVolumeChanged(int volume, byte[] data) {
+    #     @<音量已改变>(volume, data);
+    # }
+    #
+    # @Override
+    # public void onResult(com.iflytek.cloud.RecognizerResult result, boolean islast){
+    #     if (result != null){ //这个结果对象可能为null,做一下判断.
+    #         @<语音识别返回>(result.getResultString(), islast);
+    #     }else{
+    #         @<语音识别返回>("", islast);
+    #     }
+    # }
+    #
+    # @end
+}
+
+#

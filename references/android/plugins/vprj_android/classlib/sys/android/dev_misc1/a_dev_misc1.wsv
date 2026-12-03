@@ -1,0 +1,1070 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.设备.杂类1 <注释 = "提供一系列的杂类设备操作支持">
+
+类 震动器类 <公开 注释 = "本类提供了对\"振动器\"的操作支持." 注释 = "使用本类时请定义参考类型\"震动器类\"变量,最先执行\"震动器.新建()\"新建一个实例之后进行震动操作."
+        注释 = "  例如:  变量类型 震动器类   变量名  震动器1" 注释 = "  震动器1 = 震动器类.新建()" 注释 = "  震动器1.震动(1000)" @别名 = "android.os.Vibrator"
+        @安卓.权限需求 = 安卓权限.访问振动器 @禁止创建对象 = 真 @文档 = "category = \"震动器操作\"">
+{
+    方法 新建 <公开 静态 类型 = 震动器类 注释 = "新建一个\"震动器类\"对象,以该对象进行震动操作." @禁止流程检查 = 真>
+    {
+        @ return (@dt<震动器类>) @dt<应用程序>.sGetApp().getSystemService(android.content.Context.VIBRATOR_SERVICE);  
+    }
+
+    方法 是否有振动器 <公开 静态 属性读 类型 = 逻辑型 注释 = "检测当前设备是否有振动器,如果存在则返回真,否则返回假." @禁止流程检查 = 真>
+    参数 振动器 <类型 = 震动器类>
+    {
+        @ return @<振动器>.hasVibrator ();
+    }
+
+    方法 震动 <公开 静态 注释 = "指定震动长度." 注释 = "如欲执行多次震动,并且震动时长和震动间隔时长不同,请使用\"置震动\"">
+    参数 振动器 <类型 = 震动器类>
+    参数 震动时长 <类型 = 长整数 注释 = "指定震动长度,单位为毫秒.">
+    {
+        @ @<振动器>.vibrate (@<震动时长>);
+    }
+
+    方法 停止 <公开 静态 注释 = "停止当前震动." 注释 = "想要结束\"置震动\"方法中的重复震动,必须执行本方法.">
+    参数 振动器 <类型 = 震动器类>
+    {
+        @ @<振动器>.cancel ();
+    }
+
+    方法 置震动 <公开 静态 注释 = "为震动器指定震动规律,并且可以设置其重复震动.">
+    参数 振动器 <类型 = 震动器类>
+    参数 震动数组 <类型 = "长整数[]" 注释 = "格式为{延迟长度,震动长度,延迟长度,震动长度....},其中长度为毫秒." 注释 = "此参数不可空.">
+    参数 重复索引 <类型 = 整数 注释 = "重复\"震动数组\"中指定的时长.-1为不重复.默认为-1." 注释 = "  例如: 置震动({1000,3000,1000,3000})"
+            注释 = "  如果重复索引为1,则会在执行完数组中指定的震动次数之后,重复执行震动一秒,无限制的重复.直至用户执行\"停止\"."
+            注释 = "  如果重复索引为2,则会在执行完数组值指定的震动次数之后,重复执行震动三秒,无限制的重复.直至用户执行\"停止\"." 注释 = "  重复索引不应大于指定数组的成员数量." @默认值 = -1>
+    {
+        @ @<振动器>.vibrate (@<震动数组>, @<重复索引>);
+    }
+}
+
+# ===
+
+类 短信管理器类 <公开 注释 = "本类提供了短信发送支持." 注释 = "需要特别注意的是:" 注释 = "  1. 本类需要用户自行注册广播以获取短信的发送状态通知,登记的广播标识文本(所匹配动作文本)"
+        注释 = "可以使用本类中提供的\"发送短信广播标识符\",也可以使用自定义标识文本." 注释 = "  例如:" 注释 = "  变量类型 全局广播动态接收器    变量名 短信广播1"
+        注释 = "  变量类型 短信管理器类          变量名 短信管理器1" 注释 = "  短信广播1.登记(1000,自定义广播标识文本)."
+        注释 = "  短信管理器1.发送文本信息 (\"10086\",\"3\",自定义广播标识文本)." 注释 = "  2. 有一些手机(譬如小米)必须在其安全中心中手动给予权限才能收发短信."
+        编辑时信息 = "FFFF0, 0, 0, 0" @文档 = "category = \"短信管理\"" @java.导入 = "android.content.Intent\nandroid.app.PendingIntent"
+        @安卓.权限需求 = 安卓权限.发送短信>
+{
+    常量 成功 <公开 类型 = 整数 值 = @android.app.Activity.RESULT_OK 注释 = "短信发送成功和接收到短信都可以使用本常量进行判断(接收到短信广播可以不用常量判断).">
+    常量 发送短信广播标识符 <公开 类型 = 文本型 值 = "VOLDEV_SMS_SEND_ACTION" 注释 = "本类默认发送短信广播标识符(所匹配动作文本)">
+
+    # @ private android.telephony.SmsManager mSmsManager = null;
+
+    方法 类_初始化
+    {
+        @ mSmsManager =  android.telephony.SmsManager.getDefault ();
+    }
+
+    方法 分割短信内容 <公开 类型 = "文本型[]" 注释 = "本方法将长短信内容分割成多个短内容" @禁止流程检查 = 真>
+    参数 短信内容 <类型 = 文本型>
+    {
+        @ java.util.ArrayList<String> AryText = mSmsManager.divideMessage (@<短信内容>);
+        @ String[] AryStr = (String[])AryText.toArray(new String[AryText.size()]);  
+        @ return AryStr;
+    }
+
+    方法 发送文本信息 <公开 类型 = 逻辑型 注释 = "发送文本信息" 注释 = "  请注意,本方法不支持发送长文本(超过70个汉字,多一个标点符号都算是长文本,需要拆成两封信息进行发送),"
+            注释 = "如果欲发送的内容超过70个汉字,请选择\"发送长文本信息\"进行发送或将欲发送内容分割成多个长度为70个汉字的信息进行多次发送."
+            注释 = "  请注意,如果长度超出70个汉字,本方法将不会发送内容,也不会发送广播进行状态通知." 注释 = "  请注意,如果您指定的\"发送内容\"超过70汉字,将返回假,返回真并不代表发送成功,具体请在广播中接收通知."
+            注释 = "  请注意,如果用户拒绝本应用发送短信,也将会造成无法发送,并且不会发送广播进行通知." @安卓.权限需求 = 安卓权限.发送短信 @禁止流程检查 = 真>
+    参数 发送号码 <类型 = 文本型 注释 = "接收人号码">
+    参数 发送内容 <类型 = 文本型 注释 = "欲发送内容">
+    参数 注册广播标识符 <类型 = 文本型 注释 = "本参数允许用户自定义接收广播标识符,请注意此标识符应欲其他类型广播标识符有区别." @默认值 = 发送短信广播标识符>
+    参数 信息服务中心号码 <类型 = 文本型 注释 = "信息中心号码,此值可为空,自动选用当前设备设定的号码." 注释 = "  注意,如果您指定了本参数,并且还输入了错误的服务中心号码,将会发送失败,并且在广播中通知\"通用故障\""
+            @默认值 = 空对象>
+    {
+        @ @m<RUN_E> (
+        @ if(@<发送内容>.length() > 70) { return false; }
+        @ String FLAG_broadcast = @<注册广播标识符>.isEmpty() ? @<发送短信广播标识符> : @<注册广播标识符>;
+        @ android.app.PendingIntent SendPendIt = PendingIntent.getBroadcast(@dt<应用程序>.sGetApp(), 0, new Intent (FLAG_broadcast),PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_CANCEL_CURRENT); 
+        @ mSmsManager.sendTextMessage(@<发送号码>, @<信息服务中心号码>, @<发送内容>, SendPendIt, null) )
+        返回 (真)
+    }
+
+    方法 发送长文本信息 <公开 注释 = "本方法用于发送长文本信息" 注释 = "  本方法与\"发送文本信息\"不同的是,本方法支持发送长文本信息(长文本分割成多个符合限制长度的短文本多次发送),"
+            注释 = "按照中国移动的短信限制,一条短信标准长度为70个汉字,如果超出70个汉字(多出一个逗号也算是超出)将会以两条短信进行计费," 注释 = "系统也会将其分割成两封短信分两次发送."
+            注释 = "  注意,因为本方法会多次发送短信,所以会多次发送广播通知用户." 注释 = "  注意,如果用户拒绝本应用发送短信,也将会造成无法发送,并且不会发送广播进行通知." @安卓.权限需求 = 安卓权限.发送短信>
+    参数 发送号码 <类型 = 文本型 注释 = "接收人号码">
+    参数 发送内容数组 <类型 = "文本型 []" 注释 = "欲发送内容数组,本参数内容可以使用\"分割短信内容\"方法分割长文本.">
+    参数 注册广播标识符 <类型 = 文本型 注释 = "本参数允许用户自定义接收广播标识符,请注意此标识符应欲其他类型广播标识符有区别." @默认值 = 发送短信广播标识符>
+    参数 信息服务中心号码 <类型 = 文本型 注释 = "信息中心号码,此值可为空,自动选用当前设备设定的号码." 注释 = "  注意,如果您指定了本参数,并且还输入了错误的服务中心号码,将会发送失败,并且在广播中通知\"通用故障\""
+            @默认值 = 空对象>
+    {
+        @ @m<RUN_E> ( //  将文本数组 转为 数组列表.
+        @ java.util.ArrayList<String> AryText = new  java.util.ArrayList<String> ();
+        @ for(int i=0;AryText.size() < @<发送内容数组>.length; i++) {  AryText.add(@<发送内容数组>[i]); }
+        //  添加多个广播意图.
+        @ java.util.ArrayList<android.app.PendingIntent> sentIntents =  new  java.util.ArrayList<android.app.PendingIntent>();
+        @ String FLAG_broadcast = @<注册广播标识符>.isEmpty() ? @<发送短信广播标识符> : @<注册广播标识符>;
+        @ android.app.PendingIntent SendPendIt = PendingIntent.getBroadcast(@dt<应用程序>.sGetApp(), 0, new Intent (FLAG_broadcast), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_CANCEL_CURRENT);
+        @ for(int i=0; i<AryText.size(); i++) { sentIntents.add(SendPendIt); }
+        @ mSmsManager.sendMultipartTextMessage (@<发送号码>, @<信息服务中心号码>, AryText, sentIntents, null) )
+    }
+
+    方法 发送数据信息 <公开 注释 = "发送数据信息,向指定地址的指定端口发送数据信息." 注释 = "  注意,如果用户拒绝本应用发送短信,也将会造成无法发送,并且不会发送广播进行通知." @安卓.权限需求 = 安卓权限.发送短信>
+    参数 发送地址 <类型 = 文本型 注释 = "欲接收数据信息的地址">
+    参数 发送端口 <类型 = 短整数 注释 = "欲接收数据信息的端口号">
+    参数 发送数据 <类型 = "字节[]" 注释 = "欲发送数据">
+    参数 注册广播标识符 <类型 = 文本型 注释 = "本参数允许用户自定义接收广播标识符,请注意此标识符应欲其他类型广播标识符有区别." @默认值 = 发送短信广播标识符>
+    参数 信息服务中心号码 <类型 = 文本型 注释 = "信息中心号码,此值可为空,自动选用当前设备设定的号码." 注释 = "  注意,如果您指定了本参数,并且还输入了错误的服务中心号码,将会发送失败,并且在广播中通知\"通用故障\""
+            @默认值 = 空对象>
+    {
+        @ @m<RUN_E> (
+        @ String FLAG_broadcast = @<注册广播标识符>.isEmpty() ? @<发送短信广播标识符> : @<注册广播标识符>;
+        @ Intent SendIt = new Intent (FLAG_broadcast);  
+        @ android.app.PendingIntent SendPendIt = PendingIntent.getBroadcast(@dt<应用程序>.sGetApp(), 0, new Intent (FLAG_broadcast), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_CANCEL_CURRENT); 
+        @ mSmsManager.sendDataMessage (@<发送地址>,null,@<发送端口>,@<发送数据>,SendPendIt,null) )
+    }
+}
+
+类 短信发送错误 <公开 注释 = "本类定义了发送短信失败的原因." @文档 = "category = \"短信管理.辅助类\"" @常量类 = 整数>
+{
+    常量 通用故障 <公开 值 = @android.telephony.SmsManager.RESULT_ERROR_GENERIC_FAILURE
+            注释 = "如果通知此值,请使用 启动信息.取附带数据包 ().读整数字段 (\"errorCode\")" 注释 = "获得具体原因,专业人员可以通过\"通用故障原因\"所得值进行排查通讯故障原因.">
+    常量 服务器不可用 <公开 值 = @android.telephony.SmsManager.RESULT_ERROR_NO_SERVICE 注释 = "因服务当前不可用而失败,通常指没有注册网络,或注册网络类型错误.">
+    常量 未提供数据包 <公开 值 = @android.telephony.SmsManager.RESULT_ERROR_NULL_PDU 注释 = "因为没有提供pdu而失败">
+    常量 通信被关闭 <公开 值 = @android.telephony.SmsManager.RESULT_ERROR_RADIO_OFF 注释 = "因无线电被明确关闭而失败,例如飞行模式">
+}
+
+# ===
+
+类 闹钟管理器类 <公开 注释 = "本类提供了闹钟服务功能." 注释 = "  使用本类时您必须了解,本类在Android 19以及19之下是准确报时,高于Android 19报时将不准确(为了节能省电,减少系统唤醒和电池使用)."
+        注释 = "" 注释 = "  使用本类之前,您应该需要了解本类中\"时间\"与\"闹钟类型类\"之间的关系,"
+        注释 = "当您设置闹钟类型为\"闹钟类型类.不唤醒设备/唤醒设备\"时,您应该提供的闹钟时间应为\"取当前系统时间 ()\","
+        注释 = "如果您设置的闹钟类型为\"闹钟类型类.实时时钟/实时时钟_唤醒设备\"时,您应该挺的闹钟时间为\"取当前毫秒时间 ()\"." 注释 = ""
+        注释 = "  使用本类进行定时提醒之前,您应该先注册(登记)一个广播,它是用来接收定时广播意图,并且通知用户的.如下:" 注释 = "" 注释 = "  变量类型  全局广播动态接收器    变量名  广播接收器1"
+        注释 = "  变量类型  闹钟管理器类          变量名  闹钟管理器1" 注释 = ""
+        注释 = "  广播接收器1.登记(\"广播标识符\") // 此标识符(所匹配动作文本)您可以使用本类中的\"闹钟广播标识符\",也可使用自定义标识符(所匹配动作文本)"
+        注释 = "  闹钟管理器1.精确定时2((闹钟类型类.唤醒设备, 取已开机时间 (真) + 5000)." 注释 = "" 注释 = "  完成以上代码,您即可在广播中得到定时通知." 编辑时信息 = "DAA9D, 0, 0, 0"
+        @文档 = "category = \"闹钟管理\"" @java.导入 = "android.app.PendingIntent\nandroid.app.AlarmManager\nandroid.content.Intent">
+{
+    常量 闹钟广播标识符 <公开 类型 = 文本型 值 = "VOLDEV_ALARM_ACTION" 注释 = "火山_闹钟_动作">
+
+    # @ private AlarmManager mAlarmManager;
+
+    方法 类_初始化 <@禁止流程检查 = 真>
+    {
+        @ mAlarmManager =  (AlarmManager)@dt<应用程序>.sGetApp().getSystemService(android.content.Context.ALARM_SERVICE);
+    }
+
+    方法 取消闹钟 <公开 注释 = "取消正在重复的或是还未达到报时时间的闹钟.">
+    {
+        @ @m<RUN_E> ( mAlarmManager.cancel (SendPendIt) )
+    }
+
+    方法 设置闹钟 <公开 注释 = "定义一个一次性闹钟(只通知一次)" 注释 = "   实际测试过程中,在高于Android 19级别的设备上,闹钟通知不准确." 注释 = "">
+    参数 闹钟类型 <类型 = 闹钟类型类 注释 = "提供预定闹钟类型,注意,此参数与提醒时间有关,请阅读\"闹钟类型类.xxx\"注释.">
+    参数 提醒时间 <类型 = 长整数 注释 = "闹钟提醒时间,毫秒级别, 注意,此参数与\"闹钟类型\"有关,请阅读\"闹钟类型类.xxx\"注释.">
+    参数 自定义闹钟广播标识符 <类型 = 文本型 @默认值 = 闹钟广播标识符>
+    {
+        @ @m<RUN_E> ( String FLAG_broadcast = @<自定义闹钟广播标识符>.isEmpty() ? @<闹钟广播标识符> : @<自定义闹钟广播标识符>;
+        @ SendPendIt = PendingIntent.getBroadcast(@dt<应用程序>.sGetApp(), 0, new Intent (FLAG_broadcast), PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE); 
+        @ mAlarmManager.set (@<闹钟类型>, @<提醒时间>, SendPendIt) )
+    }
+
+    方法 设置重复闹钟 <公开 注释 = "定义一个重复闹钟" 注释 = "  实际测试过程中,在高于Android 19级别的设备上,闹钟通知不准确.">
+    参数 闹钟类型 <类型 = 闹钟类型类 注释 = "提供预定闹钟类型,注意,此参数与提醒时间有关,请阅读\"闹钟类型类.xxx\"注释.">
+    参数 提醒时间 <类型 = 长整数 注释 = "闹钟提醒时间,毫秒级别, 注意,此参数与\"闹钟类型\"有关,请阅读\"闹钟类型类.xxx\"注释.">
+    参数 重复间隔 <类型 = 长整数 注释 = "重复提醒间隔时间,">
+    参数 自定义闹钟广播标识符 <类型 = 文本型 注释 = "欲自定义的广播动作文本.如果为空则使用默认." @默认值 = 闹钟广播标识符>
+    {
+        @ @m<RUN_E> ( String FLAG_broadcast = @<自定义闹钟广播标识符>.isEmpty() ? @<闹钟广播标识符> : @<自定义闹钟广播标识符>;
+        @ SendPendIt = PendingIntent.getBroadcast(@dt<应用程序>.sGetApp(), 0, new Intent (FLAG_broadcast), PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE); 
+        @ mAlarmManager.setRepeating (@<闹钟类型>, @<提醒时间>, @<重复间隔>, SendPendIt) )
+    }
+
+    方法 设置精确闹钟 <公开 注释 = "定义一个精确定时闹钟." 注释 = "  实际测试过程中,在高于Android 19级别的设备上,闹钟通知不准确." @安卓.系统需求 = 19>
+    参数 闹钟类型 <类型 = 闹钟类型类 注释 = "提供预定闹钟类型,注意,此参数与提醒时间有关,请阅读\"闹钟类型类.xxx\"注释.">
+    参数 提醒时间 <类型 = 长整数 注释 = "闹钟提醒时间,毫秒级别, 注意,此参数与\"闹钟类型\"有关,请阅读\"闹钟类型类.xxx\"注释.">
+    参数 自定义闹钟广播标识符 <类型 = 文本型 注释 = "欲自定义的广播动作文本.如果为空则使用默认." @默认值 = 闹钟广播标识符>
+    {
+        @ @m<RUN_E> ( String FLAG_broadcast = @<自定义闹钟广播标识符>.isEmpty() ? @<闹钟广播标识符> : @<自定义闹钟广播标识符>;
+        @ SendPendIt = PendingIntent.getBroadcast(@dt<应用程序>.sGetApp(), 0, new Intent (FLAG_broadcast), PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE); 
+        @ mAlarmManager.setExact (@<闹钟类型>, @<提醒时间>, SendPendIt) )
+    }
+
+    方法 设置非精确重复闹钟 <公开 注释 = "定义一个不准确定时闹钟." 注释 = "  此处不准确是指: 您在重复时间参数中指定一个小时(60*60*1000),但是实际运行过程中不一定一个小时报时一次.">
+    参数 闹钟类型 <类型 = 闹钟类型类 注释 = "提供预定闹钟类型,注意,此参数与提醒时间有关,请阅读\"闹钟类型类.xxx\"注释.">
+    参数 提醒时间 <类型 = 长整数 注释 = "闹钟提醒时间,毫秒级别, 注意,此参数与\"闹钟类型\"有关,请阅读\"闹钟类型类.xxx\"注释.">
+    参数 重复间隔 <类型 = 长整数 注释 = "提供欲重复间隔,单位为毫秒.">
+    参数 自定义闹钟广播标识符 <类型 = 文本型 注释 = "欲自定义的广播动作文本.如果为空则使用默认." @默认值 = 闹钟广播标识符>
+    {
+        @ @m<RUN_E> ( String FLAG_broadcast = @<自定义闹钟广播标识符>.isEmpty() ? @<闹钟广播标识符> : @<自定义闹钟广播标识符>;
+        @ SendPendIt = PendingIntent.getBroadcast(@dt<应用程序>.sGetApp(), 0, new Intent (FLAG_broadcast), PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE); 
+        @ mAlarmManager.setInexactRepeating (@<闹钟类型>, @<提醒时间>, @<重复间隔>, SendPendIt) )
+    }
+
+    方法 设置精确闹钟2 <公开 注释 = "定义一个精确报时的闹钟." 注释 = "  本方法适用高于Android19级别的设备,并且精确报时." @安卓.系统需求 = 19 @安卓.权限需求 = 安卓权限.唤醒锁定>
+    参数 闹钟类型 <类型 = 闹钟类型类 注释 = "提供预定闹钟类型,注意,此参数与提醒时间有关,请阅读\"闹钟类型类.xxx\"注释.">
+    参数 提醒时间 <类型 = 长整数 注释 = "闹钟提醒时间,毫秒级别, 注意,此参数与\"闹钟类型\"有关,请阅读\"闹钟类型类.xxx\"注释.">
+    参数 自定义闹钟广播标识符 <类型 = 文本型 注释 = "欲自定义的广播动作文本.如果为空则使用默认." @默认值 = 闹钟广播标识符>
+    {
+        @ @m<RUN_E> ( String FLAG_broadcast = @<自定义闹钟广播标识符>.isEmpty() ? @<闹钟广播标识符> : @<自定义闹钟广播标识符>;
+        @ SendPendIt = PendingIntent.getBroadcast(@dt<应用程序>.sGetApp(), 0, new Intent (FLAG_broadcast), PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE); 
+        @ mAlarmManager.setWindow (@<闹钟类型>, @<提醒时间>, 0,SendPendIt) )
+    }
+
+    方法 "//置系统时钟" <公开 注释 = "由于需求\"设置系统时间\"权限,所以本方法只适用于系统组件," 注释 = "如果是常规应用,将永远无法得到\"设置系统时间\"权限.此方法执行失败." @安卓.权限需求 = 安卓权限.设置系统时间>
+    参数 欲设时间 <类型 = 长整数 注释 = "欲设现行时间">
+    {
+        @ @m<RUN_E> (mAlarmManager.setTime (@<欲设时间>) )
+    }
+
+    方法 置系统时区 <公开 注释 = "设置系统的永久默认时区,这是属于全局(应用于当前系统)方法," @安卓.权限需求 = 安卓权限.设置系统时间>
+    参数 欲设时区 <类型 = 文本型 注释 = "欲设置文本型时区">
+    {
+        @ @m<RUN_E> (mAlarmManager.setTimeZone (@<欲设时区>) )
+    }
+
+    #  @ private static PendingIntent SendPendIt = null;
+}
+
+类 闹钟类型类 <公开 注释 = "本类中定义了\"闹钟管理器类\"所需的\"闹钟类型\",注意,使用一下常量值时,请认真阅读注释." @文档 = "category = \"闹钟管理.辅助类\"" @常量类 = 整数>
+{
+    常量 不唤醒设备 <公开 值 = @android.app.AlarmManager.ELAPSED_REALTIME 注释 = "表示闹钟在手机睡眠状态下不可用,该状态下闹钟使用相对时间(相对于系统启动开始);">
+    常量 唤醒设备 <公开 值 = @android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP 注释 = "表示闹钟在手机睡眠状态下会唤醒系统并执行提示功能,该状态下闹钟使用相对时间(相对于系统启动开始);">
+    常量 实时时钟 <公开 值 = @android.app.AlarmManager.RTC 注释 = "表示闹钟在手机睡眠状态下不可用,该状态下闹钟使用绝对时间,即当前系统时间;">
+    常量 实时时钟_唤醒设备 <公开 值 = @android.app.AlarmManager.RTC_WAKEUP 注释 = "表示闹钟在手机睡眠状态下会唤醒系统并执行提示功能,该状态下闹钟使用绝对时间,即当前系统时间;">
+}
+
+# ===
+
+类 通知管理器 <公开 注释 = "  本类实现了通知发送功能." 注释 = "  注意: 如果当用户点击所发送的通知时想进行处理,请定义一个\"通知广播接收器\"类的"
+        注释 = "继承类,将其\"@强制输出\"属性设置为真,然后覆盖处理其\"通知_被点击\"虚拟方法即可." @文档 = "category = \"通知管理\""
+        @java.导入 = "android.app.Notification.Builder\nandroid.app.NotificationManager">
+{
+
+    # @ private NotificationManager mNotificationManager = null;
+    # @ private android.app.Notification.Builder builder = null;
+
+    方法 类_初始化 <折叠>
+    {
+        @ mNotificationManager = (android.app.NotificationManager) @dt<应用程序>.sGetApp ().getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+        @ int defIcon = @dt<应用程序>.sGetApp ().getResources().getIdentifier("volapp","drawable",@dt<应用程序>.sGetApp ().getPackageName()); // 因为必须指定图标, 所以默认指定APP图标
+        @ builder = new android.app.Notification.Builder (@dt<应用程序>.sGetApp ()).setSmallIcon (defIcon).setContentTitle ("").setContentText ("");
+    }
+
+    方法 "// 取通知" <公开 类型 = 通知类 注释 = "取出通知对象" "">
+    {
+        @ @m<RUN_E>( builder.getNotification () )
+    }
+
+    方法 创建通知 <公开 类型 = 通知类 注释 = "创建通知对象" @禁止流程检查 = 真>
+    参数 通知ID <类型 = 整数 注释 = "为当前通知指定通知ID,用作唯一性标记此通知.">
+    参数 通知标识 <类型 = 文本型 注释 = "为当前通知指定通知标识文本,用作唯一性标记此通知." @默认值 = "VOLDEV">
+    参数 通知渠道 <类型 = 通知渠道类 注释 = "设置通知渠道,设置后的信息可以在应用通知权限中显示." @默认值 = 空对象>
+    参数 延迟启动信息 <类型 = 延迟启动信息类 @默认值 = 空对象>
+    {
+        @ android.content.Intent NotifiIntent = new android.content.Intent(@<通知广播接收器.广播标识符>).putExtra("NotiID", @<通知ID>).putExtra("NotiTag", @<通知标识>);
+        @ NotifiIntent.setPackage(@dt<应用程序>.sGetApp ().getPackageName());
+        如果 (延迟启动信息 == 空对象)
+        {
+            @ @<延迟启动信息> = android.app.PendingIntent.getBroadcast(@dt<应用程序>.sGetApp(), @<通知ID>, NotifiIntent, android.app.PendingIntent.FLAG_CANCEL_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE); 
+        }
+        @ builder.setContentIntent(@<延迟启动信息>);
+        @ if (@<通知渠道> != null) {
+        @     @m<RUN_API>( 26,
+        @     mNotificationManager.createNotificationChannel(@<通知渠道>); 
+        @     builder.setChannelId(@<通知渠道>.getId());)
+        @ }
+        @ @m<R_RUN_E>(new android.app.Notification(),builder.build ())
+    }
+
+    方法 通知 <公开 注释 = "发送通知">
+    参数 通知ID <类型 = 整数 注释 = "为当前通知指定通知ID,用作唯一性标记此通知." 编辑时信息 = "B877C, 0, 0, 0">
+    参数 通知标识 <类型 = 文本型 注释 = "为当前通知指定通知标识文本,用作唯一性标记此通知." 编辑时信息 = "B877C, 0, 0, 0" @默认值 = "VOLDEV">
+    参数 通知状态 <类型 = 整数 注释 = "提供通知状态,为\"通知状态\"常量类中各个常量需强转到整数后的和值,如:" 注释 = "  (整数)通知状态.常驻模式 + (整数)通知状态.自动取消"
+            注释 = "本参数的默认值为: 通知状态.提示一次" 编辑时信息 = "B877C, 0, 0, 0" @默认值 = 8>
+    参数 通知渠道 <类型 = 通知渠道类 注释 = "设置通知渠道,设置后的信息可以在应用通知权限中显示." @默认值 = 空对象>
+    {
+        变量 通知 <参考 类型 = 通知类>
+        通知 = 创建通知 (通知ID, 通知标识, 通知渠道)
+        @ @<通知>.flags = @<通知状态>;
+        @ mNotificationManager.notify (@<通知标识> , @<通知ID>, @<通知>);
+    }
+
+    方法 清除通知 <公开 注释 = "取消所指定的通知(从下拉状态栏中移除)">
+    参数 通知ID <类型 = 整数 注释 = "为欲清除通知所对应的通知ID,由\"通知\"方法的\"通知ID\"参数所提供.">
+    参数 通知标识 <类型 = 文本型 注释 = "为欲清除通知所对应的标识文本,由\"通知\"方法的\"通知标识\"参数所提供." @默认值 = "VOLDEV">
+    {
+        @ @m<RUN_E>( mNotificationManager.cancel (@<通知标识>, @<通知ID>) )
+    }
+
+    方法 清除所有通知 <公开 注释 = "从下拉状态栏中移除所有由本对象创建的通知">
+    {
+        @ @m<RUN_E> (mNotificationManager.cancelAll ())
+    }
+
+    # 下面是通知参数配置方法 -----
+
+    方法 标题 <公开 属性写 注释 = "通知标题,通知中显示的第一行内容">
+    参数 内容文本 <类型 = 文本型>
+    {
+        @ @m<RUN_E>( builder.setContentTitle (@<内容文本>) )
+    }
+
+    方法 内容 <公开 属性写 注释 = "通知内容,通知中显示的第二行内容">
+    参数 内容文本 <类型 = 文本型>
+    {
+        @ @m<RUN_E>( builder.setContentText (@<内容文本>) )
+    }
+
+    方法 状态栏内容 <公开 属性写 注释 = "这是通知时在标题栏显示的提示内容">
+    参数 内容文本 <类型 = 文本型>
+    {
+        @ @m<RUN_E>( builder.setTicker (@<内容文本>) )
+    }
+
+    方法 子文本 <公开 属性写 注释 = "  这是通知时在显示的子文本(注明:有的设备会显示,有的设备不会显示,此文本应该显示在\"内容\"下面)" 注释 = "在通知中的第三行内容."
+            注释 = "  请注意,如果您需要显示\"进度\"通知,请不要为此属性指定内容.">
+    参数 内容文本 <类型 = 文本型>
+    {
+        @ @m<RUN_E>( builder.setSubText (@<内容文本>) )
+    }
+
+    方法 小图标 <公开 属性写 注释 = "在状态栏显示的通知小图标." 注释 = "弹出通知的时候,在顶部状态栏显示的小图标,因ROM(手机系统)不同,部分设备可能不显示.">
+    参数 通知小图标 <类型 = 可绘制资源>
+    {
+        @ @m<RUN_E>( builder.setSmallIcon (@<通知小图标>) )
+    }
+
+    方法 大图标 <公开 属性写 注释 = "状态栏下拉后的通知大图标." 注释 = "弹出通知后,下拉状态栏,在里面显示的通知的图标,因ROM(手机系统)不同,部分手机会显示为APP图标(小米系列显示APP图标,原生Android显示指定图标)."
+            注释 = "如果需要动态设置图标可调用\"置大图标\"方法.">
+    参数 通知小图标 <类型 = 可绘制资源>
+    {
+        @ @m<RUN_E>( builder.setLargeIcon ( android.graphics.BitmapFactory.decodeResource (@dt<应用程序>.sGetApp ().getResources(), @<通知小图标>) ) )
+    }
+
+    方法 显示日期 <公开 属性写 注释 = "设置是否在通知的左上角显示时间.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @m<RUN_E>( builder.setShowWhen (@<是否显示>) )
+    }
+
+    方法 显示时长 <公开 属性写 注释 = "设置是否在通知的左上角显示已通知时长(00:00)" 注释 = "注意,如果您之前设置\"显示日期\",那么使用本属性会将日期改为时间.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @m<RUN_E>( builder.setUsesChronometer (@<是否显示>) )
+    }
+
+    方法 置日期 <公开 属性写 注释 = "设置在通知的左上角显示的时间.">
+    参数 欲显示时间戳 <类型 = 长整数 注释 = "传入时间戳,此参数可以使用 \"取当前毫秒时间 ()\" 取得.">
+    {
+        @ @m<RUN_E>( builder.setWhen (@<欲显示时间戳>) )
+    }
+
+    方法 置通知数字 <公开 属性写 注释 = "在通知的右手边显示的数字值">
+    参数 数量 <类型 = 整数>
+    {
+        @ @m<RUN_E>(  builder.setNumber (@<数量>) )
+    }
+
+    方法 通知选项 <公开 属性写 注释 = "设置弹出通知时的附加选项值" 注释 = "例如,弹出通知时震动/发出提示音.">
+    参数 选项值 <类型 = 通知选项 注释 = "具体值请参考: 通知选项.xxx">
+    {
+        @ @m<RUN_E>( builder.setDefaults (@<选项值>) )
+    }
+
+    方法 置通知进度 <公开 注释 = "设置通知为进度通知">
+    参数 最大进度 <类型 = 整数 注释 = "最大进度值" "">
+    参数 当前进度 <类型 = 整数 注释 = "当前进度值">
+    参数 不定模式 <类型 = 逻辑型 注释 = "是否为不定模式(不定模式表示未知的时间/长度,进度条播放循环动画)" @默认值 = 假>
+    {
+        @ @m<RUN_E>( builder.setProgress (@<最大进度>, @<当前进度>, @<不定模式>) )
+    }
+
+    方法 置大图标 <公开 注释 = "设置状态栏下拉后的通知大图标.">
+    参数 通知大图标 <类型 = 位图类>
+    {
+        @ @m<RUN_E>( builder.setLargeIcon (@<通知大图标>) )
+    }
+}
+
+类 通知渠道类 <公开 注释 = "设置通知渠道,设置后可以显示在当前应用的通知权限中." 注释 = "本类必须安卓8.0(包含)以上系统才可以使用." @文档 = "category = \"通知管理\""
+        @别名 = "android.app.NotificationChannel" @安卓.编译时系统需求 = 26 @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 通知渠道类 注释 = "创建当前对象" @禁止流程检查 = 真>
+    参数 唯一ID <类型 = 文本型 注释 = "提供唯一ID,保证不重复,留空则使用当前软件包名." @默认值 = "">
+    参数 渠道名称 <类型 = 文本型 注释 = "设置的名称将显示在当前应用的通知权限设置中." @默认值 = "普通通知">
+    参数 通知级别 <类型 = 通知渠道级别 注释 = "设置通知级别" @默认值 = 通知渠道级别.默认>
+    {
+        @ @m<R_RUN_API>( 26 , null , new android.app.NotificationChannel(@<唯一ID> == "" ? @dt<应用程序>.sGetApp ().getPackageName() : @<唯一ID>,@<渠道名称>,@<通知级别>) )
+    }
+
+    方法 开启指示灯 <公开 静态 属性写 注释 = "设置是否开启指示灯">
+    参数 当前对象 <类型 = 通知渠道类>
+    参数 是否开启 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @m<RUN_API>( 26,@<当前对象>.enableLights(@<是否开启>))
+    }
+
+    方法 置描述 <公开 静态 注释 = "设置渠道描述,将显示在应用的通知设置中.">
+    参数 当前对象 <类型 = 通知渠道类>
+    参数 描述文本 <类型 = 文本型 注释 = "建议最大长度为300个字符,超出的将被截断.">
+    {
+        @ @m<RUN_API>( 26,@<当前对象>.setDescription(@<描述文本>))
+    }
+
+    方法 置锁屏可见级别 <公开 静态 注释 = "设置锁屏可见级别,受系统设置影响可能并不会生效.">
+    参数 当前对象 <类型 = 通知渠道类>
+    参数 可见级别 <类型 = 通知锁屏可见级别>
+    {
+        @ @m<RUN_API>( 26,@<当前对象>.setLockscreenVisibility(@<可见级别>))
+    }
+}
+
+类 通知渠道级别 <公开 折叠 @文档 = "category = \"通知管理.辅助类\"" @常量类 = 整数 @安卓.编译时系统需求 = 24>
+{
+    常量 默认 <公开 值 = @android.app.NotificationManager.IMPORTANCE_DEFAULT 注释 = "不会弹出,发出提示音,在状态栏中显示." 编辑时信息 = "0, 7968F, 0, 0">
+    常量 高级 <公开 值 = @android.app.NotificationManager.IMPORTANCE_HIGH 注释 = "会弹出提示并发出提示音,在状态栏中显示." 编辑时信息 = "0, 7968F, 0, 0">
+    常量 中级 <公开 值 = @android.app.NotificationManager.IMPORTANCE_LOW 注释 = "不会弹出并不发出提示音,在状态栏中显示" 编辑时信息 = "0, 7968F, 0, 0">
+    常量 低级 <公开 值 = @android.app.NotificationManager.IMPORTANCE_MIN 注释 = "不会弹出并不发出提示音,在状态栏中无显示" 编辑时信息 = "0, 7968F, 0, 0">
+    常量 无 <公开 值 = @android.app.NotificationManager.IMPORTANCE_NONE 注释 = "无通知" 编辑时信息 = "0, 7968F, 0, 0">
+}
+
+类 通知锁屏可见级别 <公开 @安卓.编译时系统需求 = 21 @文档 = "category = \"通知管理.辅助类\"" @常量类 = 整数>
+{
+    常量 私人 <公开 值 = @android.app.Notification.VISIBILITY_PRIVATE 注释 = "在锁屏上显示此通知,但在安全锁屏上隐藏敏感或私人信息.">
+    常量 公共 <公开 值 = @android.app.Notification.VISIBILITY_PUBLIC 注释 = "在锁屏上完整的显示">
+    常量 秘密 <公开 值 = @android.app.Notification.VISIBILITY_PUBLIC 注释 = "仅在安全锁屏上显示通知.">
+}
+
+# ---
+
+类 通知广播接收器 <公开 基础类 = 全局广播静态接收器 注释 = "用作接收通知管理器所发出的通知" 编辑时信息 = "114433, 0, 0, 0" @文档 = "category = \"通知管理.辅助类\""
+        @安卓.附加清单 = "<intent-filter>\n    <action android:name=\"android.intent.action.VOLDEV_NOTIFICATION\" />\n</intent-filter>">
+{
+    常量 广播标识符 <公开 类型 = 文本型 值 = "android.intent.action.VOLDEV_NOTIFICATION">
+
+    方法 通知_被点击 <公开 注释 = "当用户点击所发送的火山通知时,此虚拟方法被调用." @虚拟方法 = 可覆盖>
+    参数 通知ID <类型 = 整数 注释 = "被点击通知的ID,由\"通知管理器\"类的\"通知\"方法的\"通知ID\"参数所提供.">
+    参数 通知标识 <类型 = 文本型 注释 = "被点击通知的标识文本,由\"通知管理器\"类的\"通知\"方法的\"通知标识\"参数所提供.">
+
+    方法 通知_接收到广播 <公开 @虚拟方法 = 不可覆盖>
+    参数 环境对象 <类型 = 安卓环境>
+    参数 启动信息 <类型 = 启动信息类>
+    {
+        通知_被点击 (启动信息.取附带数据包 ().读整数字段 ("NotiID", 0), 启动信息.取附带数据包 ().读文本字段 ("NotiTag", ""))
+    }
+}
+
+# ---
+
+类 通知状态 <公开 注释 = "本类定义了发出通知时可选标志(通知状态),可使用相加后的组合值." 注释 = "请注意,请不要将功能相冲突的值组合在一起,比如 提示一次+重复提示." 编辑时信息 = "105545, 0, 0, 0"
+        @文档 = "category = \"通知管理.辅助类\"" @常量类 = 整数>
+{
+    常量 重复提示 <公开 值 = @android.app.Notification.FLAG_INSISTENT 注释 = "重复提示,重复发出之前设置的提示标志,直到用户触摸通知或打开发出通知的窗口."
+            编辑时信息 = "0, 136653, 0, 0">
+    常量 禁止清除 <公开 值 = @android.app.Notification.FLAG_NO_CLEAR 注释 = "下拉通知栏中\"清空\"按钮,用于清空所有通知,添加此标志后将不会被清除."
+            编辑时信息 = "0, 136653, 0, 0">
+    常量 提示一次 <公开 值 = @android.app.Notification.FLAG_ONLY_ALERT_ONCE 注释 = "只播放一次提示震动或声音." 编辑时信息 = "0, 136653, 0, 0">
+    常量 常驻模式 <公开 值 = @android.app.Notification.FLAG_ONGOING_EVENT 注释 = "将此通知放置在\"正在运行\"分组中,例如QQ. 添加此标志后将不可手动删除."
+            编辑时信息 = "0, 136653, 0, 0">
+    常量 服务通知 <公开 值 = @android.app.Notification.FLAG_FOREGROUND_SERVICE 注释 = "将此通知标记为后台服务." 编辑时信息 = "0, 136653, 0, 0">
+    常量 自动取消 <公开 值 = @android.app.Notification.FLAG_AUTO_CANCEL 注释 = "点击该通知后将自动删除." 编辑时信息 = "0, 136653, 0, 0">
+}
+
+# ---
+
+类 通知选项 <公开 注释 = "本类定义了发出通知时可选的附加选项(提示时发出震动/提示音).可使用组合值(震动+提示音=默认)" @文档 = "category = \"通知管理.辅助类\"" @常量类 = 整数>
+{
+    常量 默认 <公开 值 = @android.app.Notification.DEFAULT_ALL 注释 = "包含了\"震动/闪光\"" 编辑时信息 = "0, F998A, 0, 0">
+    常量 震动 <公开 值 = @android.app.Notification.DEFAULT_VIBRATE 注释 = "通知时震动" 编辑时信息 = "0, F998A, 0, 0">
+    常量 提示音 <公开 值 = @android.app.Notification.DEFAULT_SOUND 注释 = "通知时发出提示音" 编辑时信息 = "0, F998A, 0, 0">
+}
+
+# ===
+
+类 安卓通知栏监听基础类 <基础类 = 安卓服务 @文档 = "category = \"通知监听.辅助类\"" @别名 = "android.service.notification.NotificationListenerService">
+
+类 安卓状态栏通知 <@文档 = "category = \"通知监听.辅助类\"" @别名 = "android.service.notification.StatusBarNotification">
+
+类 通知栏监听器服务 <公开 基础类 = 安卓通知栏监听基础类 注释 = "监听通知栏内容变化的服务，有新通知或通知被移除或通知排序变化时系统回调。" 注释 = "可以复制附件清单到你的自定义服务，并修改 “火山通知监听器服务”换成你自己的标题"
+        注释 = "这个标题是通知栏监听权限设置界面的显示标题" @安卓.编译时系统需求 = 19
+        @安卓.附加清单 = "<.\n          android:label=\"火山通知监听器服务\"\n          android:permission=\"android.permission.BIND_NOTIFICATION_LISTENER_SERVICE\">\n     <intent-filter>\n         <action android:name=\"android.service.notification.NotificationListenerService\" />\n     </intent-filter>\n </.>"
+        @文档 = "category = \"通知监听\"">
+{
+    方法 通知被添加 <公开 注释 = "有新通知添加时触发本事件,可获取详细通知信息." @虚拟方法 = 可覆盖>
+    参数 通知信息 <类型 = 所接收通知信息类 注释 = "通知详细信息">
+
+    方法 通知被删除 <公开 注释 = "有通知被删除时触发本事件,可获取详细通知信息." @虚拟方法 = 可覆盖>
+    参数 通知信息 <类型 = 所接收通知信息类 注释 = "通知详细信息">
+
+    方法 权限是否已开启 <公开 静态 类型 = 逻辑型 注释 = "检测通知栏监听权限是否已开启,开启返回真." @禁止流程检查 = 真>
+    参数 当前安卓环境 <类型 = 安卓环境 注释 = "在窗口类中可直接填写本对象">
+    参数 欲检测的服务类名 <类型 = 文本型 注释 = "填写 取类名 (自定义通知栏监听服务)">
+    {
+        变量 程序包名称 <类型 = 文本型>
+        变量 权限数组 <类型 = "文本型 []">
+        变量 i <类型 = 整数>
+        @ @<程序包名称> = @dt<应用程序>.sGetApp ().getPackageName();
+        权限数组 = 取权限数组 (当前安卓环境)
+        循环 (, 取数组成员数 (权限数组), i)
+        {
+            如果 (权限数组 [i] == 程序包名称 + "/" + 欲检测的服务类名)
+            {
+                返回 (真)
+            }
+        }
+        返回 (假)
+    }
+
+    方法 打开设置界面 <公开 静态 注释 = "打开系统设置通知监听权限的设置界面">
+    参数 当前安卓环境 <类型 = 安卓环境 注释 = "在窗口类中可直接填写本对象">
+    {
+        @ @<当前安卓环境>.startActivity(new android.content.Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
+    }
+
+    方法 重启服务状态 <公开 静态 注释 = "调用本方法以解决程序退出后重新启动时无法正确启动本服务的问题" @嵌入式方法 = "">
+    参数 当前安卓环境 <类型 = 安卓环境 注释 = "在窗口类中可直接填写本对象">
+    参数 所欲启动服务类 <类型 = 安卓服务 注释 = "提供欲启动服务的定义类" @需求类型 = 数据类型>
+    {
+        @ @dt<通知栏监听器服务>.restartNotificationListenerService(@<当前安卓环境>, @<所欲启动服务类>.class)
+    }
+
+    方法 取权限数组 <静态 类型 = "文本型[]" 注释 = "私有方法_返回已经申请通知监听权限的包名数组">
+    参数 当前安卓环境 <类型 = 安卓环境>
+    {
+        变量 临时文本 <类型 = 文本型>
+        @ @<临时文本> =  android.provider.Settings.Secure.getString(@<当前安卓环境>.getContentResolver(), "enabled_notification_listeners");
+        变量 权限数组 <类型 = "文本型 []">
+        权限数组 = 正则文本分割 (临时文本, ":")
+        返回 (权限数组)
+    }
+
+    方法 解析通知信息 <类型 = 所接收通知信息类 注释 = "私有方法_解析通知信息">
+    参数 状态栏通知对象 <类型 = 安卓状态栏通知>
+    {
+        @         android.app.Notification n = @<状态栏通知对象>.getNotification();
+        @ // 标题和时间
+        @         String title = "";
+        @         if (n.tickerText != null) {
+        @             title = n.tickerText.toString();
+        @         }
+        @         long when = n.when;
+        @ // 其它的信息存在一个bundle中,此bundle在android4.3及之前是私有的,需要通过反射来获取;android4.3之后可以直接获取
+        @         android.os.Bundle bundle = null;
+        @         if (android.os.Build.VERSION.SDK_INT == android.os.Build.VERSION_CODES.JELLY_BEAN_MR2) {
+        @ // android 4.3
+        @             try {
+        @                 java.lang.reflect.Field field = android.app.Notification.class.getDeclaredField("extras");
+        @                 bundle = (android.os.Bundle) field.get(n);
+        @             } catch (NoSuchFieldException e) {
+        @                 e.printStackTrace();
+        @             } catch (IllegalArgumentException e) {
+        @                 e.printStackTrace();
+        @             } catch (IllegalAccessException e) {
+        @                 e.printStackTrace();
+        @             }
+        @         } else if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.JELLY_BEAN_MR2) {
+        @ // android 4.3之后
+        @             bundle = n.extras;
+        @         }
+        变量 通知信息 <类型 = 所接收通知信息类>
+        @ @<通知信息.包名> = @<状态栏通知对象>.getPackageName();
+        @ @<通知信息.标题> = title;
+        @ @<通知信息.时间戳> = when;
+        @ @<通知信息.内容标题> = bundle.getString(android.app.Notification.EXTRA_TITLE);
+        @ @<通知信息.内容> = bundle.getString(android.app.Notification.EXTRA_TEXT);
+        @ @<通知信息.副内容> = bundle.getString(android.app.Notification.EXTRA_SUB_TEXT);
+        返回 (通知信息)
+    }
+
+    #
+    # @begin
+    # @Override
+    # public void onNotificationPosted(android.service.notification.StatusBarNotification sbn) {
+    #     @<通知被添加>(@<解析通知信息>(sbn));               
+    # }
+    #
+    # @Override
+    # public void onNotificationRemoved(android.service.notification.StatusBarNotification sbn) {
+    #     @<通知被删除>(@<解析通知信息>(sbn));
+    # }
+    #
+    # public static void restartNotificationListenerService(android.content.Context context, Class serviceClass) {
+    #     android.content.pm.PackageManager pm = context.getPackageManager();
+    #     pm.setComponentEnabledSetting(
+    #         new android.content.ComponentName(context, serviceClass),
+    #             android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED, android.content.pm.PackageManager.DONT_KILL_APP);
+    #     pm.setComponentEnabledSetting(
+    #         new android.content.ComponentName(context, serviceClass),
+    #             android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED, android.content.pm.PackageManager.DONT_KILL_APP);
+    # }
+    # @end
+}
+
+类 所接收通知信息类 <公开 注释 = "本类用来存放通知详细信息" @文档 = "category = \"通知监听.辅助类\"">
+{
+    变量 包名 <公开 类型 = 文本型 注释 = "发起通知的程序包名">
+    变量 标题 <公开 类型 = 文本型 注释 = "通知标题">
+    变量 时间戳 <公开 类型 = 长整数 注释 = "发起通知的时间">
+    变量 内容标题 <公开 类型 = 文本型>
+    变量 内容 <公开 类型 = 文本型 注释 = "通知详细内容">
+    变量 副内容 <公开 类型 = 文本型 注释 = "副内容可能为空对象">
+}
+
+# ===
+
+类 红外线管理类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用作对安卓设备上的红外线发射器硬件进行控制." 注释 = "请使用 \"上下文对象.获取系统服务(安卓环境.红外线服务)\"方法获取本类实例对象."
+        @文档 = "category = \"红外线操作\"" @别名 = "android.hardware.ConsumerIrManager" @禁止继承 = 真 @禁止创建对象 = 真 @安卓.系统需求 = 19
+        @安卓.权限需求 = 安卓权限.允许使用红外发射器>
+{
+
+    # 属性 ---
+
+    方法 是否支持红外 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查设备是否有红外发射器." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 红外线管理类>
+    {
+        @ @<欲操作本对象>.hasIrEmitter()
+    }
+
+    方法 取发射器支持频率 <公开 静态 类型 = "红外发射器载波范围类[]" 注释 = "查询红外发射器支持的载波频率." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 红外线管理类>
+    {
+        @ @<欲操作本对象>.getCarrierFrequencies()
+    }
+
+    方法 发射信号 <公开 静态 注释 = "传输红外信号." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 红外线管理类>
+    参数 频率 <类型 = 整数 注释 = "以赫兹为单位的IR载波频率.">
+    参数 模式 <类型 = "整数 []" 注释 = "交替开/关模式,以微秒为单位进行传输." 注释 = "例如:{9000,4500,600,1600},表示红外先打开9000微秒再关闭4500微秒再打开1600微秒."
+            注释 = "注意:该API目前仅支持2秒以内的模式,数组总和加起来必须<=2秒.">
+    {
+        @ @<欲操作本对象>.transmit(@<频率>, @<模式>)
+    }
+}
+
+类 红外发射器载波范围类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于表示红外发射器可传输的载波频率范围." @文档 = "category = \"红外线操作.辅助类\""
+        @别名 = "android.hardware.ConsumerIrManager.CarrierFrequencyRange" @禁止继承 = 真 @禁止创建对象 = 真 @安卓.系统需求 = 19>
+{
+    方法 创建 <公开 静态 类型 = 红外发射器载波范围类 注释 = "创建本类实例对象." @嵌入式方法 = "">
+    参数 参_最小频率 <类型 = 整数 注释 = "此范围段中的最小可传输频率.">
+    参数 参_最大频率 <类型 = 整数 注释 = "此范围段中的最大可传输频率.">
+    {
+        @ new android.hardware.ConsumerIrManager.CarrierFrequencyRange(@<参_最小频率>, @<参_最大频率>)
+    }
+
+    # 属性 ---
+
+    方法 最大频率 <公开 静态 属性读 类型 = 整数 注释 = "获取此范围对象中的最大频率." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 红外发射器载波范围类>
+    {
+        @ @<欲操作本对象>.getMaxFrequency()
+    }
+
+    方法 最小频率 <公开 静态 属性读 类型 = 整数 注释 = "获取此范围对象中的最小频率." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 红外发射器载波范围类>
+    {
+        @ @<欲操作本对象>.getMinFrequency()
+    }
+}
+
+# ===
+
+类 指纹识别类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类是用于协调对设备的指纹识别硬件的访问的类." 注释 = "注意:本类在API28上已弃用." @文档 = "category = \"指纹识别\""
+        @安卓.系统需求 = 23 @安卓.权限需求 = 安卓权限.使用指纹>
+{
+
+    # 帮助码常量 ---
+
+    常量 指纹质量好 <公开 类型 = 整数 值 = 0 注释 = "表示获得的指纹图像很好.">
+    常量 指纹质量差 <公开 类型 = 整数 值 = 2 注释 = "表示可能由于皮肤干燥或有污垢导致传感器无法处理.">
+    常量 仅部分指纹 <公开 类型 = 整数 值 = 1 注释 = "表示仅检测到部分指纹图像.">
+    常量 指纹不完整 <公开 类型 = 整数 值 = 5 注释 = "表示可能由于快速移动导致获取的指纹图像不完整.">
+    常量 未滑动 <公开 类型 = 整数 值 = 4 注释 = "表示可能由于在传感器上未移动,导致无法获取完整指纹.">
+    常量 传感器无法处理 <公开 类型 = 整数 值 = 3 注释 = "表示由于传感器上检测到污垢,导致指纹图像质量很差.">
+
+    # 错误码常量 ---
+
+    常量 传感器不可用 <公开 类型 = 整数 值 = 5 注释 = "由于指纹传感器不可用,操作被取消.">
+    常量 无传感器支持 <公开 类型 = 整数 值 = 12 注释 = "该设备没有指纹传感器.">
+    常量 传感器暂不可用 <公开 类型 = 整数 值 = 1 注释 = "硬件当前不可用,稍后再试.">
+    常量 失败次数过多暂不可用 <公开 类型 = 整数 值 = 7 注释 = "表示用户验证指纹失败次数过多(5次)导致指纹API锁定该功能,锁定期间无法启用验证,该过程会持续30秒.">
+    常量 失败次数过多锁定 <公开 类型 = 整数 值 = 9 注释 = "表示用户验证指纹失败次数太多,导致指纹API持续锁定验证功能,在用户使用强身份验证(例如:开屏密码)解锁之前,验证功能将被持续锁定.">
+    常量 无已注册指纹 <公开 类型 = 整数 值 = 11 注释 = "表示当前设备没有已注册的指纹,无法验证.">
+    常量 储存空间不足 <公开 类型 = 整数 值 = 4 注释 = "由于没有足够的储存空间来完成操作.">
+    常量 超时验证失败 <公开 类型 = 整数 值 = 3 注释 = "由于启用验证后,用户未按压指纹,导致验证功能超时关闭.超时时间通常由设备内置提供,通常为30秒左右.">
+    常量 无法处理指纹 <公开 类型 = 整数 值 = 2 注释 = "传感器无法处理当前指纹图像时.">
+    常量 操作已取消 <公开 类型 = 整数 值 = 10 注释 = "表示用户主动取消了验证操作.">
+
+    # @ android.hardware.fingerprint.FingerprintManager manager = null;
+
+    方法 类_初始化
+    {
+        @ manager = (android.hardware.fingerprint.FingerprintManager)@dt<应用程序>.sGetApp ().getSystemService(@<安卓环境.指纹管理服务>);
+    }
+
+    # 属性 ---
+
+    方法 指纹硬件可用 <公开 属性读 类型 = 逻辑型 注释 = "本方法用于检测当前设备指纹硬件是否存在且功能正常." 返回值注释 = "可用则返回真,否则返回假." @禁止流程检查 = 真>
+    {
+        @ if (manager == null)
+        @     return false;
+        @ return manager.isHardwareDetected();
+    }
+
+    方法 指纹已注册 <公开 属性读 类型 = 逻辑型 注释 = "本方法用于检测当前设备是否至少已注册过一个指纹." 返回值注释 = "至少有一个指纹则返回真,否则返回假." @禁止流程检查 = 真>
+    {
+        @ if (manager == null)
+        @     return false;
+        @ return manager.hasEnrolledFingerprints();
+    }
+
+    # 方法 ---
+
+    方法 开始识别 <公开 注释 = "本方法将启用指纹识别硬件并且开始扫描指纹,识别中将会响应特定事件.">
+    参数 取消操作对象 <类型 = 指纹取消操作类 注释 = "提供取消操作对象,中途可使用该取消对象取消当前正在进行的指纹扫描." @默认值 = 空对象>
+    {
+        @ if (manager == null)
+        @     return;
+        @ android.hardware.fingerprint.FingerprintManager.AuthenticationCallback callback = new android.hardware.fingerprint.FingerprintManager.AuthenticationCallback(){
+        @     @Override public void onAuthenticationError(int errorCode, CharSequence errString) {
+        @         super.onAuthenticationError(errorCode, errString);
+        @         @<验证错误>(errorCode, String.valueOf (errString));
+        @     }
+
+        @     @Override public void onAuthenticationSucceeded(android.hardware.fingerprint.FingerprintManager.AuthenticationResult result) {
+        @         super.onAuthenticationSucceeded(result);
+        @         @<验证成功>();
+        @     }
+
+        @     @Override public void onAuthenticationFailed() {
+        @         super.onAuthenticationFailed();
+        @         @<验证失败>();
+        @     }
+
+        @     @Override public void onAuthenticationHelp(int helpCode, CharSequence helpString) {
+        @         super.onAuthenticationHelp(helpCode, helpString);
+        @         @<验证帮助>(helpCode, String.valueOf (helpString));
+        @     }
+        @ };
+
+        @ manager.authenticate(null, @<取消操作对象>, 0, callback, null);
+    }
+
+    # 事件 ---
+
+    方法 验证错误 <公开 定义事件 类型 = 整数 注释 = "指纹验证错误时将会响应该事件,并且返回相应错误代码以及错误信息.">
+    参数 错误码 <类型 = 整数 注释 = "错误码具体值请查看本类常量.">
+    参数 错误文本 <类型 = 文本型 注释 = "返回错误文本信息.">
+
+    方法 验证帮助 <公开 定义事件 类型 = 整数 注释 = "指纹验证中,由于一些因素导致传感器暂时无法识别,此时将会响应该事件并且提供相应帮助信息.">
+    参数 帮助码 <类型 = 整数 注释 = "帮助码具体值请查看本类常量.">
+    参数 帮助文本 <类型 = 文本型 注释 = "返回帮助文本信息.">
+
+    方法 验证成功 <公开 定义事件 类型 = 整数 注释 = "指纹验证通过时将会响应该事件.">
+
+    方法 验证失败 <公开 定义事件 类型 = 整数 注释 = "指纹验证失败时将会响应该事件.">
+}
+
+# ===
+
+类 指纹取消操作类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于取消正在进行操作的功能." @别名 = "android.os.CancellationSignal" @禁止继承 = 真
+        @文档 = "category = \"指纹识别.辅助类\"">
+{
+    方法 取消 <公开 静态 注释 = "取消当前正在进行的操作,如果设置了回调对象,取消成功将响应该回调对象的事件." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 指纹取消操作类>
+    {
+        @ @<欲操作本对象>.cancel()
+    }
+
+    方法 是否已取消 <公开 静态 类型 = 逻辑型 注释 = "检查当前操作是否已被取消." 返回值注释 = "已取消返回真,否则返回假." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 指纹取消操作类>
+    {
+        @ @<欲操作本对象>.isCanceled()
+    }
+
+    方法 设置回调对象 <公开 静态 注释 = "为当前的取消操作对象设置一个监听器,如果取消成功该监听器将会被响应.">
+    参数 欲操作本对象 <类型 = 指纹取消操作类>
+    参数 回调对象 <类型 = 指纹取消操作回调类 注释 = "提供所欲设置的回调对象." @常量参数 = 真>
+    {
+        @ android.os.CancellationSignal.OnCancelListener mlistener = new android.os.CancellationSignal.OnCancelListener(){
+        @     @Override public void onCancel() {
+        @         @<回调对象.已取消>();
+        @     }
+        @ };
+        @ @<欲操作本对象>.setOnCancelListener(mlistener);
+    }
+}
+
+类 指纹取消操作回调类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于提供取消操作对象的回调事件." @文档 = "category = \"指纹识别.辅助类\"" "">
+{
+    方法 已取消 <公开 定义事件 类型 = 整数>
+}
+
+# ===
+
+类 快捷方式管理器类 <公开 注释 = "本类用来创建快捷方式和管理快捷方式(创建,删除,禁用,修改)." 注释 = "快捷方式代表用户可以在您的应用程序中执行的特定任务和操作.比如:点击快捷方式打开某个窗口或者执行某个功能."
+        注释 = "快捷方式分为三种,静态快捷方式(附件清单里面的),动态快捷方式(长按app图标里面的选项),固定快捷方式(桌面快捷方式)" 注释 = "在本类你可以操作后面两种."
+        注释 = "不能直接创建本类对象,请使用\"(快捷方式管理器类)获取系统服务 (安卓环境.快捷方式服务)\"来获取本类对象." 注释 = "注意:快捷方式的数量是有限的,请使用\"取程序可拥用图标数量()\"来获取最大值."
+        @文档 = "category = \"快捷方式管理\"" @别名 = "android.content.pm.ShortcutManager" @禁止创建对象 = 真 @安卓.系统需求 = 25>
+{
+    方法 创建桌面快捷方式 <公开 静态 类型 = 逻辑型 注释 = "弹出系统提示框向用户请求创建桌面快捷方式" 注释 = "注意:需要开启创建桌面快捷方式权限" @安卓.编译时系统需求 = 26 @禁止流程检查 = 真>
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    参数 欲创建的快捷方式 <类型 = 快捷方式类 注释 = "要创建在桌面的快捷方式">
+    参数 延迟启动信息 <类型 = 延迟启动信息类 注释 = "如果不太了解这个,请使用\"延迟启动信息类.创建延迟启动广播 (本对象, 0, 快捷方式管理.创建桌面快捷方式启动信息 (快捷方式), 0)\"">
+    {
+        @ if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) return false;
+        @ return @<快捷方式管理器>.requestPinShortcut(@<欲创建的快捷方式>,@<延迟启动信息>.getIntentSender());
+    }
+
+    方法 创建指定快捷方式 <公开 静态 类型 = 逻辑型 注释 = "通过列表创建对应的动态快捷方式,会覆盖之前的动态快捷方式" @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    参数 快捷方式列表 <类型 = 对象列表类 注释 = "要创建的快捷方式列表." 注释 = "对象列表类的实际类型是快捷方式类." 注释 = "注意:列表长度不能大于\"快捷方式管理器类.取程序可拥用图标数量()\"">
+    {
+        @ @<快捷方式管理器>.setDynamicShortcuts(@dt<快捷方式管理器类>.convert(@<快捷方式列表>))
+    }
+
+    方法 添加动态快捷方式 <公开 静态 注释 = "在原来的基础上添加快捷方式." 注释 = "注意:ID值重复的话会覆盖." @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    参数 快捷方式列表 <类型 = 对象列表类>
+    {
+        @ @<快捷方式管理器>.addDynamicShortcuts(@dt<快捷方式管理器类>.convert(@<快捷方式列表>))
+    }
+
+    方法 更新快捷方式 <公开 静态 注释 = "可以是动态快捷方式,也可以是桌面快捷方式,但是它们不能是不变的." @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    参数 快捷方式列表 <类型 = 对象列表类 注释 = "对象列表类的实际类型是快捷方式类">
+    {
+        @ @<快捷方式管理器>.updateShortcuts(@dt<快捷方式管理器类>.convert(@<快捷方式列表>))
+    }
+
+    方法 删除所有动态快捷方式 <公开 静态 注释 = "删除所有动态快捷方式,但是桌面快捷方式不会被删除." @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    {
+        @ @<快捷方式管理器>.removeAllDynamicShortcuts()
+    }
+
+    方法 删除指定动态快捷方式 <公开 静态 注释 = "通过ID值文本列表,删除指定动态快捷方式,但是桌面快捷方式不会被删除." @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    参数 欲删除的快捷方式ID列表 <类型 = 文本列表类 注释 = "ID值文本列表">
+    {
+        @ @<快捷方式管理器>.removeDynamicShortcuts(@<欲删除的快捷方式ID列表>)
+    }
+
+    方法 禁用指定快捷方式 <公开 静态 注释 = "通过ID值文本列表,禁用指定动态快捷方式,桌面快捷方式不会被删除," 注释 = "但是会被禁用(显示灰色的图标),可以通过\"恢复指定快捷方式()\"来恢复,"
+            注释 = "单击禁用图标时会显示系统自带提示信息." @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    参数 欲禁用的ID列表 <类型 = 文本列表类 注释 = "ID值文本列表">
+    {
+        @ @<快捷方式管理器>.disableShortcuts(@<欲禁用的ID列表>)
+    }
+
+    方法 禁用指定快捷方式2 <公开 静态 注释 = "通过ID值文本列表,禁用指定动态快捷方式,桌面快捷方式不会被删除," 注释 = "但是会被禁用(显示灰色的图标),可以通过\"恢复指定快捷方式()\"来恢复,"
+            注释 = "此方法可以自定义单击禁用图标时显示的提示信息." 注释 = "" @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    参数 欲禁用的ID列表 <类型 = 文本列表类 注释 = "ID值文本列表">
+    参数 提示信息 <类型 = 文本型 注释 = "单击禁用图标时显示的提示信息">
+    {
+        @ @<快捷方式管理器>.disableShortcuts(@<欲禁用的ID列表>,@<提示信息>)
+    }
+
+    方法 恢复指定快捷方式 <公开 静态 注释 = "通过此方法恢复被\"禁用指定快捷方式()\"或\"禁用指定快捷方式2()\"方法禁用的快捷方式." @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    参数 欲恢复的ID列表 <类型 = 文本列表类 注释 = "ID值文本列表">
+    {
+        @ @<快捷方式管理器>.enableShortcuts(@<欲恢复的ID列表>)
+    }
+
+    方法 取所有动态快捷方式 <公开 静态 类型 = "快捷方式类[]" 注释 = "取所有动态快捷方式." 注释 = "注意:是动态快捷方式,不会返回桌面快捷方式." 返回值注释 = "返回动态快捷方式数组" @禁止流程检查 = 真>
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    {
+        @ java.util.List<android.content.pm.ShortcutInfo> shortcutinfo = @<快捷方式管理器>.getDynamicShortcuts();
+        @ @dt<快捷方式类>[] array = shortcutinfo.toArray(new @dt<快捷方式类>[shortcutinfo.size()]);
+        @ return array;
+    }
+
+    方法 取所有静态快捷方式 <公开 静态 类型 = "快捷方式类[]" 注释 = "返回所有附件清单里面的快捷方式" @禁止流程检查 = 真>
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    {
+        @ java.util.List<android.content.pm.ShortcutInfo> shortcutinfo = @<快捷方式管理器>.getManifestShortcuts();
+        @ @dt<快捷方式类>[] array = shortcutinfo.toArray(new @dt<快捷方式类>[shortcutinfo.size()]);
+        @ return array;
+    }
+
+    方法 取所有桌面快捷方式 <公开 静态 类型 = "快捷方式类[]" 注释 = "取所有桌面快捷方式." 注释 = "注意:是取桌面快捷方式,不会返回动态快捷方式." @禁止流程检查 = 真>
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    {
+        @ java.util.List<android.content.pm.ShortcutInfo> shortcutinfo = @<快捷方式管理器>.getPinnedShortcuts();
+        @ @dt<快捷方式类>[] array = shortcutinfo.toArray(new @dt<快捷方式类>[shortcutinfo.size()]);
+        @ return array;
+    }
+
+    方法 取图标最大高度 <公开 静态 类型 = 整数 注释 = "获取动态快捷方式左侧的显示图标最大高度" 返回值注释 = "单位像素" @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    {
+        @ @<快捷方式管理器>.getIconMaxHeight()
+    }
+
+    方法 取图标最大宽度 <公开 静态 类型 = 整数 注释 = "获取动态快捷方式左侧的显示图标最大宽度" 返回值注释 = "单位像素" @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    {
+        @ @<快捷方式管理器>.getIconMaxWidth()
+    }
+
+    方法 取程序可拥用图标数量 <公开 静态 类型 = 整数 注释 = "获取程序最多可以添加多少个快捷方式,如果超出,程序会崩溃." 注释 = "注意:在这里安卓有一个坑,比如这个方法返回5,可以添加5个但是在动态快捷方式列表中只能显示四个"
+            注释 = "如果此时你删除一个,就可以看见第五个,所有大家尽量还是添加四个." 返回值注释 = "返回可添加动态快捷方式数量" @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    {
+        @ @<快捷方式管理器>.getMaxShortcutCountPerActivity()
+    }
+
+    方法 是否限速 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    {
+        @ @<快捷方式管理器>.isRateLimitingActive()
+    }
+
+    方法 是否支持请求桌面快捷方式 <公开 静态 类型 = 逻辑型 @安卓.编译时系统需求 = 26 @禁止流程检查 = 真>
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    {
+        @ if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) return false;
+        @ return @<快捷方式管理器>.isRequestPinShortcutSupported();
+    }
+
+    方法 创建桌面快捷方式启动信息 <公开 静态 类型 = 启动信息类 注释 = " 返回一个启动信息类,通过这个启动信息类可以用来创建桌面快捷方式" @安卓.编译时系统需求 = 26 @禁止流程检查 = 真>
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) return null;
+        @ return @<快捷方式管理器>.createShortcutResultIntent(@<快捷方式>);
+    }
+
+    方法 报告使用的快捷方式 <公开 静态 注释 = "每当用户选择包含给定ID的快捷方式,或者当用户在应用中完成等同于选择快捷方式的操作时,发布快捷方式的应用应调用此方法." @嵌入式方法 = "">
+    参数 快捷方式管理器 <类型 = 快捷方式管理器类>
+    参数 ID <类型 = 文本型>
+    {
+        @ @<快捷方式管理器>.reportShortcutUsed(@<ID>)
+    }
+
+    # @begin
+    # //把对象列表类转换成快捷方式列表类
+    # public static java.util.List<android.content.pm.ShortcutInfo> convert(java.util.List<Object> kjfslb) {
+    #             java.util.List<@dt<快捷方式类>> temp = new java.util.ArrayList<@dt<快捷方式类>>();
+    #             for (int i=0;i<kjfslb.size();i++){
+    #                 temp.add ((@dt<快捷方式类>)kjfslb.get(i));
+    #             }
+    #             return temp;
+    # }
+    # @end
+}
+
+类 快捷方式类 <公开 注释 = "可以通过本类+快捷方式管理器类来操作快捷方式." @文档 = "category = \"快捷方式管理.辅助类\"" @别名 = "android.content.pm.ShortcutInfo"
+        @禁止创建对象 = 真 @安卓.系统需求 = 25>
+{
+    常量 禁用原因_应用已更改 <公开 类型 = 整数 值 = 0x00000002 注释 = "由于发布者应用程序的更改.快捷方式已被禁用." "">
+    常量 禁用原因_不支持备份 <公开 类型 = 整数 值 = 0x00000065 注释 = "发布者应用程序不支持备份和还原.">
+    常量 禁用原因_发布者禁用 <公开 类型 = 整数 值 = 0x00000001 注释 = "发布者应用程序已使用ShortcutManager#disableShortcuts(List)API 禁用了快捷方式 .">
+    常量 禁用原因_未禁用 <公开 类型 = 整数 值 = 0x00000000 注释 = "快捷方式未禁用.">
+    常量 禁用原因_未知原因未还原 <公开 类型 = 整数 值 = 0x00000067 注释 = "快捷方式由于未知原因尚未还原.">
+    常量 禁用原因_签名错误 <公开 类型 = 整数 值 = 0x00000066 注释 = "发布者应用的签名已更改.">
+    常量 禁用原因_未知原因 <公开 类型 = 整数 值 = 0x00000003 注释 = "因未知原因而被禁用.">
+    常量 禁用原因_降低版本 <公开 类型 = 整数 值 = 0x00000064 注释 = "快捷方式已从以前的设备还原,但是当前设备上的发布者应用程序版本较低.在将应用程序升级到相同或更高版本之前,快捷方式将不可用.">
+    常量 ""
+    常量 快捷方式类别_会话 <公开 类型 = 文本型 值 = "android.shortcut.conversation" 注释 = "与消息相关的操作（如聊天）的快捷方式类别。">
+
+    方法 新建快捷方式 <公开 静态 类型 = 快捷方式类 注释 = "创建一个快捷方式,可供\"快捷方式管理器类\"操作" @禁止流程检查 = 真>
+    参数 当前安卓环境 <类型 = 安卓环境>
+    参数 快捷方式ID <类型 = 文本型>
+    参数 短标题 <类型 = 文本型 注释 = "桌面快捷方式标题">
+    参数 长标题 <类型 = 文本型 注释 = "长按app图标里面显示的选项标题">
+    参数 图标 <类型 = 可绘制资源 注释 = "长按app图标里面显示的选项图标">
+    参数 启动信息 <类型 = 启动信息类 注释 = "要执行的动作">
+    {
+        @ android.content.pm.ShortcutInfo shortcut = new android.content.pm.ShortcutInfo.Builder(@<当前安卓环境>, @<快捷方式ID>)
+        @                 .setShortLabel(@<短标题>)
+        @                 .setLongLabel(@<长标题>)
+        @                 .setIcon(android.graphics.drawable.Icon.createWithResource(@<当前安卓环境>, @<图标>))
+        @                 .setIntent(@<启动信息>)
+        @                 .build();
+        @ return shortcut;
+    }
+
+    方法 新建快捷方式2 <公开 静态 类型 = 快捷方式类 注释 = "根据已经存在的动态快捷方式创建快捷方式(要保证ID值正确),此方法仅用于\"快捷方式管理器类.创建桌面快捷方式()\"."
+            返回值注释 = "返回的快捷方式只能用于\"快捷方式管理器类.创建桌面快捷方式()\"" @嵌入式方法 = "">
+    参数 当前安卓环境 <类型 = 安卓环境>
+    参数 快捷方式ID <类型 = 文本型 注释 = "ID值一定要正确(要保证这个ID已经存在)">
+    {
+        @ new android.content.pm.ShortcutInfo.Builder(@<当前安卓环境>, @<快捷方式ID>).build()
+    }
+
+    方法 获取目标组件名称 <公开 静态 类型 = 程序组件名称类 注释 = "返回目标组件名称(也就是安卓4大组件)" @嵌入式方法 = "">
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ @<快捷方式>.getActivity()
+    }
+
+    方法 类别 <公开 静态 属性读 类型 = 文本数据集类 @禁止流程检查 = 真>
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ return @<快捷方式>.getCategories();
+    }
+
+    方法 获取禁用消息 <公开 静态 类型 = 文本型 注释 = "返回用户尝试启动禁用的快捷方式时应显示的消息." @嵌入式方法 = "">
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @  @<快捷方式>.getDisabledMessage().toString()
+    }
+
+    方法 获取禁用原因 <公开 静态 类型 = 整数 返回值注释 = "请使用\"快捷方式.禁用原因_***\"常量来判断." @嵌入式方法 = "" @安卓.编译时系统需求 = 28>
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ @<快捷方式>.getDisabledReason()
+    }
+
+    方法 ID <公开 静态 属性读 类型 = 文本型 注释 = "返回此快捷方式的ID值" @嵌入式方法 = "">
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ @<快捷方式>.getId()
+    }
+
+    方法 启动信息 <公开 静态 属性读 类型 = 启动信息类 注释 = "返回当用户选择此快捷方式时执行的启动信息" @禁止流程检查 = 真>
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ return @<快捷方式>.getIntent();
+    }
+
+    方法 上次更新时间 <公开 静态 属性读 类型 = 长整数 注释 = "返回上次更新快捷方式的时间戳" @嵌入式方法 = "">
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ @<快捷方式>.getLastChangedTimestamp()
+    }
+
+    方法 长标题 <公开 静态 属性读 类型 = 文本型 注释 = "取此快捷方式的长标题,也就是动态快捷方式的标题" @嵌入式方法 = "">
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ @<快捷方式>.getLongLabel().toString()
+    }
+
+    方法 短标题 <公开 静态 属性读 类型 = 文本型 注释 = "取此快捷方式的短标题,也就是桌面快捷方式的标题" @嵌入式方法 = "">
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ @<快捷方式>.getShortLabel().toString()
+    }
+
+    方法 等级 <公开 静态 属性读 类型 = 整数 注释 = "快捷方式的\"等级\",这是一个非负的,连续的值." @嵌入式方法 = "">
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ @<快捷方式>.getRank()
+    }
+
+    方法 是否为动态快捷方式 <公开 静态 类型 = 逻辑型 注释 = "获取此快捷方式是否为动态快捷方式" @嵌入式方法 = "">
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ @<快捷方式>.isDynamic()
+    }
+
+    方法 是否为桌面快捷方式 <公开 静态 类型 = 逻辑型 注释 = "获取此快捷方式是否为桌面快捷方式" @嵌入式方法 = "">
+    参数 快捷方式 <类型 = 快捷方式类>
+    {
+        @ @<快捷方式>.isPinned()
+    }
+}
+
+#

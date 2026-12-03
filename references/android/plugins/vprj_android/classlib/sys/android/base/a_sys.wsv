@@ -1,0 +1,341 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "安卓系统相关封装" @文档 = "category = \"安卓系统\"">
+
+类 安卓权限 <公开 注释 = "提供常用安卓权限的常量值,可以在\"安卓.权限需求\"属性中作为属性值使用." 注释 = "提示:"
+        注释 = "  1. 有些权限可能在较高版本的安卓系统中已经不再被支持,或者只能在较高版本中使用,在使用前需要了解清楚;" 注释 = "  2. 可能有一些权限未在此处被列出来,用户可以根据需要自行添加,本文件的最新版本也会进行更新;"
+        注释 = "  3. 绝大多数情况下,在用户程序(即非系统库程序)中,不需要去费心考虑如何设置安卓权限,相关所需要的权限均" 注释 = "已经在使用到的系统库程序中设置好了,本类定义只是用作备用." 折叠>
+{
+    常量 前台服务 <公开 类型 = 文本型 值 = "android.permission.FOREGROUND_SERVICE" 注释 = "允许前台服务">
+    常量 设置壁纸 <公开 类型 = 文本型 值 = "android.permission.BIND_WALLPAPER" 注释 = "允许程序设置壁纸">
+    常量 排序后台任务 <公开 类型 = 文本型 值 = "android.permission.REORDER_TASKS" 注释 = "允许程序改变Z轴排列任务">
+    常量 忽略电池优化 <公开 类型 = 文本型 值 = "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" 注释 = "允许程序请求忽略电池优化">
+    常量 ""
+    常量 访问网络 <公开 类型 = 文本型 值 = "android.permission.INTERNET" 注释 = "允许程序访问网络(包括局域网或互联网)">
+    常量 读外部照片 <公开 类型 = 文本型 值 = "android.permission.READ_MEDIA_IMAGES" 注释 = "安卓13新增权限,用于访问图片文件.">
+    常量 读外部视频 <公开 类型 = 文本型 值 = "android.permission.READ_MEDIA_VIDEO" 注释 = "安卓13新增权限,用于访问视频文件.">
+    常量 读外部音频 <公开 类型 = 文本型 值 = "android.permission.READ_MEDIA_AUDIO" 注释 = "安卓13新增权限,用于访问音频文件.">
+    常量 读外部存储 <公开 类型 = 文本型 值 = "android.permission.READ_EXTERNAL_STORAGE" 注释 = "允许程序读取外部存储(如SD卡)上的数据">
+    常量 写外部存储 <公开 类型 = 文本型 值 = "android.permission.WRITE_EXTERNAL_STORAGE" 注释 = "允许程序将数据写入外部存储(如SD卡)">
+    常量 管理外部文件 <公开 类型 = 文本型 值 = "android.permission.MANAGE_EXTERNAL_STORAGE" 注释 = "允许应用程序管理外部文件,API30新增权限.">
+    常量 获取粗略位置 <公开 类型 = 文本型 值 = "android.permission.ACCESS_COARSE_LOCATION" 注释 = "通过WiFi或移动基站的方式获取用户粗略的经纬度信息,定位精度大概误差在30~1500米.">
+    常量 获取精确位置 <公开 类型 = 文本型 值 = "android.permission.ACCESS_FINE_LOCATION" 注释 = "通过GPS芯片接收卫星的定位信息,定位精度达10米以内.">
+    常量 获取网络状态 <公开 类型 = 文本型 值 = "android.permission.ACCESS_NETWORK_STATE" 注释 = "获取网络信息状态,如当前的网络连接是否有效.">
+    常量 获取WiFi状态 <公开 类型 = 文本型 值 = "android.permission.ACCESS_WIFI_STATE" 注释 = "获取当前WiFi接入的状态以及WLAN热点的信息">
+    常量 读日程 <公开 类型 = 文本型 值 = "android.permission.READ_CALENDAR" 注释 = "允许程序读取用户的日程信息">
+    常量 写日程 <公开 类型 = 文本型 值 = "android.permission.WRITE_CALENDAR" 注释 = "写入日程,但不可读取.">
+    常量 读联系人 <公开 类型 = 文本型 值 = "android.permission.READ_CONTACTS" 注释 = "允许应用访问联系人通讯录信息">
+    常量 写联系人 <公开 类型 = 文本型 值 = "android.permission.WRITE_CONTACTS" 注释 = "写入联系人,但不可读取.">
+    常量 读系统日志 <公开 类型 = 文本型 值 = "android.permission.READ_LOGS" 注释 = "读取系统底层日志">
+    常量 设置闹铃提醒 <公开 类型 = 文本型 值 = "com.android.alarm.permission.SET_ALARM" 注释 = "设置闹铃提醒">
+    常量 ""
+    常量 读电话号码 <公开 类型 = 文本型 值 = "android.permission.READ_PHONE_NUMBERS" 注释 = "允许读取设备的电话号码.API26">
+    常量 读电话状态 <公开 类型 = 文本型 值 = "android.permission.READ_PHONE_STATE" 注释 = "访问电话状态">
+    常量 监控拨出电话 <公开 类型 = 文本型 值 = "android.permission.PROCESS_OUTGOING_CALLS" 注释 = "允许程序监视,修改或放弃拨出电话.">
+    常量 拨打电话 <公开 类型 = 文本型 值 = "android.permission.CALL_PHONE" 注释 = "允许程序从非系统拨号器里输入电话号码">
+    常量 通话权限 <公开 类型 = 文本型 值 = "android.permission.CALL_PRIVILEGED" 注释 = "允许程序拨打电话,替换系统的拨号器界面.">
+    常量 接收短信 <公开 类型 = 文本型 值 = "android.permission.RECEIVE_SMS" 注释 = "接收短信">
+    常量 发送短信 <公开 类型 = 文本型 值 = "android.permission.SEND_SMS" 注释 = "发送短信">
+    常量 写短信 <公开 类型 = 文本型 值 = "android.permission.WRITE_SMS" 注释 = "允许编辑短信">
+    常量 读短信内容 <公开 类型 = 文本型 值 = "android.permission.READ_SMS" 注释 = "读取短信内容">
+    常量 接收彩信 <公开 类型 = 文本型 值 = "android.permission.RECEIVE_MMS" 注释 = "接收彩信">
+    常量 接收Wap推送 <公开 类型 = 文本型 值 = "android.permission.RECEIVE_WAP_PUSH" 注释 = "接收WAP推送信息">
+    常量 ""
+    常量 访问摄像头 <公开 类型 = 文本型 值 = "android.permission.CAMERA" 注释 = "允许访问摄像头">
+    常量 访问闪光灯 <公开 类型 = 文本型 值 = "android.permission.FLASHLIGHT" 注释 = "允许访问闪光灯">
+    常量 访问心率传感器 <公开 类型 = 文本型 值 = "android.permission.BODY_SENSORS" 注释 = "允许程序访问心率传感器">
+    常量 录音 <公开 类型 = 文本型 值 = "android.permission.RECORD_AUDIO" 注释 = "通过手机或耳机的麦克风录制声音">
+    常量 访问振动器 <公开 类型 = 文本型 值 = "android.permission.VIBRATE" 注释 = "允许使用振动器">
+    常量 NFC通讯 <公开 类型 = 文本型 值 = "android.permission.NFC" 注释 = "允许程序执行NFC近距离通讯操作,用于移动支持.">
+    常量 捕获音频输出 <公开 类型 = 文本型 值 = "android.permission.CAPTURE_AUDIO_OUTPUT" 注释 = "允许程序捕获音频输出">
+    常量 ""
+    常量 电量统计 <公开 类型 = 文本型 值 = "android.permission.BATTERY_STATS" 注释 = "获取电池电量统计信息">
+    常量 使用蓝牙 <公开 类型 = 文本型 值 = "android.permission.BLUETOOTH" 注释 = "允许程序连接配对过的蓝牙设备">
+    常量 蓝牙扫描 <公开 类型 = 文本型 值 = "android.permission.BLUETOOTH_SCAN" 注释 = "允许应用扫描附近的蓝牙设备">
+    常量 蓝牙连接 <公开 类型 = 文本型 值 = "android.permission.BLUETOOTH_CONNECT" 注释 = "允许应用与已配对的蓝牙设备连接并通信">
+    常量 蓝牙管理 <公开 类型 = 文本型 值 = "android.permission.BLUETOOTH_ADMIN" 注释 = "允许程序进行发现和配对新的蓝牙设备">
+    常量 重启设备 <公开 类型 = 文本型 值 = "android.permission.REBOOT" 注释 = "允许程序重新启动设备">
+    常量 开机自动启动 <公开 类型 = 文本型 值 = "android.permission.RECEIVE_BOOT_COMPLETED" 注释 = "允许程序开机自动运行">
+    常量 安装应用程序 <公开 类型 = 文本型 值 = "android.permission.INSTALL_PACKAGES" 注释 = "允许程序安装应用">
+    常量 请求安装应用程序 <公开 类型 = 文本型 值 = "android.permission.REQUEST_INSTALL_PACKAGES" 注释 = "高版本安卓安装APK程序,需请求此权限,以\"允许安装未知应用\".">
+    常量 删除应用程序 <公开 类型 = 文本型 值 = "android.permission.DELETE_PACKAGES" 注释 = "允许程序删除应用">
+    常量 获取应用大小 <公开 类型 = 文本型 值 = "android.permission.GET_PACKAGE_SIZE" 注释 = "获取应用的文件大小">
+    常量 清除应用程序缓存 <公开 类型 = 文本型 值 = "android.permission.CLEAR_APP_CACHE" 注释 = "清除应用缓存">
+    常量 清除用户数据 <公开 类型 = 文本型 值 = "android.permission.CLEAR_APP_USER_DATA" 注释 = "清除应用的用户数据">
+    常量 清除缓存文件 <公开 类型 = 文本型 值 = "android.permission.DELETE_CACHE_FILES" 注释 = "允许应用删除缓存文件">
+    常量 ""
+    常量 访问已登记属性 <公开 类型 = 文本型 值 = "android.permission.ACCESS_CHECKIN_PROPERTIES" 注释 = "读取或写入登记check-in数据库属性表的权限">
+    常量 访问定位额外命令 <公开 类型 = 文本型 值 = "android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" 注释 = "允许程序访问额外的定位提供者指令">
+    常量 获取模拟定位信息 <公开 类型 = 文本型 值 = "android.permission.ACCESS_MOCK_LOCATION" 注释 = "获取模拟定位信息,一般用于帮助开发者调试应用.">
+    常量 验证账户 <公开 类型 = 文本型 值 = "android.permission.AUTHENTICATE_ACCOUNTS" 注释 = "允许一个程序通过账户验证方式访问账户管理相关信息">
+    常量 变成砖头 <公开 类型 = 文本型 值 = "android.permission.BRICK" 注释 = "能够禁用手机,非常危险,顾名思义就是让手机变成砖头.">
+    常量 删除应用时广播 <公开 类型 = 文本型 值 = "android.permission.BROADCAST_PACKAGE_REMOVED" 注释 = "当一个应用在删除时触发一个广播">
+    常量 收到短信时广播 <公开 类型 = 文本型 值 = "android.permission.BROADCAST_SMS" 注释 = "当收到短信时触发一个广播">
+    常量 连续广播 <公开 类型 = 文本型 值 = "android.permission.BROADCAST_STICKY" 注释 = "允许一个程序收到广播后快速收到下一个广播">
+    常量 WAP推送广播 <公开 类型 = 文本型 值 = "android.permission.BROADCAST_WAP_PUSH" 注释 = "WAP推送收到后触发一个广播">
+    常量 改变组件状态 <公开 类型 = 文本型 值 = "android.permission.CHANGE_COMPONENT_ENABLED_STATE" 注释 = "改变组件是否启用状态">
+    常量 改变配置 <公开 类型 = 文本型 值 = "android.permission.CHANGE_CONFIGURATION" 注释 = "允许当前应用改变配置,如定位.">
+    常量 改变网络状态 <公开 类型 = 文本型 值 = "android.permission.CHANGE_NETWORK_STATE" 注释 = "改变网络状态如是否能联网">
+    常量 改变WiFi多播状态 <公开 类型 = 文本型 值 = "android.permission.CHANGE_WIFI_MULTICAST_STATE" 注释 = "改变WiFi多播状态">
+    常量 改变WiFi状态 <公开 类型 = 文本型 值 = "android.permission.CHANGE_WIFI_STATE" 注释 = "改变WiFi状态">
+    常量 控制定位更新 <公开 类型 = 文本型 值 = "android.permission.CONTROL_LOCATION_UPDATES" 注释 = "允许开启或关闭从广播中获得定位更新通知">
+    常量 电源管理 <公开 类型 = 文本型 值 = "android.permission.DEVICE_POWER" 注释 = "允许访问底层电源管理">
+    常量 应用诊断 <公开 类型 = 文本型 值 = "android.permission.DIAGNOSTIC" 注释 = "允许程序到读写诊断资源">
+    常量 禁用键盘锁 <公开 类型 = 文本型 值 = "android.permission.DISABLE_KEYGUARD" 注释 = "允许程序禁用键盘锁">
+    常量 转存系统信息 <公开 类型 = 文本型 值 = "android.permission.DUMP" 注释 = "允许程序从系统服务获取系统Dump信息">
+    常量 工厂测试模式 <公开 类型 = 文本型 值 = "android.permission.FACTORY_TEST" 注释 = "允许程序运行工厂测试模式">
+    常量 强制后退 <公开 类型 = 文本型 值 = "android.permission.FORCE_BACK" 注释 = "允许程序强制使用Back后退按键,无论当前窗口是否在顶层.">
+    常量 获取任务信息 <公开 类型 = 文本型 值 = "android.permission.GET_TASKS" 注释 = "允许程序获取当前或最近运行的应用">
+    常量 允许全局搜索 <公开 类型 = 文本型 值 = "android.permission.GLOBAL_SEARCH" 注释 = "允许程序使用全局搜索功能">
+    常量 硬件测试 <公开 类型 = 文本型 值 = "android.permission.HARDWARE_TEST" 注释 = "访问硬件辅助设备,用于硬件测试.">
+    常量 注入事件 <公开 类型 = 文本型 值 = "android.permission.INJECT_EVENTS" 注释 = "允许访问本程序的底层事件,获取按键/轨迹球的事件流.">
+    常量 安装定位提供者 <公开 类型 = 文本型 值 = "android.permission.INSTALL_LOCATION_PROVIDER" 注释 = "安装定位提供者">
+    常量 结束后台进程 <公开 类型 = 文本型 值 = "android.permission.KILL_BACKGROUND_PROCESSES" 注释 = "允许程序结束后台进程">
+    常量 管理账户 <公开 类型 = 文本型 值 = "android.permission.MANAGE_ACCOUNTS" 注释 = "允许程序管理账户列表">
+    常量 软格式化 <公开 类型 = 文本型 值 = "android.permission.MASTER_CLEAR" 注释 = "允许程序执行软格式化,删除系统配置信息.">
+    常量 修改声音设置 <公开 类型 = 文本型 值 = "android.permission.MODIFY_AUDIO_SETTINGS" 注释 = "修改声音设置信息">
+    常量 修改电话状态 <公开 类型 = 文本型 值 = "android.permission.MODIFY_PHONE_STATE" 注释 = "修改电话状态,如飞行模式,但不包含替换系统拨号器界面.">
+    常量 格式化文件系统 <公开 类型 = 文本型 值 = "android.permission.MOUNT_FORMAT_FILESYSTEMS" 注释 = "格式化可移动文件系统,比如格式化清空SD卡.">
+    常量 挂载文件系统 <公开 类型 = 文本型 值 = "android.permission.MOUNT_UNMOUNT_FILESYSTEMS" 注释 = "挂载/卸载外部文件系统">
+    常量 屏幕截图 <公开 类型 = 文本型 值 = "android.permission.READ_FRAME_BUFFER" 注释 = "读取帧缓存用于屏幕截图">
+    常量 读收藏夹和历史记录 <公开 类型 = 文本型 值 = "com.android.browser.permission.READ_HISTORY_BOOKMARKS" 注释 = "读取浏览器收藏夹和历史记录">
+    常量 设置动画缩放 <公开 类型 = 文本型 值 = "android.permission.SET_ANIMATION_SCALE" 注释 = "设置全局动画缩放">
+    常量 设置调试程序 <公开 类型 = 文本型 值 = "android.permission.SET_DEBUG_APP" 注释 = "设置调试程序,一般用于开发.">
+    常量 设置屏幕方向 <公开 类型 = 文本型 值 = "android.permission.SET_ORIENTATION" 注释 = "设置屏幕方向为横屏或标准方式显示,不用于普通应用.">
+    常量 设置进程限制 <公开 类型 = 文本型 值 = "android.permission.SET_PROCESS_LIMIT" 注释 = "允许程序设置最大的进程数量的限制">
+    常量 设置系统时间 <公开 类型 = 文本型 值 = "android.permission.SET_TIME" 注释 = "设置系统时间">
+    常量 设置系统时区 <公开 类型 = 文本型 值 = "android.permission.SET_TIME_ZONE" 注释 = "设置系统时区">
+    常量 设置桌面壁纸 <公开 类型 = 文本型 值 = "android.permission.SET_WALLPAPER" 注释 = "设置桌面壁纸">
+    常量 设置壁纸提示 <公开 类型 = 文本型 值 = "android.permission.SET_WALLPAPER_HINTS" 注释 = "设置壁纸建议">
+    常量 状态栏控制 <公开 类型 = 文本型 值 = "android.permission.STATUS_BAR" 注释 = "允许程序打开/关闭/禁用状态栏">
+    常量 扩展收缩状态栏 <公开 类型 = 文本型 值 = "android.permission.EXPAND_STATUS_BAR" 注释 = "允许程序扩展或收缩状态栏">
+    常量 读订阅内容 <公开 类型 = 文本型 值 = "android.permission.SUBSCRIBED_FEEDS_READ" 注释 = "访问订阅信息的数据库">
+    常量 写订阅内容 <公开 类型 = 文本型 值 = "android.permission.SUBSCRIBED_FEEDS_WRITE" 注释 = "写入或修改订阅内容的数据库">
+    常量 显示系统窗口 <公开 类型 = 文本型 值 = "android.permission.SYSTEM_ALERT_WINDOW" 注释 = "显示系统窗口">
+    常量 系统覆盖窗口 <公开 类型 = 文本型 值 = "android.permission.SYSTEM_OVERLAY_WINDOW" 注释 = "允许显示位于其它程序之上的悬浮窗口">
+    常量 更新设备状态 <公开 类型 = 文本型 值 = "android.permission.UPDATE_DEVICE_STATS" 注释 = "更新设备状态">
+    常量 使用证书 <公开 类型 = 文本型 值 = "android.permission.USE_CREDENTIALS" 注释 = "允许程序从账号管理器请求验证">
+    常量 使用SIP视频 <公开 类型 = 文本型 值 = "android.permission.USE_SIP" 注释 = "允许程序使用SIP视频服务">
+    常量 唤醒锁定 <公开 类型 = 文本型 值 = "android.permission.WAKE_LOCK" 注释 = "允许程序在手机屏幕关闭后后台进程仍然运行">
+    常量 写GPRS接入点设置 <公开 类型 = 文本型 值 = "android.permission.WRITE_APN_SETTINGS" 注释 = "写入网络GPRS接入点设置">
+    常量 写收藏夹和历史记录 <公开 类型 = 文本型 值 = "com.android.browser.permission.WRITE_HISTORY_BOOKMARKS" 注释 = "写入浏览器历史记录或收藏夹,但不可读取.">
+    常量 读写系统安全设置 <公开 类型 = 文本型 值 = "android.permission.WRITE_SECURE_SETTINGS" 注释 = "允许程序读写系统的安全设置项">
+    常量 读写系统设置 <公开 类型 = 文本型 值 = "android.permission.WRITE_SETTINGS" 注释 = "允许读写系统设置项">
+    常量 USB主机模式 <公开 类型 = 文本型 值 = "android.hardware.usb.host" 注释 = "允许程序使用USB主机功能并接受附件连接">
+    常量 USB附件模式 <公开 类型 = 文本型 值 = "android.hardware.usb.accessory" 注释 = "允许程序将本设备视为USB设备并向主机连接">
+    常量 使用指纹 <公开 类型 = 文本型 值 = "android.permission.USE_FINGERPRINT" 注释 = "允许程序使用设备的指纹硬件(API23).">
+    常量 允许使用红外发射器 <公开 类型 = 文本型 值 = "android.permission.TRANSMIT_IR" 注释 = "允许使用设备的红外发射器(如果有).API19.">
+    常量 ""
+    常量 写通话记录 <公开 类型 = 文本型 值 = "android.permission.WRITE_CALL_LOG" 注释 = "允许应用程序写入(不读取)用户的呼叫日志(通话记录)数据.">
+    常量 读通话记录 <公开 类型 = 文本型 值 = "android.permission.READ_CALL_LOG" 注释 = "允许应用程序读取用户的呼叫日志(通话记录)数据.">
+    常量 读账号列表 <公开 类型 = 文本型 值 = "android.permission.GET_ACCOUNTS" 注释 = "允许访问帐户服务中的帐户列表.">
+    常量 接听电话 <公开 类型 = 文本型 值 = "android.permission.ANSWER_PHONE_CALLS" 注释 = "允许程序从非系统拨号器里接听电话.">
+    常量 添加语音邮件 <公开 类型 = 文本型 值 = "com.android.voicemail.permission.ADD_VOICEMAIL" 注释 = "允许应用程序将语音邮件添加到系统中.">
+    常量 应用使用记录 <公开 类型 = 文本型 值 = "android.permission.PACKAGE_USAGE_STATS" 注释 = "允许程序读取系统中所有应用的使用情况(API23).">
+    常量 应用列表 <公开 类型 = 文本型 值 = "com.android.permission.GET_INSTALLED_APPS" 注释 = "读取应用列表权限(电信终端产业协会联合各大中国手机厂商搞的一个权限)."
+            注释 = "本权限需要配合\"常用附加清单.查询所有包信息\"一起使用,否则部分手机可能还是无法读取.">
+    常量 无障碍 <公开 类型 = 文本型 值 = "android.permission.BIND_ACCESSIBILITY_SERVICE">
+    常量 设备管理 <公开 类型 = 文本型 值 = "android.permission.BIND_DEVICE_ADMIN">
+    常量 通知权限 <公开 类型 = 文本型 值 = "android.permission.NOTIFICATION_SERVICE">
+    常量 监听通知栏 <公开 类型 = 文本型 值 = "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+    常量 全屏通知 <公开 类型 = 文本型 值 = "android.permission.USE_FULL_SCREEN_INTENT"
+            注释 = "安卓14新增权限,需要注意的是,如果你的应用需要上架Google商店,请慎重添加此权限,相关文档介绍如下:"
+            注释 = "   1. 了解前台服务和全屏 intent 要求：https://support.google.com/googleplay/android-developer/answer/13392821?hl=zh-Hans"
+            注释 = "   2. GooglePlay 对 Android 14 全屏 Intent 的要求：https://orangeoma.zendesk.com/hc/en-us/articles/14126775576988-Google-Play-requirements-on-Full-screen-intent-for-Android-14">
+    常量 闹钟 <公开 类型 = 文本型 值 = "android.permission.SCHEDULE_EXACT_ALARM" 注释 = "安卓12新增权限,如果你的应用需要上架Google商店,请慎重添加此权限.">
+    常量 画中画 <公开 类型 = 文本型 值 = "android.permission.PICTURE_IN_PICTURE" 注释 = "安卓8.0新增权限,允许应用小窗模式运行,系统会默认允许此权限.">
+    常量 勿扰 <公开 类型 = 文本型 值 = "android.permission.ACCESS_NOTIFICATION_POLICY">
+    常量 VPN <公开 类型 = 文本型 值 = "android.permission.BIND_VPN_SERVICE">
+    常量 读部分照片和视频 <公开 类型 = 文本型 值 = "android.permission.READ_MEDIA_VISUAL_USER_SELECTED" 注释 = "授予对照片和视频的部分访问权限">
+    常量 发送通知 <公开 类型 = 文本型 值 = "android.permission.POST_NOTIFICATIONS" 注释 = "安卓13新增权限">
+    常量 后台传感器 <公开 类型 = 文本型 值 = "android.permission.BODY_SENSORS_BACKGROUND" 注释 = "安卓13新增权限." 注释 = "需要注意的是："
+            注释 = "   1. 一旦你申请了该权限,在授权的时候,需要选择《始终允许》，而不能选择《仅在使用中允许》." 注释 = "   2. 如果你的 App 只在前台状态下使用传感器功能,请不要申请该权限.">
+    常量 蓝牙广播 <公开 类型 = 文本型 值 = "android.permission.BLUETOOTH_ADVERTISE" 注释 = "安卓12新增权限,将当前设备的蓝牙进行广播,供其他设备扫描时需要用到该权限.">
+    常量 后台定位 <公开 类型 = 文本型 值 = "android.permission.ACCESS_BACKGROUND_LOCATION" 注释 = "需要注意的是："
+            注释 = "     1. 一旦你申请了该权限,在授权的时候,需要选择《始终允许》,而不能选择《仅在使用中允许》." 注释 = "     2. 如果你的 App 只在前台状态下使用定位功能,没有在后台使用的场景,请不要申请该权限.">
+    常量 运动步数 <公开 类型 = 文本型 值 = "android.permission.ACTIVITY_RECOGNITION" 注释 = "安卓10以下不需要传感器权限也能获取到步数.">
+    常量 媒体位置信息 <公开 类型 = 文本型 值 = "android.permission.ACCESS_MEDIA_LOCATION" 注释 = "安卓10新增权限,用于访问媒体位置信息.">
+}
+
+# ===
+
+类 常用附加清单 <公开 注释 = "提供各种常用附加清单文本,可以在任何需要使用的类/方法上通过\"@安卓.附加清单\"属性来使用.">
+{
+    常量 申请更大内存 <公开 类型 = 文本型 值 = "<\\@manifest\\@application android:largeHeap=\"true\" />" 注释 = "  申请安卓系统为本应用程序提供更大的内存空间."
+            注释 = "  在开发一些内存消耗量较大的程序时,可以在\"启动类\"上使用本" 注释 = "附加清单,以避免在程序运行过程中发生内存溢出错误." 编辑时信息 = "0, 15442F, 0, 0">
+    常量 开启硬件加速 <公开 类型 = 文本型 值 = "<\\@manifest\\@application android:hardwareAccelerated=\"true\" />"
+            注释 = "为整个应用程序开启硬件加速支持,需要时可以在\"启动类\"上使用.">
+    常量 请求外部文件 <公开 类型 = 文本型 值 = "<\\@manifest\\@application android:requestLegacyExternalStorage=\"true\" />"
+            注释 = "采用兼容旧版的访问文件储存的策略,仅在API>=29(安卓10)生效.">
+    常量 使用Apache <公开 类型 = 文本型
+            值 = "<\\@manifest\\@application><uses-library android:name=\"org.apache.http.legacy\" android:required=\"false\"/></@application>"
+            注释 = "如果程序目标API等级在24及以上,出现无法找到\"org.apache\"导致的程序异常,可尝试添加该附加清单解决." "">
+    常量 禁止改变主题 <公开 类型 = 文本型 值 = "<\\@manifest\\@application android:configChanges=\"uiMode\" />"
+            注释 = "告知系统自行处理UI变化,防止被系统强制修改主题颜色.">
+    常量 权限_查询包信息 <公开 类型 = 文本型
+            值 = "<\\@manifest>\n<uses-permission android:name=\"android.permission.QUERY_ALL_PACKAGES\" tools:ignore=\"QueryAllPackagesPermission\" />\n</@manifest>"
+            注释 = "查询所有包信息权限清单">
+    常量 权限_WIFI不定位 <公开 类型 = 文本型
+            值 = "<\\@manifest>\n<uses-permission android:name=\"android.permission.NEARBY_WIFI_DEVICES\" android:usesPermissionFlags=\"neverForLocation\" />\n</@manifest>"
+            注释 = "wifi权限不用定位">
+    常量 权限_蓝牙扫描不定位 <公开 类型 = 文本型
+            值 = "<\\@manifest>\n<uses-permission  android:name=\"android.permission.BLUETOOTH_SCAN\"   android:usesPermissionFlags=\"neverForLocation\" />\n</@manifest>"
+            注释 = "蓝牙扫描权限不用定位">
+    常量 摄像头 <公开 类型 = 文本型 值 = "<\\@manifest>\n    <uses-feature android:name=\"android.hardware.camera\" />\n</@manifest>"
+            注释 = "声明应用需要设备具备摄像头">
+    常量 摄像头自动对焦 <公开 类型 = 文本型
+            值 = "<\\@manifest>\n    <uses-feature\n        android:name=\"android.hardware.camera.autofocus\"\n        android:required=\"true\" />\n</@manifest>"
+            注释 = "要求后置摄像头支持自动对焦">
+    常量 前置摄像头 <公开 类型 = 文本型
+            值 = "<\\@manifest>\n    <uses-feature\n        android:name=\"android.hardware.camera.front\"\n        android:required=\"true\" />\n</@manifest>"
+            注释 = "要求设备具备前置摄像头">
+    常量 前置摄像头自动对焦 <公开 类型 = 文本型
+            值 = "<\\@manifest>\n    <uses-feature\n        android:name=\"android.hardware.camera.front.autofocus\"\n        android:required=\"true\" />\n</@manifest>"
+            注释 = "要求前置摄像头也支持自动对焦">
+}
+
+# ===
+
+类 常用窗口附加清单 <公开 注释 = "提供各种窗口附加清单文本,可以设置为窗口类的\"@安卓.附加清单\"属性值,用作提供各种窗口效果." 折叠>
+{
+    常量 "//安卓5.0相关主题,主要提供给权限窗口使用,需要安卓5.0才能运行" <编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 安卓5无标题窗口 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Material.NoActionBar\" />"
+            注释 = "无标题窗口不会修改窗口当前风格,需要安卓5.0(包含)以上系统才能使用." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 安卓5白色窗口 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Material.Light\" />"
+            注释 = "安卓5白色窗口,需要安卓5.0(包含)以上系统才能使用." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 安卓5无标题白色窗口 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Material.Light.NoActionBar\" />"
+            注释 = "无标题白色窗口,需要安卓5.0(包含)以上系统才能使用." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 安卓5全屏窗口 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Material.NoActionBar.Fullscreen\" />"
+            注释 = "全屏窗口,需要安卓5.0(包含)以上系统才能使用." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 安卓5全屏窗口白色 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Material.Light.NoActionBar.Fullscreen\" />"
+            注释 = "全屏窗口白色,需要安卓5.0(包含)以上系统才能使用." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 安卓5对话框窗口 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Material.Dialog\" />"
+            注释 = "对话框窗口,需要安卓5.0(包含)以上系统才能使用." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 安卓5对话框窗口白色 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Material.Light.Dialog\" />"
+            注释 = "对话框窗口白色,需要安卓5.0(包含)以上系统才能使用." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 安卓5对话框窗口无标题 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Material.Dialog.NoActionBar\" />"
+            注释 = "对话框窗口无标题,需要安卓5.0(包含)以上系统才能使用." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 安卓5对话框窗口白色无标题 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Material.Light.Dialog.NoActionBar\" />"
+            注释 = "对话框窗口白色无标题,需要安卓5.0(包含)以上系统才能使用." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 "" <编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 "// 窗口相关" <编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 纵向窗口 <公开 类型 = 文本型 值 = "<. android:screenOrientation = portrait />" 注释 = "使用该清单的窗口将固定显示为纵向" 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 横向窗口 <公开 类型 = 文本型 值 = "<. android:screenOrientation = landscape />" 注释 = "使用该清单的窗口将固定显示为横向" 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 全屏窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.NoTitleBar.Fullscreen\" />" 注释 = "使用该清单的窗口将显示为全屏"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 黑色背景窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.Black\" />" 注释 = "使用该清单的窗口将以黑色作为背景"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 白色背景窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.Light\" />" 注释 = "使用该清单的窗口将以白色作为背景"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 墙纸背景窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.Wallpaper\" />" 注释 = "使用该清单的窗口将以桌面墙纸作为窗口背景"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 透明背景窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.Translucent\" />" 注释 = "使用该清单的窗口的背景将为透明色"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 平板风格窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.Panel\" />" 注释 = "使用该清单的窗口将以平板风格显示"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 对话框窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.Dialog\" />" 注释 = "使用该清单的窗口将以对话框风格显示"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 根主题 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme\" />" 注释 = "根主题风格" 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 Holo根主题 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Holo\" />" 注释 = "Holo根主题风格" 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 Holo白主题 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Holo.Light\" />" 注释 = "Holo白主题风格"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 Holo白主题无标题全屏窗口 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.Holo.Light.NoActionBar.Fullscreen\" />"
+            注释 = "Holo白主题无标题全屏窗口" 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 设备默认根主题 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.DeviceDefault\" />" 注释 = "设备默认根主题风格"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 设备默认白主题 <公开 类型 = 文本型 值 = "<. android:theme=\"@android:style/Theme.DeviceDefault.Light\" />" 注释 = "设备默认白主题风格"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 无标题窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.NoTitleBar\" />" 注释 = "系统默认无标题主题窗口,一般为黑色."
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 无标题白色窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.Light.NoTitleBar\" />" 注释 = "无标题白色窗口"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 无标题黑色窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.Black.NoTitleBar\" />" 注释 = "无标题黑色背景窗口"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 无标题透明窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.Translucent.NoTitleBar\" />" 注释 = "无标题透明背景窗口"
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 无标题桌面窗口 <公开 类型 = 文本型 值 = "<. android:theme = \"@android:style/Theme.Wallpaper.NoTitleBar\" />"
+            注释 = "无标题栏,使用系统桌面为应用程序背景." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 全面屏 <公开 类型 = 文本型
+            值 = "<\\@manifest\\@application><meta-data android:name=\"android.max_aspect\" android:value=\"2.1\" /></@application>"
+            注释 = "用作支持屏幕纵横比为21:9或者21.5:9的全面屏手机,避免在手机屏幕底部留下未使用显示区域." 注释 = "注:此时的窗口的\"导航栏颜色\"属性修改的颜色为虚拟按键图标颜色,并非背景色."
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 全面屏2 <公开 类型 = 文本型
+            值 = "<\\@manifest\\@application><meta-data android:name=\"android.max_aspect\" android:value=\"2.3\" /></@application>"
+            注释 = " 用作支持屏幕纵横比更高的全面屏手机." 注释 = " 窗口开启沉浸模式后:" 注释 = "     可以让手机底部虚拟按键区域也进行沉浸效果显示."
+            注释 = "     注:此时的窗口的\"导航栏颜色\"属性修改的颜色为虚拟按键图标颜色,并非背景色." 注释 = " 窗口无沉浸模式时:" 注释 = "     此时的窗口的\"导航栏颜色\"属性修改的颜色为虚拟按键背景颜色,并非图标色."
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 "" <编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 "// 窗口启动模式" <编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 默认启动模式 <公开 类型 = 文本型 值 = "<. android:launchMode=\"standard\" />" 注释 = "安卓窗口的默认启动模式(如不配置启动模式,安卓窗口的启动模式就是该默认模式)."
+            注释 = "特点: 每载入一个窗口,就会在栈顶创建一个新的窗口实例." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 栈顶复用模式 <公开 类型 = 文本型 值 = "<. android:launchMode=\"singleTop\" />" 注释 = "  安卓窗口的栈顶复用模式."
+            注释 = "  特点: 载入窗口时,系统将会判断欲载入窗口是否位于栈顶,如位于栈顶将直接复用," 注释 = "而不是创建一个新窗口实例." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 栈内复用模式 <公开 类型 = 文本型 值 = "<. android:launchMode=\"singleTask\" />" 注释 = "  安卓窗口的栈内复用模式."
+            注释 = "  特点: 载入窗口时,系统将会判断欲载入窗口在栈内是否拥有该窗口实例,如存在该" 注释 = "窗口实例,将直接复用.例如:常见的浏览器主窗口,就是使用该启动模式." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 全局单例模式 <公开 类型 = 文本型 值 = "<. android:launchMode=\"singleInstance\" />" 注释 = "  安卓窗口的全局单例模式."
+            注释 = "  特点: 该模式的窗口会启动一个新的任务栈来管理窗口实例,并且该实例在整个系统" 注释 = "中只有一个. 无论从那个任务栈中启动该窗口,都会是该窗口所在的任务栈转移到前台,"
+            注释 = "从而使窗口显示出来.例如:需要将该窗口与第三方应用程序共享同一实例." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 "// 杂类" <编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 开启硬件加速 <公开 类型 = 文本型 值 = "<. android:hardwareAccelerated=\"true\" />" 注释 = "为本窗口开启硬件加速支持" 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 固定大小模式 <公开 类型 = 文本型 值 = "<. android:windowSoftInputMode=\"adjustPan\" />" 注释 = "  使用本常量附加清单将导致主窗口屏幕布局的大小被固定以便留出软键盘的展现空间"
+            注释 = "(不会挤压界面). 如果不使用本清单,窗口不会调整编辑框位置,窗口偏下方位置处的编" 注释 = "辑框可能会被输入法覆盖住,从而导致看不到输入的内容." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 调整大小模式 <公开 类型 = 文本型 值 = "<. android:windowSoftInputMode=\"adjustResize\" />"
+            注释 = "  使用本常量附加清单将导致主窗口总是调整屏幕的大小以便留出软键盘的展现空间," 注释 = "此时如果编辑框出现在输入法覆盖区,系统会暂时调整编辑框位置,等输入完毕后再将编"
+            注释 = "辑框恢复到原来位置,从而保证编辑框不会被输入法覆盖." 注释 = "  使用本常量附加清单后,当输入法弹出时会导致界面布局被自动挤压." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 不改变软键盘状态 <公开 类型 = 文本型 值 = "<. android:windowSoftInputMode=\"stateUnchanged\" />" 注释 = "  指定本窗口被载入时的软键盘状态取决于前一个窗口的软键盘状态."
+            注释 = "  即: 假如当前窗口被载入时软键盘是隐藏的,那么载入本窗口后软键盘也是隐藏的,假如当前窗" 注释 = "口被载入时软键盘是可视的,那么载入本窗口后如果其中自动焦点子组件需要软键盘(譬如编辑框),"
+            注释 = "则软键盘也将自动可视." 注释 = "  使用本清单可以避免当本窗口载入后如果窗口自动焦点子组件需要软键盘,导致软键盘自动弹出" 注释 = "的问题." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 限制竖屏 <公开 类型 = 文本型 值 = "<. android:screenOrientation=\"portrait\" />" 注释 = "限制窗口竖屏显示." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 限制横屏 <公开 类型 = 文本型 值 = "<. android:screenOrientation=\"landscape\" />" 注释 = "限制窗口横屏显示." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 系统方向 <公开 类型 = 文本型 值 = "<. android:screenOrientation=\"unspecified\" />" 注释 = "指定窗口横屏还是竖屏,由系统决定."
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 相同方向 <公开 类型 = 文本型 值 = "<. android:screenOrientation=\"behind\" />" 注释 = "指定当前窗口屏幕方向,与上一个窗口方向相同."
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 传感器方向 <公开 类型 = 文本型 值 = "<. android:screenOrientation=\"sensor\" />" 注释 = "  根据硬件传感器调整窗口方向."
+            注释 = "  注意: 火山程序默认不会自动根据当前屏幕方向重载布局,如欲达到此目的,需要同时定义" 注释 = "本类中的\"屏幕翻转重载布局\"清单." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 横屏自动反向 <公开 类型 = 文本型 值 = "<. android:screenOrientation=\"sensorLandscape\" />"
+            注释 = "窗口被载入时,以横屏方式显示,但是可以根据传感器调整相反方向.一般横屏游戏,都是用此策略." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 竖屏自动方向 <公开 类型 = 文本型 值 = "<. android:screenOrientation=\"sensorPortrait\" />"
+            注释 = "窗口被载入时,以竖屏方式显示,但是可以根据传感器调整相反方向.一般竖屏游戏,都是用此策略." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 屏幕翻转重载布局 <公开 类型 = 文本型 值 = "<. android:configChanges = \"keyboardHidden|screenSize\" />"
+            注释 = "  默认情况下,为了减少用户编写程序时需要考虑的复杂度,当屏幕方向改变后,程序是不会重载当" 注释 = "前布局的,但是如果某种情况下有这个需求并且布局中为屏幕的横纵向分别提供了对应的布局,可以"
+            注释 = "使用本清单覆盖系统的默认清单以启用此特性." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 绘制刘海区域_小米 <公开 类型 = 文本型
+            值 = "<\\@manifest\\@application><meta-data\n android:name=\"notch.config\"\n android:value=\"portrait|landscape\"/></@application>"
+            注释 = "用作适配小米系统的全面屏窗口显示." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 绘制刘海区域_华为 <公开 类型 = 文本型
+            值 = "<\\@manifest\\@application><meta-data android:name=\"android.notch_support\" android:value=\"true\"/></@application>"
+            注释 = "用作适配华为系统的全面屏窗口显示." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 禁用状态改变重启 <公开 类型 = 文本型
+            值 = "<. android:configChanges=\"fontScale|keyboard|keyboardHidden|locale|orientation|screenLayout|uiMode|screenSize|navigation\"\n\n />"
+            注释 = "避免设备接入一些外设(譬如蓝牙键盘)导致当前窗口被重启或状态丢失." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 保留窗口 <公开 类型 = 文本型 值 = "<. android:alwaysRetainTaskState=\"true\" />" 注释 = "当用户再次启动应用程序时,保留窗口状态."
+            编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 清空窗口 <公开 类型 = 文本型 值 = "<. android:clearTaskOnLaunch=\"true\" />" 注释 = "当用户再次启动应用程序时,是否清除所有窗口." 编辑时信息 = "0, 3FFFC0, 0, 0">
+    常量 启用分屏 <公开 类型 = 文本型 值 = "<. android:resizeableActivity=\"true\" />" 注释 = "启用分屏支持,建议同时设置上\"常用窗口附加清单.禁用状态改变重启\"清单,防止窗口被重启.">
+    常量 不调整窗口布局 <公开 类型 = 文本型 值 = "<. android:windowSoftInputMode=\"adjustNothing\" />" 注释 = "输入法弹出时,窗口布局不做任何调整.">
+}
+
+类 兼容系列基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装."
+        注释 = "本类用于提供兼容系列类的所有外部依赖包,即完全对应Android Studio默认依赖的\"com.android.support:appcompat-v7:28.0.0\"." 注释 = ""
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\android-arch-core-common-1.1.1.jar\n..\\..\\..\\shared\\extern_lib\\common\\android-arch-core-runtime-1.1.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\android-arch-lifecycle-common-1.1.1.jar\n..\\..\\..\\shared\\extern_lib\\common\\android-arch-lifecycle-livedata-1.1.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\android-arch-lifecycle-livedata-core-1.1.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\android-arch-lifecycle-runtime-1.1.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\android-arch-lifecycle-viewmodel-1.1.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-animated-vector-drawable-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-appcompat-v7-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-asynclayoutinflater-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-collections-28.0.0.jar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-coordinatorlayout-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-cursoradapter-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-customview-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-documentfile-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-drawerlayout-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-interpolator-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-loader-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-localbroadcastmanager-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-print-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-slidingpanelayout-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-annotations-28.0.0.jar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-core-ui-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-core-utils-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-fragment-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-vector-drawable-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-swiperefreshlayout-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-versionedparcelable-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-viewpager-28.0.0.aar"
+        @禁止创建对象 = 真 @安卓.编译时系统需求 = 28>
+
+类 Design系列基础类 <公开 基础类 = 兼容系列基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装."
+        注释 = "本类用于提供Design系列的所有外部依赖包,即完全对应Android Studio默认依赖的\"com.android.support:design:28.0.0\"."
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-design-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\com-android-support-transition-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\support-v7-cardview-28.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\support-v7-recyclerview-28.0.0.aar"
+        @禁止创建对象 = 真>
+
+类 高级兼容系列基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "与\"兼容系列基础类\"作用基本一致,不同的是本类提供的兼容包对应androidx系列版本."
+        注释 = "注意:使用过程中必须保证不能与\"兼容系列基础类\"相关依赖类共用,编译会导致各种冲突错误." 编辑时信息 = "143FEB, 0, 0, 0"
+        "//@安卓.附加清单" = "<\\@manifest\\@application tools:replace=\"android:appComponentFactory\" android:appComponentFactory=\"androidx.core.app.CoreComponentFactory\"></@application>"
+        "//@安卓.Gradle依赖" = "@androidx\nimplementation \"androidx.annotation:annotation:1.9.1\"\nimplementation \"androidx.appcompat:appcompat:1.7.1\"\nimplementation \"androidx.core:core:1.16.0\"\nimplementation \"androidx.core:core-ktx:1.16.0\""
+        @安卓.外部库.安卓X = "..\\..\\..\\shared\\extern_lib\\common\\androidx\\activity-1.8.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\annotation-experimental-1.4.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\annotation-jvm-1.9.1.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\annotations-13.0.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\appcompat-1.7.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\appcompat-resources-1.7.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\asynclayoutinflater-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\cardview-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\collection-jvm-1.4.2.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\concurrent-futures-1.1.0.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\constraintlayout-2.2.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\constraintlayout-core-1.1.1.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\constraintlayout-solver-2.0.1.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\coordinatorlayout-1.3.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\core-1.16.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\core-common-2.2.0.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\core-ktx-1.16.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\core-runtime-2.2.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\core-viewtree-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\cursoradapter-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\customview-1.1.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\customview-poolingcontainer-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\documentfile-1.1.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\drawerlayout-1.2.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\dynamicanimation-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\emoji2-1.3.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\emoji2-views-helper-1.3.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\exifinterface-1.4.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\fragment-1.5.4.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\interpolator-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\jspecify-1.0.0.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\legacy-support-core-ui-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\legacy-support-core-utils-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\lifecycle-common-java8-2.9.2.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\lifecycle-common-jvm-2.9.2.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\lifecycle-livedata-2.6.2.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\lifecycle-livedata-core-2.6.2.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\lifecycle-process-2.6.2.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\lifecycle-runtime-2.6.2.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\lifecycle-viewmodel-2.6.2.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\lifecycle-viewmodel-savedstate-2.6.2.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\loader-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\localbroadcastmanager-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\material-1.12.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\palette-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\print-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\profileinstaller-1.3.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\recyclerview-1.4.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\resourceinspection-annotation-1.0.1.jar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\savedstate-1.2.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\slidingpanelayout-1.2.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\sqlite-2.5.2.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\startup-runtime-1.1.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\swiperefreshlayout-1.1.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\tracing-1.2.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\transition-1.6.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\vectordrawable-1.1.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\vectordrawable-animated-1.1.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\versionedparcelable-1.1.1.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\viewpager-1.0.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\viewpager2-1.1.0.aar\n..\\..\\..\\shared\\extern_lib\\common\\androidx\\window-1.0.0.aar"
+        @安卓.外部库.安卓X = "..\\GSYVideoPlayer\\libs\\guava-31.0.1-jre.jar" @禁止创建对象 = 真 @强制依赖 = "Kotlin基础类" @安卓.系统需求 = 21>
+
+类 Kotlin基础类 <公开 注释 = "Kotlin基础库" 编辑时信息 = "199FE6, 0, 0, 0" @安卓.使用D8生成DEX = 真
+        @安卓.外部库 = "..\\..\\..\\shared\\extern_lib\\common\\kotlin\\kotlin-stdlib-1.9.24.jar\n..\\..\\..\\shared\\extern_lib\\common\\kotlin\\kotlin-stdlib-common-1.9.24.jar\n..\\..\\..\\shared\\extern_lib\\common\\kotlin\\kotlin-stdlib-jdk7-1.8.0.jar\n..\\..\\..\\shared\\extern_lib\\common\\kotlin\\kotlin-stdlib-jdk8-1.8.0.jar\n..\\..\\..\\shared\\extern_lib\\common\\kotlin\\kotlinx-coroutines-android-1.6.4.jar\n..\\..\\..\\shared\\extern_lib\\common\\kotlin\\kotlinx-coroutines-core-jvm-1.6.4.jar">
+
+类 Material系列基础类 <公开 基础类 = 高级兼容系列基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装."
+        注释 = "本类用于提供Material系列的所有外部依赖包,即完全对应Android Studio所依赖\"com.google.android.material:material:1.12.0\"."
+        编辑时信息 = "102FEF, 0, 0, 0" "//@安卓.Gradle依赖" = "implementation \'com.google.android.material:material:1.12.0\'" @禁止创建对象 = 真>

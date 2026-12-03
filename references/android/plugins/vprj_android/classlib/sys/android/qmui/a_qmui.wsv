@@ -1,0 +1,4991 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.QMUI <注释 = "轻松实现精美的UI界面">
+
+类 QMUI基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "封装自QMUI1.3.2版本." 折叠 编辑时信息 = "156A95, 0, 0, 0" @强制依赖 = "Design系列基础类"
+        @安卓.外部库 = "libs\\arch-0.5.0.aar\nlibs\\qmui-1.3.2.aar" @禁止创建对象 = 真
+        @安卓.不支持安卓X = "不能在编译安卓X程序时直接/间接使用本成员,请改用对应的\"QMUI基础类X\"."
+        @安卓.附加清单 = "<\\@manifest\\@application android:theme=\"@style/QMUI.Compat\"></@application>">
+{
+    方法 初始化窗口侧滑 <公开 静态 注释 = "初始化窗口侧滑功能,在使用窗口侧滑功能前必须调用本方法以初始化." @嵌入式方法 = "">
+    参数 程序上下文 <类型 = 安卓应用程序>
+    {
+        @ com.qmuiteam.qmui.arch.QMUISwipeBackActivityManager.init(@<程序上下文>)
+    }
+}
+
+类 安卓QMUI窗口 <公开 基础类 = 安卓兼容窗口 注释 = "★ 本类由\"飞翔的企鹅\"封装." 折叠 编辑时信息 = "153FEA, 0, 0, 0"
+        @别名 = "com.qmuiteam.qmui.arch.QMUIActivity" @强制依赖 = "QMUI基础类" @安卓.不支持安卓X = "不能在编译安卓X程序时直接/间接使用本成员,请改用对应的\"安卓QMUI窗口X\"."
+        @禁止创建对象 = 真>
+{
+    常量 无标题栏窗口 <公开 类型 = 文本型 值 = "<. android:theme=\"@style/QMUI.Compat.NoActionBar\" />" 注释 = "指定本窗口为无标题窗口.">
+
+    方法 是否正在侧滑 <公开 静态 属性读 类型 = 逻辑型 注释 = "检测当前窗口是否正处于被侧滑拖动的状态中." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安卓QMUI窗口>
+    {
+        @ @<欲操作本对象>.isInSwipeBack()
+    }
+}
+
+类 QMUI窗口 <公开 基础类 = 安卓QMUI窗口 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "此窗口默认实现一个侧滑返回功能." 折叠 编辑时信息 = "148FEB, 0, 0, 0" @禁止创建对象 = 真
+        @安卓.不支持安卓X = "不能在编译安卓X程序时直接/间接使用本成员,请改用对应的\"QMUI窗口X\"." @强制依赖 = "线性布局器, 帧布局器">
+{
+    常量 左边侧滑 <公开 类型 = 整数 值 = 1 注释 = "指定本窗口以拖动屏幕左侧方向来执行侧滑返回.">
+    常量 右边侧滑 <公开 类型 = 整数 值 = 2 注释 = "指定本窗口以拖动屏幕右侧方向来执行侧滑返回.">
+    常量 顶部侧滑 <公开 类型 = 整数 值 = 2 注释 = "指定本窗口以拖动屏幕顶部方向来执行侧滑返回.">
+    常量 底部侧滑 <公开 类型 = 整数 值 = 2 注释 = "指定本窗口以拖动屏幕底部方向来执行侧滑返回.">
+    常量 所有方向 <公开 类型 = 整数 值 = 15 注释 = "指定本窗口以拖动屏幕任意方向来执行侧滑返回.">
+
+    变量 允许侧滑返回 <公开 类型 = 逻辑型 值 = 真 注释 = "指定当前窗口是否允许侧滑返回上一级窗口." @属性变量 = 真>
+    变量 侧滑方向 <公开 类型 = 整数 值 = 左边侧滑 注释 = "指定当前窗口所欲使用的侧滑返回方向,请查看本类所提供常量." @属性变量 = 真>
+    变量 填充屏幕 <公开 类型 = 逻辑型 值 = 假 注释 = "如果为真,则状态栏下的区域属于内容,否则属于一个填充距离." @属性变量 = 真>
+    变量 侧滑视图偏移 <公开 类型 = 整数 值 = 0 注释 = "指定侧滑开始时视图的偏移量." @属性变量 = 真>
+    变量 恢复子视图 <公开 类型 = 逻辑型 值 = 真 注释 = "当侧滑返回上一个窗口时,是否恢复子视图(例如对话框)." @属性变量 = 真>
+
+    # 虚拟方法 ---
+
+    方法 通知_被创建 <公开 注释 = "当窗口被创建后本方法被调用" 注释 = "本方法被调用后将紧跟着调用\"通知_被启动\"方法" @虚拟方法 = 可覆盖>
+    参数 启动信息对象 <类型 = 启动信息类 注释 = "  提供载入本窗口时所传递过来的启动信息,必定不为空对象.">
+    参数 载入参数 <类型 = "对象类 []" 注释 = "  提供载入本窗口时所传递过来的所有参数(\"载入窗口2\"方法传递)" 注释 = "  注意: 载入本窗口时所传递过来的所有基本数据类型参数均已经被自动转换为对应的"
+            注释 = "封装类对象,所以取用时需要使用对象类的对应\"对象到xxx\"方法将其转换回去.">
+    参数 参数数目 <类型 = 整数 注释 = "  提供\"载入参数\"数组的成员数目,如果为0,则\"载入参数\"可能为空对象.">
+
+    方法 通知_被启动 <公开 注释 = "当窗口进入用户可见状态后本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_被重新启动 <公开 注释 = "如果窗口当前处于被停止状态,被用户重新载入后本方法被调用" 注释 = "本方法被调用后将紧跟着调用\"通知_被启动\"方法" @虚拟方法 = 可覆盖 "">
+
+    方法 通知_被重新启动2 <公开 注释 = "  当前窗口实例未被销毁之前,再次被启动,即当本窗口为栈内复用模式或栈顶复用模式时," 注释 = "通过\"载入窗口\"方法重新将本窗口移回栈顶(可以与用户交互)时,本方法将被调用."
+            @虚拟方法 = 可覆盖 "">
+    参数 启动信息对象 <类型 = 启动信息类>
+
+    方法 通知_被激活 <公开 注释 = "当窗口进入前台准备好与用户交互前本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_失去激活 <公开 注释 = "当其它窗口替换本窗口进入前台后本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_清理数据 <公开 注释 = "  在本窗口被关闭前本方法被调用,用作通知用户清理本窗口所占用的资源." 注释 = "  即使还存在本窗口的实例对象,窗口在被关闭前本方法也会被调用(但此时\"通知_将被销毁\"不会被调用),"
+            注释 = "因此在本方法中是用户清理本窗口所占用资源的最佳位置." 注释 = "  本方法的调用位置处于\"通知_将被销毁\"方法的前面,\"通知_被停止\"方法的后面." @虚拟方法 = 可覆盖>
+
+    方法 通知_被停止 <公开 注释 = "当其它窗口完全覆盖了本窗口导致本窗口进入用户不可见状态时本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_将被销毁 <公开 注释 = "  在本窗口被销毁前本方法被调用" 注释 = "  注意: 如果要清理本窗口所占用的数据,不应该在本方法中处理,因为窗口关闭时如果还存在"
+            注释 = "本窗口的实例对象,本方法不会被调用,最佳清理位置在方法\"通知_清理数据\"中." @虚拟方法 = 可覆盖>
+
+    方法 通知_即将初始化内容 <公开 注释 = "本方法在\"通知_被创建\"之前调用,并且此时窗口内容尚未被初始化." 注释 = "用户程序可以在本通知中处理一些必须在窗口内容初始化之前做的工作,譬如修改窗口特性等."
+            注释 = "注意: 由于本方法被调用时,窗口内容尚未被初始化,因此在本方法中绝对不能访问窗口中的任何窗口组件." @虚拟方法 = 可覆盖>
+
+    方法 通知_初始化选项菜单 <公开 类型 = 逻辑型 注释 = "  通知用户初始化本窗口的选项菜单内容" 注释 = "  正常情况下,本方法仅在选项菜单第一次被显示前调用一次,如果中间调用了\"重建选项菜单\"方法,"
+            注释 = "本方法会在下次显示前被再调用一次." 注释 = "  需要更新当前选项菜单内容的时候请在\"更新选项菜单\"方法中处理." 返回值注释 = "返回真允许显示菜单,返回假禁止显示菜单." @虚拟方法 = 可覆盖>
+    参数 选项菜单 <类型 = 菜单 注释 = "用户在处理时可以在其中填入所需要显示的菜单项">
+    {
+        返回 (真)
+    }
+
+    方法 通知_更新选项菜单 <公开 类型 = 逻辑型 注释 = "在每次即将显示窗口选项菜单前本方法被调用,用户可以在此方法处理中更新菜单的内容." 返回值注释 = "返回真允许显示菜单,返回假禁止显示菜单." @虚拟方法 = 可覆盖>
+    参数 选项菜单 <类型 = 菜单 注释 = "用户在处理时可以在其中更新其中的内容">
+    {
+        返回 (真)
+    }
+
+    方法 通知_初始化组件上下文菜单 <公开 注释 = "通知用户初始化所指定窗口组件的上下文菜单内容" 注释 = "不同于窗口选项菜单的初始化,本方法在每次显示该组件的上下文菜单前都会被调用"
+            注释 = "注意: 仅当组件的上下文菜单支持功能被开启后,本方法才会被调用." @虚拟方法 = 可覆盖>
+    参数 所欲显示菜单的组件 <类型 = 窗口组件 注释 = "提供所欲显示其上下文菜单的组件">
+    参数 组件上下文菜单 <类型 = 上下文菜单 注释 = "用户在处理时可以在其中填入所需要显示的组件上下文菜单项">
+
+    方法 通知_菜单项被选择 <公开 类型 = 逻辑型 注释 = "当用户选择了某窗口选项菜单项或组件上下文菜单项时本方法被调用" 返回值注释 = "返回真禁止系统对此菜单项进行后续处理,返回假允许后续处理." @虚拟方法 = 可覆盖>
+    参数 所选择菜单项 <类型 = 菜单项 注释 = "提供用户所选择的具体菜单项">
+    参数 是否为组件上下文菜单 <类型 = 逻辑型 注释 = "为真表示该菜单项为组件上下文菜单项,为假表示为窗口选项菜单项.">
+    {
+        返回 (假)
+    }
+
+    方法 通知_菜单被关闭 <公开 注释 = "当用户关闭了选项菜单(譬如用户按下了回退或菜单键,或者选择了某菜单项)时本方法被调用" @虚拟方法 = 可覆盖>
+    参数 被关闭的选项菜单 <类型 = 菜单 注释 = "提供被关闭的选项菜单">
+    参数 是否为组件上下文菜单 <类型 = 逻辑型 注释 = "为真表示该菜单项为组件上下文菜单项,为假表示为窗口选项菜单项.">
+
+    方法 通知_获得返回数据 <公开 注释 = "  如果在本窗口内载入另一窗口对象时所提供的\"返回值请求码\"参数值不为0而且" 注释 = "该窗口对象关闭前使用\"置返回数据\"方法设置了返回数据,该窗口关闭后返回本窗"
+            注释 = "口时将发送本通知." @虚拟方法 = 可覆盖>
+    参数 请求码 <类型 = 整数 注释 = "  提供载入该被关闭的窗口对象时所提供的\"返回值请求码\"参数值">
+    参数 所返回结果码 <类型 = 整数 注释 = "  提供被关闭窗口调用\"置返回数据\"方法所设置的返回结果码值">
+    参数 所返回结果信息 <类型 = 启动信息类 注释 = "  调用该对象的\"取附带数据包\"方法即可获得被关闭窗口调用\"置返回数据\"方法" 注释 = "所设置的返回结果数据内容." 注释 = "  如无则为空对象.">
+
+    方法 通知_即将发送通用动作事件 <公开 类型 = 逻辑型 注释 = "  当用户在本窗口上使用除开按键/触摸屏/鼠标/轨迹球以外的设备进行输入时(譬如游戏控制"
+            注释 = "杆等),将产生\"通用动作事件\".在该类事件被发送到对应的组件之前,本方法首先被调用,用户程" 注释 = "序可以通过覆盖本虚拟方法来截获处理该即将发送的事件."
+            注释 = "  本通知与\"通知_通用动作事件\"的区别是: 本通知在对应组件处理本通用动作事件之前发送." 返回值注释 = "返回真表示本事件已经被截获处理且不再需要被发送到对应的组件,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 通用动作事件 <类型 = 动作事件类 注释 = "提供即将被发送的具体通用动作事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_通用动作事件 <公开 类型 = 逻辑型 注释 = "  当用户在本窗口上使用除开按键/触摸屏/鼠标/轨迹球以外的设备进行输入时(譬如游戏控制杆等),将"
+            注释 = "产生\"通用动作事件,如果该事件没有被窗口中的任何组件所处理本方法将被调用." 注释 = "  本通知与\"通知_即将发送通用动作事件\"的区别是: 本通知在对应组件处理本通用动作事件之后发送."
+            返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 通用动作事件 <类型 = 动作事件类 注释 = "提供具体的通用动作事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_即将发送按键事件 <公开 类型 = 逻辑型 注释 = "  当用户在本窗口上使用设备真实/虚拟按键进行输入时,将产生\"按键输入事件\".在该类事"
+            注释 = "件被发送到对应的组件之前,本方法首先被调用,用户程序可以通过覆盖本虚拟方法来截获处" 注释 = "理该即将发送的事件." 注释 = "  本通知与\"通知_按键事件\"的区别是: 本通知在对应组件处理本事件之前发送."
+            返回值注释 = "返回真表示本事件已经被截获处理且不再需要被发送到对应的组件,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 按键输入事件 <类型 = 按键事件类 注释 = "提供即将被发送的具体按键输入事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_即将发送快捷键事件 <公开 类型 = 逻辑型 注释 = "  当用户在本窗口上按下快捷组合键(Ctrl+任意键)时,将产生\"快捷键事件\".在该类事件"
+            注释 = "被发送到对应的组件之前,本方法首先被调用,用户程序可以通过覆盖本虚拟方法来截获处" 注释 = "理该即将发送的事件." 注释 = "  本通知与\"通知_按键事件\"的区别是: 本通知在对应组件处理本事件之前发送."
+            注释 = "  注意: 快捷键事件为一种特殊的按键事件,因此系统也必将发送对应的按键事件." 返回值注释 = "返回真表示本事件已经被截获处理且不再需要被发送到对应的组件,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 快捷键输入事件 <类型 = 按键事件类 注释 = "提供即将被发送的具体快捷键输入事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_按键事件 <公开 类型 = 逻辑型 注释 = "  当用户在本窗口上使用设备真实/虚拟按键进行输入时,将产生\"按键输入事件\"," 注释 = "如果该事件没有被窗口中的任何组件所处理本方法将被调用."
+            注释 = "  本通知与\"通知_即将发送按键事件\"/\"通知_即将发送快捷键事件\"的区别是: 本" 注释 = "通知在对应组件处理本触摸事件之后发送."
+            返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 通知类型 <类型 = 按键通知类型 注释 = "提供具体的按键通知类型">
+    参数 按键代码 <类型 = 整数 注释 = "提供按键的代码值,可能的代码值请见\"按键代码类\"中定义的常量表.">
+    参数 按键输入事件 <类型 = 按键事件类 注释 = "提供具体的按键输入事件">
+    {
+        返回 (假)
+    }
+
+    方法 通知_即将发送触摸事件 <公开 类型 = 逻辑型 注释 = "  当用户触摸了本窗口所在区域时,将产生\"触摸动作事件\".在该类事件被发送到对应的组件"
+            注释 = "之前,本方法首先被调用,用户程序可以通过覆盖本虚拟方法来截获处理该即将发送的事件." 注释 = "  本通知与\"通知_被触摸\"的区别是: 本通知在对应组件处理本触摸事件之前发送."
+            返回值注释 = "返回真表示本事件已经被截获处理且不再需要被发送到对应的组件,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 触摸动作事件 <类型 = 动作事件类 注释 = "提供具体的被触摸动作信息">
+    {
+        返回 (假)
+    }
+
+    方法 通知_被触摸 <公开 类型 = 逻辑型 注释 = "  当用户触摸了本窗口所在区域时,将产生\"触摸动作事件\",如果该事件没有被窗口中的任何组" 注释 = "件所处理本方法将被调用."
+            注释 = "  本通知与\"通知_即将发送触摸事件\"的区别是: 本通知在对应组件处理本触摸事件之后发送." 返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 触摸动作事件 <类型 = 动作事件类 注释 = "提供具体的被触摸动作信息">
+    {
+        返回 (假)
+    }
+
+    方法 通知_即将发送轨迹球事件 <公开 类型 = 逻辑型 注释 = "  当用户基于轨迹球在本窗口内进行输入时,将产生\"轨迹球动作事件\".在该类事件被发送到"
+            注释 = "对应的组件之前,本方法首先被调用,用户程序可以通过覆盖本虚拟方法来截获处理该即将发" 注释 = "送的事件." 注释 = "  本通知与\"通知_轨迹球事件\"的区别是: 本通知在对应组件处理本轨迹球事件之前发送."
+            返回值注释 = "返回真表示本事件已经被截获处理且不再需要被发送到对应的组件,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 轨迹球动作事件 <类型 = 动作事件类 注释 = "提供即将被发送的具体轨迹球动作信息">
+    {
+        返回 (假)
+    }
+
+    方法 通知_轨迹球事件 <公开 类型 = 逻辑型 注释 = "  当用户基于轨迹球在本窗口内进行输入时,将产生\"轨迹球动作事件\",如果该事件没有被窗口中的" 注释 = "任何组件所处理本方法将被调用."
+            注释 = "  本通知与\"通知_即将发送轨迹球事件\"的区别是: 本通知在对应组件处理本轨迹球事件之后发送." 返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    参数 轨迹球动作事件 <类型 = 动作事件类 注释 = "提供具体的轨迹球动作信息">
+    {
+        返回 (假)
+    }
+
+    方法 通知_回退键被按下 <公开 类型 = 逻辑型 注释 = "当用户按下安卓系统回退键时,本方法被调用." 注释 = "覆盖本方法并返回真可以屏蔽掉系统的默认回退处理."
+            返回值注释 = "返回真表示本事件已经被处理且不再需要进行默认处理,返回假表示未被处理." @虚拟方法 = 可覆盖>
+    {
+        返回 (假)
+    }
+
+    方法 通知_获取窗口描述 <公开 类型 = 文本型 注释 = "  当本窗口不处于激活状态时,系统将调用本方法以获取当前窗口操作状态的简短描述文本," 注释 = "然后在需要时将此文本显示给设备用户."
+            返回值注释 = "返回空对象表示使用默认描述文本,通常是窗口标题." @虚拟方法 = 可覆盖>
+    {
+        返回 (空对象)
+    }
+
+    方法 通知_用户进入 <公开 注释 = "  当用户开始在本窗口上进行任意类型输入操作(按键/轨迹球/触摸等等)时,本方法被调用," 注释 = "表明用户开始与本窗口进行互动."
+            注释 = "  本通知将伴随\"通知_用户离开\",因此用户程序可以通过这两个通知更新本窗口的相关状态," 注释 = "譬如在正确的时间取消所发送的通知等." @虚拟方法 = 可覆盖>
+
+    方法 通知_用户离开 <公开 注释 = "  当用户选择将本窗口置入后台时本方法被调用(譬如用户按下了设备的\"Home\"键)," 注释 = "但是当有拨入电话导致系统电话接听窗口切换到前台时,本窗口的此方法不会被调用."
+            注释 = "  本通知将伴随\"通知_用户进入\",因此用户程序可以通过这两个通知更新本窗口的" 注释 = "相关状态,譬如在正确的时间取消所发送的通知等." @虚拟方法 = 可覆盖>
+
+    方法 通知_窗口焦点改变 <公开 注释 = "当本窗口的焦点状态发生改变后,本方法被调用." 注释 = "一般情况下,处于被激活状态(\"通知_被激活\"方法被调用)的窗口都会拥有焦点,以下情况除外:"
+            注释 = "  1. 本窗口自身显示了一个对话框或者弹出窗口;" 注释 = "  2. 安卓系统显示了一个系统窗口(譬如系统通知面板/系统警告窗口等),此时本窗口将临时失" 注释 = "去焦点但是不会失去被激活状态." @虚拟方法 = 可覆盖>
+    参数 是否获得焦点 <类型 = 逻辑型 注释 = "提供本窗口当前是否获得了焦点">
+
+    方法 通知_请求权限完毕 <公开 注释 = "当前应用程序请求了危险权限后,本方法将被调用." @虚拟方法 = 可覆盖 "//@java.前缀文本" = "@Override"
+            "//@输出名" = "onRequestPermissionsResult">
+    参数 请求码 <类型 = 整数 注释 = "请求权限所提供的请求码." 编辑时信息 = "92AA1, 0, 0, 0">
+    参数 权限 <类型 = "文本型[]" 注释 = "所请求的权限数组." 编辑时信息 = "92AA1, 0, 0, 0">
+    参数 授权结果 <类型 = "整数 []" 注释 = "权限授予的结果,0表示授权成功,-1表示拒绝授权." 编辑时信息 = "92AA1, 0, 0, 0">
+
+    方法 通知_侧滑已开始 <公开 注释 = "当本窗口支持侧滑返回时,如果用户拖动并且开始返回上一窗口时本方法将被调用." @虚拟方法 = 可覆盖>
+
+    方法 取窗口容器组件 <公开 类型 = 窗口容器组件 注释 = "返回窗口本身所使用的容器组件,窗口载入后必定不为空对象." @虚拟方法 = 不可覆盖 @输出名 = "@GetAndroidActivityContainer">
+    {
+        返回 (空对象)  // 仅用作通过系统预编译器处理,安卓目的平台编译插件在继承类中将自动生成相关代码覆盖并实现本虚拟方法.
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # private static final String cs_strActivityLoadParams = "@activity_params";  // 用作传递参数到被载入窗口
+    #
+    # //--
+    #
+    # // 初始化窗口,成功返回真,失败返回假.
+    # protected boolean @an<onInitAndroidActivity> () {  // 定义基础类中的该方法,安卓目的平台编译插件所生成的继承类中会将其覆盖.
+    #     if (@dt<应用程序>.sCheckRestart (this) == false)  // 如果需要重启则返回初始化失败
+    #         return false;
+    #     @<通知_即将初始化内容> ();
+    #     return true;
+    # }
+    # @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    #         super.onRequestPermissionsResult (requestCode,permissions,grantResults); 
+    #         @<通知_请求权限完毕>(requestCode,permissions,grantResults);
+    # }
+    #
+    # protected void onStart ()    {  super.onStart ();  m_blCleanupMethodCalled = false;  @<通知_被启动> ();  }
+    # protected void onRestart ()  {  super.onRestart ();  @<通知_被重新启动> ();  }
+    # protected void onResume ()   {  super.onResume ();  @<通知_被激活> ();  }
+    # protected void onPause ()    {  super.onPause ();  @<通知_失去激活> ();  }
+    # protected void onNewIntent(android.content.Intent intent) { super.onNewIntent(intent); @<通知_被重新启动2> (intent);  }
+    #
+    # protected void onStop () {
+    #     super.onStop ();
+    #     @<通知_被停止> ();
+    #
+    #     if (isChangingConfigurations ())  // 本窗口为因为配置更新而被自动销毁重建?
+    #         @dt<应用程序>.sForceRestart  ();  // 强制以后重启
+    #
+    #     if (isFinishing ())  // 窗口正在被程序关闭?
+    #         SendCleanupNotify ();  // 通知用户清理数据
+    # }
+    #
+    # protected void onDestroy () {
+    #     super.onDestroy ();
+    #
+    #     SendCleanupNotify ();  // 通知用户清理数据
+    #     @<通知_将被销毁> ();
+    # }
+    #
+    # private boolean m_blCleanupMethodCalled;  // 用作记录是否已经调用了"通知_清理数据"方法
+    #
+    # void SendCleanupNotify () {
+    #     if (m_blCleanupMethodCalled == false) {  // 尚未调用"通知_清理数据"方法?
+    #         m_blCleanupMethodCalled = true;  // 记录"通知_清理数据"方法已经被调用
+    #         @<通知_清理数据> ();  // 通知用户清理数据
+    #     }
+    # }
+    #
+    # @Override protected void onCreate (android.os.Bundle savedInstanceState) {
+    #     super.onCreate (savedInstanceState);
+    #
+    #     @dt<应用程序>.sPermitDiskAndNetworkOperInsideUIThread ();
+    #
+    #     if (getClass ().equals (@sn<startup_class>.class))  // 为启动类窗口?
+    #         @dt<应用程序>.sOnStartupClassEnter ();  // 通知程序组件
+    #
+    #     android.content.Intent objIntent = getIntent ();
+    #
+    #     // 获得载入窗口时所传递过来的参数
+    #     final int nParamDataIdentifier = objIntent.getIntExtra (cs_strActivityLoadParams, 0);
+    #     Object[] aryParams = @dt<应用程序>.sGetGlobalDataCache ().Pop (nParamDataIdentifier);
+    #     if (nParamDataIdentifier != 0 && aryParams == null)  // 提供了参数而参数数据却由于类似"分屏"事件而丢失?
+    #         @dt<应用程序>.sForceRestart ();  // 强制下面onInitAndroidActivity调用重启到启动类
+    #
+    #     if (@an<onInitAndroidActivity> () == false) {  // 窗口内容初始化失败?
+    #         finish ();  // 关闭本窗口
+    #         return;
+    #     }
+    #     
+    #     @<通知_被创建> (objIntent, aryParams, (aryParams == null ? 0 : aryParams.length));
+    # }
+    #
+    # @Override public boolean onCreateOptionsMenu (android.view.Menu menu) {
+    #     final boolean blDisplay = @<通知_初始化选项菜单> (menu);
+    #     return (super.onCreateOptionsMenu (menu) && blDisplay);
+    # }
+    #
+    # @Override public boolean onPrepareOptionsMenu (android.view.Menu menu) {
+    #     final boolean blDisplay = @<通知_更新选项菜单> (menu);
+    #     return (super.onPrepareOptionsMenu (menu) && blDisplay);
+    # }
+    #
+    # @Override public boolean onOptionsItemSelected (android.view.MenuItem item) {
+    #     if (@<通知_菜单项被选择> (item, false))  // 禁止后续处理?
+    #         return true;
+    #     return super.onOptionsItemSelected (item);
+    # }
+    #
+    # @Override public void onOptionsMenuClosed (android.view.Menu menu) {
+    #     @<通知_菜单被关闭> (menu, false);
+    #      super.onOptionsMenuClosed (menu);
+    # }
+    #
+    # @Override public boolean onContextItemSelected (android.view.MenuItem item) {
+    #     if (@<通知_菜单项被选择> (item, true))  // 禁止后续处理?
+    #         return true;
+    #     return super.onContextItemSelected (item);
+    # }
+    #
+    # @Override public void onContextMenuClosed (android.view.Menu menu) {
+    #     @<通知_菜单被关闭> (menu, true);
+    #     super.onContextMenuClosed (menu);
+    # }
+    #
+    # @Override public void onCreateContextMenu (android.view.ContextMenu menu, View v, android.view.ContextMenu.ContextMenuInfo menuInfo) {
+    #     @dt<窗口组件> volView = @dt<窗口组件>.sSafeGetVolView (v);
+    #     if (volView != null)
+    #         @<通知_初始化组件上下文菜单> (volView, menu);
+    #     super.onCreateContextMenu (menu, v, menuInfo);
+    # }
+    #
+    # protected void onActivityResult (int requestCode, int resultCode, android.content.Intent data) {
+    #     super.onActivityResult (requestCode, resultCode, data);
+    #
+    #     @<通知_获得返回数据> (requestCode, resultCode, data);
+    # }
+    #
+    # @Override public boolean dispatchKeyEvent (android.view.KeyEvent event) {
+    #     if (@<通知_即将发送按键事件> (event))
+    #         return true;
+    #     return super.dispatchKeyEvent (event);
+    # }
+    #
+    # @Override public boolean dispatchKeyShortcutEvent (android.view.KeyEvent event) {
+    #     if (@<通知_即将发送快捷键事件> (event))
+    #         return true;
+    #     return super.dispatchKeyShortcutEvent (event);
+    # }
+    #
+    # @Override public boolean dispatchTouchEvent (android.view.MotionEvent event) {
+    #     if (@<通知_即将发送触摸事件> (event))
+    #         return true;
+    #     return super.dispatchTouchEvent (event);
+    # }
+    #
+    # @Override public boolean dispatchTrackballEvent (android.view.MotionEvent event) {
+    #     if (@<通知_即将发送轨迹球事件> (event))
+    #         return true;
+    #     return super.dispatchTrackballEvent (event);
+    # }
+    #
+    # @Override public boolean dispatchGenericMotionEvent (android.view.MotionEvent event) {
+    #     if (@<通知_即将发送通用动作事件> (event))
+    #         return true;
+    #     return super.dispatchGenericMotionEvent (event);
+    # }
+    #
+    # @Override public boolean onTouchEvent (android.view.MotionEvent event) {
+    #     if (@<通知_被触摸> (event))
+    #         return true;
+    #     return super.onTouchEvent (event);
+    # }
+    #
+    # @Override public boolean onGenericMotionEvent (android.view.MotionEvent event) {
+    #     if (@<通知_通用动作事件> (event))
+    #         return true;
+    #     return super.onGenericMotionEvent (event);
+    # }
+    #
+    # @Override public boolean onTrackballEvent (android.view.MotionEvent event) {
+    #     if (@<通知_轨迹球事件> (event))
+    #         return true;
+    #     return super.onTrackballEvent (event);
+    # }
+    #
+    # @Override public boolean onKeyDown (int keyCode, android.view.KeyEvent event) {
+    #     if (@<通知_按键事件> (@<按键通知类型.被按下>, keyCode, event))
+    #         return true;
+    #     return super.onKeyDown (keyCode, event);
+    # }
+    #
+    # @Override public boolean onKeyLongPress (int keyCode, android.view.KeyEvent event) {
+    #     if (@<通知_按键事件> (@<按键通知类型.被长按>, keyCode, event))
+    #         return true;
+    #     return super.onKeyLongPress (keyCode, event);
+    # }
+    #
+    # @Override public boolean onKeyMultiple (int keyCode, int repeatCount, android.view.KeyEvent event) {
+    #     if (@<通知_按键事件> (@<按键通知类型.多重按键>, keyCode, event))
+    #         return true;
+    #     return super.onKeyMultiple (keyCode, repeatCount, event);
+    # }
+    #
+    # @Override public boolean onKeyShortcut (int keyCode, android.view.KeyEvent event) {
+    #     if (@<通知_按键事件> (@<按键通知类型.快捷键被按下>, keyCode, event))
+    #         return true;
+    #     return super.onKeyShortcut (keyCode, event);
+    # }
+    #
+    # @Override public boolean onKeyUp (int keyCode, android.view.KeyEvent event) {
+    #     if (@<通知_按键事件> (@<按键通知类型.被放开>, keyCode, event))
+    #         return true;
+    #     return super.onKeyUp (keyCode, event);
+    # }
+    #
+    # @Override protected void doOnBackPressed () {
+    #     if (@<通知_回退键被按下> ())
+    #         return;    
+    #     super.doOnBackPressed ();
+    # }
+    #
+    # @Override public void onUserInteraction () {
+    #     super.onUserInteraction ();
+    #     @<通知_用户进入> ();
+    # }
+    #
+    # @Override public void onUserLeaveHint () {
+    #     @<通知_用户离开> ();
+    #     super.onUserLeaveHint ();
+    # }
+    #
+    # @Override public void onWindowFocusChanged (boolean hasFocus) {
+    #     super.onWindowFocusChanged (hasFocus);
+    #     @<通知_窗口焦点改变> (hasFocus);
+    # }
+    #
+    # @Override public CharSequence onCreateDescription () {
+    #     final String strDesc = @<通知_获取窗口描述> ();
+    #     return (strDesc != null ? strDesc : super.onCreateDescription ());
+    # }
+    #
+    # @Override protected void onDragStart() {
+    #     super.onDragStart ();
+    #     @<通知_侧滑已开始>();
+    # }
+    #
+    # @Override protected boolean canDragBack() {
+    #     return @<允许侧滑返回>;
+    # }
+    #
+    # @Override protected int dragBackEdge() {
+    #     return @<侧滑方向>;
+    # }
+    #
+    # @Override protected boolean translucentFull() {
+    #     return @<填充屏幕>;
+    # }
+    #
+    # @Override protected boolean restoreSubWindowWhenDragBack() {
+    #     return @<恢复子视图>;
+    # }
+    #
+    # @Override protected int backViewInitOffset() {
+    #     return @<侧滑视图偏移>;
+    # }
+    #
+    # @end
+}
+
+类 QMUI顶部标题栏 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于实现窗口的自定义标题栏." 折叠 编辑时信息 = "D9547, 0, 0, 0"
+        @文档 = "category = \"窗口组件\"" @java.导入 = "com.qmuiteam.qmui.widget.QMUITopBar"
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.QMUITopBar\ncategory = \"QMUI基本组件\"\nadd_child_disabled = true">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI顶部标题栏, QMUITopBar, com.qmuiteam.qmui.widget.QMUITopBar)
+    #
+    # @ private @dt<图片按钮> generateImageButton(com.qmuiteam.qmui.alpha.QMUIAlphaImageButton btn){
+    # @     @dt<图片按钮> objControl = new @dt<图片按钮> (btn.getContext(), btn);
+    # @     objControl.@an<onInitControlContent> (btn.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @ private @dt<按钮> generateTextButton(android.widget.Button btn){
+    # @     @dt<按钮> objControl = new @dt<按钮> (btn.getContext(), btn);
+    # @     objControl.@an<onInitControlContent> (btn.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @ private @dt<文本框> generateTextView(android.widget.TextView tv){
+    # @     @dt<文本框> objControl = new @dt<文本框> (tv.getContext(), tv);
+    # @     objControl.@an<onInitControlContent> (tv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @ protected @dt<文本框> titleView; //用作储存标题组件,避免重复创建Vol对象.
+    # @ protected @dt<文本框> subTitleView;//用作储存子标题组件,避免重复创建Vol对象.
+    #
+    #
+    # 属性 ---
+
+    方法 标题 <公开 属性写 注释 = "设置标题栏的标题内容.">
+    参数 内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ if (titleView != null){ //已转换Vol组件?
+        @     @m<RUN_UI_ACTION> ( GetQMUITopBar().setTitle(@<内容>) )
+        @ }else{
+        @     @m<RUN_UI_ACTION> (titleView = generateTextView(GetQMUITopBar().setTitle(@<内容>)) ) //转换至Vol组件对象
+        @ }
+    }
+
+    方法 标题 <公开 属性读 类型 = 文本型 注释 = "获取标题栏的标题内容." @嵌入式方法 = "">
+    {
+        @ String.valueOf(GetQMUITopBar().getTitle())
+    }
+
+    方法 显示标题 <公开 属性写 注释 = "指定此标题栏是否显示标题内容.">
+    参数 是否显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUITopBar().showTitleView(@<是否显示>) )
+    }
+
+    方法 副标题 <公开 属性写 注释 = "设置标题栏的副标题内容.">
+    参数 内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ if (subTitleView != null){ //已转换Vol组件?
+        @     @m<RUN_UI_ACTION> ( GetQMUITopBar().setSubTitle(@<内容>) )
+        @ }else{
+        @     @m<RUN_UI_ACTION> (subTitleView = generateTextView(GetQMUITopBar().setSubTitle(@<内容>)) ) //转换至Vol组件对象
+        @ }
+    }
+
+    方法 标题水平对齐方式 <公开 属性写 注释 = "设置标题栏的副标题内容.">
+    参数 对齐方式 <类型 = 水平对齐方式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUITopBar ().setTitleGravity (@<对齐方式>) )
+    }
+
+    方法 标题垂直对齐方式 <公开 属性写 注释 = "设置标题栏的副标题内容.">
+    参数 对齐方式 <类型 = 垂直对齐方式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUITopBar ().setTitleGravity (@<对齐方式>) )
+    }
+
+    方法 背景透明度 <公开 属性写 注释 = "设置标题栏的背景透明度.">
+    参数 透明度 <类型 = 整数 注释 = "取值范围:[0, 255],255表示不透明." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUITopBar ().setBackgroundAlpha (@<透明度>) )
+    }
+
+    方法 显示底部分割线 <公开 属性写 注释 = "设置标题栏是否显示底部的一条分割线.">
+    参数 显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUITopBar ().setBackgroundDividerEnabled (@<显示>) )
+    }
+
+    # 方法 ---
+
+    方法 取标题组件 <公开 类型 = 文本框 注释 = "获取标题文本框组件." 注释 = "注意:必须先设置标题内容后才可取出组件,否则将返回空对象." @禁止流程检查 = 真>
+    {
+        @ return titleView;
+    }
+
+    方法 取副标题组件 <公开 类型 = 文本框 注释 = "获取副标题文本框组件." 注释 = "注意:必须先设置副标题内容后才可取出组件,否则将返回空对象." @禁止流程检查 = 真>
+    {
+        @ return subTitleView;
+    }
+
+    方法 添加左侧组件 <公开 注释 = "在标题栏的左边添加一个组件,可添加多个,将按照从左往右顺序显示.">
+    参数 欲添加组件 <类型 = 窗口组件 注释 = "提供所欲添加到此标题栏左侧的组件对象.">
+    {
+        变量 组件ID <类型 = ID值资源>
+        @ GetQMUITopBar ().addLeftView (@<欲添加组件>.GetView(), @<组件ID>);
+    }
+
+    方法 添加右侧组件 <公开 注释 = "在标题栏的右边添加一个组件,可添加多个,将按照从右往左顺序显示.">
+    参数 欲添加组件 <类型 = 窗口组件 注释 = "提供所欲添加到此标题栏右侧的组件对象.">
+    {
+        变量 组件ID <类型 = ID值资源>
+        @ GetQMUITopBar ().addRightView (@<欲添加组件>.GetView(), @<组件ID>);
+    }
+
+    方法 添加左侧图片按钮 <公开 类型 = 图片按钮 注释 = "在标题栏的左边添加一个图片按钮组件,可添加多个,将按照从左往右顺序显示." 返回值注释 = "返回所添加的按钮组件对象." @禁止流程检查 = 真>
+    参数 图片 <类型 = 可绘制资源 注释 = "所欲添加按钮的图像资源.">
+    {
+        变量 组件ID <类型 = ID值资源>
+        @ com.qmuiteam.qmui.alpha.QMUIAlphaImageButton button = GetQMUITopBar ().addLeftImageButton (@<图片>, @<组件ID>);
+        @ return generateImageButton(button);
+    }
+
+    方法 添加右侧图片按钮 <公开 类型 = 图片按钮 注释 = "在标题栏的右边添加一个图片按钮组件,可添加多个,将按照从右往左顺序显示." 返回值注释 = "返回所添加的按钮组件对象." @禁止流程检查 = 真>
+    参数 图片 <类型 = 可绘制资源 注释 = "所欲添加按钮的图像资源.">
+    {
+        变量 组件ID <类型 = ID值资源>
+        @ com.qmuiteam.qmui.alpha.QMUIAlphaImageButton button = GetQMUITopBar ().addRightImageButton (@<图片>, @<组件ID>);
+        @ return generateImageButton(button);
+    }
+
+    方法 添加左侧按钮 <公开 类型 = 按钮 注释 = "在标题栏的左边添加一个按钮组件,可添加多个,将按照从左往右顺序显示." 返回值注释 = "返回所添加的按钮组件对象." @禁止流程检查 = 真>
+    参数 标题 <类型 = 文本型 注释 = "所欲添加按钮的标题文本.">
+    {
+        变量 组件ID <类型 = ID值资源>
+        @ android.widget.Button button = GetQMUITopBar ().addLeftTextButton (@<标题>, @<组件ID>);
+        @ return generateTextButton(button);
+    }
+
+    方法 添加右侧按钮 <公开 类型 = 按钮 注释 = "在标题栏的右边添加一个按钮组件,可添加多个,将按照从右往左顺序显示." 返回值注释 = "返回所添加的按钮组件对象." @禁止流程检查 = 真>
+    参数 标题 <类型 = 文本型 注释 = "所欲添加按钮的标题文本.">
+    {
+        变量 组件ID <类型 = ID值资源>
+        @ android.widget.Button button = GetQMUITopBar ().addRightTextButton (@<标题>, @<组件ID>);
+        @ return generateTextButton(button);
+    }
+
+    方法 添加返回按钮 <公开 类型 = 图片按钮 注释 = "在标题栏的左边添加一个返回按钮组件." @禁止流程检查 = 真>
+    {
+        @ com.qmuiteam.qmui.alpha.QMUIAlphaImageButton button = GetQMUITopBar ().addLeftBackImageButton ();
+        @ return generateImageButton(button);
+    }
+
+    方法 移除左侧组件 <公开 注释 = "删除当前标题栏左边所有已添加的组件." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUITopBar ().removeAllLeftViews()
+    }
+
+    方法 移除右侧组件 <公开 注释 = "删除当前标题栏右边所有已添加的组件." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUITopBar ().removeAllRightViews()
+    }
+}
+
+类 QMUI信息列表 <公开 基础类 = 线性布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本组件用于快速实现一个组信息的列表,通常用于应用的设置页." 折叠 编辑时信息 = "17953D, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.grouplist.QMUIGroupListView\nicon = \"icon\\QMUIGroupListView.bmp\"\nadd_child_disabled = true\ncategory = \"QMUI基本组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI信息列表, QMUIGroupListView, com.qmuiteam.qmui.widget.grouplist.QMUIGroupListView)
+    #
+    # @ private @dt<QMUI通用表项布局> generateItemView(com.qmuiteam.qmui.widget.grouplist.QMUICommonListItemView item){
+    # @     @dt<QMUI通用表项布局> objControl = new @dt<QMUI通用表项布局> (item.getContext(), item);
+    # @     objControl.@an<onInitControlContent> (item.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+
+    方法 创建分块 <公开 类型 = QMUI信息列表分块类 注释 = "创建一个新的分块对象." 注释 = "注意:本方法仅用于快速创建分块对象,不会自动添加进此列表,需要自行调用分块的添加方法." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.widget.grouplist.QMUIGroupListView.newSection(@sn<this>.GetQMUIGroupListView().getContext())
+    }
+
+    方法 创建表项 <公开 类型 = QMUI通用表项布局 注释 = "创建一个新的列表表项." 注释 = "注意:本方法仅用于快速创建表项对象,不会自动添加进此列表,需要自行添加至分块来显示." 返回值注释 = "返回所创建的表项."
+            @禁止流程检查 = 真>
+    参数 标题 <类型 = 文本型>
+    参数 图标 <类型 = 可绘制对象类>
+    参数 说明文本 <类型 = 文本型 @默认值 = 空对象>
+    参数 内容布局方向 <类型 = 整数 注释 = "请查看\"QMUI通用表项布局\"类提供的常量." @默认值 = 1>
+    参数 右侧显示类型 <类型 = 整数 注释 = "请查看\"QMUI通用表项布局\"类提供的常量." @默认值 = 0>
+    参数 高度 <类型 = 整数 注释 = "定义此表项的高度,-1则使用默认高度." @默认值 = -1>
+    {
+        如果 (高度 < 0)
+        {
+            @ return generateItemView(GetQMUIGroupListView().createItemView(@<图标>, @<标题>, @<说明文本>, @<内容布局方向>, @<右侧显示类型>));
+            // @ return GetQMUIGroupListView().createItemView(@<图标>, @<标题>, @<说明文本>, @<内容布局方向>, @<右侧显示类型>);
+        }
+        否则
+        {
+            @ return generateItemView(GetQMUIGroupListView().createItemView(@<图标>, @<标题>, @<说明文本>, @<内容布局方向>, @<右侧显示类型>, @<高度>));
+            // @ return GetQMUIGroupListView().createItemView(@<图标>, @<标题>, @<说明文本>, @<内容布局方向>, @<右侧显示类型>, @<高度>);
+        }
+    }
+
+    方法 创建简单表项 <公开 类型 = QMUI通用表项布局 注释 = "创建一个新的列表表项." 注释 = "注意:本方法仅用于快速创建表项对象,不会自动添加进此列表,需要自行添加至分块来显示." 返回值注释 = "返回所创建的表项."
+            @禁止流程检查 = 真>
+    参数 标题 <类型 = 文本型>
+    {
+        @ return generateItemView(GetQMUIGroupListView().createItemView(@<标题>));
+    }
+
+    方法 显示分隔线 <公开 注释 = "设置此列表是否显示分隔线." @嵌入式方法 = "">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @sn<this>.GetQMUIGroupListView().setSeparatorStyle(@<是否显示> ? 0 : 1)
+    }
+
+    方法 取分块数量 <公开 类型 = 整数 注释 = "获取此列表中当前已添加进来的分块数量." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIGroupListView().getSectionCount()
+    }
+
+    方法 取指定分块 <公开 类型 = QMUI信息列表分块类 注释 = "获取此列表中的指定索引位置的分块对象." 返回值注释 = "如果不存在将返回空对象." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数>
+    {
+        @ @sn<this>.GetQMUIGroupListView().getSection(@<索引>)
+    }
+
+    方法 添加分块 <公开 注释 = "添加指定分块到此列表中显示." @嵌入式方法 = "">
+    参数 分块对象 <类型 = QMUI信息列表分块类 注释 = "提供所欲添加的分块.">
+    {
+        @ @<分块对象>.addTo(@sn<this>.GetQMUIGroupListView())
+    }
+
+    方法 移除分块 <公开 注释 = "从列表中移除指定分块,前提是此分块已经存在于此列表中." @嵌入式方法 = "">
+    参数 分块对象 <类型 = QMUI信息列表分块类>
+    {
+        @ @<分块对象>.removeFrom(@sn<this>.GetQMUIGroupListView())
+    }
+}
+
+类 QMUI信息列表分块类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实例用于表示QMUI信息列表的一个分块,即Section." 注释 = "创建此类实例请使用\"QMUI信息列表.创建分块()\"方法."
+        编辑时信息 = "6554F, 0, 0, 0" @别名 = "com.qmuiteam.qmui.widget.grouplist.QMUIGroupListView.Section" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = QMUI信息列表分块类 注释 = "创建一个空的分块." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.widget.grouplist.QMUIGroupListView.newSection(@<环境对象>)
+    }
+
+    # 属性 ---
+
+    方法 标题 <公开 静态 属性写 注释 = "设置此分块的标题文本.">
+    参数 欲操作本对象 <类型 = QMUI信息列表分块类>
+    参数 标题 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setTitle(@<标题>);
+    }
+
+    方法 描述内容 <公开 静态 属性写 注释 = "设置此分块的描述内容文本.">
+    参数 欲操作本对象 <类型 = QMUI信息列表分块类>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setDescription(@<内容>);
+    }
+
+    # 方法 ---
+
+    方法 添加表项 <公开 静态 类型 = QMUI信息列表分块类 注释 = "为此分块添加一个表项." 返回值注释 = "返回当前实例以便链式调用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI信息列表分块类>
+    参数 表项 <类型 = QMUI通用表项布局>
+    {
+        @ @<欲操作本对象>.addItemView(@<表项>.GetQMUICommonListItemView(), null)
+    }
+
+    方法 启用默认标题 <公开 静态 类型 = QMUI信息列表分块类 注释 = "设置此分块如果在未设置标题时是否显示默认的一个标题文本." 返回值注释 = "返回当前实例以便链式调用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI信息列表分块类>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setUseDefaultTitleIfNone(@<是否显示>)
+    }
+
+    方法 启用标题空白组件 <公开 静态 类型 = QMUI信息列表分块类 注释 = "如果此分块未设置标题,也不启用默认标题显示,则是否显示一个空白组件代替标题位置." 返回值注释 = "返回当前实例以便链式调用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI信息列表分块类>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setUseTitleViewForSectionSpace(@<是否显示>)
+    }
+
+    方法 置分块背景 <公开 静态 类型 = QMUI信息列表分块类 注释 = "设置此分块各个位置的背景图像." 返回值注释 = "返回当前实例以便链式调用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI信息列表分块类>
+    参数 单表项 <类型 = 可绘制资源 注释 = "此分块中仅有一个表项时所使用的背景图.">
+    参数 顶部 <类型 = 可绘制资源 注释 = "此分块首个表项所使用的背景图.">
+    参数 中间 <类型 = 可绘制资源 注释 = "此分块中间所有表项所使用的背景图.">
+    参数 底部 <类型 = 可绘制资源 注释 = "此分块最尾部一个表项所使用的背景图.">
+    {
+        @ @<欲操作本对象>.setSeparatorDrawableRes(@<单表项>, @<顶部>, @<底部>, @<中间>)
+    }
+
+    方法 置图标尺寸 <公开 静态 类型 = QMUI信息列表分块类 注释 = "设置此分块中表项所显示图标的尺寸." 返回值注释 = "返回当前实例以便链式调用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI信息列表分块类>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setLeftIconSize(@<宽度>, @<高度>)
+    }
+
+    方法 添加至列表 <公开 静态 注释 = "在配置好分块后,使用本方法添加至信息列表中显示." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI信息列表分块类>
+    参数 列表对象 <类型 = QMUI信息列表>
+    {
+        @ @<欲操作本对象>.addTo(@<列表对象>.GetQMUIGroupListView())
+    }
+
+    方法 从列表移除 <公开 静态 注释 = "从列表中移除此分块,前提是此分块已经存在于目标列表中." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI信息列表分块类>
+    参数 列表对象 <类型 = QMUI信息列表>
+    {
+        @ @<欲操作本对象>.removeFrom(@<列表对象>.GetQMUIGroupListView())
+    }
+}
+
+类 QMUI通用表项布局 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本组件作为\"QMUI信息列表\"中的一个表项使用,也可以单独作为一个组件来使用." 折叠
+        编辑时信息 = "12EA97, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.grouplist.QMUICommonListItemView\nicon = \"icon\\QMUICommonListItemView.bmp\"\nadd_child_disabled = true\ncategory = \"QMUI容器组件\"">
+{
+
+    # 右侧显示的组件类型常量 ---
+
+    常量 右侧显示_无内容 <公开 类型 = 整数 值 = 0 注释 = "右侧不显示任何东西">
+    常量 右侧显示_箭头 <公开 类型 = 整数 值 = 1 注释 = "右侧显示一个箭头">
+    常量 右侧显示_开关 <公开 类型 = 整数 值 = 2 注释 = "右侧显示一个开关">
+    常量 右侧显示_自定义 <公开 类型 = 整数 值 = 3 注释 = "自定义右侧显示的组件">
+
+    # 说明文本显示位置 ---
+
+    常量 内容布局_垂直 <公开 类型 = 整数 值 = 0 注释 = "说明文本在标题文字的下方显示">
+    常量 内容布局_水平 <公开 类型 = 整数 值 = 1 注释 = "说明文本在标题文字的右侧显示">
+
+    # 红点显示位置 ---
+
+    常量 红点_左侧 <公开 类型 = 整数 值 = 0 注释 = "红点显示在左边">
+    常量 红点_右侧 <公开 类型 = 整数 值 = 1 注释 = "红点显示在右边">
+
+    # @ @m<DEFINE_CONTROL2> (QMUI通用表项布局, QMUICommonListItemView, com.qmuiteam.qmui.widget.grouplist.QMUICommonListItemView)
+    #
+    # @ private @dt<文本框> generateTextView(android.widget.TextView tv){
+    # @     @dt<文本框> objControl = new @dt<文本框> (tv.getContext(), tv);
+    # @     objControl.@an<onInitControlContent> (tv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @ private @dt<多选框> generateCheckBox(android.widget.CheckBox cb){
+    # @     @dt<多选框> objControl = new @dt<多选框> (cb.getContext(), cb);
+    # @     objControl.@an<onInitControlContent> (cb.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @ private @dt<窗口容器组件> generateViewGroup(android.view.ViewGroup vg){
+    # @     @dt<窗口容器组件> objControl = new @dt<窗口容器组件> (vg.getContext(), vg);
+    # @     objControl.@an<onInitControlContent> (vg.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @ protected @dt<文本框> titleView; //用作储存标题组件,避免重复创建Vol对象.
+    # @ protected @dt<文本框> detailView;//用作储存说明文本组件,避免重复创建Vol对象.
+    # @ protected @dt<多选框> checkBox;//用作储存右侧开关组件,避免重复创建Vol对象.
+    # @ protected @dt<窗口容器组件> viewGroup;//用作储存右侧组件容器,避免重复创建Vol对象.
+    #
+    # 属性 ---
+
+    方法 图标 <公开 属性写 注释 = "设置此表项所显示的图标.">
+    参数 图片 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUICommonListItemView ().setImageDrawable (@<图片>) )
+    }
+
+    方法 红点显示位置 <公开 属性写 注释 = "设置此表项所显示红点的位置.">
+    参数 位置 <类型 = 整数 注释 = "请参考本类所提供的常量." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUICommonListItemView ().setRedDotPosition (@<位置>) )
+    }
+
+    方法 标题 <公开 属性写 注释 = "设置此表项所显示的标题文本.">
+    参数 内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUICommonListItemView ().setText (@<内容>) )
+    }
+
+    方法 标题 <公开 属性读 类型 = 文本型 注释 = "获取此表项所显示的标题文本." @嵌入式方法 = "">
+    {
+        @ String.valueOf(@sn<this>.GetQMUICommonListItemView ().getText ())
+    }
+
+    方法 红点显示 <公开 属性写 注释 = "是否显示小红点.">
+    参数 显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUICommonListItemView ().showRedDot (@<显示>) )
+    }
+
+    方法 更新提示显示 <公开 属性写 注释 = "是否显示一个更新的提示.">
+    参数 显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUICommonListItemView ().showNewTip (@<显示>) )
+    }
+
+    方法 说明文本 <公开 属性写 注释 = "设置此表项所显示的说明文本.">
+    参数 内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUICommonListItemView ().setDetailText (@<内容>) )
+    }
+
+    方法 说明文本 <公开 属性读 类型 = 文本型 注释 = "获取此表项所显示的说明文本." @嵌入式方法 = "">
+    {
+        @ String.valueOf(@sn<this>.GetQMUICommonListItemView ().getDetailText ())
+    }
+
+    方法 内容布局方向 <公开 属性写 注释 = "设置表项所显示文本内容的布局方向.">
+    参数 布局方向 <类型 = 整数 注释 = "请参考本类所提供的常量." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUICommonListItemView ().setOrientation (@<布局方向>) )
+    }
+
+    方法 内容布局方向 <公开 属性读 类型 = 整数 注释 = "获取表项所显示文本内容的布局方向." 返回值注释 = "请参考本类所提供的常量." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUICommonListItemView ().getOrientation ()
+    }
+
+    方法 右侧显示类型 <公开 属性读 类型 = 整数 注释 = "获取表项右侧所显示的类型." 返回值注释 = "请参考本类所提供的常量." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUICommonListItemView ().getAccessoryType ()
+    }
+
+    方法 右侧显示类型 <公开 属性写 注释 = "设置表项右侧所显示的类型.">
+    参数 类型 <类型 = 整数 注释 = "请参考本类所提供的常量." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUICommonListItemView ().setAccessoryType (@<类型>) )
+    }
+
+    方法 取标题组件 <公开 类型 = 文本框 注释 = "获取显示标题所使用的文本框组件." @禁止流程检查 = 真>
+    {
+        @ return (titleView != null ? titleView : generateTextView(GetQMUICommonListItemView ().getTextView()));
+    }
+
+    方法 取说明文本组件 <公开 类型 = 文本框 注释 = "获取显示说明文本所使用的文本框组件." @禁止流程检查 = 真>
+    {
+        @ return (detailView != null ? detailView : generateTextView(GetQMUICommonListItemView ().getDetailTextView()));
+    }
+
+    方法 取开关组件 <公开 类型 = 多选框 注释 = "获取显示开关所使用的多选框组件." @禁止流程检查 = 真>
+    {
+        @ return (checkBox != null ? checkBox : generateCheckBox(GetQMUICommonListItemView ().getSwitch()));
+    }
+
+    方法 取右侧容器组件 <公开 类型 = 窗口容器组件 注释 = "获取显示右侧自定义组件所使用的容器组件." @禁止流程检查 = 真>
+    {
+        @ return (viewGroup != null ? viewGroup : generateViewGroup(GetQMUICommonListItemView ().getAccessoryContainerView()));
+    }
+
+    方法 添加右侧自定义组件 <公开 注释 = "在表项右侧添加自定义组件,必须将\"右侧显示类型\"定义为\"自定义\"才可显示.">
+    参数 组件 <类型 = 窗口组件 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUICommonListItemView ().addAccessoryCustomView (@<组件>.GetView()) )
+    }
+}
+
+类 QMUI选择夹 <公开 基础类 = 横向滚动容器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于横向多个Tab的布局,可以灵活配置Tab,且支持关联视图容器,可用于选择夹或底部导航栏." 折叠
+        编辑时信息 = "1BFFE4, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.QMUITabSegment\nicon = \"..\\ctrl_ext_misc1\\icon\\SlidingTabLayout.bmp\"\nadd_child_disabled = true\ncategory = \"QMUI基本组件\"">
+{
+
+    # Tab填充模式 ---
+
+    常量 模式_自适应宽度滚动 <公开 类型 = 整数 值 = 0 注释 = "自适应每个Tab宽度,如果超出屏幕则允许滚动.">
+    常量 模式_均分填充 <公开 类型 = 整数 值 = 1 注释 = "将所有Tab均分屏幕宽度,不允许滚动.">
+
+    # @ @m<DEFINE_CONTROL2> (QMUI选择夹, QMUITabSegment, com.qmuiteam.qmui.widget.QMUITabSegment)
+    #
+    # @ private com.qmuiteam.qmui.widget.QMUITabSegment.OnTabSelectedListener listener;
+    # 属性 ---
+
+    方法 标题内容尺寸 <公开 属性写 注释 = "设置每个选择项的标题文本尺寸,如果选择项中自定义设置了则此方法将跳过该选择项.">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ GetQMUITabSegment().setTabTextSize(@<尺寸>);
+    }
+
+    方法 通常颜色 <公开 属性写 注释 = "设置每个选择项在未被选中时的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ GetQMUITabSegment().setDefaultNormalColor(@<颜色>);
+    }
+
+    方法 选中颜色 <公开 属性写 注释 = "设置每个选择项在被选中时的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ GetQMUITabSegment().setDefaultSelectedColor(@<颜色>);
+    }
+
+    方法 图标位置 <公开 属性写 注释 = "设置每个选择项图标显示位置.">
+    参数 位置 <类型 = 整数 注释 = "请查看QMUI选择夹项目类所提供常量.">
+    {
+        @ GetQMUITabSegment().setDefaultTabIconPosition(@<位置>);
+    }
+
+    方法 滚动模式子项间距 <公开 属性写 注释 = "如果此选择夹为滚动模式,此方法设置每个选择项之间的间距.">
+    参数 间距 <类型 = 整数>
+    {
+        @ GetQMUITabSegment().setItemSpaceInScrollMode(@<间距>);
+    }
+
+    方法 填充模式 <公开 属性写 注释 = "设置此选择夹填充选择项的模式.">
+    参数 模式 <类型 = 整数 注释 = "请参考本类提供的常量.">
+    {
+        @ GetQMUITabSegment().setMode(@<模式>);
+    }
+
+    方法 填充模式 <公开 属性读 类型 = 整数 注释 = "获取此选择夹填充选择项的模式." 返回值注释 = "请参考本类提供的常量." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUITabSegment().getMode()
+    }
+
+    方法 现行选中项 <公开 属性读 类型 = 整数 注释 = "获取当前选择夹中被选中的项目索引." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUITabSegment().getSelectedIndex()
+    }
+
+    方法 指示器图案 <公开 属性写 注释 = "将指示器设定为指定图案,如果不设置则默认跟随选择项的选中颜色.">
+    参数 指示器图 <类型 = 可绘制对象类>
+    {
+        @ GetQMUITabSegment().setIndicatorDrawable(@<指示器图>);
+    }
+
+    方法 指示器匹配内容宽度 <公开 属性写 注释 = "设置指示器的宽度是否随内容宽度变化.">
+    参数 匹配内容宽度 <类型 = 逻辑型>
+    {
+        @ GetQMUITabSegment().setIndicatorWidthAdjustContent(@<匹配内容宽度>);
+    }
+
+    方法 指示器显示位置 <公开 属性写 注释 = "设置指示器显示在顶部还是底部.">
+    参数 顶部显示 <类型 = 逻辑型 注释 = "真则显示在顶部,否则显示在底部.">
+    {
+        @ GetQMUITabSegment().setIndicatorPosition(@<顶部显示>);
+    }
+
+    方法 指示器启用 <公开 属性写 注释 = "设置指示器是否启用(显示).">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetQMUITabSegment().setHasIndicator(@<启用>);
+    }
+
+    方法 支持选择项状态监听 <公开 属性写 注释 = "设置是否监听此选择夹中选择项各种状态事件.">
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        如果 (是否监听)
+        {
+            @ if (listener != null){ //已监听过?
+            @     GetQMUITabSegment().removeOnTabSelectedListener(listener);
+            @     GetQMUITabSegment().addOnTabSelectedListener(listener);
+            @ }else{
+            @     listener = new com.qmuiteam.qmui.widget.QMUITabSegment.OnTabSelectedListener(){
+            @         @Override
+            @         public void onTabSelected(int index){
+            @             @<选择项被选中>(index);
+            @         }
+            @         @Override
+            @         public void onTabUnselected(int index){
+            @             @<选择项取消选中>(index);
+            @         }
+            @         @Override
+            @         public void onTabReselected(int index){
+            @             @<选择项再次选中>(index);
+            @         }
+            @         @Override
+            @         public void onDoubleTap(int index){
+            @             @<选择项被双击>(index);
+            @         }
+            @     };
+            @     GetQMUITabSegment().addOnTabSelectedListener(listener);
+            @ }
+        }
+        否则
+        {
+            @ if (listener != null)
+            @     GetQMUITabSegment().removeOnTabSelectedListener(listener);
+        }
+
+    }
+
+    方法 支持选择项单击监听 <公开 属性写 注释 = "设置是否监听此选择夹中选择项被单击的事件.">
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        如果 (是否监听)
+        {
+            @ com.qmuiteam.qmui.widget.QMUITabSegment.OnTabClickListener listener = new com.qmuiteam.qmui.widget.QMUITabSegment.OnTabClickListener(){
+            @     @Override
+            @     public void onTabClick(int index){
+            @         @<选择项被单击>(index);
+            @     }
+            @ };
+            @ GetQMUITabSegment().setOnTabClickListener(listener);
+        }
+        否则
+        {
+            @ GetQMUITabSegment().setOnTabClickListener(null);
+        }
+    }
+
+    # 方法 ---
+
+    方法 置字体风格 <公开 注释 = "设置自定义字体以及字体是否使用粗体.">
+    参数 字体 <类型 = 字体类 注释 = "所欲使用的自定义字体." @默认值 = 空对象 @常量参数 = 真>
+    参数 通常粗体 <类型 = 逻辑型 注释 = "在Tab未选中时是否使用粗体字." @默认值 = 假 @常量参数 = 真>
+    参数 选中粗体 <类型 = 逻辑型 注释 = "在Tab被选中时是否使用粗体字." @默认值 = 真 @常量参数 = 真>
+    {
+        @ GetQMUITabSegment().setTypefaceProvider(new com.qmuiteam.qmui.widget.QMUITabSegment.TypefaceProvider(){
+        @     @Override
+        @     public boolean isNormalTabBold(){
+        @         return @<通常粗体>;
+        @     }
+        @     @Override
+        @     public boolean isSelectedTabBold(){
+        @         return @<选中粗体>;
+        @     }
+        @     @Override
+        @     public android.graphics.Typeface getTypeface(){
+        @         return @<字体>; //为NULL会默认字体,defaultFromStyle
+        @     }
+        @ });
+    }
+
+    方法 添加选择项 <公开 注释 = "添加一个新的选择项到此选择夹中进行显示.">
+    参数 选择项 <类型 = QMUI选择夹项目类>
+    {
+        @ GetQMUITabSegment().addTab(@<选择项>);
+    }
+
+    方法 添加选择项X <公开 注释 = "添加一个新的选择项到此选择夹中进行显示.">
+    参数 选择项 <类型 = QMUI选择夹项目类X>
+    {
+        @ GetQMUITabSegment().addTab(@<选择项>);
+    }
+
+    方法 重置选择项 <公开 注释 = "此方法会清空所有已经存在的选择项." 折叠>
+    {
+        @ GetQMUITabSegment().reset();
+        通知数据已变动 ()
+    }
+
+    方法 置现行选中项 <公开 注释 = "设置选择夹现行选中项目." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数 注释 = "提供所欲选中项在此选择夹中所处的索引位置.">
+    参数 启用动画 <类型 = 逻辑型 注释 = "本次设置是否显示一个过渡动画." @默认值 = 假>
+    参数 响应单击 <类型 = 逻辑型 注释 = "本次设置是否同时发送被单击的事件." @默认值 = 假>
+    {
+        @ @sn<this>.GetQMUITabSegment().selectTab(@<索引>, @<启用动画>, @<响应单击>)
+    }
+
+    方法 更新选择项标题 <公开 注释 = "调用此方法更新指示器中指定选择项的标题文本." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数 注释 = "提供所欲更新选中项在此选择夹中所处的索引位置.">
+    参数 标题 <类型 = 文本型>
+    {
+        @ @sn<this>.GetQMUITabSegment().updateTabText(@<索引>, @<标题>)
+    }
+
+    方法 替换选择项 <公开 注释 = "调用此方法更新指示器中指定选择项." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数 注释 = "提供所欲替换选中项在此选择夹中所处的索引位置.">
+    参数 新选择项 <类型 = QMUI选择夹项目类 注释 = "提供替换后的选择项.">
+    {
+        @ @sn<this>.GetQMUITabSegment().replaceTab(@<索引>, @<新选择项>)
+    }
+
+    方法 替换选择项X <公开 注释 = "调用此方法更新指示器中指定选择项." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数 注释 = "提供所欲替换选中项在此选择夹中所处的索引位置.">
+    参数 新选择项 <类型 = QMUI选择夹项目类X 注释 = "提供替换后的选择项.">
+    {
+        @ @sn<this>.GetQMUITabSegment().replaceTab(@<索引>, @<新选择项>)
+    }
+
+    方法 通知数据已变动 <公开 注释 = "通知选择夹的适配器数据变动." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUITabSegment().notifyDataChanged()
+    }
+
+    方法 取指定选择项X <公开 类型 = QMUI选择夹项目类X 注释 = "根据选择项在此选择夹中的索引位置取出目标选择项." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数>
+    {
+        @ @sn<this>.GetQMUITabSegment().getTab(@<索引>)
+    }
+
+    方法 取指定选择项 <公开 类型 = QMUI选择夹项目类 注释 = "根据选择项在此选择夹中的索引位置取出目标选择项." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数>
+    {
+        @ @sn<this>.GetQMUITabSegment().getTab(@<索引>)
+    }
+
+    方法 显示红点 <公开 注释 = "设置指定选择项上面红点的显示.">
+    参数 索引 <类型 = 整数 注释 = "所欲显示红点的目标选择项索引位置.">
+    参数 未读数量 <类型 = 整数 注释 = "如果提供0则仅显示一个小红点,如果不为0时则显示具体数值.">
+    {
+        @ GetQMUITabSegment().showSignCountView(GetQMUITabSegment().getContext(), @<索引>, @<未读数量>);
+    }
+
+    方法 隐藏红点 <公开 注释 = "设置指定选择项上面红点的隐藏." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数 注释 = "所欲隐藏红点的目标选择项索引位置.">
+    {
+        @ @sn<this>.GetQMUITabSegment().hideSignCountView(@<索引>)
+    }
+
+    方法 取红点未读数 <公开 类型 = 整数 注释 = "设置指定选择项上面红点的未读数量." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数 注释 = "所欲取红点的目标选择项索引位置.">
+    {
+        @ @sn<this>.GetQMUITabSegment().getSignCount(@<索引>)
+    }
+
+    方法 关联视图容器 <公开 注释 = "将此选择夹关联指定的视图容器." 注释 = "此时选择夹将会自动监听视图容器的各种变动事件做出对应的响应." @嵌入式方法 = "">
+    参数 组件 <类型 = 视图容器 注释 = "所欲关联的视图容器组件.">
+    {
+        @ @sn<this>.GetQMUITabSegment().setupWithViewPager(@<组件>.GetViewPager(), false, true)
+    }
+
+    方法 关联视图容器X <公开 注释 = "将此选择夹关联指定的视图容器." 注释 = "此时选择夹将会自动监听视图容器的各种变动事件做出对应的响应." @嵌入式方法 = "">
+    参数 组件 <类型 = 视图容器X 注释 = "所欲关联的视图容器组件.">
+    {
+        @ @sn<this>.GetQMUITabSegment().setupWithViewPager(@<组件>.GetViewPager(), false, true)
+    }
+
+    # 事件 ---
+
+    方法 选择项被单击 <公开 定义事件 类型 = 整数 注释 = "选择项被单击时本事件将被发送.">
+    参数 索引 <类型 = 整数 注释 = "目标选择项处于选择夹中的索引位置.">
+
+    方法 选择项被选中 <公开 定义事件 类型 = 整数 注释 = "选择项被选中时本事件将被发送.">
+    参数 索引 <类型 = 整数 注释 = "目标选择项处于选择夹中的索引位置.">
+
+    方法 选择项取消选中 <公开 定义事件 类型 = 整数 注释 = "选择项从选中状态中脱离选中时本事件将被发送.">
+    参数 索引 <类型 = 整数 注释 = "目标选择项处于选择夹中的索引位置.">
+
+    方法 选择项再次选中 <公开 定义事件 类型 = 整数 注释 = "选择项在选中状态下再次被点击时本事件将被发送.">
+    参数 索引 <类型 = 整数 注释 = "目标选择项处于选择夹中的索引位置.">
+
+    方法 选择项被双击 <公开 定义事件 类型 = 整数 注释 = "选择项被双击时本事件将被发送.">
+    参数 索引 <类型 = 整数 注释 = "目标选择项处于选择夹中的索引位置.">
+}
+
+类 QMUI选择夹项目类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类仅用于表示QMUI选择夹中的一个Tab项目." 编辑时信息 = "1CBFE3, 0, 0, 0"
+        @别名 = "com.qmuiteam.qmui.widget.QMUITabSegment.Tab" @java.导入.安卓X忽略 = "android.support.v4.content.ContextCompat"
+        @java.导入.安卓X = "androidx.core.content.ContextCompat" @禁止创建对象 = 真>
+{
+
+    #
+    # @ public static @dt<可绘制对象类> getDrawable(int res){
+    # @     if (res == 0 ) return null;
+    # @     return ContextCompat.getDrawable(@dt<应用程序>.sGetApp (), res);
+    # @ }
+    #
+    # 图标位置 ---
+
+    常量 图标_左侧 <公开 类型 = 整数 值 = 0 注释 = "图标显示在Tab的左边.">
+    常量 图标_顶部 <公开 类型 = 整数 值 = 1 注释 = "图标显示在Tab的顶部.">
+    常量 图标_右侧 <公开 类型 = 整数 值 = 2 注释 = "图标显示在Tab的右边.">
+    常量 图标_底部 <公开 类型 = 整数 值 = 3 注释 = "图标显示在Tab的底部.">
+
+    方法 创建自标题 <公开 静态 类型 = QMUI选择夹项目类 注释 = "创建一个新的选择夹项目实例." @嵌入式方法 = "">
+    参数 标题 <类型 = 文本型>
+    {
+        @ new com.qmuiteam.qmui.widget.QMUITabSegment.Tab(@<标题>)
+    }
+
+    方法 创建自图标 <公开 静态 类型 = QMUI选择夹项目类 注释 = "创建一个新的选择夹项目实例." @嵌入式方法 = "">
+    参数 通常图标 <类型 = 可绘制对象类 注释 = "当选择夹为通常状态(未选中)时所欲显示的图标.">
+    参数 选中图标 <类型 = 可绘制对象类 注释 = "当选择夹为选中状态时所欲显示的图标.">
+    参数 标题 <类型 = 文本型>
+    参数 启用动态颜色 <类型 = 逻辑型 注释 = "是否启用动态改变选中图标颜色,如果启用则提供的\"选中图标\"将无效." @默认值 = 假>
+    参数 图标原始尺寸 <类型 = 逻辑型 注释 = "是否使用所提供图标的尺寸来决定组件显示的尺寸." @默认值 = 真>
+    {
+        @ new com.qmuiteam.qmui.widget.QMUITabSegment.Tab(@<通常图标>, @<选中图标>, @<标题>, @<启用动态颜色>, @<图标原始尺寸>)
+    }
+
+    方法 创建自图标资源 <公开 静态 类型 = QMUI选择夹项目类 注释 = "创建一个新的选择夹项目实例." @嵌入式方法 = "">
+    参数 通常图标 <类型 = 可绘制资源 注释 = "当选择夹为通常状态(未选中)时所欲显示的图标.">
+    参数 选中图标 <类型 = 可绘制资源 注释 = "当选择夹为选中状态时所欲显示的图标.">
+    参数 标题 <类型 = 文本型>
+    参数 启用动态颜色 <类型 = 逻辑型 注释 = "是否启用动态改变选中图标颜色,如果启用则提供的\"选中图标\"将无效." @默认值 = 假>
+    参数 图标原始尺寸 <类型 = 逻辑型 注释 = "是否使用所提供图标的尺寸来决定组件显示的尺寸." @默认值 = 真>
+    {
+        @ new com.qmuiteam.qmui.widget.QMUITabSegment.Tab(@dt<QMUI选择夹项目类>.getDrawable(@<通常图标>), @dt<QMUI选择夹项目类>.getDrawable(@<选中图标>), @<标题>, @<启用动态颜色>, @<图标原始尺寸>)
+    }
+
+    方法 创建自图标尺寸资源 <公开 静态 类型 = QMUI选择夹项目类 注释 = "创建一个新的选择夹项目实例,本方法可设置图片尺寸" 返回值注释 = "失败返回空对象"
+            @java.导入 = "android.graphics.drawable.Drawable" @禁止流程检查 = 真>
+    参数 通常图标 <类型 = 可绘制资源 注释 = " 当选择夹为通常状态(未选中)时所欲显示的图标.">
+    参数 选中图标 <类型 = 可绘制资源 注释 = " 当选择夹为选中状态时所欲显示的图标." 注释 = " 如果设置了\"启用动态颜色\"参数为真,则本参数可填写\"(可绘制资源)空资源()\".">
+    参数 标题 <类型 = 文本型 注释 = "设置标题文本">
+    参数 启用动态颜色 <类型 = 逻辑型 注释 = "是否启用动态改变选中图标颜色,如果启用则提供的\"选中图标\"将无效." @默认值 = 假>
+    参数 图标宽度 <类型 = 整数 注释 = "默认50像素" @默认值 = 50>
+    参数 图标高度 <类型 = 整数 注释 = "默认50像素" @默认值 = 50>
+    {
+        @ Drawable normalDrawable = @dt<QMUI选择夹项目类>.getDrawable(@<通常图标>);
+        @ normalDrawable.setBounds(0, 0, @<图标宽度>, @<图标高度>);
+        @ Drawable selectDrawable = @dt<QMUI选择夹项目类>.getDrawable(@<选中图标>);
+        如果 (选中图标 != (可绘制资源)空资源 ())
+        {
+            @ selectDrawable.setBounds(0, 0, @<图标宽度>, @<图标高度>);
+        }
+        @ return new com.qmuiteam.qmui.widget.QMUITabSegment.Tab(normalDrawable,selectDrawable, @<标题>, @<启用动态颜色>, false);
+    }
+
+    # 属性 ---
+
+    方法 字体尺寸 <公开 静态 属性读 类型 = 整数 注释 = "获取此选择夹所使用的标题字体尺寸大小." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.getTextSize()
+    }
+
+    方法 字体尺寸 <公开 静态 属性写 注释 = "设置此选择夹所使用的标题字体尺寸大小.">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 尺寸 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setTextSize(@<尺寸>);
+    }
+
+    方法 红点最大位数 <公开 静态 属性写 注释 = "设置红点中数字显示的最大位数,默认值为2,超过这个位数以99+这种形式显示." 注释 = "如:110->99+">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 位数 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setmSignCountDigits(@<位数>);
+    }
+
+    方法 标题 <公开 静态 属性读 类型 = 文本型 注释 = "获取此选择项所使用的标题文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ String.valueOf(@<欲操作本对象>.getText())
+    }
+
+    方法 标题 <公开 静态 属性写 注释 = "设置此选择项所使用的标题文本.">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setText(@<内容>);
+    }
+
+    方法 左内边距 <公开 静态 属性读 类型 = 整数 注释 = "获取此选择项所使用的左内边距." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.getContentLeft()
+    }
+
+    方法 左内边距 <公开 静态 属性写 注释 = "设置此选择项所使用的左内边距.">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 内边距 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setContentLeft(@<内边距>);
+    }
+
+    方法 宽度 <公开 静态 属性读 类型 = 整数 注释 = "获取此选择项的内容宽度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.getContentWidth()
+    }
+
+    方法 宽度 <公开 静态 属性写 注释 = "设置此选择项的内容宽度.">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 宽 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setContentWidth(@<宽>);
+    }
+
+    方法 图标位置 <公开 静态 属性读 类型 = 整数 注释 = "获取此选择项所定义的图标显示位置." 返回值注释 = "请查看本类所提供常量." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.getIconPosition()
+    }
+
+    方法 图标位置 <公开 静态 属性写 注释 = "设置此选择项的图标显示位置.">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 位置 <类型 = 整数 注释 = "请查看本类所提供常量.">
+    {
+        @ @<欲操作本对象>.setIconPosition(@<位置>);
+    }
+
+    方法 标题水平对齐方式 <公开 静态 属性读 类型 = 水平对齐方式 注释 = "获取此选择项标题文本的对齐方式." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.getGravity()
+    }
+
+    方法 标题水平对齐方式 <公开 静态 属性写 注释 = "设置此选择项标题文本的对齐方式.">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 位置 <类型 = 水平对齐方式 注释 = "请查看本类所提供常量.">
+    {
+        @ @<欲操作本对象>.setGravity(@<位置>);
+    }
+
+    方法 标题垂直对齐方式 <公开 静态 属性读 类型 = 垂直对齐方式 注释 = "获取此选择项标题文本的垂直对齐方式." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.getGravity()
+    }
+
+    方法 标题垂直对齐方式 <公开 静态 属性写 注释 = "设置此选择项标题文本的对齐方式.">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 位置 <类型 = 垂直对齐方式>
+    {
+        @ @<欲操作本对象>.setGravity(@<位置>);
+    }
+
+    方法 标题通常颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取此选择项标题文本的通常模式下颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.getNormalColor()
+    }
+
+    方法 标题通常颜色 <公开 静态 属性写 注释 = "设置此选择项标题文本的通常模式下颜色.">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setTextColor(@<颜色>, @<欲操作本对象>.getSelectedColor());
+    }
+
+    方法 标题选中颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取此选择项标题文本的选中模式下颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.getSelectedColor()
+    }
+
+    方法 标题选中颜色 <公开 静态 属性写 注释 = "设置此选择项标题文本的选中模式下颜色.">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setTextColor(@<欲操作本对象>.getNormalColor(), @<颜色>);
+    }
+
+    方法 通常图标 <公开 静态 属性读 类型 = 可绘制对象类 注释 = "获取此选择项通常模式下的图标." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ return @<欲操作本对象>.getNormalIcon();
+    }
+
+    方法 选中图标 <公开 静态 属性读 类型 = 可绘制对象类 注释 = "获取此选择项选中模式下的图标." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ return @<欲操作本对象>.getSelectedIcon();
+    }
+
+    方法 启用动态颜色 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取此选择项是否启用了动态改变颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.isDynamicChangeIconColor()
+    }
+
+    # 方法 ---
+
+    方法 置字体颜色 <公开 静态 注释 = "设置此选择项的标题字体颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 通常颜色 <类型 = 整数 注释 = "未被选中时所欲使用的标题字体颜色.">
+    参数 选中颜色 <类型 = 整数 注释 = "被选中时所欲使用的标题字体颜色">
+    {
+        @ @<欲操作本对象>.setTextColor(@<通常颜色>, @<选中颜色>)
+    }
+
+    方法 置空白权重 <公开 静态 注释 = "设置此选择项左右空白区域的权重." 编辑时信息 = "2BFFD, 0, 0, 0" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类 编辑时信息 = "2BFFD, 0, 0, 0">
+    参数 左边 <类型 = 小数 编辑时信息 = "2BFFD, 0, 0, 0">
+    参数 右边 <类型 = 小数 编辑时信息 = "2BFFD, 0, 0, 0">
+    {
+        @ @<欲操作本对象>.setSpaceWeight((float)@<左边>, (float)@<右边>)
+    }
+
+    方法 添加自定义组件 <公开 静态 注释 = "添加自定义组件到此选择项中,支持添加多个." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ @<欲操作本对象>.addCustomView(@<组件>.GetView())
+    }
+
+    方法 置红点外边距 <公开 静态 注释 = "设置红点的外边距,默认位置在内容的右侧并且顶对齐." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 左边距 <类型 = 整数>
+    参数 顶边距 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setSignCountMargin(@<左边距>, @<顶边距>)
+    }
+
+    方法 显示红点 <公开 静态 注释 = "设置红点的显示." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    参数 环境对象 <类型 = 安卓环境>
+    参数 未读数量 <类型 = 整数 注释 = "如果提供0则仅显示一个小红点,如果不为0时则显示具体数值.">
+    {
+        @ @<欲操作本对象>.showSignCountView(@<环境对象>, @<未读数量>)
+    }
+
+    方法 隐藏红点 <公开 静态 注释 = "设置红点的隐藏." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.hideSignCountView()
+    }
+
+    方法 红点未读数 <公开 静态 属性读 类型 = 整数 注释 = "获取红点的未读数量." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = QMUI选择夹项目类>
+    {
+        @ @<欲操作本对象>.getSignCount()
+    }
+}
+
+类 QMUI圆角按钮 <公开 基础类 = 按钮 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "可随意设置四个边角圆角的按钮." 折叠 编辑时信息 = "B9549, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.roundwidget.QMUIRoundButton\ncategory = \"QMUI基本组件\"\nself\n{\n    attr\n    {\n        name = app.qmui_radiusTopLeft\n        shown_name = \"左上圆角\"\n        desc = \"指定按钮左上角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radiusBottomLeft\n        shown_name = \"左下圆角\"\n        desc = \"指定按钮左下角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radiusTopRight\n        shown_name = \"右上圆角\"\n        desc = \"指定按钮右上角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radiusBottomRight\n        shown_name = \"右下圆角\"\n        desc = \"指定按钮右下角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radius\n        shown_name = \"圆角\"\n        desc = \"同时指定按钮四个角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_backgroundColor\n        shown_name = \"背景颜色\"\n        desc = \"指定按钮的背景颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_borderWidth\n        shown_name = \"边框宽度\"\n        desc = \"指定按钮的边框宽度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_borderColor\n        shown_name = \"边框颜色\"\n        desc = \"指定按钮的边框颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_isRadiusAdjustBounds\n        shown_name = \"自适应圆角\"\n        desc = \"指定按钮是否启用自适应圆角,即圆角为高度的一半\"\n        data_type = boolean\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI圆角按钮, QMUIRoundButton, com.qmuiteam.qmui.widget.roundwidget.QMUIRoundButton)
+    #
+
+    方法 按下时自动透明 <公开 属性写 注释 = "是否启用按下自动透明部分颜色值,以实现一个被按下的效果.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetQMUIRoundButton().setChangeAlphaWhenPress(@<启用>);
+    }
+
+    方法 禁用时自动透明 <公开 属性写 注释 = "是否被禁用时是否自动透明部分颜色值,以实现一个被禁用的效果.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetQMUIRoundButton().setChangeAlphaWhenDisable(@<启用>);
+    }
+}
+
+类 QMUI圆角线性布局器 <公开 基础类 = 线性布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "可随意设置四个边角圆角的线性布局器." 编辑时信息 = "EAA9C, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.roundwidget.QMUIRoundLinearLayout\nhelper = \"layout_helper.LinearLayout.1\"\ncategory = \"QMUI容器组件\"\nself\n{\n    attr\n    {\n        name = app.qmui_radiusTopLeft\n        shown_name = \"左上圆角\"\n        desc = \"指定布局器左上角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radiusBottomLeft\n        shown_name = \"左下圆角\"\n        desc = \"指定布局器左下角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radiusTopRight\n        shown_name = \"右上圆角\"\n        desc = \"指定布局器右上角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radiusBottomRight\n        shown_name = \"右下圆角\"\n        desc = \"指定布局器右下角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radius\n        shown_name = \"圆角\"\n        desc = \"同时指定布局器四个角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_backgroundColor\n        shown_name = \"背景颜色\"\n        desc = \"指定布局器的背景颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_borderWidth\n        shown_name = \"边框宽度\"\n        desc = \"指定布局器的边框宽度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_borderColor\n        shown_name = \"边框颜色\"\n        desc = \"指定布局器的边框颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_isRadiusAdjustBounds\n        shown_name = \"自适应圆角\"\n        desc = \"指定布局器是否启用自适应圆角,即圆角为高度的一半\"\n        data_type = boolean\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI圆角线性布局器, QMUIRoundLinearLayout, com.qmuiteam.qmui.widget.roundwidget.QMUIRoundLinearLayout)
+}
+
+类 QMUI圆角帧布局器 <公开 基础类 = 帧布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "可随意设置四个边角圆角的线性布局器." 编辑时信息 = "103FEF, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.roundwidget.QMUIRoundFrameLayout\nhelper = \"layout_helper.FrameLayout.1\"\ncategory = \"QMUI容器组件\"\nself\n{\n    attr\n    {\n        name = app.qmui_radiusTopLeft\n        shown_name = \"左上圆角\"\n        desc = \"指定布局器左上角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radiusBottomLeft\n        shown_name = \"左下圆角\"\n        desc = \"指定布局器左下角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radiusTopRight\n        shown_name = \"右上圆角\"\n        desc = \"指定布局器右上角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radiusBottomRight\n        shown_name = \"右下圆角\"\n        desc = \"指定布局器右下角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radius\n        shown_name = \"圆角\"\n        desc = \"同时指定布局器四个角的圆角\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_backgroundColor\n        shown_name = \"背景颜色\"\n        desc = \"指定布局器的背景颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_borderWidth\n        shown_name = \"边框宽度\"\n        desc = \"指定布局器的边框宽度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_borderColor\n        shown_name = \"边框颜色\"\n        desc = \"指定布局器的边框颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_isRadiusAdjustBounds\n        shown_name = \"自适应圆角\"\n        desc = \"指定布局器是否启用自适应圆角,即圆角为高度的一半\"\n        data_type = boolean\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI圆角帧布局器, QMUIRoundFrameLayout, com.qmuiteam.qmui.widget.roundwidget.QMUIRoundFrameLayout)
+}
+
+类 QMUI提示框 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个浮层对话框展示在屏幕中间,内置了一些常用图标类型." 注释 = "请使用各个\"创建\"方法获取本类实例."
+        编辑时信息 = "FD545, 0, 0, 0" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnShowListener,\nandroid.content.DialogInterface.OnDismissListener,\nandroid.content.DialogInterface.OnCancelListener">
+{
+
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # private com.qmuiteam.qmui.widget.dialog.QMUITipDialog m_dlg;
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUITipDialog dlg) {
+    #     this.m_dlg = dlg;
+    #     init ();
+    # }
+    #
+    # void init () {
+    #     m_dlg.setOnShowListener (this);
+    #     m_dlg.setOnDismissListener (this);
+    #     m_dlg.setOnCancelListener (this);
+    # }
+    #
+    # @Override public void onShow (android.content.DialogInterface dialog) { @<被显示> (); }
+    # @Override public void onDismiss (android.content.DialogInterface dialog) { @<被关闭> (); }
+    # @Override public void onCancel (android.content.DialogInterface dialog) { @<被中止> (); }
+    #
+    # //自定义布局实现
+    # public static class CustomBuilder{
+    #     private android.content.Context mContext;
+    #     private android.view.View mView;
+    #
+    #     public CustomBuilder(android.content.Context context) {
+    #         this.mContext = context;
+    #     }
+    #
+    #     public CustomBuilder setContent(android.view.View view) {
+    #         this.mView = view;
+    #         return this;
+    #     }
+    #
+    #     public com.qmuiteam.qmui.widget.dialog.QMUITipDialog create() {
+    #         com.qmuiteam.qmui.widget.dialog.QMUITipDialog dialog = new com.qmuiteam.qmui.widget.dialog.QMUITipDialog(mContext);
+    #         dialog.setContentView(com.qmuiteam.qmui.R.layout.qmui_tip_dialog_layout);
+    #         android.view.ViewGroup contentWrap = (android.view.ViewGroup) dialog.findViewById(com.qmuiteam.qmui.R.id.contentWrap);
+    #         contentWrap.addView(mView);
+    #         return dialog;
+    #     }
+    # }
+    #
+    # @end
+    #
+    # 内置图标类型 ---
+
+    常量 无图标 <公开 类型 = 整数 值 = 0 注释 = "不显示任何图标.">
+    常量 加载图标 <公开 类型 = 整数 值 = 1 注释 = "显示Loading图标.">
+    常量 成功图标 <公开 类型 = 整数 值 = 2 注释 = "显示成功图标.">
+    常量 失败图标 <公开 类型 = 整数 值 = 3 注释 = "显示失败图标.">
+    常量 信息图标 <公开 类型 = 整数 值 = 4 注释 = "显示信息图标.">
+
+    方法 创建提示框 <公开 静态 类型 = QMUI提示框 注释 = "创建一个提示框对象,之后的操作都基于此对象." @嵌入式方法 = "">
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出提示框的窗口">
+    参数 提示内容 <类型 = 文本型 注释 = "欲弹出的提示文本内容" @默认值 = 空对象>
+    参数 图标类型 <类型 = 整数 注释 = "欲使用的图标类型,请查看本类提供的常量." @默认值 = 无图标>
+    {
+        @ new @dt<QMUI提示框> (new com.qmuiteam.qmui.widget.dialog.QMUITipDialog.Builder (@<窗口上下文>).setIconType(@<图标类型>).setTipWord(@<提示内容>).create())
+    }
+
+    方法 创建自定义提示框 <公开 静态 类型 = QMUI提示框 注释 = "创建自定义组件内容的提示框." @嵌入式方法 = "">
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出提示框的窗口">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲自定义的窗口组件.">
+    {
+        @ new @dt<QMUI提示框> (new @dt<QMUI提示框>.CustomBuilder (@<窗口上下文>).setContent(@<组件>.GetView()).create())
+    }
+
+    # 属性 ---
+
+    方法 安卓对话框对象 <公开 属性读 类型 = 安卓对话框类 注释 = "返回本提示框对应的安卓对话框对象" @禁止流程检查 = 真>
+    {
+        @ return m_dlg;
+    }
+
+    方法 是否被显示 <公开 属性读 类型 = 逻辑型 注释 = "返回提示框是否被显示" @禁止流程检查 = 真>
+    {
+        @ return m_dlg.isShowing ();
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在提示框边界之外触摸时关闭提示框">
+    参数 是否关闭 <类型 = 逻辑型 注释 = "设置是否允许在提示框之外触摸的时候关闭提示框">
+    {
+        @ m_dlg.setCanceledOnTouchOutside (@<是否关闭>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭提示框">
+    参数 是否可以关闭 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭提示框">
+    {
+        @ m_dlg.setCancelable (@<是否可以关闭>);
+    }
+
+    # 方法 ---
+
+    方法 显示 <公开 注释 = "显示当前提示框">
+    {
+        @ @m<RUN_UI_ACTION>( m_dlg.show () )
+    }
+
+    方法 显示指定时长 <公开 注释 = "显示当前提示框指定时长后自动关闭.">
+    参数 超时 <类型 = 长整数 注释 = "显示时长到达此时间时提示框自动关闭." @默认值 = 1500 @常量参数 = 真>
+    {
+        @ final Runnable runnable = new Runnable(){
+        @     @Override
+        @     public void run() {
+        @         m_dlg.dismiss ();
+        @     } 
+        @ };
+        @ @m<RUN_UI_ACTION>( 
+        @     m_dlg.show();
+        @     android.os.Handler handler = new android.os.Handler();
+        @     handler.postDelayed(runnable, @<超时>)
+        @ )
+    }
+
+    方法 隐藏 <公开 注释 = "隐藏当前提示框">
+    {
+        @ @m<RUN_UI_ACTION>( m_dlg.hide () )
+    }
+
+    方法 中止 <公开 注释 = "中止且关闭当前正在显示的提示框" 注释 = "本方法与\"关闭\"方法的区别是本方法会发送\"被中止\"事件,而\"关闭\"方法不会.">
+    {
+        @ @m<RUN_UI_ACTION>( m_dlg.cancel () )
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前正在显示的提示框">
+    {
+        @ @m<RUN_UI_ACTION>( m_dlg.dismiss () )
+    }
+
+    方法 去除阴影 <公开 注释 = "取消提示框的黑色阴影层">
+    {
+        @ @m<RUN_UI_ACTION> (m_dlg.getWindow ().clearFlags (android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND))
+    }
+
+    方法 背景色 <公开 属性写 注释 = "设置提示框的当前背景色" @值细节类型 = 颜色>
+    参数 欲设置颜色 <类型 = 整数 注释 = "提供所欲设置的背景颜色,可以使用颜色类中定义的常量颜色值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_dlg.getWindow ().getDecorView ().setBackgroundColor (@<欲设置颜色>))
+    }
+
+    方法 透明度 <公开 属性写 注释 = "设置提示框的透明度">
+    参数 要设置的透明度 <类型 = 小数 注释 = "0-1之间" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     android.view.WindowManager.LayoutParams params = m_dlg.getWindow().getAttributes(); 
+        @     if (params != null) {
+        @         params.alpha  = (float)@<要设置的透明度>;
+        @         m_dlg.getWindow().setAttributes (params);
+        @     } )
+    }
+
+    方法 垂直偏移 <公开 属性写 注释 = "设置提示框的垂直偏移,在原位置的基础上偏移.">
+    参数 垂直偏移 <类型 = 整数 注释 = "单位像素,负值无效" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     android.view.WindowManager.LayoutParams params = m_dlg.getWindow().getAttributes(); 
+        @     if (params != null) {
+        @         params.y  = @<垂直偏移>;
+        @         m_dlg.getWindow().setAttributes (params);
+        @     } )
+    }
+
+    方法 水平偏移 <公开 属性写 注释 = "设置提示框的水平偏移,在原位置的基础上偏移.">
+    参数 水平偏移 <类型 = 整数 注释 = "单位像素,负值无效" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     android.view.WindowManager.LayoutParams params = m_dlg.getWindow().getAttributes(); 
+        @     if (params != null) {
+        @         params.x  = @<水平偏移>;
+        @         m_dlg.getWindow().setAttributes (params);
+        @     } )
+    }
+
+    方法 置偏移位置 <公开 注释 = "同时设置水平和垂直偏移位置.">
+    参数 水平偏移 <类型 = 整数 注释 = "单位像素,负值无效" @常量参数 = 真>
+    参数 垂直偏移 <类型 = 整数 注释 = "单位像素,负值无效" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     android.view.WindowManager.LayoutParams params = m_dlg.getWindow().getAttributes(); 
+        @     if (params != null) {
+        @         params.x  = @<水平偏移>;
+        @         params.y  = @<垂直偏移>;
+        @         m_dlg.getWindow().setAttributes (params);
+        @     } )
+    }
+
+    方法 水平对齐方式 <公开 属性写 注释 = "设置提示框在整个窗口的对齐方式">
+    参数 欲设置对齐方式 <类型 = 水平对齐方式 注释 = "提供所欲设置的水平对齐方式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_dlg.getWindow().setGravity (@<欲设置对齐方式>))
+    }
+
+    方法 垂直对齐方式 <公开 属性写 注释 = "设置提示框在整个窗口中的垂直对齐方式">
+    参数 欲设置对齐方式 <类型 = 垂直对齐方式 注释 = "提供所欲设置的垂直对齐方式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_dlg.getWindow().setGravity (@<欲设置对齐方式>))
+    }
+
+    方法 置对齐方式 <公开 注释 = "设置提示框在整个窗口内的水平及垂直方向对齐方式">
+    参数 欲设置水平对齐方式 <类型 = 水平对齐方式 注释 = "提供所欲设置的水平对齐方式" @常量参数 = 真>
+    参数 欲设置垂直对齐方式 <类型 = 垂直对齐方式 注释 = "提供所欲设置的垂直对齐方式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_dlg.getWindow().setGravity (@<欲设置水平对齐方式> | @<欲设置垂直对齐方式>))
+    }
+
+    方法 置需求宽度 <公开 注释 = "设置提示框的需求宽度,单位像素.">
+    参数 欲设置宽度值 <类型 = 整数 注释 = "  指定所欲设置的需求宽度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"填满父组件\"或\"等于内容尺寸\"常量值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     android.view.WindowManager.LayoutParams params = m_dlg.getWindow().getAttributes(); 
+        @     if (params != null) {
+        @         params.width = @<欲设置宽度值>;
+        @         m_dlg.getWindow().setAttributes (params);
+        @     } )
+    }
+
+    方法 置需求高度 <公开 注释 = "设置提示框的需求高度,单位像素.">
+    参数 欲设置高度值 <类型 = 整数 注释 = "  指定所欲设置的需求高度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"填满父组件\"或\"等于内容尺寸\"常量值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     android.view.WindowManager.LayoutParams params = m_dlg.getWindow().getAttributes(); 
+        @     if (params != null) {
+        @         params.height = @<欲设置高度值>;
+        @         m_dlg.getWindow().setAttributes (params);
+        @     } )
+    }
+
+    方法 置需求尺寸 <公开 注释 = "同时设置提示框的需求宽度和高度,单位像素.">
+    参数 欲设置宽度值 <类型 = 整数 注释 = "  指定所欲设置的需求宽度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"填满父组件\"或\"等于内容尺寸\"常量值." @常量参数 = 真>
+    参数 欲设置高度值 <类型 = 整数 注释 = "  指定所欲设置的需求高度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"填满父组件\"或\"等于内容尺寸\"常量值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     android.view.WindowManager.LayoutParams params = m_dlg.getWindow().getAttributes(); 
+        @     if (params != null) {
+        @         params.width = @<欲设置宽度值>;
+        @         params.height = @<欲设置高度值>;
+        @         m_dlg.getWindow().setAttributes (params);
+        @     } )
+    }
+
+    方法 置内边距 <公开 注释 = "设置提示框的当前内边距,单位像素.">
+    参数 参_左内边距 <类型 = 整数 注释 = "所欲设置的左侧内边距,单位像素." @常量参数 = 真>
+    参数 参_上内边距 <类型 = 整数 注释 = "所欲设置的顶部内边距,单位像素." @常量参数 = 真>
+    参数 参_右内边距 <类型 = 整数 注释 = "所欲设置的右侧内边距,单位像素." @常量参数 = 真>
+    参数 参_下内边距 <类型 = 整数 注释 = "所欲设置的底部内边距,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (m_dlg.getWindow().getDecorView().setPadding (@<参_左内边距>, @<参_上内边距>, @<参_右内边距>, @<参_下内边距>))
+    }
+
+    # 事件---
+
+    方法 被显示 <公开 定义事件 类型 = 整数 注释 = "提示框被显示时触发本事件">
+
+    方法 被中止 <公开 定义事件 类型 = 整数 注释 = "提示框被中止时触发本事件">
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "提示框被关闭时触发本事件">
+}
+
+类 QMUI浮动布局器 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "该布局器使子组件类似CSS中的float:left效果,从左到右排列子组件并自动换行."
+        编辑时信息 = "177FE8, 0, 0, 0"
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.QMUIFloatLayout\nicon = \"icon\\QMUIFloatLayout.bmp\"\nhelper = \"layout_helper.ViewGroup.1\"\ncategory = \"QMUI容器组件\""
+        @文档 = "category = \"窗口组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI浮动布局器, QMUIFloatLayout, com.qmuiteam.qmui.widget.QMUIFloatLayout)
+    #
+
+    常量 居中 <公开 类型 = 整数 值 = 0 注释 = "使子组件水平居中显示.">
+    常量 左对齐 <公开 类型 = 整数 值 = 1 注释 = "使子组件按左对齐方式显示.">
+    常量 右对齐 <公开 类型 = 整数 值 = 2 注释 = "使子组件按右对齐方式显示.">
+
+    # 属性 ---
+
+    方法 当前行数 <公开 属性读 类型 = 整数 注释 = "获取此布局器当前所显示的子组件行数." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIFloatLayout().getLineCount()
+    }
+
+    方法 子组件对齐方式 <公开 属性写 注释 = "设置子组件的对齐方式,仅支持三种,请查看本类提供的常量.">
+    参数 方式 <类型 = 整数>
+    {
+        如果 (方式 == 居中)
+        {
+            @ GetQMUIFloatLayout().setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        }
+        否则 (方式 == 左对齐)
+        {
+            @ GetQMUIFloatLayout().setGravity(android.view.Gravity.LEFT);
+        }
+        否则 (方式 == 右对齐)
+        {
+            @ GetQMUIFloatLayout().setGravity(android.view.Gravity.RIGHT);
+        }
+        否则
+        {
+            @ GetQMUIFloatLayout().setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        }
+    }
+
+    方法 子组件对齐方式 <公开 属性读 类型 = 整数 注释 = "获取子组件的对齐方式,仅支持三种,请查看本类提供的常量." @禁止流程检查 = 真>
+    {
+        @ if (GetQMUIFloatLayout().getGravity() == android.view.Gravity.CENTER_HORIZONTAL){
+        @     return 0;
+        @ }else if (GetQMUIFloatLayout().getGravity() == android.view.Gravity.LEFT){
+        @     return 1;
+        @ }else if (GetQMUIFloatLayout().getGravity() == android.view.Gravity.RIGHT){
+        @     return 2;
+        @ }else {
+        @     return 0;
+        @ }
+    }
+
+    方法 子组件水平间距 <公开 属性写 注释 = "设置每个子组件的水平间距.">
+    参数 间距 <类型 = 整数>
+    {
+        @ GetQMUIFloatLayout().setChildHorizontalSpacing(@<间距>);
+    }
+
+    方法 子组件垂直间距 <公开 属性写 注释 = "设置每个子组件的垂直间距.">
+    参数 间距 <类型 = 整数>
+    {
+        @ GetQMUIFloatLayout().setChildVerticalSpacing(@<间距>);
+    }
+
+    方法 最大显示子组件数目 <公开 属性写 注释 = "设置最多可显示的子组件个数,此方法不会影响子组件存在的数量." 注释 = "注意:此方法仅会影响显示出来的子组件数目,实际上如果超出此数量,子组件也会存在于此布局器中.">
+    参数 最大显示数目 <类型 = 整数>
+    {
+        @ GetQMUIFloatLayout().setMaxNumber(@<最大显示数目>);
+    }
+
+    方法 最大显示子组件数目 <公开 属性读 类型 = 整数 注释 = "获取最多可显示的子组件个数." 返回值注释 = "返回-1则表示无限制." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIFloatLayout().getMaxNumber()
+    }
+
+    方法 最大显示子组件行数 <公开 属性写 注释 = "设置最多可显示的子组件行数,此方法不会影响子组件存在的数量." 注释 = "注意:此方法仅会影响显示出来的子组件行数,实际上如果超出此数量,子组件也会存在于此布局器中.">
+    参数 最大显示行数 <类型 = 整数>
+    {
+        @ GetQMUIFloatLayout().setMaxLines(@<最大显示行数>);
+    }
+
+    方法 最大显示子组件行数 <公开 属性读 类型 = 整数 注释 = "获取最多可显示的子组件行数." 返回值注释 = "返回-1则表示无限制." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIFloatLayout().getMaxLines()
+    }
+
+    方法 支持行数变动监听 <公开 属性写 注释 = "设置是否监听此布局器所显示子组件行数的变化事件.">
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        如果 (是否监听)
+        {
+            @ com.qmuiteam.qmui.widget.QMUIFloatLayout.OnLineCountChangeListener listener = new com.qmuiteam.qmui.widget.QMUIFloatLayout.OnLineCountChangeListener(){
+            @     @Override
+            @     public void onChange(int oldLineCount, int newLineCount){
+            @         @<行数发生变化>(oldLineCount, newLineCount);
+            @     }
+            @ };
+            @ GetQMUIFloatLayout().setOnLineCountChangeListener(listener);
+        }
+        否则
+        {
+            @ GetQMUIFloatLayout().setOnLineCountChangeListener(null);
+        }
+    }
+
+    方法 行数发生变化 <公开 定义事件 类型 = 整数 注释 = "当布局器中所显示子组件的行数发生变化时将响应本事件.">
+    参数 之前行数 <类型 = 整数 注释 = "在此事件被发送之前的行数.">
+    参数 当前行数 <类型 = 整数 注释 = "在此事件被发送之后的行数.">
+}
+
+类 QMUI底部自定义面板 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个从底部升起降落的菜单面板,可填充自定义组件." 编辑时信息 = "103FEF, 0, 0, 0"
+        @禁止创建对象 = 真
+        @java.后缀文本 = "implements com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.OnBottomSheetShowListener,\nandroid.content.DialogInterface.OnCancelListener,\nandroid.content.DialogInterface.OnDismissListener">
+{
+
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # private com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet sheet;
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet dlg) {
+    #     this.sheet = dlg;
+    #     init ();
+    # }
+    #
+    # void init () {
+    #     sheet.setOnBottomSheetShowListener (this);
+    #     sheet.setOnCancelListener (this);
+    #     sheet.setOnDismissListener (this);
+    # }
+    #
+    # @Override public void onShow () { @<被显示> (); }
+    #
+    # @Override public void onCancel (android.content.DialogInterface dialog) { @<被中止> (); }
+    #
+    # @Override public void onDismiss (android.content.DialogInterface dialog) { @<被关闭> (); }
+    #
+    # @end
+    #
+
+    方法 创建 <公开 静态 类型 = QMUI底部自定义面板 注释 = "创建一个以自定义组件填充的底部面板." @禁止流程检查 = 真>
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出对话框的窗口">
+    参数 组件 <类型 = 窗口组件 注释 = "提供所欲自定义的窗口组件.">
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet dlg = new com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet(@<窗口上下文>);
+        @ dlg.setContentView(@<组件>.GetView());
+        @ return new @dt<QMUI底部自定义面板> (dlg);
+    }
+
+    # 属性 ---
+
+    方法 安卓对话框对象 <公开 属性读 类型 = 安卓对话框类 注释 = "返回此底部面板对应的安卓对话框对象" @禁止流程检查 = 真>
+    {
+        @ return sheet;
+    }
+
+    方法 是否被显示 <公开 属性读 类型 = 逻辑型 注释 = "返回底部面板是否被显示" @禁止流程检查 = 真>
+    {
+        @ return sheet.isShowing ();
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在底部面板边界之外触摸时关闭.">
+    参数 是否关闭 <类型 = 逻辑型 注释 = "设置是否允许在底部面板之外触摸的时候关闭.">
+    {
+        @ sheet.setCanceledOnTouchOutside (@<是否关闭>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭底部面板">
+    参数 是否可以关闭 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭底部面板">
+    {
+        @ sheet.setCancelable (@<是否可以关闭>);
+    }
+
+    # 方法 ---
+
+    方法 显示 <公开 注释 = "显示当前底部面板">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.show () )
+    }
+
+    方法 隐藏 <公开 注释 = "隐藏当前底部面板">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.hide () )
+    }
+
+    方法 中止 <公开 注释 = "中止且关闭当前正在显示的底部面板" 注释 = "本方法与\"关闭\"方法的区别是本方法会发送\"被中止\"事件,而\"关闭\"方法不会.">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.cancel () )
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前正在显示的底部面板">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.dismiss () )
+    }
+
+    方法 置内边距 <公开 注释 = "设置底部面板的当前内边距,单位像素.">
+    参数 参_左内边距 <类型 = 整数 注释 = "所欲设置的左侧内边距,单位像素." @常量参数 = 真>
+    参数 参_上内边距 <类型 = 整数 注释 = "所欲设置的顶部内边距,单位像素." @常量参数 = 真>
+    参数 参_右内边距 <类型 = 整数 注释 = "所欲设置的右侧内边距,单位像素." @常量参数 = 真>
+    参数 参_下内边距 <类型 = 整数 注释 = "所欲设置的底部内边距,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (sheet.getWindow().getDecorView().setPadding (@<参_左内边距>, @<参_上内边距>, @<参_右内边距>, @<参_下内边距>))
+    }
+
+    # 事件---
+
+    方法 被显示 <公开 定义事件 类型 = 整数 注释 = "底部面板被显示时触发本事件">
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "底部面板被关闭时触发本事件">
+
+    方法 被中止 <公开 定义事件 类型 = 整数 注释 = "底部面板被中止时触发本事件">
+}
+
+类 QMUI底部列表面板 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个从底部升起降落的列表形式菜单面板,且支持选中模式." 编辑时信息 = "52AA5, 0, 0, 0"
+        @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,\ncom.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.OnBottomSheetShowListener,\nandroid.content.DialogInterface.OnCancelListener">
+{
+
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # private com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet sheet;
+    # private com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.BottomListSheetBuilder builder;
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.BottomListSheetBuilder bld) {
+    #     this.builder = bld;
+    #     init ();
+    # }
+    #
+    # void init () {
+    #     this.builder.setOnSheetItemClickListener(new com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.BottomListSheetBuilder.OnSheetItemClickListener(){
+    #         @Override
+    #         public void onClick (com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet dialog, android.view.View itemView, int position, String tag){
+    #             @<菜单项被单击>(position, tag);
+    #         }
+    #     });
+    #     this.builder.setOnBottomDialogDismissListener (this);
+    #     
+    #     this.sheet = this.builder.build();
+    #     this.sheet.setOnBottomSheetShowListener(this);
+    #     this.sheet.setOnCancelListener(this);
+    # }
+    #
+    # @Override
+    # public void onShow () { @<被显示> (); }
+    #
+    # @Override 
+    # public void onCancel (android.content.DialogInterface dialog) { @<被中止> (); }
+    #
+    # @Override
+    # public void onDismiss (android.content.DialogInterface dialog) { @<被关闭> (); }
+    #
+    # @end
+    #
+
+    方法 创建 <公开 静态 类型 = QMUI底部列表面板 注释 = "创建一个新的底部列表类型菜单面板." @禁止流程检查 = 真>
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出对话框的窗口">
+    参数 标题 <类型 = 文本型 注释 = "提供此面板所欲显示的标题文本,为空则不显示标题." @默认值 = 空对象>
+    参数 启用选中 <类型 = 逻辑型 注释 = "是否在每个表项右侧显示一个勾以设置项目选中." @默认值 = 假>
+    参数 默认选中索引 <类型 = 整数 注释 = "如果启用了选中模式,此参数即定义初始选中的项目索引." @默认值 = 0>
+    参数 表头组件 <类型 = 窗口组件列表类 注释 = "提供所欲显示在列表头部的组件列表,为空则不添加." @默认值 = 空对象>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.BottomListSheetBuilder bld = new com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.BottomListSheetBuilder(@<窗口上下文>, @<启用选中>);
+        @ bld.setCheckedIndex(@<默认选中索引>);
+        @ if (@<表头组件> != null && @<表头组件>.size() > 0){
+        @     for (@dt<窗口组件> volView : @<表头组件>){
+        @         bld.addHeaderView(volView.GetView());
+        @     }
+        @ }
+        @ if (@<标题> != null) bld.setTitle(@<标题>);
+        @ return new @dt<QMUI底部列表面板> (bld);
+    }
+
+    方法 添加文本表项 <公开 注释 = "以简单的文本作为一个表项添加至此面板列表中.">
+    参数 表项内容 <类型 = 文本型 注释 = "提供表项所欲显示的文本内容." @常量参数 = 真>
+    参数 标记文本 <类型 = 文本型 注释 = "提供此文本表项的标记文本,将会在单击事件中返回." @常量参数 = 真 @默认值 = "">
+    {
+        @ @m<RUN_UI_ACTION>( 
+        @     builder.addItem (@<表项内容>, @<标记文本>);
+        @     builder.notifyDataSetChanged()
+        @ )
+    }
+
+    方法 添加文本图标表项 <公开 注释 = "以文本和一个图标作为一个表项添加至此面板列表中.">
+    参数 图标资源 <类型 = 可绘制资源 注释 = "提供表项所欲显示的图标." @常量参数 = 真>
+    参数 表项内容 <类型 = 文本型 注释 = "提供表项所欲显示的文本内容." @常量参数 = 真>
+    参数 标记文本 <类型 = 文本型 注释 = "提供此文本表项的标记文本,将会在单击事件中返回." @常量参数 = 真 @默认值 = "">
+    {
+        @ @m<RUN_UI_ACTION>( 
+        @     builder.addItem (@<图标资源>, @<表项内容>, @<标记文本>);
+        @     builder.notifyDataSetChanged()
+        @ )
+    }
+
+    方法 添加表项 <公开 注释 = "添加一个表项添加至此面板列表中.">
+    参数 图标资源 <类型 = 可绘制资源 注释 = "提供表项所欲显示的图标,如不显示图标可提供空资源." @常量参数 = 真>
+    参数 表项内容 <类型 = 文本型 注释 = "提供表项所欲显示的文本内容." @常量参数 = 真>
+    参数 标记文本 <类型 = 文本型 注释 = "提供此文本表项的标记文本,将会在单击事件中返回." @常量参数 = 真 @默认值 = "">
+    参数 显示红点 <类型 = 逻辑型 注释 = "是否显示一个红点标记在表项上." @常量参数 = 真 @默认值 = 假>
+    参数 禁用状态 <类型 = 逻辑型 注释 = "是否将此表项设置为禁用状态,不可点击." @常量参数 = 真 @默认值 = 假>
+    {
+        @ @m<RUN_UI_ACTION>( 
+        @     builder.addItem (@<图标资源>, @<表项内容>, @<标记文本>, @<显示红点>, @<禁用状态>);
+        @     builder.notifyDataSetChanged()
+        @ )
+    }
+
+    # 属性 ---
+
+    方法 现行选中项 <公开 属性写 注释 = "设置当前列表面板中指定项目被选中,即右侧打勾.">
+    参数 选中索引 <类型 = 整数 注释 = "如果启用了选中模式,此参数即定义被选中的项目索引." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>( 
+        @     builder.setCheckedIndex (@<选中索引>);
+        @     builder.notifyDataSetChanged()
+        @ )
+    }
+
+    方法 安卓对话框对象 <公开 属性读 类型 = 安卓对话框类 注释 = "返回底部面板对应的安卓对话框对象" @禁止流程检查 = 真>
+    {
+        @ return sheet;
+    }
+
+    方法 是否被显示 <公开 属性读 类型 = 逻辑型 注释 = "返回底部面板是否被显示" @禁止流程检查 = 真>
+    {
+        @ return sheet.isShowing ();
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在底部面板边界之外触摸时关闭底部面板.">
+    参数 是否关闭 <类型 = 逻辑型 注释 = "设置是否允许在底部面板之外触摸的时候关闭.">
+    {
+        @ sheet.setCanceledOnTouchOutside (@<是否关闭>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭底部面板.">
+    参数 是否可以关闭 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭底部面板.">
+    {
+        @ sheet.setCancelable (@<是否可以关闭>);
+    }
+
+    # 方法 ---
+
+    方法 显示 <公开 注释 = "显示当前底部面板">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.show () )
+    }
+
+    方法 隐藏 <公开 注释 = "隐藏当前底部面板">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.hide () )
+    }
+
+    方法 中止 <公开 注释 = "中止且关闭当前正在显示的底部面板" 注释 = "本方法与\"关闭\"方法的区别是本方法会发送\"被中止\"事件,而\"关闭\"方法不会.">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.cancel () )
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前正在显示的底部面板">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.dismiss () )
+    }
+
+    方法 置内边距 <公开 注释 = "设置底部面板的当前内边距,单位像素.">
+    参数 参_左内边距 <类型 = 整数 注释 = "所欲设置的左侧内边距,单位像素." @常量参数 = 真>
+    参数 参_上内边距 <类型 = 整数 注释 = "所欲设置的顶部内边距,单位像素." @常量参数 = 真>
+    参数 参_右内边距 <类型 = 整数 注释 = "所欲设置的右侧内边距,单位像素." @常量参数 = 真>
+    参数 参_下内边距 <类型 = 整数 注释 = "所欲设置的底部内边距,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (sheet.getWindow().getDecorView().setPadding (@<参_左内边距>, @<参_上内边距>, @<参_右内边距>, @<参_下内边距>))
+    }
+
+    # 事件---
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "底部面板被关闭时触发本事件">
+
+    方法 被显示 <公开 定义事件 类型 = 整数 注释 = "底部面板被显示时触发本事件">
+
+    方法 被中止 <公开 定义事件 类型 = 整数 注释 = "底部面板被中止时触发本事件">
+
+    方法 菜单项被单击 <公开 定义事件 类型 = 整数 注释 = "底部面板中的表项被单击时触发本事件">
+    参数 索引 <类型 = 整数 注释 = "菜单项在面板中所处的索引位置">
+    参数 标记文本 <类型 = 文本型 注释 = "被单击菜单项的标记文本内容.">
+}
+
+类 QMUI底部宫格面板 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个从底部升起降落的宫格形式菜单面板." 编辑时信息 = "8954C, 0, 0, 0" @禁止创建对象 = 真
+        @java.后缀文本 = "implements android.content.DialogInterface.OnDismissListener,\nandroid.view.View.OnClickListener,\nandroid.content.DialogInterface.OnCancelListener,\ncom.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.OnBottomSheetShowListener">
+{
+
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # private com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet sheet;
+    # private com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.BottomGridSheetBuilder builder;
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.BottomGridSheetBuilder bld) {
+    #     this.builder = bld;
+    #     init ();
+    # }
+    #
+    # void init () {
+    #     this.builder.setOnSheetItemClickListener(new com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.BottomGridSheetBuilder.OnSheetItemClickListener(){
+    #         @Override
+    #         public void onClick (com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet dialog, android.view.View itemView){
+    #             @<菜单项被单击>(itemView.getTag());
+    #         }
+    #     });
+    #     this.builder.setButtonClickListener (this);
+    #     
+    #     this.sheet = this.builder.build();
+    #     this.sheet.setOnBottomSheetShowListener(this);
+    #     this.sheet.setOnCancelListener(this);
+    #     this.sheet.setOnDismissListener(this);
+    # }
+    #
+    # @Override
+    # public void onShow () { @<被显示> (); }
+    #
+    # @Override
+    # public void onClick (android.view.View view) { @<底部按钮被单击> (); }
+    #
+    # @Override 
+    # public void onCancel (android.content.DialogInterface dialog) { @<被中止> (); }
+    #
+    # @Override 
+    # public void onDismiss (android.content.DialogInterface dialog) { @<被关闭> (); }
+    #
+    # @end
+    #
+
+    方法 创建 <公开 静态 类型 = QMUI底部宫格面板 注释 = "创建一个新的底部宫格菜单面板." @禁止流程检查 = 真>
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出对话框的窗口">
+    参数 项目数据 <类型 = "QMUI底部宫格面板数据类 []" 注释 = "提供所欲显示的宫格数据.">
+    参数 显示底部按钮 <类型 = 逻辑型 注释 = "是否显示面板底部的按钮." @默认值 = 假>
+    参数 底部按钮内容 <类型 = 文本型 注释 = "提供此面板所欲显示的底部按钮标题文本." @默认值 = "">
+    {
+        变量 数据对象 <参考 类型 = QMUI底部宫格面板数据类>
+        @ com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.BottomGridSheetBuilder bld = new com.qmuiteam.qmui.widget.dialog.QMUIBottomSheet.BottomGridSheetBuilder(@<窗口上下文>);
+        @ for (@dt<QMUI底部宫格面板数据类> data : @<项目数据>){
+        @     @<数据对象> = data;
+        @     if (@<数据对象.启用自定义组件> && @<数据对象.自定义组件对象> != null){ //使用自定义组件?
+        @         bld.addItem(@<数据对象.自定义组件对象>.GetView(), @<数据对象.显示行数>);
+        @     }else{
+        @         bld.addItem(@<数据对象.图标>, @<数据对象.标题文本>, @<数据对象.标记对象>, @<数据对象.显示行数>, @<数据对象.角标>);
+        @     }
+        @ }
+        @ bld.setIsShowButton(@<显示底部按钮>);
+        @ bld.setButtonText(@<底部按钮内容>);
+        @ return new @dt<QMUI底部宫格面板> (bld);
+    }
+
+    # 属性 ---
+
+    方法 安卓对话框对象 <公开 属性读 类型 = 安卓对话框类 注释 = "返回底部面板对应的安卓对话框对象" @禁止流程检查 = 真>
+    {
+        @ return sheet;
+    }
+
+    方法 是否被显示 <公开 属性读 类型 = 逻辑型 注释 = "返回底部面板是否被显示" @禁止流程检查 = 真>
+    {
+        @ return sheet.isShowing ();
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在底部面板边界之外触摸时关闭底部面板.">
+    参数 是否关闭 <类型 = 逻辑型 注释 = "设置是否允许在底部面板之外触摸的时候关闭.">
+    {
+        @ sheet.setCanceledOnTouchOutside (@<是否关闭>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭底部面板.">
+    参数 是否可以关闭 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭底部面板.">
+    {
+        @ sheet.setCancelable (@<是否可以关闭>);
+    }
+
+    # 方法 ---
+
+    方法 显示 <公开 注释 = "显示当前底部面板">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.show () )
+    }
+
+    方法 隐藏 <公开 注释 = "隐藏当前底部面板">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.hide () )
+    }
+
+    方法 中止 <公开 注释 = "中止且关闭当前正在显示的底部面板" 注释 = "本方法与\"关闭\"方法的区别是本方法会发送\"被中止\"事件,而\"关闭\"方法不会.">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.cancel () )
+    }
+
+    方法 关闭 <公开 注释 = "关闭当前正在显示的底部面板">
+    {
+        @ @m<RUN_UI_ACTION>( sheet.dismiss () )
+    }
+
+    方法 置内边距 <公开 注释 = "设置底部面板的当前内边距,单位像素.">
+    参数 参_左内边距 <类型 = 整数 注释 = "所欲设置的左侧内边距,单位像素." @常量参数 = 真>
+    参数 参_上内边距 <类型 = 整数 注释 = "所欲设置的顶部内边距,单位像素." @常量参数 = 真>
+    参数 参_右内边距 <类型 = 整数 注释 = "所欲设置的右侧内边距,单位像素." @常量参数 = 真>
+    参数 参_下内边距 <类型 = 整数 注释 = "所欲设置的底部内边距,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (sheet.getWindow().getDecorView().setPadding (@<参_左内边距>, @<参_上内边距>, @<参_右内边距>, @<参_下内边距>))
+    }
+
+    # 事件---
+
+    方法 被显示 <公开 定义事件 类型 = 整数 注释 = "底部面板被显示时触发本事件">
+
+    方法 被中止 <公开 定义事件 类型 = 整数 注释 = "底部面板被中止时触发本事件">
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "底部面板被关闭时触发本事件">
+
+    方法 底部按钮被单击 <公开 定义事件 类型 = 整数 注释 = "底部面板的按钮被单击时触发本事件">
+
+    方法 菜单项被单击 <公开 定义事件 类型 = 整数 注释 = "底部面板中的表项被单击时触发本事件">
+    参数 标记对象 <类型 = 对象类 注释 = "创建表项时使用的标记对象.">
+}
+
+类 QMUI底部宫格面板数据类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实例用于表示宫格面板的一个子项数据.">
+{
+    变量 图标 <公开 类型 = 可绘制资源 注释 = "宫格项目的大图标." 编辑时信息 = "76AA3, 0, 0, 0">
+    变量 标题文本 <公开 类型 = 文本型 注释 = "宫格项目图标下的标题文本." 编辑时信息 = "76AA3, 0, 0, 0">
+    变量 标记对象 <公开 参考 类型 = 对象类 注释 = "宫格项目的标记对象,可在单击事件中被拿到." 编辑时信息 = "76AA3, 0, 0, 0">
+    变量 显示行数 <公开 类型 = 整数 注释 = "决定宫格所处的行数,0显示在第一行,1显示在第二行." 编辑时信息 = "76AA3, 0, 0, 0">
+    变量 角标 <公开 类型 = 可绘制资源 注释 = "角标图片,会覆盖显示在大图标的右上角." 编辑时信息 = "76AA3, 0, 0, 0">
+    变量 启用自定义组件 <公开 类型 = 逻辑型 注释 = "是否使用自定义组件来填充宫格,如果为真,则除\"显示行数\"和\"自定义组件对象\"之外的属性全部失效.">
+    变量 自定义组件对象 <公开 参考 类型 = 窗口组件 注释 = "提供宫格表项的自定义组件.">
+}
+
+类 QMUI状态视图 <公开 基础类 = 帧布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "可随意设置四个边角圆角的线性布局器." 编辑时信息 = "1DFFE2, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.QMUIEmptyView\nicon = \"icon\\QMUIEmptyView.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\ncategory = \"QMUI容器组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI状态视图, QMUIEmptyView, com.qmuiteam.qmui.widget.QMUIEmptyView)
+    #
+    # @ private @dt<线性布局器> layout;
+
+    方法 显示 <公开 注释 = "用此方法控制各种状态的显示.">
+    参数 是否加载 <类型 = 逻辑型 注释 = "是否显示加载圈." @默认值 = 假 @常量参数 = 真>
+    参数 标题内容 <类型 = 文本型 注释 = "提供所欲显示的标题内容文本,提供空对象则隐藏标题." @常量参数 = 真 @默认值 = 空对象>
+    参数 详情内容 <类型 = 文本型 注释 = "提供所欲显示的详情内容文本,提供空对象则隐藏详情." @常量参数 = 真 @默认值 = 空对象>
+    参数 显示布局 <类型 = 逻辑型 @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIEmptyView().show(@<是否加载>, @<标题内容>, @<详情内容>, @<显示布局>) )
+    }
+
+    方法 标题文本颜色 <公开 属性写 注释 = "设置标题文本的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ GetQMUIEmptyView().setTitleColor(@<颜色>);
+    }
+
+    方法 详情文本颜色 <公开 属性写 注释 = "设置详情文本的颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ GetQMUIEmptyView().setDetailColor(@<颜色>);
+    }
+
+    方法 取自定义布局器 <公开 类型 = 线性布局器 注释 = "获取此状态视图的一个线性布局器,此布局器显示在标题以及详情文本后面." @禁止流程检查 = 真>
+    {
+        @ if (layout == null){
+        @     layout = new @dt<线性布局器> (GetQMUIEmptyView().getContext(), GetQMUIEmptyView().getLayout());
+        @     layout.@an<onInitControlContent> (GetQMUIEmptyView().getContext(), null);
+        @ }
+        @ return layout;
+    }
+}
+
+类 QMUI进度条 <公开 基础类 = 窗口组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "一个进度条组件,通过颜色变化显示进度,支持环形和矩形两种形式." 编辑时信息 = "1B6A8F, 0, 0, 0"
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.QMUIProgressBar\nicon = \"icon\\QMUIProgressBar.bmp\"\ncategory = \"QMUI基本组件\""
+        @文档 = "category = \"窗口组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI进度条, QMUIProgressBar, com.qmuiteam.qmui.widget.QMUIProgressBar)
+    #
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        @ GetQMUIProgressBar().setQMUIProgressBarTextGenerator(new com.qmuiteam.qmui.widget.QMUIProgressBar.QMUIProgressBarTextGenerator(){
+        @     @Override
+        @     public String generateText(com.qmuiteam.qmui.widget.QMUIProgressBar progressBar, int value, int maxValue){
+        @         @dt<QMUI进度条文案类> text = new @dt<QMUI进度条文案类>();
+        @         @<进度发生变化>(value, maxValue, text);
+        @         return text.text;
+        @     }
+        @ });
+    }
+
+    常量 矩形 <公开 类型 = 整数 值 = 0 注释 = "矩形进度条.">
+    常量 圆形 <公开 类型 = 整数 值 = 1 注释 = "圆形进度条.">
+    常量 圆角矩形 <公开 类型 = 整数 值 = 2 注释 = "圆角矩形进度条.">
+
+    # 属性 ---
+
+    方法 当前进度值 <公开 属性读 类型 = 整数 注释 = "获取此进度条当前的进度值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIProgressBar().getProgress()
+    }
+
+    方法 当前进度值 <公开 属性写 注释 = "设置此进度条当前的进度值.">
+    参数 进度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIProgressBar().setProgress(@<进度>) )
+    }
+
+    方法 最大进度值 <公开 属性读 类型 = 整数 注释 = "获取此进度条最大进度值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIProgressBar().getMaxValue()
+    }
+
+    方法 最大进度值 <公开 属性写 注释 = "设置此进度条最大进度值.">
+    参数 进度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIProgressBar().setMaxValue(@<进度>) )
+    }
+
+    方法 进度类型 <公开 属性写 注释 = "设置此进度条所使用的类型.">
+    参数 类型 <类型 = 整数 注释 = "请查看本类所提供的常量." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIProgressBar().setType(@<类型>) )
+    }
+
+    方法 进度文案尺寸 <公开 属性写 注释 = "设置此进度条文案的尺寸.">
+    参数 字体尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIProgressBar().setTextSize(@<字体尺寸>) )
+    }
+
+    方法 进度文案颜色 <公开 属性写 注释 = "设置此进度条文案的颜色.">
+    参数 字体颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIProgressBar().setTextColor(@<字体颜色>) )
+    }
+
+    方法 圆环边宽 <公开 属性写 注释 = "如果此进度条为圆形进度,此属性设置圆环的边框宽度.">
+    参数 宽度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIProgressBar().setStrokeWidth(@<宽度>) )
+    }
+
+    方法 启用圆形线帽 <公开 属性写 注释 = "如果进度条类型为圆形m定义圆形两端是否显示圆形的线帽.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIProgressBar().setStrokeRoundCap(@<启用>) )
+    }
+
+    # 方法 ---
+
+    方法 置进度条颜色 <公开 注释 = "设置此进度条所使用的颜色.">
+    参数 背景颜色 <类型 = 整数 @常量参数 = 真>
+    参数 进度颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIProgressBar().setBarColor(@<背景颜色>, @<进度颜色>) )
+    }
+
+    方法 置当前进度 <公开 注释 = "设置此进度条当前的进度值,可禁用动画效果.">
+    参数 进度 <类型 = 整数 @常量参数 = 真>
+    参数 启用动画 <类型 = 逻辑型 @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIProgressBar().setProgress(@<进度>, @<启用动画>) )
+    }
+
+    # 事件 ---
+
+    方法 进度发生变化 <公开 定义事件 类型 = 整数 注释 = "当进度发生变化时本事件将被发送.">
+    参数 当前进度值 <类型 = 整数>
+    参数 最大进度值 <类型 = 整数>
+    参数 文案对象 <类型 = QMUI进度条文案类>
+}
+
+类 QMUI进度条文案类 <公开 注释 = "用于提供QMUI进度条组件的进度改变时提供对应的文本.">
+{
+    变量 所返回文案 <公开 类型 = 文本型 @属性变量 = 真 @输出名 = "text">
+}
+
+类 QMUI加载圈 <公开 基础类 = 窗口组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于显示加载中状态的一个小组件,支持设置圈的颜色和大小." 编辑时信息 = "1D6A8D, 0, 0, 0"
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.QMUILoadingView\nicon = \"icon\\QMUILoadingView.bmp\"\ncategory = \"QMUI基本组件\""
+        @文档 = "category = \"窗口组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI加载圈, QMUILoadingView, com.qmuiteam.qmui.widget.QMUILoadingView)
+    #
+    # 属性 ---
+
+    方法 颜色 <公开 属性写 注释 = "设置此加载圈所欲使用的颜色.">
+    参数 欲设置颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILoadingView().setColor(@<欲设置颜色>) )
+    }
+
+    方法 尺寸 <公开 属性写 注释 = "设置此加载圈所欲使用的尺寸大小.">
+    参数 欲设置尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILoadingView().setSize(@<欲设置尺寸>) )
+    }
+
+    # 方法 ---
+
+    方法 开始 <公开 注释 = "设置此加载圈开始加载." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUILoadingView().start()
+    }
+
+    方法 关闭 <公开 注释 = "设置此加载圈关闭加载." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUILoadingView().stop()
+    }
+}
+
+类 QMUI提示对话框 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个消息提示类型的对话框,通过它可以生成一个带标题,文本消息以及按钮的对话框."
+        编辑时信息 = "E1547, 0, 0, 0" @禁止创建对象 = 真>
+{
+    常量 按钮类型_确认 <公开 类型 = 整数 值 = 0>
+    常量 按钮类型_取消 <公开 类型 = 整数 值 = 1>
+    常量 按钮类型_自定 <公开 类型 = 整数 值 = 2>
+
+    #
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # public com.qmuiteam.qmui.widget.dialog.QMUIDialog.MessageDialogBuilder builder;
+    # private @dt<对话框类> volDialog; //避免同一个builder生成多个Vol对象.
+    # private @dt<文本框> volTitleView; //避免同一个builder生成多个Vol对象.
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUIDialog.MessageDialogBuilder bld) {
+    #     this.builder = bld;
+    # }
+    #
+    # @ private @dt<文本框> generateTextView(android.widget.TextView tv){
+    # @     @dt<文本框> objControl = new @dt<文本框> (tv.getContext(), tv);
+    # @     objControl.@an<onInitControlContent> (tv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @end
+    #
+
+    方法 创建 <公开 静态 类型 = QMUI提示对话框 注释 = "创建一个新的提示对话框." @嵌入式方法 = "">
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出对话框的窗口.">
+    {
+        @ new @dt<QMUI提示对话框>(new com.qmuiteam.qmui.widget.dialog.QMUIDialog.MessageDialogBuilder(@<窗口上下文>))
+    }
+
+    # 属性 ---
+
+    方法 内容 <公开 属性写 注释 = "设置对话框所欲显示的提示内容.">
+    参数 欲设置内容 <类型 = 文本型>
+    {
+        @ builder.setMessage(@<欲设置内容>);
+    }
+
+    方法 内容资源 <公开 属性写 注释 = "以文本资源设置对话框所欲显示的提示内容.">
+    参数 资源 <类型 = 文本资源>
+    {
+        @ builder.setMessage(@<资源>);
+    }
+
+    方法 内容区最大高度 <公开 属性写 注释 = "设置内容区域最高的高度.">
+    参数 高度 <类型 = 整数>
+    {
+        @ builder.setContentAreaMaxHeight(@<高度>);
+    }
+
+    方法 标题 <公开 属性写 注释 = "设置对话框所欲显示的标题内容.">
+    参数 欲设置标题 <类型 = 文本型>
+    {
+        @ builder.setTitle(@<欲设置标题>);
+    }
+
+    方法 标题资源 <公开 属性写 注释 = "以文本资源设置对话框所欲显示的标题内容.">
+    参数 资源 <类型 = 文本资源>
+    {
+        @ builder.setTitle(@<资源>);
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在对话框边界之外触摸时关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许在对话框之外触摸的时候关闭对话框">
+    {
+        @ builder.setCanceledOnTouchOutside (@<启用>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭对话框">
+    {
+        @ builder.setCancelable (@<启用>);
+    }
+
+    方法 垂直布局按钮 <公开 属性写 注释 = "设置是否将对话框底部的操作按钮设置为垂直布局显示.">
+    参数 启用 <类型 = 逻辑型 注释 = "提供真则使用垂直布局,否则使用水平布局.">
+    {
+        @ builder.setActionContainerOrientation (@<启用> ? 1 : 0);
+    }
+
+    方法 按钮颜色过渡 <公开 属性写 注释 = "设置对话框底部的操作按钮被按下或禁用时是否启用自动过渡颜色.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ builder.setChangeAlphaForPressOrDisable (@<启用>);
+    }
+
+    # 方法 ---
+
+    方法 取环境对象 <公开 类型 = 安卓环境 注释 = "返回创建此对话框时所传入的上下文环境." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.getBaseContext()
+    }
+
+    方法 置按钮分隔线 <公开 注释 = "设置底部按钮启用分隔线并且配置其属性." @嵌入式方法 = "">
+    参数 厚度 <类型 = 整数 注释 = "欲显示分隔线的厚度.">
+    参数 颜色 <类型 = 整数 注释 = "欲显示分隔线的颜色.">
+    参数 起始位置 <类型 = 整数 注释 = "欲显示分隔线的起始位置.">
+    参数 结束位置 <类型 = 整数 注释 = "欲显示分隔线的结束位置.">
+    {
+        @ @sn<this>.builder.setActionDivider(@<厚度>, @<颜色>, @<起始位置>, @<结束位置>)
+    }
+
+    方法 添加简单按钮 <公开 注释 = "添加无图标正常类型的操作按钮到此对话框的底部.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<内容>, listener);
+    }
+
+    方法 添加图标按钮 <公开 注释 = "添加带图标正常类型的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, listener);
+    }
+
+    方法 添加按钮 <公开 注释 = "添加自定义的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 类型 <类型 = 整数 注释 = "请查看本类所提供的按钮类型常量." @默认值 = 按钮类型_自定>
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, @<类型>, listener);
+    }
+
+    方法 取标题组件 <公开 类型 = 文本框 注释 = "获取此对话框所使用的标题组件." @禁止流程检查 = 真>
+    {
+        @ if (volTitleView == null)
+        @     volTitleView = generateTextView(builder.getTitleView());
+        @ return volTitleView;
+    }
+
+    方法 显示 <公开 类型 = 对话框类 注释 = "创建并显示此对话框." 返回值注释 = "返回所创建的对话框对象." @禁止流程检查 = 真>
+    参数 样式 <类型 = 整数 注释 = "提供此对话框所欲使用的自定义样式,0则表示使用默认内置样式." @默认值 = 0>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog;
+        如果 (样式 > 0)
+        {
+            @ dialog = builder.create(@<样式>);
+            @ dialog.show();
+        }
+        否则
+        {
+            @ dialog = builder.show();
+        }
+        @ if (volDialog == null)
+        @     volDialog = new @dt<对话框类>(dialog);
+        @ dialog.setVolDialog(volDialog); //必须挂接过去,否则按钮点击无法回调火山对象.
+        @ return volDialog;
+    }
+
+    方法 按钮被单击 <公开 定义事件 类型 = 整数 注释 = "当对话框按钮被单击时将发送本事件.">
+    参数 对话框 <类型 = 对话框类 注释 = "返回被单击按钮所处的对话框.">
+    参数 索引 <类型 = 整数 注释 = "返回此按钮在对话框中的索引位置.">
+    参数 标记对象 <类型 = 对象类 注释 = "在创建按钮时所提供的标记对象.">
+}
+
+类 QMUI选择对话框 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个消息确认的选择对话框." @禁止创建对象 = 真>
+{
+    常量 按钮类型_确认 <公开 类型 = 整数 值 = 0>
+    常量 按钮类型_取消 <公开 类型 = 整数 值 = 1>
+    常量 按钮类型_自定 <公开 类型 = 整数 值 = 2>
+
+    #
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # public com.qmuiteam.qmui.widget.dialog.QMUIDialog.CheckBoxMessageDialogBuilder builder;
+    # private @dt<对话框类> volDialog; //避免同一个builder生成多个Vol对象.
+    # private @dt<文本框> volTitleView; //避免同一个builder生成多个Vol对象.
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUIDialog.CheckBoxMessageDialogBuilder bld) {
+    #     this.builder = bld;
+    # }
+    #
+    # @ private @dt<文本框> generateTextView(android.widget.TextView tv){
+    # @     @dt<文本框> objControl = new @dt<文本框> (tv.getContext(), tv);
+    # @     objControl.@an<onInitControlContent> (tv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @end
+    #
+
+    方法 创建 <公开 静态 类型 = QMUI选择对话框 注释 = "创建一个新的对话框." @嵌入式方法 = "">
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出对话框的窗口.">
+    {
+        @ new @dt<QMUI选择对话框>(new com.qmuiteam.qmui.widget.dialog.QMUIDialog.CheckBoxMessageDialogBuilder(@<窗口上下文>))
+    }
+
+    # 属性 ---
+
+    方法 内容 <公开 属性写 注释 = "设置对话框所欲显示的提示内容.">
+    参数 欲设置内容 <类型 = 文本型>
+    {
+        @ builder.setMessage(@<欲设置内容>);
+    }
+
+    方法 内容资源 <公开 属性写 注释 = "以文本资源设置对话框所欲显示的提示内容.">
+    参数 资源 <类型 = 文本资源>
+    {
+        @ builder.setMessage(@<资源>);
+    }
+
+    方法 选择状态 <公开 属性写 注释 = "指定此对话框中的选择框状态.">
+    参数 是否选中 <类型 = 逻辑型>
+    {
+        @ builder.setChecked(@<是否选中>);
+    }
+
+    方法 选择状态 <公开 属性读 类型 = 逻辑型 注释 = "获取此对话框中的选择框状态." @禁止流程检查 = 真>
+    {
+        @ return builder.isChecked();
+    }
+
+    方法 内容区最大高度 <公开 属性写 注释 = "设置内容区域最高的高度.">
+    参数 高度 <类型 = 整数>
+    {
+        @ builder.setContentAreaMaxHeight(@<高度>);
+    }
+
+    方法 标题 <公开 属性写 注释 = "设置对话框所欲显示的标题内容.">
+    参数 欲设置标题 <类型 = 文本型>
+    {
+        @ builder.setTitle(@<欲设置标题>);
+    }
+
+    方法 标题资源 <公开 属性写 注释 = "以文本资源设置对话框所欲显示的标题内容.">
+    参数 资源 <类型 = 文本资源>
+    {
+        @ builder.setTitle(@<资源>);
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在对话框边界之外触摸时关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许在对话框之外触摸的时候关闭对话框">
+    {
+        @ builder.setCanceledOnTouchOutside (@<启用>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭对话框">
+    {
+        @ builder.setCancelable (@<启用>);
+    }
+
+    方法 垂直布局按钮 <公开 属性写 注释 = "设置是否将对话框底部的操作按钮设置为垂直布局显示.">
+    参数 启用 <类型 = 逻辑型 注释 = "提供真则使用垂直布局,否则使用水平布局.">
+    {
+        @ builder.setActionContainerOrientation (@<启用> ? 1 : 0);
+    }
+
+    方法 按钮颜色过渡 <公开 属性写 注释 = "设置对话框底部的操作按钮被按下或禁用时是否启用自动过渡颜色.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ builder.setChangeAlphaForPressOrDisable (@<启用>);
+    }
+
+    # 方法 ---
+
+    方法 取环境对象 <公开 类型 = 安卓环境 注释 = "返回创建此对话框时所传入的上下文环境." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.getBaseContext()
+    }
+
+    方法 置按钮分隔线 <公开 注释 = "设置底部按钮启用分隔线并且配置其属性." @嵌入式方法 = "">
+    参数 厚度 <类型 = 整数 注释 = "欲显示分隔线的厚度.">
+    参数 颜色 <类型 = 整数 注释 = "欲显示分隔线的颜色.">
+    参数 起始位置 <类型 = 整数 注释 = "欲显示分隔线的起始位置.">
+    参数 结束位置 <类型 = 整数 注释 = "欲显示分隔线的结束位置.">
+    {
+        @ @sn<this>.builder.setActionDivider(@<厚度>, @<颜色>, @<起始位置>, @<结束位置>)
+    }
+
+    方法 添加简单按钮 <公开 注释 = "添加无图标正常类型的操作按钮到此对话框的底部.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<内容>, listener);
+    }
+
+    方法 添加图标按钮 <公开 注释 = "添加带图标正常类型的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, listener);
+    }
+
+    方法 添加按钮 <公开 注释 = "添加自定义的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 类型 <类型 = 整数 注释 = "请查看本类所提供的按钮类型常量." @默认值 = 按钮类型_自定>
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, @<类型>, listener);
+    }
+
+    方法 取标题组件 <公开 类型 = 文本框 注释 = "获取此对话框所使用的标题组件." @禁止流程检查 = 真>
+    {
+        @ if (volTitleView == null)
+        @     volTitleView = generateTextView(builder.getTitleView());
+        @ return volTitleView;
+    }
+
+    方法 显示 <公开 类型 = 对话框类 注释 = "创建并显示此对话框." 返回值注释 = "返回所创建的对话框对象." @禁止流程检查 = 真>
+    参数 样式 <类型 = 整数 注释 = "提供此对话框所欲使用的自定义样式,0则表示使用默认内置样式." @默认值 = 0>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog;
+        如果 (样式 > 0)
+        {
+            @ dialog = builder.create(@<样式>);
+            @ dialog.show();
+        }
+        否则
+        {
+            @ dialog = builder.show();
+        }
+        @ if (volDialog == null)
+        @     volDialog = new @dt<对话框类>(dialog);
+        @ dialog.setVolDialog(volDialog); //必须挂接过去,否则按钮点击无法回调火山对象.
+        @ return volDialog;
+    }
+
+    方法 按钮被单击 <公开 定义事件 类型 = 整数 注释 = "当对话框按钮被单击时将发送本事件.">
+    参数 对话框 <类型 = 对话框类 注释 = "返回被单击按钮所处的对话框.">
+    参数 索引 <类型 = 整数 注释 = "返回此按钮在对话框中的索引位置.">
+    参数 标记对象 <类型 = 对象类 注释 = "在创建按钮时所提供的标记对象.">
+}
+
+类 QMUI输入对话框 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个带编辑框的对话框." @禁止创建对象 = 真>
+{
+    常量 按钮类型_确认 <公开 类型 = 整数 值 = 0>
+    常量 按钮类型_取消 <公开 类型 = 整数 值 = 1>
+    常量 按钮类型_自定 <公开 类型 = 整数 值 = 2>
+
+    #
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # public com.qmuiteam.qmui.widget.dialog.QMUIDialog.EditTextDialogBuilder builder;
+    # private @dt<对话框类> volDialog;
+    # private @dt<文本框> volTitleView;
+    # private @dt<编辑框> volEditText;
+    # private @dt<图片框> volImageView;
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUIDialog.EditTextDialogBuilder bld) {
+    #     this.builder = bld;
+    # }
+    #
+    # @ private @dt<文本框> generateTextView(android.widget.TextView tv){
+    # @     @dt<文本框> objControl = new @dt<文本框> (tv.getContext(), tv);
+    # @     objControl.@an<onInitControlContent> (tv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @ private @dt<编辑框> generateEditText(android.widget.EditText tv){
+    # @     @dt<编辑框> objControl = new @dt<编辑框> (tv.getContext(), tv);
+    # @     objControl.@an<onInitControlContent> (tv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @ private @dt<图片框> generateImageView(android.widget.ImageView iv){
+    # @     @dt<图片框> objControl = new @dt<图片框> (iv.getContext(), iv);
+    # @     objControl.@an<onInitControlContent> (iv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @end
+    #
+
+    方法 创建 <公开 静态 类型 = QMUI输入对话框 注释 = "创建一个新的对话框." @嵌入式方法 = "">
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出对话框的窗口.">
+    {
+        @ new @dt<QMUI输入对话框>(new com.qmuiteam.qmui.widget.dialog.QMUIDialog.EditTextDialogBuilder(@<窗口上下文>))
+    }
+
+    # 属性 ---
+
+    方法 提示内容 <公开 属性写 注释 = "设置对话框中编辑框的提示内容.">
+    参数 欲设置内容 <类型 = 文本型>
+    {
+        @ builder.setPlaceholder(@<欲设置内容>);
+    }
+
+    方法 预设内容 <公开 属性写 注释 = "设置对话框中编辑框所欲显示的默认内容.">
+    参数 欲设置内容 <类型 = 文本型>
+    {
+        @ builder.setDefaultText(@<欲设置内容>);
+    }
+
+    方法 提示内容资源 <公开 属性写 注释 = "以文本资源设置对话框中编辑框的提示内容.">
+    参数 资源 <类型 = 文本资源>
+    {
+        @ builder.setPlaceholder(@<资源>);
+    }
+
+    方法 输入类型 <公开 属性写 注释 = "设置对话框中编辑框所欲使用的输入类型.">
+    参数 类型 <类型 = 整数 注释 = "提供所欲设置的内容输入类型值" 注释 = "输入类型值由\"输入类型\"类中的各个常量值组合而成,具体请常见该类的说明.">
+    {
+        @ builder.setInputType(@<类型>);
+    }
+
+    方法 内容区最大高度 <公开 属性写 注释 = "设置内容区域最高的高度.">
+    参数 高度 <类型 = 整数>
+    {
+        @ builder.setContentAreaMaxHeight(@<高度>);
+    }
+
+    方法 标题 <公开 属性写 注释 = "设置对话框所欲显示的标题内容.">
+    参数 欲设置标题 <类型 = 文本型>
+    {
+        @ builder.setTitle(@<欲设置标题>);
+    }
+
+    方法 标题资源 <公开 属性写 注释 = "以文本资源设置对话框所欲显示的标题内容.">
+    参数 资源 <类型 = 文本资源>
+    {
+        @ builder.setTitle(@<资源>);
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在对话框边界之外触摸时关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许在对话框之外触摸的时候关闭对话框">
+    {
+        @ builder.setCanceledOnTouchOutside (@<启用>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭对话框">
+    {
+        @ builder.setCancelable (@<启用>);
+    }
+
+    方法 垂直布局按钮 <公开 属性写 注释 = "设置是否将对话框底部的操作按钮设置为垂直布局显示.">
+    参数 启用 <类型 = 逻辑型 注释 = "提供真则使用垂直布局,否则使用水平布局.">
+    {
+        @ builder.setActionContainerOrientation (@<启用> ? 1 : 0);
+    }
+
+    方法 按钮颜色过渡 <公开 属性写 注释 = "设置对话框底部的操作按钮被按下或禁用时是否启用自动过渡颜色.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ builder.setChangeAlphaForPressOrDisable (@<启用>);
+    }
+
+    # 方法 ---
+
+    方法 取环境对象 <公开 类型 = 安卓环境 注释 = "返回创建此对话框时所传入的上下文环境." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.getBaseContext()
+    }
+
+    方法 置按钮分隔线 <公开 注释 = "设置底部按钮启用分隔线并且配置其属性." @嵌入式方法 = "">
+    参数 厚度 <类型 = 整数 注释 = "欲显示分隔线的厚度.">
+    参数 颜色 <类型 = 整数 注释 = "欲显示分隔线的颜色.">
+    参数 起始位置 <类型 = 整数 注释 = "欲显示分隔线的起始位置.">
+    参数 结束位置 <类型 = 整数 注释 = "欲显示分隔线的结束位置.">
+    {
+        @ @sn<this>.builder.setActionDivider(@<厚度>, @<颜色>, @<起始位置>, @<结束位置>)
+    }
+
+    方法 添加简单按钮 <公开 注释 = "添加无图标正常类型的操作按钮到此对话框的底部.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<内容>, listener);
+    }
+
+    方法 添加图标按钮 <公开 注释 = "添加带图标正常类型的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, listener);
+    }
+
+    方法 添加按钮 <公开 注释 = "添加自定义的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 类型 <类型 = 整数 注释 = "请查看本类所提供的按钮类型常量." @默认值 = 按钮类型_自定>
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, @<类型>, listener);
+    }
+
+    方法 取标题组件 <公开 类型 = 文本框 注释 = "获取此对话框所使用的标题组件." @禁止流程检查 = 真>
+    {
+        @ if (volTitleView == null)
+        @     volTitleView = generateTextView(builder.getTitleView());
+        @ return volTitleView;
+    }
+
+    方法 取右侧图片框 <公开 类型 = 图片框 注释 = "返回显示在编辑框右侧的图片框对象." @禁止流程检查 = 真>
+    {
+        @ if (volImageView == null)
+        @     volImageView = generateImageView(builder.getRightImageView());
+        @ return volImageView;
+    }
+
+    方法 取编辑框组件 <公开 类型 = 编辑框 注释 = "返回编辑框组件对象." @禁止流程检查 = 真>
+    {
+        @ if (volEditText == null)
+        @     volEditText = generateEditText(builder.getEditText());
+        @ return volEditText;
+    }
+
+    方法 显示 <公开 类型 = 对话框类 注释 = "创建并显示此对话框." 返回值注释 = "返回所创建的对话框对象." @禁止流程检查 = 真>
+    参数 样式 <类型 = 整数 注释 = "提供此对话框所欲使用的自定义样式,0则表示使用默认内置样式." @默认值 = 0>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog;
+        如果 (样式 > 0)
+        {
+            @ dialog = builder.create(@<样式>);
+            @ dialog.show();
+        }
+        否则
+        {
+            @ dialog = builder.show();
+        }
+        @ if (volDialog == null)
+        @     volDialog = new @dt<对话框类>(dialog);
+        @ dialog.setVolDialog(volDialog); //必须挂接过去,否则按钮点击无法回调火山对象.
+        @ return volDialog;
+    }
+
+    方法 按钮被单击 <公开 定义事件 类型 = 整数 注释 = "当对话框按钮被单击时将发送本事件.">
+    参数 对话框 <类型 = 对话框类 注释 = "返回被单击按钮所处的对话框.">
+    参数 索引 <类型 = 整数 注释 = "返回此按钮在对话框中的索引位置.">
+    参数 标记对象 <类型 = 对象类 注释 = "在创建按钮时所提供的标记对象.">
+}
+
+类 QMUI菜单对话框 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个菜单列表类型的对话框." @禁止创建对象 = 真>
+{
+    常量 按钮类型_确认 <公开 类型 = 整数 值 = 0>
+    常量 按钮类型_取消 <公开 类型 = 整数 值 = 1>
+    常量 按钮类型_自定 <公开 类型 = 整数 值 = 2>
+
+    #
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # public com.qmuiteam.qmui.widget.dialog.QMUIDialog.MenuDialogBuilder builder;
+    # private @dt<对话框类> volDialog;
+    # private @dt<文本框> volTitleView;
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUIDialog.MenuDialogBuilder bld) {
+    #     this.builder = bld;
+    # }
+    #
+    # @ private @dt<文本框> generateTextView(android.widget.TextView tv){
+    # @     @dt<文本框> objControl = new @dt<文本框> (tv.getContext(), tv);
+    # @     objControl.@an<onInitControlContent> (tv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @end
+    #
+
+    方法 创建 <公开 静态 类型 = QMUI菜单对话框 注释 = "创建一个新的对话框." @嵌入式方法 = "">
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出对话框的窗口.">
+    {
+        @ new @dt<QMUI菜单对话框>(new com.qmuiteam.qmui.widget.dialog.QMUIDialog.MenuDialogBuilder(@<窗口上下文>))
+    }
+
+    # 属性 ---
+
+    方法 内容区最大高度 <公开 属性写 注释 = "设置内容区域最高的高度.">
+    参数 高度 <类型 = 整数>
+    {
+        @ builder.setContentAreaMaxHeight(@<高度>);
+    }
+
+    方法 标题 <公开 属性写 注释 = "设置对话框所欲显示的标题内容.">
+    参数 欲设置标题 <类型 = 文本型>
+    {
+        @ builder.setTitle(@<欲设置标题>);
+    }
+
+    方法 标题资源 <公开 属性写 注释 = "以文本资源设置对话框所欲显示的标题内容.">
+    参数 资源 <类型 = 文本资源>
+    {
+        @ builder.setTitle(@<资源>);
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在对话框边界之外触摸时关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许在对话框之外触摸的时候关闭对话框">
+    {
+        @ builder.setCanceledOnTouchOutside (@<启用>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭对话框">
+    {
+        @ builder.setCancelable (@<启用>);
+    }
+
+    方法 垂直布局按钮 <公开 属性写 注释 = "设置是否将对话框底部的操作按钮设置为垂直布局显示.">
+    参数 启用 <类型 = 逻辑型 注释 = "提供真则使用垂直布局,否则使用水平布局.">
+    {
+        @ builder.setActionContainerOrientation (@<启用> ? 1 : 0);
+    }
+
+    方法 按钮颜色过渡 <公开 属性写 注释 = "设置对话框底部的操作按钮被按下或禁用时是否启用自动过渡颜色.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ builder.setChangeAlphaForPressOrDisable (@<启用>);
+    }
+
+    # 方法 ---
+
+    方法 添加项目 <公开 注释 = "添加菜单项目到此对话框中.">
+    参数 内容 <类型 = 文本型 注释 = "提供表项的内容文本.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此表项被按下的事件." 注释 = "如果为真,表项被单击后不会关闭对话框并且发送菜单项被单击的事件." 注释 = "如果为假,表项被单击后会自动关闭此对话框且不发送菜单项被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此表项的标记对象,表项(菜单项)被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ android.content.DialogInterface.OnClickListener listener = new android.content.DialogInterface.OnClickListener(){
+        @     @Override
+        @     public void onClick(android.content.DialogInterface dialog, int index){
+        @         if (@<监听事件>){
+        @             @<选择项被单击>((@dt<对话框类>)((com.qmuiteam.qmui.widget.dialog.QMUIDialog)dialog).getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addItem(@<内容>, listener);
+    }
+
+    方法 清空项目 <公开 注释 = "清空已添加的所有菜单项." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.clear()
+    }
+
+    方法 取环境对象 <公开 类型 = 安卓环境 注释 = "返回创建此对话框时所传入的上下文环境." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.getBaseContext()
+    }
+
+    方法 置按钮分隔线 <公开 注释 = "设置底部按钮启用分隔线并且配置其属性." @嵌入式方法 = "">
+    参数 厚度 <类型 = 整数 注释 = "欲显示分隔线的厚度.">
+    参数 颜色 <类型 = 整数 注释 = "欲显示分隔线的颜色.">
+    参数 起始位置 <类型 = 整数 注释 = "欲显示分隔线的起始位置.">
+    参数 结束位置 <类型 = 整数 注释 = "欲显示分隔线的结束位置.">
+    {
+        @ @sn<this>.builder.setActionDivider(@<厚度>, @<颜色>, @<起始位置>, @<结束位置>)
+    }
+
+    方法 添加简单按钮 <公开 注释 = "添加无图标正常类型的操作按钮到此对话框的底部.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<内容>, listener);
+    }
+
+    方法 添加图标按钮 <公开 注释 = "添加带图标正常类型的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, listener);
+    }
+
+    方法 添加按钮 <公开 注释 = "添加自定义的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 类型 <类型 = 整数 注释 = "请查看本类所提供的按钮类型常量." @默认值 = 按钮类型_自定>
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, @<类型>, listener);
+    }
+
+    方法 取标题组件 <公开 类型 = 文本框 注释 = "获取此对话框所使用的标题组件." @禁止流程检查 = 真>
+    {
+        @ if (volTitleView == null)
+        @     volTitleView = generateTextView(builder.getTitleView());
+        @ return volTitleView;
+    }
+
+    方法 显示 <公开 类型 = 对话框类 注释 = "创建并显示此对话框." 返回值注释 = "返回所创建的对话框对象." @禁止流程检查 = 真>
+    参数 样式 <类型 = 整数 注释 = "提供此对话框所欲使用的自定义样式,0则表示使用默认内置样式." @默认值 = 0>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog;
+        如果 (样式 > 0)
+        {
+            @ dialog = builder.create(@<样式>);
+            @ dialog.show();
+        }
+        否则
+        {
+            @ dialog = builder.show();
+        }
+        @ if (volDialog == null)
+        @     volDialog = new @dt<对话框类>(dialog);
+        @ dialog.setVolDialog(volDialog); //必须挂接过去,否则按钮点击无法回调火山对象.
+        @ return volDialog;
+    }
+
+    方法 按钮被单击 <公开 定义事件 类型 = 整数 注释 = "当对话框按钮被单击时将发送本事件.">
+    参数 对话框 <类型 = 对话框类 注释 = "返回被单击按钮所处的对话框.">
+    参数 索引 <类型 = 整数 注释 = "返回此按钮在对话框中的索引位置.">
+    参数 标记对象 <类型 = 对象类 注释 = "在创建按钮时所提供的标记对象.">
+
+    方法 选择项被单击 <公开 定义事件 类型 = 整数 注释 = "当对话框中的菜单项被单击时将发送本事件.">
+    参数 对话框 <类型 = 对话框类 注释 = "返回被单击表项所处的对话框.">
+    参数 索引 <类型 = 整数 注释 = "返回此表项在对话框中的索引位置.">
+    参数 标记对象 <类型 = 对象类 注释 = "在创建表项时所提供的标记对象.">
+}
+
+类 QMUI单选对话框 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个单选菜单类型的对话框." @禁止创建对象 = 真>
+{
+    常量 按钮类型_确认 <公开 类型 = 整数 值 = 0>
+    常量 按钮类型_取消 <公开 类型 = 整数 值 = 1>
+    常量 按钮类型_自定 <公开 类型 = 整数 值 = 2>
+
+    #
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # public com.qmuiteam.qmui.widget.dialog.QMUIDialog.CheckableDialogBuilder builder;
+    # private @dt<对话框类> volDialog;
+    # private @dt<文本框> volTitleView;
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUIDialog.CheckableDialogBuilder bld) {
+    #     this.builder = bld;
+    # }
+    #
+    # @ private @dt<文本框> generateTextView(android.widget.TextView tv){
+    # @     @dt<文本框> objControl = new @dt<文本框> (tv.getContext(), tv);
+    # @     objControl.@an<onInitControlContent> (tv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @end
+    #
+
+    方法 创建 <公开 静态 类型 = QMUI单选对话框 注释 = "创建一个新的对话框." @嵌入式方法 = "">
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出对话框的窗口.">
+    {
+        @ new @dt<QMUI单选对话框>(new com.qmuiteam.qmui.widget.dialog.QMUIDialog.CheckableDialogBuilder(@<窗口上下文>))
+    }
+
+    # 属性 ---
+
+    方法 内容区最大高度 <公开 属性写 注释 = "设置内容区域最高的高度.">
+    参数 高度 <类型 = 整数>
+    {
+        @ builder.setContentAreaMaxHeight(@<高度>);
+    }
+
+    方法 标题 <公开 属性写 注释 = "设置对话框所欲显示的标题内容.">
+    参数 欲设置标题 <类型 = 文本型>
+    {
+        @ builder.setTitle(@<欲设置标题>);
+    }
+
+    方法 标题资源 <公开 属性写 注释 = "以文本资源设置对话框所欲显示的标题内容.">
+    参数 资源 <类型 = 文本资源>
+    {
+        @ builder.setTitle(@<资源>);
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在对话框边界之外触摸时关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许在对话框之外触摸的时候关闭对话框">
+    {
+        @ builder.setCanceledOnTouchOutside (@<启用>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭对话框">
+    {
+        @ builder.setCancelable (@<启用>);
+    }
+
+    方法 垂直布局按钮 <公开 属性写 注释 = "设置是否将对话框底部的操作按钮设置为垂直布局显示.">
+    参数 启用 <类型 = 逻辑型 注释 = "提供真则使用垂直布局,否则使用水平布局.">
+    {
+        @ builder.setActionContainerOrientation (@<启用> ? 1 : 0);
+    }
+
+    方法 按钮颜色过渡 <公开 属性写 注释 = "设置对话框底部的操作按钮被按下或禁用时是否启用自动过渡颜色.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ builder.setChangeAlphaForPressOrDisable (@<启用>);
+    }
+
+    方法 现行选中项 <公开 属性写 注释 = "设置单选对话框默认选中项.">
+    参数 索引 <类型 = 整数 注释 = "-1则表示无选中项.">
+    {
+        @ builder.setCheckedIndex(@<索引>);
+    }
+
+    方法 现行选中项 <公开 属性读 类型 = 整数 注释 = "获取单选对话框当前选择的项目索引." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.getCheckedIndex()
+    }
+
+    # 方法 ---
+
+    方法 添加项目 <公开 注释 = "添加菜单项目到此对话框中.">
+    参数 内容 <类型 = 文本型 注释 = "提供表项的内容文本.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此表项被按下的事件." 注释 = "如果为真,表项被单击后不会关闭对话框并且发送菜单项被单击的事件." 注释 = "如果为假,表项被单击后会自动关闭此对话框且不发送菜单项被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此表项的标记对象,表项(菜单项)被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ android.content.DialogInterface.OnClickListener listener = new android.content.DialogInterface.OnClickListener(){
+        @     @Override
+        @     public void onClick(android.content.DialogInterface dialog, int index){
+        @         if (@<监听事件>){
+        @             @<选择项被单击>((@dt<对话框类>)((com.qmuiteam.qmui.widget.dialog.QMUIDialog)dialog).getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addItem(@<内容>, listener);
+    }
+
+    方法 清空项目 <公开 注释 = "清空已添加的所有菜单项." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.clear()
+    }
+
+    方法 取环境对象 <公开 类型 = 安卓环境 注释 = "返回创建此对话框时所传入的上下文环境." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.getBaseContext()
+    }
+
+    方法 置按钮分隔线 <公开 注释 = "设置底部按钮启用分隔线并且配置其属性." @嵌入式方法 = "">
+    参数 厚度 <类型 = 整数 注释 = "欲显示分隔线的厚度.">
+    参数 颜色 <类型 = 整数 注释 = "欲显示分隔线的颜色.">
+    参数 起始位置 <类型 = 整数 注释 = "欲显示分隔线的起始位置.">
+    参数 结束位置 <类型 = 整数 注释 = "欲显示分隔线的结束位置.">
+    {
+        @ @sn<this>.builder.setActionDivider(@<厚度>, @<颜色>, @<起始位置>, @<结束位置>)
+    }
+
+    方法 添加简单按钮 <公开 注释 = "添加无图标正常类型的操作按钮到此对话框的底部.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<内容>, listener);
+    }
+
+    方法 添加图标按钮 <公开 注释 = "添加带图标正常类型的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, listener);
+    }
+
+    方法 添加按钮 <公开 注释 = "添加自定义的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 类型 <类型 = 整数 注释 = "请查看本类所提供的按钮类型常量." @默认值 = 按钮类型_自定>
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, @<类型>, listener);
+    }
+
+    方法 取标题组件 <公开 类型 = 文本框 注释 = "获取此对话框所使用的标题组件." @禁止流程检查 = 真>
+    {
+        @ if (volTitleView == null)
+        @     volTitleView = generateTextView(builder.getTitleView());
+        @ return volTitleView;
+    }
+
+    方法 显示 <公开 类型 = 对话框类 注释 = "创建并显示此对话框." 返回值注释 = "返回所创建的对话框对象." @禁止流程检查 = 真>
+    参数 样式 <类型 = 整数 注释 = "提供此对话框所欲使用的自定义样式,0则表示使用默认内置样式." @默认值 = 0>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog;
+        如果 (样式 > 0)
+        {
+            @ dialog = builder.create(@<样式>);
+            @ dialog.show();
+        }
+        否则
+        {
+            @ dialog = builder.show();
+        }
+        @ if (volDialog == null)
+        @     volDialog = new @dt<对话框类>(dialog);
+        @ dialog.setVolDialog(volDialog); //必须挂接过去,否则按钮点击无法回调火山对象.
+        @ return volDialog;
+    }
+
+    方法 按钮被单击 <公开 定义事件 类型 = 整数 注释 = "当对话框按钮被单击时将发送本事件.">
+    参数 对话框 <类型 = 对话框类 注释 = "返回被单击按钮所处的对话框.">
+    参数 索引 <类型 = 整数 注释 = "返回此按钮在对话框中的索引位置.">
+    参数 标记对象 <类型 = 对象类 注释 = "在创建按钮时所提供的标记对象.">
+
+    方法 选择项被单击 <公开 定义事件 类型 = 整数 注释 = "当对话框中的选择项被单击时将发送本事件.">
+    参数 对话框 <类型 = 对话框类 注释 = "返回被单击表项所处的对话框.">
+    参数 索引 <类型 = 整数 注释 = "返回此表项在对话框中的索引位置.">
+    参数 标记对象 <类型 = 对象类 注释 = "在创建表项时所提供的标记对象.">
+}
+
+类 QMUI多选对话框 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个多选菜单类型的对话框." @禁止创建对象 = 真>
+{
+    常量 按钮类型_确认 <公开 类型 = 整数 值 = 0>
+    常量 按钮类型_取消 <公开 类型 = 整数 值 = 1>
+    常量 按钮类型_自定 <公开 类型 = 整数 值 = 2>
+
+    #
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # public com.qmuiteam.qmui.widget.dialog.QMUIDialog.MultiCheckableDialogBuilder builder;
+    # private @dt<对话框类> volDialog;
+    # private @dt<文本框> volTitleView;
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUIDialog.MultiCheckableDialogBuilder bld) {
+    #     this.builder = bld;
+    # }
+    #
+    # @ private @dt<文本框> generateTextView(android.widget.TextView tv){
+    # @     @dt<文本框> objControl = new @dt<文本框> (tv.getContext(), tv);
+    # @     objControl.@an<onInitControlContent> (tv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @end
+    #
+
+    方法 创建 <公开 静态 类型 = QMUI多选对话框 注释 = "创建一个新的对话框." @嵌入式方法 = "">
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出对话框的窗口.">
+    {
+        @ new @dt<QMUI多选对话框>(new com.qmuiteam.qmui.widget.dialog.QMUIDialog.MultiCheckableDialogBuilder(@<窗口上下文>))
+    }
+
+    # 属性 ---
+
+    方法 内容区最大高度 <公开 属性写 注释 = "设置内容区域最高的高度.">
+    参数 高度 <类型 = 整数>
+    {
+        @ builder.setContentAreaMaxHeight(@<高度>);
+    }
+
+    方法 标题 <公开 属性写 注释 = "设置对话框所欲显示的标题内容.">
+    参数 欲设置标题 <类型 = 文本型>
+    {
+        @ builder.setTitle(@<欲设置标题>);
+    }
+
+    方法 标题资源 <公开 属性写 注释 = "以文本资源设置对话框所欲显示的标题内容.">
+    参数 资源 <类型 = 文本资源>
+    {
+        @ builder.setTitle(@<资源>);
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在对话框边界之外触摸时关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许在对话框之外触摸的时候关闭对话框">
+    {
+        @ builder.setCanceledOnTouchOutside (@<启用>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭对话框">
+    {
+        @ builder.setCancelable (@<启用>);
+    }
+
+    方法 垂直布局按钮 <公开 属性写 注释 = "设置是否将对话框底部的操作按钮设置为垂直布局显示.">
+    参数 启用 <类型 = 逻辑型 注释 = "提供真则使用垂直布局,否则使用水平布局.">
+    {
+        @ builder.setActionContainerOrientation (@<启用> ? 1 : 0);
+    }
+
+    方法 按钮颜色过渡 <公开 属性写 注释 = "设置对话框底部的操作按钮被按下或禁用时是否启用自动过渡颜色.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ builder.setChangeAlphaForPressOrDisable (@<启用>);
+    }
+
+    # 方法 ---
+
+    方法 添加项目 <公开 注释 = "添加菜单项目到此对话框中,最多支持32个项目.">
+    参数 内容 <类型 = 文本型 注释 = "提供表项的内容文本.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此表项被按下的事件." 注释 = "如果为真,表项被单击后不会关闭对话框并且发送菜单项被单击的事件." 注释 = "如果为假,表项被单击后会自动关闭此对话框且不发送菜单项被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此表项的标记对象,表项(菜单项)被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ android.content.DialogInterface.OnClickListener listener = new android.content.DialogInterface.OnClickListener(){
+        @     @Override
+        @     public void onClick(android.content.DialogInterface dialog, int index){
+        @         if (@<监听事件>){
+        @             @<选择项被单击>((@dt<对话框类>)((com.qmuiteam.qmui.widget.dialog.QMUIDialog)dialog).getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addItem(@<内容>, listener);
+    }
+
+    方法 清空项目 <公开 注释 = "清空已添加的所有菜单项." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.clear()
+    }
+
+    方法 取环境对象 <公开 类型 = 安卓环境 注释 = "返回创建此对话框时所传入的上下文环境." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.getBaseContext()
+    }
+
+    方法 置现行选中项 <公开 注释 = "设置多选对话框默认选中项,例如:提供[1,3],则表示索引1和3被选中." @嵌入式方法 = "">
+    参数 索引数组 <类型 = "整数 []">
+    {
+        @ @sn<this>.builder.setCheckedItems(@<索引数组>)
+    }
+
+    方法 取现行选中项 <公开 类型 = "整数[]" 注释 = "获取多选对话框当前所有被选择的项目索引." 返回值注释 = "例如索引1和3被选中,将返回数组[1,3]." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.getCheckedItemIndexes()
+    }
+
+    方法 置按钮分隔线 <公开 注释 = "设置底部按钮启用分隔线并且配置其属性." @嵌入式方法 = "">
+    参数 厚度 <类型 = 整数 注释 = "欲显示分隔线的厚度.">
+    参数 颜色 <类型 = 整数 注释 = "欲显示分隔线的颜色.">
+    参数 起始位置 <类型 = 整数 注释 = "欲显示分隔线的起始位置.">
+    参数 结束位置 <类型 = 整数 注释 = "欲显示分隔线的结束位置.">
+    {
+        @ @sn<this>.builder.setActionDivider(@<厚度>, @<颜色>, @<起始位置>, @<结束位置>)
+    }
+
+    方法 添加简单按钮 <公开 注释 = "添加无图标正常类型的操作按钮到此对话框的底部.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<内容>, listener);
+    }
+
+    方法 添加图标按钮 <公开 注释 = "添加带图标正常类型的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, listener);
+    }
+
+    方法 添加按钮 <公开 注释 = "添加自定义的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 类型 <类型 = 整数 注释 = "请查看本类所提供的按钮类型常量." @默认值 = 按钮类型_自定>
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, @<类型>, listener);
+    }
+
+    方法 取标题组件 <公开 类型 = 文本框 注释 = "获取此对话框所使用的标题组件." @禁止流程检查 = 真>
+    {
+        @ if (volTitleView == null)
+        @     volTitleView = generateTextView(builder.getTitleView());
+        @ return volTitleView;
+    }
+
+    方法 显示 <公开 类型 = 对话框类 注释 = "创建并显示此对话框." 返回值注释 = "返回所创建的对话框对象." @禁止流程检查 = 真>
+    参数 样式 <类型 = 整数 注释 = "提供此对话框所欲使用的自定义样式,0则表示使用默认内置样式." @默认值 = 0>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog;
+        如果 (样式 > 0)
+        {
+            @ dialog = builder.create(@<样式>);
+            @ dialog.show();
+        }
+        否则
+        {
+            @ dialog = builder.show();
+        }
+        @ if (volDialog == null)
+        @     volDialog = new @dt<对话框类>(dialog);
+        @ dialog.setVolDialog(volDialog); //必须挂接过去,否则按钮点击无法回调火山对象.
+        @ return volDialog;
+    }
+
+    方法 按钮被单击 <公开 定义事件 类型 = 整数 注释 = "当对话框按钮被单击时将发送本事件.">
+    参数 对话框 <类型 = 对话框类 注释 = "返回被单击按钮所处的对话框.">
+    参数 索引 <类型 = 整数 注释 = "返回此按钮在对话框中的索引位置.">
+    参数 标记对象 <类型 = 对象类 注释 = "在创建按钮时所提供的标记对象.">
+
+    方法 选择项被单击 <公开 定义事件 类型 = 整数 注释 = "当对话框中的选择项被单击时将发送本事件.">
+    参数 对话框 <类型 = 对话框类 注释 = "返回被单击表项所处的对话框.">
+    参数 索引 <类型 = 整数 注释 = "返回此表项在对话框中的索引位置.">
+    参数 标记对象 <类型 = 对象类 注释 = "在创建表项时所提供的标记对象.">
+}
+
+类 QMUI自定义对话框 <公开 基础类 = 标记类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个可自定义内容布局的对话框." @禁止创建对象 = 真>
+{
+    常量 按钮类型_确认 <公开 类型 = 整数 值 = 0>
+    常量 按钮类型_取消 <公开 类型 = 整数 值 = 1>
+    常量 按钮类型_自定 <公开 类型 = 整数 值 = 2>
+
+    #
+    # 本地代码 ---
+    #
+    # @begin
+    #
+    # public com.qmuiteam.qmui.widget.dialog.QMUIDialog.CustomDialogBuilder builder;
+    # private @dt<对话框类> volDialog;
+    # private @dt<文本框> volTitleView;
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.dialog.QMUIDialog.CustomDialogBuilder bld) {
+    #     this.builder = bld;
+    # }
+    #
+    # @ private @dt<文本框> generateTextView(android.widget.TextView tv){
+    # @     @dt<文本框> objControl = new @dt<文本框> (tv.getContext(), tv);
+    # @     objControl.@an<onInitControlContent> (tv.getContext(), null);
+    # @     return objControl;
+    # @ }
+    #
+    # @end
+    #
+
+    方法 创建 <公开 静态 类型 = QMUI自定义对话框 注释 = "创建一个新的对话框." @嵌入式方法 = "">
+    参数 窗口上下文 <类型 = 安卓窗口 注释 = "欲弹出对话框的窗口.">
+    {
+        @ new @dt<QMUI自定义对话框>(new com.qmuiteam.qmui.widget.dialog.QMUIDialog.CustomDialogBuilder(@<窗口上下文>))
+    }
+
+    # 属性 ---
+
+    方法 内容区最大高度 <公开 属性写 注释 = "设置内容区域最高的高度.">
+    参数 高度 <类型 = 整数>
+    {
+        @ builder.setContentAreaMaxHeight(@<高度>);
+    }
+
+    方法 标题 <公开 属性写 注释 = "设置对话框所欲显示的标题内容.">
+    参数 欲设置标题 <类型 = 文本型>
+    {
+        @ builder.setTitle(@<欲设置标题>);
+    }
+
+    方法 标题资源 <公开 属性写 注释 = "以文本资源设置对话框所欲显示的标题内容.">
+    参数 资源 <类型 = 文本资源>
+    {
+        @ builder.setTitle(@<资源>);
+    }
+
+    方法 界外触摸关闭 <公开 属性写 注释 = "设置是否在对话框边界之外触摸时关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许在对话框之外触摸的时候关闭对话框">
+    {
+        @ builder.setCanceledOnTouchOutside (@<启用>);
+    }
+
+    方法 退回键关闭 <公开 属性写 注释 = "设置是否在点击安卓系统退回键的时候关闭对话框">
+    参数 启用 <类型 = 逻辑型 注释 = "设置是否允许点击安卓系统退回键的时候关闭对话框">
+    {
+        @ builder.setCancelable (@<启用>);
+    }
+
+    方法 垂直布局按钮 <公开 属性写 注释 = "设置是否将对话框底部的操作按钮设置为垂直布局显示.">
+    参数 启用 <类型 = 逻辑型 注释 = "提供真则使用垂直布局,否则使用水平布局.">
+    {
+        @ builder.setActionContainerOrientation (@<启用> ? 1 : 0);
+    }
+
+    方法 按钮颜色过渡 <公开 属性写 注释 = "设置对话框底部的操作按钮被按下或禁用时是否启用自动过渡颜色.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ builder.setChangeAlphaForPressOrDisable (@<启用>);
+    }
+
+    方法 布局内容 <公开 属性写 注释 = "设置此对话框所欲使用的内容布局.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ builder.setLayout(@<组件>.GetView());
+    }
+
+    # 方法 ---
+
+    方法 取环境对象 <公开 类型 = 安卓环境 注释 = "返回创建此对话框时所传入的上下文环境." @嵌入式方法 = "">
+    {
+        @ @sn<this>.builder.getBaseContext()
+    }
+
+    方法 置按钮分隔线 <公开 注释 = "设置底部按钮启用分隔线并且配置其属性." @嵌入式方法 = "">
+    参数 厚度 <类型 = 整数 注释 = "欲显示分隔线的厚度.">
+    参数 颜色 <类型 = 整数 注释 = "欲显示分隔线的颜色.">
+    参数 起始位置 <类型 = 整数 注释 = "欲显示分隔线的起始位置.">
+    参数 结束位置 <类型 = 整数 注释 = "欲显示分隔线的结束位置.">
+    {
+        @ @sn<this>.builder.setActionDivider(@<厚度>, @<颜色>, @<起始位置>, @<结束位置>)
+    }
+
+    方法 添加简单按钮 <公开 注释 = "添加无图标正常类型的操作按钮到此对话框的底部.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<内容>, listener);
+    }
+
+    方法 添加图标按钮 <公开 注释 = "添加带图标正常类型的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, listener);
+    }
+
+    方法 添加按钮 <公开 注释 = "添加自定义的操作按钮到此对话框的底部.">
+    参数 图标 <类型 = 可绘制资源 注释 = "提供所欲设置此按钮的图标.">
+    参数 内容 <类型 = 文本型 注释 = "按钮的标题内容.">
+    参数 类型 <类型 = 整数 注释 = "请查看本类所提供的按钮类型常量." @默认值 = 按钮类型_自定>
+    参数 监听事件 <类型 = 逻辑型 注释 = "是否监听此按钮被按下的事件." 注释 = "如果为真,按钮被单击后不会关闭对话框并且发送按钮被单击的事件." 注释 = "如果为假,按钮被单击后会自动关闭此对话框且不发送按钮被单击事件."
+            @默认值 = 真 @常量参数 = 真>
+    参数 标记对象 <类型 = 对象类 注释 = "如果监听事件为真,设置此按钮的标记对象,按钮被单击时的事件将返回该对象." @默认值 = 空对象 @常量参数 = 真>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener listener = new com.qmuiteam.qmui.widget.dialog.QMUIDialogAction.ActionListener(){
+        @     @Override
+        @     public void onClick(com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog, int index){
+        @         if (@<监听事件>){
+        @             @<按钮被单击>((@dt<对话框类>)dialog.getVolDialog(), index, @<标记对象>);
+        @         }else{
+        @             dialog.dismiss(); //不发送事件,自动dismiss.
+        @         }
+        @     }
+        @ };
+        @ builder.addAction(@<图标>, @<内容>, @<类型>, listener);
+    }
+
+    方法 取标题组件 <公开 类型 = 文本框 注释 = "获取此对话框所使用的标题组件." @禁止流程检查 = 真>
+    {
+        @ if (volTitleView == null)
+        @     volTitleView = generateTextView(builder.getTitleView());
+        @ return volTitleView;
+    }
+
+    方法 显示 <公开 类型 = 对话框类 注释 = "创建并显示此对话框." 返回值注释 = "返回所创建的对话框对象." @禁止流程检查 = 真>
+    参数 样式 <类型 = 整数 注释 = "提供此对话框所欲使用的自定义样式,0则表示使用默认内置样式." @默认值 = 0>
+    {
+        @ com.qmuiteam.qmui.widget.dialog.QMUIDialog dialog;
+        如果 (样式 > 0)
+        {
+            @ dialog = builder.create(@<样式>);
+            @ dialog.show();
+        }
+        否则
+        {
+            @ dialog = builder.show();
+        }
+        @ if (volDialog == null)
+        @     volDialog = new @dt<对话框类>(dialog);
+        @ dialog.setVolDialog(volDialog); //必须挂接过去,否则按钮点击无法回调火山对象.
+        @ return volDialog;
+    }
+
+    方法 按钮被单击 <公开 定义事件 类型 = 整数 注释 = "当对话框按钮被单击时将发送本事件.">
+    参数 对话框 <类型 = 对话框类 注释 = "返回被单击按钮所处的对话框.">
+    参数 索引 <类型 = 整数 注释 = "返回此按钮在对话框中的索引位置.">
+    参数 标记对象 <类型 = 对象类 注释 = "在创建按钮时所提供的标记对象.">
+}
+
+类 QMUI图片框 <公开 基础类 = 图片框 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "提供为图片添加圆角,边框,点击效果,剪裁到圆形或其他形状等功能的图片框." 折叠 编辑时信息 = "9BFF6, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.QMUIRadiusImageView\ncategory = \"QMUI基本组件\"\nself\n{\n    attr\n    {\n        name = app.qmui_border_width\n        shown_name = \"边框宽度\"\n        desc = \"指定图片框的边框宽度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_border_color\n        shown_name = \"边框颜色\"\n        desc = \"指定图片框的边框颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_selected_border_width\n        shown_name = \"选中边框宽度\"\n        desc = \"指定图片框在选中态时的边框宽度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_selected_border_color\n        shown_name = \"选中边框颜色\"\n        desc = \"指定图片框在选中态时的边框颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_selected_mask_color\n        shown_name = \"选中覆盖颜色\"\n        desc = \"指定图片框在选中态时的所欲覆盖的颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_is_touch_select_mode_enabled\n        shown_name = \"支持选中态\"\n        desc = \"指定图片框是否支持选中态\"\n        data_type = boolean\n    }\n    attr\n    {\n        name = app.qmui_is_circle\n        shown_name = \"启用圆形剪切\"\n        desc = \"指定图片框是否启用圆形剪切图片\"\n        data_type = boolean\n    }\n    attr\n    {\n        name = app.qmui_is_oval\n        shown_name = \"启用椭圆剪切\"\n        desc = \"指定图片框是否启用椭圆剪切图片\"\n        data_type = boolean\n    }\n    attr\n    {\n        name = app.qmui_corner_radius\n        shown_name = \"圆角半径\"\n        desc = \"指定图片框四个角的圆角半径\"\n        data_type = double\n        detail_type = dim\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI图片框, QMUIRadiusImageView, com.qmuiteam.qmui.widget.QMUIRadiusImageView)
+    #
+
+    方法 边框宽度 <公开 属性写 注释 = "指定图片框所欲使用的边框宽度.">
+    参数 宽度 <类型 = 整数 注释 = "单位:像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIRadiusImageView().setBorderWidth(@<宽度>) )
+    }
+
+    方法 边框宽度 <公开 属性读 类型 = 整数 注释 = "获取图片框所使用的边框宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIRadiusImageView().getBorderWidth()
+    }
+
+    方法 边框颜色 <公开 属性写 注释 = "指定图片框所欲使用的边框颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIRadiusImageView().setBorderColor(@<颜色>) )
+    }
+
+    方法 边框颜色 <公开 属性读 类型 = 整数 注释 = "获取图片框所使用的边框颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIRadiusImageView().getBorderColor()
+    }
+
+    方法 圆角半径 <公开 属性写 注释 = "指定图片框所欲使用的圆角半径.">
+    参数 半径 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIRadiusImageView().setCornerRadius(@<半径>) )
+    }
+
+    方法 圆角半径 <公开 属性读 类型 = 整数 注释 = "获取图片框所使用的圆角半径." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIRadiusImageView().getCornerRadius()
+    }
+
+    方法 选中边框颜色 <公开 属性写 注释 = "指定图片框在被选中(按下时)所欲使用的边框颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIRadiusImageView().setSelectedBorderColor(@<颜色>) )
+    }
+
+    方法 选中边框颜色 <公开 属性读 类型 = 整数 注释 = "获取图片框在被选中(按下时)所使用的边框颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIRadiusImageView().getSelectedBorderColor()
+    }
+
+    方法 选中边框宽度 <公开 属性写 注释 = "指定图片框在被选中(按下时)所欲使用的边框宽度.">
+    参数 宽度 <类型 = 整数 注释 = "单位:像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIRadiusImageView().setSelectedBorderWidth(@<宽度>) )
+    }
+
+    方法 选中边框宽度 <公开 属性读 类型 = 整数 注释 = "获取图片框在被选中(按下时)所使用的边框宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIRadiusImageView().getSelectedBorderWidth()
+    }
+
+    方法 选中覆盖颜色 <公开 属性写 注释 = "指定图片框在被选中(按下时)所欲使用的覆盖颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIRadiusImageView().setSelectedMaskColor(@<颜色>) )
+    }
+
+    方法 选中覆盖颜色 <公开 属性读 类型 = 整数 注释 = "获取图片框在被选中(按下时)所使用的覆盖颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIRadiusImageView().getSelectedMaskColor()
+    }
+
+    方法 启用圆形剪切 <公开 属性写 注释 = "指定图片框是否启用圆形剪切图像.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIRadiusImageView().setCircle(@<启用>) )
+    }
+
+    方法 启用圆形剪切 <公开 属性读 类型 = 逻辑型 注释 = "获取图片框是否启用圆形剪切图像." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIRadiusImageView().isCircle()
+    }
+
+    方法 启用椭圆剪切 <公开 属性写 注释 = "指定图片框是否启用椭圆形剪切图像.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIRadiusImageView().setOval(@<启用>) )
+    }
+
+    方法 启用椭圆剪切 <公开 属性读 类型 = 逻辑型 注释 = "获取图片框是否启用椭圆形剪切图像." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIRadiusImageView().isOval()
+    }
+
+    方法 支持选中态 <公开 属性写 注释 = "指定图片框是否支持选中态.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIRadiusImageView().setTouchSelectModeEnabled(@<启用>) )
+    }
+
+    方法 支持选中态 <公开 属性读 类型 = 逻辑型 注释 = "获取图片框是否支持选中态." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIRadiusImageView().isTouchSelectModeEnabled()
+    }
+
+    方法 刷新图片 <公开 注释 = "如果动态修改过所显示的图片后图片框显示异常,可通过此方法刷新图像显示.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIRadiusImageView().setupBitmap() )
+    }
+}
+
+类 QMUI垂直文本框 <公开 基础类 = 文本框 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "提供一个支持垂直显示文本内容的文本框." 编辑时信息 = "151540, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.QMUIVerticalTextView\nicon = \"icon\\QMUIVerticalTextView.bmp\"\ncategory = \"QMUI基本组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI垂直文本框, QMUIVerticalTextView, com.qmuiteam.qmui.widget.QMUIVerticalTextView)
+    #
+
+    方法 垂直模式 <公开 属性写 注释 = "设置文本框是否启用垂直模式显示文本.">
+    参数 启用 <类型 = 逻辑型 注释 = "如果为真则文本内容将竖排显示,为假则与普通文本框一致." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUIVerticalTextView().setVerticalMode(@<启用>) )
+    }
+
+    方法 垂直模式 <公开 属性读 类型 = 逻辑型 注释 = "获取文本框是否已启用垂直模式显示文本." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUIVerticalTextView().isVerticalMode()
+    }
+}
+
+类 QMUI弹窗容器 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "提供一个浮层,支持自定义浮层的内容,支持在指定组件的任一方向旁边展示该浮层,支持自定义浮层出现/消失的动画."
+        注释 = "请使用本类提供的\"创建\"方法获取本类实例." @禁止创建对象 = 真>
+{
+    常量 方向_顶部显示 <公开 类型 = 整数 值 = 0>
+    常量 方向_底部显示 <公开 类型 = 整数 值 = 1>
+    常量 方向_自动计算 <公开 类型 = 整数 值 = 2>
+    常量 动画_从左放大 <公开 类型 = 整数 值 = 1>
+    常量 动画_从右放大 <公开 类型 = 整数 值 = 2>
+    常量 动画_中间放大 <公开 类型 = 整数 值 = 3>
+    常量 动画_自动 <公开 类型 = 整数 值 = 4>
+
+    #
+    # @begin
+    #
+    # public com.qmuiteam.qmui.widget.popup.QMUIPopup popup;
+    #
+    # public @sn<current_class> (com.qmuiteam.qmui.widget.popup.QMUIPopup pop) {
+    #     this.popup = pop;
+    #     this.popup.setOnDismissListener(new android.widget.PopupWindow.OnDismissListener(){
+    #         @Override
+    #         public void onDismiss(){
+    #             @<被关闭>();
+    #         }
+    #     });
+    # }
+    #
+    # @end
+
+    方法 创建 <公开 静态 类型 = QMUI弹窗容器 注释 = "创建一个新的弹窗容器实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓窗口>
+    参数 预设显示方向 <类型 = 整数 注释 = "请查看本类所提供的常量." 注释 = "注意:实际显示可能会与期望方向不同." @默认值 = 方向_自动计算>
+    {
+        @ new @dt<QMUI弹窗容器>(new com.qmuiteam.qmui.widget.popup.QMUIPopup(@<环境对象>, @<预设显示方向>))
+    }
+
+    # 属性 ---
+
+    方法 水平最小边距 <公开 属性写 注释 = "设置弹窗容器距离左/右两侧最小的外边距.">
+    参数 边距 <类型 = 整数>
+    {
+        @ popup.setPopupLeftRightMinMargin(@<边距>);
+    }
+
+    方法 垂直最小边距 <公开 属性写 注释 = "设置弹窗容器距离顶部/底部最小的外边距.">
+    参数 边距 <类型 = 整数>
+    {
+        @ popup.setPopupTopBottomMinMargin(@<边距>);
+    }
+
+    方法 水平位置偏移 <公开 属性写 注释 = "在弹窗容器计算好最终显示位置后,所欲对此位置进行的水平偏移量.">
+    参数 水平偏移 <类型 = 整数>
+    {
+        @ popup.setPositionOffsetX(@<水平偏移>);
+    }
+
+    方法 顶部显示垂直偏移 <公开 属性写 注释 = "在弹窗容器计算好最终显示位置后,所欲对此位置进行的水平偏移量." 注释 = "注意:本属性仅适用于弹窗容器在顶部显示时.">
+    参数 垂直偏移 <类型 = 整数>
+    {
+        @ popup.setPositionOffsetYWhenTop(@<垂直偏移>);
+    }
+
+    方法 底部显示垂直偏移 <公开 属性写 注释 = "在弹窗容器计算好最终显示位置后,所欲对此位置进行的水平偏移量." 注释 = "注意:本属性仅适用于弹窗容器在底部显示时.">
+    参数 垂直偏移 <类型 = 整数>
+    {
+        @ popup.setPositionOffsetYWhenBottom(@<垂直偏移>);
+    }
+
+    方法 预设显示方向 <公开 属性写 注释 = "设置弹窗容器期望显示的方向,实际方向可能会与所设置的不同.">
+    参数 显示方向 <类型 = 整数 注释 = "请查看本类所提供的常量.">
+    {
+        @ popup.setPreferredDirection(@<显示方向>);
+    }
+
+    方法 动画类型 <公开 属性写 注释 = "设置此弹窗容器所欲使用的动画类型.">
+    参数 类型 <类型 = 整数>
+    {
+        @ popup.setAnimStyle(@<类型>);
+    }
+
+    方法 显示内容 <公开 属性写 注释 = "设置此弹窗容器所欲弹出的组件内容.">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ popup.setContentView(@<组件>.GetView());
+    }
+
+    方法 背景层透明度 <公开 属性写 注释 = "设置此弹窗容器弹出后背景层的变暗程度." 注释 = "注意:此方法必须在显示之后调用,否则将出现异常.">
+    参数 透明度 <类型 = 小数 注释 = "范围0-1之间,0完全不暗,背景可见,1背景完全变暗.">
+    {
+        @ popup.dimBehind((float)@<透明度>);
+    }
+
+    方法 背景图 <公开 属性写 注释 = "设置此弹窗容器所欲使用的背景图.">
+    参数 图片 <类型 = 可绘制对象类>
+    {
+        @ popup.setBackgroundDrawable(@<图片>);
+    }
+
+    # 方法 ---
+
+    方法 显示 <公开 注释 = "显示此弹窗容器." @嵌入式方法 = "">
+    参数 依附组件 <类型 = 窗口组件 注释 = "弹窗容器将依附在此组件上弹出.">
+    {
+        @ @sn<this>.popup.show(@<依附组件>.GetView())
+    }
+
+    方法 关闭 <公开 注释 = "关闭显示此弹窗容器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.popup.dismiss()
+    }
+
+    方法 置内容组件预设尺寸 <公开 注释 = "设置欲在弹窗容器中所显示组件的尺寸.">
+    参数 组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 欲设置宽度值 <类型 = 整数 注释 = "指定所欲设置的需求宽度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"填满父组件\"或\"等于内容尺寸\"常量值." @常量参数 = 真>
+    参数 欲设置高度值 <类型 = 整数 注释 = "指定所欲设置的需求高度值,可以为一个指定的大于等于0的精确尺寸值," 注释 = "也可以为\"填满父组件\"或\"等于内容尺寸\"常量值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<组件>.GetView().setLayoutParams(popup.generateLayoutParam(@<欲设置宽度值>, @<欲设置高度值>)) )
+    }
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "当此弹窗容器被关闭时本事件将被发送.">
+}
+
+类 QMUI智能文本框 <公开 基础类 = 文本框 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "支持自动识别链接,电话号码,邮箱地址的文本框." 编辑时信息 = "12BFED, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.widget.textview.QMUILinkTextView\ncategory = \"QMUI基本组件\"\nself\n{\n    attr\n    {\n        name = app.qmui_linkBackgroundColor\n        shown_name = \"识别内容背景颜色\"\n        desc = \"指定文本框中被识别的内容所使用的背景颜色\"\n        data_type = string\n        detail_type = color\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI智能文本框, QMUILinkTextView, com.qmuiteam.qmui.widget.textview.QMUILinkTextView)
+    #
+
+    常量 类型_网页链接 <公开 类型 = 整数 值 = 0x01>
+    常量 类型_邮件地址 <公开 类型 = 整数 值 = 0x02>
+    常量 类型_电话号码 <公开 类型 = 整数 值 = 0x04>
+    常量 类型_地理位置 <公开 类型 = 整数 值 = 0x08>
+
+    方法 支持识别内容单击监听 <公开 属性写 注释 = "设置是否监听文本框中的链接,号码,地址被单击的事件.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        如果 (启用)
+        {
+            @ com.qmuiteam.qmui.widget.textview.QMUILinkTextView.OnLinkClickListener listener = new com.qmuiteam.qmui.widget.textview.QMUILinkTextView.OnLinkClickListener(){
+            @     @Override
+            @     public void onTelLinkClick(String phoneNumber){
+            @         @<电话号码被单击>(phoneNumber);
+            @     }
+            @     @Override
+            @     public void onMailLinkClick(String mailAddress){
+            @         @<邮箱地址被单击>(mailAddress);
+            @     }
+            @     @Override
+            @     public void onWebUrlLinkClick(String url){
+            @         @<链接地址被单击>(url);
+            @     }
+            @ };
+            @ GetQMUILinkTextView().setOnLinkClickListener(listener);
+        }
+        否则
+        {
+            @ GetQMUILinkTextView().setOnLinkClickListener(null);
+        }
+    }
+
+    方法 支持识别内容长按监听 <公开 属性写 注释 = "设置是否监听文本框中的链接,号码,地址被长按的事件.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        如果 (启用)
+        {
+            @ com.qmuiteam.qmui.widget.textview.QMUILinkTextView.OnLinkLongClickListener listener = new com.qmuiteam.qmui.widget.textview.QMUILinkTextView.OnLinkLongClickListener(){
+            @     @Override
+            @     public void onLongClick(String text){
+            @         @<识别内容被长按>(text);
+            @     }
+            @ };
+            @ GetQMUILinkTextView().setOnLinkLongClickListener(listener);
+        }
+        否则
+        {
+            @ GetQMUILinkTextView().setOnLinkLongClickListener(null);
+        }
+    }
+
+    方法 强制传递事件到父布局 <公开 属性写 注释 = "是否强制把此文本框的事件强制传递给父元素.">
+    参数 强制传递 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinkTextView().setNeedForceEventToParent(@<强制传递>) )
+    }
+
+    方法 识别内容背景颜色表 <公开 属性读 类型 = 颜色表类 注释 = "获取识别内容的背景颜色." @禁止流程检查 = 真>
+    {
+        @ return GetQMUILinkTextView().getLinkBgColor();
+    }
+
+    方法 识别内容背景颜色表 <公开 属性写 注释 = "设置识别内容的背景颜色.">
+    参数 颜色表 <类型 = 颜色表类>
+    {
+        @ GetQMUILinkTextView().setLinkBgColor(@<颜色表>);
+    }
+
+    方法 识别内容背景色 <公开 属性写 注释 = "设置识别内容的背景颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ GetQMUILinkTextView().setLinkBgColor(@<颜色>);
+    }
+
+    # 方法 ---
+
+    方法 添加识别类型 <公开 注释 = "添加此文本框支持识别的类型." @嵌入式方法 = "">
+    参数 类型 <类型 = 整数 注释 = "请查看本类所提供常量值.">
+    {
+        @ @sn<this>.GetQMUILinkTextView().addAutoLinkMaskCompat(@<类型>)
+    }
+
+    方法 删除识别类型 <公开 注释 = "删除此文本框支持识别的类型." @嵌入式方法 = "">
+    参数 类型 <类型 = 整数 注释 = "请查看本类所提供常量值.">
+    {
+        @ @sn<this>.GetQMUILinkTextView().removeAutoLinkMaskCompat(@<类型>)
+    }
+
+    # 事件 ---
+
+    方法 电话号码被单击 <公开 定义事件 类型 = 整数 注释 = "当启用了识别内容单击监听后,如果文本框内所识别出的号码被单击时本事件将被发送.">
+    参数 号码内容 <类型 = 文本型>
+
+    方法 邮箱地址被单击 <公开 定义事件 类型 = 整数 注释 = "当启用了识别内容单击监听后,如果文本框内所识别出的邮箱地址被单击时本事件将被发送.">
+    参数 邮箱地址 <类型 = 文本型>
+
+    方法 链接地址被单击 <公开 定义事件 类型 = 整数 注释 = "当启用了识别内容单击监听后,如果文本框内所识别出的链接地址被单击时本事件将被发送.">
+    参数 链接地址 <类型 = 文本型>
+
+    方法 识别内容被长按 <公开 定义事件 类型 = 整数 注释 = "当启用了识别内容长按监听后,如果文本框内所识别出的内容被长按时本事件将被发送.">
+    参数 内容 <类型 = 文本型>
+}
+
+类 QMUI线性布局器 <公开 基础类 = 线性布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "支持设置各种阴影,边框,轮廓效果的线性布局器." 编辑时信息 = "112A99, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.layout.QMUILinearLayout\nhelper = \"layout_helper.LinearLayout.1\"\ncategory = \"QMUI容器组件\"\nself\n{\n    attr\n    {\n        name = app.qmui_topDividerHeight\n        shown_name = \"顶部分割线高度\"\n        desc = \"指定顶部分割线的高度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_topDividerColor\n        shown_name = \"顶部分割线颜色\"\n        desc = \"指定顶部分割线的颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_topDividerInsetLeft\n        shown_name = \"顶部分割线左嵌入位置\"\n        desc = \"指定顶部分割线左边的嵌入位置\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_topDividerInsetRight\n        shown_name = \"顶部分割线右嵌入位置\"\n        desc = \"指定顶部分割线右边的嵌入位置\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_bottomDividerHeight\n        shown_name = \"底部分割线高度\"\n        desc = \"指定底部分割线的高度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_bottomDividerColor\n        shown_name = \"底部分割线颜色\"\n        desc = \"指定底部分割线的颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_bottomDividerInsetLeft\n        shown_name = \"底部分割线左嵌入位置\"\n        desc = \"指定底部分割线左边的嵌入位置\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_bottomDividerInsetRight\n        shown_name = \"底部分割线右嵌入位置\"\n        desc = \"指定底部分割线右边的嵌入位置\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_leftDividerWidth\n        shown_name = \"左侧分割线宽度\"\n        desc = \"指定左侧分割线的宽度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_leftDividerColor\n        shown_name = \"左侧分割线颜色\"\n        desc = \"指定左侧分割线的颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_leftDividerInsetTop\n        shown_name = \"左侧分割线顶端嵌入位置\"\n        desc = \"指定左侧分割线顶端的嵌入位置\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_leftDividerInsetBottom\n        shown_name = \"左侧分割线底部嵌入位置\"\n        desc = \"指定左侧分割线底部的嵌入位置\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_rightDividerWidth\n        shown_name = \"右侧分割线宽度\"\n        desc = \"指定右侧分割线的宽度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_rightDividerColor\n        shown_name = \"右侧分割线颜色\"\n        desc = \"指定右侧分割线的颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_rightDividerInsetTop\n        shown_name = \"右侧分割线顶端嵌入位置\"\n        desc = \"指定右侧分割线顶端的嵌入位置\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_rightDividerInsetBottom\n        shown_name = \"右侧分割线底部嵌入位置\"\n        desc = \"指定右侧分割线底部的嵌入位置\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_radius\n        shown_name = \"圆角半径\"\n        desc = \"指定所欲使用的圆角半径\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_borderColor\n        shown_name = \"边框颜色\"\n        desc = \"指定所欲使用的边框颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_borderWidth\n        shown_name = \"边框宽度\"\n        desc = \"指定所欲使用的边框宽度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_outerNormalColor\n        shown_name = \"外部通常颜色\"\n        desc = \"指定所欲使用的外部通常颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr\n    {\n        name = app.qmui_hideRadiusSide\n        shown_name = \"隐藏指定边圆角\"\n        desc = \"隐藏指定边的圆角效果\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = top\n            shown_name = \"顶部\"\n            desc = \"将顶部的圆角效果隐藏(会丢失阴影效果)\"\n        }\n        item\n        {\n            name = right\n            shown_name = \"右侧\"\n            desc = \"将右侧的圆角效果隐藏(会丢失阴影效果)\"\n        }\n        item\n        {\n            name = bottom\n            shown_name = \"底部\"\n            desc = \"将底部的圆角效果隐藏(会丢失阴影效果)\"\n        }\n        item\n        {\n            name = left\n            shown_name = \"左侧\"\n            desc = \"将左侧的圆角效果隐藏(会丢失阴影效果)\"\n        }\n    }\n    attr\n    {\n        name = app.qmui_showBorderOnlyBeforeL\n        shown_name = \"仅在安卓L系统后显示边框\"\n        desc = \"指定是否在安卓L系统等级后才显示边框\"\n        data_type = boolean\n    }\n    attr\n    {\n        name = app.qmui_shadowElevation\n        shown_name = \"阴影深度\"\n        desc = \"指定所欲使用的阴影深度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.qmui_shadowAlpha\n        shown_name = \"阴影透明度\"\n        desc = \"指定所欲使用的阴影透明度,0-1之间\"\n        data_type = double\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI线性布局器, QMUILinearLayout, com.qmuiteam.qmui.layout.QMUILinearLayout)
+    #
+
+    常量 隐藏顶边圆角 <公开 类型 = 整数 值 = 1>
+    常量 隐藏右边圆角 <公开 类型 = 整数 值 = 2>
+    常量 隐藏底边圆角 <公开 类型 = 整数 值 = 3>
+    常量 隐藏左边圆角 <公开 类型 = 整数 值 = 4>
+    常量 不隐藏任何边 <公开 类型 = 整数 值 = 0>
+
+    # 属性 ---
+
+    方法 按下时自动透明 <公开 属性写 注释 = "是否启用按下自动透明部分颜色值,以实现一个被按下的效果.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetQMUILinearLayout().setChangeAlphaWhenPress(@<启用>);
+    }
+
+    方法 禁用时自动透明 <公开 属性写 注释 = "是否被禁用时是否自动透明部分颜色值,以实现一个被禁用的效果.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetQMUILinearLayout().setChangeAlphaWhenDisable(@<启用>);
+    }
+
+    方法 顶部分割线透明度 <公开 属性写 注释 = "设置顶部分割线所欲使用的透明度.">
+    参数 透明度 <类型 = 整数 注释 = "0-255之间." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setTopDividerAlpha(@<透明度>) )
+    }
+
+    方法 底部分割线透明度 <公开 属性写 注释 = "设置底部分割线所欲使用的透明度.">
+    参数 透明度 <类型 = 整数 注释 = "0-255之间." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setBottomDividerAlpha(@<透明度>) )
+    }
+
+    方法 左侧分割线透明度 <公开 属性写 注释 = "设置左侧分割线所欲使用的透明度.">
+    参数 透明度 <类型 = 整数 注释 = "0-255之间." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setLeftDividerAlpha(@<透明度>) )
+    }
+
+    方法 右侧分割线透明度 <公开 属性写 注释 = "设置右侧分割线所欲使用的透明度.">
+    参数 透明度 <类型 = 整数 注释 = "0-255之间." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setRightDividerAlpha(@<透明度>) )
+    }
+
+    方法 圆角半径 <公开 属性写 注释 = "设置此布局所使用的圆角半径.">
+    参数 半径 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setRadius(@<半径>) )
+    }
+
+    方法 圆角半径 <公开 属性读 类型 = 整数 注释 = "获取此布局所使用的圆角半径." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUILinearLayout().getRadius()
+    }
+
+    方法 边框宽度 <公开 属性写 注释 = "设置此布局所使用的边框宽度.">
+    参数 宽度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setBorderWidth(@<宽度>) )
+    }
+
+    方法 仅安卓L显示边框 <公开 属性写 注释 = "设置此布局仅在安卓L(API19)之后显示边框效果.">
+    参数 是否设置 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setShowBorderOnlyBeforeL(@<是否设置>) )
+    }
+
+    方法 隐藏指定边圆角 <公开 属性写 注释 = "设置此布局隐藏指定一个边的圆角效果(会丢失阴影).">
+    参数 目标边 <类型 = 整数 注释 = "请参考本类所提供常量值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setHideRadiusSide(@<目标边>) )
+    }
+
+    方法 隐藏指定边圆角 <公开 属性读 类型 = 整数 注释 = "获取此布局是否隐藏了指定边的圆角." 返回值注释 = "请参考本类所提供常量值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUILinearLayout().getHideRadiusSide()
+    }
+
+    方法 宽度限定 <公开 属性写 注释 = "设置此布局的宽度限制,即最大宽度.">
+    参数 最大宽 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setWidthLimit(@<最大宽>) )
+    }
+
+    方法 高度限定 <公开 属性写 注释 = "设置此布局的高度限制,即最大高度.">
+    参数 最大高 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setHeightLimit(@<最大高>) )
+    }
+
+    方法 轮廓排除内边距 <公开 属性写 注释 = "设置此布局的轮廓是否需要排除内边距.">
+    参数 是否排除 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setOutlineExcludePadding(@<是否排除>) )
+    }
+
+    方法 阴影深度 <公开 属性写 注释 = "设置此布局所使用的阴影深度.">
+    参数 深度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setShadowElevation(@<深度>) )
+    }
+
+    方法 阴影深度 <公开 属性读 类型 = 整数 注释 = "获取此布局所使用的阴影深度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUILinearLayout().getShadowElevation()
+    }
+
+    方法 阴影透明度 <公开 属性写 注释 = "设置此布局所使用的阴影透明度.">
+    参数 透明度 <类型 = 小数 注释 = "0-1之间." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setShadowAlpha((float)@<透明度>) )
+    }
+
+    方法 阴影透明度 <公开 属性读 类型 = 小数 注释 = "获取此布局所使用的阴影透明度." @禁止流程检查 = 真>
+    {
+        @ return (double)GetQMUILinearLayout().getShadowAlpha();
+    }
+
+    方法 阴影颜色 <公开 属性写 注释 = "设置此布局所使用的阴影颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setShadowColor(@<颜色>) )
+    }
+
+    方法 阴影颜色 <公开 属性读 类型 = 整数 注释 = "获取此布局所使用的阴影颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetQMUILinearLayout().getShadowColor()
+    }
+
+    方法 外部常规颜色 <公开 属性写 注释 = "设置此布局所使用的外部常规颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setOuterNormalColor(@<颜色>) )
+    }
+
+    # 方法 ---
+
+    方法 更新顶部分割线 <公开 注释 = "更新顶部分割线的各项属性.">
+    参数 左起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从左边开始的嵌入位置." @常量参数 = 真>
+    参数 右起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从右边开始的嵌入位置." @常量参数 = 真>
+    参数 高度 <类型 = 整数 注释 = "提供所欲设置分割线的高度." @常量参数 = 真>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置分割线的颜色." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().updateTopDivider(@<左起始位置>, @<右起始位置>, @<高度>, @<颜色>) )
+    }
+
+    方法 更新底部分割线 <公开 注释 = "更新底部分割线的各项属性.">
+    参数 左起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从左边开始的嵌入位置." @常量参数 = 真>
+    参数 右起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从右边开始的嵌入位置." @常量参数 = 真>
+    参数 高度 <类型 = 整数 注释 = "提供所欲设置分割线的高度." @常量参数 = 真>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置分割线的颜色." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().updateBottomDivider(@<左起始位置>, @<右起始位置>, @<高度>, @<颜色>) )
+    }
+
+    方法 更新左侧分割线 <公开 注释 = "更新左侧分割线的各项属性.">
+    参数 顶起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从顶边开始的嵌入位置." @常量参数 = 真>
+    参数 底起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从底边开始的嵌入位置." @常量参数 = 真>
+    参数 高度 <类型 = 整数 注释 = "提供所欲设置分割线的高度." @常量参数 = 真>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置分割线的颜色." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().updateLeftDivider(@<顶起始位置>, @<底起始位置>, @<高度>, @<颜色>) )
+    }
+
+    方法 更新右侧分割线 <公开 注释 = "更新右侧分割线的各项属性.">
+    参数 顶起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从顶边开始的嵌入位置." @常量参数 = 真>
+    参数 底起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从底边开始的嵌入位置." @常量参数 = 真>
+    参数 高度 <类型 = 整数 注释 = "提供所欲设置分割线的高度." @常量参数 = 真>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置分割线的颜色." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().updateRightDivider(@<顶起始位置>, @<底起始位置>, @<高度>, @<颜色>) )
+    }
+
+    方法 仅显示顶部分割线 <公开 注释 = "更新顶部分割线的各项属性并且将其他边的分割线隐藏.">
+    参数 左起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从左边开始的嵌入位置." @常量参数 = 真>
+    参数 右起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从右边开始的嵌入位置." @常量参数 = 真>
+    参数 高度 <类型 = 整数 注释 = "提供所欲设置分割线的高度." @常量参数 = 真>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置分割线的颜色." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().onlyShowTopDivider(@<左起始位置>, @<右起始位置>, @<高度>, @<颜色>) )
+    }
+
+    方法 仅显示底部分割线 <公开 注释 = "更新底部分割线的各项属性并且将其他边的分割线隐藏.">
+    参数 左起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从左边开始的嵌入位置." @常量参数 = 真>
+    参数 右起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从右边开始的嵌入位置." @常量参数 = 真>
+    参数 高度 <类型 = 整数 注释 = "提供所欲设置分割线的高度." @常量参数 = 真>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置分割线的颜色." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().onlyShowBottomDivider(@<左起始位置>, @<右起始位置>, @<高度>, @<颜色>) )
+    }
+
+    方法 仅显示左侧分割线 <公开 注释 = "更新左侧分割线的各项属性并且将其他边的分割线隐藏.">
+    参数 顶起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从顶边开始的嵌入位置." @常量参数 = 真>
+    参数 底起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从底边开始的嵌入位置." @常量参数 = 真>
+    参数 高度 <类型 = 整数 注释 = "提供所欲设置分割线的高度." @常量参数 = 真>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置分割线的颜色." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().onlyShowLeftDivider(@<顶起始位置>, @<底起始位置>, @<高度>, @<颜色>) )
+    }
+
+    方法 仅显示右侧分割线 <公开 注释 = "更新右侧分割线的各项属性并且将其他边的分割线隐藏.">
+    参数 顶起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从顶边开始的嵌入位置." @常量参数 = 真>
+    参数 底起始位置 <类型 = 整数 注释 = "提供所欲设置分割线从底边开始的嵌入位置." @常量参数 = 真>
+    参数 高度 <类型 = 整数 注释 = "提供所欲设置分割线的高度." @常量参数 = 真>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置分割线的颜色." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().onlyShowRightDivider(@<顶起始位置>, @<底起始位置>, @<高度>, @<颜色>) )
+    }
+
+    方法 置轮廓嵌入 <公开 注释 = "设置此布局所使用的各个方向的轮廓嵌入位置.">
+    参数 左 <类型 = 整数 注释 = "提供所欲设置的左嵌入位置." @常量参数 = 真>
+    参数 顶 <类型 = 整数 注释 = "提供所欲设置的顶嵌入位置." @常量参数 = 真>
+    参数 右 <类型 = 整数 注释 = "提供所欲设置的右嵌入位置." @常量参数 = 真>
+    参数 底 <类型 = 整数 注释 = "提供所欲设置的底嵌入位置." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setOutlineInset(@<左>, @<顶>, @<右>, @<底>) )
+    }
+
+    方法 使用主题常规阴影 <公开 注释 = "设置此布局器使用主题的常规阴影.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetQMUILinearLayout().setUseThemeGeneralShadowElevation() )
+    }
+}
+
+类 QMUI权重线性布局器 <公开 基础类 = QMUI线性布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "支持设置指定子组件优先权重效果的线性布局器." 编辑时信息 = "EFFF1, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.qmuiteam.qmui.layout.QMUIPriorityLinearLayout\nhelper = \"layout_helper.LinearLayout.1\"\ncategory = \"QMUI容器组件\"\nchild\n{\n    attr\n    {\n        name = app.qmui_layout_priority\n        shown_name = \"优先性\"\n        desc = \"指定此组件在布局器中的优先性\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = disposable\n            shown_name = \"通常\"\n            desc = \"不使用优先权重效果\"\n        }\n        item\n        {\n            name = mini_content_protection\n            shown_name = \"优先最小内容\"\n            desc = \"优先显示此组件的最小内容尺寸\"\n        }\n        item\n        {\n            name = incompressible\n            shown_name = \"优先显示\"\n            desc = \"优先显示此组件,保证不被挤压\"\n        }\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (QMUI权重线性布局器, QMUIPriorityLinearLayout, com.qmuiteam.qmui.layout.QMUIPriorityLinearLayout)
+}
+
+类 QMUI颜色工具类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对颜色值的常用控制方法进行了封装.">
+{
+    方法 置颜色透明度 <公开 静态 类型 = 整数 注释 = "设置指定颜色的透明度." @嵌入式方法 = "">
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置透明度的颜色.">
+    参数 透明度 <类型 = 小数 注释 = "0-1之间.">
+    参数 覆盖原有 <类型 = 逻辑型 注释 = "是否覆盖颜色值原有的透明度." @默认值 = 真>
+    {
+        @ com.qmuiteam.qmui.util.QMUIColorHelper.setColorAlpha(@<颜色>, (float)@<透明度>, @<覆盖原有>)
+    }
+
+    方法 取区间颜色 <公开 静态 类型 = 整数 注释 = "根据指定的比例获取两个颜色之间的一个颜色值." @嵌入式方法 = "">
+    参数 颜色一 <类型 = 整数>
+    参数 颜色二 <类型 = 整数>
+    参数 比例 <类型 = 小数 注释 = "0-1之间,为0时返回颜色一,为1时返回颜色二.">
+    {
+        @ com.qmuiteam.qmui.util.QMUIColorHelper.computeColor(@<颜色一>, @<颜色二>, (float)@<比例>)
+    }
+
+    方法 颜色到十六进制文本 <公开 静态 类型 = 文本型 注释 = "将指定的颜色值转换到进制文本." @嵌入式方法 = "">
+    参数 颜色 <类型 = 整数>
+    {
+        @ com.qmuiteam.qmui.util.QMUIColorHelper.colorToString(@<颜色>)
+    }
+}
+
+类 QMUI设备工具类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对判断常见的设备类型/信息的常用方法进行封装.">
+{
+    方法 是否为平板设备 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否为平板设备." 返回值注释 = "返回真表示当前为平板设备." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isTablet(@<环境对象>)
+    }
+
+    方法 是否为魅族系统 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备所使用系统是否为魅族系统." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isFlyme()
+    }
+
+    方法 是否为小米系统 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备所使用系统是否为小米(MIUI)系统." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isMIUI()
+    }
+
+    方法 是否为小米5系统 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备所使用系统是否为小米(MIUI5)系统." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isMIUIV5()
+    }
+
+    方法 是否为小米6系统 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备所使用系统是否为小米(MIUI6)系统." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isMIUIV6()
+    }
+
+    方法 是否为小米7系统 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备所使用系统是否为小米(MIUI7)系统." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isMIUIV7()
+    }
+
+    方法 是否为小米8系统 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备所使用系统是否为小米(MIUI8)系统." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isMIUIV8()
+    }
+
+    方法 是否为小米9系统 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备所使用系统是否为小米(MIUI9)系统." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isMIUIV9()
+    }
+
+    方法 是否为魅族设备 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否为魅族设备." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isMeizu()
+    }
+
+    方法 是否为小米设备 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否为小米设备." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isXiaomi()
+    }
+
+    方法 是否为VIVO设备 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否为步步高(VIVO)设备." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isVivo()
+    }
+
+    方法 是否为OPPO设备 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否为OPPO设备." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isOppo()
+    }
+
+    方法 是否为华为设备 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否为华为设备." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isHuawei()
+    }
+
+    方法 是否为Essential设备 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否为Essential设备." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isEssentialPhone()
+    }
+
+    方法 是否为联想Z1设备 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否为联想ZUKZ1设备." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isZUKZ1()
+    }
+
+    方法 是否为ZTKC2016设备 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否为ZTK C2016设备." @嵌入式方法 = "">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isZTKC2016()
+    }
+
+    方法 检测悬浮窗权限 <公开 静态 类型 = 逻辑型 注释 = "判断悬浮窗权限(目前主要用户魅族与小米的检测)." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDeviceHelper.isFloatWindowOpAllowed(@<环境对象>)
+    }
+}
+
+类 QMUI显示工具类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类对某些设备的显示/刘海屏/系统导航栏尺寸以及显示信息进行判断.">
+{
+    方法 取窗口可用宽度 <公开 静态 类型 = 整数 注释 = "剔除挖孔屏等导致的不可用区域后的窗口宽度." @嵌入式方法 = "">
+    参数 窗口对象 <类型 = 安卓窗口>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.getUsefulScreenWidth(@<窗口对象>)
+    }
+
+    方法 取组件可用宽度 <公开 静态 类型 = 整数 注释 = "剔除挖孔屏等导致的不可用区域后的组件宽度." @嵌入式方法 = "">
+    参数 组件对象 <类型 = 窗口组件>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.getUsefulScreenWidth(@<组件对象>.GetView())
+    }
+
+    方法 取窗口可用高度 <公开 静态 类型 = 整数 注释 = "剔除挖孔屏等导致的不可用区域后的窗口高度." @嵌入式方法 = "">
+    参数 窗口对象 <类型 = 安卓窗口>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.getUsefulScreenHeight(@<窗口对象>)
+    }
+
+    方法 取组件可用高度 <公开 静态 类型 = 整数 注释 = "剔除挖孔屏等导致的不可用区域后的组件高度." @嵌入式方法 = "">
+    参数 组件对象 <类型 = 窗口组件>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.getUsefulScreenHeight(@<组件对象>.GetView())
+    }
+
+    方法 是否存在导航栏 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否存在有导航栏." 注释 = "注意:此处判断的非虚拟导航栏,而是屏幕之外的按键." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.isNavMenuExist(@<环境对象>)
+    }
+
+    方法 是否存在状态栏 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否存在有状态栏." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.hasStatusBar(@<环境对象>)
+    }
+
+    方法 取状态栏高度 <公开 静态 类型 = 整数 注释 = "获取当前设备状态栏所占高度." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.getStatusBarHeight(@<环境对象>)
+    }
+
+    方法 取标题栏高度 <公开 静态 类型 = 整数 注释 = "判断当前窗口标题栏(如果存在)所占高度." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.getActionBarHeight(@<环境对象>)
+    }
+
+    方法 取虚拟导航栏高度 <公开 静态 类型 = 整数 注释 = "判断当前设备虚拟导航栏(如果存在)所占高度." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.getNavMenuHeight(@<环境对象>)
+    }
+
+    方法 是否有虚拟导航栏 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否虚拟导航栏." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.hasNavigationBar(@<环境对象>)
+    }
+
+    方法 是否有菜单按键 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否具有菜单按键(硬件)." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.hasHardwareMenuKey(@<环境对象>)
+    }
+
+    方法 是否有相机硬件 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否具有相机功能." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.hasCamera(@<环境对象>)
+    }
+
+    方法 是否有网络硬件 <公开 静态 类型 = 逻辑型 注释 = "判断当前设备是否具有联网功能." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.hasInternet(@<环境对象>)
+    }
+
+    方法 取设备所处国家语言 <公开 静态 类型 = 文本型 注释 = "获取当前设备所处国家的语言." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.getCurCountryLan(@<环境对象>)
+    }
+
+    方法 是否为中文环境 <公开 静态 类型 = 文本型 注释 = "获取当前设备是否处于中文语言环境." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.isZhCN(@<环境对象>)
+    }
+
+    方法 取VIVO手势操作启用 <公开 静态 类型 = 逻辑型 注释 = "判断VIVO手机使用的是虚拟导航栏还是手势操作." 返回值注释 = "返回真表示使用手势." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.vivoNavigationGestureEnabled(@<环境对象>)
+    }
+
+    方法 取小米手势操作启用 <公开 静态 类型 = 逻辑型 注释 = "判断小米手机使用的是虚拟导航栏还是手势操作." 返回值注释 = "返回真表示使用手势." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.xiaomiNavigationGestureEnabled(@<环境对象>)
+    }
+
+    方法 取华为刘海屏开关 <公开 静态 类型 = 逻辑型 注释 = "获取华为设备刘海屏的开关状态." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.huaweiIsNotchSetToShowInSetting(@<环境对象>)
+    }
+
+    方法 取小米刘海屏开关 <公开 静态 类型 = 逻辑型 注释 = "获取小米设备刘海屏的开关状态." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDisplayHelper.xiaomiIsNotchSetToShowInSetting(@<环境对象>)
+    }
+}
+
+类 QMUI图像工具类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类封装了常用的位图/可绘制对象等图像的操作方法.">
+{
+    方法 创建位图自组件 <公开 静态 类型 = 位图类 注释 = "对指定组件进行一个快照,生成位图并指定缩放比例." @嵌入式方法 = "">
+    参数 组件 <类型 = 窗口组件>
+    参数 缩放比例 <类型 = 小数 注释 = "对所创建的位图进行缩放,0-1之间." @默认值 = 1>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDrawableHelper.createBitmapFromView(@<组件>.GetView(), (float)@<缩放比例>)
+    }
+
+    方法 创建位图自组件区域裁剪 <公开 静态 类型 = 位图类 注释 = "从指定组件的目标区域创建一个位图." @嵌入式方法 = "">
+    参数 组件 <类型 = 窗口组件>
+    参数 左裁剪 <类型 = 整数 注释 = "所欲从组件左边裁剪的像素值.">
+    参数 顶裁剪 <类型 = 整数 注释 = "所欲从组件顶边裁剪的像素值.">
+    参数 右裁剪 <类型 = 整数 注释 = "所欲从组件右边裁剪的像素值.">
+    参数 底裁剪 <类型 = 整数 注释 = "所欲从组件底边裁剪的像素值.">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDrawableHelper.createBitmapFromView(@<组件>.GetView(), @<左裁剪>, @<顶裁剪>, @<右裁剪>, @<底裁剪>)
+    }
+
+    方法 可绘制对象到位图 <公开 静态 类型 = 位图类 注释 = "将可绘制对象转换至位图." @嵌入式方法 = "">
+    参数 图像 <类型 = 可绘制对象类>
+    {
+        @ com.qmuiteam.qmui.util.QMUIDrawableHelper.drawableToBitmap(@<图像>)
+    }
+
+    方法 创建指定尺寸纯色图像 <公开 静态 类型 = 位图可绘制对象类 注释 = "创建一张指定大小的纯色图片,支持圆角." @嵌入式方法 = "">
+    参数 资源对象 <类型 = 资源管理器 注释 = "提供资源管理器对象用于创建图像.">
+    参数 宽度 <类型 = 整数 注释 = "图片的宽度">
+    参数 高度 <类型 = 整数 注释 = "图片的高度">
+    参数 圆角半径 <类型 = 整数 注释 = "图片所欲使用的圆角半径,不圆角则传入0.">
+    参数 填充颜色 <类型 = 整数 注释 = "图片所欲填充的颜色.">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDrawableHelper.createDrawableWithSize(@<资源对象>, @<宽度>, @<高度>, @<圆角半径>, @<填充颜色>)
+    }
+
+    方法 着色指定图像 <公开 静态 类型 = 颜色表类 注释 = "对指定图像进行着色." @嵌入式方法 = "">
+    参数 图像 <类型 = 可绘制对象类 注释 = "提供所欲着色的图像.">
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置的颜色.">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDrawableHelper.setDrawableTintColor(@<图像>, @<颜色>)
+    }
+
+    方法 创建渐变图像 <公开 静态 类型 = 多层可绘制对象类 注释 = "创建一张渐变图片,支持韵脚." @嵌入式方法 = "">
+    参数 开始颜色 <类型 = 整数 注释 = "渐变开始色">
+    参数 结束颜色 <类型 = 整数 注释 = "渐变结束色">
+    参数 圆角半径 <类型 = 整数 注释 = "圆角大小">
+    参数 水平中心 <类型 = 小数 注释 = "渐变中心点X轴坐标.">
+    参数 垂直中心 <类型 = 小数 注释 = "渐变中心点Y轴坐标.">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDrawableHelper.createCircleGradientDrawable(@<开始颜色>, @<结束颜色>, @<圆角半径>, (float)@<水平中心>, (float)@<垂直中心>)
+    }
+
+    方法 创建带分割线图像 <公开 静态 类型 = 多层可绘制对象类 注释 = "创建一个带分割线的图像." @嵌入式方法 = "">
+    参数 分割线颜色 <类型 = 整数>
+    参数 图片背景色 <类型 = 整数>
+    参数 分割线高度 <类型 = 整数>
+    参数 顶部显示 <类型 = 逻辑型 注释 = "是否使分割线在顶部,为假则在底部.">
+    {
+        @ com.qmuiteam.qmui.util.QMUIDrawableHelper.createItemSeparatorBg(@<分割线颜色>, @<图片背景色>, @<分割线高度>, @<顶部显示>)
+    }
+}
+
+类 QMUI键盘工具类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类封装了对软键盘的各种常用操作.">
+{
+    方法 显示软键盘 <公开 静态 注释 = "指定一个编辑框为目标为其获得焦点并且显示软件盘." @嵌入式方法 = "">
+    参数 编辑框对象 <类型 = 编辑框>
+    参数 延时 <类型 = 整数 注释 = "延时多长时间显示软键盘,毫秒.">
+    {
+        @ com.qmuiteam.qmui.util.QMUIKeyboardHelper.showKeyboard(@<编辑框对象>.GetEditText(), @<延时>)
+    }
+
+    方法 隐藏软键盘 <公开 静态 注释 = "指定一个任意可用组件为目标隐藏软键盘." @嵌入式方法 = "">
+    参数 组件 <类型 = 窗口组件>
+    {
+        @ com.qmuiteam.qmui.util.QMUIKeyboardHelper.hideKeyboard(@<组件>.GetView())
+    }
+
+    方法 取软件盘是否可视 <公开 静态 类型 = 逻辑型 注释 = "判断软键盘当前是否处于显示状态." @嵌入式方法 = "">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    {
+        @ com.qmuiteam.qmui.util.QMUIKeyboardHelper.isKeyboardVisible(@<当前所处窗口>)
+    }
+}
+
+# 其他 ---
+
+类 高级列表宫格装饰器 <公开 基础类 = 安卓高级表项侧滑菜单基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于装饰高级列表框项目,快速实现一个宫格四周分割线效果,请使用\"创建\"方法获取本类实例."
+        编辑时信息 = "77FF8, 0, 0, 0" @文档 = "category = \"辅助类\"" @禁止创建对象 = 真
+        @java.导入.安卓X忽略 = "android.support.v7.widget.RecyclerView\nandroid.support.v7.widget.RecyclerView.State\nandroid.support.v4.view.ViewCompat"
+        @java.导入.安卓X = "androidx.recyclerview.widget.RecyclerView\nandroidx.recyclerview.widget.RecyclerView.State\nandroidx.core.view.ViewCompat"
+        @强制依赖 = "高级列表框">
+{
+
+    # @begin
+    #
+    # private static final int[] ATTRS = new int[]{android.R.attr.listDivider};            
+    # private android.graphics.drawable.Drawable mDivider;
+    # private int mSpanCount;
+    #
+    # public @sn<current_class> (@dt<安卓窗口环境> context, int spanCount) {
+    #     final android.content.res.TypedArray a = context.obtainStyledAttributes(ATTRS);
+    #     mDivider = a.getDrawable(0);
+    #     a.recycle();
+    #     this.mSpanCount = spanCount;
+    # }
+    #
+    # @Override
+    # public void onDraw(android.graphics.Canvas c, RecyclerView parent, RecyclerView.State state) {
+    #     super.onDraw(c, parent, state);
+    #     final int childCount = parent.getChildCount();
+    #     for (int i = 0; i < childCount; i++) {
+    #         android.view.View child = parent.getChildAt(i);
+    #         int position = parent.getChildLayoutPosition(child);
+    #         int column = (position + 1) % this.mSpanCount;
+    #         column  = column == 0 ? mSpanCount : column;
+    #         RecyclerView.LayoutParams params = (RecyclerView.LayoutParams) child.getLayoutParams();
+    #         int top = child.getBottom() + params.bottomMargin + Math.round(ViewCompat.getTranslationY(child));
+    #         int bottom = top + mDivider.getIntrinsicHeight();
+    #         int left = child.getRight() + params.rightMargin + Math.round(ViewCompat.getTranslationX(child));
+    #         int right = left + mDivider.getIntrinsicHeight();
+    #         mDivider.setBounds(child.getLeft(), top, right, bottom);
+    #         mDivider.draw(c);
+    #         if(column < mSpanCount) {
+    #             mDivider.setBounds(left, child.getTop(), right, bottom);
+    #             mDivider.draw(c);
+    #         }
+    #     }
+    # }
+    #
+    # @Override
+    # public void getItemOffsets(android.graphics.Rect outRect, android.view.View view, RecyclerView parent, RecyclerView.State state) {
+    #     super.getItemOffsets (outRect, view, parent, state);
+    #     int position = parent.getChildLayoutPosition(view);
+    #     if((position + 1) % mSpanCount > 0) {
+    #         outRect.set(0, 0, mDivider.getIntrinsicWidth(), mDivider.getIntrinsicHeight());
+    #     }else{
+    #         outRect.set(0, 0, 0, mDivider.getIntrinsicHeight());
+    #     }
+    # }
+    #
+    # @end
+
+    方法 创建 <公开 静态 类型 = 高级列表宫格装饰器 注释 = "创建本类实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    参数 布局数量 <类型 = 整数 注释 = "需要与布局管理器一致.">
+    {
+        @ new @dt<高级列表宫格装饰器>(@<环境对象>, @<布局数量>)
+    }
+
+    方法 挂接至列表 <公开 注释 = "将此装饰器添加至指定高级列表." @嵌入式方法 = "">
+    参数 列表组件 <类型 = 高级列表框>
+    {
+        @ @<列表组件>.GetRecyclerView().addItemDecoration(@sn<this>)
+    }
+}

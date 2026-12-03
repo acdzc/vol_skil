@@ -1,0 +1,181 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.Java.基本 <注释 = "Java安全操作支持功能" @文档 = "category = \"安全操作\"">
+
+类 X509证书类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供了访问X.509证书的所有属性的标准方法." 注释 = "用户需要自己开发对应的继承类以覆盖实现对应的方法."
+        @外部基础类 = "java.security.cert.X509Certificate" @禁止创建对象 = 真>
+{
+
+    # 虚拟方法 ---
+
+    方法 检查有效性 <公开 注释 = "检查证书有效合法性" 编辑时信息 = "C9548, 0, 0, 0" @虚拟方法 = 可覆盖
+            @java.后缀文本 = "throws java.security.cert.CertificateExpiredException,java.security.cert.CertificateNotYetValidException"
+            @java.前缀文本 = "@Override" @输出名 = "checkValidity">
+
+    方法 检查有效性2 <公开 注释 = "检查证书在指定时间内的有效合法性" @虚拟方法 = 可覆盖>
+    参数 时间 <类型 = 时间类>
+
+    方法 取版本号 <公开 类型 = 整数 注释 = "检查证书版本号" 返回值注释 = "返回证书版本号" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getVersion">
+    {
+        返回 (0)
+    }
+
+    方法 取序列号 <公开 类型 = 大整数类 注释 = "检查证书序列号" 返回值注释 = "返回证书序列号" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getSerialNumber">
+    {
+        返回 (空对象)
+    }
+
+    方法 取证书发行主体 <公开 类型 = 安全主体接口类 注释 = "检查证书发行主体" 返回值注释 = "返回发行主体" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getIssuerDN">
+    {
+        返回 (空对象)
+    }
+
+    方法 取证书持有主体 <公开 类型 = 安全主体接口类 注释 = "检查证书持有主体" 返回值注释 = "返回证书持有主体" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getSubjectDN">
+    {
+        返回 (空对象)
+    }
+
+    方法 取获得前日期 <公开 类型 = 时间类 注释 = "检查获得证书获得前日期" 返回值注释 = "返回获得前日期" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getNotBefore">
+    {
+        返回 (空对象)
+    }
+
+    方法 取获得日期 <公开 类型 = 时间类 注释 = "检查获得证书获得日期" 返回值注释 = "返回获得日期" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getNotAfter">
+    {
+        返回 (空对象)
+    }
+
+    方法 取基本证书域 <公开 类型 = "字节[]" 注释 = "检查基本证书域" 返回值注释 = "返回证书域数据" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @java.后缀文本 = "throws java.security.cert.CertificateEncodingException" @输出名 = "getTBSCertificate">
+    {
+        返回 (新建数组 (字节, 0))
+    }
+
+    方法 取签名 <公开 类型 = "字节[]" 注释 = "检查证书签名" 返回值注释 = "返回证书签名数据" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getSignature">
+    {
+        返回 (新建数组 (字节, 0))
+    }
+
+    方法 取签名算法名称 <公开 类型 = 文本型 注释 = "检查证书签名算法名称" 返回值注释 = "返回签名算法名称" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getSigAlgName">
+    {
+        返回 (空对象)
+    }
+
+    方法 取签名算法OID <公开 类型 = 文本型 注释 = "检查证书签名算法OID" 返回值注释 = "返回签名算法OID" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getSigAlgOID">
+    {
+        返回 (空对象)
+    }
+
+    方法 取签名算法参数 <公开 类型 = "字节[]" 注释 = "检查签名算法参数" 返回值注释 = "返回证书签名算法数据" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @输出名 = "getSigAlgParams">
+    {
+        返回 (新建数组 (字节, 0))
+    }
+
+    方法 取发行主体唯一ID <公开 类型 = "逻辑型[]" 注释 = "检查证书发行主体唯一ID" 返回值注释 = "返回证书发行主体唯一ID" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @输出名 = "getIssuerUniqueID">
+    {
+        返回 (新建数组 (逻辑型, 0))
+    }
+
+    方法 取持有主体唯一ID <公开 类型 = "逻辑型[]" 注释 = "检查证书持有主体唯一ID" 返回值注释 = "返回证书持有主体唯一ID" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @输出名 = "getSubjectUniqueID">
+    {
+        返回 (新建数组 (逻辑型, 0))
+    }
+
+    方法 取密匙用法 <公开 类型 = "逻辑型[]" 注释 = "检查证书密钥用法" 返回值注释 = "返回证书密钥用法" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getKeyUsage">
+    {
+        返回 (新建数组 (逻辑型, 0))
+    }
+
+    方法 取基础约束 <公开 类型 = 整数 注释 = "检查证书基础约束" 返回值注释 = "返回证书基础约束" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getBasicConstraints">
+    {
+        返回 (0)
+    }
+
+    方法 取已编码 <公开 类型 = "字节[]" 注释 = "取编码后证书数据" 返回值注释 = "返回编码后数据" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @java.后缀文本 = "throws java.security.cert.CertificateEncodingException" @输出名 = "getEncoded">
+    {
+        返回 (新建数组 (字节, 0))
+    }
+
+    方法 验证 <公开 注释 = "验证证书" 编辑时信息 = "73FF8, 0, 0, 0" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @java.后缀文本 = "throws java.security.cert.CertificateException,java.security.NoSuchAlgorithmException,java.security.InvalidKeyException,java.security.NoSuchProviderException,java.security.SignatureException"
+            @输出名 = "verify">
+    参数 公钥 <类型 = 安全公钥接口类 注释 = "提供公钥对象." 编辑时信息 = "73FF8, 0, 0, 0">
+
+    方法 验证2 <公开 注释 = "验证证书" @虚拟方法 = 可覆盖>
+    参数 公钥 <类型 = 安全公钥接口类 注释 = "提供公钥对象." 编辑时信息 = "73FF8, 0, 0, 0">
+    参数 提供者 <类型 = 文本型 注释 = "提供者信息.">
+
+    方法 到文本 <公开 类型 = 文本型 注释 = "转换为字符串表示" 返回值注释 = "返回证书字符串形式" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "toString">
+    {
+        返回 (空对象)
+    }
+
+    方法 取公钥 <公开 类型 = 安全公钥接口类 注释 = "检查证书公钥" 返回值注释 = "返回证书公钥" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getPublicKey">
+    {
+        返回 (空对象)
+    }
+
+    方法 支持临界扩展 <公开 类型 = 逻辑型 注释 = "检查证书是否支持临界扩展" 返回值注释 = "返回是否支持" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @输出名 = "hasUnsupportedCriticalExtension">
+    {
+        返回 (假)
+    }
+
+    方法 取临界扩展OID集合 <公开 类型 = 文本数据集类 注释 = "检查证书临界扩展OID集合" 返回值注释 = "返回OID集" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @输出名 = "getCriticalExtensionOIDs">
+    {
+        返回 (空对象)
+    }
+
+    方法 取非临界扩展OID集合 <公开 类型 = 文本数据集类 注释 = "检查证书非临界扩展OID集合" 返回值注释 = "返回OID集" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @输出名 = "getNonCriticalExtensionOIDs">
+    {
+        返回 (空对象)
+    }
+
+    方法 取扩展值 <公开 类型 = "字节[]" 注释 = "检查证书扩展值" 返回值注释 = "返回证书扩展值数据" @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @输出名 = "getExtensionValue">
+    参数 OID <类型 = 文本型 注释 = "OID信息">
+    {
+        返回 (新建数组 (字节, 0))
+    }
+
+    # 嵌入行 ---
+    # @begin
+    #
+    # @Override public void checkValidity(@dt<时间类> date) throws java.security.cert.CertificateExpiredException, java.security.cert.CertificateNotYetValidException {
+    #     @<检查有效性2>(date);
+    # }
+    #
+    # @Override public void verify(@dt<安全公钥接口类> key, String provider) throws java.security.cert.CertificateException,java.security.NoSuchAlgorithmException,java.security.InvalidKeyException,java.security.NoSuchProviderException,java.security.SignatureException {
+    #     @<验证2>(key, provider);
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 安全公钥接口类 <公开 注释 = "公钥,此接口不包含任何方法或常量" 注释 = "仅用于对所有公钥接口进行分组(并提供类型安全性)" @别名 = "java.security.PublicKey" @禁止创建对象 = 真>
+
+类 安全私钥接口类 <公开 注释 = "私钥,此接口不包含任何方法或常量" 注释 = "仅用于对所有公钥接口进行分组(并提供类型安全性)" @别名 = "java.security.PrivateKey" @禁止创建对象 = 真>
+{
+
+    # 常量 ---
+
+    常量 序列版本号 <公开 类型 = 长整数 值 = 0x53bd3b559a12c6d6 注释 = "类指纹,用于指示与该类的先前版本的序列化兼容性.">
+}
+
+类 安全主体接口类 <公开 注释 = "本类可用于表示任何实体." @别名 = "java.security.Principal" @禁止创建对象 = 真>
+{
+    方法 取名称 <公开 静态 类型 = 文本型 注释 = "返回该主体名称" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 安全主体接口类>
+    {
+        @ @<欲操作本对象>.getName()
+    }
+}
+
+#

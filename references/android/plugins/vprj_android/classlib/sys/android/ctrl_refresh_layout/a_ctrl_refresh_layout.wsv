@@ -1,0 +1,1883 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.刷新容器 <注释 = "提供任意组件的下拉刷新/上拉加载支持.">
+
+类 高级刷新容器 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "提供对任意组件/容器的上拉加载,下拉刷新功能,集成众多炫酷的刷新头,加载脚."
+        注释 = "支持任意组件,以及多层复杂嵌套的布局,支持多点触摸,支持淘宝二楼和二级刷新." 注释 = "另支持所有可滚动组件的越界回弹效果."
+        注释 = "作者主页:https://github.com/scwang90/SmartRefreshLayout" 编辑时信息 = "13AFEC, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @强制依赖 = "兼容系列基础类\n高级兼容系列基础类" @java.导入 = "com.scwang.smart.refresh.layout.SmartRefreshLayout"
+        "//@安卓.Gradle依赖" = "implementation \"androidx.viewpager2:viewpager2:1.1.0\""
+        @安卓.外部库 = "libs\\refresh-drawable-paint-3.0.0-alpha.aar\nlibs\\refresh-layout-kernel-3.0.0-alpha.aar"
+        @安卓.窗口组件.布局配置 = "native_class = com.scwang.smart.refresh.layout.SmartRefreshLayout\nicon = \"icon\\SmartRefreshLayout.bmp\"\nhelper = \"layout_helper.LinearLayout.1\"\nadd_child_enabled = true\n\n\nself\n{  \n    attr\n    {\n        name = app.srlReboundDuration\n        shown_name = \"回弹动画时长\"\n        desc = \"回弹动画持续时间，单位毫秒。\\r\\n\"\n        data_type = int\n        min_value = 0\n    }\n    attr\n    {\n        name = app.srlHeaderHeight\n        shown_name = \"刷新头高度\"\n        desc = \"设置头部刷新区域的高度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n        min_value = 0\n    }\n\tattr\n    {\n        name = app.srlFooterHeight\n        shown_name = \"加载脚高度\"\n        desc = \"设置底部刷新区域的高度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n        min_value = 0\n    }\n\tattr\n    {\n        name = app.srlHeaderInsetStart\n        shown_name = \"刷新头起始偏移\"\n        desc = \"设置头部刷新视图的起始偏移量.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\tattr\n    {\n        name = app.srlFooterInsetStart\n        shown_name = \"加载脚起始偏移\"\n        desc = \"设置底部加载视图的起始偏移量.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n\tattr\n    {\n        name = app.srlDragRate\n        shown_name = \"拖动显示比率\"\n        desc = \"设置此组件的显示拖动高度/真实拖动高度 比率,如不设置默认0.5(阻尼效果)..\\r\\n\"\n        data_type = double\n    }\n\tattr\n    {\n        name = app.srlHeaderMaxDragRate\n        shown_name = \"刷新头下拉比率\"\n        desc = \"设置刷新头下拉的最大高度/刷新头高度的比率(直接影响可下拉的最大高度).\\r\\n\"\n        data_type = double\n    }\n\tattr\n    {\n        name = app.srlFooterMaxDragRate\n        shown_name = \"加载脚上拉比率\"\n        desc = \"设置加载脚上拉的最大高度/加载脚高度的比率(直接影响可上拉的最大高度).\\r\\n\"\n        data_type = double\n    }\n\tattr\n    {\n        name = app.srlHeaderTriggerRate\n        shown_name = \"触发刷新比率\"\n        desc = \"设置触发刷新距离与刷新头高度的比率(直接影响下拉触发刷新的距离).\\r\\n\"\n        data_type = double\n    }\n\tattr\n    {\n        name = app.srlFooterTriggerRate\n        shown_name = \"触发加载比率\"\n        desc = \"设置触发加载距离与加载脚高度的比率(直接影响上拉触发加载的距离).\\r\\n\"\n        data_type = double\n    }\n\t attr\n    {\n        name = app.srlEnableRefresh\n        shown_name = \"支持下拉刷新\"\n        desc = \"设置是否启用下拉刷新功能,默认为真.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableLoadMore\n        shown_name = \"支持上拉加载\"\n        desc = \"设置是否启用上拉加载功能,默认为假(内部智能启用).\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableHeaderTranslationContent\n        shown_name = \"内容跟随刷新头拖动\"\n        desc = \"在拖动刷新头时设置内容(子组件)是否跟随平移拖动,不设置默认为真.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableFooterTranslationContent\n        shown_name = \"内容跟随加载脚拖动\"\n        desc = \"在拖动加载脚时设置内容(子组件)是否跟随平移拖动,不设置默认为真.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableAutoLoadMore\n        shown_name = \"惯性加载\"\n        desc = \"设置是否在内容惯性滑动到底部时自动触发加载事件.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableOverScrollBounce\n        shown_name = \"支持越界回弹\"\n        desc = \"设置此组件是否启用越界回弹效果,不设置默认启用.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnablePureScrollMode\n        shown_name = \"纯滚动模式\"\n        desc = \"设置此组件是否开启纯滚动模式,即禁用了刷新以及加载功能,默认为假.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableNestedScrolling\n        shown_name = \"支持嵌套滚动\"\n        desc = \"设置此组件是否启用嵌套滚动模式,不设置默认为假(智能启用).\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableScrollContentWhenLoaded\n        shown_name = \"加载后滚动至新数据\"\n        desc = \"设置此组件是否在加载完成之后滚动内容显示新数据,默认为真.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableScrollContentWhenRefreshed\n        shown_name = \"刷新后滚动至新数据\"\n        desc = \"设置此组件是否在刷新完成之后滚动内容显示新数据,默认为真.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableLoadMoreWhenContentNotFull\n        shown_name = \"强制启用加载\"\n        desc = \"设置此组件是否强制启用上拉加载功能,即在内容没有填满一页,不足以滚动时,是否强制启用上拉加载.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableFooterFollowWhenLoadFinished\n        shown_name = \"加载后跟随内容\"\n        desc = \"设置此组件是否在全部加载结束之后加载脚跟随内容.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableClipHeaderWhenFixedBehind\n        shown_name = \"裁剪刷新头\"\n        desc = \"如果刷新头使用固定置后模式,是否自动裁剪刷新头的尺寸.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableClipFooterWhenFixedBehind\n        shown_name = \"裁剪加载脚\"\n        desc = \"如果加载脚使用固定置后模式,是否自动裁剪加载脚的尺寸.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlEnableOverScrollDrag\n        shown_name = \"支持越界拖动\"\n        desc = \"设置此组件是否启用越界拖动效果(仿苹果/手Q列表).\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlDisableContentWhenRefresh\n        shown_name = \"刷新时内容禁用\"\n        desc = \"设置此组件在下拉刷新的过程中,是否禁用内容(子组件)的一切手势操作.\\r\\n\"\n        data_type = boolean\n    }\n\t attr\n    {\n        name = app.srlDisableContentWhenLoading\n        shown_name = \"加载时内容禁用\"\n        desc = \"设置此组件在上拉加载的过程中,是否禁用内容(子组件)的一切手势操作.\\r\\n\"\n        data_type = boolean\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL> (高级刷新容器, SmartRefreshLayout)
+    # @ public static @dt<高级刷新容器> GetToSmartRefreshLayout (SmartRefreshLayout view) { @m<ToVolview>(view,@dt<高级刷新容器>) }
+    # 属性 ---
+
+    方法 正在刷新 <公开 属性读 类型 = 逻辑型 注释 = "获取当前刷新容器是否处于正在刷新的状态." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSmartRefreshLayout ().isRefreshing()
+    }
+
+    方法 正在加载 <公开 属性读 类型 = 逻辑型 注释 = "获取当前刷新容器是否处于正在加载的状态." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSmartRefreshLayout ().isLoading()
+    }
+
+    方法 主题颜色 <公开 属性写 注释 = "设置此组件的主题颜色." @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setPrimaryColors (@<颜色>) )
+    }
+
+    方法 "//强调颜色" <公开 属性写 注释 = "设置此组件的强调颜色." 注释 = "无此属性" @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setAccentColors (@<颜色>) )
+    }
+
+    方法 回弹动画时长 <公开 属性写 注释 = "设置在下拉放手时回弹动画的持续时长." 折叠>
+    参数 持续时长 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setReboundDuration (@<持续时长>) )
+    }
+
+    方法 刷新头高度 <公开 属性写 注释 = "设置下拉刷新头的高度.">
+    参数 高度 <类型 = 单精度小数 注释 = "单位:DP." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setHeaderHeight (@<高度>) )
+    }
+
+    方法 加载脚高度 <公开 属性写 注释 = "设置上拉加载脚的高度.">
+    参数 高度 <类型 = 单精度小数 注释 = "单位:DP." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setFooterHeight (@<高度>) )
+    }
+
+    方法 刷新头起始偏移 <公开 属性写 注释 = "设置下拉刷新头的起始偏移量.">
+    参数 偏移 <类型 = 单精度小数 注释 = "单位:DP." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setHeaderInsetStart (@<偏移>) )
+    }
+
+    方法 加载脚起始偏移 <公开 属性写 注释 = "设置上拉加载脚的起始偏移量.">
+    参数 偏移 <类型 = 单精度小数 注释 = "单位:DP." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setFooterInsetStart (@<偏移>) )
+    }
+
+    方法 拖动显示比率 <公开 属性写 注释 = "设置此组件的显示拖动高度/真实拖动高度 比率,如不设置默认0.5(阻尼效果).">
+    参数 比率 <类型 = 小数 注释 = "计算方式:比率=视图显示的拖动高度/手指实际拖动高度." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setDragRate ((float)@<比率>) )
+    }
+
+    方法 刷新头下拉比率 <公开 属性写 注释 = "设置刷新头下拉的最大高度/刷新头高度的比率(直接影响可下拉的最大高度).">
+    参数 比率 <类型 = 小数 注释 = "计算方式:比率=下拉最大高度/刷新头高度." 注释 = "注意:最低要求需要>=1,如不设置默认为2." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setHeaderMaxDragRate ((float)@<比率>) )
+    }
+
+    方法 加载脚上拉比率 <公开 属性写 注释 = "设置加载脚上拉的最大高度/加载脚高度的比率(直接影响可上拉的最大高度).">
+    参数 比率 <类型 = 小数 注释 = "计算方式:比率=上拉最大高度/加载脚高度." 注释 = "注意:最低要求需要>=1,如不设置默认为2." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setFooterMaxDragRate ((float)@<比率>) )
+    }
+
+    方法 触发刷新比率 <公开 属性写 注释 = "设置触发刷新距离与刷新头高度的比率(直接影响下拉触发刷新的距离).">
+    参数 比率 <类型 = 小数 注释 = "计算方式:比率=触发刷新距离/刷新头高度." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setHeaderTriggerRate ((float)@<比率>) )
+    }
+
+    方法 触发加载比率 <公开 属性写 注释 = "设置触发加载距离与加载脚高度的比率(直接影响上拉触发加载的距离).">
+    参数 比率 <类型 = 小数 注释 = "计算方式:比率=触发加载距离/加载脚高度." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setFooterTriggerRate ((float)@<比率>) )
+    }
+
+    方法 支持下拉刷新 <公开 属性写 注释 = "设置是否启用下拉刷新功能,默认为真." 注释 = "注意:本属性并非为主动显示刷新效果,仅用于下拉刷新功能的开启/关闭,如果关闭则不会有下拉效果.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableRefresh (@<启用>) )
+    }
+
+    方法 支持上拉加载 <公开 属性写 注释 = "设置是否启用上拉加载功能,默认为假(内部智能启用)." 注释 = "注意:本属性并非为主动显示加载效果,仅用于上拉加载功能的开启/关闭,如果关闭则不会有上拉效果.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableLoadMore (@<启用>) )
+    }
+
+    方法 内容跟随刷新头拖动 <公开 属性写 注释 = "在拖动刷新头时设置内容(子组件)是否跟随平移拖动,不设置默认为真.">
+    参数 启用 <类型 = 逻辑型 注释 = "如果为真,下拉刷新时刷新头与内容将同时被拖动." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableHeaderTranslationContent (@<启用>) )
+    }
+
+    方法 内容跟随加载脚拖动 <公开 属性写 注释 = "在拖动加载脚时设置内容(子组件)是否跟随平移拖动,不设置默认为真.">
+    参数 启用 <类型 = 逻辑型 注释 = "如果为真,上拉加载时加载脚与内容将同时被拖动." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableFooterTranslationContent (@<启用>) )
+    }
+
+    方法 惯性加载 <公开 属性写 注释 = "设置是否在内容惯性滑动到底部时自动触发加载事件." 注释 = "例如:在列表快速扫动到底部时,滑动存在剩余惯性,此方法即决定是否利用剩余的惯性自动开始加载."
+            编辑时信息 = "3EFFC, 0, 0, 0">
+    参数 启用 <类型 = 逻辑型 注释 = "如果为真,在内容被快速扫动到底部时将自动触发加载事件." 编辑时信息 = "3EFFC, 0, 0, 0" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableAutoLoadMore (@<启用>) )
+    }
+
+    方法 纯滚动模式 <公开 属性写 注释 = "设置此组件是否开启纯滚动模式,即禁用了刷新以及加载功能,默认为假.">
+    参数 启用 <类型 = 逻辑型 注释 = "如果为真,此时仅支持一个子组件." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnablePureScrollMode (@<启用>) )
+    }
+
+    方法 支持越界拖动 <公开 属性写 注释 = "设置此组件是否启用越界拖动效果(仿苹果/手Q列表).">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableOverScrollDrag (@<启用>) )
+    }
+
+    方法 支持越界回弹 <公开 属性写 注释 = "设置此组件是否启用越界回弹效果,不设置默认启用.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableOverScrollBounce (@<启用>) )
+    }
+
+    方法 支持嵌套滚动 <公开 属性写 注释 = "设置此组件是否启用嵌套滚动模式,不设置默认为假(智能启用).">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableNestedScroll (@<启用>) )
+    }
+
+    方法 加载后滚动至新数据 <公开 属性写 注释 = "设置此组件是否在加载完成之后滚动内容显示新数据,默认为真.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableScrollContentWhenLoaded (@<启用>) )
+    }
+
+    方法 刷新后滚动至新数据 <公开 属性写 注释 = "设置此组件是否在刷新完成之后滚动内容显示新数据,默认为真.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableScrollContentWhenRefreshed (@<启用>) )
+    }
+
+    方法 强制启用加载 <公开 属性写 注释 = "设置此组件是否强制启用上拉加载功能,即在内容没有填满一页,不足以滚动时,是否强制启用上拉加载.">
+    参数 启用 <类型 = 逻辑型 注释 = "默认假,不启用." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableLoadMoreWhenContentNotFull (@<启用>) )
+    }
+
+    方法 加载后跟随内容 <公开 属性写 注释 = "设置此组件是否在全部加载结束之后加载脚跟随内容.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableFooterFollowWhenNoMoreData (@<启用>) )
+    }
+
+    方法 裁剪刷新头 <公开 属性写 注释 = "如果刷新头使用固定置后模式,是否自动裁剪刷新头的尺寸." 折叠>
+    参数 裁剪 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableClipHeaderWhenFixedBehind (@<裁剪>) )
+    }
+
+    方法 裁剪加载脚 <公开 属性写 注释 = "如果加载脚使用固定置后模式,是否自动裁剪加载脚的尺寸." 折叠>
+    参数 裁剪 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setEnableClipFooterWhenFixedBehind (@<裁剪>) )
+    }
+
+    方法 刷新时内容禁用 <公开 属性写 注释 = "设置此组件在下拉刷新的过程中,是否禁用内容(子组件)的一切手势操作." 折叠>
+    参数 禁用 <类型 = 逻辑型 注释 = "默认为假." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setDisableContentWhenRefresh (@<禁用>) )
+    }
+
+    方法 加载时内容禁用 <公开 属性写 注释 = "设置此组件在上拉加载的过程中,是否禁用内容(子组件)的一切手势操作." 折叠>
+    参数 禁用 <类型 = 逻辑型 注释 = "默认为假." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setDisableContentWhenLoading (@<禁用>) )
+    }
+
+    方法 回弹动画插值器 <公开 属性写 注释 = "设置此组件所欲使用的回弹动画插值器(放手时回弹动画,结束时收缩动画)." 折叠>
+    参数 插值器 <类型 = 插值器基础类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setReboundInterpolator (@<插值器>) )
+    }
+
+    方法 支持刷新监听 <公开 属性写 注释 = "是否监听刷新事件." 折叠>
+    参数 监听 <类型 = 逻辑型>
+    {
+        如果 (监听)
+        {
+            @ com.scwang.smart.refresh.layout.listener.OnRefreshListener listener = new com.scwang.smart.refresh.layout.listener.OnRefreshListener(){
+            @     @Override
+            @     public void onRefresh(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout) {
+            @         @<开始刷新>();
+            @     }
+            @ };
+            @ GetSmartRefreshLayout ().setOnRefreshListener(listener);
+        }
+        否则
+        {
+            @ GetSmartRefreshLayout ().setOnRefreshListener(null);
+        }
+    }
+
+    方法 支持加载监听 <公开 属性写 注释 = "是否监听加载事件." 折叠>
+    参数 监听 <类型 = 逻辑型>
+    {
+        如果 (监听)
+        {
+            @ com.scwang.smart.refresh.layout.listener.OnLoadMoreListener listener = new com.scwang.smart.refresh.layout.listener.OnLoadMoreListener(){
+            @     @Override
+            @     public void onLoadMore(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout) {
+            @         @<开始加载>();
+            @     }
+            @ };
+            @ GetSmartRefreshLayout ().setOnLoadMoreListener(listener);
+        }
+        否则
+        {
+            @ GetSmartRefreshLayout ().setOnLoadMoreListener(null);
+        }
+    }
+
+    方法 支持多功能监听 <公开 属性写 注释 = "是否监听多种刷新头或加载脚的各种状态事件." 折叠>
+    参数 监听 <类型 = 逻辑型>
+    {
+        如果 (监听)
+        {
+            @ com.scwang.smart.refresh.layout.listener.OnMultiListener listener = new com.scwang.smart.refresh.layout.listener.OnMultiListener(){
+            @     @Override
+            @     public void onRefresh(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout) {
+            @         @<开始刷新>();
+            @     }
+            @     @Override
+            @     public void onLoadMore(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout) {
+            @         @<开始加载>();
+            @     }
+            @     @Override
+            @     public void onHeaderMoving(com.scwang.smart.refresh.layout.api.RefreshHeader header, boolean isDragging, float percent, int offset, int headerHeight, int maxDragHeight) {
+            @         @<刷新头正在移动>(isDragging, (double)percent, offset, headerHeight, maxDragHeight);
+            @     }
+            @     @Override
+            @     public void onHeaderReleased(com.scwang.smart.refresh.layout.api.RefreshHeader header, int headerHeight, int maxDragHeight) {
+            @         @<刷新头被释放>(headerHeight, maxDragHeight);
+            @     }
+            @     @Override
+            @     public void onHeaderStartAnimator(com.scwang.smart.refresh.layout.api.RefreshHeader header, int headerHeight, int maxDragHeight) {
+            @         @<刷新头动画开始>(headerHeight, maxDragHeight);
+            @     }
+            @     @Override
+            @     public void onHeaderFinish(com.scwang.smart.refresh.layout.api.RefreshHeader header, boolean success) {
+            @         @<刷新头动画结束>(success);
+            @     }
+
+            @     @Override
+            @     public void onFooterMoving(com.scwang.smart.refresh.layout.api.RefreshFooter header, boolean isDragging, float percent, int offset, int footerHeight, int maxDragHeight) {
+            @         @<加载脚正在移动>(isDragging, (double)percent, offset, footerHeight, maxDragHeight);
+            @     }
+            @     @Override
+            @     public void onFooterReleased(com.scwang.smart.refresh.layout.api.RefreshFooter header, int footerHeight, int maxDragHeight) {
+            @         @<加载脚被释放>(footerHeight, maxDragHeight);
+            @     }
+            @     @Override
+            @     public void onFooterStartAnimator(com.scwang.smart.refresh.layout.api.RefreshFooter header, int footerHeight, int maxDragHeight) {
+            @         @<加载脚动画开始>(footerHeight, maxDragHeight);
+            @     }
+            @     @Override
+            @     public void onFooterFinish(com.scwang.smart.refresh.layout.api.RefreshFooter header, boolean success) {
+            @         @<加载脚动画结束>(success);
+            @     }
+            @     @Override
+            @     public void onStateChanged(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout, com.scwang.smart.refresh.layout.constant.RefreshState oldState, com.scwang.smart.refresh.layout.constant.RefreshState newState) {}
+            @ };
+            @ GetSmartRefreshLayout ().setOnMultiListener(listener);
+        }
+        否则
+        {
+            @ GetSmartRefreshLayout ().setOnMultiListener(null);
+        }
+    }
+
+    方法 更多数据状态 <公开 属性写 注释 = "恢复没有更多数据的原始状态.">
+    参数 状态 <类型 = 逻辑型 注释 = "是否有更多数据" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setNoMoreData (@<状态>) )
+    }
+
+    # 方法 ---
+
+    方法 使用安卓X <公开 静态 注释 = "本方法不再需要调用" 编辑时信息 = "2FFFD, 0, 0, 0" @废弃 = 警告>
+    {
+
+    }
+
+    方法 置刷新配置 <公开 静态 注释 = "在本方法的子语句体内全局处理默认刷新配置的初始化." 注释 = "子语句体内可调用\"取环境\"和\"取组件\"方法,用于取出环境和组件." 编辑时信息 = "F5FF0, 0, 0, 0"
+            @嵌入式方法 = "name = Initializer\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \"});\"">
+    {
+        @ SmartRefreshLayout.setDefaultRefreshInitializer((context, layout) -> {
+    }
+
+    方法 取环境 <公开 静态 类型 = 安卓环境 注释 = "本方法只能在\"置刷新头样式\"、\"置加载脚样式\"和\"置刷新配置\"方法的子语句体内调用." 折叠 @嵌入式方法 = "">
+    {
+        @ context
+    }
+
+    方法 取组件 <公开 静态 类型 = 高级刷新容器 注释 = "本方法只能在\"置刷新头样式\"、\"置加载脚样式\"和\"置刷新配置\"方法的子语句体内调用." @嵌入式方法 = "">
+    {
+        @ @dt<高级刷新容器>.GetToSmartRefreshLayout((SmartRefreshLayout)layout)
+    }
+
+    方法 置刷新头样式 <公开 静态 注释 = "在本方法的子语句体内全局处理默认下拉刷新." 注释 = "子语句体内可调用\"取环境\"和\"取组件\"方法,用于取出环境和组件."
+            注释 = "注:本方法子语句体需要调用\"局部返回\"返回一个刷新头对象." 编辑时信息 = "B5FF4, 0, 0, 0"
+            @嵌入式方法 = "name = Initializer\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \"});\"">
+    {
+        @ SmartRefreshLayout.setDefaultRefreshHeaderCreator((context, layout) -> {
+    }
+
+    方法 置加载脚样式 <公开 静态 注释 = "在本方法的子语句体内全局处理默认加载脚." 注释 = "子语句体内可调用\"取环境\"和\"取组件\"方法,用于取出环境和组件."
+            注释 = "注:本方法子语句体需要调用\"局部返回\"返回一个加载脚对象." 编辑时信息 = "C4FF3, 0, 0, 0"
+            @嵌入式方法 = "name = Initializer\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \"});\"">
+    {
+        @ SmartRefreshLayout.setDefaultRefreshFooterCreator((context, layout) -> {
+    }
+
+    方法 置主题颜色 <公开 注释 = "设置主题刷新颜色.">
+    参数 颜色数组 <类型 = "整数 []">
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setPrimaryColors (@<颜色数组>) )
+    }
+
+    方法 置内容组件 <公开 注释 = "设置此刷新容器的布局内容,可用于动态替换空布局时使用." 折叠>
+    参数 组件 <类型 = 窗口组件 @常量参数 = 真>
+    参数 宽度 <类型 = 整数 注释 = "指定内容组件的宽度." @常量参数 = 真 @默认值 = 窗口组件.填满父组件>
+    参数 高度 <类型 = 整数 注释 = "指定内容组件的高度." @常量参数 = 真 @默认值 = 窗口组件.填满父组件>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setRefreshContent (@<组件>.GetView(), @<宽度>, @<高度>) )
+    }
+
+    方法 置内置刷新头 <公开 注释 = "设置此组件所欲使用的刷新头(内置).">
+    参数 刷新头 <类型 = 内置刷新头基础类 @常量参数 = 真>
+    参数 宽度 <类型 = 整数 注释 = "指定刷新头的宽度." @常量参数 = 真 @默认值 = 窗口组件.填满父组件>
+    参数 高度 <类型 = 整数 注释 = "指定刷新头的高度." @常量参数 = 真 @默认值 = 窗口组件.等于内容尺寸>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setRefreshHeader (@<刷新头>, @<宽度>, @<高度>) )
+    }
+
+    方法 置内置加载脚 <公开 注释 = "设置此组件所欲使用的加载脚类型(内置).">
+    参数 加载脚 <类型 = 内置加载脚基础类 @常量参数 = 真>
+    参数 宽度 <类型 = 整数 注释 = "指定加载脚的宽度." @常量参数 = 真 @默认值 = 窗口组件.填满父组件>
+    参数 高度 <类型 = 整数 注释 = "指定加载脚的高度." @常量参数 = 真 @默认值 = 窗口组件.等于内容尺寸>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setRefreshFooter (@<加载脚>, @<宽度>, @<高度>) )
+    }
+
+    方法 置自定义刷新头 <公开 注释 = "设置此组件所欲使用的刷新头(自定义)." 折叠>
+    参数 刷新头 <类型 = 自定义刷新头基础类 @常量参数 = 真>
+    参数 宽度 <类型 = 整数 注释 = "指定刷新头的宽度." @常量参数 = 真 @默认值 = 窗口组件.填满父组件>
+    参数 高度 <类型 = 整数 注释 = "指定刷新头的高度." @常量参数 = 真 @默认值 = 窗口组件.等于内容尺寸>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setRefreshHeader (@<刷新头>, @<宽度>, @<高度>) )
+    }
+
+    方法 置自定义加载脚 <公开 注释 = "设置此组件所欲使用的加载脚类型(自定义)." 折叠>
+    参数 加载脚 <类型 = 自定义加载脚基础类 @常量参数 = 真>
+    参数 宽度 <类型 = 整数 注释 = "指定加载脚的宽度." @常量参数 = 真 @默认值 = 窗口组件.填满父组件>
+    参数 高度 <类型 = 整数 注释 = "指定加载脚的高度." @常量参数 = 真 @默认值 = 窗口组件.等于内容尺寸>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().setRefreshFooter (@<加载脚>, @<宽度>, @<高度>) )
+    }
+
+    方法 结束刷新 <公开 注释 = "主动将刷新状态结束掉.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().finishRefresh () )
+    }
+
+    方法 结束刷新延时 <公开 注释 = "延时指定时间后结束刷新状态.">
+    参数 延时 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().finishRefresh (@<延时>) )
+    }
+
+    方法 结束刷新以指定状态 <公开 注释 = "以指定状态结束本次刷新.">
+    参数 是否成功 <类型 = 逻辑型 注释 = "指定数据是否刷新成功." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().finishRefresh (@<是否成功>) )
+    }
+
+    方法 结束加载 <公开 注释 = "主动将加载状态结束掉.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().finishLoadMore () )
+    }
+
+    方法 结束加载延时 <公开 注释 = "延时指定时间后结束加载状态.">
+    参数 延时 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().finishLoadMore (@<延时>) )
+    }
+
+    方法 结束加载以指定状态 <公开 注释 = "以指定状态结束本次加载.">
+    参数 是否成功 <类型 = 逻辑型 注释 = "指定数据是否加载成功." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().finishLoadMore (@<是否成功>) )
+    }
+
+    方法 主动开始刷新 <公开 注释 = "使刷新容器主动执行刷新动作.">
+    参数 延时 <类型 = 整数 注释 = "开始执行本次刷新之前的延时时长." @常量参数 = 真>
+    参数 持续时长 <类型 = 整数 注释 = "指定本次刷新状态持续的时长." @常量参数 = 真>
+    参数 拖动比率 <类型 = 小数 注释 = "拉拽的高度比率." @常量参数 = 真>
+    参数 触发事件 <类型 = 逻辑型 注释 = "指定本次刷新是否响应刷新事件,如果为假则仅显示刷新动画,不会触发事件." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().autoRefresh (@<延时>, @<持续时长>, (float)@<拖动比率>, !@<触发事件>) )
+    }
+
+    方法 主动开始加载 <公开 注释 = "使刷新容器主动执行加载动作.">
+    参数 延时 <类型 = 整数 注释 = "开始执行本次加载之前的延时时长." @常量参数 = 真>
+    参数 持续时长 <类型 = 整数 注释 = "指定本次加载状态持续的时长." @常量参数 = 真>
+    参数 拖动比率 <类型 = 小数 注释 = "拉拽的高度比率." @常量参数 = 真>
+    参数 触发事件 <类型 = 逻辑型 注释 = "指定本次加载是否响应加载事件,如果为假则仅显示加载动画,不会触发事件." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSmartRefreshLayout ().autoLoadMore (@<延时>, @<持续时长>, (float)@<拖动比率>, !@<触发事件>) )
+    }
+
+    # 事件 ---
+
+    方法 开始刷新 <公开 定义事件 类型 = 整数 注释 = "当支持刷新监听为真时,刷新容器开始刷新将会发送本事件.">
+
+    方法 开始加载 <公开 定义事件 类型 = 整数 注释 = "当支持加载监听为真时,当刷新容器开始加载时将会发送本事件.">
+
+    方法 刷新头正在移动 <公开 定义事件 类型 = 整数 注释 = "当支持多功能监听为真时,刷新头开始被拖动/移动时将会发送本事件.">
+    参数 是否为拖动 <类型 = 逻辑型 注释 = "为真时表示手指拖动,否则为回弹动画的移动.">
+    参数 下拉百分比 <类型 = 小数 注释 = "当前下拉位置的百分比.">
+    参数 下拉偏移 <类型 = 整数 注释 = "下拉的像素偏移量.">
+    参数 高度 <类型 = 整数 注释 = "刷新头组件的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大拖动高度.">
+
+    方法 刷新头被释放 <公开 定义事件 类型 = 整数 注释 = "当支持多功能监听为真时,刷新头被拖动并释放时将会发送本事件.">
+    参数 高度 <类型 = 整数 注释 = "刷新头组件的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大拖动高度.">
+
+    方法 刷新头动画开始 <公开 定义事件 类型 = 整数 注释 = "当支持多功能监听为真时,刷新头开始执行刷新动画时本事件将被发送.">
+    参数 高度 <类型 = 整数 注释 = "刷新头组件的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大拖动高度.">
+
+    方法 刷新头动画结束 <公开 定义事件 类型 = 整数 注释 = "当支持多功能监听为真时,刷新头开始执行刷新动画完毕时本事件将被发送.">
+    参数 是否刷新成功 <类型 = 逻辑型 注释 = "本次刷新状态是否成功.">
+
+    方法 加载脚正在移动 <公开 定义事件 类型 = 整数 注释 = "当支持多功能监听为真时,加载脚开始被拖动/移动时将会发送本事件.">
+    参数 是否为拖动 <类型 = 逻辑型 注释 = "为真时表示手指拖动,否则为回弹动画的移动.">
+    参数 下拉百分比 <类型 = 小数 注释 = "当前下拉位置的百分比.">
+    参数 下拉偏移 <类型 = 整数 注释 = "下拉的像素偏移量.">
+    参数 高度 <类型 = 整数 注释 = "加载脚组件的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大拖动高度.">
+
+    方法 加载脚被释放 <公开 定义事件 类型 = 整数 注释 = "当支持多功能监听为真时,加载脚被拖动并释放时将会发送本事件.">
+    参数 高度 <类型 = 整数 注释 = "加载脚组件的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大拖动高度.">
+
+    方法 加载脚动画开始 <公开 定义事件 类型 = 整数 注释 = "当支持多功能监听为真时,加载脚开始执行刷新动画时本事件将被发送.">
+    参数 高度 <类型 = 整数 注释 = "刷新头组件的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大拖动高度.">
+
+    方法 加载脚动画结束 <公开 定义事件 类型 = 整数 注释 = "当支持多功能监听为真时,加载脚开始执行刷新动画完毕时本事件将被发送.">
+    参数 是否刷新成功 <类型 = 逻辑型 注释 = "本次加载状态是否成功.">
+}
+
+类 内置刷新头基础类 <注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "此类为\"高级刷新容器\"中所有刷新头的基础类,如欲自定义刷新头,请继承自\"自定义刷新头基础类\"."
+        @别名 = "com.scwang.smart.refresh.layout.api.RefreshHeader" @禁止继承 = 真 @禁止创建对象 = 真>
+
+类 内置加载脚基础类 <注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "此类为\"高级刷新容器\"中所有加载脚的基础类,如欲自定义加载脚,请继承自\"自定义加载脚基础类\"."
+        @别名 = "com.scwang.smart.refresh.layout.api.RefreshFooter" @禁止继承 = 真 @禁止创建对象 = 真>
+
+类 经典刷新头 <公开 基础类 = 内置刷新头基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实现一个经典刷新头,请使用\"创建()\"方法获取本类实例." 折叠 编辑时信息 = "26AFD9, 0, 0, 0"
+        @别名 = "com.scwang.smart.refresh.header.ClassicsHeader"
+        @安卓.外部库 = "libs\\refresh-header-classics-3.0.0-alpha.aar\nlibs\\\\refresh-footer-classics-3.0.0-alpha.aar" @禁止创建对象 = 真>
+{
+    方法 使用安卓X <公开 静态 注释 = "本方法不再需要调用" 编辑时信息 = "9FFF6, 0, 0, 0" @废弃 = 警告>
+    {
+
+    }
+
+    方法 置下拉时标题内容 <公开 静态 注释 = "设置此刷新头处于正在下拉状态时所欲显示的标题内容." 注释 = "注意:必须在创建此刷新头之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.ClassicsHeader.REFRESH_HEADER_PULLING = @<内容>
+    }
+
+    方法 置刷新时标题内容 <公开 静态 注释 = "设置此刷新头处于正在刷新状态时所欲显示的标题内容." 注释 = "注意:必须在创建此刷新头之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.ClassicsHeader.REFRESH_HEADER_REFRESHING = @<内容>
+    }
+
+    方法 置加载时标题内容 <公开 静态 注释 = "设置此刷新头处于正在加载状态时所欲显示的标题内容." 注释 = "注意:必须在创建此刷新头之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.ClassicsHeader.REFRESH_HEADER_LOADING = @<内容>
+    }
+
+    方法 置可释放标题内容 <公开 静态 注释 = "设置此刷新头处于可被释放刷新状态时所欲显示的标题内容." 注释 = "注意:必须在创建此刷新头之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.ClassicsHeader.REFRESH_HEADER_RELEASE = @<内容>
+    }
+
+    方法 置刷新成功标题内容 <公开 静态 注释 = "设置此刷新头处于刷新成功状态时所欲显示的标题内容." 注释 = "注意:必须在创建此刷新头之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.ClassicsHeader.REFRESH_HEADER_FINISH = @<内容>
+    }
+
+    方法 置刷新失败标题内容 <公开 静态 注释 = "设置此刷新头处于刷新失败状态时所欲显示的标题内容." 注释 = "注意:必须在创建此刷新头之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.ClassicsHeader.REFRESH_HEADER_FAILED = @<内容>
+    }
+
+    方法 置上次刷新标题内容 <公开 静态 注释 = "设置此刷新头所欲显示上次刷新的时间格式." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型 注释 = "例如:上次更新M-d HH:mm">
+    {
+        @ com.scwang.smart.refresh.header.ClassicsHeader.REFRESH_HEADER_UPDATE = @<内容>
+    }
+
+    方法 置可进二楼标题内容 <公开 静态 注释 = "设置此刷新头释放可进入二楼时的标题内容." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型 注释 = "例如:上次更新M-d HH:mm">
+    {
+        @ com.scwang.smart.refresh.header.ClassicsHeader.REFRESH_HEADER_SECONDARY = @<内容>
+    }
+
+    # 方法 ---
+
+    方法 创建 <公开 静态 类型 = 经典刷新头 注释 = "创建一个新的刷新头实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ new com.scwang.smart.refresh.header.ClassicsHeader(@<环境对象>)
+    }
+
+    # 属性 ---
+
+    方法 下拉样式 <公开 静态 属性读 类型 = 下拉样式类 注释 = "获取当前刷新头所使用的下拉样式." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 经典刷新头>
+    {
+        @ return @<欲操作本对象>.getSpinnerStyle();
+    }
+
+    方法 下拉样式 <公开 静态 属性写 注释 = "设置当前刷新头所使用的下拉样式.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 样式 <类型 = 下拉样式类 注释 = "提供所欲使用的样式类型." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setSpinnerStyle(@<样式>) )
+    }
+
+    方法 上次更新时间 <公开 静态 属性写 注释 = "设置此刷新头的上次更新时间.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 时间 <类型 = 时间类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setLastUpdateTime(@<时间>) )
+    }
+
+    方法 上次更新文本 <公开 静态 属性写 注释 = "设置此刷新头的上次更新文本内容.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setLastUpdateText(@<内容>) )
+    }
+
+    方法 显示上次更新时间 <公开 静态 属性写 注释 = "设置此刷新头是否显示上次更新时间.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setEnableLastTime(@<显示>) )
+    }
+
+    方法 时间文本尺寸 <公开 静态 属性写 注释 = "设置此刷新头所显示更新时间文本的尺寸大小.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setTextSizeTime((float)@<尺寸>) )
+    }
+
+    方法 标题文本尺寸 <公开 静态 属性写 注释 = "设置此刷新头所显示更新标题文本的尺寸大小.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setTextSizeTitle((float)@<尺寸>) )
+    }
+
+    方法 时间文本顶边距 <公开 静态 属性写 注释 = "设置此刷新头所显示更新时间文本的顶边距.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 顶边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setTextTimeMarginTop((float)@<顶边距>) )
+    }
+
+    方法 图像右边距 <公开 静态 属性写 注释 = "设置此刷新头所显示图像的右边距.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 右边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setDrawableMarginRight((float)@<右边距>) )
+    }
+
+    方法 图像尺寸 <公开 静态 属性写 注释 = "设置此刷新头所显示图像的尺寸.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setDrawableSize((float)@<尺寸>) )
+    }
+
+    方法 箭头图像尺寸 <公开 静态 属性写 注释 = "设置此刷新头所显示箭头图像的尺寸大小.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setDrawableArrowSize((float)@<尺寸>) )
+    }
+
+    方法 进度图像尺寸 <公开 静态 属性写 注释 = "设置此刷新头所显示进度图像的尺寸大小.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setDrawableProgressSize((float)@<尺寸>) )
+    }
+
+    方法 进度圈位图图像 <公开 静态 属性写 注释 = "使用一个位图设置为此刷新头的进度圈图像.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 图像 <类型 = 位图类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setProgressBitmap(@<图像>) )
+    }
+
+    方法 进度圈可绘制对象 <公开 静态 属性写 注释 = "使用一个可绘制对象设置为此刷新头的进度圈图像.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 图像 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setProgressDrawable(@<图像>) )
+    }
+
+    方法 进度圈可绘制资源 <公开 静态 属性写 注释 = "使用一个可绘制资源图像设置为此刷新头的进度圈图像.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 图像 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setProgressResource(@<图像>) )
+    }
+
+    方法 箭头位图图像 <公开 静态 属性写 注释 = "使用一个位图设置为此刷新头的箭头图像.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 图像 <类型 = 位图类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setArrowBitmap(@<图像>) )
+    }
+
+    方法 箭头可绘制对象 <公开 静态 属性写 注释 = "使用一个可绘制对象设置为此刷新头的箭头图像.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 图像 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setArrowDrawable(@<图像>) )
+    }
+
+    方法 箭头可绘制资源 <公开 静态 属性写 注释 = "使用一个可绘制资源图像设置为此刷新头的箭头图像.">
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 图像 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setArrowResource(@<图像>) )
+    }
+
+    方法 主题颜色 <公开 静态 属性写 注释 = "设置此刷新头的主题颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setPrimaryColor(@<颜色>) )
+    }
+
+    方法 强调颜色 <公开 静态 属性写 注释 = "设置此刷新头的强调颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 经典刷新头 @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setAccentColor(@<颜色>) )
+    }
+}
+
+类 经典加载脚 <公开 基础类 = 内置加载脚基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实现一个经典加载脚,请使用\"创建()\"方法获取本类实例." 折叠 编辑时信息 = "14CFEB, 0, 0, 0"
+        @安卓.外部库 = "libs\\refresh-header-classics-3.0.0-alpha.aar\nlibs\\\\refresh-footer-classics-3.0.0-alpha.aar"
+        @别名 = "com.scwang.smart.refresh.footer.ClassicsFooter" @禁止创建对象 = 真>
+{
+    方法 使用安卓X <公开 静态 注释 = "本方法不再需要调用" 编辑时信息 = "C1FF3, 0, 0, 0" @废弃 = 警告>
+    {
+
+    }
+
+    方法 置上拉时标题内容 <公开 静态 注释 = "设置此加载脚处于正在上拉状态时所欲显示的标题内容." 注释 = "注意:必须在创建此加载脚之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型 注释 = "" 注释 = "">
+    {
+        @ com.scwang.smart.refresh.footer.ClassicsFooter.REFRESH_FOOTER_PULLING = @<内容>
+    }
+
+    方法 置可释放标题内容 <公开 静态 注释 = "设置此加载脚处于可被释放加载状态时所欲显示的标题内容." 注释 = "注意:必须在创建此加载脚之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.footer.ClassicsFooter.REFRESH_FOOTER_RELEASE = @<内容>
+    }
+
+    方法 置加载时标题内容 <公开 静态 注释 = "设置此加载脚处于正在加载状态时所欲显示的标题内容." 注释 = "注意:必须在创建此加载脚之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.footer.ClassicsFooter.REFRESH_FOOTER_LOADING = @<内容>
+    }
+
+    方法 置刷新时标题内容 <公开 静态 注释 = "设置此加载脚处于正在刷新状态时所欲显示的标题内容." 注释 = "注意:必须在创建此加载脚之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.footer.ClassicsFooter.REFRESH_FOOTER_REFRESHING = @<内容>
+    }
+
+    方法 置加载成功标题内容 <公开 静态 注释 = "设置此加载脚处于加载成功状态时所欲显示的标题内容." 注释 = "注意:必须在创建此加载脚之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.footer.ClassicsFooter.REFRESH_FOOTER_FINISH = @<内容>
+    }
+
+    方法 置加载失败标题内容 <公开 静态 注释 = "设置此加载脚处于加载失败状态时所欲显示的标题内容." 注释 = "注意:必须在创建此加载脚之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.footer.ClassicsFooter.REFRESH_FOOTER_FAILED = @<内容>
+    }
+
+    方法 置加载无数据标题内容 <公开 静态 注释 = "设置此加载脚处于加载无数据状态时所欲显示的标题内容." 注释 = "注意:必须在创建此加载脚之前调用,否则无效." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.footer.ClassicsFooter.REFRESH_FOOTER_NOTHING = @<内容>
+    }
+
+    # 方法 ---
+
+    方法 创建 <公开 静态 类型 = 经典加载脚 注释 = "创建一个新的经典加载脚实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ new com.scwang.smart.refresh.footer.ClassicsFooter(@<环境对象>)
+    }
+
+    # 属性 ---
+
+    方法 下拉样式 <公开 静态 属性读 类型 = 下拉样式类 注释 = "获取当前加载脚所使用的下拉样式." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 经典加载脚>
+    {
+        @ return @<欲操作本对象>.getSpinnerStyle();
+    }
+
+    方法 下拉样式 <公开 静态 属性写 注释 = "设置当前加载脚所使用的下拉样式.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 样式 <类型 = 下拉样式类 注释 = "提供所欲使用的样式类型." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setSpinnerStyle(@<样式>) )
+    }
+
+    方法 进度圈位图图像 <公开 静态 属性写 注释 = "使用一个位图设置为此加载脚的进度圈图像.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 图像 <类型 = 位图类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setProgressBitmap(@<图像>) )
+    }
+
+    方法 进度圈可绘制对象 <公开 静态 属性写 注释 = "使用一个可绘制对象设置为此加载脚的进度圈图像.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 图像 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setProgressDrawable(@<图像>) )
+    }
+
+    方法 进度圈可绘制资源 <公开 静态 属性写 注释 = "使用一个可绘制资源图像设置为此加载脚的进度圈图像.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 图像 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setProgressResource(@<图像>) )
+    }
+
+    方法 箭头位图图像 <公开 静态 属性写 注释 = "使用一个位图设置为此加载脚的箭头图像.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 图像 <类型 = 位图类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setArrowBitmap(@<图像>) )
+    }
+
+    方法 箭头可绘制对象 <公开 静态 属性写 注释 = "使用一个可绘制对象设置为此加载脚的箭头图像.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 图像 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setArrowDrawable(@<图像>) )
+    }
+
+    方法 箭头可绘制资源 <公开 静态 属性写 注释 = "使用一个可绘制资源图像设置为此加载脚的箭头图像.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 图像 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setArrowResource(@<图像>) )
+    }
+
+    方法 数据加载完成 <公开 静态 属性写 注释 = "设置数据全部加载完成,将不能再次触发加载功能.">
+    参数 欲操作本对象 <类型 = 经典加载脚>
+    参数 是否完成 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setNoMoreData(@<是否完成>);
+    }
+
+    方法 主题颜色 <公开 静态 属性写 注释 = "设置此加载脚的主题颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setPrimaryColor(@<颜色>) )
+    }
+
+    方法 强调颜色 <公开 静态 属性写 注释 = "设置此加载脚的强调颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setAccentColor(@<颜色>) )
+    }
+
+    方法 加载结束等待时长 <公开 静态 属性写 注释 = "设置此加载脚在加载成功(完毕)时所欲停留等待的时长." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 时长 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setFinishDuration(@<时长>) )
+    }
+
+    方法 标题文本尺寸 <公开 静态 属性写 注释 = "设置此加载脚所显示更新标题文本的尺寸大小.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setTextSizeTitle((float)@<尺寸>) )
+    }
+
+    方法 图像右边距 <公开 静态 属性写 注释 = "设置此加载脚所显示图像的右边距.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 右边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setDrawableMarginRight((float)@<右边距>) )
+    }
+
+    方法 图像尺寸 <公开 静态 属性写 注释 = "设置此加载脚所显示图像的尺寸.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setDrawableSize((float)@<尺寸>) )
+    }
+
+    方法 箭头图像尺寸 <公开 静态 属性写 注释 = "设置此加载脚所显示箭头图像的尺寸大小.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setDrawableArrowSize((float)@<尺寸>) )
+    }
+
+    方法 进度图像尺寸 <公开 静态 属性写 注释 = "设置此加载脚所显示进度图像的尺寸大小.">
+    参数 欲操作本对象 <类型 = 经典加载脚 @常量参数 = 真>
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setDrawableProgressSize((float)@<尺寸>) )
+    }
+}
+
+类 雷达刷新头 <公开 基础类 = 内置刷新头基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实现一个雷达样式的刷新头,请使用\"创建()\"方法获取本类实例." 折叠
+        @安卓.外部库 = "libs\\refresh-header-radar-3.0.0-alpha.aar" @别名 = "com.scwang.smart.refresh.header.BezierRadarHeader"
+        @禁止创建对象 = 真>
+{
+
+    # 方法 ---
+
+    方法 使用安卓X <公开 静态 注释 = "本方法不再需要调用" 编辑时信息 = "59FFA, 0, 0, 0" @废弃 = 警告>
+    {
+
+    }
+
+    方法 创建 <公开 静态 类型 = 雷达刷新头 注释 = "创建一个新的刷新头实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ new com.scwang.smart.refresh.header.BezierRadarHeader(@<环境对象>)
+    }
+
+    # 属性 ---
+
+    方法 下拉样式 <公开 静态 属性读 类型 = 下拉样式类 注释 = "获取当前刷新头所使用的下拉样式." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 雷达刷新头>
+    {
+        @ return @<欲操作本对象>.getSpinnerStyle();
+    }
+
+    方法 支持横向拖动 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取此刷新头是否支持横向拖动." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 雷达刷新头>
+    {
+        @ @<欲操作本对象>.isSupportHorizontalDrag()
+    }
+
+    方法 支持横向拖动 <公开 静态 属性写 注释 = "设置此刷新头是否支持横向拖动.">
+    参数 欲操作本对象 <类型 = 雷达刷新头>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setEnableHorizontalDrag(@<启用>);
+    }
+
+    方法 主题颜色 <公开 静态 属性写 注释 = "设置此刷新头的主题颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 雷达刷新头 @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setPrimaryColor(@<颜色>) )
+    }
+
+    方法 强调颜色 <公开 静态 属性写 注释 = "设置此刷新头的强调颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 雷达刷新头 @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setAccentColor(@<颜色>) )
+    }
+}
+
+类 脉冲球加载脚 <公开 基础类 = 内置加载脚基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实现一个脉冲球样式的加载脚,请使用\"创建()\"方法获取本类实例." 折叠
+        @安卓.外部库 = "libs\\refresh-footer-ball-3.0.0-alpha.aar" @别名 = "com.scwang.smart.refresh.footer.BallPulseFooter" @禁止创建对象 = 真>
+{
+
+    # 方法 ---
+
+    方法 使用安卓X <公开 静态 注释 = "本方法不再需要调用" @废弃 = 警告>
+    {
+
+    }
+
+    方法 创建 <公开 静态 类型 = 脉冲球加载脚 注释 = "创建一个新的加载脚实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ new com.scwang.smart.refresh.footer.BallPulseFooter(@<环境对象>)
+    }
+
+    # 属性 ---
+
+    方法 支持横向拖动 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取此加载脚是否支持横向拖动." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 脉冲球加载脚>
+    {
+        @ @<欲操作本对象>.isSupportHorizontalDrag()
+    }
+
+    方法 下拉样式 <公开 静态 属性读 类型 = 下拉样式类 注释 = "获取当前加载脚所使用的下拉样式." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 脉冲球加载脚>
+    {
+        @ return @<欲操作本对象>.getSpinnerStyle();
+    }
+
+    方法 下拉样式 <公开 静态 属性写 注释 = "设置当前加载脚所使用的下拉样式.">
+    参数 欲操作本对象 <类型 = 脉冲球加载脚 @常量参数 = 真>
+    参数 样式 <类型 = 下拉样式类 注释 = "提供所欲使用的样式类型." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setSpinnerStyle(@<样式>) )
+    }
+
+    方法 通常颜色 <公开 静态 属性写 注释 = "设置此加载脚的通常颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 脉冲球加载脚 @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setNormalColor(@<颜色>) )
+    }
+
+    方法 动画颜色 <公开 静态 属性写 注释 = "设置此加载脚的动画颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 脉冲球加载脚 @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setAnimatingColor(@<颜色>) )
+    }
+
+    方法 数据加载完成 <公开 静态 属性写 注释 = "设置数据全部加载完成,将不能再次触发加载功能.">
+    参数 欲操作本对象 <类型 = 脉冲球加载脚>
+    参数 是否完成 <类型 = 逻辑型 注释 = "数据是否已加载完成.">
+    {
+        @ @<欲操作本对象>.setNoMoreData(@<是否完成>);
+    }
+}
+
+类 坦克游戏刷新头 <公开 基础类 = 内置刷新头基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实现一个坦克游戏样式的刷新头,请使用\"创建()\"方法获取本类实例." 折叠
+        @别名 = "com.scwang.smart.refresh.header.fungame.FunGameBattleCityHeader" @安卓.外部库 = "libs\\refresh-header-game.aar"
+        @禁止创建对象 = 真>
+{
+
+    # 方法 ---
+
+    方法 创建 <公开 静态 类型 = 坦克游戏刷新头 注释 = "创建一个新的刷新头实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ new com.scwang.smart.refresh.header.fungame.FunGameBattleCityHeader(@<环境对象>)
+    }
+
+    方法 置底部标题文本 <公开 静态 注释 = "设置此刷新头下方的一个提示文本内容." 注释 = "注意:必须在创建本类实例之前设置,且该方法同时控制\"坦克游戏刷新头\"以及\"打砖块刷新头\"." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.fungame.FunGameBattleCityHeader.mMaskTextBottom = @<内容>
+    }
+
+    方法 置拖动标题文本 <公开 静态 注释 = "设置此刷新头在被拖动未释放之前所提示的文本内容." 注释 = "注意:必须在创建本类实例之前设置,且该方法同时控制\"坦克游戏刷新头\"以及\"打砖块刷新头\"." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.fungame.FunGameBattleCityHeader.mMaskTextTopPull = @<内容>
+    }
+
+    方法 置拖动可释放标题文本 <公开 静态 注释 = "设置此刷新头在被拖动并且达到游戏打开条件时所欲提示的文本内容" 注释 = "注意:必须在创建本类实例之前设置,且该方法同时控制\"坦克游戏刷新头\"以及\"打砖块刷新头\"."
+            @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.fungame.FunGameBattleCityHeader.mMaskTextTopRelease = @<内容>
+    }
+
+    方法 置标题文本尺寸 <公开 静态 注释 = "设置此刷新头的标题文本尺寸." 注释 = "注意:必须在创建本类实例之前设置,且该方法同时控制\"坦克游戏刷新头\"以及\"打砖块刷新头\"." @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ com.scwang.smart.refresh.header.fungame.FunGameBattleCityHeader.maskTextSizeTop = @<尺寸>
+    }
+
+    方法 置底标题文本尺寸 <公开 静态 注释 = "设置此刷新头的底部标题文本尺寸." 注释 = "注意:必须在创建本类实例之前设置,且该方法同时控制\"坦克游戏刷新头\"以及\"打砖块刷新头\"." @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ com.scwang.smart.refresh.header.fungame.FunGameBattleCityHeader.maskTextSizeBottom = @<尺寸>
+    }
+
+    # 属性 ---
+
+    方法 游戏结束提示内容 <公开 静态 属性写 注释 = "在游戏结束时所欲显示的提示内容文本.">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.mTextGameOver = @<内容>;
+    }
+
+    方法 游戏结束提示内容 <公开 静态 属性读 类型 = 文本型 注释 = "获取在游戏结束时所显示的提示内容文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    {
+        @ @<欲操作本对象>.mTextGameOver
+    }
+
+    方法 刷新时提示内容 <公开 静态 属性写 注释 = "在刷新头刷新时所欲显示的提示文本内容.">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.mTextLoading = @<内容>;
+    }
+
+    方法 刷新时提示内容 <公开 静态 属性读 类型 = 文本型 注释 = "获取在刷新头刷新时所显示的提示文本内容." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    {
+        @ @<欲操作本对象>.mTextLoading
+    }
+
+    方法 刷新完成提示内容 <公开 静态 属性写 注释 = "在刷新头刷新完成时所欲显示的提示文本内容.">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.mTextLoadingFinish = @<内容>;
+    }
+
+    方法 刷新完成提示内容 <公开 静态 属性读 类型 = 文本型 注释 = "获取在刷新头刷新完成时所显示的提示文本内容." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    {
+        @ @<欲操作本对象>.mTextLoadingFinish
+    }
+
+    方法 刷新失败提示内容 <公开 静态 属性写 注释 = "在刷新头刷新失败时所欲显示的提示文本内容.">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.mTextLoadingFailed = @<内容>;
+    }
+
+    方法 刷新失败提示内容 <公开 静态 属性读 类型 = 文本型 注释 = "获取在刷新头刷新失败时所显示的提示文本内容." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    {
+        @ @<欲操作本对象>.mTextLoadingFailed
+    }
+
+    方法 敌方坦克颜色 <公开 静态 属性写 注释 = "设置敌方坦克的颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.lModelColor = @<颜色>;
+    }
+
+    方法 敌方坦克颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取敌方坦克的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    {
+        @ @<欲操作本对象>.lModelColor
+    }
+
+    方法 玩家坦克颜色 <公开 静态 属性写 注释 = "设置己方坦克的颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.rModelColor = @<颜色>;
+    }
+
+    方法 玩家坦克颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取己方坦克的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    {
+        @ @<欲操作本对象>.rModelColor
+    }
+
+    方法 坦克子弹颜色 <公开 静态 属性写 注释 = "设置己方坦克发射子弹的颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.mModelColor = @<颜色>;
+    }
+
+    方法 坦克子弹颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取-己方坦克发射子弹的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    {
+        @ @<欲操作本对象>.mModelColor
+    }
+
+    方法 背景颜色 <公开 静态 属性写 注释 = "设置整个刷新头的背景颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.mBackColor = @<颜色>;
+    }
+
+    方法 背景颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取整个刷新头的背景颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    {
+        @ @<欲操作本对象>.mBackColor
+    }
+
+    方法 边框颜色 <公开 静态 属性写 注释 = "设置刷新头边框线条的颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.mBoundaryColor = @<颜色>;
+    }
+
+    方法 边框颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取刷新头边框线条的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 坦克游戏刷新头>
+    {
+        @ @<欲操作本对象>.mBoundaryColor
+    }
+}
+
+类 打砖块刷新头 <公开 基础类 = 内置刷新头基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实现一个打砖块游戏样式的刷新头,请使用\"创建()\"方法获取本类实例." 折叠
+        @别名 = "com.scwang.smart.refresh.header.fungame.FunGameHitBlockHeader" @安卓.外部库 = "libs\\refresh-header-game.aar"
+        @禁止创建对象 = 真>
+{
+
+    # 方法 ---
+
+    方法 创建 <公开 静态 类型 = 打砖块刷新头 注释 = "创建一个新的刷新头实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ new com.scwang.smart.refresh.header.fungame.FunGameHitBlockHeader(@<环境对象>)
+    }
+
+    方法 置底部标题文本 <公开 静态 注释 = "设置此刷新头下方的一个提示文本内容." 注释 = "注意:必须在创建本类实例之前设置,且该方法同时控制\"坦克游戏刷新头\"以及\"打砖块刷新头\"." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.fungame.FunGameHitBlockHeader.mMaskTextBottom = @<内容>
+    }
+
+    方法 置拖动标题文本 <公开 静态 注释 = "设置此刷新头在被拖动未释放之前所提示的文本内容." 注释 = "注意:必须在创建本类实例之前设置,且该方法同时控制\"坦克游戏刷新头\"以及\"打砖块刷新头\"." @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.fungame.FunGameHitBlockHeader.mMaskTextTopPull = @<内容>
+    }
+
+    方法 置拖动可释放标题文本 <公开 静态 注释 = "设置此刷新头在被拖动并且达到游戏打开条件时所欲提示的文本内容" 注释 = "注意:必须在创建本类实例之前设置,且该方法同时控制\"坦克游戏刷新头\"以及\"打砖块刷新头\"."
+            @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ com.scwang.smart.refresh.header.fungame.FunGameHitBlockHeader.mMaskTextTopRelease = @<内容>
+    }
+
+    方法 置标题文本尺寸 <公开 静态 注释 = "设置此刷新头的标题文本尺寸." 注释 = "注意:必须在创建本类实例之前设置,且该方法同时控制\"坦克游戏刷新头\"以及\"打砖块刷新头\"." @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ com.scwang.smart.refresh.header.fungame.FunGameHitBlockHeader.maskTextSizeTop = @<尺寸>
+    }
+
+    方法 置底标题文本尺寸 <公开 静态 注释 = "设置此刷新头的底部标题文本尺寸." 注释 = "注意:必须在创建本类实例之前设置,且该方法同时控制\"坦克游戏刷新头\"以及\"打砖块刷新头\"." @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ com.scwang.smart.refresh.header.fungame.FunGameHitBlockHeader.maskTextSizeBottom = @<尺寸>
+    }
+
+    # 属性 ---
+
+    方法 游戏结束提示内容 <公开 静态 属性写 注释 = "在游戏结束时所欲显示的提示内容文本.">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.mTextGameOver = @<内容>;
+    }
+
+    方法 游戏结束提示内容 <公开 静态 属性读 类型 = 文本型 注释 = "获取在游戏结束时所显示的提示内容文本." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    {
+        @ @<欲操作本对象>.mTextGameOver
+    }
+
+    方法 刷新时提示内容 <公开 静态 属性写 注释 = "在刷新头刷新时所欲显示的提示文本内容.">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.mTextLoading = @<内容>;
+    }
+
+    方法 刷新时提示内容 <公开 静态 属性读 类型 = 文本型 注释 = "获取在刷新头刷新时所显示的提示文本内容." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    {
+        @ @<欲操作本对象>.mTextLoading
+    }
+
+    方法 刷新完成提示内容 <公开 静态 属性写 注释 = "在刷新头刷新完成时所欲显示的提示文本内容.">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.mTextLoadingFinish = @<内容>;
+    }
+
+    方法 刷新完成提示内容 <公开 静态 属性读 类型 = 文本型 注释 = "获取在刷新头刷新完成时所显示的提示文本内容." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    {
+        @ @<欲操作本对象>.mTextLoadingFinish
+    }
+
+    方法 刷新失败提示内容 <公开 静态 属性写 注释 = "在刷新头刷新失败时所欲显示的提示文本内容.">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.mTextLoadingFailed = @<内容>;
+    }
+
+    方法 刷新失败提示内容 <公开 静态 属性读 类型 = 文本型 注释 = "获取在刷新头刷新失败时所显示的提示文本内容." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    {
+        @ @<欲操作本对象>.mTextLoadingFailed
+    }
+
+    方法 砖块颜色 <公开 静态 属性写 注释 = "设置砖块的颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.lModelColor = @<颜色>;
+    }
+
+    方法 砖块颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取砖块的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    {
+        @ @<欲操作本对象>.lModelColor
+    }
+
+    方法 跳板颜色 <公开 静态 属性写 注释 = "设置己方跳板的颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.rModelColor = @<颜色>;
+    }
+
+    方法 跳板颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取己方跳板的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    {
+        @ @<欲操作本对象>.rModelColor
+    }
+
+    方法 弹球颜色 <公开 静态 属性写 注释 = "设置发射弹球的颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.mModelColor = @<颜色>;
+    }
+
+    方法 弹球颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取发射弹球的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    {
+        @ @<欲操作本对象>.mModelColor
+    }
+
+    方法 背景颜色 <公开 静态 属性写 注释 = "设置整个刷新头的背景颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.mBackColor = @<颜色>;
+    }
+
+    方法 背景颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取整个刷新头的背景颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    {
+        @ @<欲操作本对象>.mBackColor
+    }
+
+    方法 边框颜色 <公开 静态 属性写 注释 = "设置刷新头边框线条的颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    参数 颜色 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.mBoundaryColor = @<颜色>;
+    }
+
+    方法 边框颜色 <公开 静态 属性读 类型 = 整数 注释 = "获取刷新头边框线条的颜色." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 打砖块刷新头>
+    {
+        @ @<欲操作本对象>.mBoundaryColor
+    }
+}
+
+类 MD风格刷新头 <公开 基础类 = 内置刷新头基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实现一个MD风格的刷新头,请使用\"创建()\"方法获取本类实例." 折叠
+        @安卓.外部库 = "libs\\refresh-header-material-3.0.0-alpha.aar" @别名 = "com.scwang.smart.refresh.header.MaterialHeader"
+        @禁止创建对象 = 真>
+{
+    方法 使用安卓X <公开 静态 注释 = "本方法不再需要调用" 编辑时信息 = "69FF9, 0, 0, 0" @废弃 = 警告>
+    {
+
+    }
+
+    方法 创建 <公开 静态 类型 = MD风格刷新头 注释 = "创建一个新的刷新头实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ new com.scwang.smart.refresh.header.MaterialHeader(@<环境对象>)
+    }
+
+    方法 主题颜色 <公开 静态 属性写 注释 = "设置此刷新头的主题颜色." @值细节类型 = 颜色>
+    参数 欲操作本对象 <类型 = MD风格刷新头 @常量参数 = 真>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setProgressBackgroundColorSchemeColor(@<颜色>) )
+    }
+
+    方法 大尺寸风格 <公开 静态 属性写 注释 = "设置此刷新头是否启用大尺寸风格显示.">
+    参数 欲操作本对象 <类型 = MD风格刷新头 @常量参数 = 真>
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setSize(@<启用> ? 0 : 1) )
+    }
+
+    方法 显示贝塞尔图形 <公开 静态 属性写 注释 = "设置此刷新头是否显示贝塞尔图形.">
+    参数 欲操作本对象 <类型 = MD风格刷新头 @常量参数 = 真>
+    参数 显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setShowBezierWave(@<显示>) )
+    }
+
+    方法 刷新时可滚动 <公开 静态 属性写 注释 = "设置此刷新头在刷新时是否可以上下滚动.">
+    参数 欲操作本对象 <类型 = MD风格刷新头 @常量参数 = 真>
+    参数 可滚动 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setScrollableWhenRefreshing(@<可滚动>) )
+    }
+
+    方法 置颜色方案 <公开 静态 注释 = "设置此刷新头的颜色方案(多个颜色组合)." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = MD风格刷新头>
+    参数 颜色 <类型 = 整数 @可扩展 = "">
+    {
+        @ @<欲操作本对象>.setColorSchemeColors(@<颜色>)
+    }
+}
+
+类 二级刷新头 <公开 基础类 = 内置刷新头基础类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实现一个支持二级功能的刷新头(类似淘宝二楼效果),请使用\"创建()\"方法获取本类实例."
+        @安卓.外部库 = "libs\\refresh-header-two-level-3.0.0-alpha.aar" @别名 = "com.scwang.smart.refresh.header.TwoLevelHeader"
+        @禁止创建对象 = 真>
+{
+    方法 使用安卓X <公开 静态 注释 = "本方法不再需要调用" @废弃 = 警告>
+    {
+
+    }
+
+    方法 创建 <公开 静态 类型 = 二级刷新头 注释 = "创建一个新的刷新头实例." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ new com.scwang.smart.refresh.header.TwoLevelHeader(@<环境对象>)
+    }
+
+    # 属性 ---
+
+    方法 下拉最大高度比 <公开 静态 属性写 注释 = "设置下拉刷新头的最大高度比值.">
+    参数 欲操作本对象 <类型 = 二级刷新头>
+    参数 高度比 <类型 = 单精度小数>
+    {
+        @ @<欲操作本对象>.setMaxRate(@<高度比>);
+    }
+
+    方法 支持关闭二级 <公开 静态 属性写 注释 = "是否禁止在二级状态是上滑关闭状态回到初态.">
+    参数 欲操作本对象 <类型 = 二级刷新头>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setEnablePullToCloseTwoLevel(@<启用>);
+    }
+
+    方法 支持开启二级 <公开 静态 属性写 注释 = "设置是否开启二级刷新,为假则仅为一个普通刷新头.">
+    参数 欲操作本对象 <类型 = 二级刷新头>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setEnableTwoLevel(@<启用>);
+    }
+
+    方法 二级展开动画时长 <公开 静态 属性写 注释 = "设置二楼展开动画持续的时间">
+    参数 欲操作本对象 <类型 = 二级刷新头>
+    参数 持续时长 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setFloorDuration(@<持续时长>);
+    }
+
+    方法 二级触发监听器 <公开 静态 属性写 注释 = "为触发二楼设置监听器以接收事件.">
+    参数 欲操作本对象 <类型 = 二级刷新头>
+    参数 监听器 <类型 = 二级刷新头监听类>
+    {
+        @ @<欲操作本对象>.setOnTwoLevelListener(@<监听器>);
+    }
+
+    方法 二级触发百分比 <公开 静态 属性写 注释 = "设置触发二楼的百分比.">
+    参数 欲操作本对象 <类型 = 二级刷新头>
+    参数 触发值 <类型 = 单精度小数>
+    {
+        @ @<欲操作本对象>.setFloorRate(@<触发值>);
+    }
+
+    方法 刷新触发百分比 <公开 静态 属性写 注释 = "设置触发刷新的百分比.">
+    参数 欲操作本对象 <类型 = 二级刷新头>
+    参数 触发值 <类型 = 单精度小数>
+    {
+        @ @<欲操作本对象>.setRefreshRate(@<触发值>);
+    }
+
+    # 方法 ---
+
+    方法 置内置刷新头 <公开 静态 注释 = "设置此二级刷新头容器所欲使用的刷新头(内置).">
+    参数 欲操作本对象 <类型 = 二级刷新头 @常量参数 = 真>
+    参数 刷新头 <类型 = 内置刷新头基础类 @常量参数 = 真>
+    参数 宽度 <类型 = 整数 注释 = "指定刷新头的宽度." @常量参数 = 真 @默认值 = 窗口组件.填满父组件>
+    参数 高度 <类型 = 整数 注释 = "指定刷新头的高度." @常量参数 = 真 @默认值 = 窗口组件.等于内容尺寸>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setRefreshHeader (@<刷新头>, @<宽度>, @<高度>) )
+    }
+
+    方法 置自定义刷新头 <公开 静态 注释 = "设置此二级刷新头容器所欲使用的刷新头(自定义).">
+    参数 欲操作本对象 <类型 = 二级刷新头 @常量参数 = 真>
+    参数 刷新头 <类型 = 自定义刷新头基础类 @常量参数 = 真>
+    参数 宽度 <类型 = 整数 注释 = "指定刷新头的宽度." @常量参数 = 真 @默认值 = 窗口组件.填满父组件>
+    参数 高度 <类型 = 整数 注释 = "指定刷新头的高度." @常量参数 = 真 @默认值 = 窗口组件.等于内容尺寸>
+    {
+        @ @m<RUN_UI_ACTION> ( @<欲操作本对象>.setRefreshHeader (@<刷新头>, @<宽度>, @<高度>) )
+    }
+
+    方法 关闭二级状态 <公开 静态 注释 = "主动关闭二级状态." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 二级刷新头>
+    {
+        @ @<欲操作本对象>.finishTwoLevel()
+    }
+
+    方法 打开二级状态 <公开 静态 注释 = "主动打开二级状态." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 二级刷新头>
+    参数 触发监听器 <类型 = 逻辑型 注释 = "是否同时触发监听器的事件." @默认值 = 真>
+    {
+        @ @<欲操作本对象>.openTwoLevel(@<触发监听器>)
+    }
+}
+
+类 二级刷新头监听类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于监听二级刷新头进入二级时的事件." 折叠
+        @java.后缀文本 = "implements com.scwang.smart.refresh.header.listener.OnTwoLevelListener">
+{
+
+    #
+    # @ @Override
+    # @ public boolean onTwoLevel(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout) {
+    # @     return @<进入二级>() == 0;
+    # @ }
+    #
+    # // @ @Override
+    # // @ public void onTwoLevelClosed() {
+    # // @     @<关闭二级>();
+    # // @ }
+    #
+
+    方法 进入二级 <公开 定义事件 类型 = 整数 注释 = "当刷新头触发二级打开时将会发送本事件." 返回值注释 = "返回0表示进入二级状态,非0则不进入并关闭刷新.">
+
+    方法 "// 关闭二级" <公开 定义事件 类型 = 整数 注释 = "当刷新头触发二级关闭时将会发送本事件.">
+}
+
+类 自定义刷新头基础类 <公开 基础类 = 自定义窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用户可继承此类以实现自定义刷新头组件." @禁止创建对象 = 真
+        @java.后缀文本 = "implements com.scwang.smart.refresh.layout.api.RefreshHeader"
+        @安卓.窗口组件.布局配置 = "native_class = \"@安卓自定义窗口容器组件\"">
+{
+
+    # @ @m<DEFINE_ABS_CONTROL2> (自定义刷新头基础类, CustomRefreshHeader, @dt<安卓自定义窗口容器组件>)
+    #
+    # @begin
+    # @Override public boolean autoOpen(int duration, float dragRate, boolean animationOnly){
+    #     return @<开始显示动画>(duration,dragRate,animationOnly);
+    # }
+    #
+    # @Override
+    # public android.view.View getView() {
+    #     return @<获取内容组件>() == null ? null : @<获取内容组件>().GetView();
+    # }
+    #
+    # @Override
+    # public com.scwang.smart.refresh.layout.constant.SpinnerStyle getSpinnerStyle() {
+    #     return @<获取下拉样式>();
+    # }
+    #
+    # @Override
+    # public void setPrimaryColors(int... colors) {}
+    #
+    # @Override
+    # public void onInitialized(com.scwang.smart.refresh.layout.api.RefreshKernel kernel, int height, int maxDragHeight) {
+    #     @<尺寸定义完毕>(height, maxDragHeight);
+    # }
+    #
+    # @Override
+    # public void onMoving(boolean isDragging, float percent, int offset, int height, int maxDragHeight) {
+    #     @<正在被拖动>(isDragging, (double)percent, offset, height, maxDragHeight);
+    # }
+    #
+    # @Override
+    # public void onReleased(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout, int height, int maxDragHeight) {
+    #     @<被拖动释放>(height, maxDragHeight);
+    # }
+    #
+    # @Override
+    # public void onStartAnimator(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout, int height, int maxDragHeight) {
+    #     @<动画开始>(height, maxDragHeight);
+    # }
+    #
+    # @Override
+    # public int onFinish(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout, boolean success) {
+    #     return @<动画结束>(success);
+    # }
+    #
+    # @Override
+    # public void onHorizontalDrag(float percentX, int offsetX, int offsetMax) {
+    #     @<被水平拖动>((double)percentX, offsetX, offsetMax);
+    # }
+    #
+    # @Override
+    # public boolean isSupportHorizontalDrag() {
+    #     return @<支持水平刷新>();
+    # }
+    #
+    # @Override
+    # public void onStateChanged(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout, com.scwang.smart.refresh.layout.constant.RefreshState oldState, com.scwang.smart.refresh.layout.constant.RefreshState newState) {
+    #     @<状态已改变>(oldState, newState);
+    # }
+    #
+    # @end
+
+    方法 开始显示动画 <公开 类型 = 逻辑型 注释 = "显示刷新动画并且触发刷新事件" 返回值注释 = "返回假代表本刷新头不支持自动刷新" 折叠 @虚拟方法 = 可覆盖>
+    参数 拖拽动画持续时间 <类型 = 整数>
+    参数 拉拽的高度比率 <类型 = 单精度小数>
+    参数 只有动画 <类型 = 逻辑型>
+    {
+        返回 (真)
+    }
+
+    方法 获取内容组件 <公开 类型 = 窗口组件 注释 = "将布局组件回传至刷新容器." 折叠 @虚拟方法 = 可覆盖>
+    {
+        返回 (空对象)
+    }
+
+    方法 获取下拉样式 <公开 类型 = 下拉样式类 注释 = "返回指定的下拉样式." 折叠 @虚拟方法 = 可覆盖>
+    {
+        返回 (下拉样式类.平行移动 ())
+    }
+
+    方法 支持水平刷新 <公开 类型 = 逻辑型 注释 = "设置是否启用水平方向上的刷新,水平拖动需要消耗更多的时间和资源,所以如果不支持请返回假." 折叠 @虚拟方法 = 可覆盖>
+    {
+        返回 (假)
+    }
+
+    方法 尺寸定义完毕 <公开 注释 = "刷新头组件的尺寸定义完成时将会发送本事件." 折叠 @虚拟方法 = 可覆盖>
+    参数 高度 <类型 = 整数 注释 = "刷新头或加载脚的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大可被拖动的高度.">
+
+    方法 正在被拖动 <公开 注释 = "刷新头组件正在被拖动时将会不间断的发送本事件." @虚拟方法 = 可覆盖>
+    参数 状态 <类型 = 逻辑型 注释 = "手指正在触摸拖动时为真,正在执行回弹动画时为假.">
+    参数 下拉百分比 <类型 = 小数 注释 = "当前下拉位置的百分比.">
+    参数 下拉偏移 <类型 = 整数 注释 = "下拉的像素偏移量.">
+    参数 高度 <类型 = 整数 注释 = "刷新头组件的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大拖动高度.">
+
+    方法 被拖动释放 <公开 注释 = "当刷新头被拖动并释放的瞬间将会发送本事件,此时将会开始刷新." @虚拟方法 = 可覆盖>
+    参数 高度 <类型 = 整数 注释 = "刷新头或加载脚的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大可被拖动的高度.">
+
+    方法 动画开始 <公开 注释 = "当刷新头开始动画时将会发送本事件." @虚拟方法 = 可覆盖>
+    参数 高度 <类型 = 整数 注释 = "刷新头或加载脚的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大可被拖动的高度.">
+
+    方法 动画结束 <公开 类型 = 整数 注释 = "当刷新头结束动画时将会发送本事件." 返回值注释 = "返回完成动画所需的时间" @虚拟方法 = 可覆盖>
+    参数 成功状态 <类型 = 逻辑型 注释 = "数据是否成功刷新了.">
+    {
+        返回 (0)
+    }
+
+    方法 被水平拖动 <公开 注释 = "刷新头组件正在被水平拖动." @虚拟方法 = 可覆盖>
+    参数 水平百分比 <类型 = 小数 注释 = "拖动时手指水平坐标对屏幕的占比.">
+    参数 水平偏移 <类型 = 整数 注释 = "拖动时手指水平坐标对屏幕的偏移.">
+    参数 最大偏移 <类型 = 整数 注释 = "最大的偏移量.">
+
+    方法 状态已改变 <公开 注释 = "当刷新容器的状态有所改变时本方法被调用." @虚拟方法 = 可覆盖>
+    参数 旧状态 <类型 = 下拉刷新状态类>
+    参数 新状态 <类型 = 下拉刷新状态类>
+}
+
+类 自定义加载脚基础类 <公开 基础类 = 自定义窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用户可继承此类以实现自定义加载脚组件." @禁止创建对象 = 真
+        @java.后缀文本 = "implements com.scwang.smart.refresh.layout.api.RefreshFooter"
+        @安卓.窗口组件.布局配置 = "native_class = \"@安卓自定义窗口容器组件\"">
+{
+
+    # @ @m<DEFINE_ABS_CONTROL2> (自定义加载脚基础类, CustomRefreshFooter, @dt<安卓自定义窗口容器组件>)
+    # @begin
+    # @Override public boolean autoOpen(int duration, float dragRate, boolean animationOnly){
+    #     return @<开始显示动画>(duration,dragRate,animationOnly);
+    # }
+    # @Override
+    # public android.view.View getView() {
+    #     return @<获取内容组件>() == null ? null : @<获取内容组件>().GetView();
+    # }
+    #
+    # @Override
+    # public com.scwang.smart.refresh.layout.constant.SpinnerStyle getSpinnerStyle() {
+    #     return @<获取下拉样式>();
+    # }
+    #
+    # @Override
+    # public void setPrimaryColors(int... colors) {}
+    #
+    # @Override
+    # public void onInitialized(com.scwang.smart.refresh.layout.api.RefreshKernel kernel, int height, int maxDragHeight) {
+    #     @<尺寸定义完毕>(height, maxDragHeight);
+    # }
+    #
+    # @Override
+    # public void onMoving(boolean isDragging, float percent, int offset, int height, int maxDragHeight) {
+    #     @<正在被拖动>(isDragging, (double)percent, offset, height, maxDragHeight);
+    # }
+    #
+    # @Override
+    # public void onReleased(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout, int height, int maxDragHeight) {
+    #     @<被拖动释放>(height, maxDragHeight);
+    # }
+    #
+    # @Override
+    # public void onStartAnimator(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout, int height, int maxDragHeight) {
+    #     @<动画开始>(height, maxDragHeight);
+    # }
+    #
+    # @Override
+    # public int onFinish(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout, boolean success) {
+    #     return @<动画结束>(success);
+    # }
+    #
+    # @Override
+    # public void onHorizontalDrag(float percentX, int offsetX, int offsetMax) {
+    #     @<被水平拖动>((double)percentX, offsetX, offsetMax);
+    # }
+    #
+    # @Override
+    # public boolean isSupportHorizontalDrag() {
+    #     return @<支持水平加载>();
+    # }
+    #
+    # @Override
+    # public boolean setNoMoreData(boolean noMoreData) {
+    #     return @<设置无更多数据>(noMoreData);
+    # }
+    #
+    # @Override
+    # public void onStateChanged(com.scwang.smart.refresh.layout.api.RefreshLayout refreshLayout, com.scwang.smart.refresh.layout.constant.RefreshState oldState, com.scwang.smart.refresh.layout.constant.RefreshState newState) {
+    #     @<状态已改变>(oldState, newState);
+    # }
+    #
+    # @end
+
+    方法 开始显示动画 <公开 类型 = 逻辑型 注释 = "显示刷新动画并且触发刷新事件" 返回值注释 = "返回假代表本加载脚不支持自动刷新" 折叠 @虚拟方法 = 可覆盖>
+    参数 拖拽动画持续时间 <类型 = 整数>
+    参数 拉拽的高度比率 <类型 = 单精度小数>
+    参数 只有动画 <类型 = 逻辑型>
+    {
+        返回 (真)
+    }
+
+    方法 获取下拉样式 <公开 类型 = 下拉样式类 注释 = "返回指定的下拉样式." 折叠 @虚拟方法 = 可覆盖>
+    {
+        返回 (下拉样式类.平行移动 ())
+    }
+
+    方法 支持水平加载 <公开 类型 = 逻辑型 注释 = "设置是否启用水平方向上的加载,水平拖动需要消耗更多的时间和资源,所以如果不支持请返回假." 折叠 @虚拟方法 = 可覆盖>
+    {
+        返回 (假)
+    }
+
+    方法 获取内容组件 <公开 类型 = 窗口组件 注释 = "将布局组件回传至刷新容器." 折叠 @虚拟方法 = 可覆盖>
+    {
+        返回 (空对象)
+    }
+
+    方法 设置无更多数据 <公开 类型 = 逻辑型 注释 = "当加载脚加载成功后本将会执行本方法." 返回值注释 = "是否支持全部加载完成的状态显示,假则不支持." 折叠 @虚拟方法 = 可覆盖>
+    参数 有更多数据 <类型 = 逻辑型 注释 = "是否有更多数据.">
+    {
+        返回 (假)
+    }
+
+    方法 尺寸定义完毕 <公开 注释 = "加载脚组件的尺寸定义完成时将会发送本事件." 折叠 @虚拟方法 = 可覆盖>
+    参数 高度 <类型 = 整数 注释 = "加载脚的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大可被拖动的高度.">
+
+    方法 正在被拖动 <公开 注释 = "加载脚组件正在被拖动时将会不间断的发送本事件." @虚拟方法 = 可覆盖>
+    参数 状态 <类型 = 逻辑型 注释 = "手指正在触摸拖动时为真,正在执行回弹动画时为假.">
+    参数 下拉百分比 <类型 = 小数 注释 = "当前下拉位置的百分比.">
+    参数 下拉偏移 <类型 = 整数 注释 = "下拉的像素偏移量.">
+    参数 高度 <类型 = 整数 注释 = "加载脚组件的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大拖动高度.">
+
+    方法 被拖动释放 <公开 注释 = "当加载脚被拖动并释放的瞬间将会发送本事件,此时将会开始加载." @虚拟方法 = 可覆盖>
+    参数 高度 <类型 = 整数 注释 = "加载脚的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大可被拖动的高度.">
+
+    方法 动画开始 <公开 注释 = "当加载脚开始动画时将会发送本事件." @虚拟方法 = 可覆盖>
+    参数 高度 <类型 = 整数 注释 = "加载脚的高度.">
+    参数 最大拖动高度 <类型 = 整数 注释 = "最大可被拖动的高度.">
+
+    方法 动画结束 <公开 类型 = 整数 注释 = "当加载脚结束动画时将会发送本事件." 返回值注释 = "返回完成动画所需的时间" @虚拟方法 = 可覆盖>
+    参数 成功状态 <类型 = 逻辑型 注释 = "数据是否成功刷新了.">
+    {
+        返回 (0)
+    }
+
+    方法 被水平拖动 <公开 注释 = "加载脚组件正在被水平拖动." @虚拟方法 = 可覆盖>
+    参数 水平百分比 <类型 = 小数 注释 = "拖动时手指水平坐标对屏幕的占比.">
+    参数 水平偏移 <类型 = 整数 注释 = "拖动时手指水平坐标对屏幕的偏移.">
+    参数 最大偏移 <类型 = 整数 注释 = "最大的偏移量.">
+
+    方法 状态已改变 <公开 注释 = "当刷新容器的状态有所改变时本方法被调用." @虚拟方法 = 可覆盖>
+    参数 旧状态 <类型 = 下拉刷新状态类>
+    参数 新状态 <类型 = 下拉刷新状态类>
+}
+
+类 通用加载脚类 <公开 基础类 = 内置加载脚基础类 注释 = "通过本类可以将刷新头包装成加载脚,统一加载风格." 折叠 @禁止创建对象 = 真
+        @别名 = "com.scwang.smart.refresh.layout.wrapper.RefreshFooterWrapper">
+{
+    方法 创建 <公开 静态 类型 = 通用加载脚类 @嵌入式方法 = "">
+    参数 欲设置的刷新头 <类型 = 内置刷新头基础类>
+    {
+        @ new com.scwang.smart.refresh.layout.wrapper.RefreshFooterWrapper(@<欲设置的刷新头>)
+    }
+}
+
+# 枚举 ---
+
+类 下拉刷新状态类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于表示刷新容器的各种状态." 折叠
+        @别名 = "com.scwang.smart.refresh.layout.constant.RefreshState" @禁止创建对象 = 真>
+{
+    方法 无状态 <公开 静态 类型 = 下拉刷新状态类 注释 = "无任何状态." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.None
+    }
+
+    方法 下拉至刷新 <公开 静态 类型 = 下拉刷新状态类 注释 = "下拉至可刷新的位置." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.PullDownToRefresh
+    }
+
+    方法 上拉至加载 <公开 静态 类型 = 下拉刷新状态类 注释 = "上拉至可加载的位置." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.PullUpToLoad
+    }
+
+    方法 下拉取消 <公开 静态 类型 = 下拉刷新状态类 注释 = "下拉被中断并取消." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.PullDownCanceled
+    }
+
+    方法 上拉取消 <公开 静态 类型 = 下拉刷新状态类 注释 = "上拉被中断并取消." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.PullUpCanceled
+    }
+
+    方法 释放可刷新 <公开 静态 类型 = 下拉刷新状态类 注释 = "在可刷新的位置释放." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.ReleaseToRefresh
+    }
+
+    方法 释放可加载 <公开 静态 类型 = 下拉刷新状态类 注释 = "在可加载的位置释放." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.ReleaseToLoad
+    }
+
+    方法 释放触发二级 <公开 静态 类型 = 下拉刷新状态类 注释 = "在可触发二级的位置释放." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.ReleaseToTwoLevel
+    }
+
+    方法 触发二级后释放 <公开 静态 类型 = 下拉刷新状态类 注释 = "在触发二级后被释放." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.TwoLevelReleased
+    }
+
+    方法 释放后刷新 <公开 静态 类型 = 下拉刷新状态类 注释 = "在释放后开始刷新." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.RefreshReleased
+    }
+
+    方法 释放后加载 <公开 静态 类型 = 下拉刷新状态类 注释 = "在释放后开始加载." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.LoadReleased
+    }
+
+    方法 正在刷新 <公开 静态 类型 = 下拉刷新状态类 注释 = "已处于刷新状态" @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.Refreshing
+    }
+
+    方法 正在加载 <公开 静态 类型 = 下拉刷新状态类 注释 = "已处于加载状态" @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.Loading
+    }
+
+    方法 已触发二级 <公开 静态 类型 = 下拉刷新状态类 注释 = "已处于二级状态" @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.TwoLevel
+    }
+
+    方法 刷新结束 <公开 静态 类型 = 下拉刷新状态类 注释 = "刷新状态结束" @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.RefreshFinish
+    }
+
+    方法 加载结束 <公开 静态 类型 = 下拉刷新状态类 注释 = "加载状态结束" @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.LoadFinish
+    }
+
+    方法 二级关闭 <公开 静态 类型 = 下拉刷新状态类 注释 = "二级状态已被关闭" @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.RefreshState.TwoLevelFinish
+    }
+}
+
+类 下拉样式类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于设置高级刷新容器的下拉样式." 折叠
+        @别名 = "com.scwang.smart.refresh.layout.constant.SpinnerStyle" @禁止创建对象 = 真>
+{
+    方法 平行移动 <公开 静态 类型 = 下拉样式类 注释 = "平移下拉样式,刷新头的高度不会改变." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.SpinnerStyle.Translate
+    }
+
+    方法 拉伸变形 <公开 静态 类型 = 下拉样式类 注释 = "拉伸变形样式,在下拉和上弹时会触发组件的重新绘制." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.SpinnerStyle.Scale
+    }
+
+    方法 后方固定 <公开 静态 类型 = 下拉样式类 注释 = "固定在背后的样式,刷新头的高度不会改变." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.SpinnerStyle.FixedBehind
+    }
+
+    方法 前方固定 <公开 静态 类型 = 下拉样式类 注释 = "固定在前面的样式,刷新头的高度不会改变." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.SpinnerStyle.FixedFront
+    }
+
+    方法 填充布局 <公开 静态 类型 = 下拉样式类 注释 = "填满布局的样式,刷新头的高度不会改变,尺寸将会填满整个刷新容器." @嵌入式方法 = "">
+    {
+        @ com.scwang.smart.refresh.layout.constant.SpinnerStyle.MatchLayout
+    }
+}

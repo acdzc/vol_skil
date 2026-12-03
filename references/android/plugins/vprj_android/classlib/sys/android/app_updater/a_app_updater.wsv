@@ -1,0 +1,393 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.功能.应用更新 <注释 = "用作支持应用程序自动更新">
+
+类 应用更新类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于快速实现一套完善的应用自身更新逻辑." 注释 = "使用条件:仅需提供一个远程更新数据接口,即可快速实现更新逻辑."
+        注释 = "作者GitHub:https://github.com/yjfnypeu/UpdatePlugin." 注释 = "本类实现功能:" 注释 = "1.APK的更新包支持断点下载."
+        注释 = "2.兼容Android7.0以上应用安装方式." 注释 = "3.支持接入任意更新api." 注释 = "4.支持强制更新,忽略此版本更新逻辑."
+        注释 = "5.支持对APK更新包进行安全检查,防止类似DNS劫持后被替换更新APK包的情况." 编辑时信息 = "108878, 0, 0, 0"
+        @java.外部源文件 = "app_update\\java\\UpdateBuilder.java,app_update\\java\\UpdateConfig.java,app_update\\java\\util\\ActivityManager.java,app_update\\java\\util\\L.java,app_update\\java\\util\\SafeDialogHandle.java,app_update\\java\\util\\UpdateInstallProvider.java,app_update\\java\\util\\UpdatePreference.java,app_update\\java\\util\\Utils.java,app_update\\java\\model\\Update.java,app_update\\java\\model\\CheckEntity.java,app_update\\java\\impl\\DefaultCheckWorker.java,app_update\\java\\impl\\DefaultDownloadNotifier.java,app_update\\java\\impl\\DefaultDownloadWorker.java,app_update\\java\\impl\\DefaultFileChecker.java,app_update\\java\\impl\\DefaultFileCreator.java,app_update\\java\\impl\\DefaultInstallNotifier.java,app_update\\java\\impl\\DefaultInstallStrategy.java,app_update\\java\\impl\\DefaultRestartHandler.java,app_update\\java\\impl\\DefaultUpdateChecker.java,app_update\\java\\impl\\DefaultUpdateNotifier.java,app_update\\java\\impl\\ForcedUpdateStrategy.java,app_update\\java\\impl\\HttpException.java,app_update\\java\\impl\\WifiFirstStrategy.java,app_update\\java\\flow\\CallbackDelegate.java,app_update\\java\\flow\\DefaultCheckCallback.java,app_update\\java\\flow\\DefaultDownloadCallback.java,app_update\\java\\flow\\Launcher.java,app_update\\java\\base\\CheckCallback.java,app_update\\java\\base\\CheckNotifier.java,app_update\\java\\base\\CheckWorker.java,app_update\\java\\base\\DownloadCallback.java,app_update\\java\\base\\DownloadNotifier.java,app_update\\java\\base\\DownloadWorker.java,app_update\\java\\base\\FileChecker.java,app_update\\java\\base\\FileCreator.java,app_update\\java\\base\\InstallNotifier.java,app_update\\java\\base\\InstallStrategy.java,app_update\\java\\base\\RestartHandler.java,app_update\\java\\base\\UpdateChecker.java,app_update\\java\\base\\UpdateParser.java,app_update\\java\\base\\UpdateStrategy.java"
+        @安卓.权限需求 = "android.permission.ACCESS_NETWORK_STATE\nandroid.permission.INTERNET\nandroid.permission.READ_EXTERNAL_STORAGE\nandroid.permission.WRITE_EXTERNAL_STORAGE\nandroid.permission.REQUEST_INSTALL_PACKAGES"
+        @安卓.附加清单 = "<\@manifest\@application><provider android:name=\"org.lzh.framework.updatepluginlib.util.UpdateInstallProvider\" android:authorities=\"update.plugin.@sn<startup_package>.UpdateInstallProvider\" android:exported=\"false\" android:grantUriPermissions=\"true\"></provider></@application>">
+{
+
+    # @ private org.lzh.framework.updatepluginlib.UpdateBuilder task;
+
+    方法 初始化 <公开>
+    参数 数据地址 <类型 = 文本型 注释 = "提供所欲获取更新数据的远程地址." 注释 = "例如:\"http://www.voldev.cn/api/update\".">
+    参数 解析对象 <类型 = 应用更新数据解析基础类 注释 = "提供解析更新数据所使用的解析对象.">
+    参数 监听更新请求 <类型 = 逻辑型 注释 = "是否对更新接口的请求进行监听,如果提供假,所有更新请求事件将不会被响应.." @默认值 = 真>
+    参数 监听下载 <类型 = 逻辑型 注释 = "是否对APK更新包下载事件进行监听,如果提供假,所有下载事件将不会被响应." @默认值 = 真>
+    {
+        @ org.lzh.framework.updatepluginlib.UpdateConfig.getConfig().setUrl(@<数据地址>).setUpdateParser(@<解析对象>);
+        @ if (@<监听下载>){
+        @     org.lzh.framework.updatepluginlib.UpdateConfig.getConfig().setDownloadCallback(new org.lzh.framework.updatepluginlib.base.DownloadCallback(){
+        @         @Override public void onDownloadStart() { @<下载任务已开始>(); }
+        @         @Override public void onDownloadComplete(java.io.File file) { @<下载任务已完成>(file); }
+        @         @Override public void onDownloadProgress(long current, long total) { @<下载进度改变>(current, total); }
+        @         @Override public void onDownloadError(Throwable t) { @<下载失败>(t); }
+        @     });
+        @ }
+        @ if (@<监听更新请求>){
+        @     org.lzh.framework.updatepluginlib.UpdateConfig.getConfig().setCheckCallback(new org.lzh.framework.updatepluginlib.base.CheckCallback(){
+        @         @Override public void onCheckStart() { @m<RUN_UI_ACTION> (@<检测更新已开始>()) }
+        @         @Override public void hasUpdate(org.lzh.framework.updatepluginlib.model.Update update) { @<检测到有更新>(update); }
+        @         @Override public void noUpdate() { @<检测到无更新>(); }
+        @         @Override public void onCheckError(Throwable t) { @<检测更新失败>(t); }
+        @         @Override public void onUserCancel() { @<用户取消更新>(); }
+        @         @Override public void onCheckIgnore(org.lzh.framework.updatepluginlib.model.Update update) { @<用户忽略更新>(update); }
+        @     });
+        @ }
+        @ org.lzh.framework.updatepluginlib.UpdateConfig.getConfig().setCheckNotifier(new @dt<应用更新通知基础类>());
+        @ org.lzh.framework.updatepluginlib.UpdateConfig.getConfig().setInstallNotifier(new @dt<应用安装通知基础类>());
+        @ org.lzh.framework.updatepluginlib.UpdateConfig.getConfig().setUpdateStrategy(new @dt<应用更新策略基础类>());
+    }
+
+    方法 检查更新 <公开 注释 = "使用本方法前确保已调用过\"初始化\"方法." 注释 = "调用本方法后将会立即进行请求更新任务." 注释 = "可在任意线程调用本方法.">
+    {
+        @ if (task == null)
+        @     task = org.lzh.framework.updatepluginlib.UpdateBuilder.create();
+        @ task.check();
+    }
+
+    方法 启动后台更新任务 <公开 注释 = "使用本方法前确保已调用过\"初始化\"方法." 注释 = "启动本任务后,将会在后台无限轮询更新接口,以便APP的更新被即时推送.">
+    参数 间隔时间 <类型 = 整数 注释 = "间隔时间:请求更新任务失败时,以及在\"无更新\"的情况下," 注释 = "重启下一次更新任务的时间间隔,单位:秒.">
+    {
+        @ if (task == null)
+        @     task = org.lzh.framework.updatepluginlib.UpdateBuilder.create();
+        @ task.checkWithDaemon(@<间隔时间>);
+    }
+
+    方法 停止后台更新任务 <公开 注释 = "使用本方法前确保已调用过\"初始化\"方法." 注释 = "启动本任务后,将会在后台无限轮询更新接口,以便APP的更新被即时推送.">
+    {
+        @ if (task != null) task.stopDaemon();
+    }
+
+    方法 置更新提示器 <公开 注释 = "使用本方法以对更新提示进行自定义.">
+    参数 通知对象 <类型 = 应用更新通知基础类>
+    {
+        @ org.lzh.framework.updatepluginlib.UpdateConfig.getConfig().setCheckNotifier(@<通知对象>);
+    }
+
+    方法 置安装提示器 <公开 注释 = "使用本方法以对安装提示进行自定义.">
+    参数 通知对象 <类型 = 应用安装通知基础类>
+    {
+        @ org.lzh.framework.updatepluginlib.UpdateConfig.getConfig().setInstallNotifier(@<通知对象>);
+    }
+
+    方法 置更新策略 <公开 注释 = "使用本方法以对安装提示进行自定义.">
+    参数 策略 <类型 = 应用更新策略基础类>
+    {
+        @ org.lzh.framework.updatepluginlib.UpdateConfig.getConfig().setUpdateStrategy(@<策略>);
+    }
+
+    # 事件 ---
+
+    方法 下载任务已开始 <公开 定义事件 类型 = 整数 注释 = "下载更新包任务已开始.">
+
+    方法 下载任务已完成 <公开 定义事件 类型 = 整数 注释 = "更新包已下载完毕.">
+    参数 文件 <类型 = 文件名类>
+
+    方法 下载进度改变 <公开 定义事件 类型 = 整数 注释 = "更新包下载进度改变.">
+    参数 当前已下载 <类型 = 长整数 注释 = "当前已下载更新包的大小(字节)">
+    参数 总大小 <类型 = 长整数 注释 = "所下载更新包的总大小(字节)">
+
+    方法 下载失败 <公开 定义事件 类型 = 整数 注释 = "更新包已下载失败.">
+    参数 异常 <类型 = 可俘获异常类>
+
+    # ---
+
+    方法 检测更新失败 <公开 定义事件 类型 = 整数 注释 = "请求更新接口失败.">
+    参数 异常 <类型 = 可俘获异常类>
+
+    方法 用户取消更新 <公开 定义事件 类型 = 整数 注释 = "用户界面上主动取消更新.">
+
+    方法 用户忽略更新 <公开 定义事件 类型 = 整数 注释 = "用户界面上主动忽略更新当前版本.">
+    参数 更新数据 <类型 = 应用更新数据类>
+
+    方法 检测更新已开始 <公开 定义事件 类型 = 整数 注释 = "更新请求已开始.">
+
+    方法 检测到有更新 <公开 定义事件 类型 = 整数 注释 = "检测到有更新包.">
+    参数 更新数据 <类型 = 应用更新数据类>
+
+    方法 检测到无更新 <公开 定义事件 类型 = 整数 注释 = "检测到无更新包.">
+}
+
+类 应用更新数据解析基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @文档 = "category = \"辅助类\""
+        @外部基础类 = "org.lzh.framework.updatepluginlib.base.UpdateParser">
+{
+    方法 数据解析 <公开 类型 = 应用更新数据类 注释 = "用于解析更新请求所返回的数据." @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override" @java.后缀文本 = "throws Exception"
+            @输出名 = "parse">
+    参数 返回数据 <类型 = 文本型 注释 = "返回更新请求所返回的网络数据.">
+    {
+        返回 (空对象)
+    }
+}
+
+类 应用更新通知基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类已实现一个基本的提示器,即更新类所默认使用的更新提示器." 注释 = "如需实现自己的更新提示,请继承本类实现\"创建提示()\"方法进行自定义."
+        @文档 = "category = \"辅助类\"" @外部基础类 = "org.lzh.framework.updatepluginlib.base.CheckNotifier">
+{
+
+    # @begin
+    #
+    # @Override public android.app.Dialog create(android.app.Activity context) {
+    #     return @<创建提示>(context, update);
+    # }
+    #
+    # @end
+
+    方法 创建提示 <公开 类型 = 安卓对话框类 注释 = "创建更新提示器,当检测到有更新时,以通知用户." @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "返回当前上下文对象.">
+    参数 更新数据 <类型 = 应用更新数据类 注释 = "返回更新数据.">
+    {
+        变量 更新提示文本 <类型 = 文本型>
+        更新提示文本 = "版本号: " + 更新数据.程序版本名称 + "\n\n\n" + 更新数据.更新内容
+        @ android.app.AlertDialog.Builder builder =  new android.app.AlertDialog.Builder(@<当前所处窗口>); //创建提示对话框.
+        @ builder.setMessage(@<更新提示文本>).setTitle("检测到新版本");
+        @ builder.setPositiveButton("立即更新", new android.content.DialogInterface.OnClickListener(){
+        @     @Override public void onClick(android.content.DialogInterface dialog, int which) {
+        @         @<发送开始下载请求>();
+        @         org.lzh.framework.updatepluginlib.util.SafeDialogHandle.safeDismissDialog((android.app.Dialog) dialog);
+        @     }
+        @ });
+        如果 (更新数据.显示忽略按钮 && 更新数据.强制更新 == 假)  // 显示忽略按钮?
+        {
+            @ builder.setNeutralButton("忽略此版本", new android.content.DialogInterface.OnClickListener() {
+            @     @Override public void onClick(android.content.DialogInterface dialog, int which) {
+            @         @<用户忽略>();
+            @         org.lzh.framework.updatepluginlib.util.SafeDialogHandle.safeDismissDialog((android.app.Dialog) dialog);
+            @     }
+            @ });
+        }
+        如果 (更新数据.强制更新 == 假)  // 显示取消按钮?
+        {
+            @ builder.setNegativeButton("取消", new android.content.DialogInterface.OnClickListener() {
+            @     @Override public void onClick(android.content.DialogInterface dialog, int which) {
+            @         @<用户取消>();
+            @         org.lzh.framework.updatepluginlib.util.SafeDialogHandle.safeDismissDialog((android.app.Dialog) dialog);
+            @     }
+            @ });
+        }
+        @ builder.setCancelable(false); //禁止外部关闭.
+        @ return builder.create();
+    }
+
+    方法 发送开始下载请求 <公开>
+    {
+        @ super.sendDownloadRequest();
+    }
+
+    方法 用户忽略 <公开>
+    {
+        @ super.sendUserIgnore();
+    }
+
+    方法 用户取消 <公开>
+    {
+        @ super.sendUserCancel();
+    }
+}
+
+类 应用更新策略基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类已实现一个基本的更新策略,即在WIFI环境下直接静默下载,下载完毕后弹出安装通知," 注释 = "非WIFI环境下立即弹出更新提示,并且在线下载."
+        @文档 = "category = \"辅助类\"" @外部基础类 = "org.lzh.framework.updatepluginlib.base.UpdateStrategy">
+{
+    变量 为WIFI环境 <类型 = 逻辑型>
+
+    方法 显示更新通知 <公开 类型 = 逻辑型 注释 = "是否显示更新通知" 返回值注释 = "返回真表示显示,否则不显示." @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @输出名 = "isShowUpdateDialog">
+    参数 数据对象 <类型 = 应用更新数据类 注释 = "返回更新数据对象.">
+    {
+        为WIFI环境 = 是否为WIFI环境 ()
+        返回 (为WIFI环境 == 假)  // 不为WIFI即显示提示.
+    }
+
+    方法 下载完成自动安装 <公开 类型 = 逻辑型 注释 = "下载完成是否自动打开安装页面." 返回值注释 = "返回真表示显示,否则不显示." @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @输出名 = "isAutoInstall">
+    {
+        返回 (为WIFI环境 == 假)  // 不为WIFI即显示提示.
+    }
+
+    方法 显示下载进度框 <公开 类型 = 逻辑型 注释 = "是否显示下载的进度条对话框." 返回值注释 = "返回真表示显示,否则不显示." @虚拟方法 = 可覆盖 @java.前缀文本 = "@Override"
+            @输出名 = "isShowDownloadDialog">
+    {
+        返回 (为WIFI环境 == 假)  // 不为WIFI即显示提示.
+    }
+
+    方法 是否为WIFI环境 <类型 = 逻辑型>
+    {
+        返回 (安卓网络操作类.网络是否可用 () && 安卓网络操作类.取当前网络类型 () == 网络类型.无线局域网)
+    }
+}
+
+类 应用安装通知基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类已实现一个基本的安装提示器,即更新类所默认使用的安装提示器."
+        注释 = "如需实现自己的安装提示,请继承本类实现\"创建提示()\"方法进行自定义." @文档 = "category = \"辅助类\""
+        @外部基础类 = "org.lzh.framework.updatepluginlib.base.InstallNotifier">
+{
+
+    # @begin
+    #
+    # @Override public android.app.Dialog create(android.app.Activity context) {
+    #     return @<创建提示>(context, update);
+    # }
+    #
+    # @ private void preventDismissDialog(android.content.DialogInterface dialog) { //反射禁止对话框被关闭.
+    # @     try {
+    # @         java.lang.reflect.Field field = dialog.getClass().getSuperclass().getDeclaredField("mShowing");
+    # @         field.setAccessible(true);
+    # @         field.set(dialog, false);
+    # @     } catch (Exception e) {}
+    # @ }
+    #
+    # @end
+
+    方法 创建提示 <公开 类型 = 安卓对话框类 注释 = "创建安装提示器,当更新包下载完毕时,以通知用户." @虚拟方法 = 可覆盖 @禁止流程检查 = 真>
+    参数 当前所处窗口 <类型 = 安卓窗口 注释 = "返回当前上下文对象.">
+    参数 更新数据 <类型 = 应用更新数据类 注释 = "返回更新数据." @常量参数 = 真>
+    {
+        变量 更新提示文本 <类型 = 文本型>
+        更新提示文本 = "版本号: " + 更新数据.程序版本名称 + "\n\n\n" + 更新数据.更新内容
+        @ android.app.AlertDialog.Builder builder =  new android.app.AlertDialog.Builder(@<当前所处窗口>); //创建提示对话框.
+        @ builder.setMessage(@<更新提示文本>).setTitle("安装包已就绪，是否安装？");
+        @ builder.setPositiveButton("立即安装", new android.content.DialogInterface.OnClickListener(){
+        @     @Override public void onClick(android.content.DialogInterface dialog, int which) {
+        @         if (@<更新数据>.isForced()) //强制?
+        @             preventDismissDialog(dialog); //处理用户点击安装后返回,保证对话框不被关掉.
+        @         else
+        @             org.lzh.framework.updatepluginlib.util.SafeDialogHandle.safeDismissDialog((android.app.Dialog) dialog);
+        @         @<发送安装请求>();
+        @     }
+        @ });
+        如果 (更新数据.显示忽略按钮 && 更新数据.强制更新 == 假)  // 显示忽略按钮?
+        {
+            @ builder.setNeutralButton("忽略此版本", new android.content.DialogInterface.OnClickListener() {
+            @     @Override public void onClick(android.content.DialogInterface dialog, int which) {
+            @         @<用户忽略>();
+            @         org.lzh.framework.updatepluginlib.util.SafeDialogHandle.safeDismissDialog((android.app.Dialog) dialog);
+            @     }
+            @ });
+        }
+        如果 (更新数据.强制更新 == 假)  // 显示取消按钮?
+        {
+            @ builder.setNegativeButton("取消", new android.content.DialogInterface.OnClickListener() {
+            @     @Override public void onClick(android.content.DialogInterface dialog, int which) {
+            @         @<用户取消>();
+            @         org.lzh.framework.updatepluginlib.util.SafeDialogHandle.safeDismissDialog((android.app.Dialog) dialog);
+            @     }
+            @ });
+        }
+        @ android.app.AlertDialog installDialog = builder.create(); //builder没有setCanceledOnTouchOutside方法.
+        @ installDialog.setCancelable(false); //禁止外部关闭.
+        @ installDialog.setCanceledOnTouchOutside(false); //禁止触摸外部.
+        @ return installDialog;
+    }
+
+    方法 发送安装请求 <公开>
+    {
+        @ super.sendToInstall();
+    }
+
+    方法 用户忽略 <公开>
+    {
+        @ super.sendCheckIgnore();
+    }
+
+    方法 用户取消 <公开>
+    {
+        @ super.sendUserCancel();
+    }
+}
+
+类 应用更新数据类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于表示更新数据的实体类." @文档 = "category = \"辅助类\""
+        @别名 = "org.lzh.framework.updatepluginlib.model.Update">
+{
+    方法 显示忽略按钮 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前数据对象是否显示忽略更新版本的按钮." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    {
+        @ @<欲操作本对象>.isIgnore()
+    }
+
+    方法 显示忽略按钮 <公开 静态 属性写 注释 = "设置当前数据对象是否显示忽略更新版本的按钮.">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    参数 显示 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setIgnore(@<显示>);
+    }
+
+    方法 强制更新 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前数据对象是否为强制更新策略." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    {
+        @ @<欲操作本对象>.isForced()
+    }
+
+    方法 强制更新 <公开 静态 属性写 注释 = "设置当前数据对象是否为强制更新策略.">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    参数 强制 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setForced(@<强制>);
+    }
+
+    方法 更新内容 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前数据对象所包含的更新内容文本,将显示在更新提示框中." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    {
+        @ @<欲操作本对象>.getUpdateContent()
+    }
+
+    方法 更新内容 <公开 静态 属性写 注释 = "设置当前数据对象所包含的更新内容文本,将显示在更新提示框中.">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    参数 内容 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setUpdateContent(@<内容>);
+    }
+
+    方法 更新文件地址 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前数据对象所包含的更新文件远程地址" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    {
+        @ @<欲操作本对象>.getUpdateUrl()
+    }
+
+    方法 更新文件地址 <公开 静态 属性写 注释 = "设置当前数据对象所包含的更新文件远程地址,必须是可以直接下载的文件地址." 注释 = "例如:\"http://www.voldev.cn/abc.apk\"">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    参数 地址 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setUpdateUrl(@<地址>);
+    }
+
+    方法 程序版本号 <公开 静态 属性读 类型 = 整数 注释 = "获取当前数据对象所包含的更新包版本号." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    {
+        @ @<欲操作本对象>.getVersionCode()
+    }
+
+    方法 程序版本号 <公开 静态 属性写 注释 = "设置当前数据对象所包含的更新包版本号,更新类将会根据此版本号与当前程序版本对比,以判断是否有更新.">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    参数 版本号 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setVersionCode(@<版本号>);
+    }
+
+    方法 程序版本名称 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前数据对象所包含的更新包版本号名称." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    {
+        @ @<欲操作本对象>.getVersionName()
+    }
+
+    方法 程序版本名称 <公开 静态 属性写 注释 = "设置当前数据对象所包含的更新包版本名称.">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    参数 版本名称 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setVersionName(@<版本名称>);
+    }
+
+    方法 更新文件MD5 <公开 静态 属性读 类型 = 文本型 注释 = "获取当前数据对象所包含的更新包MD5." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    {
+        @ @<欲操作本对象>.getMd5()
+    }
+
+    方法 更新文件MD5 <公开 静态 属性写 注释 = "设置当前数据对象所包含的更新包MD5,更新类将会根据此MD5对所下载文件对比,以判断更新包是否被劫持或不完整.">
+    参数 欲操作本对象 <类型 = 应用更新数据类>
+    参数 MD5 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setMd5(@<MD5>);
+    }
+}

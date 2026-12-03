@@ -1,0 +1,1696 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.阿里云OSS <编辑时信息 = "15CFEA, 0, 0, 0">
+
+类 阿里云对象储存类 <公开 注释 = "在阿里云对象储存前必须调用初始化后方可正常使用,以下方式任选一种." 注释 = "1、调用\"初始化\"方法进行初始化（此方法仅供测试环境使用）."
+        注释 = "2、调用\"从URL初始化\"方法进行初始化(需要自行搭建sts授权服务器)." 注释 = "3、调用\"从自签名初始化\"方法进行初始化(需要自行搭建签名服务器)." 编辑时信息 = "137FEC, 0, 0, 0"
+        @安卓.外部库 = "..\\okgo\\libs\\okhttp-3.11.0.jar\n..\\okgo\\libs\\okio-1.17.6.jar"
+        @安卓.外部库 = "aliyunOSS\\oss-android-sdk-2.9.21.aar" @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.获取WiFi状态 @安卓.权限需求 = 安卓权限.获取网络状态
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n-keep class com.alibaba.sdk.android.oss.** { *; }\n-dontwarn okio.**\n-dontwarn org.apache.commons.codec.binary.**  "
+        @java.导入 = "com.alibaba.sdk.android.oss.model.PutBucketLifecycleResult\ncom.alibaba.sdk.android.oss.model.GetBucketLifecycleResult\ncom.alibaba.sdk.android.oss.model.DeleteBucketLifecycleResult\ncom.alibaba.sdk.android.oss.model.GetBucketRefererResult\ncom.alibaba.sdk.android.oss.model.PutBucketRefererResult\ncom.alibaba.sdk.android.oss.model.PutBucketLoggingResult\ncom.alibaba.sdk.android.oss.model.GetBucketLoggingResult\ncom.alibaba.sdk.android.oss.model.DeleteBucketLoggingResult\ncom.alibaba.sdk.android.oss.model.GetObjectACLResult\ncom.alibaba.sdk.android.oss.model.DeleteMultipleObjectResult\ncom.alibaba.sdk.android.oss.model.OSSRequest\ncom.alibaba.sdk.android.oss.model.ObjectMetadata\ncom.alibaba.sdk.android.oss.OSSClient\ncom.alibaba.sdk.android.oss.callback.OSSProgressCallback\ncom.alibaba.sdk.android.oss.internal.OSSAsyncTask\ncom.alibaba.sdk.android.oss.OSS\ncom.alibaba.sdk.android.oss.ClientException\ncom.alibaba.sdk.android.oss.ServiceException\ncom.alibaba.sdk.android.oss.callback.OSSCompletedCallback\ncom.alibaba.sdk.android.oss.common.OSSConstants\ncom.alibaba.sdk.android.oss.common.OSSLog\ncom.alibaba.sdk.android.oss.common.auth.OSSCredentialProvider\ncom.alibaba.sdk.android.oss.common.auth.OSSCustomSignerCredentialProvider\ncom.alibaba.sdk.android.oss.common.auth.OSSFederationCredentialProvider\ncom.alibaba.sdk.android.oss.common.auth.OSSFederationToken\ncom.alibaba.sdk.android.oss.common.utils.IOUtils\ncom.alibaba.sdk.android.oss.common.utils.OSSUtils\ncom.alibaba.sdk.android.oss.model.AbortMultipartUploadRequest\ncom.alibaba.sdk.android.oss.model.AbortMultipartUploadResult\ncom.alibaba.sdk.android.oss.model.AppendObjectRequest\ncom.alibaba.sdk.android.oss.model.AppendObjectResult\ncom.alibaba.sdk.android.oss.model.CompleteMultipartUploadRequest\ncom.alibaba.sdk.android.oss.model.CompleteMultipartUploadResult\ncom.alibaba.sdk.android.oss.model.CopyObjectRequest\ncom.alibaba.sdk.android.oss.model.CopyObjectResult\ncom.alibaba.sdk.android.oss.model.CreateBucketRequest\ncom.alibaba.sdk.android.oss.model.CreateBucketResult\ncom.alibaba.sdk.android.oss.model.DeleteBucketRequest\ncom.alibaba.sdk.android.oss.model.DeleteBucketResult\ncom.alibaba.sdk.android.oss.model.DeleteObjectRequest\ncom.alibaba.sdk.android.oss.model.DeleteObjectResult\ncom.alibaba.sdk.android.oss.model.ResumableDownloadRequest\ncom.alibaba.sdk.android.oss.model.ResumableDownloadResult\ncom.alibaba.sdk.android.oss.model.GetBucketACLRequest\ncom.alibaba.sdk.android.oss.model.GetBucketACLResult\ncom.alibaba.sdk.android.oss.model.GetBucketInfoRequest\ncom.alibaba.sdk.android.oss.model.GetBucketInfoResult\ncom.alibaba.sdk.android.oss.model.GetObjectRequest\ncom.alibaba.sdk.android.oss.model.GetObjectResult\ncom.alibaba.sdk.android.oss.model.GetSymlinkRequest\ncom.alibaba.sdk.android.oss.model.GetSymlinkResult\ncom.alibaba.sdk.android.oss.model.HeadObjectRequest\ncom.alibaba.sdk.android.oss.model.HeadObjectResult\ncom.alibaba.sdk.android.oss.model.InitiateMultipartUploadRequest\ncom.alibaba.sdk.android.oss.model.InitiateMultipartUploadResult\ncom.alibaba.sdk.android.oss.model.ListObjectsRequest\ncom.alibaba.sdk.android.oss.model.ListObjectsResult\ncom.alibaba.sdk.android.oss.model.ListPartsRequest\ncom.alibaba.sdk.android.oss.model.ListPartsResult\ncom.alibaba.sdk.android.oss.model.MultipartUploadRequest\ncom.alibaba.sdk.android.oss.model.PutObjectRequest\ncom.alibaba.sdk.android.oss.model.PutObjectResult\ncom.alibaba.sdk.android.oss.model.PutSymlinkRequest\ncom.alibaba.sdk.android.oss.model.PutSymlinkResult\ncom.alibaba.sdk.android.oss.model.RestoreObjectRequest\ncom.alibaba.sdk.android.oss.model.RestoreObjectResult\ncom.alibaba.sdk.android.oss.model.ResumableUploadRequest\ncom.alibaba.sdk.android.oss.model.ResumableUploadResult\ncom.alibaba.sdk.android.oss.model.UploadPartRequest\ncom.alibaba.sdk.android.oss.model.UploadPartResult\ncom.alibaba.sdk.android.oss.model.ListBucketsResult\ncom.alibaba.sdk.android.oss.model.ListBucketsRequest">
+{
+
+    # @begin
+    # private OSS oss;
+    # private OSS ListBucketsOSS;
+    # private OSSAsyncTask putObjectTask;
+    # //普通上传宏
+    # @def_macro ossput2(name,objectKey,data,acl,storage,cover) \
+    #     if (oss==null || OSSUtils.validateObjectKey(objectKey)==false) return false; \
+    #     PutObjectRequest put = new PutObjectRequest(name, objectKey,data); \
+    #     ObjectMetadata metadata = new ObjectMetadata(); \
+    #     if(acl == 3){ \
+    #         metadata.setHeader("x-oss-object-acl", "private"); \
+    #     }else if(acl == 1){ \
+    #         metadata.setHeader("x-oss-object-acl", "public-read"); \
+    #    }else if(acl == 2){ \
+    #         metadata.setHeader("x-oss-object-acl", "public-read-write"); \
+    #     }else {metadata.setHeader("x-oss-object-acl", "default");} \
+    #     if(storage == 3 || storage == 0){ \
+    #        metadata.setHeader("x-oss-storage-class", "Standard"); \
+    #     }else if(storage == 1){ \
+    #         metadata.setHeader("x-oss-storage-class", "IA"); \
+    #    }else{   metadata.setHeader("x-oss-storage-class", "Archive");  } \
+    #     metadata.setHeader("x-oss-forbid-overwrite",cover == true ? "false" : "true"); \  //true表示禁止覆盖同名Object
+    #     put.setMetadata(metadata); 
+    # //追加上传宏
+    # @def_macro append_request(oss_obj,request_name,bucketName,objectKey,uploadFilePath,metadata,position)   \ 
+    #     if (oss_obj==null || OSSUtils.validateObjectKey(objectKey)==false) return false; \
+    #     AppendObjectRequest append; \
+    #     if(metadata==null){  \
+    #        append = new request_name(bucketName,objectKey, uploadFilePath); \
+    #     }else{ append = new request_name(bucketName,objectKey, uploadFilePath,metadata); } \  
+    #     append.setPosition(position);
+    # //进度回调宏
+    # @def_macro oss_put(request_class,result_class,progress,success,failure,append_obj,oss_obj,method_name)  \
+    #     @<客户端错误> = null;  @<服务器错误> = null;  \
+    #     OSSProgressCallback progressCallback = new OSSProgressCallback<request_class>(){    \  //进度回调
+    #     @Override public void onProgress(final request_class request,final long currentSize,final long totalSize) {  \
+    #           @m<RUN_UI_ACTION>(progress(request,currentSize,totalSize))  \
+    #     } };  \
+    #     OSSCompletedCallback completedCallback = new OSSCompletedCallback<request_class, result_class>(){   \ //上传状态回调
+    #         @Override public void onSuccess(final request_class request,final result_class result) {  \
+    #              @m<RUN_UI_ACTION>(success(request,result))  \
+    #         }  \
+    #         @Override public void onFailure(final request_class request,final ClientException clientExcepion,final ServiceException serviceException) {  \  // 异常处理。
+    #            @<客户端错误> = clientExcepion;  \
+    #            @<服务器错误> = serviceException;  \
+    #            @m<RUN_UI_ACTION>( failure(request,clientExcepion,serviceException))  \
+    #         } };  \
+    #    append_obj.setProgressCallback(progressCallback);  \  // 设置回调。
+    #    putObjectTask = oss_obj.method_name(append_obj, completedCallback);   
+    # //oss数据处理宏
+    #  @def_macro oss_func(oss_object,r_obj,request_obj, request_class,result_class, method_name, res_obj)  \
+    #     res_obj = null;  @<客户端错误> = null;  @<服务器错误> = null;  \
+    #     if (oss_object==null)  return r_obj;  \
+    #     OSSAsyncTask createTask = oss_object.method_name(request_obj, new OSSCompletedCallback<request_class, result_class>() {  \
+    #         @Override public void onSuccess(request_class request, result_class result) {  \
+    #             res_obj = result;  \
+    #         }  \
+    #         @Override public void onFailure(final request_class request, final ClientException clientException, final ServiceException serviceException) {  \
+    #             @<客户端错误> = clientException;  \
+    #             @<服务器错误> = serviceException;  \     
+    #         }});  \
+    #     createTask.waitUntilFinished();
+    # @end
+
+    变量 访问证书 <公开 参考 类型 = 阿里云访问证书 注释 = "返回当前使用的访问证书对象">
+    变量 配置对象 <公开 参考 类型 = 阿里云对象储存配置类 注释 = "返回当前使用的储存配置对象">
+    变量 当前节点 <公开 类型 = 文本型 值 = "" 注释 = "返回当前使用的服务器节点(Endpoint)">
+
+    方法 从URL初始化 <公开 注释 = "从sts服务器进行初始化,sts服务器搭建参考文档:https://help.aliyun.com/document_detail/31920.html .">
+    参数 节点 <类型 = 文本型 注释 = "提供所欲使用的服务器节点(Endpoint),例如杭州:\"http://oss-cn-hangzhou.aliyuncs.com\".">
+    参数 URL地址 <类型 = 文本型 注释 = "提供sts服务器地址,参考文档:https://help.aliyun.com/document_detail/31920.html">
+    参数 自定义配置 <类型 = 阿里云对象储存配置类 注释 = "提供所欲使用的自定义配置信息." @默认值 = 空对象>
+    {
+        访问证书 = 阿里云URL证书.创建 (URL地址)
+        _初始化 (节点, 自定义配置)
+    }
+
+    方法 _初始化
+    参数 节点 <类型 = 文本型>
+    参数 自定义配置 <类型 = 阿里云对象储存配置类 @默认值 = 空对象>
+    {
+        如果 (自定义配置 == 空对象)
+        {
+            自定义配置 = 新建对象 (阿里云对象储存配置类)
+            自定义配置.连接池数 = 5
+            自定义配置.请求超时 = 10000
+            自定义配置.连接超时 = 10000
+            自定义配置.重试次数 = 2
+            自定义配置.用户代理 = "aliyun-sdk-cpp/1.9.0"
+        }
+        配置对象 = 自定义配置
+        当前节点 = 节点
+        @ ListBucketsOSS = new OSSClient(@dt<应用程序>.sGetApp(), @<访问证书>,@<自定义配置>);   //用户获取储存空间
+        @ oss  = new OSSClient(@dt<应用程序>.sGetApp(),@<节点>,  @<访问证书>,@<自定义配置>);   
+    }
+
+    方法 从自签名初始化 <公开 注释 = "本方法将触发\"开始自签名\"事件,需要在事件下访问服务器进行签名." 注释 = "服务器例程可参考火山视窗例程库中的\"阿里云对象存储服务器\"例子."
+            注释 = "安卓例程可参考火山安卓例程库中的\"阿里云对象存储\"例子.">
+    参数 节点 <类型 = 文本型 注释 = "提供所欲使用的服务器节点(Endpoint),例如杭州:\"http://oss-cn-hangzhou.aliyuncs.com\".">
+    参数 自定义配置 <类型 = 阿里云对象储存配置类 注释 = "提供所欲使用的自定义配置信息." @默认值 = 空对象>
+    {
+        @ @<访问证书> = new OSSCustomSignerCredentialProvider() {
+        @    @Override public String signContent(String content) {
+        @        @dt<文本缓冲区> str = new @dt<文本缓冲区>();
+        @        @<开始自签名>(content,str);
+        @        return String.valueOf(str);
+        @     }  };
+        _初始化 (节点, 自定义配置)
+    }
+
+    方法 初始化 <公开 注释 = "https://ram.console.aliyun.com/users/new" 注释 = "1、当\"Token\"参数为空时,自动使用私有密钥进行初始化."
+            注释 = "2、如果需要提供token访问请参考官方文档https://help.aliyun.com/document_detail/32046.html，搭建sts临时授权服务器."
+            注释 = "注：私有秘钥仅用于测试环境或公司内部使用,请勿用于公开发布,私有秘钥泄露会导致无法预估的后果.">
+    参数 节点 <类型 = 文本型 注释 = "提供所欲使用的服务器节点(Endpoint),例如杭州:\"http://oss-cn-hangzhou.aliyuncs.com\".">
+    参数 KeyId <类型 = 文本型 注释 = "提供所欲使用的AccessKey ID."
+            注释 = "申请地址:https://ram.console.aliyun.com/manage/ak?spm=5176.8466032.top-nav.dak.59261450zBOyI1" 编辑时信息 = "B2A9F, 0, 0, 0">
+    参数 KeySecret <类型 = 文本型 注释 = "提供所欲使用的AccessKey Secret."
+            注释 = "申请地址:https://ram.console.aliyun.com/manage/ak?spm=5176.8466032.top-nav.dak.59261450zBOyI1" 编辑时信息 = "B2A9F, 0, 0, 0">
+    参数 Token <类型 = 文本型 注释 = "提供所欲使用的临时授权Token,无则提供空文本即可." 编辑时信息 = "B2A9F, 0, 0, 0" @默认值 = "">
+    参数 自定义配置 <类型 = 阿里云对象储存配置类 注释 = "提供所欲使用的自定义配置信息." 编辑时信息 = "B2A9F, 0, 0, 0" @默认值 = 空对象>
+    {
+        如果 (文本是否为空 (Token))
+        {
+            访问证书 = 阿里云私有密钥证书.创建 (KeyId, KeySecret)
+        }
+        否则
+        {
+            访问证书 = 阿里云STS证书.创建 (KeyId, KeySecret, Token)
+        }
+        _初始化 (节点, 自定义配置)
+    }
+
+    变量 服务器错误 <参考 类型 = 阿里云服务器异常>
+    变量 客户端错误 <参考 类型 = 阿里云客户端异常>
+
+    方法 取最近错误信息 <公开 类型 = 文本型 注释 = "无错误返回空文本" 折叠>
+    {
+        @ if (oss==null)  return "初始化失败,或还未进行初始化.";
+        如果 (服务器错误 != 空对象)
+        {
+            返回 (服务器错误.错误消息)
+        }
+        如果 (客户端错误 != 空对象)
+        {
+            返回 (客户端错误.错误消息)
+        }
+        返回 ("")
+    }
+
+    # @ CreateBucketResult bucketResult;
+
+    方法 创建储存空间 <公开 类型 = 阿里云储存空间结果类 注释 = "异步新建一个储存空间(Bucket)." 返回值注释 = "返回创建的结果,创建失败将返回空对象,可使用\"取最近错误信息\"获取具体错误." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲创建储存空间的名称,空间名称不合法会返回空对象." 注释 = " 1.由小写字母、数字或短横线（-）组成,且不能以短横线开头或结尾;" 注释 = " 2.以小写或数字开头;"
+            注释 = " 3.长度在3-63个字符之间." 注释 = " 4.空间名称阿里云所有用户共享,其他人使用的名称无法使用.">
+    参数 空间位置 <类型 = 文本型 注释 = "默认为\"阿里云存储地域.杭州\"." @默认值 = 阿里云存储地域.杭州>
+    参数 储存类型 <类型 = 阿里云储存类型 注释 = "提供所欲使用的储存类型." @默认值 = 阿里云储存类型.标准>
+    {
+        @ if (OSSUtils.validateBucketName(@<空间名称>)==false){return null;}
+        @ oss = new OSSClient(@dt<应用程序>.sGetApp(),"http://"+@<空间位置>+".aliyuncs.com",  @<访问证书>,@<配置对象>);  //根据空间位置重新创建oss对象
+        变量 请求 <参考 类型 = 阿里云储存空间请求类>
+        请求 = 阿里云储存空间请求类.创建 (空间名称)
+        请求.置存储地域 (空间位置)
+        请求.置储存类型 (储存类型)
+        @ @m<oss_func> (oss,null, @<请求>,CreateBucketRequest,CreateBucketResult,asyncCreateBucket, bucketResult)
+        @ return bucketResult;
+    }
+
+    # @  ListBucketsResult mBucketResult;
+
+    方法 取储存空间列表 <公开 类型 = 阿里云储存空间列表类 注释 = "异步获取所有已存在的储存空间对象." 返回值注释 = "返回结果,创建失败将返回空对象,可使用\"取最近错误信息\"获取具体错误." @禁止流程检查 = 真>
+    参数 指定前缀 <类型 = 文本型 注释 = "指定本次仅获取该指定前缀名称的空间,空文本表示不指定." @默认值 = "">
+    参数 指定标记 <类型 = 文本型 注释 = "指定本次仅获取该标记名称(Marker)的空间,空文本表示不指定." @默认值 = "">
+    参数 获取数量 <类型 = 整数 注释 = "本次获取空间的最大数量,默认获取10个." @默认值 = 10>
+    {
+        @ ListBucketsRequest request = new ListBucketsRequest(@<指定前缀>,@<指定标记>,@<获取数量>);
+        @ @m<oss_func> (ListBucketsOSS,null, request,ListBucketsRequest,ListBucketsResult,asyncListBuckets, mBucketResult)
+        @ return mBucketResult == null ? null : mBucketResult.getBuckets();
+    }
+
+    # @ GetBucketACLResult getBucketACLResult;
+
+    方法 取储存空间授权策略 <公开 类型 = 阿里云储存空间授权结果类 注释 = "异步获取指定储存空间所使用的授权策略" 返回值注释 = "返回结果,创建失败将返回空对象,可使用\"取最近错误信息\"获取具体错误." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲获取其策略内容的空间名称">
+    {
+        @ GetBucketACLRequest request = new GetBucketACLRequest(@<空间名称>);
+        @ @m<oss_func> (oss,null, request,GetBucketACLRequest,GetBucketACLResult,asyncGetBucketACL, getBucketACLResult)
+        @ return getBucketACLResult;
+    }
+
+    方法 取储存空间是否存在 <公开 类型 = 逻辑型 注释 = "返回空间是否存在">
+    参数 空间名称 <类型 = 文本型 注释 = "空间名称.">
+    {
+        返回 (取储存空间信息 (空间名称) != 空对象)
+    }
+
+    # @  GetBucketInfoResult getBucketInfoResult;
+
+    方法 取储存空间信息 <公开 类型 = 阿里云储存空间信息类 注释 = "异步获取指定储存空间的详细信息." 返回值注释 = "返回结果,创建失败将返回空对象,可使用\"取最近错误信息\"获取具体错误." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "指定所欲获取其信息的空间名称.">
+    {
+        @ GetBucketInfoRequest request = new GetBucketInfoRequest(@<空间名称>);
+        @ @m<oss_func> (oss,null, request,GetBucketInfoRequest,GetBucketInfoResult,asyncGetBucketInfo, getBucketInfoResult)
+        @ return (getBucketInfoResult == null ? null : getBucketInfoResult.getBucket());
+    }
+
+    # @  DeleteBucketResult mDeleteBucketResult;
+
+    方法 删除储存空间 <公开 类型 = 逻辑型 注释 = "异步删除指定储存空间,删除前必须保证该储存空间为空." 返回值注释 = "返回本次操作是否成功,可使用\"取最近错误信息\"获取具体错误." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲删除的储存空间名称.">
+    {
+        @ DeleteBucketRequest request = new DeleteBucketRequest(@<空间名称>);
+        @ @m<oss_func> (oss,false, request,DeleteBucketRequest,DeleteBucketResult,asyncDeleteBucket, mDeleteBucketResult)
+        @ return mDeleteBucketResult != null;
+    }
+
+    # @  PutBucketLifecycleResult putBucketLifecycleResult;
+
+    方法 置储存空间生命周期 <公开 类型 = 逻辑型 注释 = "异步设置储存空间的声明周期" 返回值注释 = "返回设置是否成功,可使用\"取最近错误信息\"获取具体错误." 编辑时信息 = "99FF6, 0, 0, 0"
+            @禁止流程检查 = 真 @java.导入 = "com.alibaba.sdk.android.oss.model.PutBucketLifecycleRequest">
+    参数 空间名称 <类型 = 文本型 注释 = "储存空间名称" 编辑时信息 = "99FF6, 0, 0, 0">
+    参数 规则数组 <类型 = 阿里云储存规则数组类 编辑时信息 = "99FF6, 0, 0, 0">
+    {
+        @ PutBucketLifecycleRequest rule1 = new PutBucketLifecycleRequest();
+        @ rule1.setBucketName(@<空间名称>);
+        @ rule1.setLifecycleRules(@<规则数组>);
+        @ @m<oss_func> (oss,false, rule1,PutBucketLifecycleRequest,PutBucketLifecycleResult,asyncPutBucketLifecycle, putBucketLifecycleResult)
+        @ return putBucketLifecycleResult!=null;
+    }
+
+    # @  GetBucketLifecycleResult getBucketLifecycleResult;
+
+    方法 取存储空间生命周期 <公开 类型 = 阿里云储存规则数组类 注释 = "获取存储空间的生命周期" 返回值注释 = "失败返回空对象,可使用\"取最近错误信息\"获取具体错误." 编辑时信息 = "A0FF5, 0, 0, 0"
+            @禁止流程检查 = 真 @java.导入 = "com.alibaba.sdk.android.oss.model.GetBucketLifecycleRequest">
+    参数 空间名称 <类型 = 文本型 注释 = "储存空间名称" 编辑时信息 = "A0FF5, 0, 0, 0">
+    {
+        @ GetBucketLifecycleRequest request = new GetBucketLifecycleRequest();
+        @ request.setBucketName(@<空间名称>);
+        @ @m<oss_func> (oss,null, request,GetBucketLifecycleRequest,GetBucketLifecycleResult,asyncGetBucketLifecycle, getBucketLifecycleResult)
+        @ return (getBucketLifecycleResult == null ? null : getBucketLifecycleResult.getlifecycleRules());
+    }
+
+    # @  DeleteBucketLifecycleResult deleteBucketLifecycleResult;
+
+    方法 删除存储空间生命周期 <公开 类型 = 逻辑型 注释 = "删除指定空间的所有生命周期" 返回值注释 = "失败返回假,可使用\"取最近错误信息\"获取具体错误."
+            @java.导入 = "com.alibaba.sdk.android.oss.model.DeleteBucketLifecycleRequest" @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "储存空间名称">
+    {
+        @ DeleteBucketLifecycleRequest request = new DeleteBucketLifecycleRequest();
+        @ request.setBucketName(@<空间名称>);
+        @ @m<oss_func> (oss,false, request,DeleteBucketLifecycleRequest,DeleteBucketLifecycleResult,asyncDeleteBucketLifecycle, deleteBucketLifecycleResult)
+        @ return deleteBucketLifecycleResult!=null;
+    }
+
+    # @ PutBucketRefererResult putBucketRefererResult;
+
+    方法 置储存空间防盗链 <公开 类型 = 逻辑型 注释 = "设置指定储存空间的防盗链策略." 返回值注释 = "返回本次操作是否成功,可使用\"取最近错误信息\"获取具体错误."
+            @java.导入 = "com.alibaba.sdk.android.oss.model.PutBucketRefererRequest" @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲设置防盗链策略的储存空间名称.">
+    参数 白名单 <类型 = 文本数组类 注释 = "添加防盗链白名单参数支持通配符星号（*）和问号(?)." 注释 = "例如：http://www.*.com、http://example.com">
+    参数 允许空来源 <类型 = 逻辑型 注释 = "是否允许空的来源地址请求空间内容." @默认值 = 假>
+    {
+        @ PutBucketRefererRequest request = new PutBucketRefererRequest();
+        @ request.setBucketName(@<空间名称>);
+        @ request.setReferers(@<白名单>);  // 添加Referer白名单。Referer参数支持通配符星号(*)和问号(?)。
+        @ request.setAllowEmpty(@<允许空来源>);
+        @ @m<oss_func> (oss,false, request,PutBucketRefererRequest,PutBucketRefererResult,asyncPutBucketReferer, putBucketRefererResult)
+        @ return putBucketRefererResult!=null;
+    }
+
+    # @ GetBucketRefererResult getBucketRefererResult;
+
+    方法 取储存空间防盗链 <公开 类型 = 文本数组类 注释 = "获取指定储存空间的防盗链策略." 返回值注释 = "返回所设置的防盗链,获取失败将返回空对象,可使用\"取最近错误信息\"获取具体错误."
+            @java.导入 = "com.alibaba.sdk.android.oss.model.GetBucketRefererRequest" @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲获取其防盗链策略的储存空间名称.">
+    {
+        @ GetBucketRefererRequest request = new GetBucketRefererRequest();
+        @ request.setBucketName(@<空间名称>);
+        @ @m<oss_func> (oss,null, request,GetBucketRefererRequest,GetBucketRefererResult,asyncGetBucketReferer, getBucketRefererResult)
+        @ return getBucketRefererResult.getReferers();
+    }
+
+    方法 删储存空间防盗链 <公开 类型 = 逻辑型 注释 = "将指定储存空间的防盗链策略清空." 返回值注释 = "返回本次操作是否成功,可使用\"取最近错误信息\"获取具体错误." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲清空其防盗链策略的储存空间名称.">
+    {
+        返回 (置储存空间防盗链 (空间名称, 新建对象 (文本数组类), 真))
+    }
+
+    # @ PutBucketLoggingResult putBucketLoggingResult;
+
+    方法 开启访问日志记录 <公开 类型 = 逻辑型 注释 = "开启指定存储空间的访问日志记录" 返回值注释 = "返回本次操作是否成功,可使用\"取最近错误信息\"获取具体错误."
+            @java.导入 = "com.alibaba.sdk.android.oss.model.PutBucketLoggingRequest" @禁止流程检查 = 真>
+    参数 欲操作空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称.">
+    参数 日志前缀 <类型 = 文本型 注释 = "提供日志文件的文件名前缀(即日志存放目录)." @默认值 = "VolDP">
+    参数 目标空间名称 <类型 = 文本型 注释 = "提供所欲开启访问日志记录的空间名称." @默认值 = "">
+    {
+        @ PutBucketLoggingRequest request = new PutBucketLoggingRequest();
+        @ request.setBucketName(@<欲操作空间名称>);//  指定要开启访问日志记录的源Bucket。
+        @ request.setTargetBucketName(@<目标空间名称>);//指定存储访问日志的目标Bucket。 目标Bucket和源Bucket必须属于同一地域。源Bucket和目标Bucket可以是同一个Bucket,也可以是不同的Bucket。
+        @ request.setTargetPrefix(@<日志前缀>);// 设置日志文件存放的目录。
+        @ @m<oss_func> (oss,false, request,PutBucketLoggingRequest,PutBucketLoggingResult,asyncPutBucketLogging, putBucketLoggingResult)
+        @ return putBucketLoggingResult!=null;
+    }
+
+    # @ GetBucketLoggingResult getBucketLoggingResult;
+
+    方法 查看日志存储配置 <公开 类型 = 阿里云储存日志结果类 返回值注释 = "失败返回空对象,可使用\"取最近错误信息\"获取具体错误."
+            @java.导入 = "com.alibaba.sdk.android.oss.model.GetBucketLoggingRequest" @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称">
+    {
+        @ GetBucketLoggingRequest request = new GetBucketLoggingRequest();
+        @ request.setBucketName(@<空间名称>);
+        @ @m<oss_func> (oss,null, request,GetBucketLoggingRequest,GetBucketLoggingResult,asyncGetBucketLogging, getBucketLoggingResult)
+        @ return getBucketLoggingResult;
+    }
+
+    # @ DeleteBucketLoggingResult deleteBucketLoggingResult;
+
+    方法 关闭访问日志记录 <公开 类型 = 逻辑型 注释 = "关闭指定存储空间的访问日志记录" 返回值注释 = "返回本次操作是否成功,可使用\"取最近错误信息\"获取具体错误."
+            @java.导入 = "com.alibaba.sdk.android.oss.model.DeleteBucketLoggingRequest" @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称.">
+    {
+        @ DeleteBucketLoggingRequest request = new DeleteBucketLoggingRequest();
+        @ request.setBucketName(@<空间名称>);
+        @ @m<oss_func> (oss,false, request,DeleteBucketLoggingRequest,DeleteBucketLoggingResult,asyncDeleteBucketLogging, deleteBucketLoggingResult)
+        @ return deleteBucketLoggingResult!=null;
+    }
+
+    方法 文件是否存在 <公开 类型 = 逻辑型 注释 = "判断存储空间中的指定文件是否存在." 返回值注释 = "失败返回假,可使用\"取最近错误信息\"获取具体错误." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型>
+    参数 文件路径 <类型 = 文本型 注释 = "例如：exampledir/exampleobject.txt">
+    {
+        @ if (oss==null)  return false;
+        开始俘获异常 ()
+        {
+            @ return oss.doesObjectExist(@<空间名称>, @<文件路径>);
+        }
+        俘获异常 (阿里云客户端异常)
+        {
+            客户端错误 = (阿里云客户端异常)取被俘获异常对象 ()
+        }
+        俘获异常 (阿里云服务器异常)
+        {
+            服务器错误 = (阿里云服务器异常)取被俘获异常对象 ()
+        }
+        返回 (假)
+    }
+
+    # @ GetObjectACLResult mACLResult;
+
+    方法 取文件访问权限 <公开 类型 = 阿里云文件权限结果类 注释 = "获取指定文件的访问权限" @java.导入 = "com.alibaba.sdk.android.oss.model.GetObjectACLRequest"
+            @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型>
+    参数 文件路径 <类型 = 文本型 注释 = "例如：exampledir/exampleobject.txt">
+    {
+        @ GetObjectACLRequest request = new GetObjectACLRequest(@<空间名称>, @<文件路径>); 
+        @ @m<oss_func> (oss,null, request,GetObjectACLRequest,GetObjectACLResult,asyncGetObjectACL, mACLResult)
+        @ return mACLResult;
+    }
+
+    # @ CopyObjectResult copyObjectResult;
+
+    方法 复制文件 <公开 类型 = 逻辑型 注释 = "注意事项:" 注释 = "1、复制文件时,您必须拥有源文件的读权限及目标存储空间的读写权限."
+            注释 = "2、不支持跨地域复制,例如不能将华东1（杭州）地域存储空间中的文件拷贝到华北1（青岛）地域." 注释 = "3、拷贝的文件大小不能超过1 GB." 返回值注释 = "失败返回假,可使用\"取最近错误信息\"获取具体错误."
+            @禁止流程检查 = 真 @java.导入 = "com.alibaba.sdk.android.oss.model.CopyObjectRequest">
+    参数 源空间名称 <类型 = 文本型>
+    参数 源空间文件路径 <类型 = 文本型 注释 = "例如:dir1/srcobject.txt">
+    参数 目标空间名称 <类型 = 文本型 注释 = "务必保证和源空间处于同一个地域,否则无法复制.">
+    参数 目标空间路径 <类型 = 文本型 注释 = "例如:dir2/srcobject.txt">
+    {
+        @ CopyObjectRequest copyObjectRequest = new CopyObjectRequest(@<源空间名称>, @<源空间文件路径>, @<目标空间名称>, @<目标空间路径>);
+        @ @m<oss_func> (oss,false, copyObjectRequest,CopyObjectRequest,CopyObjectResult,asyncCopyObject, copyObjectResult)
+        @ return copyObjectResult!=null;
+    }
+
+    # @ ListObjectsResult listObjectsResult;
+
+    方法 取文件列表 <公开 类型 = 阿里云对象信息结果类 注释 = "获取指定储存空间中所储存的对象结果,可通过结果对象的\"取文件列表()\"方法获取具体文件列表."
+            返回值注释 = "获取失败将会返回空对象,可使用\"取最近错误信息\"获取具体错误." @java.导入 = "com.alibaba.sdk.android.oss.model.ListObjectsRequest" @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲获取其对象列表的空间名称.">
+    参数 指定前缀 <类型 = 文本型 注释 = "指定本次仅获取该指定前缀名称的对象,空文本表示不指定." @默认值 = "">
+    参数 指定标记 <类型 = 文本型 注释 = "指定本次仅获取该标记名称(Marker)的对象,空文本表示不指定." 注释 = "从标记之后按字母排序的第一个开始返回文件,如果标记在存储空间中不存在,则会从符合标记的字母排序下一个开始返回文件."
+            @默认值 = "">
+    参数 获取数量 <类型 = 整数 注释 = "本次获取对象的最大数量,默认获取100个,不能小于0." @默认值 = 100>
+    参数 结果URL编码 <类型 = 逻辑型 注释 = "是否对获取的文件结果进行url编码."
+            注释 = "如果本参数为真,在使用\"对象信息.取对象名称()\"时,如果存在中文会自动进行url编码,可以使用\"URL解码类.解码 ()\"进行解码." @默认值 = 假>
+    {
+        @ ListObjectsRequest request = new ListObjectsRequest(@<空间名称>,@<指定前缀>,@<指定标记>,"",@<获取数量>);
+        如果 (结果URL编码)
+        {
+            @ request.setEncodingType("url");
+        }
+        @ @m<oss_func> (oss,null, request,ListObjectsRequest,ListObjectsResult,asyncListObjects, listObjectsResult)
+        @ return listObjectsResult;
+    }
+
+    # @ DeleteObjectResult deleteObjectResult;
+
+    方法 删文件对象 <公开 类型 = 逻辑型 注释 = "删除指定储存空间中的文件对象." 返回值注释 = "返回本次操作是否成功,可使用\"取最近错误信息\"获取具体错误."
+            @java.导入 = "com.alibaba.sdk.android.oss.model.DeleteObjectRequest" @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称.">
+    参数 欲删除的文件 <类型 = 文本型 注释 = "提供所欲删除的对象名称(Key).">
+    {
+        @ DeleteObjectRequest request = new DeleteObjectRequest(@<空间名称>, @<欲删除的文件>);
+        @ @m<oss_func> (oss,false, request,DeleteObjectRequest,DeleteObjectResult,asyncDeleteObject, deleteObjectResult)
+        @ return deleteObjectResult!=null;
+    }
+
+    # @ DeleteMultipleObjectResult deleteMultipleObjectResult;
+
+    方法 删多个文件对象 <公开 类型 = 文本列表类 注释 = "删除指定储存空间中的多个文件对象." 返回值注释 = "操作失败返回空对象,可使用\"取最近错误信息\"获取具体错误."
+            @java.导入 = "com.alibaba.sdk.android.oss.model.DeleteMultipleObjectRequest" @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称.">
+    参数 欲删除的文件数组 <类型 = 文本数组类 注释 = "提供所欲删除的对象名称(Key)数组列表.">
+    参数 返回删除失败列表 <类型 = 逻辑型 注释 = "本参数为真则返回删除失败的文件列表,否则返回删除成功的文件列表." @默认值 = 真>
+    {
+        @ DeleteMultipleObjectRequest request = new DeleteMultipleObjectRequest(@<空间名称>, @<欲删除的文件数组>, @<返回删除失败列表>);// 设置为简单模式,只返回删除失败的文件列表。
+        @ @m<oss_func> (oss,null, request,DeleteMultipleObjectRequest,DeleteMultipleObjectResult,asyncDeleteMultipleObject, deleteMultipleObjectResult)
+        @ if (deleteMultipleObjectResult==null)  return null;
+        如果 (返回删除失败列表)
+        {
+            @ return deleteMultipleObjectResult.getFailedObjects();
+        }
+        否则
+        {
+            @ return deleteMultipleObjectResult.getDeletedObjects();
+        }
+    }
+
+    # @  OSSAsyncTask getObjectTask;
+
+    方法 下载文件对象 <公开 类型 = 逻辑型 注释 = "将储存空间中所储存的指定对象下载到流对象中." 注释 = "在\"下载成功\"事件下拿到下载的文件流." 返回值注释 = "返回操作是否成功,注意:本返回值不代表文件下载成功."
+            编辑时信息 = "217FDE, 0, 0, 0" @禁止流程检查 = 真 @java.导入 = "com.alibaba.sdk.android.oss.model.GetObjectRequest">
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称." 编辑时信息 = "217FDE, 0, 0, 0">
+    参数 准备下载的文件 <类型 = 文本型 注释 = "提供所欲下载文件,例如:exampledir/exampleobject.txt" 编辑时信息 = "217FDE, 0, 0, 0">
+    参数 开启crc校验 <类型 = 逻辑型 注释 = "默认校验下载的文件,检查文件是否下载完整." 编辑时信息 = "217FDE, 0, 0, 0" @默认值 = 真>
+    参数 下载范围 <类型 = 阿里云储存下载范围 编辑时信息 = "217FDE, 0, 0, 0" @默认值 = 空对象>
+    {
+        @ if (oss==null)  return false;
+        @ GetObjectRequest get = new GetObjectRequest(@<空间名称>, @<准备下载的文件>);
+        @ get.setCRC64(@<开启crc校验>==true ? OSSRequest.CRC64Config.YES : OSSRequest.CRC64Config.NO);
+        如果 (下载范围 != 空对象)
+        {
+            @ get.setRange(@<下载范围>);
+        }
+        @ get.setProgressListener(new OSSProgressCallback<GetObjectRequest>() {
+        @     @Override public void onProgress(final GetObjectRequest request,final long currentSize,final long totalSize) {
+        @         @<下载进度已改变>(request,currentSize,totalSize);  //此处不能填写@m<RUN_UI_ACTION>宏,否则会导致下载进度无法更新.
+        @     } });
+        @ getObjectTask = oss.asyncGetObject(get,new OSSCompletedCallback<GetObjectRequest, GetObjectResult>(){
+        @     @Override public void onSuccess(final GetObjectRequest request,final GetObjectResult result) {  // 请求成功
+        @         @<下载成功>(request,result.getObjectContent(),result.getContentLength());  //此处不能填写@m<RUN_UI_ACTION>宏,否则会导致下载进度无法更新.
+        @     }
+        @     @Override public void onFailure(final GetObjectRequest request,final ClientException clientExcepion,final ServiceException serviceException) {
+        @        @<客户端错误> = clientExcepion;
+        @        @<服务器错误> = serviceException;
+        @         @m<RUN_UI_ACTION>(@<下载失败>(request,clientExcepion,serviceException))
+        @     }});
+        @ return getObjectTask !=null;
+    }
+
+    方法 追加上传 <公开 类型 = 逻辑型 注释 = "可用于追加内容,上传完毕后会触发\"上传成功\"事件." 返回值注释 = "返回操作是否成功,注意:本返回值不代表文件上传成功." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称.">
+    参数 保存位置 <类型 = 文本型 注释 = "表示上传到储存空间后所欲使用的文件名称,例如:exampledir/exampleobject.txt">
+    参数 欲上传的文件 <类型 = 文本型 注释 = "提供所欲上传文件的本地完整路径">
+    参数 追加位置 <类型 = 整数 注释 = "首次提供0即可,追加内容时设置为当前文件长度." @默认值 = 0>
+    参数 文件元数据 <类型 = 阿里云文件元数据 @默认值 = 空对象>
+    {
+        @ @m<append_request> (oss,AppendObjectRequest,@<空间名称>,@<保存位置>, @<欲上传的文件>,@<文件元数据>,@<追加位置>)
+        @ @m<oss_put> (AppendObjectRequest,AppendObjectResult,@<追加上传进度已改变>,@<追加上传成功>,@<追加上传失败>,append,oss,asyncAppendObject)
+        @ return putObjectTask!=null;
+    }
+
+    方法 追加上传字节数组 <公开 类型 = 逻辑型 注释 = "可用于追加内容,上传完毕后会触发\"上传成功\"事件." 返回值注释 = "返回操作是否成功,注意:本返回值不代表文件上传成功." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称.">
+    参数 保存位置 <类型 = 文本型 注释 = "表示上传到储存空间后所欲使用的文件名称,例如:exampledir/exampleobject.txt">
+    参数 欲上传的数据 <类型 = "字节 []" 注释 = "提供所欲上传文件的本地完整路径">
+    参数 追加位置 <类型 = 整数 注释 = "首次提供0即可,追加内容时设置为当前文件长度." @默认值 = 0>
+    参数 文件元数据 <类型 = 阿里云文件元数据 @默认值 = 空对象>
+    {
+        @ @m<append_request> (oss,AppendObjectRequest,@<空间名称>,@<保存位置>, @<欲上传的数据>,@<文件元数据>,@<追加位置>)
+        @ @m<oss_put> (AppendObjectRequest,AppendObjectResult,@<追加上传进度已改变>,@<追加上传成功>,@<追加上传失败>,append,oss,asyncAppendObject)
+        @ return putObjectTask!=null;
+    }
+
+    方法 追加上传资源标识符 <公开 类型 = 逻辑型 注释 = "可用于追加内容,上传完毕后会触发\"上传成功\"事件." 返回值注释 = "返回操作是否成功,注意:本返回值不代表文件上传成功." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称.">
+    参数 保存位置 <类型 = 文本型 注释 = "表示上传到储存空间后所欲使用的文件名称,例如:exampledir/exampleobject.txt">
+    参数 欲上传的数据 <类型 = 资源标识符类 注释 = "提供所欲上传文件的本地完整路径">
+    参数 追加位置 <类型 = 整数 注释 = "首次提供0即可,追加内容时设置为当前文件长度." @默认值 = 0>
+    参数 文件元数据 <类型 = 阿里云文件元数据 @默认值 = 空对象>
+    {
+        @ @m<append_request> (oss,AppendObjectRequest,@<空间名称>,@<保存位置>, @<欲上传的数据>,@<文件元数据>,@<追加位置>)
+        @ @m<oss_put> (AppendObjectRequest,AppendObjectResult,@<追加上传进度已改变>,@<追加上传成功>,@<追加上传失败>,append,oss,asyncAppendObject)
+        @ return putObjectTask!=null;
+    }
+
+    方法 上传资源标识符 <公开 类型 = 逻辑型 注释 = "将指定的资源标识符上传保存至目标储存空间中,上传完毕后会触发\"上传成功\"事件." 返回值注释 = "返回本次操作是否成功,注意:本返回值不代表文件上传成功." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称." 编辑时信息 = "41FFB, 0, 0, 0">
+    参数 保存位置 <类型 = 文本型 注释 = "表示上传到储存空间后所欲使用的文件名称,例如:exampledir/exampleobject.txt" 编辑时信息 = "41FFB, 0, 0, 0">
+    参数 欲上传的数据 <类型 = 资源标识符类 注释 = "提供所欲上传文件的本地完整路径" 编辑时信息 = "41FFB, 0, 0, 0">
+    参数 访问权限 <类型 = 阿里云访问类型 注释 = "默认为私有" @默认值 = 阿里云访问类型.私有>
+    参数 存储类型 <类型 = 阿里云储存类型 注释 = "默认为标准存储,选择\"阿里云储存类型.未知\"时表示标准存储." @默认值 = 阿里云储存类型.标准>
+    参数 是否覆盖文件 <类型 = 逻辑型 注释 = "默认覆盖同名文件" @默认值 = 真>
+    {
+        @ @m<ossput2> (@<空间名称>,@<保存位置>,@<欲上传的数据>,(int)@<访问权限>,(int)@<存储类型>,@<是否覆盖文件>)
+        @ @m<oss_put> (PutObjectRequest,PutObjectResult,@<上传进度已改变>,@<上传成功>,@<上传失败>,put,oss,asyncPutObject)
+        @ return putObjectTask!=null;
+    }
+
+    方法 上传字节数组 <公开 类型 = 逻辑型 注释 = "将指定的字节数组上传保存至目标储存空间中,上传完毕后会触发\"上传成功\"事件." 返回值注释 = "返回本次操作是否成功,注意:本返回值不代表文件上传成功." @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称." 编辑时信息 = "41FFB, 0, 0, 0">
+    参数 保存位置 <类型 = 文本型 注释 = "表示上传到储存空间后所欲使用的文件名称,例如:exampledir/exampleobject.txt" 编辑时信息 = "41FFB, 0, 0, 0">
+    参数 欲上传的数据 <类型 = "字节 []" 注释 = "提供所欲上传文件的本地完整路径" 编辑时信息 = "41FFB, 0, 0, 0">
+    参数 访问权限 <类型 = 阿里云访问类型 注释 = "默认为私有" @默认值 = 阿里云访问类型.私有>
+    参数 存储类型 <类型 = 阿里云储存类型 注释 = "默认为标准存储,选择\"阿里云储存类型.未知\"时表示标准存储." @默认值 = 阿里云储存类型.标准>
+    参数 是否覆盖文件 <类型 = 逻辑型 注释 = "默认覆盖同名文件" @默认值 = 真>
+    {
+        @ @m<ossput2> (@<空间名称>,@<保存位置>,@<欲上传的数据>,(int)@<访问权限>,(int)@<存储类型>,@<是否覆盖文件>)
+        @ @m<oss_put> (PutObjectRequest,PutObjectResult,@<上传进度已改变>,@<上传成功>,@<上传失败>,put,oss,asyncPutObject)
+        @ return putObjectTask!=null;
+    }
+
+    方法 上传文件对象 <公开 类型 = 逻辑型 注释 = "将指定的本地文件上传保存至目标储存空间中,上传完毕后会触发\"上传成功\"事件." 返回值注释 = "返回本次操作是否成功,注意:本返回值不代表文件上传成功."
+            编辑时信息 = "CEFF3, 0, 0, 0" @禁止流程检查 = 真>
+    参数 空间名称 <类型 = 文本型 注释 = "提供所欲操作的储存空间名称." 编辑时信息 = "CEFF3, 0, 0, 0">
+    参数 保存位置 <类型 = 文本型 注释 = "表示上传到储存空间后所欲使用的文件名称,例如:exampledir/exampleobject.txt." 注释 = "1.长度在1-1023字节之间;"
+            注释 = "2.不能以各种标点符号开始或结尾." 编辑时信息 = "CEFF3, 0, 0, 0">
+    参数 欲上传的文件 <类型 = 文本型 注释 = "提供所欲上传文件的本地完整路径" 编辑时信息 = "CEFF3, 0, 0, 0">
+    参数 访问权限 <类型 = 阿里云访问类型 注释 = "默认为私有" 编辑时信息 = "CEFF3, 0, 0, 0" @默认值 = 阿里云访问类型.私有>
+    参数 存储类型 <类型 = 阿里云储存类型 注释 = "默认为标准存储,选择\"阿里云储存类型.未知\"时表示标准存储." 编辑时信息 = "CEFF3, 0, 0, 0" @默认值 = 阿里云储存类型.标准>
+    参数 是否覆盖文件 <类型 = 逻辑型 注释 = "默认覆盖同名文件" @默认值 = 真>
+    {
+        @ @m<ossput2> (@<空间名称>,@<保存位置>,@<欲上传的文件>,(int)@<访问权限>,(int)@<存储类型>,@<是否覆盖文件>)
+        @ @m<oss_put> (PutObjectRequest,PutObjectResult,@<上传进度已改变>,@<上传成功>,@<上传失败>,put,oss,asyncPutObject)
+        @ return putObjectTask!=null;
+    }
+
+    方法 取消下载 <公开 注释 = "取消下载任务">
+    {
+        @ if (getObjectTask != null)  getObjectTask.cancel(); 
+    }
+
+    方法 取消上传 <公开 注释 = "取消上传任务">
+    {
+        @ if (putObjectTask != null)  putObjectTask.cancel(); 
+    }
+
+    # 事件--
+
+    方法 开始自签名 <公开 定义事件 类型 = 整数 注释 = "调用\"从自签名初始化\"方法后触发本事件,用于自签名操作.">
+    参数 请求文本 <类型 = 文本型 注释 = "将此参数发送给服务器进行签名计算.">
+    参数 签名结果 <类型 = 文本缓冲区 注释 = "从服务器返回的签名结果放到此参数中.">
+
+    方法 下载成功 <公开 定义事件 类型 = 整数>
+    参数 请求对象 <类型 = 阿里云储存下载请求类>
+    参数 文件数据 <类型 = 输入流>
+    参数 文件长度 <类型 = 长整数>
+
+    方法 下载失败 <公开 定义事件 类型 = 整数 注释 = "上传失败触发本事件">
+    参数 请求对象 <类型 = 阿里云储存下载请求类 注释 = "返回请求对象">
+    参数 客户端异常 <类型 = 阿里云客户端异常 注释 = "如果为客户端错误则本参数必定不为空对象">
+    参数 服务器异常 <类型 = 阿里云服务器异常 注释 = "如果为服务器错误则本参数必定不为空对象">
+
+    方法 下载进度已改变 <公开 定义事件 类型 = 整数>
+    参数 请求对象 <类型 = 阿里云储存下载请求类 注释 = "返回请求对象" 编辑时信息 = "D1548, 0, 0, 0">
+    参数 已传输 <类型 = 长整数 注释 = "当前已传输的数据尺寸(字节)." 编辑时信息 = "D1548, 0, 0, 0">
+    参数 总尺寸 <类型 = 长整数 注释 = "本次所需要传输的总数据尺寸(字节)." 编辑时信息 = "D1548, 0, 0, 0">
+
+    方法 追加上传失败 <公开 定义事件 类型 = 整数 注释 = "追加上传失败时触发本事件">
+    参数 请求对象 <类型 = 阿里云储存追加上传请求类 注释 = "返回请求对象">
+    参数 客户端异常 <类型 = 阿里云客户端异常 注释 = "如果为客户端错误则本参数必定不为空对象">
+    参数 服务器异常 <类型 = 阿里云服务器异常 注释 = "如果为服务器错误则本参数必定不为空对象">
+
+    方法 追加上传成功 <公开 定义事件 类型 = 整数 注释 = "追加上传成功后触发本事件">
+    参数 请求对象 <类型 = 阿里云储存追加上传请求类 注释 = "返回请求对象">
+    参数 追加结果 <类型 = 阿里云储存追加上传结果类 注释 = "返回追加结果">
+
+    方法 追加上传进度已改变 <公开 定义事件 类型 = 整数 注释 = "追加进度被改变触发本事件">
+    参数 请求对象 <类型 = 阿里云储存追加上传请求类 注释 = "返回请求对象" 编辑时信息 = "63FF9, 0, 0, 0">
+    参数 已传输 <类型 = 长整数 注释 = "当前已传输的数据尺寸(字节)." 编辑时信息 = "63FF9, 0, 0, 0">
+    参数 总尺寸 <类型 = 长整数 注释 = "本次所需要传输的总数据尺寸(字节)." 编辑时信息 = "63FF9, 0, 0, 0">
+
+    方法 上传失败 <公开 定义事件 类型 = 整数 注释 = "上传失败触发本事件">
+    参数 请求对象 <类型 = 阿里云储存上传请求类 注释 = "返回请求对象">
+    参数 客户端异常 <类型 = 阿里云客户端异常 注释 = "如果为客户端错误则本参数必定不为空对象">
+    参数 服务器异常 <类型 = 阿里云服务器异常 注释 = "如果为服务器错误则本参数必定不为空对象">
+
+    方法 上传成功 <公开 定义事件 类型 = 整数 注释 = "上传成功触发本事件">
+    参数 请求对象 <类型 = 阿里云储存上传请求类 注释 = "返回请求对象">
+    参数 结果对象 <类型 = 阿里云储存上传结果类 注释 = "返回结果对象">
+
+    方法 上传进度已改变 <公开 定义事件 类型 = 整数 注释 = "上传进度改变触发本事件" 编辑时信息 = "63FF9, 0, 0, 0">
+    参数 请求对象 <类型 = 阿里云储存上传请求类 注释 = "返回请求对象" 编辑时信息 = "63FF9, 0, 0, 0">
+    参数 已传输 <类型 = 长整数 注释 = "当前已传输的数据尺寸(字节)." 编辑时信息 = "63FF9, 0, 0, 0">
+    参数 总尺寸 <类型 = 长整数 注释 = "本次所需要传输的总数据尺寸(字节)." 编辑时信息 = "63FF9, 0, 0, 0">
+}
+
+类 阿里云对象信息结果类 <公开 注释 = "获取的文件信息结果,可通过\"取文件列表()\"方法获取存储空间中的文件列表." 折叠 @禁止创建对象 = 真 @文档 = "category = \"文件\""
+        @别名 = "com.alibaba.sdk.android.oss.model.ListObjectsResult" @强制依赖 = "阿里云对象储存类">
+{
+    方法 取文件列表 <公开 静态 类型 = 阿里云对象信息列表类 注释 = "获取所有的文件列表" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.getObjectSummaries()
+    }
+
+    方法 清除对象摘要 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.clearObjectSummaries()
+    }
+
+    方法 取通用前缀 <公开 静态 类型 = 文本列表类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.etCommonPrefixes()
+    }
+
+    方法 清除公用前缀 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.clearCommonPrefixes()
+    }
+
+    方法 取下一个标记 <公开 静态 类型 = 文本型 注释 = "可用于分页处理" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.getNextMarker()
+    }
+
+    方法 取空间名称 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.getBucketName()
+    }
+
+    方法 取前缀 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.getPrefix()
+    }
+
+    方法 取标记 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.getMarker()
+    }
+
+    方法 取数量 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.getMaxKeys()
+    }
+
+    方法 取分隔符 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.getDelimiter()
+    }
+
+    方法 取编码类型 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.getEncodingType()
+    }
+
+    方法 是否加载完毕 <公开 静态 类型 = 逻辑型 注释 = "是否到最后一页" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息结果类>
+    {
+        @ @<当前对象>.isTruncated()
+    }
+}
+
+类 阿里云对象信息类 <公开 注释 = "本类实例表示一个储存空间中对象(文件)的详情信息." 折叠 @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"文件\""
+        @别名 = "com.alibaba.sdk.android.oss.model.OSSObjectSummary">
+{
+    方法 取空间名称 <公开 静态 注释 = "取对象(文件)所属空间名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息类>
+    {
+        @ @<当前对象>.getBucketName()
+    }
+
+    方法 取对象名称 <公开 静态 类型 = 文本型 注释 = "获取该对象(文件)的完整名称信息(会包含路径)." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息类>
+    {
+        @ @<当前对象>.getKey()
+    }
+
+    方法 取唯一标记 <公开 静态 类型 = 文本型 注释 = "获取该对象(文件)的唯一标记信息(ETag)." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息类>
+    {
+        @ @<当前对象>.getETag()
+    }
+
+    方法 取内容尺寸 <公开 静态 类型 = 长整数 注释 = "获取该对象(文件)的数据内容尺寸." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息类>
+    {
+        @ @<当前对象>.getSize()
+    }
+
+    方法 取最后修改时间 <公开 静态 类型 = 时间类 注释 = "获对象(文件)的最后修改时间." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息类>
+    {
+        @ @<当前对象>.getLastModified()
+    }
+
+    方法 取储存类型 <公开 静态 类型 = 阿里云储存类型 注释 = "获取该对象(文件)的储存类型信息.">
+    参数 当前对象 <类型 = 阿里云对象信息类>
+    {
+        变量 储存类型 <类型 = 文本型>
+        @ @<储存类型>=@<当前对象>.getStorageClass();
+        如果 (储存类型 == "Standard")
+        {
+            返回 (阿里云储存类型.标准)
+        }
+        如果 (储存类型 == "IA")
+        {
+            返回 (阿里云储存类型.低频访问)
+        }
+        如果 (储存类型 == "Archive")
+        {
+            返回 (阿里云储存类型.归档)
+        }
+        返回 (阿里云储存类型.未知)
+    }
+
+    方法 取对象类型 <公开 静态 类型 = 文本型 注释 = "获取该对象(文件)的类型信息." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息类>
+    {
+        @ @<当前对象>.getType()
+    }
+
+    方法 取所属者ID <公开 静态 类型 = 文本型 注释 = "获取该空间所属者(owner)ID." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息类>
+    {
+        @ @<当前对象>.getOwner().getId()
+    }
+
+    方法 取所属者显示名称 <公开 静态 类型 = 文本型 注释 = "获取该空间所属者(owner)的显示名称." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云对象信息类>
+    {
+        @ @<当前对象>.getOwner().getDisplayName()
+    }
+}
+
+类 阿里云文件权限结果类 <公开 @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"文件\""
+        @别名 = "com.alibaba.sdk.android.oss.model.GetObjectACLResult">
+{
+    方法 取所属者 <公开 静态 类型 = 文本型 注释 = "获取该文件所属者" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件权限结果类>
+    {
+        @ @<当前对象>.getBucketOwner()
+    }
+
+    方法 取所属者ID <公开 静态 类型 = 文本型 注释 = "获取该文件所属者ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件权限结果类>
+    {
+        @ @<当前对象>.getBucketOwnerID()
+    }
+
+    方法 取访问权限类型 <公开 静态 类型 = 阿里云访问类型 注释 = "获取该储存文件的可访问类型">
+    参数 当前对象 <类型 = 阿里云文件权限结果类>
+    {
+        变量 权限类型 <类型 = 文本型>
+        @ @<权限类型>=@<当前对象>.getObjectACL();
+        如果 (权限类型 == "private")
+        {
+            返回 (阿里云访问类型.私有)
+        }
+        如果 (权限类型 == "public-read")
+        {
+            返回 (阿里云访问类型.公共读)
+        }
+        如果 (权限类型 == "public-read-write")
+        {
+            返回 (阿里云访问类型.公共读写)
+        }
+        返回 (阿里云访问类型.默认)
+    }
+}
+
+类 阿里云储存下载请求类 <公开 折叠 @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"下载\""
+        @别名 = "com.alibaba.sdk.android.oss.model.GetObjectRequest">
+{
+    方法 取请求头 <公开 静态 类型 = 文本到文本键值对集合类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存下载请求类>
+    {
+        @ @<当前对象>.getRequestHeaders()
+    }
+
+    方法 取空间名称 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存下载请求类>
+    {
+        @ @<当前对象>.getBucketName()
+    }
+
+    方法 取文件路径 <公开 静态 类型 = 文本型 注释 = "获取储存上被下载的文件路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存下载请求类>
+    {
+        @ @<当前对象>.getObjectKey()
+    }
+
+    方法 取下载范围 <公开 静态 类型 = 阿里云储存下载范围 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存下载请求类>
+    {
+        @ @<当前对象>.getRange()
+    }
+}
+
+类 阿里云储存下载范围 <公开 折叠 @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"下载\"" @别名 = "com.alibaba.sdk.android.oss.model.Range">
+{
+    方法 创建 <公开 静态 @嵌入式方法 = "">
+    参数 起始位置 <类型 = 整数>
+    参数 结束位置 <类型 = 整数 注释 = "提供-1下载到文件末尾">
+    {
+        @ new com.alibaba.sdk.android.oss.model.Range(@<起始位置>,@<结束位置>)
+    }
+
+    方法 开始位置 <公开 静态 属性写>
+    参数 当前对象 <类型 = 阿里云储存下载范围>
+    参数 起始位置 <类型 = 整数>
+    {
+        @ @<当前对象>.setBegin(@<起始位置>);
+    }
+
+    方法 开始位置 <公开 静态 属性读 类型 = 整数 注释 = "获取下载的开始位置" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存下载范围>
+    {
+        @ @<当前对象>.getBegin()
+    }
+
+    方法 结束位置 <公开 静态 属性写>
+    参数 当前对象 <类型 = 阿里云储存下载范围>
+    参数 起始位置 <类型 = 整数>
+    {
+        @ @<当前对象>.setEnd(@<起始位置>);
+    }
+
+    方法 结束位置 <公开 静态 属性读 类型 = 整数 注释 = "获取下载的结束位置" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存下载范围>
+    {
+        @ @<当前对象>.getEnd()
+    }
+}
+
+类 阿里云储存上传结果类 <公开 折叠 @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"上传\""
+        @别名 = "com.alibaba.sdk.android.oss.model.PutObjectResult">
+{
+    方法 取ETag <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存上传结果类>
+    {
+        @ @<当前对象>.getETag()
+    }
+}
+
+类 阿里云储存追加上传结果类 <公开 折叠 @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"上传\""
+        @别名 = "com.alibaba.sdk.android.oss.model.AppendObjectResult">
+{
+    方法 取下一个位置 <公开 静态 类型 = 长整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存追加上传结果类>
+    {
+        @ @<当前对象>.getNextPosition()
+    }
+
+    方法 取CRC64 <公开 静态 类型 = 长整数 注释 = "循环冗余校验" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存追加上传结果类>
+    {
+        @ @<当前对象>.getObjectCRC64()
+    }
+}
+
+类 阿里云储存追加上传请求类 <公开 折叠 @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"上传\""
+        @别名 = "com.alibaba.sdk.android.oss.model.AppendObjectRequest">
+{
+    方法 取追加位置 <公开 静态 类型 = 长整数 注释 = "返回设置的追加位置" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存追加上传请求类>
+    {
+        @ @<当前对象>.getPosition()
+    }
+
+    方法 取空间名称 <公开 静态 类型 = 文本型 注释 = "取空间名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存追加上传请求类>
+    {
+        @ @<当前对象>.getBucketName()
+    }
+
+    方法 取上传路径 <公开 静态 类型 = 文本型 注释 = "返回对象储存上的文件路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存追加上传请求类>
+    {
+        @ @<当前对象>.getObjectKey()
+    }
+
+    方法 取本地文件路径 <公开 静态 类型 = 文本型 注释 = "取上传的本地文件路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存追加上传请求类>
+    {
+        @ @<当前对象>.getUploadFilePath()
+    }
+
+    方法 取上传数据 <公开 静态 类型 = "字节[]" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存追加上传请求类>
+    {
+        @ @<当前对象>.getUploadData()
+    }
+
+    方法 取资源标识符 <公开 静态 类型 = 长整数 注释 = "获取上传的资源标识符对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存追加上传请求类>
+    {
+        @ @<当前对象>.getUploadUri()
+    }
+
+    方法 取附加数据 <公开 静态 类型 = 阿里云文件元数据 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存追加上传请求类>
+    {
+        @ @<当前对象>.getMetadata()
+    }
+
+    方法 取CRC64 <公开 静态 类型 = 长整数 注释 = "循环冗余校验码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存追加上传请求类>
+    {
+        @ @<当前对象>.getInitCRC64()
+    }
+}
+
+类 阿里云储存上传请求类 <公开 折叠 @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @别名 = "com.alibaba.sdk.android.oss.model.PutObjectRequest"
+        @文档 = "category = \"上传\"">
+{
+    方法 取回调参数 <公开 静态 类型 = 文本到文本键值对集合类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存上传请求类>
+    {
+        @ @<当前对象>.getCallbackVars()
+    }
+
+    方法 取空间名称 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存上传请求类>
+    {
+        @ @<当前对象>.getBucketName()
+    }
+
+    方法 取上传路径 <公开 静态 类型 = 文本型 注释 = "取阿里云存储上的路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存上传请求类>
+    {
+        @ @<当前对象>.getObjectKey()
+    }
+
+    方法 取上传数据 <公开 静态 类型 = "字节[]" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存上传请求类>
+    {
+        @ @<当前对象>.getUploadData()
+    }
+
+    方法 取本地文件路径 <公开 静态 类型 = 文本型 注释 = "取上传的本地文件路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存上传请求类>
+    {
+        @ @<当前对象>.setUploadFilePath()
+    }
+
+    方法 取附加数据 <公开 静态 类型 = 阿里云文件元数据 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存上传请求类>
+    {
+        @ @<当前对象>.getMetadata()
+    }
+
+    方法 取资源标识符 <公开 静态 类型 = 资源标识符类 注释 = "获取上传的资源标识符对象" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存上传请求类>
+    {
+        @ @<当前对象>.getUploadUri()
+    }
+}
+
+类 阿里云URL请求类 <公开 注释 = "可以用于获取指定文件的URL下载地址" 折叠 @强制依赖 = "阿里云对象储存类"
+        @别名 = "com.alibaba.sdk.android.oss.internal.ObjectURLPresigner" @文档 = "category = \"文件\"">
+{
+    方法 创建 <公开 静态 类型 = 阿里云URL请求类 注释 = "创建URL请求对象,可用于获取文件的url下载地址." 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    参数 节点 <类型 = 文本型 注释 = "提供所欲使用的服务器节点(Endpoint),例如杭州:\"http://oss-cn-hangzhou.aliyuncs.com\"."
+            注释 = "也可以通过\"阿里云对象储存类\"对象的\"当前节点\"变量拿到当前所使用的节点.">
+    参数 访问证书 <类型 = 阿里云访问证书 注释 = "可以通过\"阿里云对象储存类\"对象的\"访问证书\"变量拿到证书对象."
+            注释 = "也可通过\"阿里云私有密钥证书\"、\"阿里云URL证书\"、\"阿里云STS证书\"等对象自行创建证书.">
+    参数 自定义配置 <类型 = 阿里云对象储存配置类 注释 = "可以通过\"阿里云对象储存类\"对象的\"配置对象\"变量拿到配置对象." @默认值 = 空对象>
+    {
+        如果 (自定义配置 == 空对象)
+        {
+            自定义配置 = 新建对象 (阿里云对象储存配置类)
+            自定义配置.连接池数 = 5
+            自定义配置.请求超时 = 10000
+            自定义配置.连接超时 = 10000
+            自定义配置.重试次数 = 2
+            自定义配置.用户代理 = "aliyun-sdk-cpp/1.9.0"
+        }
+        @ @m<R_RUN_E> (null, new com.alibaba.sdk.android.oss.internal.ObjectURLPresigner(new @dt<Java资源标识符类>(@<节点>),@<访问证书>,@<自定义配置>))
+    }
+
+    方法 取URL地址 <公开 静态 类型 = 文本型 注释 = "取出指定文件的URL下载地址." 返回值注释 = "失败返回空文本" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 阿里云URL请求类>
+    参数 空间名称 <类型 = 文本型>
+    参数 文件地址 <类型 = 文本型>
+    参数 过期时间 <类型 = 长整数 注释 = "单位秒">
+    {
+        @ @m<R_RUN_E> ("" ,@<当前对象>.presignConstrainedURL(@<空间名称>,@<文件地址>,@<过期时间>))
+    }
+
+    方法 取公开URL <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云URL请求类>
+    参数 空间名称 <类型 = 文本型>
+    参数 文件地址 <类型 = 文本型>
+    {
+        @ @<当前对象>.presignPublicURL(@<空间名称>,@<文件地址>)
+    }
+}
+
+类 阿里云文件元数据 <公开 @强制依赖 = "阿里云对象储存类" @别名 = "com.alibaba.sdk.android.oss.model.ObjectMetadata" @文档 = "category = \"文件\"">
+{
+    方法 添加请求头 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    参数 请求名 <类型 = 文本型 注释 = "例如:x-oss-storage-class">
+    参数 请求值 <类型 = 文本型 注释 = "例如:Standard">
+    {
+        @ @<当前对象>.setHeader(@<请求名>,@<请求值>)
+    }
+
+    方法 用户元数据键值对 <公开 静态 属性读 类型 = 文本到文本键值对集合类 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    {
+        @ return @<当前对象>.getUserMetadata();
+    }
+
+    方法 用户元数据键值对 <公开 静态 属性写>
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    参数 键值对 <类型 = 文本到文本键值对集合类>
+    {
+        @ @<当前对象>.setUserMetadata(@<键值对>);
+    }
+
+    方法 内容类型 <公开 静态 属性读 类型 = 文本型 注释 = "返回内容类型" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    {
+        @ @<当前对象>.getContentType()
+    }
+
+    方法 内容类型 <公开 静态 属性写 注释 = "设置内容类型(Content-Type)">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    参数 类型 <类型 = 文本型 注释 = "例如：text/plain">
+    {
+        @ @<当前对象>.setContentType(@<类型>);
+    }
+
+    方法 取上次更新时间 <公开 静态 类型 = 时间类 注释 = "获取文件上次更新时间" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    {
+        @ @<当前对象>.getLastModified()
+    }
+
+    方法 取内容长度 <公开 静态 类型 = 长整数 注释 = "返回内容长度" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    {
+        @ @<当前对象>.getContentLength()
+    }
+
+    方法 取内容MD5 <公开 静态 类型 = 文本型 注释 = "返回文件md5" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    {
+        @ @<当前对象>.getContentMD5()
+    }
+
+    方法 取内容SHA1 <公开 静态 类型 = 文本型 注释 = "返回文件sha1" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    {
+        @ @<当前对象>.getSHA1()
+    }
+
+    方法 取内容编码 <公开 静态 类型 = 文本型 注释 = "返回文件编码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    {
+        @ @<当前对象>.getContentEncoding()
+    }
+
+    方法 取内容ETag <公开 静态 类型 = 文本型 注释 = "获取ETag值,该值是十六进制编码中的128位MD5摘要." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    {
+        @ @<当前对象>.getETag()
+    }
+
+    方法 取服务器加密算法 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    {
+        @ @<当前对象>.getServerSideEncryption()
+    }
+
+    方法 取上传类型 <公开 静态 类型 = 文本型 注释 = "返回对象操作类型,追加上传(Appendable)或者普通上传(Normal)." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云文件元数据>
+    {
+        @ @<当前对象>.getContentEncoding()
+    }
+}
+
+类 阿里云私有密钥证书 <公开 基础类 = 阿里云访问证书 注释 = "通过私有密钥创建证书访问阿里云." 注释 = "注：私有秘钥仅用于测试环境或公司内部使用,请勿用于公开发布,私有秘钥泄露会导致无法预估的后果." 折叠 @禁止创建对象 = 真
+        @强制依赖 = "阿里云对象储存类" @废弃 = 警告 @文档 = "category = \"证书\""
+        @别名 = "com.alibaba.sdk.android.oss.common.auth.OSSPlainTextAKSKCredentialProvider">
+{
+    方法 创建 <公开 静态 类型 = 阿里云私有密钥证书 @嵌入式方法 = "">
+    参数 KeyId <类型 = 文本型 注释 = "提供所欲使用的AccessKey ID."
+            注释 = "申请地址:https://ram.console.aliyun.com/manage/ak?spm=5176.8466032.top-nav.dak.59261450zBOyI1">
+    参数 KeySecret <类型 = 文本型 注释 = "提供所欲使用的AccessKey Secret."
+            注释 = "申请地址:https://ram.console.aliyun.com/manage/ak?spm=5176.8466032.top-nav.dak.59261450zBOyI1">
+    {
+        @ new com.alibaba.sdk.android.oss.common.auth.OSSPlainTextAKSKCredentialProvider(@<KeyId>,@<KeySecret>)
+    }
+}
+
+类 阿里云URL证书 <公开 基础类 = 阿里云访问证书 注释 = "从URL地址访问鉴权应用服务器,证书过期后会自动更新." 折叠 @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"证书\""
+        @别名 = "com.alibaba.sdk.android.oss.common.auth.OSSAuthCredentialsProvider">
+{
+    方法 创建 <公开 静态 类型 = 阿里云URL证书 @嵌入式方法 = "">
+    参数 URL地址 <类型 = 文本型>
+    {
+        @ new com.alibaba.sdk.android.oss.common.auth.OSSAuthCredentialsProvider(@<URL地址>)
+    }
+}
+
+类 阿里云STS证书 <公开 基础类 = 阿里云访问证书 注释 = "通过STS证书访问阿里云,证书包含\"accessKeyId、KeySecret、过期时间\"." 注释 = "一旦过期后证书不会自动更新,在此使用需要重新创建本对象." 折叠
+        @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"证书\""
+        @别名 = "com.alibaba.sdk.android.oss.common.auth.OSSStsTokenCredentialProvider">
+{
+    方法 创建 <公开 静态 类型 = 阿里云STS证书 @嵌入式方法 = "">
+    参数 KeyId <类型 = 文本型 注释 = "提供所欲使用的AccessKey ID."
+            注释 = "申请地址:https://ram.console.aliyun.com/manage/ak?spm=5176.8466032.top-nav.dak.59261450zBOyI1">
+    参数 KeySecret <类型 = 文本型 注释 = "提供所欲使用的AccessKey Secret."
+            注释 = "申请地址:https://ram.console.aliyun.com/manage/ak?spm=5176.8466032.top-nav.dak.59261450zBOyI1">
+    参数 SecurityToken <类型 = 文本型 注释 = "提供所欲使用的临时授权Token.">
+    {
+        @ new com.alibaba.sdk.android.oss.common.auth.OSSStsTokenCredentialProvider(@<KeyId>,@<KeySecret>,@<SecurityToken>)
+    }
+}
+
+类 阿里云访问证书 <公开 注释 = "通过此证书可以对阿里云存储进行各种访问操作" @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"证书\""
+        @别名 = "com.alibaba.sdk.android.oss.common.auth.OSSCredentialProvider">
+
+类 阿里云储存日志结果类 <公开 基础类 = 阿里云储存结果类 折叠 @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"储存空间\""
+        @别名 = "com.alibaba.sdk.android.oss.model.GetBucketLoggingResult">
+{
+    方法 取目标空间名称 <公开 静态 类型 = 文本型 注释 = "返回存储日志的目标空间名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存日志结果类>
+    {
+        @ @<当前对象>.getTargetBucketName()
+    }
+
+    方法 取日志前缀 <公开 静态 类型 = 文本型 注释 = "获取日志前缀(即所处位置)" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存日志结果类>
+    {
+        @ @<当前对象>.getTargetPrefix()
+    }
+
+    方法 是否启用 <公开 静态 类型 = 逻辑型 注释 = "返回日志是否启用" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存日志结果类>
+    {
+        @ @<当前对象>.loggingEnabled()
+    }
+}
+
+类 阿里云储存规则 <注释 = "设置阿里云储存空间储存规则" 折叠 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"储存空间\""
+        @别名 = "com.alibaba.sdk.android.oss.model.BucketLifecycleRule">
+{
+    方法 置规则ID <公开 静态 注释 = "生命周期规则ID,用于标识一条规则,同一存储空间内规则ID不能重复." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 ID <类型 = 文本型>
+    {
+        @ @<当前对象>.setIdentifier(@<ID>)
+    }
+
+    方法 置文件前缀 <公开 静态 注释 = "此种方式允许创建多条规则,多条前缀不能重复." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 前缀 <类型 = 文本型>
+    {
+        @ @<当前对象>.setPrefix(@<前缀>)
+    }
+
+    方法 是否执行规则 <公开 静态 注释 = "设置是否执行声明周期规则" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 是否执行 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @<当前对象>.setStatus(@<是否执行>)
+    }
+
+    方法 置过期天数 <公开 静态 注释 = "设置最后修改时间的多少天后过期" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 天数 <类型 = 文本型>
+    {
+        @ @<当前对象>.setDays(@<天数>)
+    }
+
+    方法 置过期日期 <公开 静态 注释 = "指定一个过期时间点,最近更新时间在该时间点之前的文件全部过期." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 日期 <类型 = 文本型>
+    {
+        @ @<当前对象>.setExpireDate(@<日期>)
+    }
+
+    方法 置碎片过期天数 <公开 静态 注释 = "设置未分片完成的几天后过期" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 天数 <类型 = 文本型>
+    {
+        @ @<当前对象>.setMultipartDays(@<天数>)
+    }
+
+    方法 置碎片过期日期 <公开 静态 注释 = "指定一个过期时间点,最近更新时间在该时间点之前的文件全部过期." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 日期 <类型 = 文本型>
+    {
+        @ @<当前对象>.setMultipartExpireDate(@<日期>)
+    }
+
+    方法 置低频存储天数 <公开 静态 注释 = "设置多少天后自动转为低频存储" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 天数 <类型 = 文本型>
+    {
+        @ @<当前对象>.setIADays(@<天数>)
+    }
+
+    方法 置低频存储日期 <公开 静态 注释 = "指定一个过期时间点,最近更新时间在该时间点之前的文件全部转换为低频存储." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 天数 <类型 = 文本型>
+    {
+        @ @<当前对象>.setIAExpireDate (@<天数>)
+    }
+
+    方法 置归档存储天数 <公开 静态 注释 = "设置多少天后自动转换为归档存储" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 天数 <类型 = 文本型>
+    {
+        @ @<当前对象>.setArchiveDays (@<天数>)
+    }
+
+    方法 置归档存储日期 <公开 静态 注释 = "指定一个过期时间点,最近更新时间在该时间点之前的文件全部转换为归档存储." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存规则>
+    参数 天数 <类型 = 文本型>
+    {
+        @ @<当前对象>.setArchiveExpireDate (@<天数>)
+    }
+}
+
+类 阿里云储存空间授权结果类 <公开 基础类 = 阿里云储存结果类 折叠 @文档 = "category = \"储存空间\"" @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类"
+        @别名 = "com.alibaba.sdk.android.oss.model.GetBucketACLResult">
+{
+    方法 取所属者 <公开 静态 类型 = 文本型 注释 = "获取该空间所属者" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间授权结果类>
+    {
+        @ @<当前对象>.getBucketOwner()
+    }
+
+    方法 取所属者ID <公开 静态 类型 = 文本型 注释 = "获取该空间所属者ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间授权结果类>
+    {
+        @ @<当前对象>.getBucketOwnerID()
+    }
+
+    方法 取访问权限类型 <公开 静态 类型 = 阿里云访问类型 注释 = "获取该储存空间的可访问类型">
+    参数 当前对象 <类型 = 阿里云储存空间授权结果类>
+    {
+        变量 权限类型 <类型 = 文本型>
+        @ @<权限类型>=@<当前对象>.getBucketACL();
+        如果 (权限类型 == "private")
+        {
+            返回 (阿里云访问类型.私有)
+        }
+        如果 (权限类型 == "public-read")
+        {
+            返回 (阿里云访问类型.公共读)
+        }
+        如果 (权限类型 == "public-read-write")
+        {
+            返回 (阿里云访问类型.公共读写)
+        }
+        返回 (阿里云访问类型.默认)
+    }
+}
+
+类 阿里云储存空间信息类 <公开 注释 = "本类实例储存了一个储存空间的所有信息" 折叠 @文档 = "category = \"储存空间\"" @强制依赖 = "阿里云对象储存类" @禁止创建对象 = 真
+        @别名 = "com.alibaba.sdk.android.oss.model.OSSBucketSummary">
+{
+    方法 取空间名称 <公开 静态 类型 = 文本型 注释 = "获取该储存空间的名称信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间信息类>
+    {
+        @ @<当前对象>.name
+    }
+
+    方法 取所属者ID <公开 静态 类型 = 文本型 注释 = "获取该空间所属者(owner)ID." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间信息类>
+    {
+        @ @<当前对象>.owner.getId()
+    }
+
+    方法 取所属者显示名称 <公开 静态 类型 = 文本型 注释 = "获取该空间所属者(owner)的显示名称." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间信息类>
+    {
+        @ @<当前对象>.owner.getDisplayName()
+    }
+
+    方法 取创建时间 <公开 静态 类型 = 时间类 注释 = "获取该储存空间的创建时间信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间信息类>
+    {
+        @ @<当前对象>.createDate
+    }
+
+    方法 取地域信息 <公开 静态 类型 = 文本型 注释 = "获取该储存空间的地域信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间信息类>
+    {
+        @ @<当前对象>.location
+    }
+
+    方法 取外网端点 <公开 静态 类型 = 文本型 注释 = "获取该储存空间所处的外网端点." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间信息类>
+    {
+        @ @<当前对象>.extranetEndpoint
+    }
+
+    方法 取内网端点 <公开 静态 类型 = 文本型 注释 = "获取该储存空间所处的内网端点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间信息类>
+    {
+        @ @<当前对象>.intranetEndpoint
+    }
+
+    方法 取储存类型 <公开 静态 类型 = 阿里云储存类型 注释 = "获取该储存空间的储存类型">
+    参数 当前对象 <类型 = 阿里云储存空间信息类>
+    {
+        变量 储存类型 <类型 = 文本型>
+        @ @<储存类型>=@<当前对象>.storageClass;
+        如果 (储存类型 == "Standard")
+        {
+            返回 (阿里云储存类型.标准)
+        }
+        如果 (储存类型 == "IA")
+        {
+            返回 (阿里云储存类型.低频访问)
+        }
+        如果 (储存类型 == "Archive")
+        {
+            返回 (阿里云储存类型.归档)
+        }
+        返回 (阿里云储存类型.未知)
+    }
+
+    方法 取访问权限类型 <公开 静态 类型 = 阿里云访问类型 注释 = "获取该储存空间的可访问类型">
+    参数 当前对象 <类型 = 阿里云储存空间信息类>
+    {
+        变量 权限类型 <类型 = 文本型>
+        @ @<权限类型>=@<当前对象>.getAcl();
+        如果 (权限类型 == "private")
+        {
+            返回 (阿里云访问类型.私有)
+        }
+        如果 (权限类型 == "public-read")
+        {
+            返回 (阿里云访问类型.公共读)
+        }
+        如果 (权限类型 == "public-read-write")
+        {
+            返回 (阿里云访问类型.公共读写)
+        }
+        返回 (阿里云访问类型.默认)
+    }
+}
+
+类 阿里云储存空间结果类 <公开 基础类 = 阿里云储存结果类 折叠 @文档 = "category = \"储存空间\"" @强制依赖 = "阿里云对象储存类"
+        @别名 = "com.alibaba.sdk.android.oss.model.CreateBucketResult" @禁止创建对象 = 真>
+{
+    方法 取地域信息 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间结果类>
+    {
+        @ @<当前对象>.bucketLocation
+    }
+}
+
+类 阿里云储存结果类 <公开 折叠 @文档 = "category = \"辅助类\"" @强制依赖 = "阿里云对象储存类" @别名 = "com.alibaba.sdk.android.oss.model.OSSResult"
+        @禁止创建对象 = 真>
+{
+    方法 取HTTP状态码 <公开 静态 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存结果类>
+    {
+        @ @<当前对象>.getStatusCode()
+    }
+
+    方法 取HTTP响应头 <公开 静态 类型 = 文本到文本键值对集合类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存结果类>
+    {
+        @ @<当前对象>.getResponseHeader()
+    }
+
+    方法 取请求ID <公开 静态 类型 = 文本型 注释 = "请求ID是由oss服务器生成" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存结果类>
+    {
+        @ @<当前对象>.getRequestId()
+    }
+
+    方法 取客户端CRC <公开 静态 类型 = 长整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存结果类>
+    {
+        @ @<当前对象>.getClientCRC() 
+    }
+
+    方法 取服务器CRC <公开 静态 类型 = 长整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存结果类>
+    {
+        @ @<当前对象>.getServerCRC() 
+    }
+}
+
+类 阿里云储存空间请求类 <公开 折叠 @强制依赖 = "阿里云对象储存类" @文档 = "category = \"储存空间\""
+        @别名 = "com.alibaba.sdk.android.oss.model.CreateBucketRequest" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 阿里云储存空间请求类 注释 = "从空间名称创建当前对象" @嵌入式方法 = "">
+    参数 空间名称 <类型 = 文本型>
+    {
+        @ new com.alibaba.sdk.android.oss.model.CreateBucketRequest(@<空间名称>)
+    }
+
+    方法 置存储地域 <公开 静态 注释 = "设置存储空间所在地域,可以使用\"阿里云存储地域.XX\"内置的常量值." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云储存空间请求类>
+    参数 存储地域 <类型 = 文本型 注释 = "可以提供\"oss-cn-hangzhou\"或\"阿里云存储地域.杭州\"." @默认值 = 阿里云存储地域.杭州>
+    {
+        @ @<当前对象>.setLocationConstraint(@<存储地域>)
+    }
+
+    方法 置储存类型 <公开 静态>
+    参数 当前对象 <类型 = 阿里云储存空间请求类>
+    参数 储存类型 <类型 = 阿里云储存类型>
+    {
+        如果 (储存类型 == 阿里云储存类型.归档)
+        {
+            @ @<当前对象>.setBucketStorageClass(com.alibaba.sdk.android.oss.model.StorageClass.Archive);
+        }
+        否则 (储存类型 == 阿里云储存类型.标准)
+        {
+            @ @<当前对象>.setBucketStorageClass(com.alibaba.sdk.android.oss.model.StorageClass.Standard);
+        }
+        否则 (储存类型 == 阿里云储存类型.低频访问)
+        {
+            @ @<当前对象>.setBucketStorageClass(com.alibaba.sdk.android.oss.model.StorageClass.IA);
+        }
+        否则
+        {
+            @ @<当前对象>.setBucketStorageClass(com.alibaba.sdk.android.oss.model.StorageClass.Unknown);
+        }
+    }
+}
+
+类 阿里云对象储存配置类 <公开 折叠 @文档 = "category = \"辅助类\"" @强制依赖 = "阿里云对象储存类" @别名 = "com.alibaba.sdk.android.oss.ClientConfiguration">
+{
+    方法 重试次数 <公开 静态 属性写 注释 = "失败后重试次数">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 重试数 <类型 = 整数>
+    {
+        @ @<当前对象>.setMaxErrorRetry(@<重试数>);
+    }
+
+    方法 连接池数 <公开 静态 属性写 注释 = "最大并发请求数">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 并发数量 <类型 = 整数>
+    {
+        @ @<当前对象>.setMaxConcurrentRequest(@<并发数量>);
+    }
+
+    方法 请求超时 <公开 静态 属性写>
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 超时时间 <类型 = 整数>
+    {
+        @ @<当前对象>.setSocketTimeout(@<超时时间>);
+    }
+
+    方法 连接超时 <公开 静态 属性写>
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 超时时间 <类型 = 整数>
+    {
+        @ @<当前对象>.setConnectionTimeout(@<超时时间>);
+    }
+
+    方法 日志尺寸 <公开 静态 属性写 注释 = "日志最大尺寸">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 最大尺寸 <类型 = 长整数>
+    {
+        @ @<当前对象>.setMaxLogSize(@<最大尺寸>);
+    }
+
+    方法 排除名称 <公开 静态 属性写 注释 = "设置排除的名称列表">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 排除名称数组 <类型 = 文本数组类>
+    {
+        @ @<当前对象>.setCustomCnameExcludeList(@<排除名称数组>);
+    }
+
+    方法 代理服务器 <公开 静态 属性写 注释 = "提供代理服务器的连接地址">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 服务器地址 <类型 = 文本型>
+    {
+        @ @<当前对象>.setProxyHost(@<服务器地址>);
+    }
+
+    方法 代理端口 <公开 静态 属性写 注释 = "提供代理服务器的连接端口">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 端口 <类型 = 整数>
+    {
+        @ @<当前对象>.setProxyPort(@<端口>);
+    }
+
+    方法 用户代理 <公开 静态 属性写 注释 = "指定所欲使用的用户代理,指HTTP的User-Agent头.默认代理为aliyun-sdk-cpp/1.9.0">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 代理 <类型 = 文本型 @默认值 = "aliyun-sdk-cpp/1.9.0">
+    {
+        @ @<当前对象>.setUserAgentMark(@<代理>);
+    }
+
+    方法 启用HTTPDNS <公开 静态 属性写 注释 = "设置HTTPdns是否启用">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setHttpDnsEnable(@<是否启用>);
+    }
+
+    方法 CRC64校验 <公开 静态 属性写 注释 = "是否开启crc64校验">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setCheckCRC64(@<是否启用>);
+    }
+
+    方法 二级域名访问 <公开 静态 属性写 注释 = "是否启用二级域名访问">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setPathStyleAccessEnable(@<是否启用>);
+    }
+
+    方法 自定义前缀访问 <公开 静态 属性写 注释 = "是否启用自定义前缀访问">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setCustomPathPrefixEnable(@<是否启用>);
+    }
+
+    方法 启用重定向 <公开 静态 属性写 注释 = "设置是否允许具有修改请求的重定向">
+    参数 当前对象 <类型 = 阿里云对象储存配置类>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setFollowRedirectsEnable(@<是否启用>);
+    }
+}
+
+类 阿里云服务器异常 <公开 基础类 = 基本异常类 折叠 @文档 = "category = \"辅助类.异常\"" @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类"
+        @别名 = "com.alibaba.sdk.android.oss.ServiceException">
+{
+    方法 错误消息 <公开 静态 属性读 类型 = 文本型 注释 = "返回错误消息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云服务器异常>
+    {
+        @ @<当前对象>.getMessage()
+    }
+
+    方法 分片序号 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云服务器异常>
+    {
+        @ @<当前对象>.getPartNumber()
+    }
+
+    方法 分片标签 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云服务器异常>
+    {
+        @ @<当前对象>.getPartEtag()
+    }
+
+    方法 HTTP状态码 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云服务器异常>
+    {
+        @ @<当前对象>.getStatusCode()
+    }
+
+    方法 错误代码 <公开 静态 属性读 类型 = 文本型 注释 = "常见错误描述：https://help.aliyun.com/document_detail/32005.htm" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云服务器异常>
+    {
+        @ @<当前对象>.getErrorCode()
+    }
+
+    方法 请求ID <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云服务器异常>
+    {
+        @ @<当前对象>.getRequestId()
+    }
+
+    方法 主机ID <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云服务器异常>
+    {
+        @ @<当前对象>.getHostId()
+    }
+
+    方法 原始错误 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云服务器异常>
+    {
+        @ @<当前对象>.getRawMessage()
+    }
+}
+
+类 阿里云客户端异常 <公开 基础类 = 基本异常类 折叠 @文档 = "category = \"辅助类.异常\"" @禁止创建对象 = 真 @强制依赖 = "阿里云对象储存类"
+        @别名 = "com.alibaba.sdk.android.oss.ClientException">
+{
+    方法 错误消息 <公开 静态 属性读 类型 = 文本型 注释 = "返回错误消息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 阿里云客户端异常>
+    {
+        @ @<当前对象>.getMessage()
+    }
+}
+
+# 列表类--
+
+类 阿里云对象信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云对象信息类, 阿里云对象信息枚举器类">
+
+类 阿里云对象信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云对象信息类, 阿里云对象信息集合类">
+
+类 阿里云对象信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云对象信息类">
+
+类 阿里云对象信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云对象信息类, 阿里云对象信息集合类, 阿里云对象信息列表枚举器类">
+
+类 阿里云对象信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云对象信息类, 阿里云对象信息枚举器类">
+
+类 阿里云对象信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云对象信息类, 阿里云对象信息列表类">
+
+# ---
+
+类 阿里云储存规则集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存规则, 阿里云储存规则枚举器类">
+
+类 阿里云储存规则数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存规则, 阿里云储存规则集合类">
+
+类 阿里云储存规则枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存规则">
+
+类 阿里云储存规则列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存规则, 阿里云储存规则集合类, 阿里云储存规则列表枚举器类">
+
+类 阿里云储存规则列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存规则, 阿里云储存规则枚举器类">
+
+类 阿里云储存规则数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存规则, 阿里云储存规则列表类">
+
+# ---
+
+类 阿里云储存空间集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存空间信息类, 阿里云储存空间枚举器类">
+
+类 阿里云储存空间数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存空间信息类, 阿里云储存空间集合类">
+
+类 阿里云储存空间枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存空间信息类">
+
+类 阿里云储存空间列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存空间信息类, 阿里云储存空间集合类, 阿里云储存空间列表枚举器类">
+
+类 阿里云储存空间列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存空间信息类, 阿里云储存空间枚举器类">
+
+类 阿里云储存空间数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"储存空间.列表\"" @模板实现类 = "阿里云储存空间信息类, 阿里云储存空间列表类">
+
+# 常量类---
+
+类 阿里云存储地域 <公开 注释 = "指定阿里云存储地域" @文档 = "category = \"储存空间.辅助类\"">
+{
+    常量 杭州 <公开 类型 = 文本型 值 = "oss-cn-hangzhou">
+    常量 上海 <公开 类型 = 文本型 值 = "oss-cn-shanghai">
+    常量 南京 <公开 类型 = 文本型 值 = "oss-cn-nanjing">
+    常量 福州 <公开 类型 = 文本型 值 = "oss-cn-fuzhou">
+    常量 青岛 <公开 类型 = 文本型 值 = "oss-cn-qingdao">
+    常量 北京 <公开 类型 = 文本型 值 = "oss-cn-beijing">
+    常量 张家口 <公开 类型 = 文本型 值 = "oss-cn-zhangjiakou">
+    常量 呼和浩特 <公开 类型 = 文本型 值 = "oss-cn-huhehaote">
+    常量 乌兰察布 <公开 类型 = 文本型 值 = "oss-cn-wulanchabu">
+    常量 深圳 <公开 类型 = 文本型 值 = "oss-cn-shenzhen">
+    常量 河源 <公开 类型 = 文本型 值 = "oss-cn-heyuan">
+    常量 广州 <公开 类型 = 文本型 值 = "oss-cn-guangzhou">
+    常量 成都 <公开 类型 = 文本型 值 = "oss-cn-chengdu">
+    常量 中国香港 <公开 类型 = 文本型 值 = "oss-cn-hongkong">
+}
+
+类 阿里云储存类型 <公开 注释 = "指定阿里云储存空间的储存类型." @文档 = "category = \"储存空间.辅助类\"" @常量类 = 整数>
+{
+    常量 标准 <公开 值 = 0 编辑时信息 = "0, 39FFC, 0, 0">
+    常量 低频访问 <公开 值 = 1 编辑时信息 = "0, 39FFC, 0, 0">
+    常量 归档 <公开 值 = 2 编辑时信息 = "0, 39FFC, 0, 0" "">
+    常量 未知 <公开 值 = 3 编辑时信息 = "0, 39FFC, 0, 0">
+}
+
+类 阿里云访问类型 <公开 注释 = "指定阿里云储存空间的文件可访问类型;" 注释 = "四种类型分别为:默认、公共读、公共读写、私有." @文档 = "category = \"储存空间.辅助类\"" @常量类 = 整数>
+{
+    常量 默认 <公开 值 = 0 编辑时信息 = "0, 4EFFB, 0, 0">
+    常量 公共读 <公开 值 = 1 编辑时信息 = "0, 4EFFB, 0, 0">
+    常量 公共读写 <公开 值 = 2 编辑时信息 = "0, 4EFFB, 0, 0">
+    常量 私有 <公开 值 = 3 编辑时信息 = "0, 4EFFB, 0, 0">
+}

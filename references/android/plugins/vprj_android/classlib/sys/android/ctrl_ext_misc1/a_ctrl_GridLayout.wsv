@@ -1,0 +1,66 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.杂类2 <"">
+
+类 网格布局器 <公开 基础类 = 窗口容器组件 注释 = "网格布局器（GridLayout）是以行数和列数来确定位置进行排列." 注释 = "注:因界面设计器无法预览本组件效果,具体效果可观看安卓自带的案例演示."
+        编辑时信息 = "1BEA8E, 0, 0, 0" @文档 = "category = \"窗口组件\"" @java.导入 = "android.widget.GridLayout.LayoutParams"
+        @安卓.窗口组件.布局配置 = "native_class = android.widget.GridLayout\nicon = \"icon\\grid.bmp\"\nadd_child_enabled = true\nhelper = \"layout_helper.LinearLayout.1\"\ncategory = \"基本容器组件\"\nself\n{\n attr\n    {\n        name = @orientation\n        shown_name = \"布局方向\"\n        desc = \"指定布局方向.\"\n        data_type = string\n        detail_type = enum\n        default_value = horizontal\n\n        item\n        {\n            name = @horizontal\n            shown_name = \"横向显示\"\n        }\n\n        item\n        {\n            name = @vertical\n            shown_name = \"纵向显示\"\n        }\n    }\n  \n   attr{\n        name = columnCount\n        shown_name = \"最大列数\"\n        desc = \"指定网格布局的最大列数.\"\n        data_type = int\n        default_value = 3\n   }\n\n  attr{\n        name = rowCount\n        shown_name = \"最大行数\"\n        desc = \"指定网格布局的最大行数.\"\n        data_type = int\n   }\n\n\n}\n\nchild\n{\n\n   attr\n    {\n        name = layout_row\n        shown_name = \"显示在几行\"\n        desc = \"定义了子组件显示在网格第几行,从0开始.\\r\\n\"\n        data_type = int\n     }\n\n attr\n    {\n        name = layout_column\n        shown_name = \"显示在几列\"\n        desc = \"定义了子组件显示在网格第几列,从0开始.\\r\\n\"\n        data_type = int\n     }\n\n attr\n    {\n        name = layout_rowSpan\n        shown_name = \"纵跨几行\"\n        desc = \"定义了子组件纵向跨几行.\\r\\n\"\n        data_type = int\n     }\n attr\n    {\n        name = layout_columnSpan\n        shown_name = \"横跨几列\"\n        desc = \"定义了子组件横向跨几列.\\r\\n\"\n        data_type = int\n     }\n\n  attr\n    {\n        name = layout_gravity\n        shown_name = \"对齐方式\"\n        desc = \"指定子组件对齐方式.\"\n        data_type = string\n        detail_type = enum\n\n       item\n        {\n            name = fill\n            shown_name = \"填满父组件\"\n        }\n    item\n        {\n            name = center_horizontal\n            shown_name = \"水平居中对齐\"\n        }\n    item\n        {\n            name = center_vertical\n            shown_name = \"垂直居中对齐\"\n        }\n\n    item\n        {\n            name = fill_horizontal\n            shown_name = \"水平填满父组件\"\n        }\n   item\n        {\n            name = fill_vertical\n            shown_name = \"垂直填满父组件\"\n        }\n\n \n   item\n        {\n            name = start\n            shown_name = \"起点对齐\"\n        }\n   item\n        {\n            name = top\n            shown_name = \"顶对齐\"\n        }\n  item\n        {\n            name = right\n            shown_name = \"右对齐\"\n        }\n     item\n        {\n            name = bottom\n            shown_name = \"底对齐\"\n        }\n     item\n        {\n            name = left\n            shown_name = \"左对齐\"\n        }\n        item\n        {\n            name = center\n            shown_name = \"居中对齐\"\n        }\n\n    }\n\n\n\n}">
+{
+
+    # @ @m<DEFINE_ABS_CONTROL> (网格布局器, GridLayout)
+
+    方法 列数 <公开 属性写 注释 = "设置网格列数" "">
+    参数 欲设置的列数 <类型 = 整数>
+    {
+        @ GetGridLayout().setColumnCount(@<欲设置的列数>);
+    }
+
+    方法 列数 <公开 属性读 类型 = 整数 注释 = "读取网格列数" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetGridLayout().getColumnCount()
+    }
+
+    方法 行数 <公开 属性写 注释 = "设置网格行数" "">
+    参数 欲设置的行数 <类型 = 整数>
+    {
+        @ GetGridLayout().setRowCount(@<欲设置的行数>);
+    }
+
+    方法 行数 <公开 属性读 类型 = 整数 注释 = "读取网格行数" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetGridLayout().getRowCount()
+    }
+
+    方法 置子组件对齐方式 <公开 注释 = "设置子组件在网格中的对齐方式">
+    参数 子组件 <类型 = 窗口组件 注释 = "提供容器内的子组件">
+    参数 欲设置水平对齐方式 <类型 = 水平对齐方式 @默认值 = 水平对齐方式.无 @常量参数 = 真>
+    参数 欲设置垂直对齐方式 <类型 = 垂直对齐方式 @常量参数 = 真 @默认值 = 垂直对齐方式.无>
+    {
+        @ final ViewGroup.LayoutParams pmLayout = @<子组件>.GetView().getLayoutParams ();
+        @ if (pmLayout == null || pmLayout instanceof GridLayout.LayoutParams == false)
+        @     return;
+        @ @m<RUN_UI_ACTION> (((GridLayout.LayoutParams)pmLayout).setGravity (@<欲设置水平对齐方式> | @<欲设置垂直对齐方式>))
+    }
+
+    方法 置子组件跨几行 <公开 注释 = "设置子组件跨几行">
+    参数 子组件 <类型 = 窗口组件 注释 = "提供容器内的子组件">
+    参数 第几行 <类型 = 整数 @常量参数 = 真>
+    参数 跨几行 <类型 = 整数 @常量参数 = 真>
+    {
+        @ final ViewGroup.LayoutParams pmLayout = @<子组件>.GetView().getLayoutParams ();
+        @ if (pmLayout == null || pmLayout instanceof GridLayout.LayoutParams == false)
+        @     return;
+        @ @m<RUN_UI_ACTION> (((GridLayout.LayoutParams)pmLayout).rowSpec = GridLayout.spec(@<第几行>,@<跨几行>))
+    }
+
+    方法 置子组件跨几列 <公开 注释 = "设置子组件横跨几列">
+    参数 子组件 <类型 = 窗口组件 注释 = "提供容器内的子组件">
+    参数 第几列 <类型 = 整数 @常量参数 = 真>
+    参数 跨几列 <类型 = 整数 @常量参数 = 真>
+    {
+        @ final ViewGroup.LayoutParams pmLayout = @<子组件>.GetView().getLayoutParams ();
+        @ if (pmLayout == null || pmLayout instanceof GridLayout.LayoutParams == false)
+        @     return;
+        @ @m<RUN_UI_ACTION> (((GridLayout.LayoutParams)pmLayout).columnSpec = GridLayout.spec(@<第几列>,@<跨几列>))
+    }
+}

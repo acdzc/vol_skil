@@ -1,0 +1,60 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.基本.启动 <注释 = "本包中的内容用作提供火山程序启动代码." 注释 = "注意: 本包内不能向外公开任何类,因为GO不支持程序中导入启动包." @输出名 = "main" @文档 = "category = \"启动\"">
+
+类 程序启动类 <@编译条件 = "!_VOL_HAS_DEBUGGER, !_VOL_DEBUG" @强制输出 = 真 @类用途 = 禁止创建对象>
+{
+
+    # @ func main() {
+    # @     defer func() {
+    # @         if err := recover(); err != nil {
+    # @             fmt.Fprintf(os.Stderr, "运行时异常退出: %v, 调用栈为:\n%s\n", err, string (debug.Stack ()))
+    # @             @<退出>(-1)
+    # @         }
+    # @     }()
+    #
+    # @     @an<vol.G_objApp>.OnInitApp()
+    # @     pobjUserApp := new(@dt<启动类, n>)  // 新建用户程序对象
+    # @     pobjUserApp.@an<VolInit>()  // 初始化用户程序对象
+    # @     @an<vol.G_objApp>.OnAttachUserApp(@an<vol.CnvObj>[@an<vol.CUserApp>](pobjUserApp))  // 挂接用户火山程序实例对象
+    # @     nResult := pobjUserApp.@sn<startup_method>()  // 调用其启动方法
+    # @     @an<vol.G_objApp>.OnCleanupApp()  // 清理火山程序实例对象
+    # @     @<退出>(nResult)
+    # @ }
+
+    方法 退出 <静态 @服务器.导入 = "github.com/eiannone/keyboard" @编译条件 = "_VOL_DEBUG">
+    参数 退出码 <类型 = 整数>
+    {
+        换行输出 ("\n--- 程序已经结束运行,按任意键退出. 退出码:", 退出码)
+        @ keyboard.GetSingleKey()
+        结束 (退出码)
+    }
+
+    方法 退出 <静态 @编译条件 = "!_VOL_DEBUG">
+    参数 退出码 <类型 = 整数>
+    {
+        结束 (退出码)
+    }
+}
+
+类 程序启动类 <@编译条件 = "_VOL_HAS_DEBUGGER" @编译条件 = "_VOL_DEBUG" @强制输出 = 真 @类用途 = 禁止创建对象>
+{
+
+    # @ func main() {
+    # @     @an<vol.G_objApp>.OnInitApp()
+    # @     pobjUserApp := new(@dt<启动类, n>)  // 新建用户程序对象
+    # @     pobjUserApp.@an<VolInit>()  // 初始化用户程序对象
+    # @     @an<vol.G_objApp>.OnAttachUserApp(@an<vol.CnvObj>[@an<vol.CUserApp>](pobjUserApp))  // 挂接用户火山程序实例对象
+    # @     nResult := pobjUserApp.@sn<startup_method>()  // 调用其启动方法
+    # @     @an<vol.G_objApp>.OnCleanupApp()  // 清理火山程序实例对象
+    # @     @<退出>(nResult)
+    # @ }
+
+    方法 退出 <静态 @服务器.导入 = "github.com/eiannone/keyboard">
+    参数 退出码 <类型 = 整数>
+    {
+        换行输出 ("\n--- 程序已经结束运行,按任意键退出. 退出码:", 退出码)
+        @ keyboard.GetSingleKey()
+        结束 (退出码)
+    }
+}

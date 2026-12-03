@@ -1,0 +1,1028 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.设备.USB摄像头 <注释 = "开源地址：https://github.com/jiangdongguo/androidusbcamera"
+        注释 = "镜像仓库：https://gitcode.net/mirrors/jiangdongguo/androidusbcamera/" 注释 = "封装版本：AUSBC_3.3.3" 编辑时信息 = "16DFE9, 0, 0, 0"
+        "">
+
+类 "//USB摄像头类" <公开 注释 = "提供对USB摄像头操作支持." 注释 = "使用本类时,务必首先调用\"初始化\"方法." 折叠 折叠2 @安卓.权限需求 = 安卓权限.录音
+        @java.导入 = "com.jiangdg.ausbc.callback.ICameraStateCallBack\ncom.jiangdg.ausbc.MultiCameraClient\ncom.jiangdg.ausbc.callback.IDeviceConnectCallBack\ncom.jiangdg.usb.USBMonitor\njava.util.concurrent.TimeUnit\ncom.jiangdg.ausbc.camera.bean.CameraRequest\ncom.jiangdg.ausbc.render.env.RotateType\ncom.jiangdg.ausbc.camera.CameraUVC\ncom.jiangdg.ausbc.callback.ICaptureCallBack\ncom.jiangdg.ausbc.USBCamera"
+        @强制依赖 = "兼容系列基础类">
+{
+
+    # @begin
+    # private USBCamera mUSBCamera = new USBCamera();
+    # private com.jiangdg.ausbc.widget.AspectRatioTextureView mtv; 
+    # private CameraRequest getCameraRequest() {  //默认摄像头参数
+    #         return new CameraRequest.Builder().setPreviewWidth(640).setPreviewHeight(480).setRenderMode(CameraRequest.RenderMode.OPENGL).setDefaultRotateType(RotateType.ANGLE_0).setAudioSource(CameraRequest.AudioSource.SOURCE_SYS_MIC).setAspectRatioShow(true).setCaptureRawImage(false).setRawPreviewData(false).create();
+    #     }
+    # USBCamera.CameraStateCallBack back = new USBCamera.CameraStateCallBack(){
+    #      @Override public void onCameraState (MultiCameraClient.ICamera self,ICameraStateCallBack.State code,String msg) {
+    #          if(code == ICameraStateCallBack.State.OPENED){
+    #            @<相机当前状态> (0,msg==null ? "" : msg);
+    #           }else if(code == ICameraStateCallBack.State.CLOSED){
+    #             @<相机当前状态> (1,msg==null ? "" : msg);
+    #          }else{
+    #            @<相机当前状态> (2,msg==null ? "" : msg);
+    #           }
+    #      }
+    #            @Override  public void onAttachDev( @dt<USB设备类> device) {   //设备已插入
+    #                  @<设备已插入>(device);
+    #             }
+    #              @Override  public void onDetachDec( @dt<USB设备类> device) {   //设备已拔出
+    #                  @<设备已拔出>(device);
+    #              }
+    #              @Override   public void onConnectDev(@dt<USB设备类> device, USBMonitor.UsbControlBlock ctrlBlock) {   //设备连接成功
+    #                  @<设备连接成功>(device,mUSBCamera.isCameraOpened());
+    #              }
+    #              @Override  public void onDisConnectDec( @dt<USB设备类> device,  USBMonitor.UsbControlBlock ctrlBlock) {  //设备已断开
+    #                 @<设备已断开>(device);
+    #              }
+    # };
+    # @def_macro CallBack(complete,Error,begin)      \
+    #     new ICaptureCallBack() {                               \
+    #           @Override public void onComplete(String path) {  \
+    #                complete(path);                           \
+    #             }                                              \
+    #           @Override public void onError(String error) {    \
+    #                Error(error);                            \
+    #             }                                                \
+    #           @Override public void onBegin() {                \
+    #                begin();                                      \
+    #             }                                        \
+    #     }
+    # @def_macro R_IF(obj,value_e,cmd)  \
+    #     if(obj != null) {     \
+    #       return cmd;  \
+    #     }             \
+    #     return value_e;
+    # @def_macro IF(obj,cmd)   \
+    #     if(obj != null) {     \
+    #        cmd;  \
+    #     } 
+    # @end
+
+    方法 类_初始化
+    {
+        @ mUSBCamera.setCameraStateCallBack(back);
+    }
+
+    # 事件---
+
+    方法 相机当前状态 <公开 定义事件 类型 = 整数 注释 = "当相机状态被改变触发本事件.">
+    参数 摄像头状态 <类型 = 整数 注释 = "0：打开" 注释 = "1：关闭" 注释 = "2：错误">
+    参数 错误描述 <类型 = 文本型>
+
+    方法 设备已断开 <公开 定义事件 类型 = 整数 注释 = "当设备被断开触发本事件">
+    参数 设备对象 <类型 = USB设备类>
+
+    方法 设备连接成功 <公开 定义事件 类型 = 整数 注释 = "当设备连接成功触发本事件">
+    参数 设备对象 <类型 = USB设备类>
+    参数 是否打开摄像头 <类型 = 逻辑型 注释 = "返回是否已打开摄像头">
+
+    方法 设备已拔出 <公开 定义事件 类型 = 整数 注释 = "当设备被拔出触发本事件">
+    参数 设备对象 <类型 = USB设备类>
+
+    方法 设备已插入 <公开 定义事件 类型 = 整数 注释 = "当设备被插入触发本事件">
+    参数 设备对象 <类型 = USB设备类>
+
+    方法 拍照完毕 <公开 定义事件 类型 = 整数 注释 = "当拍照完毕触发本事件">
+    参数 保存位置 <类型 = 文本型>
+
+    方法 拍照错误 <公开 定义事件 类型 = 整数 注释 = "当拍照发生错误时触发本事件">
+    参数 错误描述 <类型 = 文本型>
+
+    方法 开始拍照 <公开 定义事件 类型 = 整数 注释 = "当准备开始拍照时触发本事件.">
+
+    方法 开始录制 <公开 定义事件 类型 = 整数 注释 = "当准备开始录制时触发本事件.">
+
+    方法 录制错误 <公开 定义事件 类型 = 整数 注释 = "当录制发生错误时触发本事件" 折叠>
+    参数 错误描述 <类型 = 文本型>
+
+    方法 录制完毕 <公开 定义事件 类型 = 整数 折叠>
+    参数 文件路径 <类型 = 文本型>
+
+    方法 开始录音 <公开 定义事件 类型 = 整数 注释 = "当准备开始录音时触发本事件.">
+
+    方法 录音错误 <公开 定义事件 类型 = 整数 注释 = "当录音发生错误时触发本事件">
+    参数 错误描述 <类型 = 文本型>
+
+    方法 录音完毕 <公开 定义事件 类型 = 整数>
+    参数 文件路径 <类型 = 文本型>
+
+    # 方法---
+
+    方法 初始化 <公开 注释 = "初始化摄像头预览组件并注册USB监听">
+    参数 相机组件 <类型 = USB照相机组件>
+    参数 摄像头参数 <类型 = USB摄像头参数类 注释 = "可空" @默认值 = 空对象>
+    {
+        @ mUSBCamera.init((com.jiangdg.ausbc.widget.IAspectRatio)@<相机组件>.GetView(),@dt<应用程序>.sGetApp(),@<摄像头参数>==null ? getCameraRequest() : @<摄像头参数>);
+    }
+
+    方法 取USB设备数量 <公开 类型 = 整数 注释 = "返回usb设备数量." 折叠 @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mUSBCamera,0, mUSBCamera.getDeviceList().size())
+    }
+
+    方法 打开摄像头 <公开 折叠>
+    参数 摄像头参数 <类型 = USB摄像头参数类 注释 = "可空" @默认值 = 空对象>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.openCamera(mtv,@<摄像头参数> == null ? getCameraRequest() : @<摄像头参数>))
+    }
+
+    方法 关闭摄像头 <公开 折叠>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.closeCamera())
+    }
+
+    方法 是否已打开摄像头 <公开 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mUSBCamera,false,mUSBCamera.isCameraOpened())
+    }
+
+    方法 是否正在录制 <公开 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mUSBCamera,false,mUSBCamera.getCurrentCamera().isRecording())
+    }
+
+    方法 注册USB设备监听 <公开 注释 = "当USB被注销后,调用本方法可重新注册USB事件广播监听器." 注释 = "当智能设备插入otg线后会自动申请otg权限,权限通过后会自动打开摄像头,并将画面预览到\"USB照相机组件\".">
+    参数 摄像头参数 <类型 = USB摄像头参数类 注释 = "可空" @默认值 = 空对象>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.registerMultiCamera(@<摄像头参数> == null ? getCameraRequest() : @<摄像头参数>))
+    }
+
+    方法 注销USB设备监听 <公开 注释 = "注销USB事件广播监听器,释放摄像头.">
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.clear())
+    }
+
+    方法 拍照 <公开 注释 = "完成将触发\"拍照完毕\"事件,当发生错误时会触发\"拍照错误\"事件.">
+    参数 保存路径 <类型 = 文本型>
+    {
+        @ @m<IF>(mUSBCamera, mUSBCamera.captureImage(@m<CallBack>(@<拍照完毕>,@<拍照错误>,@<开始拍照>),@<保存路径>))
+    }
+
+    方法 录制 <公开 注释 = "完成将触发\"录制完毕\"事件,当发生错误时会触发\"录制错误\"事件.">
+    参数 保存路径 <类型 = 文本型 注释 = "会自动添加.mp4后缀">
+    参数 持续时间 <类型 = 长整数 注释 = "单位秒" @默认值 = 0>
+    {
+        @ @m<IF>(mUSBCamera, mUSBCamera.captureVideoStart(@m<CallBack>(@<录制完毕>,@<录制错误>,@<开始录制>),@<保存路径>,@<持续时间>) )
+    }
+
+    方法 停止录制 <公开 注释 = "手动停止视频录制">
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.captureVideoStop())
+    }
+
+    方法 录音 <公开 注释 = "完成将触发\"录音完毕\"事件,当发生错误时会触发\"录音错误\"事件.">
+    参数 保存路径 <类型 = 文本型 注释 = "提供录制mp3保存位置">
+    {
+        @ @m<IF>(mUSBCamera, mUSBCamera.captureAudioStart(@m<CallBack>(@<录音完毕>,@<录音错误>,@<开始录音>),@<保存路径>) )
+    }
+
+    方法 停止录音 <公开 注释 = "手动停止音频录制">
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.captureAudioStop())
+    }
+
+    方法 是否支持麦克风 <公开 类型 = 逻辑型 注释 = "判断摄像机是否支持麦克风" @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mUSBCamera,false,mUSBCamera.getCameraClient().isMicSupported())
+    }
+
+    方法 切换分辨率 <公开>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.updateResolution(@<宽度>,@<高度>)) 
+    }
+
+    方法 取USB设备信息 <公开 类型 = USB设备类 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mUSBCamera,null,mUSBCamera.getUsbDevice())
+    }
+
+    方法 取支持分辨率 <公开 类型 = USB摄像头分辨率列表类 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mUSBCamera,null, mUSBCamera.getAllPreviewSizes(null))
+    }
+
+    方法 开始预览 <公开>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.captureStreamStart())
+    }
+
+    方法 停止预览 <公开>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.captureStreamStop())
+    }
+
+    方法 置预览尺寸 <公开>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.setRenderSize(@<宽度>,@<高度>))
+    }
+
+    方法 取USB设备列表 <公开 类型 = USB设备列表类 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mUSBCamera,null, mUSBCamera.getDeviceList())
+    }
+
+    方法 置调试模式 <公开 注释 = "设置是否进入调试模式" @禁止流程检查 = 真>
+    参数 是否调试 <类型 = 逻辑型 注释 = "默认为假" @默认值 = 假>
+    {
+        @ @m<IF>(mUSBCamera, mUSBCamera.openDebug(@<是否调试>))
+    }
+
+    方法 取摄像头参数 <公开 类型 = USB摄像头参数类 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mUSBCamera,null, mUSBCamera.getCameraRequest())
+    }
+
+    方法 置旋转方向 <公开 注释 = "设置摄像头画面旋转方向" 折叠>
+    参数 旋转方向 <类型 = USB摄像头旋转方向>
+    {
+        @ if (mUSBCamera != null){
+        @    switch ((int)@<旋转方向>){
+        @             case 0: {
+        @                 mUSBCamera.setRotateType(RotateType.ANGLE_0);
+        @                 break; }
+        @             case 1: {
+        @                 mUSBCamera.setRotateType(RotateType.ANGLE_90);
+        @                 break; }
+        @             case 2: {
+        @                 mUSBCamera.setRotateType(RotateType.ANGLE_180);
+        @                 break; }
+        @             case 3: {
+        @                 mUSBCamera.setRotateType(RotateType.ANGLE_270);
+        @                 break; }
+        @             case 4: {
+        @                 mUSBCamera.setRotateType(RotateType.FLIP_UP_DOWN);
+        @                 break; }
+        @             default: {
+        @                 mUSBCamera.setRotateType(RotateType.FLIP_LEFT_RIGHT);
+        @                 break; }
+        @   } }
+
+    }
+
+    # 读写属性--
+
+    方法 自动对焦 <公开 属性写 注释 = "设置自动对焦模式" 折叠>
+    参数 是否自动对焦 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.setAutoFocus(@<是否自动对焦>))
+    }
+
+    方法 自动对焦 <公开 属性读 类型 = 逻辑型 注释 = "获取是否设置了自动对焦" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(false,mUSBCamera.getAutoFocus())
+    }
+
+    方法 重置自动对焦 <公开>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.resetAutoFocus())
+    }
+
+    方法 自动白平衡 <公开 属性写 注释 = "设置自动白平衡">
+    参数 是否自动白平衡 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @m<IF>(mUSBCamera,((CameraUVC)mUSBCamera.getCurrentCamera()).setAutoWhiteBalance(@<是否自动白平衡>))
+    }
+
+    方法 自动白平衡 <公开 属性读 类型 = 逻辑型 注释 = "获取是否设置了自动白平衡" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(false,((CameraUVC)mUSBCamera.getCurrentCamera()).getAutoWhiteBalance())
+    }
+
+    方法 缩放 <公开 属性写 注释 = "设置缩放级别">
+    参数 缩放级别 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.setZoom(@<缩放级别>))
+    }
+
+    方法 缩放 <公开 属性读 类型 = 整数 注释 = "获取缩放级别" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,mUSBCamera.getZoom())
+    }
+
+    方法 重置缩放 <公开 折叠>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.resetZoom())
+    }
+
+    方法 对比度 <公开 属性写 折叠>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.setContrast(@<值>))
+    }
+
+    方法 对比度 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0, mUSBCamera.getContrast())
+    }
+
+    方法 重置对比度 <公开 折叠>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.resetContrast())
+    }
+
+    方法 灰度系数 <公开 属性写 折叠>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.setGamma(@<值>))
+    }
+
+    方法 灰度系数 <公开 属性读 类型 = 整数 折叠 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,mUSBCamera.getGamma())
+    }
+
+    方法 重置灰度系数 <公开 折叠>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.resetGamma())
+    }
+
+    方法 亮度 <公开 属性写 折叠>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<RUN_E>(mUSBCamera.setBrightness(@<值>))
+    }
+
+    方法 亮度 <公开 属性读 类型 = 整数 折叠 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,mUSBCamera.getBrightness())
+    }
+
+    方法 重置亮度 <公开 折叠>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.resetBrightness())
+    }
+
+    方法 增益 <公开 属性写 折叠>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.setGain(@<值>))
+    }
+
+    方法 增益 <公开 属性读 类型 = 整数 折叠 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,mUSBCamera.getGain())
+    }
+
+    方法 重置增益 <公开 折叠>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.resetGain())
+    }
+
+    方法 锐化 <公开 属性写 折叠>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.setSharpness(@<值>))
+    }
+
+    方法 锐化 <公开 属性读 类型 = 整数 折叠 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,mUSBCamera.getSharpness())
+    }
+
+    方法 重置锐化 <公开 折叠>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.resetSharpness())
+    }
+
+    方法 饱和度 <公开 属性写 折叠>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.setSaturation(@<值>))
+    }
+
+    方法 饱和度 <公开 属性读 类型 = 整数 折叠 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,mUSBCamera.getSaturation())
+    }
+
+    方法 重置饱和度 <公开 折叠>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.resetSaturation())
+    }
+
+    方法 色调 <公开 属性写 折叠>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.setHue(@<值>))
+    }
+
+    方法 色调 <公开 属性读 类型 = 整数 折叠 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,mUSBCamera.getHue())
+    }
+
+    方法 重置色调 <公开>
+    {
+        @ @m<IF>(mUSBCamera,mUSBCamera.resetHue())
+    }
+}
+
+类 USB摄像头类 <公开 注释 = "提供对USB摄像头操作支持." 注释 = "使用本类时,务必首先调用\"初始化\"方法." 折叠 @安卓.权限需求 = 安卓权限.录音 @安卓.权限需求 = 安卓权限.访问摄像头
+        @强制依赖 = "Kotlin基础类"
+        @安卓.外部库 = "usbCameraLibs\\libausbc-3.3.3.aar\nusbCameraLibs\\libnative-3.3.3.aar\nusbCameraLibs\\libuvc-3.3.3.aar\nusbCameraLibs\\libuvccommon-3.3.3.aar"
+        @安卓.使用D8生成DEX = 真
+        @java.导入 = "com.jiangdg.ausbc.callback.ICameraStateCallBack\ncom.jiangdg.ausbc.MultiCameraClient\ncom.jiangdg.ausbc.callback.IDeviceConnectCallBack\ncom.jiangdg.usb.USBMonitor\njava.util.concurrent.TimeUnit\ncom.jiangdg.ausbc.camera.bean.CameraRequest\ncom.jiangdg.ausbc.render.env.RotateType\ncom.jiangdg.ausbc.camera.CameraUVC\ncom.jiangdg.ausbc.callback.ICaptureCallBack"
+        @强制依赖 = "兼容系列基础类">
+{
+
+    # @begin
+    #   private MultiCameraClient mCameraClient = null;
+    #     private MultiCameraClient.ICamera mICamera =null;
+    #     private com.jiangdg.ausbc.widget.AspectRatioTextureView mtv; 
+    #     private CameraRequest getCameraRequest() {  //默认摄像头参数
+    #         return new CameraRequest.Builder().setPreviewWidth(640).setPreviewHeight(480).setRenderMode(CameraRequest.RenderMode.OPENGL).setDefaultRotateType(RotateType.ANGLE_0).setAudioSource(CameraRequest.AudioSource.SOURCE_SYS_MIC).setAspectRatioShow(true).setCaptureRawImage(false).setRawPreviewData(false).create();
+    #     }
+    # ICameraStateCallBack back = new ICameraStateCallBack(){
+    #      @Override public void onCameraState (MultiCameraClient.ICamera self,ICameraStateCallBack.State code,String msg) {
+    #          if(code == ICameraStateCallBack.State.OPENED){
+    #            @<相机当前状态> (0,msg==null ? "" : msg);
+    #           }else if(code == ICameraStateCallBack.State.CLOSED){
+    #             @<相机当前状态> (1,msg==null ? "" : msg);
+    #          }else{
+    #           @<相机当前状态> (2,msg==null ? "" : msg);
+    #           }
+    #     }
+    # };
+    # @def_macro CallBack(complete,Error,begin)      \
+    #     new ICaptureCallBack() {                               \
+    #           @Override public void onComplete(String path) {  \
+    #                complete(path);                           \
+    #             }                                              \
+    #           @Override public void onError(String error) {    \
+    #                Error(error);                            \
+    #             }                                                \
+    #           @Override public void onBegin() {                \
+    #                begin();                                      \
+    #             }                                        \
+    #     }
+    # @def_macro R_IF(obj,value_e,cmd)  \
+    #     if(obj != null) {     \
+    #       return cmd;  \
+    #     }             \
+    #     return value_e;
+    # @def_macro IF(obj,cmd)   \
+    #     if(obj != null) {     \
+    #        cmd;  \
+    #     } 
+    # @end
+    # 事件---
+
+    方法 相机当前状态 <公开 定义事件 类型 = 整数 注释 = "当相机状态被改变触发本事件.">
+    参数 摄像头状态 <类型 = 整数 注释 = "0：打开" 注释 = "1：关闭" 注释 = "2：错误">
+    参数 错误描述 <类型 = 文本型>
+
+    方法 设备已断开 <公开 定义事件 类型 = 整数 注释 = "当设备被断开触发本事件" 折叠>
+    参数 设备对象 <类型 = USB设备类>
+
+    方法 设备连接成功 <公开 定义事件 类型 = 整数 注释 = "当设备连接成功触发本事件">
+    参数 设备对象 <类型 = USB设备类>
+    参数 是否打开摄像头 <类型 = 逻辑型 注释 = "返回是否已打开摄像头">
+
+    方法 设备已拔出 <公开 定义事件 类型 = 整数 注释 = "当设备被拔出触发本事件" 折叠>
+    参数 设备对象 <类型 = USB设备类>
+
+    方法 设备已插入 <公开 定义事件 类型 = 整数 注释 = "当设备被插入触发本事件" 折叠>
+    参数 设备对象 <类型 = USB设备类>
+
+    方法 已准备就绪 <公开 定义事件 类型 = 整数 注释 = "当\"USB照相机组件\"已准备就绪时,将会发送本事件.">
+
+    方法 即将销毁画板 <公开 定义事件 类型 = 整数 注释 = "当\"USB照相机组件\"即将销毁时,将触发本事件.">
+
+    方法 拍照完毕 <公开 定义事件 类型 = 整数 注释 = "当拍照完毕触发本事件">
+    参数 保存位置 <类型 = 文本型>
+
+    方法 拍照错误 <公开 定义事件 类型 = 整数 注释 = "当拍照发生错误时触发本事件">
+    参数 错误描述 <类型 = 文本型>
+
+    方法 开始拍照 <公开 定义事件 类型 = 整数 注释 = "当准备开始拍照时触发本事件.">
+
+    方法 开始录制 <公开 定义事件 类型 = 整数 注释 = "当准备开始录制时触发本事件.">
+
+    方法 录制错误 <公开 定义事件 类型 = 整数 注释 = "当录制发生错误时触发本事件">
+    参数 错误描述 <类型 = 文本型>
+
+    方法 录制完毕 <公开 定义事件 类型 = 整数>
+    参数 文件路径 <类型 = 文本型>
+
+    方法 开始录音 <公开 定义事件 类型 = 整数 注释 = "当准备开始录音时触发本事件.">
+
+    方法 录音错误 <公开 定义事件 类型 = 整数 注释 = "当录音发生错误时触发本事件">
+    参数 错误描述 <类型 = 文本型>
+
+    方法 录音完毕 <公开 定义事件 类型 = 整数>
+    参数 文件路径 <类型 = 文本型>
+
+    # 方法---
+
+    方法 初始化 <公开 注释 = "初始化相机组件">
+    参数 相机组件 <类型 = USB照相机组件>
+    {
+        @ this.mtv = @<相机组件>.GetAspectRatioTextureView();
+        @  @<相机组件>.GetAspectRatioTextureView().setSurfaceTextureListener(new android.view.TextureView.SurfaceTextureListener() {
+        @             @Override  public void onSurfaceTextureAvailable(android.graphics.SurfaceTexture surface, int width, int height) {
+        @              @<已准备就绪>();
+        @            }
+        @             @Override   public void onSurfaceTextureSizeChanged(android.graphics.SurfaceTexture surface, int width, int height) {
+        @                 @m<IF>(mICamera,mICamera.setRenderSize(width,height))
+        @             }
+        @             @Override public boolean onSurfaceTextureDestroyed(android.graphics.SurfaceTexture surface) {   
+        @                  @<即将销毁画板>();
+        @                  return false; }
+        @             @Override public void onSurfaceTextureUpdated(android.graphics.SurfaceTexture surface) {  }
+        @         });
+    }
+
+    方法 取USB设备数量 <公开 类型 = 整数 注释 = "返回usb设备数量." @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mCameraClient,0, mCameraClient.getDeviceList(null).size())
+    }
+
+    方法 打开摄像头 <公开>
+    参数 摄像头参数 <类型 = USB摄像头参数类 注释 = "可空" @默认值 = 空对象>
+    {
+        @ @m<IF>(mICamera,mICamera.openCamera(mtv,@<摄像头参数> == null ? getCameraRequest() : @<摄像头参数>))
+    }
+
+    方法 关闭摄像头 <公开 折叠>
+    {
+        @ @m<IF>(mICamera,mICamera.closeCamera())
+    }
+
+    方法 是否已打开摄像头 <公开 类型 = 逻辑型 @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mICamera,false,mICamera.isCameraOpened())
+    }
+
+    方法 是否正在录制 <公开 类型 = 逻辑型 折叠 @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mICamera,false,mICamera.isRecording())
+    }
+
+    方法 注册USB设备监听 <公开 注释 = "注册USB事件广播监听器." 注释 = "当智能设备插入otg线后会自动申请otg权限,权限通过后会自动打开摄像头,并将画面预览到\"USB照相机组件\"." 折叠>
+    参数 摄像头参数 <类型 = USB摄像头参数类 注释 = "可空" @默认值 = 空对象>
+    {
+        @         mCameraClient = new MultiCameraClient(@dt<应用程序>.sGetApp(), new IDeviceConnectCallBack() {
+        @             @Override  public void onAttachDev( @dt<USB设备类> device) {   //设备已插入
+        @                 mICamera = new CameraUVC(@dt<应用程序>.sGetApp(),device);
+        @                 mCameraClient.requestPermission(device);
+        @                 @<设备已插入>(device);
+        @             }
+        @             @Override  public void onDetachDec( @dt<USB设备类> device) {   //设备已拔出
+        @                 @m<IF>(mICamera, mICamera.setUsbControlBlock(null))
+        @                 @<设备已拔出>(device);
+        @             }
+        @             @Override   public void onConnectDev(@dt<USB设备类> device, USBMonitor.UsbControlBlock ctrlBlock) {   //设备连接成功
+        @                 @m<IF>(mICamera,
+        @                 mICamera.setUsbControlBlock(ctrlBlock);
+        @                 mICamera.openCamera(mtv,@<摄像头参数> == null ? getCameraRequest() : @<摄像头参数>);
+        @                 mICamera.setCameraStateCallBack(back))
+        @                 @<设备连接成功>(device,mICamera.isCameraOpened());
+        @             }
+        @             @Override  public void onDisConnectDec( @dt<USB设备类> device,  USBMonitor.UsbControlBlock ctrlBlock) {  //设备已断开
+        @                 @m<IF>(mICamera,mICamera.closeCamera())
+        @                 @<设备已断开>(device);
+        @             }
+        @             @Override  public void onCancelDev(@dt<USB设备类> device) {  } //设备已取消
+        @         });
+        @         mCameraClient.register();
+    }
+
+    方法 注销USB设备监听 <公开 注释 = "注销USB事件广播监听器,释放摄像头." 折叠>
+    {
+        @ @m<IF>(mICamera,
+        @        mICamera.closeCamera();
+        @         mCameraClient.unRegister();
+        @         mCameraClient.destroy();
+        @         mCameraClient=null)
+    }
+
+    方法 拍照 <公开 注释 = "完成将触发\"拍照完毕\"事件,当发生错误时会触发\"拍照错误\"事件.">
+    参数 保存路径 <类型 = 文本型>
+    {
+        @ @m<IF>(mICamera, mICamera.captureImage(@m<CallBack>(@<拍照完毕>,@<拍照错误>,@<开始拍照>),@<保存路径>))
+    }
+
+    方法 录制 <公开 注释 = "完成将触发\"录制完毕\"事件,当发生错误时会触发\"录制错误\"事件.">
+    参数 保存路径 <类型 = 文本型 注释 = "会自动添加.mp4后缀">
+    参数 持续时间 <类型 = 长整数 注释 = "单位秒" @默认值 = 0>
+    {
+        @ @m<IF>(mICamera, mICamera.captureVideoStart(@m<CallBack>(@<录制完毕>,@<录制错误>,@<开始录制>),@<保存路径>,@<持续时间>) )
+    }
+
+    方法 停止录制 <公开 注释 = "手动停止视频录制">
+    {
+        @ @m<IF>(mICamera,mICamera.captureVideoStop())
+    }
+
+    方法 录音 <公开 注释 = "完成将触发\"录音完毕\"事件,当发生错误时会触发\"录音错误\"事件.">
+    参数 保存路径 <类型 = 文本型 注释 = "提供录制mp3保存位置">
+    {
+        @ @m<IF>(mICamera, mICamera.captureAudioStart(@m<CallBack>(@<录音完毕>,@<录音错误>,@<开始录音>),@<保存路径>) )
+    }
+
+    方法 停止录音 <公开 注释 = "手动停止音频录制">
+    {
+        @ @m<IF>(mICamera,mICamera.captureAudioStop())
+    }
+
+    方法 是否支持麦克风 <公开 类型 = 逻辑型 注释 = "判断摄像机是否支持麦克风" @禁止流程检查 = 真>
+    参数 设备 <类型 = USB设备类>
+    {
+        @ @m<R_IF>(mICamera,false,mICamera.isMicSupported(@<设备>))
+    }
+
+    方法 切换分辨率 <公开 折叠>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ @m<IF>(mICamera,mICamera.updateResolution(@<宽度>,@<高度>)) 
+    }
+
+    方法 取USB设备信息 <公开 类型 = USB设备类 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mICamera,null,mICamera.getUsbDevice())
+    }
+
+    方法 取支持分辨率 <公开 类型 = USB摄像头分辨率列表类 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mICamera,null, mICamera.getAllPreviewSizes(null))
+    }
+
+    方法 开始预览 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).captureStreamStart())
+    }
+
+    方法 停止预览 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).captureStreamStop())
+    }
+
+    方法 置预览尺寸 <公开>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ @m<IF>(mICamera,mICamera.setRenderSize(@<宽度>,@<高度>))
+    }
+
+    方法 取USB设备列表 <公开 类型 = USB设备列表类 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mCameraClient,null, mCameraClient.getDeviceList(null))
+    }
+
+    方法 置调试模式 <公开 注释 = "设置是否进入调试模式" @禁止流程检查 = 真>
+    参数 是否调试 <类型 = 逻辑型 注释 = "默认为假" @默认值 = 假>
+    {
+        @ @m<IF>(mCameraClient, mCameraClient.openDebug(@<是否调试>))
+    }
+
+    方法 取摄像头参数 <公开 类型 = USB摄像头参数类 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    {
+        @ @m<R_IF>(mICamera,null, mICamera.getCameraRequest())
+    }
+
+    方法 置旋转方向 <公开 注释 = "设置摄像头画面旋转方向">
+    参数 旋转方向 <类型 = USB摄像头旋转方向>
+    {
+        @ if (mICamera != null){
+        @    switch ((int)@<旋转方向>){
+        @             case 0: {
+        @                 mICamera.setRotateType(RotateType.ANGLE_0);
+        @                 break; }
+        @             case 1: {
+        @                 mICamera.setRotateType(RotateType.ANGLE_90);
+        @                 break; }
+        @             case 2: {
+        @                 mICamera.setRotateType(RotateType.ANGLE_180);
+        @                 break; }
+        @             case 3: {
+        @                 mICamera.setRotateType(RotateType.ANGLE_270);
+        @                 break; }
+        @             case 4: {
+        @                 mICamera.setRotateType(RotateType.FLIP_UP_DOWN);
+        @                 break; }
+        @             default: {
+        @                 mICamera.setRotateType(RotateType.FLIP_LEFT_RIGHT);
+        @                 break; }
+        @   } }
+
+    }
+
+    # 读写属性--
+
+    方法 自动对焦 <公开 属性写 注释 = "设置自动对焦模式">
+    参数 是否自动对焦 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).setAutoFocus(@<是否自动对焦>))
+    }
+
+    方法 自动对焦 <公开 属性读 类型 = 逻辑型 注释 = "获取是否设置了自动对焦" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(false,((CameraUVC)mICamera).getAutoFocus())
+    }
+
+    方法 重置自动对焦 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).resetAutoFocus())
+    }
+
+    方法 自动白平衡 <公开 属性写 注释 = "设置自动白平衡">
+    参数 是否自动白平衡 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).setAutoWhiteBalance(@<是否自动白平衡>))
+    }
+
+    方法 自动白平衡 <公开 属性读 类型 = 逻辑型 注释 = "获取是否设置了自动白平衡" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(false,((CameraUVC)mICamera).getAutoWhiteBalance())
+    }
+
+    方法 缩放 <公开 属性写 注释 = "设置缩放级别">
+    参数 缩放级别 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).setZoom(@<缩放级别>))
+    }
+
+    方法 缩放 <公开 属性读 类型 = 整数 注释 = "获取缩放级别" @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,((CameraUVC)mICamera).getZoom())
+    }
+
+    方法 重置缩放 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).resetZoom())
+    }
+
+    方法 对比度 <公开 属性写>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).setContrast(@<值>))
+    }
+
+    方法 对比度 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0, ((CameraUVC)mICamera).getContrast())
+    }
+
+    方法 重置对比度 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).resetContrast())
+    }
+
+    方法 灰度系数 <公开 属性写>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).setGamma(@<值>))
+    }
+
+    方法 灰度系数 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,((CameraUVC)mICamera).getGamma())
+    }
+
+    方法 重置灰度系数 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).resetGamma())
+    }
+
+    方法 亮度 <公开 属性写>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).setBrightness(@<值>))
+    }
+
+    方法 亮度 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,((CameraUVC)mICamera).getBrightness())
+    }
+
+    方法 重置亮度 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).resetBrightness())
+    }
+
+    方法 增益 <公开 属性写>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).setGain(@<值>))
+    }
+
+    方法 增益 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,((CameraUVC)mICamera).getGain())
+    }
+
+    方法 重置增益 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).resetGain())
+    }
+
+    方法 锐化 <公开 属性写>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).setSharpness(@<值>))
+    }
+
+    方法 锐化 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,((CameraUVC)mICamera).getSharpness())
+    }
+
+    方法 重置锐化 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).resetSharpness())
+    }
+
+    方法 饱和度 <公开 属性写>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).setSaturation(@<值>))
+    }
+
+    方法 饱和度 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,((CameraUVC)mICamera).getSaturation())
+    }
+
+    方法 重置饱和度 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).resetSaturation())
+    }
+
+    方法 色调 <公开 属性写>
+    参数 值 <类型 = 整数 注释 = "范围0-100">
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).setHue(@<值>))
+    }
+
+    方法 色调 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(0,((CameraUVC)mICamera).getHue())
+    }
+
+    方法 重置色调 <公开>
+    {
+        @ @m<IF>(mICamera,((CameraUVC)mICamera).resetHue())
+    }
+}
+
+类 USB摄像头参数类 <公开 注释 = "本类不能直接创建,需要使用\"USB摄像头参数构造器\"创建." 折叠 @文档 = "category = \"辅助类\"" @强制依赖 = "USB摄像头类"
+        @别名 = "com.jiangdg.ausbc.camera.bean.CameraRequest" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = USB摄像头参数类 @嵌入式方法 = "">
+    参数 预览宽度 <类型 = 整数 @默认值 = 640>
+    参数 预览高度 <类型 = 整数 @默认值 = 480>
+    {
+        @ new com.jiangdg.ausbc.camera.bean.CameraRequest.Builder().setAspectRatioShow(true).setRawPreviewData(false).setCaptureRawImage(false).setPreviewWidth(@<预览宽度>).setPreviewHeight(@<预览高度>).create()
+    }
+
+    方法 置预览尺寸 <公开 静态 折叠>
+    参数 当前对象 <类型 = USB摄像头参数类>
+    参数 宽度 <类型 = 整数 @默认值 = 640>
+    参数 高度 <类型 = 整数 @默认值 = 480>
+    {
+        @ @<当前对象>.setPreviewWidth(@<宽度>);
+        @ @<当前对象>.setPreviewHeight(@<高度>);
+    }
+
+    方法 置渲染模式 <公开 静态 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = USB摄像头参数类>
+    参数 渲染模式 <类型 = USB摄像头渲染模式>
+    {
+        @ @<当前对象>.setRenderMode((int)@<渲染模式> == 0 ? com.jiangdg.ausbc.camera.bean.CameraRequest.RenderMode.NORMAL : com.jiangdg.ausbc.camera.bean.CameraRequest.RenderMode.OPENGL)
+    }
+
+    方法 取预览尺寸 <公开 静态 类型 = USB摄像头分辨率 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = USB摄像头参数类>
+    {
+        @ return new @dt<USB摄像头分辨率>(@<当前对象>.getPreviewWidth(),@<当前对象>.getPreviewHeight());
+    }
+
+    方法 置旋转方向 <公开 静态>
+    参数 当前对象 <类型 = USB摄像头参数类>
+    参数 旋转方向 <类型 = USB摄像头旋转方向>
+    {
+        分支判断 ((整数)旋转方向)
+        {
+            分支 (0)
+            {
+                @ @<当前对象>.setDefaultRotateType(com.jiangdg.ausbc.render.env.RotateType.ANGLE_0);
+            }
+            分支 (1)
+            {
+                @ @<当前对象>.setDefaultRotateType(com.jiangdg.ausbc.render.env.RotateType.ANGLE_90);
+            }
+            分支 (2)
+            {
+                @ @<当前对象>.setDefaultRotateType(com.jiangdg.ausbc.render.env.RotateType.ANGLE_180);
+            }
+            分支 (3)
+            {
+                @ @<当前对象>.setDefaultRotateType(com.jiangdg.ausbc.render.env.RotateType.ANGLE_270);
+            }
+            分支 (4)
+            {
+                @ @<当前对象>.setDefaultRotateType(com.jiangdg.ausbc.render.env.RotateType.FLIP_UP_DOWN);
+            }
+            默认分支 ()
+            {
+                @ @<当前对象>.setDefaultRotateType(com.jiangdg.ausbc.render.env.RotateType.FLIP_LEFT_RIGHT);
+            }
+        }
+    }
+
+    方法 置音频源 <公开 静态>
+    参数 当前对象 <类型 = USB摄像头参数类>
+    参数 音频源 <类型 = USB摄像头音频源>
+    {
+        分支判断 ((整数)音频源)
+        {
+            分支 (0)
+            {
+                @ @<当前对象>.setAudioSource(com.jiangdg.ausbc.camera.bean.CameraRequest.AudioSource.NONE);
+            }
+            分支 (1)
+            {
+                @ @<当前对象>.setAudioSource(com.jiangdg.ausbc.camera.bean.CameraRequest.AudioSource.SOURCE_SYS_MIC);
+            }
+            分支 (2)
+            {
+                @ @<当前对象>.setAudioSource(com.jiangdg.ausbc.camera.bean.CameraRequest.AudioSource.SOURCE_DEV_MIC);
+            }
+            默认分支 ()
+            {
+                @ @<当前对象>.setAudioSource(com.jiangdg.ausbc.camera.bean.CameraRequest.AudioSource.SOURCE_AUTO);
+            }
+        }
+    }
+}
+
+# 列表类---
+
+类 USB摄像头分辨率集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "USB摄像头分辨率, USB摄像头分辨率枚举器类">
+
+类 USB摄像头分辨率数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "USB摄像头分辨率, USB摄像头分辨率集合类">
+
+类 USB摄像头分辨率枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "USB摄像头分辨率">
+
+类 USB摄像头分辨率列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "USB摄像头分辨率, USB摄像头分辨率集合类, USB摄像头分辨率列表枚举器类">
+
+类 USB摄像头分辨率列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "USB摄像头分辨率, USB摄像头分辨率枚举器类">
+
+类 USB摄像头分辨率数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "USB摄像头分辨率, USB摄像头分辨率列表类">
+
+# ---
+
+类 USB摄像头分辨率 <公开 折叠 @文档 = "category = \"辅助类\"" @强制依赖 = "USB摄像头类" @别名 = "com.jiangdg.ausbc.camera.bean.PreviewSize"
+        @禁止创建对象 = 真>
+{
+    方法 宽度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = USB摄像头分辨率>
+    {
+        @ @<当前对象>.getWidth()
+    }
+
+    方法 高度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = USB摄像头分辨率>
+    {
+        @ @<当前对象>.getHeight()
+    }
+}
+
+类 USB照相机组件 <公开 基础类 = 窗口组件 注释 = "USB照相机组件" 编辑时信息 = "181FE7, 0, 0, 0" @强制依赖 = "USB摄像头类"
+        @安卓.窗口组件.布局配置 = "native_class = com.jiangdg.ausbc.widget.AspectRatioTextureView" @文档 = "category = \"窗口组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (USB照相机组件, AspectRatioTextureView, com.jiangdg.ausbc.widget.AspectRatioTextureView)
+}
+
+类 USB摄像头音频源 <公开 折叠 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 无 <公开 值 = 0 注释 = "不进行音频录制">
+    常量 系统麦克风 <公开 值 = 1>
+    常量 摄像头麦克风 <公开 值 = 2>
+    常量 自动 <公开 值 = 3 注释 = "自动选择麦克风">
+}
+
+类 USB摄像头旋转方向 <公开 折叠 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 旋转0 <公开 值 = 0>
+    常量 旋转90 <公开 值 = 1>
+    常量 旋转180 <公开 值 = 2>
+    常量 旋转270 <公开 值 = 3>
+    常量 垂直翻转 <公开 值 = 4>
+    常量 水平翻转 <公开 值 = 5>
+}
+
+类 USB摄像头渲染模式 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 普通 <公开 值 = 0>
+    常量 OpenGL <公开 值 = 1>
+}

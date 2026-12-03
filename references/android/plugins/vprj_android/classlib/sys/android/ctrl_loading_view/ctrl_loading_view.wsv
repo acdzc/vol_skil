@@ -1,0 +1,118 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件
+
+类 加载动画框基础类 <公开 基础类 = 安卓窗口组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "仅内部使用,请查看\"加载动画框\"." 编辑时信息 = "EFFF1, 0, 0, 0"
+        @别名 = "com.voldp.ctrl.loadingview.AVLoadingIndicatorView" @安卓.外部库 = "lib\\ctrl_loading_view.jar" @禁止创建对象 = 真>
+
+类 加载动画框 <公开 基础类 = 窗口组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "封装代码/作者:https://github.com/81813780/AVLoadingIndicatorView"
+        注释 = "本组件可用于在异步加载数据时填充空白页时使用,可快速创建多种不同的加载动画." 编辑时信息 = "153FEA, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = @加载动画框基础类\nicon = \"icon\\LoadingView.bmp\""
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n-keep class com.wang.avi.** { *; }\n-keep class com.wang.avi.indicators.** { *; }">
+{
+
+    # @ @m<DEFINE_CONTROL2> (加载动画框, LoadingView, @dt<加载动画框基础类>)
+
+    方法 最小宽度 <公开 属性读 类型 = 整数 注释 = "获取加载动画框所指定的最小宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLoadingView().getmMinWidth()
+    }
+
+    方法 最小宽度 <公开 属性写 注释 = "设置加载动画框的最小宽度.">
+    参数 宽度 <类型 = 整数>
+    {
+        @ GetLoadingView().setmMinWidth(@<宽度>);
+    }
+
+    方法 最小高度 <公开 属性读 类型 = 整数 注释 = "获取加载动画框所指定的最小高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLoadingView().getmMinHeight()
+    }
+
+    方法 最小高度 <公开 属性写 注释 = "设置加载动画框的最小高度.">
+    参数 高度 <类型 = 整数>
+    {
+        @ GetLoadingView().setmMinHeight(@<高度>);
+    }
+
+    方法 最大宽度 <公开 属性读 类型 = 整数 注释 = "获取加载动画框所指定的最大宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLoadingView().getmMaxWidth()
+    }
+
+    方法 最大宽度 <公开 属性写 注释 = "设置加载动画框的最大宽度.">
+    参数 宽度 <类型 = 整数>
+    {
+        @ GetLoadingView().setmMaxWidth(@<宽度>);
+    }
+
+    方法 最大高度 <公开 属性读 类型 = 整数 注释 = "获取加载动画框所指定的最大高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLoadingView().getmMaxHeight()
+    }
+
+    方法 最大高度 <公开 属性写 注释 = "设置加载动画框的最大高度.">
+    参数 高度 <类型 = 整数>
+    {
+        @ GetLoadingView().setmMaxHeight(@<高度>);
+    }
+
+    方法 动画颜色 <公开 属性读 类型 = 整数 注释 = "返回当前加载动画框所指定的动画颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLoadingView().getIndicatorColor()
+    }
+
+    方法 动画颜色 <公开 属性写 注释 = "指定当前加载动画框所使用的动画颜色.">
+    参数 颜色 <类型 = 整数>
+    {
+        @ GetLoadingView().setIndicatorColor(@<颜色>);
+    }
+
+    方法 动画样式 <公开 属性写 注释 = "指定当前加载动画框所使用的动画样式.">
+    参数 样式 <类型 = 加载动画框样式>
+    {
+        @ GetLoadingView().setIndicator((String)@<样式>);
+    }
+
+    方法 显示 <公开 注释 = "开始显示此指示器." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLoadingView().show()
+    }
+
+    方法 隐藏 <公开 注释 = "直接隐藏此指示器,即效果等同于窗口组件.可视 = 完全隐藏." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLoadingView().hide()
+    }
+}
+
+类 加载动画框样式 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本常量类包含了加载动画框的所有样式类型." @常量类 = 文本型>
+{
+    常量 横向脉冲球 <公开 值 = "BallPulseIndicator">
+    常量 网格脉冲球 <公开 值 = "BallGridPulseIndicator">
+    常量 旋转回形针 <公开 值 = "BallClipRotateIndicator">
+    常量 旋转脉冲回形 <公开 值 = "BallClipRotatePulseIndicator">
+    常量 翻转方块 <公开 值 = "SquareSpinIndicator">
+    常量 双向旋转回形针 <公开 值 = "BallClipRotateMultipleIndicator">
+    常量 横向旋转球 <公开 值 = "BallPulseRiseIndicator">
+    常量 旋转球 <公开 值 = "BallRotateIndicator">
+    常量 两端矩形跳动 <公开 值 = "CubeTransitionIndicator">
+    常量 正向圆形交叉 <公开 值 = "BallZigZagIndicator">
+    常量 反向圆形交叉 <公开 值 = "BallZigZagDeflectIndicator">
+    常量 空心圆交叉 <公开 值 = "BallTrianglePathIndicator">
+    常量 圆心扩散渐隐 <公开 值 = "BallScaleIndicator">
+    常量 规则线性波形 <公开 值 = "LineScaleIndicator">
+    常量 非规则线性波形 <公开 值 = "LineScalePartyIndicator">
+    常量 圆心多层扩散渐隐 <公开 值 = "BallScaleMultipleIndicator">
+    常量 波形跳动圆 <公开 值 = "BallPulseSyncIndicator">
+    常量 渐隐线性圆 <公开 值 = "BallBeatIndicator">
+    常量 两端规则线性波形 <公开 值 = "LineScalePulseOutIndicator">
+    常量 两端非规则线性波形 <公开 值 = "LineScalePulseOutRapidIndicator">
+    常量 空圆心放大 <公开 值 = "BallScaleRippleIndicator">
+    常量 多层空圆心放大 <公开 值 = "BallScaleRippleMultipleIndicator">
+    常量 圆形旋转渐隐 <公开 值 = "BallSpinFadeLoaderIndicator">
+    常量 条形旋转渐隐 <公开 值 = "LineSpinFadeLoaderIndicator">
+    常量 三角形翻转 <公开 值 = "TriangleSkewSpinIndicator">
+    常量 吃豆豆 <公开 值 = "PacmanIndicator">
+    常量 非规则网格脉冲球 <公开 值 = "BallGridBeatIndicator">
+    常量 半圆旋转 <公开 值 = "SemiCircleSpinIndicator">
+}

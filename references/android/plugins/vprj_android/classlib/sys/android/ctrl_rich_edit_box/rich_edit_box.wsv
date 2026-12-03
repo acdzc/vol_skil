@@ -1,0 +1,604 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.富文本编辑框 <注释 = "提供基于浏览器的一个丰富文本编辑框窗口组件">
+
+类 富文本编辑框 <公开 基础类 = 窗口组件 @安卓.窗口组件.布局配置 = "native_class = @富文本编辑框基础类\nicon = \"icon\\RichEditor.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (富文本编辑框, RichEditor,@dt<富文本编辑框基础类>)
+
+    方法 回退 <公开 注释 = "回退动作" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.undo();")
+    }
+
+    方法 重做 <公开 注释 = "重做动作" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.redo();")
+    }
+
+    方法 加粗 <公开 注释 = "文本加粗" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setBold();")
+    }
+
+    方法 倾斜 <公开 注释 = "文本倾斜" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setItalic();")
+    }
+
+    方法 下标 <公开 注释 = "文本下标" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setSubscript();")
+    }
+
+    方法 超级脚本 <公开 注释 = "设置超级脚本" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setSuperscript();")
+    }
+
+    方法 删除线 <公开 注释 = "设置删除线" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setStrikeThrough();")
+    }
+
+    方法 下划线 <公开 注释 = "设置下划线" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setUnderline();")
+    }
+
+    方法 置字体颜色 <公开 注释 = "设置字体颜色" @嵌入式方法 = "">
+    参数 颜色 <类型 = 整数 注释 = "可以用颜色类.XXX来设置参数" @默认值 = 颜色类.红色>
+    {
+        @ @sn<this>.GetRichEditor ().setTextColor(@<颜色>)
+    }
+
+    方法 置字体背景色 <公开 注释 = "设置字体背景色" @嵌入式方法 = "">
+    参数 颜色 <类型 = 整数 注释 = "可以用颜色类.XXX来设置参数" @默认值 = 颜色类.红色>
+    {
+        @ @sn<this>.GetRichEditor ().setTextBackgroundColor(@<颜色>)
+    }
+
+    方法 置字体大小 <公开 注释 = "设置字体大小" @嵌入式方法 = "">
+    参数 大小 <类型 = 整数 注释 = "字体单位px">
+    {
+        @ @sn<this>.GetRichEditor ().setFontSize(@<大小>)
+    }
+
+    方法 删除格式 <公开 注释 = "删除附加的格式" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.removeFormat();")
+    }
+
+    方法 置头部样式 <公开 @嵌入式方法 = "">
+    参数 头部样式 <类型 = 整数 注释 = "1.html标签为h1" 注释 = "2.html标签为h2" 注释 = "3.html标签为h3" 注释 = "4.html标签为h4" 注释 = "5.html标签为h5"
+            注释 = "6.html标签为h6">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setHeading('" + @<头部样式> + "');")
+    }
+
+    方法 增加缩进量 <公开 注释 = "向内缩进" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setIndent();")
+    }
+
+    方法 减少缩进量 <公开 注释 = "向外扩张" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setOutdent();")
+    }
+
+    方法 置左对齐 <公开 注释 = "设置向左对齐" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setJustifyLeft();")
+    }
+
+    方法 置居中 <公开 注释 = "设置居中" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setJustifyCenter();")
+    }
+
+    方法 置右对齐 <公开 注释 = "设置向右对齐" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setJustifyRight();")
+    }
+
+    方法 置块状引用 <公开 注释 = "设置块状引号引用" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setBlockquote();")
+    }
+
+    方法 置弹幕对齐 <公开 注释 = "设置弹幕对齐方式" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setBullets();")
+    }
+
+    方法 置数字对齐 <公开 注释 = "设置左边数字右边文字对齐方式，例如：1.XXXX" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setNumbers();")
+    }
+
+    方法 插入图片 <公开 注释 = "插入图片" @嵌入式方法 = "">
+    参数 地址 <类型 = 文本型 注释 = "url地址">
+    参数 初始设定 <类型 = 文本型 注释 = "获取不到时的初始设定">
+    参数 宽度 <类型 = 整数 注释 = "宽度，单位px" @默认值 = 300>
+    参数 高度 <类型 = 整数 注释 = "高度，单位px" @默认值 = 300>
+    {
+        @ @sn<this>.GetRichEditor ().insertImage(@<地址>,@<初始设定>,@<宽度>,@<高度>)
+    }
+
+    方法 插入视频 <公开 注释 = "插入视频" @嵌入式方法 = "">
+    参数 地址 <类型 = 文本型 注释 = "url地址">
+    参数 宽度 <类型 = 整数 注释 = "宽度，单位px" @默认值 = 300>
+    参数 高度 <类型 = 整数 注释 = "高度，单位px" @默认值 = 300>
+    {
+        @ @sn<this>.GetRichEditor ().insertVideo(@<地址> ,@<宽度>,@<高度>)
+    }
+
+    方法 插入音频 <公开 注释 = "插入音频" @嵌入式方法 = "">
+    参数 地址 <类型 = 文本型 注释 = "url地址">
+    {
+        @ @sn<this>.GetRichEditor ().insertAudio(@<地址>)
+    }
+
+    方法 插入网址链接 <公开 注释 = "插入网址链接" @嵌入式方法 = "">
+    参数 地址 <类型 = 文本型 注释 = "url地址">
+    参数 标题 <类型 = 文本型 注释 = "标题">
+    {
+        @ @sn<this>.GetRichEditor ().insertLink(@<地址>,@<标题>)
+    }
+
+    方法 插入待办事项 <公开 注释 = "插入待办事项标记" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().insertTodo()
+    }
+
+    方法 插入焦点 <公开 注释 = "获取当前焦点" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().focusEditor()
+    }
+
+    方法 清除焦点 <公开 注释 = "清除当前焦点" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().clearFocusEditor()
+    }
+
+    方法 置HTML内容 <公开 注释 = "设置HTML代码内容" @嵌入式方法 = "">
+    参数 内容 <类型 = 文本型>
+    {
+        @ @sn<this>.GetRichEditor ().setHtml(@<内容>)
+    }
+
+    方法 取HTML内容 <公开 属性读 类型 = 文本型 注释 = "获取HTML代码内容" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRichEditor ().getHtml()
+    }
+
+    方法 置编辑框字体颜色 <公开 注释 = "设置整个富文本编辑框字体颜色" @嵌入式方法 = "">
+    参数 颜色 <类型 = 整数>
+    {
+        @ @sn<this>.GetRichEditor ().setEditorFontColor(@<颜色>)
+    }
+
+    方法 置编辑框字体大小 <公开 注释 = "设置整个富文本编辑框字体大小" @嵌入式方法 = "">
+    参数 大小 <类型 = 整数 注释 = "字体单位px">
+    {
+        @ @sn<this>.GetRichEditor ().setEditorFontSize(@<大小>)
+    }
+
+    方法 置编辑框内边距 <公开 注释 = "设置整个富文本编辑框内边距" @嵌入式方法 = "">
+    参数 左 <类型 = 整数>
+    参数 上 <类型 = 整数>
+    参数 右 <类型 = 整数>
+    参数 下 <类型 = 整数>
+    {
+        @ @sn<this>.GetRichEditor ().setPadding(@<左>,@<上>,@<右>,@<下>)
+    }
+
+    方法 置编辑框背景图资源 <公开 注释 = "设置整个富文本编辑框背景图资源" @嵌入式方法 = "">
+    参数 资源id <类型 = 整数>
+    {
+        @ @sn<this>.GetRichEditor ().setBackgroundResource(@<资源id>)
+    }
+
+    方法 置编辑框背景图 <公开 注释 = "设置整个富文本编辑框的背景图" @嵌入式方法 = "">
+    参数 图片 <类型 = 可绘制资源 注释 = "图片地址">
+    {
+        @ @sn<this>.GetRichEditor ().setBackground(@<图片>)
+    }
+
+    方法 置编辑框背景图链接 <公开 注释 = "设置整个富文本编辑框背景图链接" @嵌入式方法 = "">
+    参数 地址 <类型 = 文本型 注释 = "url地址">
+    {
+        @ @sn<this>.GetRichEditor ().setBackground(@<地址>)
+    }
+
+    方法 置编辑框宽度 <公开 注释 = "设置整个富文本编辑框宽度" @嵌入式方法 = "">
+    参数 宽度 <类型 = 整数 注释 = "宽度,单位px">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setWidth('" + @<宽度> + "px');")
+    }
+
+    方法 置编辑框高度 <公开 注释 = "设置整个富文本编辑框高度" @嵌入式方法 = "">
+    参数 高度 <类型 = 整数 注释 = "高度,单位px">
+    {
+        @ @sn<this>.GetRichEditor ().exec("javascript:RE.setHeight('" + @<高度> + "px');")
+    }
+
+    方法 置编辑框默认显示文本 <公开 注释 = "设置整个富文本编辑框默认显示文本" @嵌入式方法 = "">
+    参数 文本 <类型 = 文本型 注释 = "显示内容">
+    {
+        @ @sn<this>.GetRichEditor ().setPlaceholder(@<文本>)
+    }
+
+    方法 置编辑框支持输入 <公开 注释 = "设置整个富文本编辑框是否支持输入" @嵌入式方法 = "">
+    参数 是否支持输入 <类型 = 逻辑型 注释 = "是否支持输入">
+    {
+        @ @sn<this>.GetRichEditor ().setInputEnabled(@<是否支持输入>)
+    }
+
+    方法 加载第三方css <公开 注释 = "设置整个富文本编辑框css文本内容" @嵌入式方法 = "">
+    参数 css文本内容 <类型 = 文本型 注释 = "css文本内容">
+    {
+        @ String jsCSSImport = "(function() {" +
+        @       "    var head  = document.getElementsByTagName(\"head\")[0];" +
+        @       "    var link  = document.createElement(\"link\");" +
+        @       "    link.rel  = \"stylesheet\";" +
+        @       "    link.type = \"text/css\";" +
+        @       "    link.href = \"" + @<css文本内容> + "\";" +
+        @       "    link.media = \"all\";" +
+        @       "    head.appendChild(link);" +
+        @       "}) ();";
+        @ @sn<this>.GetRichEditor ().exec("javascript:" + jsCSSImport + "")
+    }
+}
+
+类 富文本编辑框基础类 <公开 @输出名 = "RichEditor"
+        @安卓.外部资产 = "assets\\editor.html\nassets\\normalize.css\nassets\\rich_editor.js\nassets\\style.css"
+        @java.导入 = "android.annotation.SuppressLint\nandroid.annotation.TargetApi\nandroid.content.Context\nandroid.content.res.TypedArray\nandroid.graphics.Bitmap\nandroid.graphics.drawable.Drawable\nandroid.net.Uri\nandroid.os.Build\nandroid.text.TextUtils\nandroid.util.AttributeSet\nandroid.util.Log\nandroid.view.Gravity\nandroid.webkit.WebChromeClient\nandroid.webkit.WebResourceRequest\nandroid.webkit.WebView\nandroid.webkit.WebViewClient\nandroid.content.Context\nandroid.graphics.Bitmap\nandroid.graphics.BitmapFactory\nandroid.graphics.Canvas\nandroid.graphics.drawable.BitmapDrawable\nandroid.graphics.drawable.Drawable\nandroid.util.Base64\n\njava.io.ByteArrayOutputStream\n\n\n\njava.io.UnsupportedEncodingException\njava.net.URLEncoder\njava.util.ArrayList\njava.util.List\njava.util.Locale"
+        @安卓.权限需求 = 安卓权限.访问网络 @外部基础类 = "WebView" @安卓.编译时系统需求 = 24>
+{
+
+    # @begin
+    # public enum Type {
+    #     BOLD,
+    #     ITALIC,
+    #     SUBSCRIPT,
+    #     SUPERSCRIPT,
+    #     STRIKETHROUGH,
+    #     UNDERLINE,
+    #     H1,
+    #     H2,
+    #     H3,
+    #     H4,
+    #     H5,
+    #     H6,
+    #     ORDEREDLIST,
+    #     UNORDEREDLIST,
+    #     JUSTIFYCENTER,
+    #     JUSTIFYFULL,
+    #     JUSTIFYLEFT,
+    #     JUSTIFYRIGHT
+    #   }
+    #   public final String SETUP_HTML = "file:///android_asset/editor.html";
+    #   public final String CALLBACK_SCHEME = "re-callback://";
+    #   public final String STATE_SCHEME = "re-state://";
+    #   public boolean isReady = false;
+    #   public String mContents;
+    #   public OnTextChangeListener mTextChangeListener;
+    #   public OnDecorationStateListener mDecorationStateListener;
+    #   public AfterInitialLoadListener mLoadListener;
+    #   protected EditorWebViewClient createWebviewClient() {
+    #     return new EditorWebViewClient();
+    #   }
+    #   public void setOnTextChangeListener(OnTextChangeListener listener) {
+    #     mTextChangeListener = listener;
+    #   }
+    #   public void setOnDecorationChangeListener(OnDecorationStateListener listener) {
+    #     mDecorationStateListener = listener;
+    #   }
+    #   public void setOnInitialLoadListener(AfterInitialLoadListener listener) {
+    #     mLoadListener = listener;
+    #   }
+    #   public interface OnTextChangeListener {
+    #     void onTextChange(String text);
+    #   }
+    #   public interface OnDecorationStateListener {
+    #     void onStateChangeListener(String text, List<Type> types);
+    #   }
+    #   public interface AfterInitialLoadListener {
+    #     void onAfterInitialLoad(boolean isReady);
+    #   }
+    #   public RichEditor(Context context) {
+    #     this(context, null);
+    #   }
+    #   public RichEditor(Context context, AttributeSet attrs) {
+    #     this(context, attrs, android.R.attr.webViewStyle);
+    #   }
+    #   @SuppressLint("SetJavaScriptEnabled")
+    #   public RichEditor(Context context, AttributeSet attrs, int defStyleAttr) {
+    #     super(context, attrs, defStyleAttr);
+    #     setVerticalScrollBarEnabled(false);
+    #     setHorizontalScrollBarEnabled(false);
+    #     getSettings().setJavaScriptEnabled(true);
+    #     setWebChromeClient(new WebChromeClient());
+    #     setWebViewClient(createWebviewClient());
+    #     loadUrl(SETUP_HTML);
+    #     applyAttributes(context, attrs);
+    #   }
+    #   private void applyAttributes(Context context, AttributeSet attrs) {
+    #     final int[] attrsArray = new int[]{
+    #       android.R.attr.gravity
+    #     };
+    #     TypedArray ta = context.obtainStyledAttributes(attrs, attrsArray);
+    #     int gravity = ta.getInt(0, NO_ID);
+    #     switch (gravity) {
+    #       case Gravity.LEFT:
+    #         exec("javascript:RE.setTextAlign(\"left\")");
+    #         break;
+    #       case Gravity.RIGHT:
+    #         exec("javascript:RE.setTextAlign(\"right\")");
+    #         break;
+    #       case Gravity.TOP:
+    #         exec("javascript:RE.setVerticalAlign(\"top\")");
+    #         break;
+    #       case Gravity.BOTTOM:
+    #         exec("javascript:RE.setVerticalAlign(\"bottom\")");
+    #         break;
+    #       case Gravity.CENTER_VERTICAL:
+    #         exec("javascript:RE.setVerticalAlign(\"middle\")");
+    #         break;
+    #       case Gravity.CENTER_HORIZONTAL:
+    #         exec("javascript:RE.setTextAlign(\"center\")");
+    #         break;
+    #       case Gravity.CENTER:
+    #         exec("javascript:RE.setVerticalAlign(\"middle\")");
+    #         exec("javascript:RE.setTextAlign(\"center\")");
+    #         break;
+    #     }
+    #     ta.recycle();
+    #   }
+    #   private String convertHexColorString(int color) {
+    #     return String.format("#%06X", (0xFFFFFF & color));
+    #   }
+    #   public void exec(final String trigger) {
+    #     if (isReady) {
+    #       load(trigger);
+    #     } else {
+    #       postDelayed(new Runnable() {
+    #         @Override
+    #         public void run() {
+    #           exec(trigger);
+    #         }
+    #       }, 100);
+    #     }
+    #   }
+    #   private void load(String trigger) {
+    #     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+    #       evaluateJavascript(trigger, null);
+    #     } else {
+    #       loadUrl(trigger);
+    #     }
+    #   }
+    #   private void callback(String text) {
+    #     mContents = text.replaceFirst(CALLBACK_SCHEME, "");
+    #     if (mTextChangeListener != null) {
+    #       mTextChangeListener.onTextChange(mContents);
+    #     }
+    #   }
+    #   private void stateCheck(String text) {
+    #     String state = text.replaceFirst(STATE_SCHEME, "").toUpperCase(Locale.ENGLISH);
+    #     List<Type> types = new ArrayList<>();
+    #     for (Type type : Type.values()) {
+    #       if (TextUtils.indexOf(state, type.name()) != -1) {
+    #         types.add(type);
+    #       }
+    #     }
+    #     if (mDecorationStateListener != null) {
+    #       mDecorationStateListener.onStateChangeListener(state, types);
+    #     }
+    #   }
+    #   public void setHtml(String contents) {
+    #     if (contents == null) {
+    #       contents = "";
+    #     }
+    #     try {
+    #       exec("javascript:RE.setHtml('" + URLEncoder.encode(contents, "UTF-8") + "');");
+    #     } catch (UnsupportedEncodingException e) {
+    #     }
+    #     mContents = contents;
+    #   }
+    #   public String getHtml() {
+    #     return mContents;
+    #   }
+    #   public void setEditorFontColor(int color) {
+    #     String hex = convertHexColorString(color);
+    #     exec("javascript:RE.setBaseTextColor('" + hex + "');");
+    #   }
+    #   public void setEditorFontSize(int px) {
+    #     exec("javascript:RE.setBaseFontSize('" + px + "px');");
+    #   }
+    #   @Override
+    #   public void setPadding(int left, int top, int right, int bottom) {
+    #     super.setPadding(left, top, right, bottom);
+    #     exec("javascript:RE.setPadding('" + left + "px', '" + top + "px', '" + right + "px', '" + bottom + "px');");
+    #   }
+    #   @Override
+    #   public void setPaddingRelative(int start, int top, int end, int bottom) {
+    #     setPadding(start, top, end, bottom);
+    #   }
+    #   public void setEditorBackgroundColor(int color) {
+    #     setBackgroundColor(color);
+    #   }
+    #   @Override
+    #   public void setBackgroundColor(int color) {
+    #     super.setBackgroundColor(color);
+    #   }
+    #   @Override
+    #   public void setBackgroundResource(int resid) {
+    #     Bitmap bitmap = decodeResource(getContext(), resid);
+    #     String base64 = toBase64(bitmap);
+    #     bitmap.recycle();
+    #     exec("javascript:RE.setBackgroundImage('url(data:image/png;base64," + base64 + ")');");
+    #   }
+    #   @Override
+    #   public void setBackground(Drawable background) {
+    #     Bitmap bitmap = toBitmap(background);
+    #     String base64 = toBase64(bitmap);
+    #     bitmap.recycle();
+    #     exec("javascript:RE.setBackgroundImage('url(data:image/png;base64," + base64 + ")');");
+    #   }
+    #   public void setBackground(String url) {
+    #     exec("javascript:RE.setBackgroundImage('url(" + url + ")');");
+    #   }
+    #   public void setPlaceholder(String placeholder) {
+    #     exec("javascript:RE.setPlaceholder('" + placeholder + "');");
+    #   }
+    #   public void setInputEnabled(Boolean inputEnabled) {
+    #     exec("javascript:RE.setInputEnabled(" + inputEnabled + ")");
+    #   }
+    #   public void loadCSS(String cssFile) {
+    #     String jsCSSImport = "(function() {" +
+    #       "    var head  = document.getElementsByTagName(\"head\")[0];" +
+    #       "    var link  = document.createElement(\"link\");" +
+    #       "    link.rel  = \"stylesheet\";" +
+    #       "    link.type = \"text/css\";" +
+    #       "    link.href = \"" + cssFile + "\";" +
+    #       "    link.media = \"all\";" +
+    #       "    head.appendChild(link);" +
+    #       "}) ();";
+    #     exec("javascript:" + jsCSSImport + "");
+    #   }
+    #   public void setTextColor(int color) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     String hex = convertHexColorString(color);
+    #     exec("javascript:RE.setTextColor('" + hex + "');");
+    #   }
+    #   public void setTextBackgroundColor(int color) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     String hex = convertHexColorString(color);
+    #     exec("javascript:RE.setTextBackgroundColor('" + hex + "');");
+    #   }
+    #   public void setFontSize(int fontSize) {
+    #     if (fontSize > 7 || fontSize < 1) {
+    #       Log.e("RichEditor", "Font size should have a value between 1-7");
+    #     }
+    #     exec("javascript:RE.setFontSize('" + fontSize + "');");
+    #   }
+    #   public void insertImage(String url, String alt) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertImage('" + url + "', '" + alt + "');");
+    #   }
+    #   public void insertImage(String url, String alt, int width) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertImageW('" + url + "', '" + alt + "','" + width + "');");
+    #   }
+    #   public void insertImage(String url, String alt, int width, int height) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertImageWH('" + url + "', '" + alt + "','" + width + "', '" + height + "');");
+    #   }
+    #   public void insertVideo(String url) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertVideo('" + url + "');");
+    #   }
+    #   public void insertVideo(String url, int width) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertVideoW('" + url + "', '" + width + "');");
+    #   }
+    #   public void insertVideo(String url, int width, int height) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertVideoWH('" + url + "', '" + width + "', '" + height + "');");
+    #   }
+    #   public void insertAudio(String url) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertAudio('" + url + "');");
+    #   }
+    #   public void insertYoutubeVideo(String url) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertYoutubeVideo('" + url + "');");
+    #   }
+    #   public void insertYoutubeVideo(String url, int width) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertYoutubeVideoW('" + url + "', '" + width + "');");
+    #   }
+    #   public void insertYoutubeVideo(String url, int width, int height) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertYoutubeVideoWH('" + url + "', '" + width + "', '" + height + "');");
+    #   }
+    #   public void insertLink(String href, String title) {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.insertLink('" + href + "', '" + title + "');");
+    #   }
+    #   public void insertTodo() {
+    #     exec("javascript:RE.prepareInsert();");
+    #     exec("javascript:RE.setTodo('" + getCurrentTime() + "');");
+    #   }
+    #   public void focusEditor() {
+    #     requestFocus();
+    #     exec("javascript:RE.focus();");
+    #   }
+    #   public void clearFocusEditor() {
+    #     exec("javascript:RE.blurFocus();");
+    #   }
+    #   public static String toBase64(Bitmap bitmap) {
+    #     ByteArrayOutputStream baos = new ByteArrayOutputStream();
+    #     bitmap.compress(Bitmap.CompressFormat.PNG, 100, baos);
+    #     byte[] bytes = baos.toByteArray();
+    #     return Base64.encodeToString(bytes, Base64.NO_WRAP);
+    #   }
+    #   public static Bitmap toBitmap(Drawable drawable) {
+    #     if (drawable instanceof BitmapDrawable) {
+    #       return ((BitmapDrawable) drawable).getBitmap();
+    #     }
+    #     int width = drawable.getIntrinsicWidth();
+    #     width = width > 0 ? width : 1;
+    #     int height = drawable.getIntrinsicHeight();
+    #     height = height > 0 ? height : 1;
+    #     Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+    #     Canvas canvas = new Canvas(bitmap);
+    #     drawable.setBounds(0, 0, canvas.getWidth(), canvas.getHeight());
+    #     drawable.draw(canvas);
+    #     return bitmap;
+    #   }
+    #   public static Bitmap decodeResource(Context context, int resId) {
+    #     return BitmapFactory.decodeResource(context.getResources(), resId);
+    #   }
+    #   public static long getCurrentTime() {
+    #     return System.currentTimeMillis();
+    #   }
+    #   protected class EditorWebViewClient extends WebViewClient {
+    #     @Override
+    #     public void onPageFinished(WebView view, String url) {
+    #       isReady = url.equalsIgnoreCase(SETUP_HTML);
+    #       if (mLoadListener != null) {
+    #         mLoadListener.onAfterInitialLoad(isReady);
+    #       }
+    #     }
+    #     @Override
+    #     public boolean shouldOverrideUrlLoading(WebView view, String url) {
+    #       String decode = Uri.decode(url);
+    #       if (TextUtils.indexOf(url, CALLBACK_SCHEME) == 0) {
+    #         callback(decode);
+    #         return true;
+    #       } else if (TextUtils.indexOf(url, STATE_SCHEME) == 0) {
+    #         stateCheck(decode);
+    #         return true;
+    #       }
+    #       return super.shouldOverrideUrlLoading(view, url);
+    #     }
+    #     @TargetApi(Build.VERSION_CODES.LOLLIPOP)
+    #     @Override
+    #     public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+    #       final String url = request.getUrl().toString();
+    #       String decode = Uri.decode(url);
+    #       if (TextUtils.indexOf(url, CALLBACK_SCHEME) == 0) {
+    #         callback(decode);
+    #         return true;
+    #       } else if (TextUtils.indexOf(url, STATE_SCHEME) == 0) {
+    #         stateCheck(decode);
+    #         return true;
+    #       }
+    #       return super.shouldOverrideUrlLoading(view, request);
+    #     }
+    #   }
+    # @end
+}

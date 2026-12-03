@@ -1,0 +1,490 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.TTS语音
+
+类 TTS创建事件类 <公开 注释 = "本类用于接收TTS文字转语音创建结果事件." @文档 = "category = \"辅助类\""
+        @java.后缀文本 = "implements android.speech.tts.TextToSpeech.OnInitListener">
+{
+
+    # @begin
+    # @Override public void onInit(int status) {
+    #     @<创建结果>(status);}
+    # @end
+
+    方法 创建结果 <公开 定义事件 类型 = 整数 注释 = "TTS文字转语音被创建后响应此事件">
+    参数 结果代码 <类型 = TTS返回代码 注释 = "为“TTS返回代码.成功”或“TTS返回代码.失败”">
+}
+
+类 TTS文字转语音类 <公开 注释 = "本类用于将文字合成为语音，用于播放或者保存成音频文件。" 注释 = "每个实例需要完成初始化后才能使用，创建本类实例时应当调用TTS创建监听来收到创建反馈。"
+        注释 = "每个实例用完后都应当调用“释放()”的方法来释放引擎所使用的资源。" 编辑时信息 = "10CEB4, 0, 0, 0" @别名 = "android.speech.tts.TextToSpeech" @禁止创建对象 = 真
+        @禁止继承 = 真 @安卓.编译时系统需求 = 21
+        @安卓.附加清单 = "<\\@manifest>\n<queries>\n    <intent>\n        <action android:name=\"android.intent.action.TTS_SERVICE\" />\n    </intent>\n</queries>\n</@manifest>">
+{
+    方法 默认引擎 <公开 静态 属性读 类型 = 文本型 注释 = "获取默认语音合成引擎的包名." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    {
+        @ @<欲操作本对象>.getDefaultEngine()
+    }
+
+    方法 是否正在播放 <公开 静态 属性读 类型 = 逻辑型 注释 = "检查TTS引擎是否处于说话状态." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    {
+        @ @<欲操作本对象>.isSpeaking()
+    }
+
+    方法 最大支持文本长度 <公开 静态 属性读 类型 = 整数 注释 = "一次合成语音的文字最大限制文本长度,如果文字太多可以分几次进行合成." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    {
+        @ return @<欲操作本对象>.getMaxSpeechInputLength();
+    }
+
+    方法 创建 <公开 静态 类型 = TTS文字转语音类 注释 = "使用系统默认引擎创建实例,如果引擎未开始运行会自动初始化该引擎." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓窗口环境 注释 = "提供上下文窗口环境">
+    参数 创建事件 <类型 = TTS创建事件类 注释 = "用于接收本次创建的结果">
+    {
+        @ new android.speech.tts.TextToSpeech(@<环境对象>, @<创建事件>)
+    }
+
+    方法 创建2 <公开 静态 类型 = TTS文字转语音类 注释 = "使用指定引擎创建实例,如果引擎未开始运行会自动初始化该引擎." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓窗口环境 注释 = "提供上下文窗口环境">
+    参数 创建事件 <类型 = TTS创建事件类 注释 = "用于接收本次创建的结果">
+    参数 引擎名称 <类型 = 文本型 注释 = "提供自定义引擎的名称">
+    {
+        @ new android.speech.tts.TextToSpeech(@<环境对象>, @<创建事件>,@<引擎名称>)
+    }
+
+    方法 映射耳标 <公开 静态 类型 = TTS返回代码 注释 = "添加一个耳标将其与声音文件映射,后续可使用\"播放耳标()\"的方法来播放." 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\""
+            @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 耳标名称 <类型 = 文本型 注释 = "要添加的耳标名称，如：\"[tick]\"。">
+    参数 文件对象 <类型 = 文件名类 注释 = "该映射所指向的声音文件对象">
+    {
+        @ @<欲操作本对象>.addEarcon(@<耳标名称>, @<文件对象>)
+    }
+
+    方法 映射文件 <公开 静态 类型 = TTS返回代码 注释 = "添加音频文件的映射,后续可以使用\"播放()\"的方法来播放该映射." 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\"" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 映射名称 <类型 = 文本型 注释 = "所添加的映射名称，如：\"映射1\"">
+    参数 文件对象 <类型 = 文件名类 注释 = "该映射所指向的声音文件对象">
+    {
+        @ @<欲操作本对象>.addSpeech((CharSequence)@<映射名称>, @<文件对象>)
+    }
+
+    方法 映射文件2 <公开 静态 类型 = TTS返回代码 注释 = "添加音频文件的映射,后续可以使用\"播放()\"的方法来播放该映射." 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\""
+            @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 映射名称 <类型 = 文本型 注释 = "所添加的映射名称，如：\"映射1\"">
+    参数 文件路径 <类型 = 文本型 注释 = "该映射所指向的声音文件对象，如：\"/sdcard/mysounds/hello.wav\"">
+    {
+        @ @<欲操作本对象>.addSpeech((CharSequence)@<映射名称>, @<文件路径>)
+    }
+
+    方法 取引擎信息列表 <公开 静态 类型 = TTS引擎信息列表类 注释 = "获取系统已安装的合成引擎信息列表." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    {
+        @ @<欲操作本对象>.getEngines()
+    }
+
+    方法 取可用语言 <公开 静态 类型 = 语言区域数据集类 注释 = "获取所有可用的发音对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    {
+        @ @<欲操作本对象>.getAvailableLanguages()
+    }
+
+    方法 取当前发音特征 <公开 静态 类型 = TTS发音特征类 注释 = "获取当前使用的发音对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    {
+        @ @<欲操作本对象>.getVoice()
+    }
+
+    方法 取默认发音特征 <公开 静态 类型 = TTS发音特征类 注释 = "获取引擎默认使用的发音对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    {
+        @ @<欲操作本对象>.getDefaultVoice()
+    }
+
+    方法 取可用发音特征 <公开 静态 类型 = TTS发音特征数据集类 注释 = "获取当前引擎中所有可用的发音数据集." 注释 = "引擎可以为每个国家/地区添加多个发音对象,每个对象可以拥有不同的功能集." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    {
+        @ @<欲操作本对象>.getVoices()
+    }
+
+    方法 语言是否可用 <公开 静态 类型 = TTS语言支持类型 注释 = "检查是否支持指定的语言." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 语言名称 <类型 = 语言区域类 注释 = "要检查的语言区域">
+    {
+        @ @<欲操作本对象>.isLanguageAvailable()
+    }
+
+    方法 播放耳标 <公开 静态 类型 = TTS返回代码 注释 = "播放\"添加耳标()\"方法映射的音频文件." 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\"" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 耳标名称 <类型 = 文本型 注释 = "该耳标名称来自\"添加耳标()\"或\"添加耳标2()\"中的名称.">
+    参数 列队策略 <类型 = TTS列队策略 注释 = "本次请求的列队策略" "">
+    参数 附加数据 <类型 = 数据包类 注释 = "要向引擎中添加的数据,可用参考TTS引擎类中的常量." 注释 = "允许空对象." @默认值 = 空对象>
+    参数 请求标识符 <类型 = 文本型 注释 = "此请求的唯一标识符">
+    {
+        @ @<欲操作本对象>.playEarcon(@<耳标名称>,@<列队策略>,@<附加数据>,@<请求标识符>)
+    }
+
+    方法 播放无声语音 <公开 静态 类型 = TTS返回代码 注释 = "播放一段指定长度的无声音频,可用于不同请求之间的停顿." 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\"" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 持续时间 <类型 = 长整数 注释 = "无声音频持续时间,单位:毫秒">
+    参数 列队策略 <类型 = TTS列队策略 注释 = "此请求的列队策略">
+    参数 请求标识符 <类型 = 文本型 注释 = "此请求的唯一标识符">
+    {
+        @ @<欲操作本对象>.playSilentUtterance(@<持续时间>,@<列队策略>,@<请求标识符>)
+    }
+
+    方法 置语言类型 <公开 静态 类型 = TTS语言支持类型 注释 = "设置TTS引擎合成语音所使用的语言." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 语言名称 <类型 = 语言区域类 注释 = "引擎合成语音所使用语言类型">
+    {
+        @ @<欲操作本对象>.setLanguage(@<语言名称>)
+    }
+
+    方法 置进度监听对象 <公开 静态 类型 = TTS返回代码 注释 = "设置一个用于监听并接收文字转语音合成进度事件的监听器对象." 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\""
+            编辑时信息 = "37FFC, 0, 0, 0" @禁止流程检查 = 真 @安卓.编译时系统需求 = 26>
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 监听器对象 <类型 = TTS进度监听类 注释 = "用来监听语音合成进度的监听器对象" 编辑时信息 = "37FFC, 0, 0, 0" @常量参数 = 真>
+    {
+        @ android.speech.tts.UtteranceProgressListener mlistener = new android.speech.tts.UtteranceProgressListener(){
+        @     @Override public void onAudioAvailable(String utteranceId, byte[] audio) {
+        @         @<监听器对象.正在缓存>(utteranceId,audio);     }
+        @     @Override public void onBeginSynthesis(String utteranceId, int sampleRateInHz, int audioFormat, int channelCount) {
+        @         @<监听器对象.开始合成>(utteranceId,sampleRateInHz,audioFormat,channelCount);     }
+        @     @Override public void onDone(String utteranceId) {
+        @         @<监听器对象.处理完毕>(utteranceId);    }
+        @     @Override public void onError(String utteranceId){} //API18已弃用方法
+        @     @Override public void onError(String utteranceId, int errorCode) {
+        @         @<监听器对象.发生错误>(utteranceId,errorCode);    }
+        @     @Override public void onRangeStart(String utteranceId, int start, int end, int frame) {
+        @         @<监听器对象.区间播放开始>(utteranceId,start,end,frame);   }
+        @     @Override public void onStart(String utteranceId) {
+        @         @<监听器对象.开始处理>(utteranceId);  }
+        @     @Override public void onStop(String utteranceId, boolean interrupted) {
+        @         @<监听器对象.停止处理>(utteranceId,interrupted); }
+        @ };
+        @ return @<欲操作本对象>.setOnUtteranceProgressListener(mlistener);
+    }
+
+    方法 置发音语调 <公开 静态 类型 = TTS返回代码 注释 = "设置合成返回音频的语调." 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\"" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 语调 <类型 = 小数 注释 = "正常音调为1.0." 注释 = "注意:越高声音越细,越低声音越粗.">
+    {
+        @ @<欲操作本对象>.setPitch((float)@<语调>);
+    }
+
+    方法 置发音语速 <公开 静态 类型 = TTS返回代码 注释 = "设置语音合成功能的发音语速" 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\"" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 语速 <类型 = 小数 注释 = "正常语速为1.0." 注释 = "如:0.5表示一半语速,2.0表示2倍语速,以此类推.">
+    {
+        @ @<欲操作本对象>.setSpeechRate((float)@<语速>);
+    }
+
+    方法 置发音对象 <公开 静态 类型 = TTS返回代码 注释 = "设置语音合成所使用的发音对象." 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\"" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 语音对象 <类型 = TTS发音特征类>
+    {
+        @ @<欲操作本对象>.setVoice(@<语音对象>)
+    }
+
+    方法 销毁 <公开 静态 注释 = "销毁语音合成对象并释放引擎所使用的资源." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    {
+        @ @<欲操作本对象>.shutdown()
+    }
+
+    方法 播放 <公开 静态 类型 = TTS返回代码 注释 = "合成指定文字并播放." 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\"" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 合成文字 <类型 = 文本型 注释 = "准备合成语音的文字内容" 注释 = "注意:要合成的文本总长度不能超过\"最大支持文本长度\"属性取出来的值.">
+    参数 列队策略 <类型 = TTS列队策略 注释 = "此请求的列队策略">
+    参数 附加数据 <类型 = 数据包类 注释 = "附加到引擎中的数据." 注释 = "TTS引擎类中的三个常量可以用,分别是:键_音频流类型、键_从左到右平移、键_发音音量" 注释 = "允许设置空对象">
+    参数 请求标识符 <类型 = 文本型 注释 = "唯一请求标识符">
+    {
+        @ @<欲操作本对象>.speak(@<合成文字>,@<列队策略>,@<附加数据>,@<请求标识符>)
+    }
+
+    方法 停止 <公开 静态 类型 = TTS返回代码 注释 = "中断当前所有正在进行的播放语音或者合成文件请求列队" 返回值注释 = "返回\"TTS返回代码.成功\"或\"TTS返回代码.失败\"" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    {
+        @ @<欲操作本对象>.stop()
+    }
+
+    方法 合成并写入文件 <公开 静态 类型 = TTS返回代码 注释 = "将指定的文字转换成语音并保存到文件。" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 合成文字 <类型 = 文本型 注释 = "要合成语音文件的内容">
+    参数 附加数据 <类型 = 数据包类 注释 = "传入特定参数到合成引擎." 注释 = "参数键必须使用引擎的名称作为前缀,例如:"
+            注释 = "使用\"com.voldp.engine_foo\"或\"com.voldp.engine:bar\"键传入给\"com.voldp.engine\"的引擎,键值不能为空." 注释 = "允许空对象">
+    参数 保存文件 <类型 = 文件名类 注释 = "要写入音频数据的文件名类.">
+    参数 请求标识符 <类型 = 文本型 注释 = "唯一请求标识符">
+    {
+        @ @<欲操作本对象>.synthesizeToFile(@<合成文字>,@<附加数据>,@<保存文件>,@<请求标识符>)
+    }
+
+    方法 合成并写入文件_异步 <公开 静态 注释 = "将指定的文字转换成语音并保存到文件。" 注释 = "注意:该方法为异步执行,建议设置进度监听对象以监听其完成情况." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS文字转语音类>
+    参数 欲合成文字 <类型 = 文本型 注释 = "要合成语音文件的内容">
+    参数 附加数据 <类型 = 数据包类 注释 = "传入特定参数到合成引擎." 注释 = "参数键必须使用引擎的名称作为前缀,例如:"
+            注释 = "使用\"com.voldp.engine_foo\"或\"com.voldp.engine:bar\"键传入给\"com.voldp.engine\"的引擎,键值不能为空." 注释 = "允许空对象">
+    参数 文件描述符 <类型 = 安卓文件描述符类 注释 = "要写入音频数据的文件描述符类.">
+    参数 请求标识符 <类型 = 文本型 注释 = "唯一请求标识符">
+    {
+        @ @<欲操作本对象>.synthesizeToFile(@<欲合成文字>,@<附加数据>,@<文件描述符>,@<请求标识符>)
+    }
+}
+
+类 TTS引擎类 <公开 注释 = "本类封装了TTS引擎所需要的各个常量" @文档 = "category = \"辅助类\"">
+{
+    常量 活动_校验资源 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.ACTION_CHECK_TTS_DATA
+            注释 = "活动操作：从平台TTS引擎启动活动，以验证系统上资源文件的正确安装和可用性。" 注释 = "完成后将返回以下代码之一：校验_安装成功，校验_安装失败" 注释 = "此外还将收到额外数据：附加_可用的语音、附加_不可用语音">
+    常量 活动_示例文本 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.ACTION_GET_SAMPLE_TEXT 注释 = "活动意图，以获得一些示例文本，以用于演示TTS。"
+            注释 = "活动结果可能包含：附加_文本样例">
+    常量 活动_启动资源 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA
+            注释 = "活动操作：触发平台TTS引擎，启动在设备上安装TTS操作所需的资源文件的活动。">
+    常量 活动_提醒更改 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.ACTION_TTS_DATA_INSTALLED
+            注释 = "广播行动：广播以指示可用语言或/及其特性列表中的更改。 常量值：\"android.speech.tts.engine\"。">
+    常量 校验_数据错误 <公开 类型 = 整数 值 = @android.speech.tts.TextToSpeech.Engine.CHECK_VOICE_DATA_BAD_DATA 注释 = "API18已弃用。请改用“校验_安装失败”。">
+    常量 校验_安装失败 <公开 类型 = 整数 值 = @android.speech.tts.TextToSpeech.Engine.CHECK_VOICE_DATA_FAIL
+            注释 = "当“活动_校验资源”校验TTS引擎使用的资源的安装状态时，指示失败。">
+    常量 校验_缺少资源 <公开 类型 = 整数 值 = @android.speech.tts.TextToSpeech.Engine.CHECK_VOICE_DATA_MISSING_DATA
+            注释 = "API18已弃用。请改用“校验_安装失败”。">
+    常量 校验_缺少储存卷 <公开 类型 = 整数 值 = @android.speech.tts.TextToSpeech.Engine.CHECK_VOICE_DATA_MISSING_VOLUME
+            注释 = "API18已弃用。请改用“校验_安装失败”。">
+    常量 校验_安装成功 <公开 类型 = 整数 值 = @android.speech.tts.TextToSpeech.Engine.CHECK_VOICE_DATA_PASS
+            注释 = "当“活动_校验资源”校验TTS引擎使用的资源的安装状态时，指示成功。">
+    常量 校验_默认音频流 <公开 类型 = 整数 值 = @android.speech.tts.TextToSpeech.Engine.DEFAULT_STREAM 注释 = "播放合成语音时使用的默认音频流。">
+    常量 附加_可用的语音 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.EXTRA_AVAILABLE_VOICES
+            注释 = "通过“活动_校验资源”结果接收到的额外信息，返回文字转语音引擎的数据列表中可用的声音。">
+    常量 附加_校验数据 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.EXTRA_CHECK_VOICE_DATA_FOR
+            注释 = "API18已弃用。附加信息与“活动_校验资源”一起发送。其中调用者通过文字转语音引擎提示发送感兴趣的声音数据列表。每个声音包含：语言-国家/区域-变体，其中国家和变体是可选的（即：“zh”或“zh_cn”）。">
+    常量 附加_文本样例 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.EXTRA_SAMPLE_TEXT
+            注释 = "通过“活动_校验资源”结果接收到的额外信息，其中文字转语音引擎返回来自所请求语音的附加文本。">
+    常量 附加_安装数据 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.EXTRA_TTS_DATA_INSTALLED
+            注释 = "API18已弃用。通过“活动_校验资源”结果接收到的额外信息，它指示是否成功安装了合成引擎的数据文件。安装是以ACTION_CHECK_TTS_DATA意图启动的。这个附加值可能是TextToSpeech#SUCCESS 和 TextToSpeech#ERROR中的一种">
+    常量 附加_不可用语音 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.EXTRA_UNAVAILABLE_VOICES
+            注释 = "通过“活动_校验资源”结果接收到的额外信息，其中文字转语音引擎返回所有不可用声音的数据列表。每个声音包含：语言-国家/区域-变体，其中国家和变体是可选的（即：“zh”或“zh_cn”）。">
+    常量 附加_语音数据目录 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.EXTRA_VOICE_DATA_FILES
+            注释 = "API18已弃用。通过“活动_校验资源”结果接收到的额外信息，其中文字转语音引擎指定其资源路径下的文件名。">
+    常量 附加_目录信息 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.EXTRA_VOICE_DATA_FILES_INFO
+            注释 = "API18已弃用。通过“活动_校验资源”结果接收到的额外信息，其中文字转语音引擎指定与每个资源文件关联的区域。">
+    常量 附加_根路径 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.EXTRA_VOICE_DATA_ROOT_DIRECTORY
+            注释 = "API18已弃用。通过“活动_校验资源”结果接收到的额外信息，其中文字转语音引擎指定资源路径，它可用被语言包使用，以便找出放置数据的位置。">
+    常量 启动服务 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE 注释 = "启动TTS服务的意图。">
+    常量 键_合成特征 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_EMBEDDED_SYNTHESIS
+            注释 = "特征键。API21已启用。请调用TTS文字转语音类.取可用语音()，找到合适的语音并将其传递给TTS文字转语音类.置语音(TTS语音类)。">
+    常量 键_网络重试次数 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NETWORK_RETRIES_COUNT
+            注释 = "功能键，为请求设置网络重试次数。">
+    常量 键_网络合成特征 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NETWORK_SYNTHESIS
+            注释 = "网络合成特征键。API21已弃用。请调用TTS文字转语音类.取可用语音()，找到合适的语音并将其传递给TTS文字转语音类.置语音(TTS语音类)。">
+    常量 键_网络超时 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NETWORK_TIMEOUT_MS 注释 = "功能键，为请求设置网络超时。">
+    常量 键_需要额外数据 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED
+            注释 = "功能键，表明语音可能需要下载额外的数据才能完全功能。">
+    常量 键_从左到右平移 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.KEY_PARAM_PAN 注释 = "参数键，以指定如何在说话文本时从左到右平移语音。">
+    常量 键_语音标记 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.KEY_PARAM_SESSION_ID 注释 = "参数键，指定音频会话标识符">
+    常量 键_音频流类型 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.KEY_PARAM_STREAM 注释 = "参数键，指定在朗读文本或播放文件时要使用的音频流类型。">
+    常量 键_监听标记 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID
+            注释 = "参数键，用于识别调用TTS进度监听类中正在朗读、合成等标记。">
+    常量 键_发音音量 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.KEY_PARAM_VOLUME
+            注释 = "参数键，用于指定当前朗读所使用流类型卷的语音音量。卷的值应当是0-1之间的小数，0表示静音，1表示最大（默认值）。">
+    常量 键_自身信息名称 <公开 类型 = 文本型 值 = @android.speech.tts.TextToSpeech.Engine.SERVICE_META_DATA
+            注释 = "语音引擎文本发布有关其自身信息的名称，此元数据应引用包含<tts engine>标记的XML资源。">
+}
+
+类 TTS引擎信息类 <公开 注释 = "本类封装了文字转语音引擎所需要的信息，请参考“文字转语音.取引擎信息()”" @别名 = "android.speech.tts.TextToSpeech.EngineInfo" @禁止创建对象 = 真
+        @禁止继承 = 真>
+{
+    方法 引擎图标 <公开 静态 属性读 类型 = 整数 注释 = "获取引擎信息图标ID" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS引擎信息类>
+    {
+        @ @<欲操作本对象>.icon
+    }
+
+    方法 引擎图标 <公开 静态 属性写 注释 = "设置引擎信息图标ID">
+    参数 欲操作本对象 <类型 = TTS引擎信息类>
+    参数 图标 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.icon = @<图标>;
+    }
+
+    方法 引擎包名 <公开 静态 属性读 类型 = 文本型 注释 = "获取引擎信息包名" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS引擎信息类>
+    {
+        @ @<欲操作本对象>.name
+    }
+
+    方法 引擎包名 <公开 静态 属性写 注释 = "设置引擎信息包名">
+    参数 欲操作本对象 <类型 = TTS引擎信息类>
+    参数 包名 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.name = @<包名>;
+    }
+
+    方法 本地标签 <公开 静态 属性读 类型 = 文本型 注释 = "获取引擎信息本地标签名称" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS引擎信息类>
+    {
+        @ @<欲操作本对象>.label
+    }
+
+    方法 本地标签 <公开 静态 属性写 注释 = "设置引擎信息本地标签名称">
+    参数 欲操作本对象 <类型 = TTS引擎信息类>
+    参数 标签名称 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.label = @<标签名称>;
+    }
+
+    方法 创建 <公开 静态 类型 = TTS引擎信息类 注释 = "创建一个本类实例" @嵌入式方法 = "">
+    {
+        @ new android.speech.tts.TextToSpeech.EngineInfo()
+    }
+}
+
+类 TTS进度监听类 <公开 注释 = "用于监听文字转语音合成过程中的各种事件." 注释 = "优先级：开始处理>正在缓存>开始合成" @文档 = "category = \"辅助类\"" "">
+{
+    方法 正在缓存 <公开 定义事件 类型 = 整数 注释 = "当有可用的数据产生就会响应此事件,直到一次请求完成或者被中断或者发生错误.">
+    参数 请求标识符 <类型 = 文本型 注释 = "唯一请求标识符">
+    参数 已缓存数据 <类型 = "字节 []" 注释 = "目前已经缓存到的音频数据">
+
+    方法 开始合成 <公开 定义事件 类型 = 整数 注释 = "当引擎开始合成请求的音频时响应此事件. API24">
+    参数 请求标识符 <类型 = 文本型 注释 = "唯一请求标识符">
+    参数 音频采样率 <类型 = 整数 注释 = "生成的音频采样率">
+    参数 音频数据模式 <类型 = 整数 注释 = "生成的音频数据模式">
+    参数 频道数 <类型 = 整数 注释 = "生成的音频频道数">
+
+    方法 处理完毕 <公开 定义事件 类型 = 整数 注释 = "当请求的数据缓存完毕时就会响应此事件.">
+    参数 请求标识符 <类型 = 文本型>
+
+    方法 发生错误 <公开 定义事件 类型 = 整数 注释 = "当合成请求发生错误时响应此事件.">
+    参数 请求标识符 <类型 = 文本型 注释 = "唯一请求标识符">
+    参数 错误码 <类型 = 整数 注释 = "错误代码">
+
+    方法 区间播放开始 <公开 定义事件 类型 = 整数 注释 = "当开始播放某个请求标识符中指定区间内容时响应此事件.S" 注释 = "注意:只有引擎支持该功能才有效,需要API26">
+    参数 请求标识符 <类型 = 文本型 注释 = "唯一请求标识符">
+    参数 起始位置 <类型 = 整数 注释 = "播放区间的开始位置">
+    参数 结束位置 <类型 = 整数 注释 = "播放区间的结束位置">
+    参数 当前位置 <类型 = 整数 注释 = "当前播放位于该区间的位置">
+
+    方法 开始处理 <公开 定义事件 类型 = 整数 注释 = "当开始播放或写入文件时响应此事件">
+    参数 请求标识符 <类型 = 文本型 注释 = "唯一请求标识符">
+
+    方法 停止处理 <公开 定义事件 类型 = 整数 注释 = "播放或写入文件被停止时触发此事件">
+    参数 请求标识符 <类型 = 文本型 注释 = "唯一请求标识符">
+    参数 是否被中断 <类型 = 逻辑型 注释 = "判断是处理中途被停止还是处理完成后被停止">
+}
+
+类 TTS发音特征类 <公开 注释 = "TTS文字转语音的功能属性。" 注释 = "每个TTS引擎可用添加多个TTS语音类拥有不同的功能集。" @文档 = "category = \"辅助类\""
+        @别名 = "android.speech.tts.Voice" @禁止创建对象 = 真 @禁止继承 = 真>
+{
+    方法 创建 <公开 静态 类型 = TTS发音特征类 注释 = "创建一个发音对象" @嵌入式方法 = "">
+    参数 名称 <类型 = 文本型 注释 = "要创建的实例名称">
+    参数 语言类型 <类型 = 语言区域类 注释 = "发音对象所使用的语言类型" "">
+    参数 发音质量 <类型 = TTS质量类型 注释 = "发音对象的质量类型" @默认值 = TTS质量类型.正常>
+    参数 延迟类型 <类型 = TTS延迟类型 注释 = "发音对象的延迟类型" @默认值 = TTS延迟类型.正常>
+    参数 是否需要联网 <类型 = 逻辑型 注释 = "发音对象是否需要联网才能使用" @默认值 = 假>
+    参数 功能集合 <类型 = 文本数据集类 注释 = "要创建的实例其它功能集合，可用引用TTS引擎的参数" @默认值 = 空对象>
+    {
+        @ new android.speech.tts.Voice(@<名称>, @<语言类型>, @<发音质量>, @<延迟类型>, @<是否需要联网>, @<功能集合>) 
+    }
+
+    # 读属性 ---
+
+    方法 名称 <公开 静态 属性读 类型 = 文本型 注释 = "获取语音对象的名称" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS发音特征类>
+    {
+        @ @<欲操作本对象>.getName()
+    }
+
+    方法 发音质量 <公开 静态 属性读 类型 = TTS质量类型 注释 = "获取语音对象的发音质量类型" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS发音特征类>
+    {
+        @ @<欲操作本对象>.getQuality()
+    }
+
+    方法 延迟类型 <公开 静态 属性读 类型 = TTS延迟类型 注释 = "获取语音对象的发音延迟类型" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS发音特征类>
+    {
+        @ @<欲操作本对象>.getLatency()
+    }
+
+    方法 是否需要联网 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取本类实例是否需要联网才能使用" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS发音特征类>
+    {
+        @ @<欲操作本对象>.isNetworkConnectionRequired()
+    }
+
+    # 方法 ---
+
+    方法 取语言区域 <公开 静态 类型 = 语言区域类 注释 = "获取所使用的语言区域." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS发音特征类>
+    {
+        @ @<欲操作本对象>.getLocale()
+    }
+
+    方法 写入数据包 <公开 静态 类型 = 数据包类 注释 = "返回写入本类实例的数据包" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = TTS发音特征类>
+    {
+        @ @<欲操作本对象>.writeToParcel()
+    }
+}
+
+# 辅助 =====
+
+类 TTS延迟类型 <公开 注释 = "本类封装了“TTS发音类”所需要的各种延迟类型" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 高 <公开 值 = @android.speech.tts.Voice.LATENCY_HIGH 注释 = "预期合成器延迟比较高（〜200ms）">
+    常量 低 <公开 值 = @android.speech.tts.Voice.LATENCY_LOW 注释 = "预期合成器延迟比较低（〜20ms）">
+    常量 正常 <公开 值 = @android.speech.tts.Voice.LATENCY_NORMAL 注释 = "预期合成器的正常延迟（〜50ms）">
+    常量 非常高 <公开 值 = @android.speech.tts.Voice.LATENCY_VERY_HIGH 注释 = "预期合成器延迟非常高（> 200ms）">
+    常量 非常低 <公开 值 = @android.speech.tts.Voice.LATENCY_VERY_LOW 注释 = "预期合成器延迟非常低（<20ms）">
+}
+
+类 TTS质量类型 <公开 注释 = "本类封装了“TTS发音类”所需要的各种质量类型" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 高 <公开 值 = @android.speech.tts.Voice.QUALITY_HIGH 注释 = "语音合成质量比较高">
+    常量 低 <公开 值 = @android.speech.tts.Voice.QUALITY_LOW 注释 = "语音合成质量比较低">
+    常量 正常 <公开 值 = @android.speech.tts.Voice.QUALITY_NORMAL 注释 = "语音合成质量正常范围">
+    常量 非常高 <公开 值 = @android.speech.tts.Voice.QUALITY_VERY_HIGH 注释 = "语音合成质量非常高">
+    常量 非常低 <公开 值 = @android.speech.tts.Voice.QUALITY_VERY_LOW 注释 = "语音合成质量非常低">
+}
+
+类 TTS列队策略 <公开 注释 = "本类封装了文字转语音请求策略" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 等待 <公开 值 = @android.speech.tts.TextToSpeech.QUEUE_ADD 注释 = "等待之前所有请求完成后执行本次请求">
+    常量 覆盖 <公开 值 = @android.speech.tts.TextToSpeech.QUEUE_FLUSH 注释 = "覆盖之前所有请求并执行本次请求">
+}
+
+类 TTS返回代码 <公开 注释 = "本类封装了TTS文字转语音所有操作的返回代码" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 成功 <公开 值 = @android.speech.tts.TextToSpeech.SUCCESS 注释 = "表示操作成功">
+    常量 失败 <公开 值 = @android.speech.tts.TextToSpeech.ERROR 注释 = "表示一般性错误">
+    常量 停止 <公开 值 = @android.speech.tts.TextToSpeech.STOPPED 注释 = "表示用户请求停止">
+    常量 无效请求 <公开 值 = @android.speech.tts.TextToSpeech.ERROR_INVALID_REQUEST 注释 = "表示由于无效的请求产生的错误">
+    常量 网络错误 <公开 值 = @android.speech.tts.TextToSpeech.ERROR_NETWORK 注释 = "表示由于网络连接问题产生的错误">
+    常量 网络超时 <公开 值 = @android.speech.tts.TextToSpeech.ERROR_NETWORK_TIMEOUT 注释 = "表示由于网络超时产生的错误">
+    常量 尚未安装 <公开 值 = @android.speech.tts.TextToSpeech.ERROR_NOT_INSTALLED_YET 注释 = "表示由于语音数据未完全下载产生的错误">
+    常量 输出错误 <公开 值 = @android.speech.tts.TextToSpeech.ERROR_OUTPUT 注释 = "表示由于输出到音频设备或写入文件产生的错误">
+    常量 服务无效 <公开 值 = @android.speech.tts.TextToSpeech.ERROR_SERVICE 注释 = "表示TTS服务无效">
+    常量 合成失败 <公开 值 = @android.speech.tts.TextToSpeech.ERROR_SYNTHESIS 注释 = "表示TTS引擎无法完成合成指定的文字">
+}
+
+类 TTS语言支持类型 <公开 注释 = "本类封装了引擎检查指定语言被支持的所有类型" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 语言可用 <公开 值 = @android.speech.tts.TextToSpeech.LANG_AVAILABLE 注释 = "表示指定的语言可用，但国家/区域、变体不可用。">
+    常量 语言地区可用 <公开 值 = @android.speech.tts.TextToSpeech.LANG_COUNTRY_AVAILABLE 注释 = "表示指定的语言及国家/地区可用，但变体不可用。">
+    常量 全部可用 <公开 值 = @android.speech.tts.TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE 注释 = "表示指定的语言、国家/地区、变体全部可用。">
+    常量 缺少数据 <公开 值 = @android.speech.tts.TextToSpeech.LANG_MISSING_DATA 注释 = "表示语言数据缺失。">
+    常量 不支持的语言 <公开 值 = @android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED 注释 = "表示不支持该语言。">
+}
+
+# 列表和数据集 ---
+
+类 TTS引擎信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "TTS引擎信息类">
+
+类 TTS引擎信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "TTS引擎信息类, TTS引擎信息枚举器类">
+
+类 TTS引擎信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "TTS引擎信息类, TTS引擎信息集合类, TTS引擎信息枚举器类">
+
+类 TTS发音特征集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "TTS发音特征类, TTS发音特征枚举器类">
+
+类 TTS发音特征枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "TTS发音特征类">
+
+类 TTS发音特征数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "TTS发音特征类, TTS发音特征集合类">

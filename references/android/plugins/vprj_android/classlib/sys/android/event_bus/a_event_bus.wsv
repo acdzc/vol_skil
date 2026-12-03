@@ -1,0 +1,82 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.功能.类事件总线 <注释 = "用作支持在类与类之间直接发送/接收事件">
+
+类 事件总线类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于在类与类之间直接发送/接收事件,较广播方式传递要方便许多." 编辑时信息 = "100FEF, 0, 0, 0"
+        @安卓.外部库 = "libs\\eventbus-3.3.1.jar\nlibs\\eventbus-java-3.3.1.jar" @安卓.使用D8生成DEX = 真
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n# EventBus 3.x 的 ProGuard 规则\n-keepattributes *Annotation*\n-keepclassmembers class * {\n    @org.greenrobot.eventbus.Subscribe <methods>;\n}\n-keep class org.greenrobot.eventbus.** { *; }\n-keep interface org.greenrobot.eventbus.** { *; }\n\n# 如果你使用索引加速（EventBusAnnotationProcessor）\n-keep class * extends org.greenrobot.eventbus.meta.SubscriberInfoIndex { *; }\n-keepclassmembers class * {\n    @org.greenrobot.eventbus.Subscribe public *;\n}"
+        @别名 = "org.greenrobot.eventbus.EventBus">
+{
+    常量 主线程事件 <公开 类型 = 文本型 值 = "@org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.MAIN)"
+            注释 = "在主线程中运行事件方法." 编辑时信息 = "0, 353FCA, 0, 0">
+    常量 子线程同步事件 <公开 类型 = 文本型
+            值 = "@org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.BACKGROUND)"
+            注释 = "在子线程中运行事件方法(同步执行)." 编辑时信息 = "0, 353FCA, 0, 0">
+    常量 子线程异步事件 <公开 类型 = 文本型 值 = "@org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.ASYNC)"
+            注释 = "在子线程中运行事件方法(异步执行).">
+    常量 同线程执行事件 <公开 类型 = 文本型 值 = "@org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.POSTING)"
+            注释 = "在发送事件的线程中运行事件方法.">
+
+    # ---
+
+    常量 主线程事件_粘性 <公开 类型 = 文本型
+            值 = "@org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.MAIN , sticky = true)"
+            注释 = "在主线程中运行事件方法.">
+    常量 子线程同步事件_粘性 <公开 类型 = 文本型
+            值 = "@org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.BACKGROUND , sticky = true)"
+            注释 = "在子线程中运行事件方法(同步执行).">
+    常量 子线程异步事件_粘性 <公开 类型 = 文本型
+            值 = "@org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.ASYNC , sticky = true)"
+            注释 = "在子线程中运行事件方法(异步执行).">
+    常量 同线程执行事件_粘性 <公开 类型 = 文本型
+            值 = "@org.greenrobot.eventbus.Subscribe(threadMode = org.greenrobot.eventbus.ThreadMode.POSTING , sticky = true)"
+            注释 = "在发送事件的线程中运行事件方法.">
+
+    # ---
+
+    方法 取全局对象 <公开 静态 类型 = 事件总线类 注释 = "获取事件总线的全局单例对象." @嵌入式方法 = "">
+    {
+        @ org.greenrobot.eventbus.EventBus.getDefault()
+    }
+
+    方法 注册 <公开 静态 注释 = "根据指定对象注册事件." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 事件总线类>
+    参数 注册对象 <类型 = 对象类>
+    {
+        @ @<欲操作本对象>.register(@<注册对象>)
+    }
+
+    方法 是否已注册 <公开 静态 类型 = 逻辑型 注释 = "根据指定对象查询当前是否已注册事件." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 事件总线类>
+    参数 注册对象 <类型 = 对象类>
+    {
+        @ @<欲操作本对象>.isRegistered(@<注册对象>)
+    }
+
+    方法 取消注册 <公开 静态 注释 = "根据指定对象取消已注册的事件." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 事件总线类>
+    参数 注册对象 <类型 = 对象类>
+    {
+        @ @<欲操作本对象>.unregister(@<注册对象>)
+    }
+
+    方法 发送事件 <公开 静态 注释 = "将指定事件发送到事件总线." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 事件总线类>
+    参数 传递对象 <类型 = 对象类 注释 = "提供所欲传递到事件接收方的对象.">
+    {
+        @ @<欲操作本对象>.post(@<传递对象>)
+    }
+
+    方法 发送粘性事件 <公开 静态 注释 = "将指定事件发送到事件总线并保留事件." 注释 = "粘性事件:即先发送事件,后注册并接收事件." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 事件总线类>
+    参数 传递对象 <类型 = 对象类 注释 = "提供所欲传递到事件接收方的对象.">
+    {
+        @ @<欲操作本对象>.postSticky(@<传递对象>)
+    }
+
+    方法 移除所有粘性事件 <公开 静态 注释 = "移除所有还未发送出去的粘性事件." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 事件总线类>
+    {
+        @ @<欲操作本对象>.removeAllStickyEvents()
+    }
+}

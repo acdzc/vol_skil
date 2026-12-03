@@ -1,0 +1,1821 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.腾讯COS <编辑时信息 = "172FE8, 0, 0, 0">
+
+类 腾讯云临时证书类 <注释 = "用于临时证书获取" 折叠 编辑时信息 = "BFFF4, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @java.后缀文本 = "extends com.tencent.qcloud.core.auth.BasicLifecycleCredentialProvider" @强制依赖 = "腾讯云对象存储类">
+{
+
+    # @  String tmpSecretId ;
+    # @  String tmpSecretKey ;
+    # @  String sessionToken;
+    # @  long expiredTime ;
+    # @  long beginTime ;
+    # @  @sn<current_class> ( String id,String key,String token,long begintime,long expiredtime) { 
+    # @   tmpSecretId = id;
+    # @   tmpSecretKey = key;
+    # @   sessionToken = token;
+    # @     beginTime  = begintime;
+    # @   expiredTime = expiredtime;
+    # @ }
+    # @  @Override
+    # @     protected com.tencent.qcloud.core.auth.QCloudLifecycleCredentials fetchNewCredentials() throws com.tencent.qcloud.core.common.QCloudClientException {
+    # @         return new com.tencent.qcloud.core.auth.SessionQCloudCredentials(tmpSecretId, tmpSecretKey, sessionToken, beginTime, expiredTime);
+    # @     }
+}
+
+类 腾讯云对象存储类 <公开 注释 = "腾讯云cos对象存储操作." 注释 = "注:在腾讯云对象存储中并无文件夹的概念,只是为了方便用户理解模拟实现了一个文件夹的概念,因此没有文件夹一类的操作."
+        注释 = "注2:在使用临时秘钥操作时,因临时秘钥存在时效问题,因此任何关于对象存储的操作都需要重新创建\"腾讯云对象存储类\"对象,否则可能会导致操作无效." 折叠 编辑时信息 = "88FF7, 0, 0, 0"
+        @安卓.权限需求 = 安卓权限.访问网络 @安卓.权限需求 = 安卓权限.获取WiFi状态 @安卓.权限需求 = 安卓权限.获取网络状态
+        @安卓.外部库 = "TencentCOS\\bolts-tasks-1.4.0.jar\nTencentCOS\\cos-android-5.9.46.aar\nTencentCOS\\qcloud-cos-android-base-5.9.43.aar\nTencentCOS\\qcloud-foundation-1.5.77.aar\nTencentCOS\\qcloud-track-1.0.4.aar"
+        @安卓.外部库 = "..\\okgo\\libs\\okhttp-3.11.0.jar\n..\\okgo\\libs\\okio-1.17.6.jar"
+        @java.导入 = "com.tencent.cos.xml.CosXmlService" @禁止创建对象 = 真>
+{
+
+    # @ public CosXmlService cos;
+    # @  @sn<current_class> ( CosXmlService cos1 ) { cos=cos1;}
+    # @  private static java.util.Map<String, com.tencent.cos.xml.CosXmlService> cosXmlServiceMap = new java.util.HashMap<>();
+
+    方法 从私有密钥创建 <公开 静态 类型 = 腾讯云对象存储类 注释 = "从私有密钥创建当前对象." 注释 = "注：私有秘钥仅用于测试环境或公司内部使用,请勿用于公开发布,私有秘钥泄露会导致无法预估的后果." @禁止流程检查 = 真>
+    参数 地域 <类型 = 文本型 注释 = "譬如：ap-shanghai">
+    参数 secretId <类型 = 文本型 注释 = "申请地址:https://console.cloud.tencent.com/cam/capi">
+    参数 secretKey <类型 = 文本型 注释 = "申请地址:https://console.cloud.tencent.com/cam/capi">
+    参数 秘钥持续时间 <类型 = 长整数 @默认值 = 1000>
+    参数 配置对象 <类型 = 腾讯云服务配置类 注释 = "留空使用默认配置" @默认值 = 空对象>
+    参数 从缓存加载 <类型 = 逻辑型 注释 = "是否从缓存加载对象" @默认值 = 假>
+    {
+        @ com.tencent.qcloud.core.auth.QCloudCredentialProvider provider = new com.tencent.qcloud.core.auth.ShortTimeCredentialProvider(@<secretId>,@<secretKey>,@<秘钥持续时间>);
+        @ if (!@<从缓存加载>){ cosXmlServiceMap.remove(@<地域>);}
+        @ CosXmlService cosXmlService = cosXmlServiceMap.get(@<地域>);
+        如果 (配置对象 == 空对象)
+        {
+            变量 配置构造 <类型 = 腾讯云服务配置构造器>
+            配置对象 = 配置构造.置默认地域 (地域).置HTTPS协议 (真).取配置对象 ()
+        }
+        @ if (cosXmlService == null){
+        @  cosXmlService = new CosXmlService(@dt<应用程序>.sGetApp(), @<配置对象>,provider);
+        @  cosXmlServiceMap.put(@<地域>, cosXmlService); }
+        @  return new @dt<腾讯云对象存储类>(cosXmlService);
+    }
+
+    方法 从临时秘钥创建 <公开 静态 类型 = 腾讯云对象存储类 注释 = "通过从服务器获取临时秘钥进行创建."
+            注释 = "参数中的TmpSecretId、TmpSecretKey、Token参考火山视窗\"腾讯云对象存储临时秘钥获取\"例程中的获取办法." 注释 = "运行火山视窗例程后将返回如下JSON内容:" 注释 = "{"
+            注释 = "  \"Response\": {" 注释 = "    \"Credentials\": {" 注释 = "      \"Token\": \"XXX\","
+            注释 = "      \"TmpSecretId\": \"XXX\"," 注释 = "      \"TmpSecretKey\": \"XXX\"" 注释 = "    },"
+            注释 = "    \"ExpiredTime\": 1547696355," 注释 = "    \"RequestId\": \"59a5e07e-4147-4d2e-a808-dca76ac5b3fd\"" 注释 = "  }"
+            注释 = "}" 注释 = "取出TmpSecretId、TmpSecretKey、Token分别放入参数2、3、4中即可." @禁止流程检查 = 真
+            @java.导入 = "com.tencent.qcloud.core.auth.SessionQCloudCredentials">
+    参数 地域 <类型 = 文本型 注释 = "譬如：ap-shanghai">
+    参数 TmpSecretId <类型 = 文本型 编辑时信息 = "4EFFB, 0, 0, 0">
+    参数 TmpSecretKey <类型 = 文本型 编辑时信息 = "4EFFB, 0, 0, 0">
+    参数 Token <类型 = 文本型 编辑时信息 = "4EFFB, 0, 0, 0">
+    参数 密钥开始时间 <类型 = 长整数 注释 = "建议使用服务器时间" 编辑时信息 = "4EFFB, 0, 0, 0">
+    参数 密钥结束时间 <类型 = 长整数 注释 = "建议使用服务器时间" 编辑时信息 = "4EFFB, 0, 0, 0">
+    参数 配置对象 <类型 = 腾讯云服务配置类 注释 = "留空使用默认配置,如果自行创建本对象务必通过\"腾讯云服务配置构造器\"设置\"置默认地域\"方法." @默认值 = 空对象>
+    参数 从缓存加载 <类型 = 逻辑型 注释 = "是否从缓存加载对象" @默认值 = 假>
+    {
+        如果 (配置对象 == 空对象)
+        {
+            变量 配置构造 <类型 = 腾讯云服务配置构造器>
+            配置对象 = 配置构造.置默认地域 (地域).置HTTPS协议 (真).取配置对象 ()
+        }
+        @ if (!@<从缓存加载>){ cosXmlServiceMap.remove(@<地域>);}
+        @ CosXmlService cosXmlService = cosXmlServiceMap.get(@<地域>);
+        @ if (cosXmlService == null) {
+        @     cosXmlService = new CosXmlService(@dt<应用程序>.sGetApp(), @<配置对象>, new @dt<腾讯云临时证书类>(@<TmpSecretId>, @<TmpSecretKey>,@<Token>, @<密钥开始时间>,@<密钥结束时间>));
+        @     cosXmlServiceMap.put(@<地域>, cosXmlService);     }
+        @ return new @dt<腾讯云对象存储类>(cosXmlService);
+    }
+
+    方法 释放 <公开 注释 = "释放所有请求">
+    {
+        @ cos.release();
+    }
+
+    方法 取消所有请求 <公开>
+    {
+        @ cos.cancelAll();
+    }
+
+    方法 取存储桶列表 <公开 类型 = 腾讯云存储桶结果信息类 注释 = "失败返回空对象." 注释 = "通过\"取错误类型()\"方法取出错误类型." 注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误."
+            注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误." @禁止流程检查 = 真>
+    {
+        开始俘获异常 ()
+        {
+            @ return ((GetServiceResult)cos.getService(new com.tencent.cos.xml.model.service.GetServiceRequest())).listAllMyBuckets;
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return null;
+        }
+    }
+
+    方法 取存储桶列表_异步 <公开 注释 = "调用本方法将触发\"取存储桶列表成功\"或\"取存储桶列表失败\"事件" @java.导入 = "com.tencent.cos.xml.model.service.GetServiceResult">
+    {
+        @   cos.getServiceAsync(new com.tencent.cos.xml.model.service.GetServiceRequest(), new com.tencent.cos.xml.listener.CosXmlResultListener() {
+        @   @Override  public void onSuccess(final com.tencent.cos.xml.model.CosXmlRequest request,final com.tencent.cos.xml.model.CosXmlResult result) {
+        @         @m<RUN_UI_ACTION> (@<取存储桶列表成功>(request, result == null ? null : ((GetServiceResult)result).listAllMyBuckets))}
+        @    @Override  public void onFail(final com.tencent.cos.xml.model.CosXmlRequest request,final com.tencent.cos.xml.exception.CosXmlClientException exception,final com.tencent.cos.xml.exception.CosXmlServiceException serviceException) {
+        @        @m<RUN_UI_ACTION> (@<取存储桶列表失败>(request, exception == null ? (@dt<腾讯云错误代码>)0 : (@dt<腾讯云错误代码>)exception.errorCode,serviceException))   
+        @      }});
+    }
+
+    方法 取存储桶列表成功 <公开 定义事件 类型 = 整数 注释 = "当操作成功时触发本事件">
+    参数 请求对象 <类型 = 腾讯云存储请求基础类>
+    参数 结果对象 <类型 = 腾讯云存储桶结果信息类>
+
+    方法 取存储桶列表失败 <公开 定义事件 类型 = 整数 注释 = "当操作失败时触发本事件">
+    参数 请求对象 <类型 = 腾讯云存储请求基础类>
+    参数 客户端错误 <类型 = 腾讯云错误代码 注释 = "无错误返回\"腾讯云错误代码.无错误\"">
+    参数 服务器错误 <类型 = 腾讯云对象存储服务器异常 注释 = "无错误返回空对象">
+
+    方法 批量删除文件 <公开 类型 = 腾讯云批量删除结果类 注释 = "失败返回空对象." 注释 = "通过\"取错误类型()\"方法取出错误类型." 注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误."
+            注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误." @禁止流程检查 = 真>
+    参数 欲删除的文件 <类型 = 腾讯云存储批量删除请求类>
+    {
+        开始俘获异常 ()
+        {
+            @ return ((DeleteMultiObjectResult)cos.deleteMultiObject(@<欲删除的文件>)).deleteResult;
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return null;
+        }
+    }
+
+    方法 批量删除文件_异步 <公开 注释 = "调用本方法将触发\"批量删除文件成功\"或\"批量删除文件失败\"事件"
+            @java.导入 = "com.tencent.cos.xml.model.object.DeleteMultiObjectResult">
+    参数 欲删除的文件 <类型 = 腾讯云存储批量删除请求类>
+    {
+        @   cos.deleteMultiObjectAsync(@<欲删除的文件>, new com.tencent.cos.xml.listener.CosXmlResultListener() {
+        @   @Override  public void onSuccess(final com.tencent.cos.xml.model.CosXmlRequest request,final com.tencent.cos.xml.model.CosXmlResult result) {
+        @        @m<RUN_UI_ACTION> (@<批量删除文件成功>(request, result == null ? null :  ((DeleteMultiObjectResult)result).deleteResult)) }   
+        @    @Override  public void onFail(final com.tencent.cos.xml.model.CosXmlRequest request, final com.tencent.cos.xml.exception.CosXmlClientException exception, final com.tencent.cos.xml.exception.CosXmlServiceException serviceException) {
+        @        @m<RUN_UI_ACTION> (@<批量删除文件失败>(request, exception == null ? (@dt<腾讯云错误代码>)0 : (@dt<腾讯云错误代码>)exception.errorCode,serviceException))   
+        @      }});
+    }
+
+    方法 批量删除文件成功 <公开 定义事件 类型 = 整数 注释 = "当操作成功时触发本事件">
+    参数 请求对象 <类型 = 腾讯云存储请求基础类>
+    参数 结果对象 <类型 = 腾讯云批量删除结果类>
+
+    方法 批量删除文件失败 <公开 定义事件 类型 = 整数 注释 = "当操作失败时触发本事件">
+    参数 请求对象 <类型 = 腾讯云存储请求基础类>
+    参数 客户端错误 <类型 = 腾讯云错误代码 注释 = "无错误返回\"腾讯云错误代码.无错误\"">
+    参数 服务器错误 <类型 = 腾讯云对象存储服务器异常 注释 = "无错误返回空对象">
+
+    方法 置对象标签 <公开 类型 = 腾讯云置对象标签结果类 注释 = "设置文件对象标签信息,失败返回空对象." 注释 = "通过\"取错误类型()\"方法取出错误类型."
+            注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误." 注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误."
+            @禁止流程检查 = 真>
+    参数 参数对象 <类型 = 腾讯云存储置对象标签请求类>
+    {
+        开始俘获异常 ()
+        {
+            @ return cos.putObjectTagging(@<参数对象>);
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return null;
+        }
+    }
+
+    方法 取对象标签 <公开 类型 = 腾讯云取对象标签结果类 注释 = "获取文件对象标签信息,失败返回空对象." 注释 = "通过\"取错误类型()\"方法取出错误类型."
+            注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误." 注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误."
+            @禁止流程检查 = 真>
+    参数 参数对象 <类型 = 腾讯云存储取对象标签请求类>
+    {
+        开始俘获异常 ()
+        {
+            @ return cos.getObjectTagging(@<参数对象>);
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return null;
+        }
+    }
+
+    方法 删除对象标签 <公开 类型 = 腾讯云删除对象标签结果类 注释 = "删除指定文件的对象标签,失败返回空对象." 注释 = "通过\"取错误类型()\"方法取出错误类型."
+            注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误." 注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误."
+            编辑时信息 = "DBFF2, 0, 0, 0" @禁止流程检查 = 真 @java.导入 = "com.tencent.cos.xml.model.object.DeleteObjectTaggingRequest">
+    参数 存储桶 <类型 = 文本型 编辑时信息 = "DBFF2, 0, 0, 0">
+    参数 文件路径 <类型 = 文本型 编辑时信息 = "DBFF2, 0, 0, 0">
+    参数 版本 <类型 = 文本型 注释 = "留空则删除最新版" 编辑时信息 = "DBFF2, 0, 0, 0" @默认值 = "">
+    {
+        @ DeleteObjectTaggingRequest tag = new DeleteObjectTaggingRequest(@<存储桶>,@<文件路径>);
+        如果 (版本 != "")
+        {
+            @ tag.setVersionId(@<版本>);
+        }
+        开始俘获异常 ()
+        {
+            @ return cos.deleteObjectTagging(tag);
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return null;
+        }
+    }
+
+    方法 删除存储桶 <公开 类型 = 腾讯云删除存储桶结果类 注释 = "删除指定存储桶（存储桶为空可删除),失败返回空对象." 注释 = "通过\"取错误类型()\"方法取出错误类型."
+            注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误." 注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误."
+            @禁止流程检查 = 真>
+    参数 存储桶 <类型 = 文本型 编辑时信息 = "DBFF2, 0, 0, 0">
+    {
+        开始俘获异常 ()
+        {
+            @ return cos.deleteBucket(new com.tencent.cos.xml.model.bucket.DeleteBucketRequest(@<存储桶>));
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return null;
+        }
+    }
+
+    方法 取地区 <公开 类型 = 文本型 注释 = "取存储桶地区信息,如：ap-beijing、ap-hongkong、eu-frankfurt 等,失败返回空文本." 注释 = "通过\"取错误类型()\"方法取出错误类型."
+            注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误." 注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误."
+            编辑时信息 = "75FF8, 0, 0, 0" @禁止流程检查 = 真 @java.导入 = "com.tencent.cos.xml.model.bucket.GetBucketLocationRequest">
+    参数 存储桶 <类型 = 文本型 注释 = "存储桶名称, 如 test-1250000000" 编辑时信息 = "75FF8, 0, 0, 0">
+    {
+        开始俘获异常 ()
+        {
+            @ com.tencent.cos.xml.model.bucket.GetBucketLocationResult city = cos.getBucketLocation(new GetBucketLocationRequest(@<存储桶>));
+            @ return city.locationConstraint.location;
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return "";
+        }
+    }
+
+    方法 取文件列表 <公开 类型 = 腾讯云存储桶文件数据类 注释 = "查询存储桶（Bucket) 下的部分或者全部对象的同步方法,失败返回空对象." 注释 = "通过\"取错误类型()\"方法取出错误类型."
+            注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误." 注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误."
+            @禁止流程检查 = 真>
+    参数 参数对象 <类型 = 腾讯云查询存储桶请求类>
+    {
+        开始俘获异常 ()
+        {
+            @ return cos.getBucket(@<参数对象>).listBucket;
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return null;
+        }
+    }
+
+    方法 取文件列表_异步 <公开 注释 = "调用本方法将触发\"取文件列表成功\"或\"取文件列表失败\"事件">
+    参数 参数对象 <类型 = 腾讯云查询存储桶请求类>
+    {
+        @   cos.getBucketAsync(@<参数对象>, new com.tencent.cos.xml.listener.CosXmlResultListener() {
+        @   @Override  public void onSuccess(final com.tencent.cos.xml.model.CosXmlRequest request,final com.tencent.cos.xml.model.CosXmlResult result) {
+        @        @m<RUN_UI_ACTION> (@<取文件列表成功>(request, result == null ? null : ((com.tencent.cos.xml.model.bucket.GetBucketResult)result).listBucket)) }   
+        @    @Override  public void onFail(final com.tencent.cos.xml.model.CosXmlRequest request,  final com.tencent.cos.xml.exception.CosXmlClientException exception, final com.tencent.cos.xml.exception.CosXmlServiceException serviceException) {
+        @        @m<RUN_UI_ACTION> (@<取文件列表失败>(request, exception == null ? (@dt<腾讯云错误代码>)0 : (@dt<腾讯云错误代码>)exception.errorCode,serviceException))
+        @      }});
+    }
+
+    方法 取文件列表成功 <公开 定义事件 类型 = 整数 注释 = "当操作成功时触发本事件">
+    参数 请求对象 <类型 = 腾讯云存储请求基础类>
+    参数 结果对象 <类型 = 腾讯云存储桶文件数据类>
+
+    方法 取文件列表失败 <公开 定义事件 类型 = 整数 注释 = "当操作失败时触发本事件">
+    参数 请求对象 <类型 = 腾讯云存储请求基础类>
+    参数 客户端错误 <类型 = 腾讯云错误代码 注释 = "无错误返回\"腾讯云错误代码.无错误\"">
+    参数 服务器错误 <类型 = 腾讯云对象存储服务器异常 注释 = "无错误返回空对象">
+
+    方法 创建存储桶 <公开 类型 = 腾讯云创建存储桶结果类 注释 = "失败返回空对象." 注释 = "通过\"取错误类型()\"方法取出错误类型." 注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误."
+            注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误." 编辑时信息 = "1A9FE5, 0, 0, 0" @禁止流程检查 = 真>
+    参数 存储桶名称 <类型 = 文本型 注释 = "存储桶名称, 如 test-1250000000" 编辑时信息 = "1A9FE5, 0, 0, 0">
+    参数 存储桶权限 <类型 = 腾讯云访问权限 编辑时信息 = "1A9FE5, 0, 0, 0" @默认值 = 腾讯云访问权限.私有读写>
+    {
+        @ com.tencent.cos.xml.model.bucket.PutBucketRequest request = new com.tencent.cos.xml.model.bucket.PutBucketRequest(@<存储桶名称>);
+        如果 (存储桶权限 == 腾讯云访问权限.共有读写)
+        {
+            @ request.setXCOSACL(com.tencent.cos.xml.common.COSACL.PUBLIC_READ_WRITE);
+        }
+        否则 (存储桶权限 == 腾讯云访问权限.私有读写)
+        {
+            @ request.setXCOSACL(com.tencent.cos.xml.common.COSACL.PRIVATE);
+        }
+        否则 (存储桶权限 == 腾讯云访问权限.私有写公有读)
+        {
+            @ request.setXCOSACL(com.tencent.cos.xml.common.COSACL.PUBLIC_READ);
+        }
+        开始俘获异常 ()
+        {
+            @ return cos.putBucket(request);
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return null;
+        }
+    }
+
+    方法 存储桶是否存在 <公开 类型 = 逻辑型 注释 = "失败返回假." 注释 = "通过\"取错误类型()\"方法取出错误类型." 注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误."
+            注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误." @禁止流程检查 = 真>
+    参数 存储桶名 <类型 = 文本型 注释 = "存储桶名称, 如 test-1250000000">
+    {
+        开始俘获异常 ()
+        {
+            @ return cos.doesBucketExist(@<存储桶名>);
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return false;
+        }
+    }
+
+    方法 文件是否存在 <公开 类型 = 逻辑型 注释 = "失败返回假." 注释 = "通过\"取错误类型()\"方法取出错误类型." 注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误."
+            注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误." @禁止流程检查 = 真>
+    参数 存储桶名 <类型 = 文本型 注释 = "存储桶名称, 如 test-1250000000">
+    参数 文件路径 <类型 = 文本型 注释 = "对象在 COS 上的路径，比如 image/me.png">
+    {
+        开始俘获异常 ()
+        {
+            @ return cos.doesObjectExist(@<存储桶名>,@<文件路径>);
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return false;
+        }
+    }
+
+    方法 删除文件 <公开 类型 = 逻辑型 注释 = "删除单个文件,失败返回假." 注释 = "通过\"取错误类型()\"方法取出错误类型." 注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误."
+            注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误." @禁止流程检查 = 真>
+    参数 存储桶名 <类型 = 文本型 注释 = "存储桶名称, 如 test-1250000000">
+    参数 文件路径 <类型 = 文本型 注释 = "对象在 COS 上的路径，比如 image/me.png">
+    {
+        开始俘获异常 ()
+        {
+            @ return cos.deleteObject(@<存储桶名>,@<文件路径>);
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+            @ return false;
+        }
+    }
+
+    变量 其它错误 <公开 参考 类型 = 基本异常类 注释 = "默认为空对象,当\"取错误类型()\"方法返回其它错误时,本变量才不为空对象.">
+
+    方法 下载文件到字节数组 <公开 类型 = "字节[]" 注释 = "将文件同步下载为字节数组并返回,失败返回空字节." 注释 = "通过\"取错误类型()\"方法取出错误类型."
+            注释 = "如果为服务器错误,可通过\"取服务器错误()\"方法获取错误." 注释 = "如果为客户端错误,可通过\"取客户端错误()\"方法获取错误." 注释 = "如果为其它错误,可通过\"其它错误\"变量获取错误."
+            @禁止流程检查 = 真>
+    参数 存储桶名称 <类型 = 文本型 注释 = "存储桶名称">
+    参数 文件路径 <类型 = 文本型 注释 = "存储桶上的文件路径">
+    {
+        开始俘获异常 ()
+        {
+            @ return cos.getObject(@<存储桶名称>,@<文件路径>);
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+        }
+        @ return new byte [0];
+    }
+
+    方法 上传文件 <公开 类型 = 腾讯云上传结果类 注释 = "简单上传一个文件,失败返回空对象." 返回值注释 = "失败返回空对象" @禁止流程检查 = 真>
+    参数 上传请求 <类型 = 腾讯云存储上传请求类>
+    {
+        开始俘获异常 ()
+        {
+            @ return cos.putObject(@<上传请求>);
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+        }
+        @ return null;
+    }
+
+    方法 取URL地址 <公开 类型 = 文本型 注释 = "获取指定文件的URL访问地址,失败返回空文本." 注释 = "可通过\"取客户端错误()\"取出错误原因." @禁止流程检查 = 真>
+    参数 URL请求 <类型 = 腾讯云URL请求类>
+    {
+        开始俘获异常 ()
+        {
+            @ return cos.getPresignedURL(@<URL请求>);
+        }
+        俘获所有异常 ()
+        {
+            其它错误 = 取被俘获异常对象 ()
+        }
+        @ return "";
+    }
+
+    方法 取客户端错误 <公开 类型 = 腾讯云对象存储客户端异常 注释 = "取出客户端错误,无此错误返回空对象.">
+    {
+        如果 (其它错误 != 空对象)
+        {
+            返回 ((腾讯云对象存储客户端异常)其它错误)
+        }
+        返回 (空对象)
+    }
+
+    方法 取服务器错误 <公开 类型 = 腾讯云对象存储服务器异常 注释 = "取服务器错误,无此错误返回空对象.">
+    {
+        如果 (其它错误 != 空对象)
+        {
+            返回 ((腾讯云对象存储服务器异常)其它错误)
+        }
+        返回 (空对象)
+    }
+
+    方法 取错误类型 <公开 类型 = 腾讯云错误类型 注释 = "取出最后错误的异常类型">
+    {
+        如果 (其它错误 != 空对象)
+        {
+            如果 (其它错误 属于 腾讯云对象存储客户端异常)
+            {
+                返回 (腾讯云错误类型.客户端错误)
+            }
+            如果 (其它错误 属于 腾讯云对象存储服务器异常)
+            {
+                返回 (腾讯云错误类型.服务器错误)
+            }
+            如果 (其它错误 属于 基本异常类)
+            {
+                返回 (腾讯云错误类型.其它)
+            }
+        }
+        返回 (腾讯云错误类型.无异常)
+    }
+}
+
+类 腾讯云对象存储传输类 <公开 注释 = "一个用于上传下载文件的传输类" 折叠 @强制依赖 = "腾讯云对象存储类" @别名 = "com.tencent.cos.xml.transfer.TransferManager"
+        @java.导入 = "com.tencent.cos.xml.transfer.TransferConfig">
+{
+    方法 创建 <公开 静态 类型 = 腾讯云对象存储传输类 注释 = "从对象存储类创建" @禁止流程检查 = 真>
+    参数 存储对象 <类型 = 腾讯云对象存储类>
+    {
+        @ return new com.tencent.cos.xml.transfer.TransferManager(@<存储对象>.cos, new TransferConfig.Builder().build());
+    }
+
+    方法 上传文件 <公开 静态 类型 = 腾讯云存储上传任务类 注释 = "通过本地文件绝对路径来上传文件" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云对象存储传输类>
+    参数 存储桶 <类型 = 文本型>
+    参数 保存路径 <类型 = 文本型 注释 = "文件存放于存储桶上的绝对路径,例如:\"abc/12.jpg\".">
+    参数 本地文件路径 <类型 = 文本型>
+    {
+        @ new @dt<腾讯云存储上传任务类>(@<当前对象>.upload(@<存储桶>,@<保存路径>,@<本地文件路径>,""))
+    }
+
+    方法 上传资源标识符 <公开 静态 类型 = 腾讯云存储上传任务类 注释 = "通过资源标识符来上传文件" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云对象存储传输类>
+    参数 存储桶 <类型 = 文本型>
+    参数 保存路径 <类型 = 文本型 注释 = "文件存放于存储桶上的绝对路径,例如:\"abc/12.jpg\".">
+    参数 本地文件路径 <类型 = 资源标识符类>
+    {
+        @ new @dt<腾讯云存储上传任务类>(@<当前对象>.upload(@<存储桶>,@<保存路径>,@<本地文件路径>,""))
+    }
+
+    方法 上传字节数组 <公开 静态 类型 = 腾讯云存储上传任务类 注释 = "通过字节数组来上传文件" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云对象存储传输类>
+    参数 存储桶 <类型 = 文本型>
+    参数 保存位置 <类型 = 文本型 注释 = "文件存放于存储桶上的绝对路径,例如:\"abc/12.jpg\".">
+    参数 上传的字节数组 <类型 = "字节 []">
+    {
+        @ new @dt<腾讯云存储上传任务类>(@<当前对象>.upload(@<存储桶>,@<保存位置>,@<上传的字节数组>))
+    }
+
+    方法 上传输入流 <公开 静态 类型 = 腾讯云存储上传任务类 注释 = "通过输入流上传文件" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云对象存储传输类>
+    参数 存储桶 <类型 = 文本型>
+    参数 保存位置 <类型 = 文本型 注释 = "文件存放于存储桶上的绝对路径,例如:\"abc/12.jpg\".">
+    参数 上传的字节数组 <类型 = 输入流>
+    {
+        @ new @dt<腾讯云存储上传任务类>(@<当前对象>.upload(@<存储桶>,@<保存位置>,@<上传的字节数组>))
+    }
+
+    方法 下载文件 <公开 静态 类型 = 腾讯云存储下载任务类 注释 = "将存储桶内的文件下载到本地" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云对象存储传输类>
+    参数 存储桶 <类型 = 文本型>
+    参数 存储桶文件位置 <类型 = 文本型 注释 = "文件存放于存储桶上的绝对路径,例如:\"abc/12.jpg\".">
+    参数 保存路径 <类型 = 文本型 注释 = "保存在本地的绝对路径(不带文件名)">
+    参数 新文件名 <类型 = 文本型 注释 = "留空不改名" @默认值 = "">
+    {
+        如果 (新文件名 == "")
+        {
+            @ return new @dt<腾讯云存储下载任务类>(@<当前对象>.download(@dt<应用程序>.sGetApp(),@<存储桶>,@<存储桶文件位置>,@<保存路径>));
+        }
+        @ return new @dt<腾讯云存储下载任务类>(@<当前对象>.download(@dt<应用程序>.sGetApp(),@<存储桶>,@<存储桶文件位置>,@<保存路径>,@<新文件名>));
+    }
+}
+
+# ---
+
+类 腾讯云存储下载任务类 <公开 折叠 编辑时信息 = "164FE9, 0, 0, 0" @禁止创建对象 = 真 @强制依赖 = "腾讯云对象存储类" @文档 = "category = \"任务类\""
+        @java.导入 = "com.tencent.cos.xml.transfer.COSXMLDownloadTask\ncom.tencent.cos.xml.transfer.TransferStateListener\ncom.tencent.cos.xml.listener.CosXmlResultListener\ncom.tencent.cos.xml.listener.CosXmlProgressListener">
+{
+
+    # @begin 
+    # public COSXMLDownloadTask task;
+    # public @sn<current_class> ( COSXMLDownloadTask task1 ) { task = task1; 
+    #    task.setCosXmlResultListener(new com.tencent.cos.xml.listener.CosXmlResultListener() {
+    #    @Override  public void onSuccess(final com.tencent.cos.xml.model.CosXmlRequest request,final com.tencent.cos.xml.model.CosXmlResult result) {
+    #         @m<RUN_UI_ACTION> (@<下载成功>(request == null ? null : (@dt<腾讯云存储下载请求类>)request, result == null ? null : (@dt<腾讯云下载任务结果类>)result)) }   
+    #     @Override  public void onFail(final com.tencent.cos.xml.model.CosXmlRequest request,  final com.tencent.cos.xml.exception.CosXmlClientException exception, final com.tencent.cos.xml.exception.CosXmlServiceException serviceException) {
+    #         @m<RUN_UI_ACTION> (@<下载失败>(request == null ? null : (@dt<腾讯云存储下载请求类>)request, exception == null ? (@dt<腾讯云错误代码>)0 : (@dt<腾讯云错误代码>)exception.errorCode,serviceException))
+    #       }});
+    # task.setCosXmlProgressListener(new CosXmlProgressListener() { //进度监听
+    #      @Override public void onProgress(final long complete, final long target) {
+    #              @m<RUN_UI_ACTION> (@<进度被改变>(complete,target ))
+    #        } });   
+    # task.setTransferStateListener(new TransferStateListener(){  //状态监听
+    #  @Override public void onStateChanged(final com.tencent.cos.xml.transfer.TransferState state){
+    #      int zt;
+    #      if (state==com.tencent.cos.xml.transfer.TransferState.WAITING){
+    #            zt=0;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.IN_PROGRESS){
+    #         zt=1;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.PAUSED){
+    #         zt=2;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.RESUMED_WAITING){
+    #         zt=3;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.COMPLETED){
+    #     zt=4;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.CANCELED){
+    #     zt=5;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.FAILED){
+    #     zt=6;
+    #      }else{zt=7;}
+    #      @m<RUN_UI_ACTION> (@<下载状态改变>((@dt<腾讯云存储传输状态>)zt))
+    #      } }); }
+    # @end
+
+    方法 下载成功 <公开 定义事件 类型 = 整数 注释 = "当操作成功时触发本事件">
+    参数 请求对象 <类型 = 腾讯云存储下载请求类>
+    参数 结果对象 <类型 = 腾讯云下载任务结果类>
+
+    方法 下载失败 <公开 定义事件 类型 = 整数 注释 = "当操作失败时触发本事件">
+    参数 请求对象 <类型 = 腾讯云存储下载请求类>
+    参数 客户端错误 <类型 = 腾讯云错误代码 注释 = "无错误返回\"腾讯云错误代码.无错误\"">
+    参数 服务器错误 <类型 = 腾讯云对象存储服务器异常 注释 = "无错误返回空对象">
+
+    方法 下载状态改变 <公开 定义事件 类型 = 整数 注释 = "当下载状态被改变触发本事件">
+    参数 状态 <类型 = 腾讯云存储传输状态>
+
+    方法 进度被改变 <公开 定义事件 类型 = 整数 注释 = "当进度改变时,本事件才会触发.">
+    参数 当前进度 <类型 = 长整数 注释 = "已上传或者已下载的数据长度">
+    参数 总进度 <类型 = 长整数 注释 = "总的数据长度">
+
+    方法 暂停 <公开 注释 = "暂停当前下载">
+    {
+        @ task.pause();
+    }
+
+    方法 取消 <公开 注释 = "取消当前下载">
+    {
+        @ task.cancel();
+    }
+
+    方法 恢复 <公开 注释 = "恢复当前下载">
+    {
+        @ task.resume();
+    }
+}
+
+类 腾讯云存储上传任务类 <公开 注释 = "上传任务对象" 折叠 编辑时信息 = "129FED, 0, 0, 0" @禁止创建对象 = 真 @强制依赖 = "腾讯云对象存储类" @文档 = "category = \"任务类\""
+        @java.导入 = "com.tencent.cos.xml.transfer.COSXMLUploadTask\ncom.tencent.cos.xml.transfer.TransferStateListener\ncom.tencent.cos.xml.listener.CosXmlResultListener\ncom.tencent.cos.xml.listener.CosXmlProgressListener">
+{
+
+    # @begin 
+    # public COSXMLUploadTask task;
+    # public @sn<current_class> ( COSXMLUploadTask task1 ) { task = task1; 
+    #    task.setCosXmlResultListener(new com.tencent.cos.xml.listener.CosXmlResultListener() {
+    #    @Override  public void onSuccess(final com.tencent.cos.xml.model.CosXmlRequest request,final com.tencent.cos.xml.model.CosXmlResult result) {
+    #         @m<RUN_UI_ACTION> (@<上传成功>(request == null ? null : (@dt<腾讯云存储上传请求类>)request, result == null ? null : (@dt<腾讯云上传任务结果类>)result)) }   
+    #     @Override  public void onFail(final com.tencent.cos.xml.model.CosXmlRequest request,  final com.tencent.cos.xml.exception.CosXmlClientException exception, final com.tencent.cos.xml.exception.CosXmlServiceException serviceException) {
+    #         @m<RUN_UI_ACTION> (@<上传失败>(request == null ? null : (@dt<腾讯云存储上传请求类>)request, exception == null ? (@dt<腾讯云错误代码>)0 : (@dt<腾讯云错误代码>)exception.errorCode,serviceException))
+    #       }});
+    # task.setCosXmlProgressListener(new CosXmlProgressListener() { //进度监听
+    #      @Override public void onProgress(final long complete, final long target) {
+    #              @m<RUN_UI_ACTION> (@<进度被改变>(complete,target ))
+    #        } });   
+    # task.setTransferStateListener(new TransferStateListener(){  //状态监听
+    #  @Override public void onStateChanged(final com.tencent.cos.xml.transfer.TransferState state){
+    #      int zt;
+    #      if (state==com.tencent.cos.xml.transfer.TransferState.WAITING){
+    #            zt=0;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.IN_PROGRESS){
+    #         zt=1;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.PAUSED){
+    #         zt=2;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.RESUMED_WAITING){
+    #         zt=3;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.COMPLETED){
+    #     zt=4;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.CANCELED){
+    #     zt=5;
+    #      }else if(state==com.tencent.cos.xml.transfer.TransferState.FAILED){
+    #     zt=6;
+    #      }else{zt=7;}
+    #      @m<RUN_UI_ACTION> (@<传输状态改变>((@dt<腾讯云存储传输状态>)zt))
+    #      } }); }
+    # @end
+
+    方法 上传成功 <公开 定义事件 类型 = 整数 注释 = "当操作成功时触发本事件">
+    参数 请求对象 <类型 = 腾讯云存储上传请求类>
+    参数 结果对象 <类型 = 腾讯云上传任务结果类>
+
+    方法 上传失败 <公开 定义事件 类型 = 整数 注释 = "当操作失败时触发本事件">
+    参数 请求对象 <类型 = 腾讯云存储上传请求类>
+    参数 客户端错误 <类型 = 腾讯云错误代码 注释 = "无错误返回\"腾讯云错误代码.无错误\"">
+    参数 服务器错误 <类型 = 腾讯云对象存储服务器异常 注释 = "无错误返回空对象">
+
+    方法 传输状态改变 <公开 定义事件 类型 = 整数>
+    参数 状态 <类型 = 腾讯云存储传输状态>
+
+    方法 进度被改变 <公开 定义事件 类型 = 整数 注释 = "当进度改变时,本事件才会触发.">
+    参数 当前进度 <类型 = 长整数 注释 = "已上传或者已下载的数据长度">
+    参数 总进度 <类型 = 长整数 注释 = "总的数据长度">
+
+    方法 取消 <公开 注释 = "取消当前上传">
+    {
+        @ task.cancel();
+    }
+
+    方法 恢复 <公开 注释 = "恢复当前上传">
+    {
+        @ task.resume();
+    }
+
+    方法 暂停 <公开 类型 = 逻辑型 注释 = "暂停当前上传" @禁止流程检查 = 真>
+    {
+        @ return task.pauseSafely();
+    }
+}
+
+类 腾讯云存储桶结果信息类 <公开 注释 = "存储桶信息类,可取出所有存储桶信息" 折叠 @强制依赖 = "腾讯云对象存储类" @文档 = "category = \"存储桶\""
+        @别名 = "com.tencent.cos.xml.model.tag.ListAllMyBuckets">
+{
+    方法 存储桶列表 <公开 静态 属性读 类型 = 腾讯云存储桶信息列表类 注释 = "获取存储桶列表" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云存储桶结果信息类>
+    {
+        @ return @<当前对象>.buckets;
+    }
+
+    方法 存储桶持有者 <公开 静态 属性读 类型 = 腾讯云存储桶持有者信息类 注释 = "返回存储桶持有者信息." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云存储桶结果信息类>
+    {
+        @ return @<当前对象>.owner;
+    }
+}
+
+# 列表类--
+
+类 腾讯云存储桶信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"存储桶.列表\"" @模板实现类 = "腾讯云存储桶信息类,腾讯云存储桶信息枚举器类">
+
+类 腾讯云存储桶信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"存储桶.列表\"" @模板实现类 = "腾讯云存储桶信息类,腾讯云存储桶信息集合类">
+
+类 腾讯云存储桶信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"存储桶.列表\"" @模板实现类 = "腾讯云存储桶信息类">
+
+类 腾讯云存储桶信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"存储桶.列表\"" @模板实现类 = "腾讯云存储桶信息类, 腾讯云存储桶信息集合类, 腾讯云存储桶信息列表枚举器类">
+
+类 腾讯云存储桶信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"存储桶.列表\"" @模板实现类 = "腾讯云存储桶信息类, 腾讯云存储桶信息枚举器类">
+
+类 腾讯云存储桶信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"存储桶.列表\"" @模板实现类 = "腾讯云存储桶信息类, 腾讯云存储桶信息列表类">
+
+# ---
+
+类 腾讯云查询存储桶请求类 <公开 注释 = "查询存储桶（Bucket) 下的部分或者全部对象的请求." 折叠 @文档 = "category = \"请求类\"" @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.model.bucket.GetBucketRequest" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 腾讯云查询存储桶请求类 @禁止流程检查 = 真>
+    参数 存储桶名称 <类型 = 文本型>
+    参数 文件返回数量 <类型 = 整数 @默认值 = 100>
+    {
+        @ com.tencent.cos.xml.model.bucket.GetBucketRequest request = new com.tencent.cos.xml.model.bucket.GetBucketRequest(@<存储桶名称>);
+        @ request.setDelimiter("/");
+        @ request.setMaxKeys(@<文件返回数量>);
+        @ return request;
+    }
+
+    方法 从区域创建 <公开 静态 类型 = 腾讯云查询存储桶请求类 @嵌入式方法 = "">
+    参数 区域 <类型 = 文本型>
+    参数 存储桶名称 <类型 = 文本型>
+    参数 目录名 <类型 = 文本型>
+    {
+        @ new com.tencent.cos.xml.model.bucket.GetBucketRequest(@<区域>,@<存储桶名称>,@<目录名>)
+    }
+
+    方法 置分隔符 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云查询存储桶请求类>
+    参数 分隔符 <类型 = 文本型 @默认值 = "/">
+    {
+        @ @<当前对象>.setDelimiter(@<分隔符>)
+    }
+
+    方法 置编码方式 <公开 静态 注释 = "设置返回值的编码方式，可选值：url" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云查询存储桶请求类>
+    参数 编码方式 <类型 = 文本型 @默认值 = "url">
+    {
+        @ @<当前对象>.setEncodingType(@<编码方式>)
+    }
+
+    方法 置列出文件标记 <公开 静态 注释 = "设置列出文件的标记 默认以 UTF-8 二进制顺序列出条目，所有列出条目从标记开始" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云查询存储桶请求类>
+    参数 标记 <类型 = 文本型>
+    {
+        @ @<当前对象>.setMarker(@<标记>)
+    }
+
+    方法 置最大响应数量 <公开 静态 注释 = "置单次返回的最大条目数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云查询存储桶请求类>
+    参数 最大数量 <类型 = 长整数>
+    {
+        @ @<当前对象>.setMaxKeys(@<最大数量>)
+    }
+
+    方法 置路径 <公开 静态 注释 = "设置匹配目录,用来规定返回的文件前缀地址." 注释 = "设置后会将所有符合条件的文件路径全部取出,包括目录名本身." 注释 = "注:在对象存储中其实并没有文件夹的概念,为了方便理解模拟了文件夹的效果."
+            @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云查询存储桶请求类>
+    参数 目录名 <类型 = 文本型>
+    {
+        @ @<当前对象>.setPrefix(@<目录名>)
+    }
+}
+
+类 腾讯云存储桶文件数据类 <公开 注释 = "腾讯云对象存储桶文件数据类" 折叠 @文档 = "category = \"存储桶文件\"" @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.model.tag.ListBucket">
+{
+    方法 目录列表 <公开 静态 属性读 类型 = 腾讯云目录信息列表类 注释 = "返回所有匹配的目录列表(目录为绝对路径)" 编辑时信息 = "31FFC, 0, 0, 0" @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云存储桶文件数据类 编辑时信息 = "31FFC, 0, 0, 0">
+    {
+        @ return @<当前对象>.commonPrefixesList;
+    }
+
+    方法 文件列表 <公开 静态 属性读 类型 = 腾讯云文件信息列表类 注释 = "返回所有的文件的绝对路径列表,包括文件的父目录也会作为文件返回." @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云存储桶文件数据类>
+    {
+        @ return @<当前对象>.contentsList;
+    }
+
+    方法 分隔符 <公开 静态 属性读 类型 = 文本型 注释 = "对应请求中的分隔符(delimiter) 参数，且仅当请求中指定了分隔符参数才会返回该节点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶文件数据类>
+    {
+        @ @<当前对象>.delimiter
+    }
+
+    方法 编码格式 <公开 静态 属性读 类型 = 文本型 注释 = "对应请求中的 encoding-type 参数，且仅当请求中指定了 encoding-type 参数才会返回该节点" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶文件数据类>
+    {
+        @ @<当前对象>.encodingType
+    }
+
+    方法 是否截断 <公开 静态 属性读 类型 = 逻辑型 注释 = "响应条目是否被截断" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶文件数据类>
+    {
+        @ @<当前对象>.isTruncated
+    }
+
+    方法 起始键标记 <公开 静态 属性读 类型 = 文本型 注释 = "起始对象键标记，从该标记之后（不含）按照 UTF-8 字典序返回对象键条目，对应请求中的标记(marker)参数" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶文件数据类>
+    {
+        @ @<当前对象>.marker
+    }
+
+    方法 最大响应数量 <公开 静态 属性读 类型 = 整数 注释 = "单次响应返回结果的最大条目数量，对应请求中的 最大响应数量(max-keys)参数."
+            注释 = "注意：该参数会限制每一次操作返回的最大条目数，COS 在每次 操作中将返回不超过 最大响应数量(max-keys)所设定数值的条目." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶文件数据类>
+    {
+        @ @<当前对象>.maxKeys
+    }
+
+    方法 存储桶名称 <公开 静态 属性读 类型 = 文本型 注释 = "存储桶的名称,例如:examplebucket-1250000000." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶文件数据类>
+    {
+        @ @<当前对象>.name
+    }
+
+    方法 下一个标记 <公开 静态 属性读 类型 = 文本型 注释 = "仅当响应条目有截断（\"是否截断\"为真）才会返回该节点."
+            注释 = "该节点的值为当前响应条目中的最后一个对象键，当需要继续请求后续条目时，将该节点的值作为下一次请求的\"标记\"参数传入" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶文件数据类>
+    {
+        @ @<当前对象>.nextMarker
+    }
+
+    方法 路径 <公开 静态 属性读 类型 = 文本型 注释 = "对象键匹配完整路径,对应\"腾讯云查询存储桶请求类\"中的\"置路径\"方法" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶文件数据类>
+    {
+        @ @<当前对象>.prefix
+    }
+}
+
+类 腾讯云文件信息 <公开 折叠 @文档 = "category = \"存储桶文件\"" @强制依赖 = "腾讯云对象存储类" @别名 = "com.tencent.cos.xml.model.tag.ListBucket.Contents">
+{
+    方法 唯一标记 <公开 静态 属性读 类型 = 文本型 注释 = "对象的实体标签（Entity Tag），是对象被创建时标识对象内容的信息标签，可用于检查对象的内容是否发生变化."
+            注释 = "例如“8e0b617ca298a564c3331da28dcb50df”，此头部并不一定返回对象的 MD5 值，而是根据对象上传和加密方式而有所不同" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云文件信息>
+    {
+        @ @<当前对象>.eTag
+    }
+
+    方法 路径 <公开 静态 属性读 类型 = 文本型 注释 = "返回绝对路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云文件信息>
+    {
+        @ @<当前对象>.key
+    }
+
+    方法 名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回文件名">
+    参数 当前对象 <类型 = 腾讯云文件信息>
+    {
+        返回 (文件名类.创建 (当前对象.路径).取无路径文件名 ())
+    }
+
+    方法 修改时间 <公开 静态 属性读 类型 = 文本型 注释 = "最后修改时间，为 ISO8601 格式，如2019-05-24T10:56:40Z" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云文件信息>
+    {
+        @ @<当前对象>.lastModified
+    }
+
+    方法 持有者APPID <公开 静态 属性读 类型 = 文本型 注释 = "持有者的 APPID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云文件信息>
+    {
+        @ @<当前对象>.owner.id
+    }
+
+    方法 文件尺寸 <公开 静态 属性读 类型 = 长整数 注释 = "返回文件尺寸单位字节" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云文件信息>
+    {
+        @ @<当前对象>.size
+    }
+
+    方法 存储类型 <公开 静态 属性读 类型 = 腾讯云存储类型>
+    参数 当前对象 <类型 = 腾讯云文件信息>
+    {
+        变量 类型 <类型 = 文本型>
+        @ @<类型> = @<当前对象>.storageClass;
+        如果 (类型 == "STANDARD")
+        {
+            返回 (腾讯云存储类型.标准存储)
+        }
+        否则 (类型 == "STANDARD_IA")
+        {
+            返回 (腾讯云存储类型.冷存储)
+        }
+        否则 (类型 == "ARCHIVE")
+        {
+            返回 (腾讯云存储类型.归档存储)
+        }
+        否则 (类型 == "DEEP_ARCHIVE")
+        {
+            返回 (腾讯云存储类型.深度归档存储)
+        }
+        否则 (类型 == "INTELLIGENT_TIERING")
+        {
+            返回 (腾讯云存储类型.智能分层存储)
+        }
+        否则 (类型 == "MAZ_STANDARD")
+        {
+            返回 (腾讯云存储类型.标准存储_AZ)
+        }
+        否则 (类型 == "MAZ_STANDARD_IA")
+        {
+            返回 (腾讯云存储类型.低频存储_AZ)
+        }
+        否则
+        {
+            返回 (腾讯云存储类型.智能分层存储_AZ)
+        }
+    }
+}
+
+类 腾讯云目录信息 <公开 折叠 @文档 = "category = \"存储桶文件\"" @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.model.tag.ListBucket.CommonPrefixes">
+{
+    方法 路径 <公开 静态 属性读 类型 = 文本型 注释 = "返回路径起始位置不会带路径符,结束会带路径符." 注释 = "例如:abc/123/" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云目录信息>
+    {
+        @ @<当前对象>.prefix
+    }
+
+    方法 名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回路径的文件夹名称." 注释 = "例如:abc/123/最后返回123">
+    参数 当前对象 <类型 = 腾讯云目录信息>
+    {
+        返回 (文件名类.创建 (当前对象.路径).取无路径文件名 ())
+    }
+}
+
+# ---
+
+类 腾讯云文件信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云文件信息,腾讯云文件信息枚举器类">
+
+类 腾讯云文件信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云文件信息,腾讯云文件信息集合类">
+
+类 腾讯云文件信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云文件信息">
+
+类 腾讯云文件信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云文件信息, 腾讯云文件信息集合类, 腾讯云文件信息列表枚举器类">
+
+类 腾讯云文件信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云文件信息, 腾讯云文件信息枚举器类">
+
+类 腾讯云文件信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云文件信息, 腾讯云文件信息列表类">
+
+# ---
+
+类 腾讯云目录信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云目录信息, 腾讯云目录信息枚举器类">
+
+类 腾讯云目录信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云目录信息, 腾讯云目录信息集合类">
+
+类 腾讯云目录信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云目录信息">
+
+类 腾讯云目录信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云目录信息, 腾讯云目录信息集合类, 腾讯云目录信息列表枚举器类">
+
+类 腾讯云目录信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云目录信息, 腾讯云目录信息枚举器类">
+
+类 腾讯云目录信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云目录信息, 腾讯云目录信息列表类">
+
+# ---
+
+类 腾讯云存储桶信息类 <公开 折叠 @文档 = "category = \"存储桶\"" @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.model.tag.ListAllMyBuckets.Bucket">
+{
+    方法 名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回存储桶名称" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶信息类>
+    {
+        @ @<当前对象>.name
+    }
+
+    方法 地区 <公开 静态 属性读 类型 = 文本型 注释 = "返回存储桶地区" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶信息类>
+    {
+        @ @<当前对象>.location
+    }
+
+    方法 创建时间 <公开 静态 属性读 类型 = 文本型 注释 = "存储桶的创建时间,为 ISO8601 格式,例如2019-05-24T10:56:40Z ." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶信息类>
+    {
+        @ @<当前对象>.createDate
+    }
+
+    方法 标记 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶信息类>
+    {
+        @ @<当前对象>.type
+    }
+}
+
+类 腾讯云存储桶持有者信息类 <公开 折叠 @文档 = "category = \"存储桶\"" @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.model.tag.ListAllMyBuckets.Owner">
+{
+    方法 持有者名字 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶持有者信息类>
+    {
+        @ @<当前对象>.disPlayName
+    }
+
+    方法 ID <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储桶持有者信息类>
+    {
+        @ @<当前对象>.id
+    }
+}
+
+类 腾讯云存储下载请求类 <公开 基础类 = 腾讯云存储对象请求基础类 折叠 @文档 = "category = \"请求类\"" @禁止创建对象 = 真
+        @别名 = "com.tencent.cos.xml.model.object.GetObjectRequest">
+{
+    方法 取下载路径 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储下载请求类>
+    {
+        @ @<当前对象>.getDownloadPath() 
+    }
+
+    方法 取文件资源标识符 <公开 静态 类型 = 资源标识符类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储下载请求类>
+    {
+        @ @<当前对象>.getFileContentUri() 
+    }
+}
+
+类 腾讯云存储上传请求类 <公开 基础类 = 腾讯云存储对象请求基础类 折叠 @文档 = "category = \"请求类\"" @禁止创建对象 = 真
+        @别名 = "com.tencent.cos.xml.model.object.PutObjectRequest">
+{
+    方法 从文件创建 <公开 静态 类型 = 腾讯云存储上传请求类 注释 = "从本地文件创建当前对象" @嵌入式方法 = "">
+    参数 存储桶名称 <类型 = 文本型 注释 = "存储桶名称(cos v5 的 bucket格式为：xxx-appid, 如 bucket-1250000000)">
+    参数 远程路径 <类型 = 文本型 注释 = "即存储到 COS 上的绝对路径">
+    参数 本地路径 <类型 = 文本型 注释 = "本地文件绝对路径">
+    {
+        @ new com.tencent.cos.xml.model.object.PutObjectRequest(@<存储桶名称>,@<远程路径>,@<本地路径>)
+    }
+
+    方法 从字节数组创建 <公开 静态 类型 = 腾讯云存储上传请求类 注释 = "从字节数组创建当前对象" @嵌入式方法 = "">
+    参数 存储桶名称 <类型 = 文本型 注释 = "存储桶名称(cos v5 的 bucket格式为：xxx-appid, 如 bucket-1250000000)">
+    参数 远程路径 <类型 = 文本型 注释 = "即存储到 COS 上的绝对路径">
+    参数 上传的数据 <类型 = "字节 []">
+    {
+        @ new com.tencent.cos.xml.model.object.PutObjectRequest(@<存储桶名称>,@<远程路径>,@<上传的数据>)
+    }
+
+    方法 从文本缓冲区创建 <公开 静态 类型 = 腾讯云存储上传请求类 注释 = "从文本缓冲区创建当前对象" @嵌入式方法 = "">
+    参数 存储桶名称 <类型 = 文本型 注释 = "存储桶名称(cos v5 的 bucket格式为：xxx-appid, 如 bucket-1250000000)">
+    参数 远程路径 <类型 = 文本型 注释 = "即存储到 COS 上的绝对路径">
+    参数 上传的数据 <类型 = 文本缓冲区>
+    {
+        @ new com.tencent.cos.xml.model.object.PutObjectRequest(@<存储桶名称>,@<远程路径>,@<上传的数据>)
+    }
+
+    方法 从输入流创建 <公开 静态 类型 = 腾讯云存储上传请求类 注释 = "从输入流创建当前对象" @嵌入式方法 = "">
+    参数 存储桶名称 <类型 = 文本型 注释 = "存储桶名称(cos v5 的 bucket格式为：xxx-appid, 如 bucket-1250000000)">
+    参数 远程路径 <类型 = 文本型 注释 = "即存储到 COS 上的绝对路径">
+    参数 上传的数据 <类型 = 输入流>
+    {
+        @ new new com.tencent.cos.xml.model.object.PutObjectRequest(@<存储桶名称>,@<远程路径>,@<上传的数据>)
+    }
+
+    方法 置本地文件路径 <公开 静态 注释 = "设置上传的本地文件路径." 注释 = "可以设置上传本地文件、字节数组或者输入流.每次只能上传一种类型，若同时设置，则优先级为 本地文件>字节数组>输入流." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储上传请求类>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setSrcPath(@<路径>)
+    }
+
+    方法 置字节数组 <公开 静态 注释 = "设置上传的字节数组." 注释 = "可以设置上传本地文件、字节数组或者输入流.每次只能上传一种类型，若同时设置，则优先级为 本地文件>字节数组>输入流." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储上传请求类>
+    参数 上传的数据 <类型 = "字节 []">
+    {
+        @ @<当前对象>.setData(@<上传的数据>)
+    }
+
+    方法 置输入流 <公开 静态 注释 = "设置上传的输入流." 注释 = "可以设置上传本地文件、字节数组或者输入流.每次只能上传一种类型，若同时设置，则优先级为 本地文件>字节数组>输入流." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储上传请求类>
+    参数 上传的数据 <类型 = 输入流>
+    {
+        @ @<当前对象>.setInputStream(@<上传的数据>)
+    }
+
+    方法 取上传数据长度 <公开 静态 类型 = 长整数 注释 = "单位字节" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储上传请求类>
+    {
+        @ @<当前对象>.getFileLength()
+    }
+
+    方法 置访问权限 <公开 静态>
+    参数 当前对象 <类型 = 腾讯云存储上传请求类>
+    参数 访问权限 <类型 = 腾讯云访问权限>
+    {
+        如果 (访问权限 == 腾讯云访问权限.共有读写)
+        {
+            @ @<当前对象>.setXCOSACL(com.tencent.cos.xml.common.COSACL.PUBLIC_READ_WRITE);
+        }
+        否则 (访问权限 == 腾讯云访问权限.私有读写)
+        {
+            @ @<当前对象>.setXCOSACL(com.tencent.cos.xml.common.COSACL.PRIVATE);
+        }
+        否则 (访问权限 == 腾讯云访问权限.私有写公有读)
+        {
+            @ @<当前对象>.setXCOSACL(com.tencent.cos.xml.common.COSACL.PUBLIC_READ);
+        }
+    }
+
+    方法 置存储类型 <公开 静态>
+    参数 当前对象 <类型 = 腾讯云存储上传请求类>
+    参数 存储类型 <类型 = 腾讯云存储类型>
+    {
+        如果 (存储类型 == 腾讯云存储类型.标准存储)
+        {
+            @ @<当前对象>.setStroageClass(com.tencent.cos.xml.common.COSStorageClass.STANDARD);
+        }
+        否则 (存储类型 == 腾讯云存储类型.冷存储)
+        {
+            @ @<当前对象>.setStroageClass(com.tencent.cos.xml.common.COSStorageClass.STANDARD_IA);
+        }
+        否则 (存储类型 == 腾讯云存储类型.归档存储)
+        {
+            @ @<当前对象>.setStroageClass(com.tencent.cos.xml.common.COSStorageClass.ARCHIVE);
+        }
+        否则 (存储类型 == 腾讯云存储类型.深度归档存储)
+        {
+            @ @<当前对象>.setStroageClass(com.tencent.cos.xml.common.COSStorageClass.DEEP_ARCHIVE);
+        }
+        否则 (存储类型 == 腾讯云存储类型.智能分层存储)
+        {
+            @ @<当前对象>.setStroageClass(com.tencent.cos.xml.common.COSStorageClass.INTELLIGENT_TIERING);
+        }
+        否则 (存储类型 == 腾讯云存储类型.标准存储_AZ)
+        {
+            @ @<当前对象>.setStroageClass(com.tencent.cos.xml.common.COSStorageClass.MAZ_STANDARD);
+        }
+        否则 (存储类型 == 腾讯云存储类型.低频存储_AZ)
+        {
+            @ @<当前对象>.setStroageClass(com.tencent.cos.xml.common.COSStorageClass.MAZ_STANDARD_IA);
+        }
+        否则 (存储类型 == 腾讯云存储类型.智能分层存储_AZ)
+        {
+            @ @<当前对象>.setStroageClass(com.tencent.cos.xml.common.COSStorageClass.MAZ_INTELLIGENT_TIERING);
+        }
+    }
+
+    方法 置限速 <公开 静态 注释 = "单链接限速，单位为bit/s 限速值设置范围为819200~838860800，即100KB/s~100MB/s，" 注释 = "如果超出该范围会返回400错误." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储上传请求类>
+    参数 限速值 <类型 = 长整数>
+    {
+        @ @<当前对象>.setTrafficLimit(@<限速值>)
+    }
+}
+
+类 腾讯云存储取对象标签请求类 <公开 基础类 = 腾讯云存储对象请求基础类 折叠 @别名 = "com.tencent.cos.xml.model.object.GetObjectTaggingRequest" @禁止创建对象 = 真
+        @文档 = "category = \"请求类\"">
+{
+    方法 创建 <公开 静态 类型 = 腾讯云存储取对象标签请求类 @嵌入式方法 = "">
+    参数 存储桶 <类型 = 文本型>
+    参数 文件路径 <类型 = 文本型>
+    {
+        @ new com.tencent.cos.xml.model.object.GetObjectTaggingRequest(@<存储桶>,@<文件路径>)
+    }
+
+    方法 置文件版本 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储取对象标签请求类>
+    参数 版本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setVersionId(@<版本>)
+    }
+}
+
+类 腾讯云存储置对象标签请求类 <公开 基础类 = 腾讯云存储对象请求基础类 折叠 @别名 = "com.tencent.cos.xml.model.object.PutObjectTaggingRequest" @禁止创建对象 = 真
+        @文档 = "category = \"请求类\"">
+{
+    方法 创建 <公开 静态 类型 = 腾讯云存储置对象标签请求类 @嵌入式方法 = "">
+    参数 存储桶 <类型 = 文本型>
+    参数 文件路径 <类型 = 文本型>
+    {
+        @ new com.tencent.cos.xml.model.object.PutObjectTaggingRequest(@<存储桶>,@<文件路径>)
+    }
+
+    方法 置文件版本 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储置对象标签请求类>
+    参数 版本 <类型 = 文本型>
+    {
+        @ @<当前对象>.setVersionId(@<版本>)
+    }
+
+    方法 添加标签 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储置对象标签请求类>
+    参数 标签键 <类型 = 文本型>
+    参数 标签值 <类型 = 文本型>
+    {
+        @ @<当前对象>.addTag(@<标签键>,@<标签值>)
+    }
+}
+
+类 腾讯云存储批量删除请求类 <公开 基础类 = 腾讯云存储对象请求基础类 折叠 @别名 = "com.tencent.cos.xml.model.object.DeleteMultiObjectRequest" @禁止创建对象 = 真
+        @文档 = "category = \"请求类\"">
+{
+    方法 从存储桶创建 <公开 静态 类型 = 腾讯云存储批量删除请求类 @嵌入式方法 = "">
+    参数 存储桶名称 <类型 = 文本型>
+    {
+        @ new com.tencent.cos.xml.model.object.DeleteMultiObjectRequest(@<存储桶名称>)
+    }
+
+    方法 从文件创建 <公开 静态 类型 = 腾讯云存储批量删除请求类 @嵌入式方法 = "">
+    参数 存储桶名称 <类型 = 文本型>
+    参数 要删除的文件列表 <类型 = 文本列表类>
+    {
+        @ new com.tencent.cos.xml.model.object.DeleteMultiObjectRequest(@<存储桶名称>,要删除的文件列表)
+    }
+
+    方法 置安静模式 <公开 静态 注释 = "设置安静模式后只返回报错的对象信息." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储批量删除请求类>
+    参数 是否设置 <类型 = 逻辑型>
+    {
+        @ @<当前对象>.setQuiet(@<是否设置>)
+    }
+
+    方法 添加文件 <公开 静态 注释 = "添加要删除的文件">
+    参数 当前对象 <类型 = 腾讯云存储批量删除请求类>
+    参数 文件路径 <类型 = 文本型>
+    参数 版本号 <类型 = 文本型 注释 = "留空则添加最新的文件进行删除" @默认值 = "">
+    {
+        如果 (版本号 == "")
+        {
+            @ @<当前对象>.setObjectList(@<文件路径>);
+        }
+        否则
+        {
+            @ @<当前对象>.setObjectList(@<文件路径>,@<版本号>);
+        }
+    }
+
+    方法 添加多个文件 <公开 静态 注释 = "添加多个文件进行删除" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储批量删除请求类>
+    参数 文件路径列表 <类型 = 文本列表类>
+    {
+        @ @<当前对象>.setObjectList(@<文件路径列表>)
+    }
+
+    方法 添加多个文件2 <公开 静态 注释 = "添加多个文件进行删除" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储批量删除请求类>
+    参数 包含版本的文件列表 <类型 = 文本到文本键值对集合类 注释 = "键名为:文件路径;" 注释 = "键值为:版本;">
+    {
+        @ @<当前对象>.setObjectList(@<包含版本的文件列表>)
+    }
+}
+
+类 腾讯云存储对象请求基础类 <公开 基础类 = 腾讯云存储请求基础类 折叠 折叠2 @文档 = "category = \"请求类\""
+        @别名 = "com.tencent.cos.xml.model.object.ObjectRequest" @禁止创建对象 = 真>
+{
+    方法 文件路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取文件在cos上的路径" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储对象请求基础类>
+    {
+        @ @<当前对象>.getCosPath()
+    }
+
+    方法 文件路径 <公开 静态 属性写 注释 = "设置文件在cos上的路径">
+    参数 当前对象 <类型 = 腾讯云存储对象请求基础类>
+    参数 路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setCosPath(@<路径>);
+    }
+}
+
+类 腾讯云URL请求类 <公开 基础类 = 腾讯云存储请求基础类 折叠 @文档 = "category = \"请求类\"" @别名 = "com.tencent.cos.xml.model.PresignedUrlRequest"
+        @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 腾讯云URL请求类 @嵌入式方法 = "">
+    参数 存储桶名称 <类型 = 文本型>
+    参数 文件路径 <类型 = 文本型>
+    {
+        @ new com.tencent.cos.xml.model.PresignedUrlRequest(@<存储桶名称>,@<文件路径>)
+    }
+
+    方法 置请求方法 <公开 静态 类型 = 文本型 注释 = "设置请求方法GET或POST" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云URL请求类>
+    参数 请求方法 <类型 = 文本型 注释 = "GET或POST" @默认值 = "GET">
+    {
+        @ @<当前对象>.setRequestMethod(@<请求方法>) 
+    }
+
+    方法 置请求文件 <公开 静态 注释 = "修改要请求的文件" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云URL请求类>
+    参数 文件路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.setCosPath(@<文件路径>)
+    }
+}
+
+类 腾讯云存储请求基础类 <公开 @强制依赖 = "腾讯云对象存储类" @别名 = "com.tencent.cos.xml.model.CosXmlRequest" @文档 = "category = \"请求类\"">
+
+# 结果---
+
+类 腾讯云创建存储桶结果类 <公开 基础类 = 腾讯云存储结果基础类 注释 = "创建存储桶（Bucket）的返回结果." @禁止创建对象 = 真 @文档 = "category = \"结果类\""
+        @别名 = "com.tencent.cos.xml.model.bucket.PutBucketResult">
+
+类 腾讯云删除存储桶结果类 <公开 基础类 = 腾讯云存储结果基础类 @禁止创建对象 = 真 @文档 = "category = \"结果类\""
+        @别名 = "com.tencent.cos.xml.model.bucket.DeleteBucketResult">
+
+类 腾讯云删除对象标签结果类 <公开 基础类 = 腾讯云存储结果基础类 @禁止创建对象 = 真 @文档 = "category = \"结果类\""
+        @别名 = "com.tencent.cos.xml.model.object.DeleteObjectTaggingResult">
+
+# ---
+
+类 腾讯云存储标签集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云存储标签类,腾讯云存储标签枚举器类">
+
+类 腾讯云存储标签数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云存储标签类,腾讯云存储标签集合类">
+
+类 腾讯云存储标签枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云存储标签类">
+
+类 腾讯云存储标签列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云存储标签类, 腾讯云存储标签集合类, 腾讯云存储标签列表枚举器类">
+
+类 腾讯云存储标签列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云存储标签类, 腾讯云存储标签枚举器类">
+
+类 腾讯云存储标签数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云存储标签类, 腾讯云存储标签列表类">
+
+# ---
+
+类 腾讯云存储标签集合信息 <公开 折叠 @文档 = "category = \"存储桶文件.辅助类\"" @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.model.tag.Tagging.TagSet">
+{
+    方法 标签集合 <公开 静态 属性读 类型 = 腾讯云存储标签列表类 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云存储标签集合信息>
+    {
+        @ return @<当前对象>.tag;
+    }
+
+    方法 添加标签 <公开 静态 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储标签集合信息>
+    参数 欲添加的对象 <类型 = 腾讯云存储标签类>
+    {
+        @ @<当前对象>.addTag(@<欲添加的对象>)
+    }
+}
+
+类 腾讯云存储标签类 <公开 折叠 @文档 = "category = \"存储桶文件.辅助类\"" @强制依赖 = "腾讯云对象存储类" @别名 = "com.tencent.cos.xml.model.tag.Tagging.Tag">
+{
+    方法 标签键名 <公开 静态 属性读 类型 = 文本型 注释 = "标签键, 长度不超过128字节，支持英文字母、数字、空格、加号、减号、下划线、等号、点号、冒号、斜线" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储标签类>
+    {
+        @ @<当前对象>.key
+    }
+
+    方法 标签键值 <公开 静态 属性读 类型 = 文本型 注释 = "标签值, 长度不超过256字节，支持英文字母、数字、空格、加号、减号、下划线、等号、点号、冒号、斜线" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储标签类>
+    {
+        @ @<当前对象>.value
+    }
+}
+
+类 腾讯云存储标签集合 <公开 折叠 @禁止创建对象 = 真 @文档 = "category = \"存储桶文件.辅助类\"" @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.model.tag.Tagging">
+{
+    方法 标签信息 <公开 静态 属性读 类型 = 腾讯云存储标签集合信息 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云存储标签集合>
+    {
+        @ return @<当前对象>.tagSet;
+    }
+}
+
+类 腾讯云取对象标签结果类 <公开 基础类 = 腾讯云存储结果基础类 @禁止创建对象 = 真 @文档 = "category = \"存储桶文件.辅助类\""
+        @别名 = "com.tencent.cos.xml.model.object.GetObjectTaggingResult">
+{
+    方法 标签集合 <公开 静态 属性读 类型 = 腾讯云存储标签集合 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云取对象标签结果类>
+    {
+        @ return @<当前对象>.tagging;
+    }
+}
+
+# ---
+
+类 腾讯云删除失败集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除失败,腾讯云删除失败枚举器类">
+
+类 腾讯云删除失败数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除失败,腾讯云删除失败集合类">
+
+类 腾讯云删除失败枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除失败">
+
+类 腾讯云删除失败列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除失败, 腾讯云删除失败集合类, 腾讯云删除失败列表枚举器类">
+
+类 腾讯云删除失败列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除失败, 腾讯云删除失败枚举器类">
+
+类 腾讯云删除失败数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除失败, 腾讯云删除失败列表类">
+
+# ---
+
+类 腾讯云删除成功集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除成功,腾讯云删除成功枚举器类">
+
+类 腾讯云删除成功数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除成功,腾讯云删除成功集合类">
+
+类 腾讯云删除成功枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除成功">
+
+类 腾讯云删除成功列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除成功, 腾讯云删除成功集合类, 腾讯云删除成功列表枚举器类">
+
+类 腾讯云删除成功列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除成功, 腾讯云删除成功枚举器类">
+
+类 腾讯云删除成功数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"存储桶文件.辅助类\"" @模板实现类 = "腾讯云删除成功, 腾讯云删除成功列表类">
+
+# --
+
+类 腾讯云删除失败 <公开 @禁止创建对象 = 真 @文档 = "category = \"存储桶文件\"" @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.model.tag.DeleteResult.Error">
+{
+    方法 错误码 <公开 静态 属性读 类型 = 文本型 注释 = "删除失败的错误码，用来定位唯一的错误条件和确定错误场景" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云删除失败>
+    {
+        @ @<当前对象>.code
+    }
+
+    方法 对象键 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云删除失败>
+    {
+        @ @<当前对象>.key
+    }
+
+    方法 错误信息 <公开 静态 属性读 类型 = 文本型 注释 = "删除失败的具体错误信息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云删除失败>
+    {
+        @ @<当前对象>.message
+    }
+
+    方法 版本ID <公开 静态 属性读 类型 = 文本型 注释 = "删除失败的版本 ID,仅当请求中指定了要删除对象的版本 ID 时才返回该元素" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云删除失败>
+    {
+        @ @<当前对象>.versionId
+    }
+}
+
+类 腾讯云删除成功 <公开 @禁止创建对象 = 真 @强制依赖 = "腾讯云对象存储类" @文档 = "category = \"存储桶文件\""
+        @别名 = "com.tencent.cos.xml.model.tag.DeleteResult.Deleted">
+{
+    方法 删除标记版本ID <公开 静态 属性读 类型 = 文本型 注释 = "仅当对该对象的删除创建了一个删除标记,或删除的是该对象的一个删除标记时才返回该元素," 注释 = "值为创建或删除的删除标记的版本 ID" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云删除成功>
+    {
+        @ @<当前对象>.deleteMarkerVersionId
+    }
+
+    方法 对象键 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云删除成功>
+    {
+        @ @<当前对象>.key
+    }
+
+    方法 版本ID <公开 静态 属性读 类型 = 文本型 注释 = "删除成功的版本 ID,仅当请求中指定了要删除对象的版本 ID 时才返回该元素" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云删除成功>
+    {
+        @ @<当前对象>.versionId
+    }
+}
+
+类 腾讯云批量删除结果类 <公开 @文档 = "category = \"结果类\"" @禁止创建对象 = 真 @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.model.tag.DeleteResult">
+{
+    方法 删除成功列表 <公开 静态 属性读 类型 = 腾讯云删除成功列表类 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云批量删除结果类>
+    {
+        @ return @<当前对象>.deletedList;
+    }
+
+    方法 删除失败列表 <公开 静态 属性读 类型 = 腾讯云删除失败列表类 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云批量删除结果类>
+    {
+        @ return @<当前对象>.errorList;
+    }
+}
+
+类 腾讯云批量删除文件结果类 <公开 基础类 = 腾讯云存储结果基础类 @禁止创建对象 = 真 @文档 = "category = \"结果类\""
+        @别名 = "com.tencent.cos.xml.model.object.DeleteMultiObjectResult">
+{
+    方法 删除结果 <公开 静态 属性读 类型 = 腾讯云批量删除结果类 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 腾讯云批量删除文件结果类>
+    {
+        @ return @<当前对象>.deleteResult;
+    }
+}
+
+类 腾讯云删除文件结果类 <公开 基础类 = 腾讯云存储结果基础类 @别名 = "com.tencent.cos.xml.model.object.DeleteObjectResult" @禁止创建对象 = 真
+        @文档 = "category = \"结果类\"">
+
+类 腾讯云下载结果类 <公开 基础类 = 腾讯云存储结果基础类 @别名 = "com.tencent.cos.xml.model.object.GetObjectResult" @禁止创建对象 = 真
+        @文档 = "category = \"结果类\"">
+
+类 腾讯云上传结果类 <公开 基础类 = 腾讯云存储结果基础类 @别名 = "com.tencent.cos.xml.model.object.PutObjectResult" @禁止创建对象 = 真
+        @文档 = "category = \"结果类\"">
+{
+    方法 MD5 <公开 静态 属性读 类型 = 文本型 注释 = "返回文件的MD5校验值,用于验证上传文件是否损坏" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云上传结果类>
+    {
+        @ @<当前对象>.eTag
+    }
+}
+
+类 腾讯云下载任务结果类 <公开 基础类 = 腾讯云存储结果基础类 编辑时信息 = "17BFE8, 0, 0, 0" @禁止创建对象 = 真 @文档 = "category = \"结果类\""
+        @别名 = "com.tencent.cos.xml.transfer.COSXMLDownloadTask.COSXMLDownloadTaskResult">
+{
+    方法 MD5 <公开 静态 属性读 类型 = 文本型 注释 = "返回文件的MD5校验值." 注释 = "注:此值并不能用于验证上传的文件是否损坏,腾讯云有一种文件加密策略,不同的加密方式可能会导致md5不同." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云下载任务结果类>
+    {
+        @ @<当前对象>.eTag
+    }
+}
+
+类 腾讯云上传任务结果类 <公开 基础类 = 腾讯云存储结果基础类 编辑时信息 = "1B4FE4, 0, 0, 0" @禁止创建对象 = 真 @文档 = "category = \"结果类\""
+        @别名 = "com.tencent.cos.xml.transfer.COSXMLUploadTask.COSXMLUploadTaskResult">
+{
+    方法 MD5 <公开 静态 属性读 类型 = 文本型 注释 = "返回文件的MD5校验值." 注释 = "注:此值并不能用于验证上传的文件是否损坏,腾讯云有一种文件加密策略,不同的加密方式可能会导致md5不同." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云上传任务结果类>
+    {
+        @ @<当前对象>.eTag
+    }
+}
+
+类 腾讯云置对象标签结果类 <公开 基础类 = 腾讯云存储结果基础类 @文档 = "category = \"结果类\"" @禁止创建对象 = 真
+        @别名 = "com.tencent.cos.xml.model.object.PutObjectTaggingResult">
+
+类 腾讯云存储结果基础类 <公开 折叠 @文档 = "category = \"结果类\"" @禁止创建对象 = 真 @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.model.CosXmlResult">
+{
+    方法 HTTP状态码 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储结果基础类>
+    {
+        @ @<当前对象>.httpCode
+    }
+
+    方法 HTTP状态信息 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储结果基础类>
+    {
+        @ @<当前对象>.httpMessage
+    }
+
+    方法 文件地址 <公开 静态 属性读 类型 = 文本型 注释 = "取到文件URL地址,如果存储桶未设置公开访问权限,则无法通过此地址进行访问." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云存储结果基础类>
+    {
+        @ @<当前对象>.accessUrl
+    }
+}
+
+# 配置---
+
+类 腾讯云服务配置构造器 <公开 注释 = "用于创建腾讯云服务配置陪" 折叠 @文档 = "category = \"辅助类\"" @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.CosXmlServiceConfig.Builder">
+{
+    方法 从配置创建 <公开 静态 @嵌入式方法 = "">
+    参数 配置对象 <类型 = 腾讯云服务配置类>
+    {
+        @ new com.tencent.cos.xml.CosXmlServiceConfig.Builder(@<配置对象>)
+    }
+
+    方法 置连接超时时间 <公开 静态 类型 = 腾讯云服务配置构造器 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 超时时间 <类型 = 整数>
+    {
+        @ @<当前对象>.setConnectionTimeout(@<超时时间>)
+    }
+
+    方法 置Socket超时时间 <公开 静态 类型 = 腾讯云服务配置构造器 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 超时时间 <类型 = 整数>
+    {
+        @ @<当前对象>.setSocketTimeout(@<超时时间>)
+    }
+
+    方法 置HTTPS协议 <公开 静态 类型 = 腾讯云服务配置构造器 注释 = "设置是否为https协议,默认为https." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 是否HTTPS <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @<当前对象>.isHttps(@<是否HTTPS>)
+    }
+
+    方法 置主机格式化字符 <公开 静态 类型 = 腾讯云服务配置构造器 注释 = "设置主机的格式化字符串，会将 ${bucket} 替换为真正的存储桶(bucket)，${region} 替换为真正的地域(region)."
+            注释 = "比如将主机地址设置为 ${bucket}.${region}.tencent.com，并且您的存储桶和地域分别为 bucket-1250000000 和 ap-shanghai，那么最终的请求地址为 bucket-1250000000.ap-shanghai.tencent.com ."
+            @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 格式化主机地址 <类型 = 文本型 注释 = "提供格式化的主机地址">
+    {
+        @ @<当前对象>.setHostFormat(@<格式化主机地址>)
+    }
+
+    方法 置默认地域 <公开 静态 类型 = 腾讯云服务配置构造器 注释 = "设置默认地域" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 默认地域 <类型 = 文本型>
+    {
+        @ @<当前对象>.setRegion(@<默认地域>)
+    }
+
+    方法 置主机地址 <公开 静态 类型 = 腾讯云服务配置构造器 注释 = "优先级比 \"置主机格式化字符()\" 更高" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 主机地址 <类型 = 文本型>
+    {
+        @ @<当前对象>.setHost(@<主机地址>)
+    }
+
+    方法 置资源标识符主机地址 <公开 静态 类型 = 腾讯云服务配置构造器 注释 = "优先级比 \"置主机格式化字符()\" 更高" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 主机地址 <类型 = 资源标识符类>
+    {
+        @ @<当前对象>.setHost(@<主机地址>)
+    }
+
+    方法 置打印日志 <公开 静态 类型 = 腾讯云服务配置构造器 注释 = "设置是否打印调试日志" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 是否打印 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @<当前对象>.setDebuggable(@<是否打印>)
+    }
+
+    方法 置签名在URL <公开 静态 类型 = 腾讯云服务配置构造器 注释 = "设置是否将签名放在url中,默认存放在协议头中." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 是否存放 <类型 = 逻辑型 @默认值 = 假>
+    {
+        @ @<当前对象>.setSignInUrl(@<是否存放>)
+    }
+
+    方法 置路径样式 <公开 静态 类型 = 腾讯云服务配置构造器 注释 = "设置是否将存储桶参数在请求地址的路径中,而不是主机地址中."
+            注释 = "譬如：cos.ap-shanghai.myqcloud.com/1250000000-bucket/readMe.txt" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 是否在路径 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @<当前对象>.setPathStyle(@<是否在路径>)
+    }
+
+    方法 置DNS缓存 <公开 静态 类型 = 腾讯云服务配置构造器 注释 = "设置是否开启dns缓存,开启后,将dns结果缓存在本地." 注释 = "如果系统dns解析失败,会使用本地缓存的dns结果." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 是否开启 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @<当前对象>.dnsCache(@<是否开启>)
+    }
+
+    方法 置域名加速 <公开 静态 类型 = 腾讯云服务配置构造器 注释 = "是否使用全球加速域名" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 是否加速 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @<当前对象>.setAccelerate(@<是否加速>)
+    }
+
+    方法 添加请求头 <公开 静态 类型 = 腾讯云服务配置构造器 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    参数 请求头名称 <类型 = 文本型>
+    参数 请求值 <类型 = 文本型>
+    {
+        @ @<当前对象>.addHeader(@<请求头名称>,@<请求值>)
+    }
+
+    方法 取配置对象 <公开 静态 类型 = 腾讯云服务配置类 注释 = "将当前构造器中的配置对象取出." @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置构造器>
+    {
+        @ @<当前对象>.builder()
+    }
+}
+
+类 腾讯云服务配置类 <公开 注释 = "需要通过\"腾讯云服务配置构造器\"创建当前对象." 折叠 @文档 = "category = \"辅助类\"" @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.cos.xml.CosXmlServiceConfig" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 腾讯云服务配置类 注释 = "创建当前对象" @嵌入式方法 = "">
+    参数 配置构造器 <类型 = 腾讯云服务配置构造器>
+    {
+        @ new com.tencent.cos.xml.CosXmlServiceConfig(@<配置构造器>)
+    }
+
+    方法 取协议名 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    {
+        @ @<当前对象>.getProtocol()
+    }
+
+    方法 取用户代理 <公开 静态 类型 = 文本型 注释 = "获取UserAgent" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    {
+        @ @<当前对象>.getUserAgent()
+    }
+
+    方法 取区域 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    {
+        @ @<当前对象>.getRegion()
+    }
+
+    方法 取存储桶全名 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    参数 存储桶名 <类型 = 文本型>
+    {
+        @ @<当前对象>.getBucket(@<存储桶名>)
+    }
+
+    方法 取存储桶全名2 <公开 静态 类型 = 文本型 注释 = "从存储桶名和appid获取存储桶全名" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    参数 存储桶名 <类型 = 文本型>
+    参数 appid <类型 = 文本型 注释 = "提供appid">
+    {
+        @ @<当前对象>.getBucket(@<存储桶名>,@<appid>)
+    }
+
+    方法 取协议头 <公开 静态 类型 = 文本列表类 注释 = "获取不签名的协议头" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    {
+        @ @<当前对象>.getNoSignHeaders()
+    }
+
+    方法 取appid <公开 静态 类型 = 文本型 注释 = "获取云存储appid" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    {
+        @ @<当前对象>.getAppid()
+    }
+
+    方法 取请求主机地址 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    参数 存储桶 <类型 = 文本型>
+    参数 全球域名加速 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @<当前对象>.getRequestHost(@<存储桶>,@<全球域名加速>)
+    }
+
+    方法 取请求主机地址2 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    参数 区域 <类型 = 文本型>
+    参数 存储桶 <类型 = 文本型>
+    参数 全球域名加速 <类型 = 逻辑型 @默认值 = 真>
+    {
+        @ @<当前对象>.getRequestHost(@<区域>,@<存储桶>,@<全球域名加速>)
+    }
+
+    方法 是否为登陆地址 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    {
+        @ @<当前对象>.isSignInUrl()
+    }
+
+    方法 是否为DNS缓存 <公开 静态 类型 = 逻辑型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    {
+        @ @<当前对象>.isDnsCache()
+    }
+
+    方法 取URL地址 <公开 静态 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务配置类>
+    参数 存储桶 <类型 = 文本型>
+    参数 cos路径 <类型 = 文本型>
+    {
+        @ @<当前对象>.getUrlPath(@<存储桶>,@<cos路径>)
+    }
+}
+
+# 异常--
+
+类 腾讯云对象存储服务器异常 <公开 基础类 = 腾讯云服务器异常 注释 = "是客户端和 COS 服务端交互正常，但操作 COS 资源失败。如客户端访问一个不存在 Bucket ，删除一个不存在的文件，没有权限进行某个操作等." 折叠
+        @文档 = "category = \"辅助类.异常\"" @强制依赖 = "腾讯云对象存储类" @别名 = "com.tencent.cos.xml.exception.CosXmlServiceException" @禁止创建对象 = 真>
+{
+    方法 HTTP消息 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云对象存储服务器异常>
+    {
+        @ @<当前对象>.getHttpMessage()
+    }
+
+    方法 错误描述 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云对象存储服务器异常>
+    {
+        @ @<当前对象>.getMessage()
+    }
+}
+
+类 腾讯云服务器异常 <公开 基础类 = 基本异常类 折叠 @文档 = "category = \"辅助类.异常\"" @禁止创建对象 = 真 @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.qcloud.core.common.QCloudServiceException">
+{
+    方法 错误代码 <公开 静态 属性读 类型 = 文本型 注释 = "返回此异常表示的qcloud错误代码" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务器异常>
+    {
+        @ @<当前对象>.getErrorCode()
+    }
+
+    方法 错误消息 <公开 静态 属性读 类型 = 文本型 注释 = "返回此异常表示的qcloud错误消息" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云服务器异常>
+    {
+        @ @<当前对象>.getErrorMessage()
+    }
+}
+
+类 腾讯云客户端异常 <公开 基础类 = 基本异常类 @文档 = "category = \"辅助类.异常\"" @禁止创建对象 = 真 @强制依赖 = "腾讯云对象存储类"
+        @别名 = "com.tencent.qcloud.core.common.QCloudClientException">
+
+类 腾讯云对象存储客户端异常 <公开 基础类 = 腾讯云客户端异常 注释 = "是由于客户端无法和 COS 服务端正常进行交互所引起。如客户端无法连接到服务端，无法解析服务端返回的数据，读取本地文件发生 IO 异常等." 折叠
+        @文档 = "category = \"辅助类.异常\"" @强制依赖 = "腾讯云对象存储类" @别名 = "com.tencent.cos.xml.exception.CosXmlClientException" @禁止创建对象 = 真>
+{
+    方法 错误原因 <公开 静态 属性读 类型 = 腾讯云错误代码 注释 = "返回错误" @嵌入式方法 = "">
+    参数 当前对象 <类型 = 腾讯云对象存储客户端异常>
+    {
+        @ (@dt<腾讯云错误代码>)@<当前对象>.errorCode
+    }
+}
+
+# 常量类---
+
+类 腾讯云存储传输状态 <公开 @文档 = "category = \"辅助类.常量\"" @常量类 = 整数>
+{
+    常量 排队中 <公开 值 = 0 注释 = "此状态表示已排队但尚未开始的传输(WAITING)">
+    常量 正在传输 <公开 值 = 1 注释 = "此状态表示当前正在上载或下载数据的传输(IN_PROGRESS)">
+    常量 暂停 <公开 值 = 2 注释 = "此状态表示手动暂停的传输(PAUSED)">
+    常量 恢复排队 <公开 值 = 3 注释 = "此状态表示已恢复并排队等待执行的传输，但尚未开始主动传输数据。(RESUMED_WAITING)">
+    常量 成功 <公开 值 = 4 注释 = "此状态表示已完成的传输(COMPLETED)">
+    常量 取消 <公开 值 = 5 注释 = "此状态表示已取消的传输(CANCELED)">
+    常量 失败 <公开 值 = 6 注释 = "此状态表示传输失败(FAILED)">
+    常量 未知 <公开 值 = 7 注释 = "未知状态(UNKNOWN)">
+}
+
+类 腾讯云存储类型 <公开 @文档 = "category = \"辅助类.常量\"" @常量类 = 整数>
+{
+    常量 标准存储 <公开 值 = 0>
+    常量 冷存储 <公开 值 = 1>
+    常量 归档存储 <公开 值 = 2>
+    常量 深度归档存储 <公开 值 = 3>
+    常量 智能分层存储 <公开 值 = 4>
+    常量 标准存储_AZ <公开 值 = 5>
+    常量 低频存储_AZ <公开 值 = 6>
+    常量 智能分层存储_AZ <公开 值 = 7>
+}
+
+类 腾讯云访问权限 <公开 @文档 = "category = \"辅助类.常量\"" @常量类 = 整数>
+{
+    常量 私有读写 <公开 值 = 0>
+    常量 私有写公有读 <公开 值 = 1>
+    常量 共有读写 <公开 值 = 2>
+}
+
+类 腾讯云错误类型 <公开 @文档 = "category = \"辅助类.常量\"" @常量类 = 整数>
+{
+    常量 服务器错误 <公开 值 = 1>
+    常量 客户端错误 <公开 值 = 2>
+    常量 其它 <公开 值 = 3>
+    常量 无异常 <公开 值 = 4>
+}
+
+类 腾讯云错误代码 <公开 @文档 = "category = \"辅助类.常量\"" @常量类 = 整数>
+{
+    常量 参数校验失败 <公开 值 = 10000 注释 = "例如必填参数为空" 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 秘钥校验失败 <公开 值 = 10001 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 配置错误 <公开 值 = 10002 注释 = "例如 APPID，region 配置出错" 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 输入输出源错误 <公开 值 = 10003 注释 = "例如上传的文件不存在" 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 操作无效 <公开 值 = 10004 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 内部错误 <公开 值 = 20000 注释 = "例如 xml 格式数据解析失败" 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 服务错误 <公开 值 = 20001 注释 = "例如返回了非 xml 格式数据" 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 文件读写异常 <公开 值 = 20002 注释 = "文件读写 IO 异常" 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 网络异常 <公开 值 = 20003 注释 = "例如网络不可用，DNS 解析失败等." 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 数据完整性校验失败 <公开 值 = 20004 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 用户取消请求 <公开 值 = 30000 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 重复请求 <公开 值 = 30001 编辑时信息 = "3DFFC, 0, 0, 0">
+    常量 无错误 <公开 值 = 0 注释 = "无错误">
+}

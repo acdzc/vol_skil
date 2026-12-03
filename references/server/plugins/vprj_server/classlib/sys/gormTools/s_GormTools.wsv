@@ -1,0 +1,222 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.GROM扩展
+
+类 Gorm读写分离类 <公开 基础类 = Gorm数据库类 注释 = "使用本对象需要提前安装两个数据库,同时配置主从同步策略."
+        注释 = "MySQL主从同步配置教程：https://bbs.voldp.com/thread-24893-1-1.html" 折叠 @别名 = "dbresolver.DBResolver"
+        @服务器.导入 = "gorm.io/plugin/dbresolver" @别名类型 = 本地类 @类用途 = 禁止创建对象>
+{
+    变量 插件接口 <公开 类型 = Gorm插件接口 @接口 = 真>
+
+    方法 创建 <公开 静态 类型 = Gorm读写分离类 注释 = "创建读写分离对象" @嵌入式方法 = "">
+    参数 写数据库 <类型 = Gorm方言适配器接口>
+    参数 读数据库 <类型 = Gorm方言适配器接口>
+    {
+        @ dbresolver.Register(dbresolver.Config{  Sources:  []gorm.Dialector{@<写数据库>}, Replicas: []gorm.Dialector{@<读数据库>},  Policy: dbresolver.RandomPolicy{}})
+    }
+
+    方法 置连接最大空闲时间 <公开 静态 类型 = Gorm读写分离类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = Gorm读写分离类>
+    参数 空闲时间 <类型 = 时间段>
+    {
+        @ @<当前对象>.SetConnMaxIdleTime(@<空闲时间>)
+    }
+
+    方法 置连接最大生命周期 <公开 静态 类型 = Gorm读写分离类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = Gorm读写分离类>
+    参数 周期 <类型 = 时间段>
+    {
+        @ @<当前对象>.SetConnMaxLifetime(@<周期>)
+    }
+
+    方法 置最大打开连接数 <公开 静态 类型 = Gorm读写分离类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = Gorm读写分离类>
+    参数 连接数 <类型 = 整数 @默认值 = 100>
+    {
+        @ @<当前对象>.SetMaxOpenConns(@<连接数>)
+    }
+
+    方法 置最大空闲连接数 <公开 静态 类型 = Gorm读写分离类 @嵌入式方法 = "">
+    参数 当前对象 <类型 = Gorm读写分离类>
+    参数 连接数 <类型 = 整数 @默认值 = 10>
+    {
+        @ @<当前对象>.SetMaxIdleConns(@<连接数>)
+    }
+}
+
+# --
+
+类 Gorm缓存类 <公开 折叠
+        @服务器.导入 = "github.com/liyuan1125/gorm-cache > gorm_cache\ngithub.com/liyuan1125/gorm-cache/store/redis > gorm_redis"
+        @别名 = "gorm_cache.Cache" @别名类型 = 本地类 @类用途 = 禁止创建对象>
+{
+    变量 插件接口 <公开 类型 = Gorm插件接口 @接口 = 真>
+
+    方法 创建 <公开 静态 类型 = Gorm缓存类 @禁止流程检查 = 真>
+    参数 欲存储的数据库 <类型 = Redis数据库类>
+    参数 缓存键前缀 <类型 = 文本型 注释 = "缓存键的前缀,避免键名冲突." "">
+    {
+        @ cacheConfig := &gorm_cache.Config{Store: gorm_redis.NewWithDb(@<欲存储的数据库>), Serializer: &gorm_cache.DefaultJSONSerializer{} }
+        @ return gorm_cache.New(cacheConfig)
+    }
+
+    方法 删除缓存 <公开 静态 类型 = 错误接口 注释 = "删除指定标签的缓存" @嵌入式方法 = "">
+    参数 当前对象 <类型 = Gorm缓存类>
+    参数 当前环境 <类型 = 协程环境>
+    参数 欲删除的标签 <类型 = 文本型>
+    {
+        @ @<当前对象>.RemoveFromTag(@<当前环境>,@<欲删除的标签>)
+    }
+
+    方法 置缓存过期时间 <公开 静态 类型 = 协程环境 @嵌入式方法 = "">
+    参数 当前环境 <类型 = 协程环境>
+    参数 过期时间 <类型 = 时间段>
+    {
+        @ gorm_cache.NewExpiration(@<当前环境>, @<过期时间>) 
+    }
+
+    方法 置缓存键名 <公开 静态 类型 = 协程环境 注释 = "用于自定义缓存键名" @嵌入式方法 = "">
+    参数 当前环境 <类型 = 协程环境>
+    参数 欲设置的键名 <类型 = 文本型>
+    {
+        @ gorm_cache.NewKey(@<当前环境>, @<欲设置的键名>) 
+    }
+
+    方法 置缓存标签 <公开 静态 类型 = 协程环境 注释 = "用于设置缓存标签." 注释 = "本方法会在redis中创建一个集合,集合名称就是提供的标签名称." @嵌入式方法 = "">
+    参数 当前环境 <类型 = 协程环境>
+    参数 欲设置的标签 <类型 = 文本型>
+    {
+        @ gorm_cache.NewTag(@<当前环境>, @<欲设置的标签>) 
+    }
+}
+
+# --
+
+类 Gorm分表类 <公开 注释 = "支持PostgreSQL, MySQL数据库分表操作." 注释 = "注:本对象并不支持自动分表,需要提前将表根据数据需求提前分好,比如\"orders_0,orders_1\"."
+        注释 = "具体使用方式详看本对象对应案例." @别名 = "sharding.Sharding" @服务器.导入 = "gorm.io/sharding" @别名类型 = 本地类 @类用途 = 禁止创建对象>
+{
+    变量 插件接口 <公开 类型 = Gorm插件接口 @接口 = 真>
+
+    方法 创建 <公开 静态 类型 = Gorm分表类 @嵌入式方法 = "">
+    参数 字段名 <类型 = 文本型 注释 = "提供用于分表的字段名,比如\"table_id\"">
+    参数 分表数量 <类型 = 无符号整数 注释 = "提供分表数量,假设分了4个表,提供4即可.">
+    参数 表名前缀 <类型 = 文本型 注释 = "提供分表后的表名前缀." "">
+    {
+        @ sharding.Register(sharding.Config{ ShardingKey: @<字段名>,NumberOfShards: @<分表数量>,PrimaryKeyGenerator: sharding.PKSnowflake }, @<表名前缀>)
+    }
+}
+
+# --
+
+类 Gorm分页查询类 <公开 折叠
+        @服务器.导入 = "github.com/raphaelvigee/go-paginate > paginator\ngithub.com/raphaelvigee/go-paginate/driver/gorm > gorm_page"
+        @别名 = "paginator.Paginator" @别名类型 = 本地类 @类用途 = 禁止创建对象>
+{
+    方法 创建 <公开 静态 类型 = Gorm分页查询类 @嵌入式方法 = "">
+    参数 配置 <类型 = Gorm分页配置类>
+    {
+        @ paginator.New(paginator.Options{Driver: gorm_page.New(gorm_page.Options{Columns: []gorm_page.Column{*@<配置>}}) })
+    }
+
+    方法 创建游标 <公开 静态 类型 = Gorm分页游标类 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = Gorm分页查询类>
+    参数 游标 <类型 = 文本型 注释 = "留空表示首次请求">
+    参数 游标类型 <类型 = Gorm分页游标类型>
+    参数 每页数量 <类型 = 整数>
+    参数 错误信息 <类型 = 错误接口地址 注释 = "如果不为空对象失败将返回错误信息" @默认值 = 空对象>
+    {
+        @ cur := @m<CALL_RET_V_ERR>(cursor.Cursor, @<错误信息>, @<当前对象>.Cursor(@<游标>, @<游标类型>, @<每页数量>))
+        @ return &cur
+    }
+
+    方法 查询 <公开 静态 类型 = Gorm分页结果类 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = Gorm分页查询类>
+    参数 游标 <类型 = Gorm分页游标类>
+    参数 欲操作数据库 <类型 = Gorm数据库类>
+    参数 错误信息 <类型 = 错误接口地址 注释 = "如果不为空对象失败将返回错误信息" @默认值 = 空对象>
+    {
+        @ page := @m<CALL_RET_V_ERR>(paginator.Page, @<错误信息>, @<当前对象>.Paginate(*@<游标>, @<欲操作数据库>))
+        @ return &page
+    }
+}
+
+类 Gorm分页结果类 <公开 折叠 @别名 = "paginator.Page" @别名类型 = 本地类 @文档 = "category = \"辅助类\""
+        @服务器.导入 = "github.com/raphaelvigee/go-paginate > paginator">
+{
+    变量 是否有上一页 <公开 类型 = 逻辑型 @输出名 = "HasPreviousPage">
+    变量 是否有下一页 <公开 类型 = 逻辑型 @输出名 = "HasNextPage">
+    变量 上一页游标 <公开 类型 = 文本型 @输出名 = "StartCursor">
+    变量 下一页游标 <公开 类型 = 文本型 @输出名 = "EndCursor">
+
+    方法 取结果 <公开 静态 类型 = 错误接口 @嵌入式方法 = "">
+    参数 当前对象 <类型 = Gorm分页结果类>
+    参数 结果 <注释 = "返回查询结果" @匹配类型 = 所有类型>
+    {
+        @ @<当前对象>.Query(@<结果>)
+    }
+}
+
+类 Gorm分页游标类 <公开 折叠 @别名 = "cursor.Cursor" @文档 = "category = \"辅助类\"" @服务器.导入 = "github.com/raphaelvigee/go-paginate/cursor"
+        @别名类型 = 本地类 @类用途 = 禁止创建对象>
+{
+    变量 每页数量 <公开 类型 = 整数 @输出名 = "Limit">
+    变量 游标类型 <公开 类型 = Gorm分页游标类型 @输出名 = "Type">
+}
+
+类 Gorm分页游标类型 <公开 折叠 @别名 = "cursor.Type" @文档 = "category = \"辅助类\"" @服务器.导入 = "github.com/raphaelvigee/go-paginate/cursor"
+        @别名类型 = 本地值类型>
+{
+    常量 下一页 <公开 类型 = Gorm分页游标类型 值 = @cursor.After 注释 = "使用此游标可以获取下一页的数据">
+    常量 上一页 <公开 类型 = Gorm分页游标类型 值 = @cursor.Before 注释 = "使用此游标可以获取上一页的数据">
+}
+
+类 Gorm分页配置类 <公开 折叠 @别名 = "gorm_page.Column" @服务器.导入 = "github.com/raphaelvigee/go-paginate/driver/gorm > gorm_page"
+        @文档 = "category = \"辅助类\"" @别名类型 = 本地类>
+{
+    变量 字段名 <公开 类型 = 文本型 @输出名 = "Name" @属性变量 = 真>
+    变量 降序排序 <公开 类型 = 逻辑型 注释 = "如果为真,表示按降序(DESC)排序,否则进行升序(ASC)排序." @属性变量 = 真 @输出名 = "Desc">
+
+    方法 列名处理 <公开 静态 注释 = "用于在生成SQL语句时,指定如何在SQL中引用该列,默认情况下,直接使用列名."
+            注释 = "如果需要对列名进行特殊处理(例如在 SQLite 中需要对 datetime 列进行包装),可以通过本方法自定义列名的引用方式."
+            注释 = "本方法的子语句体内调用\"取配置\"可以取出当前配置对象,同时需要再本方法的子语句提内调用\"局部返回\"方法返回列名的处理后的文本." 注释 = "如:" 注释 = "  列名处理()" 注释 = "  |"
+            注释 = "  | 局部返回(取格式文本(\"datetime(%v)\", Gorm分页配置类.取配置().字段名))" 注释 = "  |" 编辑时信息 = "B4FF4, 0, 0, 0"
+            @嵌入式方法 = "name = Reference\nhas_body = true\nbody_header = \"@none\"\nbody_tail = \"}\"">
+    参数 当前对象 <类型 = Gorm分页配置类 编辑时信息 = "B4FF4, 0, 0, 0">
+    {
+        @ @<当前对象>.Reference = func(c gorm_page.Column) string{
+    }
+
+    方法 取配置 <公开 静态 类型 = Gorm分页配置类 注释 = "本方法只能在\"列名处理\"和\"占位符处理\"的子语句体内调用." @嵌入式方法 = "parent = Reference">
+    {
+        @ c
+    }
+
+    方法 占位符处理 <公开 静态 注释 = "用于在生成SQL语句时,指定占位符的格式.默认情况下,使用 \"?\" 作为占位符."
+            注释 = "如果需要对占位符进行特殊处理(例如在SQLite中需要对datetime值进行包装),可以通过该函数自定义占位符的格式."
+            注释 = "本方法的子语句体内调用\"取配置\"可以取出当前配置对象,同时需要再本方法的子语句提内调用\"局部返回\"方法返回占位符的处理后的文本." 注释 = "如:" 注释 = "  列名处理()" 注释 = "  |"
+            注释 = "  | 局部返回(\"datetime(?)\")" 注释 = "  |" 编辑时信息 = "D4FF2, 0, 0, 0"
+            @嵌入式方法 = "name = Reference\nhas_body = true\nbody_header = \"@none\"\nbody_tail = \"}\"">
+    参数 当前对象 <类型 = Gorm分页配置类>
+    {
+        @ @<当前对象>.Placeholder = func(c gorm_page.Column) string{
+    }
+}
+
+# --
+
+类 Gorm过滤查询类 <公开 注释 = "用于便捷的实现复杂的过滤查询" @服务器.导入 = "github.com/survivorbat/gorm-deep-filtering">
+{
+    方法 创建 <公开 静态 类型 = Gorm插件接口 注释 = "创建查询插件." 注释 = "本方法和\"添加过滤条件\"方法二选一即可." @嵌入式方法 = "">
+    {
+        @ deepgorm.New()
+    }
+
+    方法 添加过滤条件 <公开 静态 类型 = Gorm数据库类 注释 = "本方法和\"创建\"方法二选一即可." 返回值注释 = "返回添加过滤后的数据库" @嵌入式方法 = "">
+    参数 欲操作的数据库 <类型 = Gorm数据库类>
+    参数 数据模型 <@匹配类型 = 所有类型>
+    参数 条件 <类型 = 文本到任意值哈希表>
+    参数 错误信息 <类型 = 错误接口地址 注释 = "如果不为空对象失败将返回错误信息" @默认值 = 空对象>
+    {
+        @ @m<CALL_RET_V_ERR>(*gorm.DB, @<错误信息>, deepgorm.AddDeepFilters(@<欲操作的数据库>, @<数据模型>, @<条件>))
+    }
+}

@@ -1,0 +1,332 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件
+
+类 超级动画框 <公开 基础类 = 图片框 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "该组件可解析执行JSON动画文件,通过Airbnb开源的lottie库(http://airbnb.io/lottie/#/)实现."
+        注释 = "支持After Effects制作导出的动画,快速实现复杂精美的动画." 注释 = "动画测试以及AE插件下载地址:https://lottiefiles.com/preview"
+        注释 = "开源地址：https://github.com/airbnb/lottie-android/" 编辑时信息 = "16AA94, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @强制依赖 = "兼容系列基础类\n高级兼容系列基础类" @安卓.外部库 = "..\\okgo\\libs\\okio-1.17.6.jar" @安卓.外部库.安卓X忽略 = "lib\\lottie_lib-release.aar"
+        @安卓.外部库.安卓X = "lib\\lottie-6.6.10.aar" "//@安卓.Gradle依赖" = "implementation 'com.airbnb.android:lottie:6.6.10'"
+        @安卓.窗口组件.布局配置 = "native_class = com.airbnb.lottie.LottieAnimationView">
+{
+
+    # @ @m<DEFINE_CONTROL2> (超级动画框, LottieAnimationView, com.airbnb.lottie.LottieAnimationView)
+
+    方法 使用安卓X <公开 静态 注释 = "安卓X用户无需调用本方法,本方法仅作用兼容处理." @废弃 = 警告>
+    {
+
+    }
+
+    方法 支持合并路径 <公开 属性写 注释 = "是否启用合并路径支持,该方法仅在API19以以上生效." 折叠>
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetLottieAnimationView ().enableMergePathsForKitKatAndAbove (@<启用>))
+    }
+
+    方法 支持合并路径 <公开 属性读 类型 = 逻辑型 注释 = "获取该动画框当前是否已启用合并路径支持." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLottieAnimationView ().isMergePathsEnabledForKitKatAndAbove ()
+    }
+
+    方法 支持动画载入失败监听 <公开 属性写 注释 = "如果启用该属性,在载入动画失败时将会触发\"动画载入失败\"事件." 折叠>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ if (@<启用>){
+        @     GetLottieAnimationView ().setFailureListener (new com.airbnb.lottie.LottieListener<Throwable>(){
+        @         @Override
+        @         public void onResult(Throwable result) {
+        @             @<动画载入失败>(result);
+        @         }
+        @     });
+        @ }else{
+        @     GetLottieAnimationView ().setFailureListener (null);
+        @ }
+    }
+
+    方法 支持动画更新监听 <公开 属性写 注释 = "设置当前动画框中动画插值器执行的更新事件监听." 折叠>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ android.animation.ValueAnimator.AnimatorUpdateListener animatorUpdateListener = new android.animation.ValueAnimator.AnimatorUpdateListener(){
+        @     @Override public void onAnimationUpdate(android.animation.ValueAnimator animation) { 
+        @         @<动画插值器更新>(animation);
+        @     }
+        @ };
+        @ if (@<启用>){
+        @     GetLottieAnimationView ().addAnimatorUpdateListener (animatorUpdateListener);
+        @ }else{
+        @     GetLottieAnimationView ().removeAllUpdateListeners ();
+        @ }
+    }
+
+    方法 支持动画监听 <公开 属性写 注释 = "设置当前动画框中动画的执行状态事件监听." 折叠>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ android.animation.Animator.AnimatorListener animatorListener = new android.animation.Animator.AnimatorListener(){
+        @     @Override 
+        @     public void onAnimationCancel(android.animation.Animator animation) { 
+        @         @<动画已取消>();
+        @     }
+        @     @Override 
+        @     public void onAnimationEnd(android.animation.Animator animation) { 
+        @         @<动画已结束>();
+        @     }
+        @     @Override
+        @     public void onAnimationRepeat(android.animation.Animator animation) { 
+        @         @<动画开始重复>();
+        @     }
+        @     @Override 
+        @     public void onAnimationStart(android.animation.Animator animation) { 
+        @         @<动画已开始>();
+        @     }
+        @ };
+        @ if (@<启用>){
+        @     GetLottieAnimationView ().addAnimatorListener (animatorListener);
+        @ }else{
+        @     GetLottieAnimationView ().removeAllAnimatorListeners ();
+        @ }
+    }
+
+    方法 支持缓存 <公开 属性写 注释 = "是否启用缓存支持." 折叠>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetLottieAnimationView ().setCacheComposition (@<启用>);
+    }
+
+    方法 动画资源 <公开 属性写 注释 = "从资源中提供并加载动画文件." 折叠>
+    参数 资源 <类型 = 文件资源 注释 = "可接受\"可绘制资源\"以及\"原始数据资源\"." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetLottieAnimationView ().setAnimation (@<资源>))
+    }
+
+    方法 动画资产 <公开 属性写 注释 = "从资产文件中提供并加载动画文件." 折叠>
+    参数 动画文件 <类型 = 文本型 注释 = "提供资产文件中所存放的文件名." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetLottieAnimationView ().setAnimation (@<动画文件>))
+    }
+
+    方法 失败占位图 <公开 属性写 注释 = "当载入动画失败时,将展示该属性所设置的占位图资源.">
+    参数 占位图 <类型 = 可绘制资源 注释 = "设置一个占位图,在动画框载入失败时展示.">
+    {
+        @ GetLottieAnimationView ().setFallbackResource (@<占位图>);
+    }
+
+    方法 图层标记 <公开 属性读 类型 = 逻辑型 注释 = "返回当前所载入动画任何图层中是否有标记." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLottieAnimationView ().hasMasks ()
+    }
+
+    方法 图层蒙版 <公开 属性读 类型 = 逻辑型 注释 = "返回当前所载入动画任何图层中是否有蒙版." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLottieAnimationView ().hasMatte ()
+    }
+
+    方法 起始播放帧 <公开 属性写 注释 = "指定播放动画时的起始帧,即在此之前的帧将不被播放" 折叠>
+    参数 起始帧 <类型 = 整数>
+    {
+        @ GetLottieAnimationView ().setMinFrame (@<起始帧>);
+    }
+
+    方法 起始播放标记 <公开 属性写 注释 = "指定播放动画时的起始标记,即在此标记之前的帧将不被播放" 折叠>
+    参数 起始标记 <类型 = 文本型>
+    {
+        @ GetLottieAnimationView ().setMinFrame (@<起始标记>);
+    }
+
+    方法 起始播放进度 <公开 属性写 注释 = "指定播放动画时的起始进度值,即在此进度之前的帧将不被播放." 折叠>
+    参数 起始值 <类型 = 小数 注释 = "0-1之间的百分比.">
+    {
+        @ GetLottieAnimationView ().setMinProgress ((float)@<起始值>);
+    }
+
+    方法 起始播放进度 <公开 属性读 类型 = 小数 注释 = "获取指定播放动画时的起始进度值." 折叠 @禁止流程检查 = 真>
+    {
+        @ return (double)GetLottieAnimationView ().getMinFrame ();
+    }
+
+    方法 结束播放帧 <公开 属性写 注释 = "指定播放动画时的结束帧,即在此之后的帧将不被播放" 折叠>
+    参数 结束帧 <类型 = 整数>
+    {
+        @ GetLottieAnimationView ().setMaxFrame (@<结束帧>);
+    }
+
+    方法 结束播放标记 <公开 属性写 注释 = "指定播放动画时的结束标记,即在此标记之后的帧将不被播放" 折叠>
+    参数 结束标记 <类型 = 文本型>
+    {
+        @ GetLottieAnimationView ().setMaxFrame (@<结束标记>);
+    }
+
+    方法 结束播放进度 <公开 属性写 注释 = "指定播放动画时的结束进度值,即在此进度之后的帧将不被播放." 折叠>
+    参数 结束值 <类型 = 小数 注释 = "0-1之间的百分比.">
+    {
+        @ GetLottieAnimationView ().setMaxProgress ((float)@<结束值>);
+    }
+
+    方法 结束播放进度 <公开 属性读 类型 = 小数 注释 = "获取指定播放动画时的结束进度值." @禁止流程检查 = 真>
+    {
+        @ return (double)GetLottieAnimationView ().getMaxFrame ();
+    }
+
+    方法 动画速度 <公开 属性写 注释 = "设置动画播放速度.">
+    参数 速度 <类型 = 小数 注释 = "支持<0,如提供<0的速度动画将从后面播放.">
+    {
+        @ GetLottieAnimationView ().setSpeed ((float)@<速度>);
+    }
+
+    方法 动画速度 <公开 属性读 类型 = 小数 注释 = "获取动画播放速度." @禁止流程检查 = 真>
+    {
+        @ return (double)GetLottieAnimationView ().getSpeed ();
+    }
+
+    方法 "// 动画缩放" <公开 属性写 注释 = "设置动画的显示时的缩放比例." 折叠>
+    参数 缩放系数 <类型 = 小数>
+    {
+        @ GetLottieAnimationView ().setScale ((float)@<缩放系数>);
+    }
+
+    方法 "// 动画缩放" <公开 属性读 类型 = 小数 注释 = "获取动画的显示时的缩放比例." @禁止流程检查 = 真>
+    {
+        @ return (double)GetLottieAnimationView ().getScale ();
+    }
+
+    方法 循环模式 <公开 属性写 注释 = "设置该动画框播放动画的循环模式." 注释 = "注意:该属性仅当\"循环次数\"属性>0时生效.">
+    参数 模式 <类型 = 整数 注释 = "1:重新播放(播放至结束帧时从首帧重播)" 注释 = "2:反向重播(播放至结束帧时从结束帧重播)" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetLottieAnimationView ().setRepeatMode (@<模式>))
+    }
+
+    方法 循环模式 <公开 属性读 类型 = 整数 注释 = "获取该动画框播放动画的循环模式." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLottieAnimationView ().getRepeatMode ()
+    }
+
+    方法 循环次数 <公开 属性写 注释 = "设置该动画框播放动画的循环播放次数.">
+    参数 次数 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetLottieAnimationView ().setRepeatCount (@<次数>))
+    }
+
+    方法 循环次数 <公开 属性读 类型 = 整数 注释 = "获取该动画框播放动画的循环播放次数." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLottieAnimationView ().getRepeatCount ()
+    }
+
+    方法 播放状态 <公开 属性读 类型 = 逻辑型 注释 = "获取该动画框播放动画的状态." 返回值注释 = "返回真表示该动画框正在播放动画过程中." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLottieAnimationView ().isAnimating ()
+    }
+
+    方法 图片集文件夹 <公开 属性写 注释 = "设置动画图片集的资产文件目录.">
+    参数 目录 <类型 = 文本型>
+    {
+        @ GetLottieAnimationView ().setImageAssetsFolder (@<目录>);
+    }
+
+    方法 图片集文件夹 <公开 属性读 类型 = 文本型 注释 = "获取动画图片集的资产文件目录." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLottieAnimationView ().getImageAssetsFolder ()
+    }
+
+    方法 当前动画帧 <公开 属性读 类型 = 整数 注释 = "获取该动画框正在播放动画的哪一帧." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLottieAnimationView ().getFrame ()
+    }
+
+    方法 当前动画帧 <公开 属性写 注释 = "将当前动画框的播放进度跳转至指定动画帧开始播放.">
+    参数 当前帧 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetLottieAnimationView ().setFrame (@<当前帧>))
+    }
+
+    方法 当前进度 <公开 属性写 注释 = "设置当前动画框的进度位置,将会跳转至该进度开始播放.">
+    参数 进度 <类型 = 小数 注释 = "0-1之间百分比.">
+    {
+        @ GetLottieAnimationView ().setProgress ((float)@<进度>);
+    }
+
+    方法 当前进度 <公开 属性读 类型 = 小数 注释 = "获取当前动画框的进度位置." @禁止流程检查 = 真>
+    {
+        @ return (double)GetLottieAnimationView ().getProgress ();
+    }
+
+    方法 安全模式 <公开 属性写 注释 = "如果在绘制过程中遇到特定于设备的崩溃,可以将该属性置为真." 注释 = "注意:如非必要不要启用该属性,启用后整个动画绘制过程会使用异常俘获包装,在发生异常时将会呈现一个空帧.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetLottieAnimationView ().setSafeMode (@<启用>);
+    }
+
+    方法 持续时长 <公开 属性读 类型 = 长整数 注释 = "获取当前动画的持续时长,即总帧数播放完毕所需时间." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLottieAnimationView ().getDuration ()
+    }
+
+    # 方法 ---
+
+    方法 载入动画JSON <公开 注释 = "从JSON内容提供并加载动画.">
+    参数 内容 <类型 = 文本型 @常量参数 = 真>
+    参数 缓存键 <类型 = 文本型 @常量参数 = 真 @默认值 = 空对象>
+    {
+        @ @m<RUN_UI_ACTION> (GetLottieAnimationView ().setAnimationFromJson (@<内容>, @<缓存键>))
+    }
+
+    方法 载入动画流 <公开 注释 = "从输入流提供并加载动画.">
+    参数 流 <类型 = 输入流 @常量参数 = 真>
+    参数 缓存键 <类型 = 文本型 @常量参数 = 真 @默认值 = 空对象>
+    {
+        @ @m<RUN_UI_ACTION> (GetLottieAnimationView ().setAnimation (@<流>, @<缓存键>))
+    }
+
+    方法 载入动画地址 <公开 注释 = "提供一个网址进行动画加载,注意该网址必须指向一个json或zip文件." 注释 = "如果包含图像资源,需使用zip.">
+    参数 地址 <类型 = 文本型 @常量参数 = 真>
+    参数 缓存键 <类型 = 文本型 @常量参数 = 真 @默认值 = 空对象>
+    {
+        @ @m<RUN_UI_ACTION> (GetLottieAnimationView ().setAnimationFromUrl (@<地址>, @<缓存键>))
+    }
+
+    方法 开始动画 <公开 注释 = "在载入动画后,调用该方法以播放动画.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetLottieAnimationView ().playAnimation () )
+    }
+
+    方法 取消动画 <公开 注释 = "取消正在播放的动画.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetLottieAnimationView ().cancelAnimation () )
+    }
+
+    方法 暂停动画 <公开 注释 = "暂停正在播放的动画.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetLottieAnimationView ().pauseAnimation () )
+    }
+
+    方法 重置动画 <公开 注释 = "在开始播放动画后,调用本方法将动画重置至初始状态.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetLottieAnimationView ().resumeAnimation () )
+    }
+
+    方法 反转动画速度 <公开 注释 = "反转当前动画速度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLottieAnimationView ().reverseAnimationSpeed ();
+    }
+
+    方法 更新图片 <公开 类型 = 位图类 注释 = "将指定图片集中的图像更新为提供的指定位图图像." 返回值注释 = "返回上一张位图图像." @嵌入式方法 = "">
+    参数 ID <类型 = 文本型>
+    参数 图像 <类型 = 位图类>
+    {
+        @ @sn<this>.GetLottieAnimationView ().updateBitmap (@<ID>, @<图像>);
+    }
+
+    # 事件 ---
+
+    方法 动画已取消 <公开 定义事件 类型 = 整数 注释 = "当启用动画监听后才会监听并响应该事件.">
+
+    方法 动画已结束 <公开 定义事件 类型 = 整数 注释 = "当启用动画监听后才会监听并响应该事件.">
+
+    方法 动画开始重复 <公开 定义事件 类型 = 整数 注释 = "当启用动画监听后才会监听并响应该事件.">
+
+    方法 动画已开始 <公开 定义事件 类型 = 整数 注释 = "当启用动画监听后才会监听并响应该事件.">
+
+    方法 动画载入失败 <公开 定义事件 类型 = 整数 注释 = "在载入动画失败时本事件将被发送.">
+    参数 异常 <类型 = 可俘获异常类>
+
+    方法 动画插值器更新 <公开 定义事件 类型 = 整数>
+    参数 动画 <类型 = 安卓动画插值生成器>
+}

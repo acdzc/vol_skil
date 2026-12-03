@@ -1,0 +1,903 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.设备.低功耗蓝牙操作 <注释 = "提供对低功耗蓝牙设备的操作支持">
+
+类 低功耗蓝牙类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供对低功耗蓝牙设备的各种操作支持."
+        注释 = "关于低功耗蓝牙设备相关说明可以参见网址:https://blog.csdn.net/f12345789123/article/details/88680310"
+        注释 = "开源地址：https://github.com/aicareles/Android-BLE" 编辑时信息 = "118A99, 0, 0, 0" @安卓.外部库 = "libs\\Android-BLE-3.3.1.aar"
+        @java.导入 = "cn.com.heaton.blelibrary.ble.model.BleDevice"
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n# 打包时忽略警告\n-dontwarn cn.com.heaton.blelibrary.**\n-keep class cn.com.heaton.blelibrary.** {*;}\n-keep class **$$RequestProxy { *; }"
+        @安卓.权限需求 = 安卓权限.使用蓝牙 @安卓.权限需求 = 安卓权限.蓝牙管理 "//@安卓.编译时系统需求" = 31 @安卓.权限需求 = 安卓权限.蓝牙扫描 "//@安卓.附加清单" = 常用附加清单.权限_蓝牙扫描不定位
+        @安卓.权限需求 = 安卓权限.蓝牙广播 @安卓.权限需求 = 安卓权限.蓝牙连接 @安卓.使用D8生成DEX = 真>
+{
+
+    # 属性 ---
+
+    方法 自动连接 <公开 属性读 类型 = 逻辑型 注释 = "返回是否在蓝牙异常断开时自动连接." @禁止流程检查 = 真>
+    {
+        @ return options.isAutoConnect();
+    }
+
+    方法 自动连接 <公开 属性写 注释 = "是否在蓝牙异常断开时自动连接." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ options.setAutoConnect(@<启用>);
+    }
+
+    方法 过滤已扫描 <公开 属性读 类型 = 逻辑型 注释 = "获取是否过滤扫描到的设备." @禁止流程检查 = 真>
+    {
+        @ return options.isIgnoreRepeat();
+    }
+
+    方法 过滤已扫描 <公开 属性写 注释 = "设置是否过滤扫描到的设备(已扫描到的不会再次扫描)." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ options.setIgnoreRepeat(@<启用>);
+    }
+
+    方法 连接超时 <公开 属性读 类型 = 长整数 注释 = "获取蓝牙连接超时时长." @禁止流程检查 = 真>
+    {
+        @ return options.getConnectTimeout();
+    }
+
+    方法 连接超时 <公开 属性写 注释 = "设置蓝牙连接超时时长." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 超时 <类型 = 长整数 注释 = "单位:ms">
+    {
+        @ options.setConnectTimeout(@<超时>);
+    }
+
+    方法 最大连接数 <公开 属性读 类型 = 整数 注释 = "获取所允许的同时连接设备数量." @禁止流程检查 = 真>
+    {
+        @ return options.getMaxConnectNum();
+    }
+
+    方法 最大连接数 <公开 属性写 注释 = "设置所允许的同时连接设备数量." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 最大数量 <类型 = 整数 注释 = "范围:1-7.">
+    {
+        @ options.setMaxConnectNum(@<最大数量>);
+    }
+
+    方法 扫描时长 <公开 属性读 类型 = 长整数 注释 = "获取蓝牙扫描设备所欲使用的时间." @禁止流程检查 = 真>
+    {
+        @ return options.getScanPeriod();
+    }
+
+    方法 扫描时长 <公开 属性写 注释 = "设置蓝牙扫描时长." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 超时 <类型 = 长整数 注释 = "单位:ms">
+    {
+        @ options.setScanPeriod(@<超时>);
+    }
+
+    方法 主服务唯一标识 <公开 属性读 类型 = 唯一标识符类 注释 = "获取主服务唯一标识符." @禁止流程检查 = 真>
+    {
+        @ return options.getUuidService();
+    }
+
+    方法 主服务唯一标识 <公开 属性写 注释 = "设置主服务唯一标识符." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 唯一标识 <类型 = 唯一标识符类 注释 = "例如:唯一标识符类.创建对象2(\"0000fee9-0000-1000-8000-00805f9b34fb\");">
+    {
+        @ options.setUuidService(@<唯一标识>);
+    }
+
+    方法 可写特征唯一标识 <公开 属性读 类型 = 唯一标识符类 注释 = "获取可写入特征唯一标识符." @禁止流程检查 = 真>
+    {
+        @ return options.getUuidWriteCha();
+    }
+
+    方法 可写特征唯一标识 <公开 属性写 注释 = "设置可写入特征唯一标识符." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 唯一标识 <类型 = 唯一标识符类 注释 = "例如:唯一标识符类.创建对象2(\"d44bc439-abfd-45a2-b575-925416129600\");">
+    {
+        @ options.setUuidWriteCha(@<唯一标识>);
+    }
+
+    方法 可读特征唯一标识 <公开 属性读 类型 = 唯一标识符类 注释 = "获取可读特征唯一标识符." @禁止流程检查 = 真>
+    {
+        @ return options.getUuidReadCha();
+    }
+
+    方法 可读特征唯一标识 <公开 属性写 注释 = "设置可读特征唯一标识符." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 唯一标识 <类型 = 唯一标识符类 注释 = "例如:唯一标识符类.创建对象2(\"d44bc439-abfd-45a2-b575-925416129600\");">
+    {
+        @ options.setUuidReadCha(@<唯一标识>);
+    }
+
+    方法 可通知特征唯一标识 <公开 属性读 类型 = 唯一标识符类 注释 = "获取可通知特征唯一标识符." @禁止流程检查 = 真>
+    {
+        @ return options.getUuidNotifyCha();
+    }
+
+    方法 可通知特征唯一标识 <公开 属性写 注释 = "设置可通知特征唯一标识符." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 唯一标识 <类型 = 唯一标识符类 注释 = "例如:唯一标识符类.创建对象2(\"d44bc439-abfd-45a2-b575-925416129601\");">
+    {
+        @ options.setUuidNotifyCha(@<唯一标识>);
+    }
+
+    方法 通知描述唯一标识 <公开 属性读 类型 = 唯一标识符类 注释 = "获取可通知描述唯一标识符." @禁止流程检查 = 真>
+    {
+        @ return options.getUuidNotifyDesc();
+    }
+
+    方法 通知描述唯一标识 <公开 属性写 注释 = "设置可通知描述唯一标识符." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 唯一标识 <类型 = 唯一标识符类 注释 = "例如:唯一标识符类.创建对象2(\"00002902-0000-1000-8000-00805f9b34fb\");">
+    {
+        @ options.setUuidNotifyDesc(@<唯一标识>);
+    }
+
+    方法 OTA服务唯一标识 <公开 属性读 类型 = 唯一标识符类 注释 = "获取OTA服务唯一标识符." @禁止流程检查 = 真>
+    {
+        @ return options.getUuidOtaService();
+    }
+
+    方法 OTA服务唯一标识 <公开 属性写 注释 = "设置OTA服务唯一标识符." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 唯一标识 <类型 = 唯一标识符类 注释 = "例如:唯一标识符类.创建对象2(\"0000fee8-0000-1000-8000-00805f9b34fb\");">
+    {
+        @ options.setUuidOtaService(@<唯一标识>);
+    }
+
+    方法 OTA通知唯一标识 <公开 属性读 类型 = 唯一标识符类 注释 = "获取OTA通知唯一标识符." @禁止流程检查 = 真>
+    {
+        @ return options.getUuidOtaNotifyCha();
+    }
+
+    方法 OTA通知唯一标识 <公开 属性写 注释 = "设置OTA通知唯一标识符." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 唯一标识 <类型 = 唯一标识符类 注释 = "例如:唯一标识符类.创建对象2(\"003784cf-f7e3-55b4-6c4c-9fd140100a16\");">
+    {
+        @ options.setUuidOtaNotifyCha(@<唯一标识>);
+    }
+
+    方法 OTA可写唯一标识 <公开 属性读 类型 = 唯一标识符类 注释 = "获取OTA可写特征唯一标识符." @禁止流程检查 = 真>
+    {
+        @ return options.getUuidOtaWriteCha();
+    }
+
+    方法 OTA可写唯一标识 <公开 属性写 注释 = "设置OTA可写特征唯一标识符." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 唯一标识 <类型 = 唯一标识符类 注释 = "例如:唯一标识符类.创建对象2(\"013784cf-f7e3-55b4-6c4c-9fd140100a16\");">
+    {
+        @ options.setUuidOtaWriteCha(@<唯一标识>);
+    }
+
+    方法 厂商ID <公开 属性读 类型 = 整数 注释 = "获取所设置的制造商ID." @禁止流程检查 = 真>
+    {
+        @ return options.getManufacturerId();
+    }
+
+    方法 厂商ID <公开 属性写 注释 = "设置广播包,制造商ID(API>=21支持)." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 ID <类型 = 整数>
+    {
+        @ options.setManufacturerId(@<ID>);
+    }
+
+    方法 解析广播数据 <公开 属性读 类型 = 逻辑型 注释 = "获取是否自动解析广播数据包." @禁止流程检查 = 真>
+    {
+        @ return options.isParseScanData();
+    }
+
+    方法 解析广播数据 <公开 属性写 注释 = "设置是否解析广播数据包(发送接收广播包时可以打开)." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ options.setParseScanData(@<启用>);
+    }
+
+    方法 失败重连次数 <公开 属性读 类型 = 整数 注释 = "获取失败重连次数." @禁止流程检查 = 真>
+    {
+        @ return options.getConnectFailedRetryCount();
+    }
+
+    方法 失败重连次数 <公开 属性写 注释 = "设置在连接设备失败时重连的次数." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 重连次数 <类型 = 整数 注释 = "范围:1-5.">
+    {
+        @ options.setConnectFailedRetryCount(@<重连次数>);
+    }
+
+    方法 服务绑定失败重试次数 <公开 属性读 类型 = 整数 注释 = "获取服务绑定失败重试次数." @禁止流程检查 = 真>
+    {
+        @ return options.getServiceBindFailedRetryCount();
+    }
+
+    方法 服务绑定失败重试次数 <公开 属性写 注释 = "设置蓝牙服务绑定失败重试次数." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 重试次数 <类型 = 整数>
+    {
+        @ options.setServiceBindFailedRetryCount(@<重试次数>);
+    }
+
+    方法 正在扫描 <公开 属性读 类型 = 逻辑型 注释 = "返回当前是否处于扫描设备的周期内." 返回值注释 = "返回真表示正在扫描,否则未处于扫描中." @禁止流程检查 = 真>
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().isScanning();
+    }
+
+    方法 已连接设备 <公开 属性读 类型 = 低功耗蓝牙设备列表类 注释 = "返回已连接的所有设备列表." @禁止流程检查 = 真>
+    {
+        @ checkInit();
+        @ return (java.util.List<BleDevice>)cn.com.heaton.blelibrary.ble.Ble.getInstance().getConnectedDevices();
+    }
+
+    方法 蓝牙开启状态 <公开 属性读 类型 = 逻辑型 注释 = "检查当前设备蓝牙功能是否已打开." @禁止流程检查 = 真>
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().isBleEnable();
+    }
+
+    # 方法 ---
+
+    方法 初始化 <公开 注释 = "主动初始化,以监听对应初始化事件做相应逻辑." 注释 = "如果未主动调用本方法,将会在合适的时机自动执行初始化.">
+    {
+        @ checkInit();
+    }
+
+    方法 开始扫描设备 <公开 注释 = "开始扫描周边设备(仅扫描Le设备),扫描结果将会在对应的扫描事件中返回.">
+    参数 扫描时长 <类型 = 长整数 注释 = "指定本次扫描周期时长,提供<=0则使用配置时长." @默认值 = 0>
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().startScan(new cn.com.heaton.blelibrary.ble.callback.BleScanCallback<BleDevice>(){
+        @     @Override
+        @     public void onStart() {
+        @         @<扫描已开始>();
+        @     }
+        @     @Override
+        @     public void onStop() {
+        @         @<扫描已停止>();
+        @     }
+        @     @Override
+        @     public void onScanFailed(int errorCode) {
+        @         @<扫描失败>(errorCode);
+        @     }
+        @     @Override
+        @     public void onLeScan(BleDevice device, int rssi, byte[] scanRecord) {
+        @         @<发现新设备>(device, rssi, scanRecord);
+        @     }
+        @     @Override
+        @     public void onParsedData(BleDevice device, cn.com.heaton.blelibrary.ble.model.ScanRecord scanRecord) {
+        @         @<已解析广播包>(device, scanRecord);
+        @     }
+        @ }, @<扫描时长> > 0 ? @<扫描时长> : cn.com.heaton.blelibrary.ble.Ble.getInstance().options().getScanPeriod());
+    }
+
+    方法 停止扫描 <公开 注释 = "如果当前正处于扫描周期中,此方法将立即终止扫描过程.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().stopScan();
+    }
+
+    方法 连接设备 <公开 注释 = "开始连接指定低功耗蓝牙设备,结果将会在对应的各个连接事件中返回.">
+    参数 设备 <类型 = 低功耗蓝牙设备类 注释 = "提供所欲连接的设备对象.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().connect(@<设备>, getConnectCallBack());
+    }
+
+    方法 连接设备地址 <公开 注释 = "以设备的MAC地址开始连接到该设备,结果将会在对应的各个连接事件中返回.">
+    参数 设备地址 <类型 = 文本型 注释 = "提供所欲连接的设备MAC地址.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().connect(@<设备地址>, getConnectCallBack());
+    }
+
+    方法 连接多个设备 <公开 注释 = "开始批量连接设备,结果将会在对应的各个连接事件中返回.">
+    参数 设备列表 <类型 = 低功耗蓝牙设备列表类 注释 = "提供所欲连接所有设备列表.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().connects(@<设备列表>, getConnectCallBack());
+    }
+
+    方法 取消连接设备 <公开 注释 = "在设备连接过程中取消指定设备的连接.">
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().cancelConnecting(@<设备>);
+    }
+
+    方法 取消连接多个设备 <公开 注释 = "在设备连接过程中取消多个设备的连接.">
+    参数 设备列表 <类型 = 低功耗蓝牙设备列表类>
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().cancelConnectings(@<设备列表>);
+    }
+
+    方法 置指定设备自动连接 <公开 注释 = "修改指定设备的自动连接设置.">
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 自动连接 <类型 = 逻辑型>
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().autoConnect(@<设备>, @<自动连接>);
+    }
+
+    方法 取主服务附加标识 <公开 类型 = "唯一标识符类[]" 注释 = "获取主服务附加标识符." @禁止流程检查 = 真>
+    {
+        @ return options.getUuidServicesExtra();
+    }
+
+    方法 置主服务附加标识 <公开 注释 = "设置主服务附加标识符." 注释 = "注意:该属性需在使用任何蓝牙功能(譬如开始扫描,连接设备等)方法之前设置才有效.">
+    参数 唯一标识 <类型 = "唯一标识符类 []">
+    {
+        @ options.setUuidServicesExtra(@<唯一标识>);
+    }
+
+    方法 断开连接 <公开 注释 = "断开连接指定设备,结果将会在对应的各个连接事件中返回.">
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 监听断开状态 <类型 = 逻辑型 @默认值 = 假>
+    {
+        @ checkInit();
+        如果 (监听断开状态)
+        {
+            @ cn.com.heaton.blelibrary.ble.Ble.getInstance().disconnect(@<设备>, getConnectCallBack());
+        }
+        否则
+        {
+            @ cn.com.heaton.blelibrary.ble.Ble.getInstance().disconnect(@<设备>);
+        }
+    }
+
+    方法 断开所有连接 <公开 注释 = "将所有已连接的设备断开.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().disconnectAll();
+    }
+
+    方法 置设备通知 <公开 注释 = "设置指定设备的通知.">
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 启用 <类型 = 逻辑型 注释 = "打开/关闭通知.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().enableNotify(@<设备>, @<启用>, getNotifyCallBack());
+    }
+
+    方法 置设备指定标识通知 <公开 注释 = "设置指定设备的通知.">
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 启用 <类型 = 逻辑型 注释 = "打开/关闭通知.">
+    参数 服务标识 <类型 = 唯一标识符类 注释 = "服务uuid">
+    参数 通知特征标识 <类型 = 唯一标识符类 注释 = "通知特征uuid">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().enableNotifyByUuid(@<设备>, @<启用>, @<服务标识>, @<通知特征标识>, getNotifyCallBack());
+    }
+
+    方法 读设备数据 <公开 类型 = 逻辑型 注释 = "开始读取指定设备的数据,读取结果将会在读数据相关事件中返回." 返回值注释 = "返回本次请求是否执行成功." @禁止流程检查 = 真>
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().read(@<设备>, new cn.com.heaton.blelibrary.ble.callback.BleReadCallback<BleDevice>(){
+        @     @Override
+        @     public void onReadSuccess(BleDevice device, android.bluetooth.BluetoothGattCharacteristic characteristic) {
+        @         @<读设备数据成功>(device, characteristic);
+        @     }
+        @     @Override
+        @     public void onReadFailed(BleDevice device, int failedCode) {
+        @         @<读设备数据失败>(device, failedCode);
+        @     }
+        @ });
+    }
+
+    方法 写设备数据 <公开 类型 = 逻辑型 注释 = "开始往指定设备写入数据,写入结果将会在写数据相关事件中返回." 返回值注释 = "返回本次请求是否执行成功." @禁止流程检查 = 真>
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 数据 <类型 = "字节[]">
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().write(@<设备>, @<数据>, new cn.com.heaton.blelibrary.ble.callback.BleWriteCallback<BleDevice>(){
+        @     @Override
+        @     public void onWriteSuccess(BleDevice device, android.bluetooth.BluetoothGattCharacteristic characteristic) {
+        @         @<写设备数据成功>(device, characteristic);
+        @     }
+        @     @Override
+        @     public void onWriteFailed(BleDevice device, int failedCode) {
+        @         @<写设备数据失败>(device, failedCode);
+        @     }
+        @ });
+    }
+
+    方法 读设备指定标识数据 <公开 类型 = 逻辑型 注释 = "开始读取指定设备的数据,读取结果将会在读数据相关事件中返回." 返回值注释 = "返回本次请求是否执行成功." @禁止流程检查 = 真>
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 服务标识 <类型 = 唯一标识符类 注释 = "服务uuid">
+    参数 通知特征标识 <类型 = 唯一标识符类 注释 = "通知特征uuid">
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().readByUuid(@<设备>, @<服务标识>, @<通知特征标识>, new cn.com.heaton.blelibrary.ble.callback.BleReadCallback<BleDevice>(){
+        @     @Override
+        @     public void onReadSuccess(BleDevice device, android.bluetooth.BluetoothGattCharacteristic characteristic) {
+        @         @<读设备数据成功>(device, characteristic);
+        @     }
+        @     @Override
+        @     public void onReadFailed(BleDevice device, int failedCode) {
+        @         @<读设备数据失败>(device, failedCode);
+        @     }
+        @ });
+    }
+
+    方法 写设备指定标识数据 <公开 类型 = 逻辑型 注释 = "开始读取指定设备的数据,读取结果将会在读数据相关事件中返回." 返回值注释 = "返回本次请求是否执行成功." @禁止流程检查 = 真>
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 数据 <类型 = "字节 []">
+    参数 服务标识 <类型 = 唯一标识符类 注释 = "服务uuid">
+    参数 通知特征标识 <类型 = 唯一标识符类 注释 = "通知特征uuid">
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().writeByUuid(@<设备>, @<数据>, @<服务标识>, @<通知特征标识>, new cn.com.heaton.blelibrary.ble.callback.BleWriteCallback<BleDevice>(){
+        @     @Override
+        @     public void onWriteSuccess(BleDevice device, android.bluetooth.BluetoothGattCharacteristic characteristic) {
+        @         @<写设备数据成功>(device, characteristic);
+        @     }
+        @     @Override
+        @     public void onWriteFailed(BleDevice device, int failedCode) {
+        @         @<写设备数据失败>(device, failedCode);
+        @     }
+        @ });
+    }
+
+    方法 读设备指定标识数据2 <公开 类型 = 逻辑型 注释 = "开始读取指定设备的数据,读取结果将会在读数据相关事件中返回." 返回值注释 = "返回本次请求是否执行成功." @禁止流程检查 = 真>
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 服务标识 <类型 = 唯一标识符类 注释 = "服务uuid">
+    参数 通知特征标识 <类型 = 唯一标识符类 注释 = "通知特征uuid">
+    参数 描述标识 <类型 = 唯一标识符类>
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().readDesByUuid(@<设备>, @<服务标识>, @<通知特征标识>, @<描述标识>, new cn.com.heaton.blelibrary.ble.callback.BleReadDescCallback<BleDevice>(){
+        @     @Override
+        @     public void onDescReadSuccess(BleDevice device, android.bluetooth.BluetoothGattDescriptor descriptor) {
+        @         @<读设备指定数据成功>(device, descriptor);
+        @     }
+        @     @Override
+        @     public void onDescReadFailed(BleDevice device, int failedCode) {
+        @         @<读设备数据失败>(device, failedCode);
+        @     }
+        @ });
+    }
+
+    方法 写设备指定标识数据2 <公开 类型 = 逻辑型 注释 = "开始往指定设备写入数据,写入结果将会在写数据相关事件中返回." 返回值注释 = "返回本次请求是否执行成功." @禁止流程检查 = 真>
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 数据 <类型 = "字节 []">
+    参数 服务标识 <类型 = 唯一标识符类 注释 = "服务uuid">
+    参数 通知特征标识 <类型 = 唯一标识符类 注释 = "通知特征uuid">
+    参数 描述标识 <类型 = 唯一标识符类>
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().writeDesByUuid(@<设备>, @<数据>, @<服务标识>, @<通知特征标识>, @<描述标识>, new cn.com.heaton.blelibrary.ble.callback.BleWriteDescCallback<BleDevice>(){
+        @     @Override
+        @     public void onDescWriteSuccess(BleDevice device, android.bluetooth.BluetoothGattDescriptor descriptor) {
+        @         @<写设备指定数据成功>(device, descriptor);
+        @     }
+        @     @Override
+        @     public void onDescWriteFailed(BleDevice device, int failedCode) {
+        @         @<写设备数据失败>(device, failedCode);
+        @     }
+        @ });
+    }
+
+    方法 取设备信号强度 <公开 类型 = 逻辑型 注释 = "开始获取远程蓝牙设备的信号强度,获取结果将在对应事件中返回." 返回值注释 = "返回本次请求是否执行成功." @禁止流程检查 = 真>
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().readRssi(@<设备>, new cn.com.heaton.blelibrary.ble.callback.BleReadRssiCallback<BleDevice>(){
+        @     @Override
+        @     public void onReadRssiSuccess(BleDevice device, int rssi) {
+        @         @<取设备信号强度成功>(device, rssi);
+        @     }
+        @ });
+    }
+
+    方法 置设备MTU <公开 类型 = 逻辑型 注释 = "开始设置远程设备的MTU(最大传输单元)." 返回值注释 = "返回本次请求是否执行成功." @禁止流程检查 = 真>
+    参数 设备地址 <类型 = 文本型>
+    参数 值 <类型 = 整数 注释 = "提供所欲设置的MTU值.">
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().setMTU(@<设备地址>, @<值>, new cn.com.heaton.blelibrary.ble.callback.BleMtuCallback<BleDevice>(){
+        @     @Override
+        @     public void onMtuChanged(BleDevice device, int mtu, int status) {
+        @         @<置设备MTU成功>(device, mtu, status);
+        @     }
+        @ });
+    }
+
+    方法 写设备数据队列 <公开 注释 = "将指定数据以队列方式写入至目标设备,队列将有序依次写入." 注释 = "注意:该操作不会响应任何事件."
+            @java.导入 = "cn.com.heaton.blelibrary.ble.queue.RequestTask">
+    参数 设备地址 <类型 = 文本型 注释 = "提供所欲写入数据的设备MAC地址.">
+    参数 数据 <类型 = "字节 []" 注释 = "提供所欲写入的数据内容.">
+    参数 延时 <类型 = 长整数 注释 = "指定执行本次任务所欲延时的时长,单位:ms." @默认值 = 50>
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().writeQueueDelay(@<延时>, new RequestTask.Builder().address(@<设备地址>).data(@<数据>).build());
+    }
+
+    方法 写设备分包数据 <公开 注释 = "如果所欲写入的数据量比较大,可选择使用本方法写入,并会在对应事件中返回写入的进度值.">
+    参数 设备 <类型 = 低功耗蓝牙设备类 注释 = "所欲写入数据的目标设备.">
+    参数 数据 <类型 = "字节 []" 注释 = "写入数据的总字节数组,例如提供整个文件的字节数组.">
+    参数 单包尺寸 <类型 = 整数 注释 = "定义每个包需要发送的数据长度(1-20).">
+    参数 分包间隔 <类型 = 整数 注释 = "定义每包发送之间的时间间隔,单位:ms.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().writeEntity(@<设备>, @<数据>, @<单包尺寸>, @<分包间隔>, new cn.com.heaton.blelibrary.ble.callback.BleWriteEntityCallback<BleDevice>(){
+        @     @Override
+        @     public void onWriteSuccess() {
+        @         @<写设备分包数据成功>();
+        @     }
+        @     @Override
+        @     public void onWriteFailed() {
+        @         @<写设备分包数据失败>();
+        @     }
+        @     @Override
+        @     public void onWriteProgress(double progress) {
+        @         @<写设备分包数据进度改变>(progress);
+        @     }
+        @     @Override
+        @     public void onWriteCancel() {
+        @         @<写设备分包数据取消>();
+        @     }
+        @ });
+    }
+
+    方法 取消分包数据写入 <公开 注释 = "如果当前正在写入分包数据,调用本方法将立即终止剩余数据的写入.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().cancelWriteEntity();
+    }
+
+    方法 释放所有资源 <公开 注释 = "当程序退出或蓝牙功能生命周期结束时应调用本方法,避免发生内存泄露.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().released();
+    }
+
+    方法 是否支持低功耗蓝牙 <公开 类型 = 逻辑型 注释 = "检查当前设备是否支持LE(低功耗)蓝牙功能." @禁止流程检查 = 真>
+    参数 环境对象 <类型 = 安卓环境>
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().isSupportBle(@<环境对象>);
+    }
+
+    方法 打开蓝牙 <公开 注释 = "打开当前设备的蓝牙功能,此方法会经过系统询问.">
+    参数 所处窗口 <类型 = 安卓窗口>
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().turnOnBlueTooth(@<所处窗口>);
+    }
+
+    方法 打开蓝牙_静默 <公开 注释 = "静默打开当前设备的蓝牙功能,此方法不会经过系统询问.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().turnOnBlueToothNo();
+    }
+
+    方法 关闭蓝牙 <公开 注释 = "静默关闭当前设备的蓝牙功能,此方法不会经过系统询问." 返回值注释 = "返回是否关闭成功.">
+    {
+        @ checkInit();
+        @ cn.com.heaton.blelibrary.ble.Ble.getInstance().turnOffBlueTooth();
+    }
+
+    方法 清理缓存 <公开 类型 = 逻辑型 注释 = "清理蓝牙缓存数据." 返回值注释 = "是否清理成功." @禁止流程检查 = 真>
+    参数 设备地址 <类型 = 文本型>
+    {
+        @ checkInit();
+        @ return cn.com.heaton.blelibrary.ble.Ble.getInstance().refreshDeviceCache(@<设备地址>);
+    }
+
+    #
+    # 事件 ---
+
+    方法 初始化成功 <公开 定义事件 类型 = 整数 注释 = "当低功耗蓝牙配置完成并初始化完毕,将会发送本事件.">
+
+    方法 初始化失败 <公开 定义事件 类型 = 整数 注释 = "当低功耗蓝牙在初始化过程中发生异常,将会发送本事件.">
+    参数 错误码 <类型 = 整数 注释 = "错误码查询:" 注释 = "2000:未初始化;" 注释 = "2001:已经初始化;" 注释 = "2005:不支持低功耗蓝牙;" 注释 = "2006:蓝牙未开启;"
+            注释 = "2007:蓝牙不可用;" 注释 = "2008:蓝牙权限受限;" 注释 = "2009:未找到设备;" 注释 = "2010:无效的设备地址.">
+
+    方法 蓝牙开关状态改变 <公开 定义事件 类型 = 整数 注释 = "当设备的蓝牙开关状态改变时本事件将被发送.">
+    参数 开启状态 <类型 = 逻辑型>
+
+    方法 扫描已开始 <公开 定义事件 类型 = 整数 注释 = "当开始扫描周边设备时本事件将被发送.">
+
+    方法 扫描已停止 <公开 定义事件 类型 = 整数 注释 = "当扫描周期结束时本事件将被发送.">
+
+    方法 扫描失败 <公开 定义事件 类型 = 整数 注释 = "当扫描过程中发生错误时本事件将被发送.">
+    参数 错误码 <类型 = 整数>
+
+    方法 发现新设备 <公开 定义事件 类型 = 整数 注释 = "在扫描设备过程中发现设备时本事件将被发送.">
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 信号强度 <类型 = 整数>
+    参数 扫描信息 <类型 = "字节 []">
+
+    方法 已解析广播包 <公开 定义事件 类型 = 整数 注释 = "在启用自动解析广播包配置时,解析完成本事件将被发送.">
+    参数 设备 <类型 = 低功耗蓝牙设备类>
+    参数 解析信息 <类型 = 低功耗蓝牙扫描信息类>
+
+    # ---
+
+    方法 设备连接状态改变 <公开 定义事件 类型 = 整数 注释 = "当开始连接指定设备后,如连接状态发生改变本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类 注释 = "当前正在连接的目标设备.">
+
+    方法 设备连接已取消 <公开 定义事件 类型 = 整数 注释 = "当开始连接指定设备后,如果中途取消了连接本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类 注释 = "被取消连接的目标设备.">
+
+    方法 设备已连接成功 <公开 定义事件 类型 = 整数 注释 = "当开始连接指定设备后,如果设备已连接且准备就绪后本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类 注释 = "已连接成功的目标设备.">
+
+    方法 发现指定服务 <公开 定义事件 类型 = 整数 注释 = "当开始连接指定设备后,如果发现设备GATT服务时本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+    参数 GATT对象 <类型 = 蓝牙GATT类>
+
+    方法 设备连接异常 <公开 定义事件 类型 = 整数 注释 = "当开始连接指定设备后,如果中途出现异常本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类 注释 = "连接出现异常的目标设备.">
+    参数 错误码 <类型 = 整数>
+
+    方法 设备连接超时 <公开 定义事件 类型 = 整数 注释 = "当开始连接指定设备后,如果连接出现超时本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类 注释 = "连接超时的目标设备.">
+
+    方法 设备通知已改变 <公开 定义事件 类型 = 整数 注释 = "当启用设备通知后,通知发生变化本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+    参数 特征 <类型 = 蓝牙GATT特征类>
+
+    方法 设备通知已取消 <公开 定义事件 类型 = 整数 注释 = "当设备通知取消时本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+
+    方法 设备通知已成功 <公开 定义事件 类型 = 整数 注释 = "当设备通知成功时本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+
+    # ---
+
+    方法 读设备数据成功 <公开 定义事件 类型 = 整数 注释 = "当开始读取指定设备数据后,读取成功后本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+    参数 特征 <类型 = 蓝牙GATT特征类>
+
+    方法 读设备指定数据成功 <公开 定义事件 类型 = 整数 注释 = "当开始读取指定设备数据后,读取成功后本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+    参数 描述符 <类型 = 蓝牙GATT描述符类>
+
+    方法 读设备数据失败 <公开 定义事件 类型 = 整数 注释 = "当开始读取指定设备数据后,读取失败后本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+    参数 错误码 <类型 = 整数>
+
+    # ---
+
+    方法 写设备数据成功 <公开 定义事件 类型 = 整数 注释 = "当开始写入指定设备数据后,写入成功后本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+    参数 特征 <类型 = 蓝牙GATT特征类>
+
+    方法 写设备指定数据成功 <公开 定义事件 类型 = 整数 注释 = "当开始写入指定设备数据后,写入成功后本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+    参数 描述符 <类型 = 蓝牙GATT描述符类>
+
+    方法 写设备数据失败 <公开 定义事件 类型 = 整数 注释 = "当开始写入指定设备数据后,写入失败后本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+    参数 错误码 <类型 = 整数>
+
+    # ---
+
+    方法 取设备信号强度成功 <公开 定义事件 类型 = 整数 注释 = "当开始获取远程蓝牙设备信号强度成功时本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+    参数 信号强度 <类型 = 整数>
+
+    方法 置设备MTU成功 <公开 定义事件 类型 = 整数 注释 = "当开始设置远程蓝牙设备MTU成功时本事件将被发送.">
+    参数 目标设备 <类型 = 低功耗蓝牙设备类>
+    参数 当前值 <类型 = 整数 注释 = "当前MTU值.">
+    参数 状态 <类型 = 整数>
+
+    # ---
+
+    方法 写设备分包数据成功 <公开 定义事件 类型 = 整数 注释 = "当分包写入数据全部写出完成时本事件将被发送.">
+
+    方法 写设备分包数据失败 <公开 定义事件 类型 = 整数 注释 = "当分包写入数据中途写出失败时本事件将被发送.">
+
+    方法 写设备分包数据进度改变 <公开 定义事件 类型 = 整数 注释 = "当分包写入数据当前进度改变时本事件将被发送.">
+    参数 当前进度 <类型 = 小数>
+
+    方法 写设备分包数据取消 <公开 定义事件 类型 = 整数 注释 = "当分包写入数据中途取消写入时本事件将被发送.">
+
+    # ---
+    # @begin
+    #  private boolean isInit;
+    #  private cn.com.heaton.blelibrary.ble.Options options = cn.com.heaton.blelibrary.ble.Ble.options();
+    #
+    # private cn.com.heaton.blelibrary.ble.callback.BleConnectCallback<BleDevice> getConnectCallBack(){
+    #     return new cn.com.heaton.blelibrary.ble.callback.BleConnectCallback<BleDevice>(){
+    #         @Override
+    #         public void onConnectionChanged(BleDevice device) {
+    #             @<设备连接状态改变>(device);
+    #         }
+    #         @Override
+    #         public void onConnectCancel(BleDevice device) {
+    #             @<设备连接已取消>(device);
+    #         }
+    #         @Override
+    #         public void onReady(BleDevice device) {
+    #             @<设备已连接成功>(device);
+    #         }
+    #         @Override
+    #         public void onServicesDiscovered(BleDevice device, android.bluetooth.BluetoothGatt gatt) {
+    #             @<发现指定服务>(device, gatt);
+    #         }
+    #         @Override
+    #         public void onConnectFailed(BleDevice device, int errorCode) {
+    #             if (errorCode == cn.com.heaton.blelibrary.ble.BleStates.ConnectTimeOut) {
+    #                 @<设备连接超时>(device);
+    #             } else {   // 处理其他连接错误
+    #                 @<设备连接异常>(device, errorCode);
+    #             }
+    #         }
+    #     };
+    # }
+    #
+    #  private cn.com.heaton.blelibrary.ble.callback.BleNotifyCallback<BleDevice> getNotifyCallBack(){
+    #      return new cn.com.heaton.blelibrary.ble.callback.BleNotifyCallback<BleDevice>(){
+    #          @Override
+    #          public void onChanged(BleDevice device, android.bluetooth.BluetoothGattCharacteristic characteristic) {
+    #              @<设备通知已改变>(device, characteristic);
+    #          }
+    #          @Override
+    #          public void onNotifyCanceled(BleDevice device) {
+    #              @<设备通知已取消>(device);
+    #          }
+    #          @Override
+    #          public void onNotifySuccess(BleDevice device) {
+    #              @<设备通知已成功>(device);
+    #          }
+    #      };
+    #  }
+    #
+    #  private void checkInit(){
+    #      if (!isInit){
+    #          options.create(@dt<应用程序>.sGetApp (), new cn.com.heaton.blelibrary.ble.Ble.InitCallback(){  //初始化
+    #              @Override
+    #              public void success(){
+    #                  @<初始化成功>();
+    #              }
+    #              @Override
+    #              public void failed(int failedCode){
+    #                  @<初始化失败>(failedCode);
+    #              }
+    #          });
+    #
+    #          cn.com.heaton.blelibrary.ble.Ble.getInstance().setBleStatusCallback(new cn.com.heaton.blelibrary.ble.callback.BleStatusCallback(){
+    #              @Override
+    #              public void onBluetoothStatusChanged(boolean isOn){
+    #                  @<蓝牙开关状态改变>(isOn);
+    #              }
+    #          });
+    #          isInit = true;
+    #      }
+    #  }
+    # @end
+}
+
+类 低功耗蓝牙设备类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "表示低功耗蓝牙的设备." 折叠 编辑时信息 = "B3FF4, 0, 0, 0"
+        @别名 = "cn.com.heaton.blelibrary.ble.model.BleDevice" @强制依赖 = "低功耗蓝牙类" @禁止创建对象 = 真>
+{
+    方法 已连接 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回当前设备是否已经连接." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙设备类>
+    {
+        @ @<欲操作本对象>.isConnected()
+    }
+
+    方法 正在连接 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回当前设备是否正在进行连接." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙设备类>
+    {
+        @ @<欲操作本对象>.isConnecting()
+    }
+
+    方法 已断开连接 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回当前设备是否已断开连接." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙设备类>
+    {
+        @ @<欲操作本对象>.isDisconnected()
+    }
+
+    方法 自动连接 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回当前设备是否为自动连接设备." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙设备类>
+    {
+        @ @<欲操作本对象>.isAutoConnect()
+    }
+
+    方法 正在自动连接 <公开 静态 属性读 类型 = 逻辑型 注释 = "返回当前设备是否正在进行自动连接." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙设备类>
+    {
+        @ @<欲操作本对象>.isAutoConnecting()
+    }
+
+    方法 地址 <公开 静态 属性读 类型 = 文本型 注释 = "返回当前设备的蓝牙地址." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙设备类>
+    {
+        @ @<欲操作本对象>.getBleAddress()
+    }
+
+    方法 名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回当前设备的蓝牙名称." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙设备类>
+    {
+        @ @<欲操作本对象>.getBleName()
+    }
+
+    方法 别名 <公开 静态 属性读 类型 = 文本型 注释 = "返回当前设备的蓝牙别名." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙设备类>
+    {
+        @ @<欲操作本对象>.getBleAlias()
+    }
+
+    方法 扫描信息 <公开 静态 属性读 类型 = 低功耗蓝牙扫描信息类 注释 = "返回当前设备的扫描记录信息." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 低功耗蓝牙设备类>
+    {
+        @ return @<欲操作本对象>.getScanRecord();
+    }
+}
+
+类 低功耗蓝牙扫描信息类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "表示蓝牙设备扫描连接的一个信息集合类." 折叠 编辑时信息 = "B7FF4, 0, 0, 0"
+        @别名 = "cn.com.heaton.blelibrary.ble.model.ScanRecord" @强制依赖 = "低功耗蓝牙类" @禁止创建对象 = 真>
+{
+    方法 取原始数据 <公开 静态 类型 = "字节[]" 注释 = "返回此扫描信息的原始数据." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 低功耗蓝牙扫描信息类>
+    {
+        @ return @<欲操作本对象>.getBytes();
+    }
+
+    方法 广播标志 <公开 静态 属性读 类型 = 整数 注释 = "返回蓝牙设备的可发现模式和广播功能的标志位." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙扫描信息类>
+    {
+        @ @<欲操作本对象>.getAdvertiseFlags()
+    }
+
+    方法 服务唯一标识 <公开 静态 属性读 类型 = 唯一标识符包装列表类 注释 = "返回蓝牙设备的可发现模式和广播功能的标志位." @禁止流程检查 = 真>
+    参数 欲操作本对象 <类型 = 低功耗蓝牙扫描信息类>
+    {
+        @ return @<欲操作本对象>.getServiceUuids();
+    }
+
+    方法 传输功率 <公开 静态 属性读 类型 = 整数 注释 = "返回数据包的传输功率级别." 返回值注释 = "单位:dBm." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙扫描信息类>
+    {
+        @ @<欲操作本对象>.getTxPowerLevel()
+    }
+
+    方法 设备名称 <公开 静态 属性读 类型 = 文本型 注释 = "返回当前设备的名称." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙扫描信息类>
+    {
+        @ @<欲操作本对象>.getDeviceName()
+    }
+
+    方法 取指定厂商特殊数据 <公开 静态 类型 = "字节[]" 注释 = "返回与制造商ID关联的制造商特定数据." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙扫描信息类>
+    参数 厂商ID <类型 = 整数>
+    {
+        @ @<欲操作本对象>.getManufacturerSpecificData(@<厂商ID>)
+    }
+
+    方法 取指定服务数据 <公开 静态 类型 = "字节[]" 注释 = "返回指定唯一标识所关联的服务数据." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 低功耗蓝牙扫描信息类>
+    参数 唯一标识 <类型 = 唯一标识符包装类>
+    {
+        @ @<欲操作本对象>.getServiceData(@<唯一标识>)
+    }
+}
+
+# ===
+
+类 唯一标识符包装集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "唯一标识符包装类,唯一标识符包装枚举器类">
+
+类 唯一标识符包装数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "唯一标识符包装类,唯一标识符包装集合类">
+
+类 唯一标识符包装枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "唯一标识符包装类">
+
+类 唯一标识符包装列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "唯一标识符包装类, 唯一标识符包装集合类, 唯一标识符包装列表枚举器类">
+
+类 唯一标识符包装列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "唯一标识符包装类, 唯一标识符包装枚举器类">
+
+类 唯一标识符包装数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "唯一标识符包装类, 唯一标识符包装列表类">
+
+# ---
+
+类 低功耗蓝牙扫描信息集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙扫描信息类,低功耗蓝牙扫描信息枚举器类">
+
+类 低功耗蓝牙扫描信息数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙扫描信息类,低功耗蓝牙扫描信息集合类">
+
+类 低功耗蓝牙扫描信息枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙扫描信息类">
+
+类 低功耗蓝牙扫描信息列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙扫描信息类, 低功耗蓝牙扫描信息集合类, 低功耗蓝牙扫描信息列表枚举器类">
+
+类 低功耗蓝牙扫描信息列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙扫描信息类, 低功耗蓝牙扫描信息枚举器类">
+
+类 低功耗蓝牙扫描信息数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙扫描信息类, 低功耗蓝牙扫描信息列表类">
+
+# ---
+
+类 低功耗蓝牙设备集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙设备类,低功耗蓝牙设备枚举器类">
+
+类 低功耗蓝牙设备数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙设备类,低功耗蓝牙设备集合类">
+
+类 低功耗蓝牙设备枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙设备类">
+
+类 低功耗蓝牙设备列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙设备类, 低功耗蓝牙设备集合类, 低功耗蓝牙设备列表枚举器类">
+
+类 低功耗蓝牙设备列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙设备类, 低功耗蓝牙设备枚举器类">
+
+类 低功耗蓝牙设备数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类\"" @模板实现类 = "低功耗蓝牙设备类, 低功耗蓝牙设备列表类">

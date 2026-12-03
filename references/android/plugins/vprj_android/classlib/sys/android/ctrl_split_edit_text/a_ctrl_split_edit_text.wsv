@@ -1,0 +1,77 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件
+
+类 分离编辑框 <公开 基础类 = 编辑框 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "支持将一个编辑框分离为多个内容输入格"
+        注释 = "开源地址:https://github.com/Chen-keeplearn/SplitEditTextView" 编辑时信息 = "103323, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @java.导入 = "com.al.open.SplitEditTextView" @安卓.外部库 = "libs\\SplitEditTextView-1.2.3.aar" @强制依赖 = "兼容系列基础类"
+        @安卓.编译时系统需求 = 29
+        @安卓.窗口组件.布局配置 = "native_class = com.al.open.SplitEditTextView\ndefault_event = \"内容输入完毕\"\n\nself\n{\n    attr\n    {\n        name = app.borderSize\n        shown_name = \"边框尺寸\"\n        desc = \"设置输入框边框的尺寸\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.borderColor\n        shown_name = \"边框颜色\"\n        desc = \"设置输入框边框的颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.corner_size\n        shown_name = \"圆角尺寸\"\n        desc = \"设置内容格圆角尺寸\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.divisionLineSize\n        shown_name = \"分割线尺寸\"\n        desc = \"设置分割线尺寸\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.divisionLineColor\n        shown_name = \"分割线颜色\"\n        desc = \"设置分割线的颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.circleRadius\n        shown_name = \"内容圆形半径\"\n        desc = \"设置内容显示为圆的半径\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.contentNumber\n        shown_name = \"输入框数量\"\n        desc = \"设置所欲使用的输入框数量\"\n        data_type = int\n    }\n\n    attr\n    {\n        name = app.contentShowMode\n        shown_name = \"内容显示样式\"\n        desc = \"设置输入内容显示样式\"\n        data_type = string\n        detail_type = enum\n        item\n        {\n                name = \"password\"\n                shown_name = \"密码\"\n        }\n        item\n        {\n                name = \"text\"\n                shown_name = \"文本\"\n        }\n    }\n\n    attr\n    {\n        name = app.spaceSize\n        shown_name = \"输入框间距\"\n        desc = \"设置在使用单个输入框和下划线样式下,每个输入框之间的间距\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.inputBoxStyle\n        shown_name = \"输入框样式\"\n        desc = \"设置输入框样式\"\n        data_type = string\n        detail_type = enum\n        item\n        {\n                name = \"connectBox\"\n                shown_name = \"整体相连\"\n        }\n        item\n        {\n                name = \"singleBox\"\n                shown_name = \"单输入框\"\n        }\n        item\n        {\n                name = \"underline\"\n                shown_name = \"下划线\"\n        }\n    }\n\n    attr\n    {\n        name = app.inputBoxSquare\n        shown_name = \"正方形输入框\"\n        desc = \"输入框是否是正方形\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.cursorWidth\n        shown_name = \"光标宽度\"\n        desc = \"设置输入框中光标的宽度\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.cursorHeight\n        shown_name = \"光标高度\"\n        desc = \"设置输入框中光标的高度\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.cursorColor\n        shown_name = \"光标颜色\"\n        desc = \"设置输入框中光标的颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.cursorDuration\n        shown_name = \"光标闪烁频率\"\n        desc = \"设置所欲使用的光标闪烁频率\"\n        data_type = int\n    }\n\n    attr\n    {\n        name = app.underlineNormalColor\n        shown_name = \"下划线正常颜色\"\n        desc = \"设置在下划线输入框样式下,下划线正常的颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.underlineFocusColor\n        shown_name = \"下划线焦点颜色\"\n        desc = \"设置在下划线输入框样式下,下划线获取到焦点后的颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = textColor\n        shown_name = \"文本颜色\"\n        desc = \"设置文本所显示的颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = textSize\n        shown_name = \"文本尺寸\"\n        desc = \"设置文本所使用的字体尺寸\"\n        data_type = double\n        detail_type = font_size\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (分离编辑框, SplitEditTextView, com.al.open.SplitEditTextView)
+
+    方法 初始化内容 <注释 = "仅用作继承类初始化组件的内容" 注释 = "此时组件对象已经准备就绪,可以在其中进行譬如修改相关属性/加入子组件之类的工作." 折叠2 @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境 注释 = "提供本窗口组件所处的安卓窗口环境对象,必定不为空对象.">
+    参数 数据对象 <类型 = 对象类 注释 = "提供用来初始化组件内容的数据对象,为空对象表示无.">
+    {
+        父对象.初始化内容 (环境对象, 数据对象)  // 调用基础类中的被覆盖虚拟方法
+        @ GetSplitEditTextView().setOnInputListener(new com.al.open.OnInputListener(){
+        @     @Override
+        @     public void onInputFinished(String content){
+        @         @<内容输入完毕>(content);
+        @     }
+        @     
+        @     @Override
+        @     public void onInputChanged(String text){
+        @         @<内容输入变化>(text);
+        @     }
+        @ });
+    }
+
+    方法 内容显示样式 <公开 属性写 注释 = "指定编辑框的内容显示样式">
+    参数 文本显示 <类型 = 逻辑型 注释 = "提供真表示显示为正常的文本内容,提供假表示使用圆形密码掩码表示内容." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSplitEditTextView ().setContentShowMode (@<文本显示> ? SplitEditTextView.CONTENT_SHOW_MODE_TEXT : SplitEditTextView.CONTENT_SHOW_MODE_PASSWORD))
+    }
+
+    方法 内容显示样式 <公开 属性读 类型 = 逻辑型 注释 = "获取编辑框的内容显示样式" 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetSplitEditTextView().getContentShowMode() == SplitEditTextView.CONTENT_SHOW_MODE_TEXT;
+    }
+
+    方法 输入框样式 <公开 属性写 注释 = "指定输入框的显示样式">
+    参数 样式 <类型 = 整数 注释 = "提供1表示使用输入框相连样式,提供2表示使用单个输入框样式,提供3表示使用下划线样式." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSplitEditTextView ().setInputBoxStyle (@<样式>))
+    }
+
+    方法 输入框样式 <公开 属性读 类型 = 整数 注释 = "获取输入框的显示样式" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSplitEditTextView().getInputBoxStyle()
+    }
+
+    方法 光标宽度 <公开 属性写 注释 = "更新光标宽度,单位DP.">
+    参数 尺寸 <类型 = 小数>
+    {
+        @ @m<RUN_UI_ACTION> (GetSplitEditTextView ().setCursorWidth((float)@<资源管理器.DP到像素>(@<尺寸>)))
+    }
+
+    方法 光标颜色 <公开 属性写 注释 = "更新光标颜色" @值细节类型 = 颜色>
+    参数 新颜色 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetSplitEditTextView ().setCursorColor(@<新颜色>))
+    }
+
+    方法 显示光标 <公开 属性写>
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @m<RUN_UI_ACTION> (GetSplitEditTextView ().isCursor = @<是否显示>)
+    }
+
+    方法 内容输入完毕 <公开 定义事件 类型 = 整数 注释 = "当用户将全部内容格都输入内容时本事件将被发送">
+    参数 内容 <类型 = 文本型 注释 = "所有内容格拼接起来的内容">
+
+    方法 内容输入变化 <公开 定义事件 类型 = 整数 注释 = "当用户输入或删除任何内容时本事件将被发送">
+    参数 已输入内容 <类型 = 文本型 注释 = "已被输入的所有内容">
+}

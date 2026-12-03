@@ -1,0 +1,121 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓 <注释 = "开源地址:https://github.com/florent37/Depth">
+
+类 三维线性根容器 <公开 基础类 = 线性布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类仅用作提供三维布局器的底层布局,即三维线性根容器->三维布局器->子组件,即可实现一个组件三维效果."
+        编辑时信息 = "14FFEB, 0, 0, 0" @文档 = "category = \"窗口组件\"" @安卓.外部库 = "lib\\Layout_3D.aar"
+        @安卓.窗口组件.布局配置 = "native_class = com.gihub.florent37.depth.container.DepthContainerLinearLayout\nicon = \"icon\\3d.bmp\"\nhelper = \"layout_helper.LinearLayout.1\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (三维线性根容器, DepthContainerLinearLayout, com.gihub.florent37.depth.container.DepthContainerLinearLayout)
+}
+
+类 三维帧根容器 <公开 基础类 = 帧布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类仅用作提供三维布局器的底层布局,即三维线性根容器->三维布局器->子组件,即可实现一个组件三维效果."
+        编辑时信息 = "103FEF, 0, 0, 0" @文档 = "category = \"窗口组件\"" @强制依赖 = "三维线性根容器"
+        @安卓.窗口组件.布局配置 = "native_class = com.gihub.florent37.depth.container.DepthContainerFrameLayout\nicon = \"icon\\3d.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (三维帧根容器, DepthContainerLinearLayout, com.gihub.florent37.depth.container.DepthContainerFrameLayout)
+}
+
+类 三维线性布局器 <公开 基础类 = 线性布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类与线性布局器使用方法完全一致,不同的是放置在该容器内的组件将会呈现出3D效果."
+        编辑时信息 = "16BFE9, 0, 0, 0" @文档 = "category = \"窗口组件\"" @强制依赖 = "三维线性根容器"
+        @安卓.窗口组件.布局配置 = "native_class = com.gihub.florent37.depth.view.DepthLinearLayout\nicon = \"icon\\3d.bmp\"\nhelper = \"layout_helper.LinearLayout.1\"\nself\n{\n    attr{\n        name=app.depth_autoAnimate\n        shown_name = \"自动播放动画\"\n        desc = \"指定是否自动播放3D动画\"\n        data_type = boolean\n    }\n    attr{\n        name=app.depth_isCircle\n        shown_name = \"圆形模式\"\n        desc = \"指定是否将其三维效果设置为圆形\"\n        data_type = boolean\n    }\n    attr{\n        name=app.depth_edgeColor\n        shown_name = \"边缘颜色\"\n        desc = \"指定边缘颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr{\n        name=app.depth_value\n        shown_name = \"三维深度\"\n        desc = \"指定三维深度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr{\n        name=app.depth_elevation\n        shown_name = \"阴影深度\"\n        desc = \"指定阴影深度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr{\n        name=app.depth_zIndex\n        shown_name = \"三维层级\"\n        desc = \"指定三维层级,即Z轴\"\n        data_type = int\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (三维线性布局器, DepthLinearLayout, com.gihub.florent37.depth.view.DepthLinearLayout)
+    #
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        三维深度 = 20
+    }
+
+    方法 三维深度 <公开 属性写 注释 = "设置组件的三维深度.">
+    参数 欲设置值 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetDepthLinearLayout().getDepthManager().setDepth((float)@<欲设置值>) )
+    }
+
+    方法 三维深度 <公开 属性读 类型 = 小数 注释 = "获取组件所使用的三维深度." @禁止流程检查 = 真>
+    {
+        @ return (double)GetDepthLinearLayout().getDepthManager().getDepth();
+    }
+
+    方法 圆形模式 <公开 属性写 注释 = "设置组件是否启用圆形三维效果.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetDepthLinearLayout().getDepthManager().setIsCircle(@<启用>) )
+    }
+
+    方法 圆形模式 <公开 属性读 类型 = 逻辑型 注释 = "获取组件所使用的三维深度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDepthLinearLayout().getDepthManager().isCircle()
+    }
+
+    方法 阴影深度 <公开 属性写 注释 = "设置组件的阴影深度.">
+    参数 欲设置值 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetDepthLinearLayout().getDepthManager().setCustomShadowElevation((float)@<欲设置值>) )
+    }
+
+    方法 自动动画 <公开 属性写 注释 = "设置组件是否播放一个三维动画.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetDepthLinearLayout().getDepthManager().autoAnimate(@<启用>) )
+    }
+}
+
+类 三维帧布局器 <公开 基础类 = 帧布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类与帧布局器使用方法完全一致,不同的是放置在该容器内的组件将会呈现出3D效果." 编辑时信息 = "127FED, 0, 0, 0"
+        @文档 = "category = \"窗口组件\"" @安卓.外部库 = "lib\\Layout_3D.aar"
+        @安卓.窗口组件.布局配置 = "native_class = com.gihub.florent37.depth.view.DepthFrameLayout\nicon = \"icon\\3d.bmp\"\nhelper = \"layout_helper.FrameLayout.1\"\nself\n{\n    attr{\n        name=app.depth_autoAnimate\n        shown_name = \"自动播放动画\"\n        desc = \"指定是否自动播放3D动画\"\n        data_type = boolean\n    }\n    attr{\n        name=app.depth_isCircle\n        shown_name = \"圆形模式\"\n        desc = \"指定是否将其三维效果设置为圆形\"\n        data_type = boolean\n    }\n    attr{\n        name=app.depth_edgeColor\n        shown_name = \"边缘颜色\"\n        desc = \"指定边缘颜色\"\n        data_type = string\n        detail_type = color\n    }\n    attr{\n        name=app.depth_value\n        shown_name = \"三维深度\"\n        desc = \"指定三维深度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr{\n        name=app.depth_elevation\n        shown_name = \"阴影深度\"\n        desc = \"指定阴影深度\"\n        data_type = double\n        detail_type = dim\n    }\n    attr{\n        name=app.depth_zIndex\n        shown_name = \"三维层级\"\n        desc = \"指定三维层级,即Z轴\"\n        data_type = int\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (三维帧布局器, DepthFrameLayout, com.gihub.florent37.depth.view.DepthFrameLayout)
+    #
+
+    方法 初始化内容 <@虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境>
+    参数 数据对象 <类型 = 对象类>
+    {
+        父对象.初始化内容 (环境对象, 数据对象)
+        三维深度 = 20
+    }
+
+    方法 三维深度 <公开 属性写 注释 = "设置组件的三维深度.">
+    参数 欲设置值 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetDepthFrameLayout().getDepthManager().setDepth((float)@<欲设置值>) )
+    }
+
+    方法 三维深度 <公开 属性读 类型 = 小数 注释 = "获取组件所使用的三维深度." @禁止流程检查 = 真>
+    {
+        @ return (double)GetDepthFrameLayout().getDepthManager().getDepth();
+    }
+
+    方法 圆形模式 <公开 属性写 注释 = "设置组件是否启用圆形三维效果.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetDepthFrameLayout().getDepthManager().setIsCircle(@<启用>) )
+    }
+
+    方法 圆形模式 <公开 属性读 类型 = 逻辑型 注释 = "获取组件所使用的三维深度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDepthFrameLayout().getDepthManager().isCircle()
+    }
+
+    方法 阴影深度 <公开 属性写 注释 = "设置组件的阴影深度.">
+    参数 欲设置值 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetDepthFrameLayout().getDepthManager().setCustomShadowElevation((float)@<欲设置值>) )
+    }
+
+    方法 自动动画 <公开 属性写 注释 = "设置组件是否播放一个三维动画.">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetDepthFrameLayout().getDepthManager().autoAnimate(@<启用>) )
+    }
+}

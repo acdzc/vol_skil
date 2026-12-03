@@ -1,0 +1,216 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓X.组件
+
+类 高级视图容器X <公开 基础类 = 窗口容器组件 注释 = "相对于视图容器组件,本组件基于高级列表框实现拥有更高的执行效率并且支持纵向滑动." 注释 = "" 注释 = "" 编辑时信息 = "10EFEF, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = androidx.viewpager2.widget.ViewPager2\nadd_child_disabled = true\nicon = \"../ctrl_ext_misc1/icon/ViewPager.bmp\"\ncategory = \"安卓X容器组件\""
+        @java.导入 = "androidx.viewpager2.widget.ViewPager2"
+        "//@安卓.Gradle依赖" = "implementation \"androidx.viewpager2:viewpager2:1.1.0\"" @强制依赖 = "高级兼容系列基础类" @安卓.编译时系统需求 = 28>
+{
+
+    # @begin
+    #     @m<DEFINE_CONTROL2> (高级视图容器X, ViewPager2, androidx.viewpager2.widget.ViewPager2)
+    #     public static @dt<高级视图容器X> GetToViewPager2 (androidx.viewpager2.widget.ViewPager2 view) { @m<ToVolview>(view,@dt<高级视图容器X>) }
+    #     private boolean mIsSettingPageSilently = true; // 用于设置是否触发事件
+    # @end 
+
+    常量 状态_正在拖动 <公开 类型 = 整数 值 = 1 注释 = "表示用户当前正在拖动页面">
+    常量 状态_空闲状态 <公开 类型 = 整数 值 = 0 注释 = "表示用户当前没有执行任何操作">
+    常量 状态_处于最终位置 <公开 类型 = 整数 值 = 2 注释 = "表示当前控件正在计算最终位置.">
+
+    方法 支持页面改变监听 <公开 属性写 注释 = "调用本方法以接收页面被改变一系列事件.">
+    参数 是否监听 <类型 = 逻辑型 注释 = "提供真则添加监听事件,提供假则移除相关监听事件.">
+    {
+        @     ViewPager2.OnPageChangeCallback listener = new ViewPager2.OnPageChangeCallback(){
+        @         @Override public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels){ 
+        @             if(!mIsSettingPageSilently) return;  
+        @             @<页面开始滚动>(position, positionOffset, positionOffsetPixels); 
+        @         }
+        @         @Override public void onPageScrollStateChanged(int state) { 
+        @            if(!mIsSettingPageSilently) return;  
+        @            @<页面滚动状态改变>(state); 
+        @         }
+        @         @Override public void onPageSelected(int position) { 
+        @            if(!mIsSettingPageSilently) return;  
+        @            @<页面被选择>(position); 
+        @        } 
+        @     };
+        @ if(@<是否监听>){
+        @     GetViewPager2().registerOnPageChangeCallback(listener);
+        @ }else{
+        @     GetViewPager2().unregisterOnPageChangeCallback(listener);
+        @ }
+    }
+
+    方法 适配器 <公开 属性读 类型 = 高级列表适配器X 注释 = "取得视图容器所使用适配器对象." 折叠 @禁止流程检查 = 真>
+    {
+        @ return (@dt<高级列表适配器X>)GetViewPager2 ().getAdapter ();
+    }
+
+    方法 适配器 <公开 属性写 注释 = "为视图容器设置适配器." 折叠>
+    参数 所欲设置适配器对象 <类型 = 高级列表适配器X @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewPager2 ().setAdapter (@<所欲设置适配器对象>))
+    }
+
+    方法 能否向前滚动 <公开 属性读 类型 = 逻辑型 注释 = "检查当前视图容器是否能向左/向上滚动,例如当前索引页为0,则不能向左/向上滚动." 返回值注释 = "能滚动则返回真,否则返回假." @禁止流程检查 = 真>
+    {
+        返回 (现行选中项 > 0)
+    }
+
+    方法 能否向后滚动 <公开 属性读 类型 = 逻辑型 注释 = "检查当前视图容器是否能向右/向下滚动,例如当前索引页为最后一个页面,则不能向右/向下滚动." 返回值注释 = "能滚动则返回真,否则返回假." @禁止流程检查 = 真>
+    {
+        返回 (现行选中项 < 页面数量 - 1)
+    }
+
+    方法 现行选中项 <公开 属性读 类型 = 整数 注释 = "取当前视图容器现行选中项" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewPager2().getCurrentItem()
+    }
+
+    方法 现行选中项 <公开 属性写 注释 = "设置当前视图容器现行选中项" "">
+    参数 索引 <类型 = 整数 注释 = "欲设置选中的索引" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewPager2().setCurrentItem(@<索引>))
+    }
+
+    方法 滚动方向 <公开 属性读 类型 = 逻辑型 注释 = "获取滚动方向" 返回值注释 = "返回真表示横向滚动,否则为纵向滚动." 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetViewPager2().getOrientation() == 0;
+    }
+
+    方法 滚动方向 <公开 属性写 注释 = "设置滚动方向,设置为真表示横向滚动否则为纵向滚动." 折叠>
+    参数 横向滚动 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetViewPager2 ().setOrientation(@<横向滚动> ? 0 : 1))
+    }
+
+    方法 可否滑动 <公开 属性写 注释 = "  设置当前视图容器是否允许通过滑动来切换页面." 注释 = "  请注意: 如果您将本属性值设为了假,那么视图容器将无法通过滑动切换页面,您必须通过属性\"现行选中项\"或"
+            注释 = "方法\"置现行选中项(页面索引, 是否动画)\"的方式来切换页面" 折叠 折叠2>
+    参数 允许滑动 <类型 = 逻辑型 注释 = "提供真表示允许滑动,否则禁止滑动." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewPager2().setUserInputEnabled(@<允许滑动>))
+    }
+
+    方法 可否滑动 <公开 属性读 类型 = 逻辑型 注释 = "检查当前视图容器是否允许通过滑动来切换页面." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewPager2().isUserInputEnabled()
+    }
+
+    方法 滚动状态 <公开 属性读 类型 = 整数 注释 = "获取滚动状态,参考本类中\"状态_XX\"系列常量值." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewPager2().getScrollState()
+    }
+
+    方法 页面数量 <公开 属性读 类型 = 整数 注释 = "获取当前容器所有可用页面数量" 返回值注释 = "返回页面数量" 折叠>
+    {
+        返回 (适配器.取项目数量 ())
+    }
+
+    方法 空闲状态保留页面数量 <公开 属性读 类型 = 整数 注释 = "返回​​左右两侧​​在空闲状态(非滑动时)应保留在内存中的页面数量." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewPager2().getOffscreenPageLimit()
+    }
+
+    方法 空闲状态保留页面数量 <公开 属性写 注释 = "设置左右两侧​​在空闲状态(非滑动时)应保留在内存中的页面数量.">
+    参数 页面数量 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetViewPager2 ().setOffscreenPageLimit(@<页面数量>))
+    }
+
+    # 方法--
+
+    方法 置自定义页面效果 <公开 注释 = "可用于自定义页面切换时的动画效果." 注释 = "在本方法的子语句体内调用\"取页面组件\"可以取出当前切换的页面组件,调用\"取页面位置\"可以判断当前页面位置."
+            编辑时信息 = "E2FF1, 0, 0, 0"
+            @嵌入式方法 = "name = Transformer\r\nhas_loop_body = true\r\nbody_header = \"@none\"\r\nbody_tail = \"}); \"">
+    {
+        @ @sn<this>.GetViewPager2 ().setPageTransformer((vol__page, vol__position) -> {
+    }
+
+    方法 置页面效果 <公开 注释 = "注:\"视图容器页面效果.卡片xx\"系列效果不适用本组件." 编辑时信息 = "B3FF4, 0, 0, 0"
+            @java.导入 = "vol.android.pagetransformerhelp.transformer.AccordionTransformer\nvol.android.pagetransformerhelp.transformer.BackgroundToForegroundTransformer\nvol.android.pagetransformerhelp.transformer.CubeInTransformer\nvol.android.pagetransformerhelp.transformer.CubeOutTransformer\nvol.android.pagetransformerhelp.transformer.DefaultTransformer\nvol.android.pagetransformerhelp.transformer.DepthPageTransformer\nvol.android.pagetransformerhelp.transformer.FlipHorizontalTransformer\nvol.android.pagetransformerhelp.transformer.FlipVerticalTransformer\nvol.android.pagetransformerhelp.transformer.ForegroundToBackgroundTransformer\nvol.android.pagetransformerhelp.transformer.ParallaxTransformer\nvol.android.pagetransformerhelp.transformer.RotateDownTransformer\nvol.android.pagetransformerhelp.transformer.RotateUpTransformer\nvol.android.pagetransformerhelp.transformer.ScaleInOutTransformer\nvol.android.pagetransformerhelp.transformer.StackTransformer\nvol.android.pagetransformerhelp.transformer.TabletTransformer\nvol.android.pagetransformerhelp.transformer.ZoomInTransformer\nvol.android.pagetransformerhelp.transformer.ZoomOutSlideTransformer\nvol.android.pagetransformerhelp.transformer.ZoomOutTranformer"
+            @java.外部源文件 = "java\\ABaseTransformer.java\njava\\AccordionTransformer.java\njava\\BackgroundToForegroundTransformer.java\njava\\CubeInTransformer.java\njava\\CubeOutTransformer.java\njava\\DefaultTransformer.java\njava\\DepthPageTransformer.java\njava\\FlipHorizontalTransformer.java\njava\\FlipVerticalTransformer.java\njava\\ForegroundToBackgroundTransformer.java\njava\\ParallaxTransformer.java\njava\\RotateDownTransformer.java\njava\\RotateUpTransformer.java\njava\\ScaleInOutTransformer.java\njava\\StackTransformer.java\njava\\TabletTransformer.java\njava\\ZoomInTransformer.java\njava\\ZoomOutSlideTransformer.java\njava\\ZoomOutTranformer.java">
+    参数 欲设置的效果 <类型 = 视图容器页面效果 编辑时信息 = "B3FF4, 0, 0, 0" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewPager2().setPageTransformer(@dt<流程控制类>.choose((int)@<欲设置的效果>,new AccordionTransformer(),new BackgroundToForegroundTransformer(),new CubeInTransformer(),new CubeOutTransformer(),new DefaultTransformer(),new DepthPageTransformer(),new FlipVerticalTransformer(),new FlipHorizontalTransformer(),new ForegroundToBackgroundTransformer(),new ParallaxTransformer(),new RotateDownTransformer(),new RotateUpTransformer(),new ScaleInOutTransformer(),new StackTransformer(),new TabletTransformer(),new ZoomInTransformer(),new ZoomOutSlideTransformer(),new ZoomOutTranformer())))
+    }
+
+    方法 取页面组件 <公开 静态 类型 = 窗口组件 注释 = "本方法只能在\"置页面动画\"的子语句体内调用." 返回值注释 = "返回当前页面组件" @嵌入式方法 = "parent = \"Transformer\"">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView(vol__page)
+    }
+
+    方法 取页面位置 <公开 静态 类型 = 单精度小数 注释 = "本方法只能在\"置页面动画\"的子语句体内调用." 返回值注释 = "当前页面相对于视图容器当前居中显示位置的位置."
+            返回值注释 = "0表示位于正前方居中位置;1表示向右偏移一个完整页面位置;-2表示向左偏移两个页面位置." @嵌入式方法 = "parent = \"Transformer\"">
+    {
+        @ vol__position
+    }
+
+    方法 置现行选中项 <公开 注释 = "设置当前视图容器现行选中项" 折叠 "">
+    参数 索引 <类型 = 整数 注释 = "欲设置选中的索引" @常量参数 = 真>
+    参数 是否显示动画 <类型 = 逻辑型 注释 = "设置是否显示页面切换动画" @常量参数 = 真>
+    参数 是否触发事件 <类型 = 逻辑型 注释 = "切换页面时是否触发事件" @默认值 = 真>
+    {
+        @ mIsSettingPageSilently = @<是否触发事件>;
+        @ @m<RUN_UI_ACTION> ( GetViewPager2().setCurrentItem(@<索引>, @<是否显示动画>) )
+        @ mIsSettingPageSilently = true;    //恢复事件,防止滑动页面无法触发事件.
+    }
+
+    方法 删除指定页面 <公开 注释 = "删除当前容器组件中已有的页面组件." 折叠>
+    参数 欲删除容器索引 <类型 = 整数 注释 = "欲删除的页面所处的索引位置.">
+    参数 立即刷新 <类型 = 逻辑型 @默认值 = 真>
+    {
+        适配器.删除项目 (欲删除容器索引, 1, 立即刷新)
+    }
+
+    方法 清空所有页面 <公开 注释 = "将当前容器组件中所有页面全部清空." 折叠>
+    {
+        适配器.删除所有项目 ()
+    }
+
+    方法 添加新页面 <公开>
+    参数 页面数据 <类型 = 对象类>
+    参数 欲插入的位置 <类型 = 整数 @默认值 = -1>
+    参数 是否立刻刷新 <类型 = 逻辑型 @默认值 = 真>
+    {
+        适配器.加入表项 (页面数据, 欲插入的位置, 是否立刻刷新)
+    }
+
+    方法 刷新全部数据 <公开>
+    {
+        适配器.刷新全部数据 ()
+    }
+
+    方法 翻页 <公开 注释 = "切换视图容器页面">
+    参数 向前翻页 <类型 = 逻辑型 注释 = "设置为真则向左或向上翻页,否则向右或向下翻页.">
+    {
+        如果 (向前翻页)
+        {
+            如果 (能否向前滚动)
+            {
+                现行选中项 = 现行选中项 - 1
+            }
+        }
+        否则
+        {
+            如果 (能否向后滚动)
+            {
+                现行选中项 = 现行选中项 + 1
+            }
+        }
+    }
+
+    # 事件 ---
+
+    方法 页面滚动状态改变 <公开 定义事件 类型 = 整数 注释 = "如欲接收本事件,请确保已调用过\"支持页面改变监听\"属性." 折叠>
+    参数 状态 <类型 = 整数 注释 = "具体状态值使用视图容器中的三个常量值." 注释 = "  1.视图容器X.状态_正在拖动" 注释 = "  2.视图容器X.状态_处于最终位置" 注释 = "  3.视图容器X.状态_空闲状态">
+
+    方法 页面开始滚动 <公开 定义事件 类型 = 整数 注释 = "如欲接收本事件,请确保已调用过\"支持页面改变监听\"属性." 折叠>
+    参数 索引 <类型 = 整数 注释 = "当前处于滚动的页面索引">
+    参数 距离原页面偏移 <类型 = 单精度小数 注释 = "取值范围:[0-1]">
+    参数 位置偏移 <类型 = 整数 注释 = "以像素为单位,表示与原位置的偏移量">
+
+    方法 页面被选择 <公开 定义事件 类型 = 整数 注释 = "如欲接收本事件,请确保已调用过\"支持页面改变监听\"属性." 折叠>
+    参数 索引 <类型 = 整数 注释 = "当前处于选中状态的页面索引">
+}

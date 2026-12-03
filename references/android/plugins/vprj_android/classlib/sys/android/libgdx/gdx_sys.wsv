@@ -1,0 +1,66 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.游戏引擎
+
+类 GDX类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类主要用于获取对应引擎某些主要类的对象引用." 注释 = ""
+        注释 = "LibGdx是一个跨平台的2D/3D的游戏开发框架,由Java/C/C++语言编写而成." 注释 = "基于Apache License, Version 2.0[1]协议,对商业使用和非商业使用均免费."
+        注释 = "火山基于该引擎的V1.10.0版本封装,所涉及的封装代码托管于\"https://github.com/libgdx/libgdx\"."
+        注释 = "Libgdx官方网站: https://libgdx.com, Libgdx外围工具的官方下载地址: https://libgdx.com/dev/tools" 注释 = ""
+        注释 = "  我们为大家整理打包了一些 libgdx 常用的工具软件,包括\"地图制作工具\"和"
+        注释 = "\"纹理打包/粒子编辑器/位图文字生成器\"(官方网站下载 https://www.mapeditor.org). 下载地址为:"
+        注释 = "  链接：https://pan.baidu.com/s/122-_83g1fCJt7QpDOsS3ww" 注释 = "  提取码：40v3" 注释 = "" 注释 = "以下为这些工具的简要说明:" 注释 = ""
+        注释 = "1.纹理打包器(https://github.com/crashinvaders/gdx-texture-packer-gui/releases/download/4.8.2/gdx-texturepacker-4.8.2.exe)"
+        注释 = "用途:将N张小图打包成一张大图,方便资源管理以及增加图形处理的效率,打包出的文件即对应\"GDX_纹理集类\",即多个纹理的打包集合,可从中取出单一纹理对象." 注释 = ""
+        注释 = "2.粒子编辑器(runnable-2D-particles.jar/runnable-3D-particles.jar)" 注释 = "用途:快速生成炫酷的粒子效果,使用效果请参考\"粒子效果测试\"例程." 注释 = ""
+        注释 = "3.位图文字生成(runnable-hiero.jar)" 注释 = "用途:将字体生成一张或多张图像,加载至游戏中可方便绘制文字,该工具所生成文件即对应\"GDX_位图文字类\"."
+        注释 = "注:如欲直接使用.ttf格式文字,请参考\"字体扩展引擎测试\"例程." 注释 = "" 注释 = "4.地图制作工具(Tiled)"
+        注释 = "用途:使用若干个小图块制作地图,非常强大的地图编辑器,所生成的\".tmx\"地图文件可直接使用\"GDX_Tmx地图加载类\"加载,所载入类型即对应\"GDX_地图类\"."
+        注释 = "请参考例程\"地图渲染测试\"例程了解地图的载入及显示. 官方下载地址: https://www.mapeditor.org" 编辑时信息 = "247602, 0, 0, 0"
+        @别名 = "com.badlogic.gdx.Gdx"
+        @安卓.外部库 = "core-libs\\gdx-backend-android-1.10.0.jar,core-libs\\gdx-1.10.0.jar,core-libs\\arm64-v8a\\libgdx.so">
+{
+    方法 取应用对象 <公开 静态 类型 = GDX_应用程序类 注释 = "获取当前应用程序对象." @嵌入式方法 = "">
+    {
+        @ com.badlogic.gdx.Gdx.app
+    }
+
+    方法 取网络对象 <公开 静态 类型 = GDX_网络类 注释 = "获取当前应用程序网络连接对象." @嵌入式方法 = "">
+    {
+        @ com.badlogic.gdx.Gdx.net
+    }
+
+    方法 取绘制对象 <公开 静态 类型 = GDX_绘制类 注释 = "获取当前应用程序的绘制对象." @嵌入式方法 = "">
+    {
+        @ com.badlogic.gdx.Gdx.graphics
+    }
+
+    方法 取文件对象 <公开 静态 类型 = GDX_文件类 注释 = "获取当前应用程序的文件对象." @嵌入式方法 = "">
+    {
+        @ com.badlogic.gdx.Gdx.files
+    }
+
+    方法 取输入对象 <公开 静态 类型 = GDX_输入类 注释 = "获取当前应用程序的输入对象." @嵌入式方法 = "">
+    {
+        @ com.badlogic.gdx.Gdx.input
+    }
+
+    方法 取音频对象 <公开 静态 类型 = GDX_音频类 注释 = "获取当前应用程序的音频对象." @嵌入式方法 = "">
+    {
+        @ com.badlogic.gdx.Gdx.audio
+    }
+
+    方法 取GL对象 <公开 静态 类型 = GDX_GL20 注释 = "获取当前应用程序所使用的OpenGL对象" @嵌入式方法 = "">
+    {
+        @ com.badlogic.gdx.Gdx.gl
+    }
+
+    方法 取GL20对象 <公开 静态 类型 = GDX_GL20 注释 = "获取当前应用程序所使用的OpenGL2.0对象" @嵌入式方法 = "">
+    {
+        @ com.badlogic.gdx.Gdx.gl20
+    }
+
+    方法 取GL30对象 <公开 静态 类型 = GDX_GL30 注释 = "获取当前应用程序所使用的OpenGL3.0对象" @嵌入式方法 = "">
+    {
+        @ com.badlogic.gdx.Gdx.gl30
+    }
+}

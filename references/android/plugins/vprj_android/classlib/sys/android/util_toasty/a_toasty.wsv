@@ -1,0 +1,224 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓
+
+类 高级提示框配置类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类的配置方法可控制\"高级提示框类\"在当前程序中的全局表现." @强制依赖 = "高级提示框类" @禁止创建对象 = 真>
+{
+    方法 恢复默认 <公开 静态 注释 = "将所有配置项恢复置默认设置." 折叠 @嵌入式方法 = "">
+    {
+        @ es.dmoral.toasty.Toasty.Config.reset()
+    }
+
+    方法 自定义字体 <公开 静态 注释 = "设置提示框内容所欲使用的字体." 折叠 @嵌入式方法 = "">
+    参数 字体 <类型 = 字体类>
+    {
+        @ es.dmoral.toasty.Toasty.Config.getInstance().setToastTypeface(@<字体>).apply()
+    }
+
+    方法 字体尺寸 <公开 静态 注释 = "设置提示框内容所欲使用的内容尺寸." 折叠 @嵌入式方法 = "">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ es.dmoral.toasty.Toasty.Config.getInstance().setTextSize(@<尺寸>).apply()
+    }
+
+    方法 图标着色 <公开 静态 注释 = "提示框若使用了自定义图标,是否将图标着色以使颜色与文本内容颜色一致." @嵌入式方法 = "">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ es.dmoral.toasty.Toasty.Config.getInstance().tintIcon(@<启用>).apply()
+    }
+
+    方法 启用队列模式 <公开 静态 注释 = "指定提示框是否启用队列模式,默认启用,即是否使多个提示框按队列全部显示完." 折叠 @嵌入式方法 = "">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ es.dmoral.toasty.Toasty.Config.getInstance().allowQueue(@<启用>).apply()
+    }
+
+    方法 置对齐方式 <公开 静态 注释 = "设置提示框弹出位置" @嵌入式方法 = "">
+    参数 对齐方式 <类型 = 整数 注释 = "参考\"对齐方式\"中的常量值.">
+    参数 横向偏移 <类型 = 整数>
+    参数 纵向偏移 <类型 = 整数>
+    {
+        @ es.dmoral.toasty.Toasty.Config.getInstance().setGravity(@<对齐方式>,@<横向偏移>,@<纵向偏移>).apply()
+    }
+}
+
+类 高级提示框类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供一个高级提示框,使用方法与\"提示框\"基本一致,并扩展了图标以及着色相关方法."
+        注释 = "开源地址：https://github.com/GrenderG/Toasty" 编辑时信息 = "E8FF1, 0, 0, 0" @全局类 = 真 @安卓.外部库 = "lib\\Toasty-1.5.2.aar"
+        @强制依赖 = "兼容系列基础类" "//@安卓.Gradle依赖" = "implementation 'com.github.GrenderG:Toasty:1.5.2'" @安卓.编译时系统需求 = 21>
+{
+    方法 正常提示框 <公开 静态 注释 = "在屏幕上弹出一个普通正常的提示.">
+    参数 欲显示的文本 <类型 = 文本型 注释 = "提供欲显示的文本" @常量参数 = 真>
+    参数 长时间显示 <类型 = 逻辑型 注释 = "指定提示框是否显示更长的时间" @默认值 = 假 @常量参数 = 真>
+    参数 图标 <类型 = 可绘制对象类 注释 = "" 注释 = "" @常量参数 = 真 @默认值 = 空对象>
+    {
+        @ final boolean hasIcon = @<图标> != null;
+        @ @m<RUN_UI_ACTION> (es.dmoral.toasty.Toasty.normal (@dt<应用程序>.sGetApp (), @<欲显示的文本>,
+        @     (@<长时间显示> ? android.widget.Toast.LENGTH_LONG : android.widget.Toast.LENGTH_SHORT), @<图标>, hasIcon).show ())
+    }
+
+    方法 警告提示框 <公开 静态 注释 = "在屏幕上弹出一个带警告图标的提示.">
+    参数 欲显示的文本 <类型 = 文本型 注释 = "提供欲显示的文本" @常量参数 = 真>
+    参数 长时间显示 <类型 = 逻辑型 注释 = "指定提示框是否显示更长的时间" @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (es.dmoral.toasty.Toasty.warning (@dt<应用程序>.sGetApp (), @<欲显示的文本>,
+        @     (@<长时间显示> ? android.widget.Toast.LENGTH_LONG : android.widget.Toast.LENGTH_SHORT), true).show ())
+    }
+
+    方法 信息提示框 <公开 静态 注释 = "在屏幕上弹出一个带信息图标的提示.">
+    参数 欲显示的文本 <类型 = 文本型 注释 = "提供欲显示的文本" @常量参数 = 真>
+    参数 长时间显示 <类型 = 逻辑型 注释 = "指定提示框是否显示更长的时间" @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (es.dmoral.toasty.Toasty.info (@dt<应用程序>.sGetApp (), @<欲显示的文本>,
+        @     (@<长时间显示> ? android.widget.Toast.LENGTH_LONG : android.widget.Toast.LENGTH_SHORT), true).show ())
+    }
+
+    方法 成功提示框 <公开 静态 注释 = "在屏幕上弹出一个带成功图标的提示.">
+    参数 欲显示的文本 <类型 = 文本型 注释 = "提供欲显示的文本" @常量参数 = 真>
+    参数 长时间显示 <类型 = 逻辑型 注释 = "指定提示框是否显示更长的时间" @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (es.dmoral.toasty.Toasty.success (@dt<应用程序>.sGetApp (), @<欲显示的文本>,
+        @     (@<长时间显示> ? android.widget.Toast.LENGTH_LONG : android.widget.Toast.LENGTH_SHORT), true).show ())
+    }
+
+    方法 错误提示框 <公开 静态 注释 = "在屏幕上弹出一个带错误图标的提示.">
+    参数 欲显示的文本 <类型 = 文本型 注释 = "提供欲显示的文本" @常量参数 = 真>
+    参数 长时间显示 <类型 = 逻辑型 注释 = "指定提示框是否显示更长的时间" @默认值 = 假 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (es.dmoral.toasty.Toasty.error (@dt<应用程序>.sGetApp (), @<欲显示的文本>,
+        @     (@<长时间显示> ? android.widget.Toast.LENGTH_LONG : android.widget.Toast.LENGTH_SHORT), true).show ())
+    }
+
+    方法 自定义提示框 <公开 静态 注释 = "在屏幕上弹出一个自定义提示.">
+    参数 欲显示的文本 <类型 = 文本型 注释 = "提供欲显示的文本." @常量参数 = 真>
+    参数 长时间显示 <类型 = 逻辑型 注释 = "指定提示框是否显示更长的时间." @常量参数 = 真>
+    参数 图标 <类型 = 可绘制对象类 注释 = "指定提示框所欲使用的图标." @常量参数 = 真>
+    参数 背景色 <类型 = 整数 注释 = "指定提示框所欲使用的背景颜色." @常量参数 = 真>
+    参数 文本颜色 <类型 = 整数 注释 = "指定提示框内容所欲使用的字体颜色." @常量参数 = 真>
+    参数 显示图标 <类型 = 逻辑型 注释 = "指定提示框是否显示图标." @常量参数 = 真 @默认值 = 真>
+    参数 启用着色器 <类型 = 逻辑型 注释 = "指定提示框是否启用着色器." @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (es.dmoral.toasty.Toasty.custom (@dt<应用程序>.sGetApp (), @<欲显示的文本>, @<图标>, @<背景色>, @<文本颜色>,
+        @     (@<长时间显示> ? android.widget.Toast.LENGTH_LONG : android.widget.Toast.LENGTH_SHORT), @<显示图标>, @<启用着色器>).show ())
+    }
+}
+
+类 自定义提示框类 <公开 注释 = "本类可实行自定义效果提示框,获取了悬浮窗权限可以在后台显示提示框." 注释 = "使用本类首先需要在\"应用程序\"或\"窗口\"的\"通知_被创建\"下调用\"自定义提示框类.初始化\"方法." 折叠
+        编辑时信息 = "9EFF6, 0, 0, 0" @安卓.外部库 = "lib\\Toaster-13.2.aar" @安卓.使用D8生成DEX = 真>
+{
+    方法 初始化 <公开 静态 注释 = "使用前必须调用本方法进行初始化." @嵌入式方法 = "">
+    {
+        @ com.hjq.toast.Toaster.init(@dt<应用程序>.sGetApp())
+    }
+
+    方法 长提示 <公开 静态 注释 = "显示一个长时间的提示框" @嵌入式方法 = "">
+    参数 提示文本 <注释 = "支持\"文本型\"、\"字符串类\"、\"对象类\"和\"文本资源\"." 编辑时信息 = "32FFC, 0, 0, 0" @匹配类型 = 通用型>
+    {
+        @ com.hjq.toast.Toaster.showLong(@<提示文本>)
+    }
+
+    方法 延迟提示 <公开 静态 注释 = "延迟显示一个提示框" 编辑时信息 = "32FFC, 0, 0, 0" @嵌入式方法 = "">
+    参数 提示文本 <注释 = "支持\"文本型\"、\"字符串类\"、\"对象类\"和\"文本资源\"." 编辑时信息 = "32FFC, 0, 0, 0" @匹配类型 = 通用型>
+    参数 延迟时间 <类型 = 整数 注释 = "单位毫秒" 编辑时信息 = "32FFC, 0, 0, 0" "">
+    {
+        @ com.hjq.toast.Toaster.delayedShow(@<提示文本>,@<延迟时间>)
+    }
+
+    方法 提示 <公开 静态 注释 = "显示一个自定义提示框内容" @嵌入式方法 = "">
+    参数 提示信息 <注释 = "支持\"文本型\"、\"字符串类\"、\"对象类\"、\"文本资源\"和\"自定义提示框参数类\"." @匹配类型 = 通用型>
+    {
+        @ com.hjq.toast.Toaster.show(@<提示信息>)
+    }
+
+    方法 取消提示 <公开 静态 注释 = "取消所有提示" @嵌入式方法 = "">
+    {
+        @ com.hjq.toast.Toaster.cancel()
+    }
+
+    方法 设置弹出位置 <公开 静态 注释 = "设置自定义提示框弹出位置." @嵌入式方法 = "">
+    参数 对齐方式 <类型 = 整数 注释 = "参考对齐方式中的常量值" @默认值 = 对齐方式.居中>
+    参数 水平偏移 <类型 = 整数 @默认值 = 0>
+    参数 垂直偏移 <类型 = 整数 @默认值 = 0>
+    参数 水平边距 <类型 = 单精度小数 @默认值 = 0>
+    参数 垂直边距 <类型 = 单精度小数 @默认值 = 0>
+    {
+        @ com.hjq.toast.Toaster.setGravity(@<对齐方式>,@<水平偏移>,@<垂直偏移>,@<水平边距>,@<垂直边距>)
+    }
+
+    方法 设置样式 <公开 静态 注释 = "设置自定义提示框的新样式,全局有效." @嵌入式方法 = "">
+    参数 样式 <类型 = 自定义提示框样式类>
+    {
+        @ com.hjq.toast.Toaster.setStyle(@<样式>)
+    }
+
+    方法 取样式 <公开 静态 类型 = 提示框样式接口 注释 = "取出全局样式" @嵌入式方法 = "">
+    {
+        @ com.hjq.toast.Toaster.getStyle()
+    }
+}
+
+类 自定义提示框参数类 <公开 折叠 编辑时信息 = "14AFEB, 0, 0, 0" @强制依赖 = "自定义提示框类" @文档 = "category = \"辅助类\"" @别名 = "com.hjq.toast.ToastParams">
+{
+    变量 延迟时间 <公开 类型 = 长整数 注释 = "设置提示框延迟多长时间显示,单位毫秒." 编辑时信息 = "55FFA, 0, 0, 0" @输出名 = "delayMillis" @属性变量 = 真>
+    变量 长时间显示 <公开 类型 = 整数 注释 = "0 表示短时间;" 注释 = "1 表示长时间." @输出名 = "duration" @属性变量 = 真>
+    变量 提示文本 <公开 参考 类型 = 字符串类 @输出名 = "text">
+    变量 优先级类型 <公开 类型 = 整数 注释 = "0 默认方案;" 注释 = "1 优先使用全局级(显示在所有应用上面,可能需要通知栏权限或者悬浮窗权限)." 注释 = "2 优先使用局部来显示(显示在当前窗口)."
+            @输出名 = "priorityType" @属性变量 = 真>
+    变量 样式 <公开 类型 = 提示框样式接口 @输出名 = "style">
+}
+
+类 提示框样式接口 <公开 折叠 编辑时信息 = "1CBFE3, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "com.hjq.toast.config.IToastStyle<android.view.View>" @别名类型 = 本地参考类型>
+{
+    方法 取根组件 <公开 静态 类型 = 安卓窗口组件 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 提示框样式接口>
+    参数 当前环境 <类型 = 安卓环境>
+    {
+        @ @<当前对象>.createView(@<当前环境>)
+    }
+}
+
+类 黑色提示框样式类 <公开 基础类 = 提示框样式接口 编辑时信息 = "6AFF9, 0, 0, 0" @别名 = "com.hjq.toast.style.BlackToastStyle">
+
+类 白色提示框样式类 <公开 基础类 = 提示框样式接口 编辑时信息 = "6BFF9, 0, 0, 0" @别名 = "com.hjq.toast.style.WhiteToastStyle">
+
+类 自定义提示框样式类 <公开 注释 = "本类的使用请仔细看附带案例" 编辑时信息 = "A5FF5, 0, 0, 0"
+        @java.导入 = "android.content.Context\nandroid.graphics.drawable.Drawable\nandroid.graphics.drawable.GradientDrawable\nandroid.os.Build\nandroid.util.TypedValue\nandroid.view.View\nandroid.view.ViewGroup\nandroid.widget.TextView">
+{
+    变量 样式接口 <公开 类型 = 提示框样式接口 @接口 = 真>
+    变量 提示组件 <公开 参考 类型 = 窗口组件>
+    变量 对齐方式 <公开 类型 = 整数 值 = 17 注释 = "参考\"对齐方式\"中的常量." @属性变量 = 真>
+    变量 水平偏移 <公开 类型 = 整数 值 = 0 @属性变量 = 真>
+    变量 垂直偏移 <公开 类型 = 整数 值 = 0 @属性变量 = 真>
+    变量 水平边距 <公开 类型 = 单精度小数 值 = 0 @属性变量 = 真>
+    变量 垂直边距 <公开 类型 = 单精度小数 值 = 0 @属性变量 = 真>
+
+    # @begin
+    #     @Override
+    #     public View createView(Context context) {
+    #         if (@<提示组件> != null){
+    #             return @<提示组件>.GetView();
+    #         }
+    #         TextView textView = new TextView(context); 
+    #         textView.setTextColor(0XEEFFFFFF);
+    #         textView.setId(android.R.id.message);
+    #          Drawable backgroundDrawable = getBackgroundDrawable(context);
+    #         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+    #             textView.setBackground(backgroundDrawable);
+    #         } else {
+    #             textView.setBackgroundDrawable(backgroundDrawable);
+    #         }
+    #         return textView; //返回一个默认组件
+    #     }
+    #     protected Drawable getBackgroundDrawable(Context context) {
+    #         GradientDrawable drawable = new GradientDrawable();
+    #         drawable.setColor(0XB3000000);
+    #         drawable.setCornerRadius(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 10, context.getResources().getDisplayMetrics()));
+    #         return drawable;
+    #      }
+    #     @Override public int getGravity() {  return @<对齐方式>; }
+    #     @Override public int getXOffset() { return @<水平偏移>;  }
+    #     @Override  public int getYOffset() {    return @<垂直偏移>;  }
+    #     @Override  public float getHorizontalMargin() {  return @<水平边距>;}
+    #     @Override   public float getVerticalMargin() {   return @<垂直边距>;   }
+    # @end
+}

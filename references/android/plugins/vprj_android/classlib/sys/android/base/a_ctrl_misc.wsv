@@ -1,0 +1,1263 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "提供所有其它杂类窗口组件" @文档 = "category = \"窗口组件.辅助类.杂类组件\"">
+
+类 模拟时钟框 <公开 基础类 = 窗口组件 编辑时信息 = "16EA93, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = AnalogClock\nicon = \"res\\AnalogClock.bmp\"\nself\n{\n    attr\n    {\n        name = dial\n        shown_name = \"表盘图片\"\n        desc = \"指定绘制模拟时钟表盘时所使用的可绘制资源\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = hand_hour\n        shown_name = \"时针图片\"\n        desc = \"指定绘制模拟时钟的时针时所使用的可绘制资源\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = hand_minute\n        shown_name = \"分针图片\"\n        desc = \"指定绘制模拟时钟的分针时所使用的可绘制资源\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n}"
+        "">
+{
+
+    # @ @m<DEFINE_CONTROL> (模拟时钟框, AnalogClock)
+}
+
+# ===
+
+类 空白框 <公开 基础类 = 窗口组件 注释 = "提供一个用作占据空白区域的组件" @文档 = "category = \"窗口组件\"" @安卓.窗口组件.布局配置 = "native_class = Space" @禁止继承 = 真>
+{
+
+    # @ @m<DEFINE_CONTROL> (空白框, Space)
+}
+
+# ===
+
+类 进度条 <公开 基础类 = 窗口组件 编辑时信息 = "15EED9, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = ProgressBar\n\nself\n{\n    attr\n    {\n        name = style\n        shown_name = \"风格\"\n        desc = \"指定进度条组件的当前显示风格\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = \"@android:style/Widget.ProgressBar.Horizontal\"\n            shown_name = \"水平进度条\"\n        }\n\n        item\n        {\n            name = \"@android:style/Widget.ProgressBar.Small\"\n            shown_name = \"小环形进度条\"\n        }\n\n        item\n        {\n            name = \"@android:style/Widget.ProgressBar.Inverse\"\n            shown_name = \"普通环形进度条\"\n        }\n\n        item\n        {\n            name = \"@android:style/Widget.ProgressBar.Large\"\n            shown_name = \"大环形进度条\"\n        }\n\n        item\n        {\n            name = \"@android:style/Widget.ProgressBar.Small.Inverse\"\n            shown_name = \"小环形进度条2\"\n        }\n\n        item\n        {\n            name = \"@android:style/Widget.ProgressBar.Large.Inverse\"\n            shown_name = \"大环形进度条2\"\n        }\n    }\n\n    attr\n    {\n        name = indeterminateDuration\n        shown_name = \"动画周期\"\n        desc = \"指定当进度条的进度不能确定时,所播放动画的周期时间.单位毫秒.如果未指定,默认值为4000.\"\n        data_type = int\n    }\n attr\n    {\n        name = progressDrawable\n        shown_name = \"进度条图像\"\n        desc = \"设置进度条的图像资源\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n  attr\n    {\n        name = maxWidth\n        shown_name = \"最大宽度\"\n        desc = \"指定进度条最大宽度. 注意系统只能尽量而不一定能确保满足此要求.\"\n        data_type = double\n        detail_type = dim\n        min_value = 0\n    }\n\n    attr\n    {\n        name = maxHeight\n        shown_name = \"最大高度\"\n        desc = \"指定进度条最大高度. 注意系统只能尽量而不一定能确保满足此要求.\"\n        data_type = double\n        detail_type = dim\n        min_value = 0\n    }\n  attr\n    {\n        name = max\n        shown_name = \"最大进度值\"\n        desc = \"指定进度条最大进度值,从0开始,默认为100.\"\n        data_type = int\n    }\n\n    attr\n    {\n        name = progress\n        shown_name = \"当前进度值\"\n        desc = \"定义默认进度值,介于 0 和最大值之间.\"\n        data_type = int\n        min_value = 0\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL> (进度条, ProgressBar)
+    # @ public static @dt<进度条> GetToProgressBar (android.widget.ProgressBar view) { @m<ToVolview>(view,@dt<进度条>) }
+    # 属性 ---
+
+    方法 进度不确定 <公开 属性读 类型 = 逻辑型 注释 = "返回本进度条的进度是否无法确定" 注释 = "进度不确定的进度条的当前进度会自动在最小值和最大值之间循环滚动" 注释 = "非水平风格的进度条均为进度不确定的进度条"
+            @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetProgressBar ().isIndeterminate ()
+    }
+
+    方法 进度不确定 <公开 属性写 注释 = "设置本进度条的进度是否无法确定">
+    参数 进度是否不能确定 <类型 = 逻辑型 注释 = "指定进度条的进度是否无法确定" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetProgressBar ().setIndeterminate (@<进度是否不能确定>))
+    }
+
+    方法 进度不确定状态图像 <公开 属性写 注释 = "设置进度不确定时进度条的状态图像资源">
+    参数 欲设置图像资源 <类型 = 可绘制资源 注释 = "提供进度不确定时进度条所显示的状态图像资源" @常量参数 = 真>
+    {
+        @ final android.graphics.drawable.Drawable objDrawable = @<资源管理器.载入可绘制资源> (@<欲设置图像资源>);
+        @ if (objDrawable != null)
+        {
+            @ @m<RUN_UI_ACTION> (GetProgressBar ().setIndeterminateDrawable (objDrawable))
+        }
+    }
+
+    方法 进度条图像 <公开 属性写 注释 = "设置进度条的绘制图像资源,注意本属性将覆盖进度条颜色." 注释 = "本属性仅当进度能确定时有效.">
+    参数 欲设置图像资源 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ final android.graphics.drawable.Drawable objDrawable = @<资源管理器.载入可绘制资源> (@<欲设置图像资源>);
+        @ if (objDrawable != null)
+        {
+            @ @m<RUN_UI_ACTION> (GetProgressBar ().setProgressDrawable (objDrawable))
+        }
+    }
+
+    方法 进度条颜色 <公开 属性写 注释 = "设置进度条的绘制颜色,注意本属性将覆盖进度条图像." 注释 = "本属性仅当进度能确定时有效." @值细节类型 = 颜色>
+    参数 欲设置颜色 <类型 = 整数 注释 = "指定用作绘制进度条的颜色,可以使用颜色类中定义的常量颜色值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetProgressBar ().setProgressDrawable (new android.graphics.drawable.ColorDrawable (@<欲设置颜色>)))
+    }
+
+    方法 最大进度值 <公开 属性读 类型 = 整数 注释 = "返回本进度条所允许的最大进度值,有效进度区间为从0到此值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetProgressBar ().getMax ()
+    }
+
+    方法 最大进度值 <公开 属性写 注释 = "设置本进度条所允许的最大进度值,有效进度区间为从0到此值." 注释 = "本属性的默认值是100">
+    参数 所欲设置的最大进度值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetProgressBar ().setMax (@<所欲设置的最大进度值>))
+    }
+
+    方法 当前进度值 <公开 属性读 类型 = 整数 注释 = "返回本进度条的当前进度值" 注释 = "如果本进度条的进度不确定,将始终返回0." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetProgressBar ().getProgress ()
+    }
+
+    方法 当前进度值 <公开 属性写 注释 = "设置本进度条的当前进度值,有效进度区间为从0到所允许的最大值." 注释 = "如果本进度条的进度不确定,将不进行任何操作.">
+    参数 所欲设置的当前进度值 <类型 = 整数 注释 = "有效值区间为从0到所允许的最大值,如果超出此区间外,将被自动归正." @常量参数 = 真>
+    {
+        如果 (进度不确定 == 假)
+        {
+            @ @m<RUN_UI_ACTION> (GetProgressBar ().setProgress (@<所欲设置的当前进度值>))
+        }
+    }
+
+    方法 当前第二进度值 <公开 属性读 类型 = 整数 注释 = "  返回本进度条的当前第二进度值" 注释 = "  如果本进度条的进度不确定,将始终返回0." 注释 = "  有一些场合需要同时显示两个进度,譬如一个视频播放器,需要在进度条上"
+            注释 = "同时显示当前播放进度和当前已预载入进度,此时就可以使用当前进度显示" 注释 = "播放进度,而第二进度显示预载入进度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetProgressBar ().getSecondaryProgress ()
+    }
+
+    方法 当前第二进度值 <公开 属性写 注释 = "  设置本进度条的当前第二进度值,有效进度区间为从0到所允许的最大值." 注释 = "  如果本进度条的进度不确定,将不进行任何操作."
+            注释 = "  有一些场合需要同时显示两个进度,譬如一个视频播放器,需要在进度条上" 注释 = "同时显示当前播放进度和当前已预载入进度,此时就可以使用当前进度显示" 注释 = "播放进度,而第二进度显示预载入进度.">
+    参数 所欲设置的进度值 <类型 = 整数 注释 = "  指定所欲设置的第二进度值,有效值区间为从0到所允许的最大值," 注释 = "如果超出此区间外,将被自动归正." @常量参数 = 真>
+    {
+        如果 (进度不确定 == 假)
+        {
+            @ @m<RUN_UI_ACTION> (GetProgressBar ().setSecondaryProgress (@<所欲设置的进度值>))
+        }
+    }
+
+    # 方法 ---
+
+    方法 置进度颜色 <公开 注释 = "  设置进度条颜色样式." 注释 = "  请注意:由于定位条继承自本类,所以您在使用定位条的时候,也会提示出本方法,但是," 注释 = "请不要通过定位条调用本方法,本方法只适用于进度条."
+            @java.导入 = "android.graphics.drawable.ClipDrawable\nandroid.graphics.drawable.Drawable\nandroid.graphics.drawable.GradientDrawable\nandroid.graphics.drawable.LayerDrawable\nandroid.view.Gravity">
+    参数 进度颜色 <类型 = 整数 注释 = "所欲设置的进度颜色." 编辑时信息 = "92AA1, 0, 0, 0">
+    参数 进度条颜色 <类型 = 整数 注释 = "所欲设置的进度条颜色." 编辑时信息 = "92AA1, 0, 0, 0">
+    参数 圆角角度 <类型 = 整数 注释 = "所欲设置的进度条圆角角度." 编辑时信息 = "92AA1, 0, 0, 0" @默认值 = 10>
+    {
+        @ GradientDrawable progressBg = new GradientDrawable();
+        @ progressBg.setCornerRadius(@<圆角角度>);
+        @ progressBg.setColor(@<进度颜色>);
+        @ GradientDrawable progressContent = new GradientDrawable();
+        @ progressContent.setCornerRadius(@<圆角角度>);
+        @ progressContent.setColor(@<进度条颜色>);
+        @ ClipDrawable progressClip = new ClipDrawable(progressContent, Gravity.LEFT, ClipDrawable.HORIZONTAL);
+        @ Drawable[] progressDrawables = {progressBg, progressClip};
+        @ LayerDrawable progressLayerDrawable = new LayerDrawable(progressDrawables);
+        @ progressLayerDrawable.setId(0, android.R.id.background);
+        @ progressLayerDrawable.setId(1, android.R.id.progress);
+        @ GetProgressBar ().setProgressDrawable(progressLayerDrawable);
+    }
+
+    方法 创建 <公开 静态 类型 = 进度条 注释 = "  通过指定样式创建进度条组件." 注释 = "  因为进度条有两种样式,一种是进度圈(不确定进度),一种是进度条(确定进度值),但是默认情况下,"
+            注释 = "用户无法在创建本组件时指定进度样式.所以加此方法,您可通过参数\"进度样式\"来指定进度条样式." @禁止流程检查 = 真>
+    参数 窗口对象 <类型 = 安卓窗口 注释 = "当前窗口对象.">
+    参数 进度样式 <类型 = 进度条样式 注释 = "所欲指定进度条样式.">
+    {
+        @ @dt<进度条> mProgressBar =  new @dt<进度条> (@<窗口对象>, new android.widget.ProgressBar (@<窗口对象>, null, @<进度样式>), null);
+        @ return mProgressBar;
+    }
+
+    方法 前进当前进度 <公开 注释 = "将当前进度加上所指定的偏移值">
+    参数 进度偏移值 <类型 = 整数 注释 = "大于0则前进当前进度,小于0则后退当前进度." @常量参数 = 真>
+    {
+        如果 (进度偏移值 != 0)
+        {
+            @ @m<RUN_UI_ACTION> (GetProgressBar ().incrementProgressBy (@<进度偏移值>))
+        }
+    }
+
+    方法 前进当前第二进度 <公开 注释 = "将当前第二进度加上所指定的偏移值">
+    参数 进度偏移值 <类型 = 整数 注释 = "大于0则前进当前第二进度,小于0则后退当前第二进度." @常量参数 = 真>
+    {
+        如果 (进度偏移值 != 0)
+        {
+            @ @m<RUN_UI_ACTION> (GetProgressBar ().incrementSecondaryProgressBy (@<进度偏移值>))
+        }
+    }
+
+    方法 置进度不确定状态图像 <公开 注释 = "设置进度不确定时进度条的状态图像">
+    参数 欲设置图像 <类型 = 可绘制对象类 注释 = "提供进度不确定时进度条所显示的状态图像" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetProgressBar ().setIndeterminateDrawable (@<欲设置图像>))
+    }
+
+    方法 置进度条图像 <公开 注释 = "设置进度条的绘制图像">
+    参数 欲设置图像 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetProgressBar ().setProgressDrawable (@<欲设置图像>))
+    }
+}
+
+# ---
+
+类 进度条样式 <公开 注释 = "提供进度条的各种具体样式" @常量类 = 整数 @文档 = "category = \"辅助类\"">
+{
+    常量 水平进度条 <公开 值 = @android.R.attr.progressBarStyleHorizontal>
+    常量 小环形进度条 <公开 值 = @android.R.attr.progressBarStyleSmall>
+    常量 普通环形进度条 <公开 值 = @android.R.attr.progressBarStyleInverse>
+    常量 大环形进度条 <公开 值 = @android.R.attr.progressBarStyleLarge>
+    常量 小环形进度条2 <公开 值 = @android.R.attr.progressBarStyleSmallInverse>
+    常量 大环形进度条2 <公开 值 = @android.R.attr.progressBarStyleLargeInverse>
+}
+
+# ===
+
+类 定位条基础类 <公开 基础类 = 进度条 注释 = "定位条类型组件的基础类" @禁止创建对象 = 真>
+{
+
+    # @ @m<DEFINE_ABS_CONTROL> (定位条基础类, AbsSeekBar)
+    #
+    # 属性 ---
+
+    方法 光标移动进度值 <公开 属性读 类型 = 整数 注释 = "返回当用户按下光标键后所增加或减少的进度值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetAbsSeekBar ().getKeyProgressIncrement ()
+    }
+
+    方法 光标移动进度值 <公开 属性写 注释 = "设置当用户按下光标键后所增加或减少的进度值">
+    参数 所改变的进度值 <类型 = 整数 注释 = "提供具体所改变的进度值">
+    {
+        @ GetAbsSeekBar ().setKeyProgressIncrement (@<所改变的进度值>);
+    }
+
+    方法 滑块图像 <公开 属性写 注释 = "设置定位条滑块的绘制图像资源">
+    参数 欲设置图像资源 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ final android.graphics.drawable.Drawable objDrawable = @<资源管理器.载入可绘制资源> (@<欲设置图像资源>);
+        @ if (objDrawable != null)
+        {
+            @ @m<RUN_UI_ACTION> (GetAbsSeekBar ().setThumb (objDrawable))
+        }
+    }
+
+    方法 滑块偏移 <公开 属性读 类型 = 整数 注释 = "返回当前所设置的滑块偏移量(单位像素)" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetAbsSeekBar ().getThumbOffset ()
+    }
+
+    方法 滑块偏移 <公开 属性写 注释 = "设置当前所使用的滑块偏移量(单位像素)." 注释 = "所设置偏移值允许滑块超出轨道范围.">
+    参数 偏移量 <类型 = 整数 注释 = "提供具体所欲设置的偏移量,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetAbsSeekBar ().setThumbOffset (@<偏移量>))
+    }
+
+    # 方法 ---
+
+    方法 置滑块图像 <公开 属性写 注释 = "设置定位条滑块的绘制图像">
+    参数 欲设置图像 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetAbsSeekBar ().setThumb (@<欲设置图像>))
+    }
+}
+
+# ===
+
+类 定位条 <公开 基础类 = 定位条基础类 注释 = "用户可以拖动其中的滑块位置" 编辑时信息 = "139541, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = SeekBar\ndefault_event = \"定位位置改变\"\nself\n{\n\n attr\n    {\n        name = thumb\n        shown_name = \"滑块图像\"\n        desc = \"设置定位条的滑块图像资源\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n\n\n}">
+{
+
+    # @ @m<DEFINE_CONTROL> (定位条, SeekBar)
+    #
+    # 事件 ---
+
+    方法 定位位置改变 <公开 定义事件 类型 = 整数 注释 = "当定位条的当前滑块位置被改变后发送此事件">
+    参数 当前进度位置 <类型 = 整数 注释 = "提供定位条的当前进度位置,从0到最大允许进度值.">
+    参数 为用户拖动 <类型 = 逻辑型 注释 = "提供此改变事件是否是因为用户触摸拖动定位条滑块导致的(为假表示为程序所设置的)">
+
+    方法 开始拖动 <公开 定义事件 类型 = 整数 注释 = "当用户通过手指触摸开始拖动定位条的滑块时,发送本事件.">
+
+    方法 结束拖动 <公开 定义事件 类型 = 整数 注释 = "当用户结束拖动定位条的滑块后,发送本事件.">
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # // 挂接相关事件
+    # @Override protected void OnInitView (android.content.Context context, Object objInitData) {
+    #     super.OnInitView (context, objInitData);
+    #
+    #     GetSeekBar ().setOnSeekBarChangeListener (new SeekBar.OnSeekBarChangeListener () {
+    #             @Override public void onProgressChanged (SeekBar seekBar, int progress, boolean fromUser) {
+    #                 @<定位位置改变> (progress, fromUser);
+    #             }
+    #             @Override public void onStartTrackingTouch (SeekBar seekBar) {
+    #                 @<开始拖动> ();
+    #             }
+    #             @Override public void onStopTrackingTouch (SeekBar seekBar) {
+    #                 @<结束拖动> ();
+    #             } } );
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 星级评分条 <公开 基础类 = 定位条基础类 注释 = "使用星级进行评分的定位条" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = RatingBar\ndefault_event = \"星级被改变\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (星级评分条, RatingBar)
+    #
+    # 事件 ---
+
+    方法 星级被改变 <公开 定义事件 类型 = 整数 注释 = "当评分条的当前星级被改变后发送本事件">
+    参数 当前星级值 <类型 = 小数 注释 = "提供当前星级值">
+    参数 为用户操作 <类型 = 逻辑型 注释 = "提供此改变事件是否是因为用户手动操作评分条导致的(为假表示为程序所设置的)">
+
+    # 属性 ---
+
+    方法 仅显示 <公开 属性读 类型 = 逻辑型 注释 = "返回是否不允许用户对当前星级进行手动操作修改" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRatingBar ().isIndicator ()
+    }
+
+    方法 仅显示 <公开 属性写 注释 = "设置是否不允许用户对当前星级进行手动操作修改">
+    参数 是否不允许修改 <类型 = 逻辑型 注释 = "用作指定是否不允许用户手动修改当前星级" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRatingBar ().setIsIndicator (@<是否不允许修改>))
+    }
+
+    方法 总星级 <公开 属性读 类型 = 整数 注释 = "返回总共有多少个星级" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRatingBar ().getNumStars ()
+    }
+
+    方法 总星级 <公开 属性写 注释 = "  设置总共有多少个星级" 注释 = "  注意: 如果想要所显示的星星数目与总星级值保持一致,请将本组件\"需求宽度\""
+            注释 = "属性设置为\"窗口组件.等于内容尺寸\"(在布局设计器中设置此属性也可以).">
+    参数 星级的数目 <类型 = 整数 注释 = "提供总共星级的数目" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRatingBar ().setNumStars (@<星级的数目>))
+    }
+
+    方法 当前星级 <公开 属性读 类型 = 小数 注释 = "返回当前星级" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetRatingBar ().getRating ()
+    }
+
+    方法 当前星级 <公开 属性写 注释 = "设置当前星级">
+    参数 所欲设置的当前星级 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRatingBar ().setRating ((float)@<所欲设置的当前星级>))
+    }
+
+    方法 步进尺寸 <公开 属性读 类型 = 小数 注释 = "返回每次至少要改变多少个星级" 注释 = "譬如: 如果想支持半星评价,那么应该将本属性设置为0.5." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetRatingBar ().getStepSize ()
+    }
+
+    方法 步进尺寸 <公开 属性写 注释 = "设置每次至少要改变多少个星级" 注释 = "譬如: 如果想支持半星评价,那么应该将本属性设置为0.5.">
+    参数 所欲设置的步进尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRatingBar ().setStepSize ((float)@<所欲设置的步进尺寸>))
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # // 挂接相关事件
+    # @Override protected void OnInitView (android.content.Context context, Object objInitData) {
+    #     super.OnInitView (context, objInitData);
+    #
+    #     GetRatingBar ().setOnRatingBarChangeListener (new RatingBar.OnRatingBarChangeListener () {
+    #             @Override public void onRatingChanged (RatingBar ratingBar, float rating, boolean fromUser) {
+    #                 @<星级被改变> (rating, fromUser);
+    #             } } );
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 安卓纵向滚动容器 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "仅供内部使用,请使用\"纵向滚动容器\"." @外部基础类 = "android.widget.ScrollView" @禁止创建对象 = 真>
+{
+
+    # @begin
+    #
+    # private ISmartScrollChangedListener mSmartScrollChangedListener; //监听接口
+    # private boolean isScrolledToTop = true;//初始置值.
+    # private boolean isScrolledToBottom = false;
+    #
+    # public @dt<安卓纵向滚动容器>(android.content.Context context) {
+    #     super(context);
+    # }
+    #
+    # public @dt<安卓纵向滚动容器>(android.content.Context context, android.util.AttributeSet attrs) {
+    #     super(context, attrs);
+    # }
+    #
+    # public interface ISmartScrollChangedListener {
+    #     void onScrolledToBottom();
+    #     void onScrolledToTop();
+    #     void onScrollChanged(int l, int t, int oldl, int oldt);
+    # }
+    #
+    # public void setScanScrollChangedListener(ISmartScrollChangedListener smartScrollChangedListener) {
+    #     mSmartScrollChangedListener = smartScrollChangedListener;
+    # }
+    #
+    # @Override
+    # protected void onScrollChanged(int l, int t, int oldl, int oldt) {
+    #     super.onScrollChanged(l, t, oldl, oldt);
+    #     if (mSmartScrollChangedListener != null) {  // 设置有监听接口再去计算.
+    #         mSmartScrollChangedListener.onScrollChanged(l, t, oldl, oldt);
+    #         if (getScrollY() == 0) {
+    #             isScrolledToTop = true;
+    #             isScrolledToBottom = false;
+    #         } else{
+    #             android.view.View contentView = getChildAt(0); //滚动容器仅支持唯一子组件.
+    #             if (contentView != null && contentView.getMeasuredHeight() == (getScrollY() + getHeight())) {
+    #                 isScrolledToTop = false;
+    #                 isScrolledToBottom = true;
+    #             }else{
+    #                 isScrolledToTop = false;
+    #                 isScrolledToBottom = false;
+    #             }
+    #         }
+    #         notifyScrollChangedListeners();
+    #     }
+    # }
+    #
+    # public boolean isScrolledToTop() {
+    #     return isScrolledToTop;
+    # }
+    #
+    # public boolean isScrolledToBottom() {
+    #     return isScrolledToBottom;
+    # }
+    #
+    # public boolean isListenersNull() {
+    #     return (mSmartScrollChangedListener != null);
+    # }
+    #
+    # private void notifyScrollChangedListeners() {
+    #     if (isScrolledToTop) { //优化单次响应.
+    #         if (mSmartScrollChangedListener != null)
+    #             mSmartScrollChangedListener.onScrolledToTop();
+    #     } else if (isScrolledToBottom) { //优化单次响应.
+    #         if (mSmartScrollChangedListener != null)
+    #             mSmartScrollChangedListener.onScrolledToBottom();
+    #     }
+    # }
+    #
+    # @end
+}
+
+类 纵向滚动容器 <公开 基础类 = 帧布局器 注释 = "支持对其中内容进行纵向滚动的容器组件" 编辑时信息 = "127FED, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = @安卓纵向滚动容器\none_child_enabled = true\nadd_child_enabled = true\nicon = \"res\\ScrollView.bmp\"">
+{
+
+    # //@ @m<DEFINE_CONTROL> (纵向滚动容器, ScrollView)
+    # @ @m<DEFINE_CONTROL2> (纵向滚动容器, ScrollView, @dt<安卓纵向滚动容器>)
+    #
+    # 属性 ---
+
+    方法 越界阴影模式 <公开 属性写 注释 = "设置当前滚动容器的越界滚动时的阴影模式.">
+    参数 模式 <类型 = 越界阴影模式>
+    {
+        @ GetScrollView().setOverScrollMode(@<模式>);
+    }
+
+    方法 越界阴影模式 <公开 属性读 类型 = 越界阴影模式 注释 = "获取当前滚动容器的越界滚动时的阴影模式." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetScrollView().getOverScrollMode()
+    }
+
+    方法 支持滚动监听 <公开 属性读 类型 = 逻辑型 注释 = "获取当前滚动容器是否监听了滚动到顶部/底部事件." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetScrollView ().isListenersNull ()
+    }
+
+    方法 支持滚动监听 <公开 属性写 注释 = "定义当前滚动容器是否开始监听滚动到顶部/底部事件.">
+    参数 监听 <类型 = 逻辑型>
+    {
+        如果 (监听)
+        {
+            @ GetScrollView().setScanScrollChangedListener(new @dt<安卓纵向滚动容器>.ISmartScrollChangedListener(){
+            @     @Override public void onScrolledToBottom() {
+            @         @<已滚动至底部>();
+            @     }
+
+            @     @Override public void onScrolledToTop() {
+            @         @<已滚动至顶部>();
+            @     }
+
+            @     @Override public void onScrollChanged(int l, int t, int oldl, int oldt){
+            @         @<滚动位置已改变>(l, t, oldl, oldt);
+            @     }
+            @ });
+        }
+        否则
+        {
+            @ GetScrollView().setScanScrollChangedListener(null);
+        }
+    }
+
+    方法 是否处于顶部 <公开 属性读 类型 = 逻辑型 注释 = "获取当前滚动容器是否处于顶部位置." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetScrollView ().isScrolledToTop ()
+    }
+
+    方法 是否处于底部 <公开 属性读 类型 = 逻辑型 注释 = "获取当前滚动容器是否处于底部位置." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetScrollView ().isScrolledToBottom ()
+    }
+
+    方法 最多可滚动次数 <公开 属性读 类型 = 整数 注释 = "返回本组件中的内容通过使用光标上/下键可以最多滚动的次数" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetScrollView ().getMaxScrollAmount ()
+    }
+
+    方法 是否拉伸填充 <公开 属性读 类型 = 逻辑型 注释 = "返回是否将本组件中的当前内容纵向拉伸填充到本组件的可视区域" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetScrollView ().isFillViewport ()
+    }
+
+    方法 是否拉伸填充 <公开 属性写 注释 = "设置是否将本组件中的当前内容纵向拉伸填充到本组件的可视区域">
+    参数 参_是否拉伸填充 <类型 = 逻辑型 注释 = "指定是否进行拉伸填充" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetScrollView ().setFillViewport (@<参_是否拉伸填充>))
+    }
+
+    方法 是否平滑滚动 <公开 属性读 类型 = 逻辑型 注释 = "返回当使用光标键滚动本组件内容时是否平滑滚动" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetScrollView ().isSmoothScrollingEnabled ()
+    }
+
+    方法 是否平滑滚动 <公开 属性写 注释 = "设置当使用光标键滚动本组件内容时是否平滑滚动">
+    参数 参_是否平滑滚动 <类型 = 逻辑型 注释 = "指定是否平滑滚动" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetScrollView ().setSmoothScrollingEnabled (@<参_是否平滑滚动>))
+    }
+
+    # 方法 ---
+
+    方法 光标上下滚动 <公开 注释 = "处理所指定的光标上下键滚动操作,进行对应的滚动.">
+    参数 滚动方向 <类型 = 整数 注释 = "-1:向上滚动; 1:向下滚动" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetScrollView ().arrowScroll (@<滚动方向> < 0 ? android.view.View.FOCUS_UP : android.view.View.FOCUS_DOWN))
+    }
+
+    方法 光标首尾滚动 <公开 注释 = "处理所指定的Home/End键滚动操作,进行对应的滚动.">
+    参数 滚动方向 <类型 = 整数 注释 = "-1:向上滚动滚动到首部; 1:向下滚动到尾部" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetScrollView ().fullScroll (@<滚动方向> < 0 ? android.view.View.FOCUS_UP : android.view.View.FOCUS_DOWN))
+    }
+
+    方法 光标翻页滚动 <公开 注释 = "处理所指定的PageUp/PageDown键滚动操作,进行对应的滚动.">
+    参数 滚动方向 <类型 = 整数 注释 = "-1:向上滚动一页; 1:向下滚动一页" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetScrollView ().pageScroll (@<滚动方向> < 0 ? android.view.View.FOCUS_UP : android.view.View.FOCUS_DOWN))
+    }
+
+    方法 按键滚动 <公开 注释 = "解析所指定的按键事件,进行对应的滚动.">
+    参数 按键事件 <类型 = 按键事件类 注释 = "提供所欲处理的按键事件对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetScrollView ().executeKeyEvent (@<按键事件>))
+    }
+
+    方法 扫动滚动 <公开 注释 = "处理所指定的扫动操作,进行对应的滚动.">
+    参数 速度 <类型 = 整数 注释 = "扫动所触发的Y向滚动初始速度." 注释 = "正数表示扫动方向为从上到下,此时本组件的内容将向上滚动." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetScrollView ().fling (@<速度>))
+    }
+
+    方法 平滑滚动内容 <公开 注释 = "将组件中的内容相对平滑滚动所指定的偏移量" 注释 = "注意本操作针对组件内容而不是组件自身">
+    参数 水平滚动量 <类型 = 整数 注释 = "提供水平方向欲滚动的增量,该增量值加上当前水平滚动位置即为最终滚到到的水平位置,单位像素." @常量参数 = 真>
+    参数 垂直滚动量 <类型 = 整数 注释 = "提供垂直方向欲滚动的增量,该增量值加上当前垂直滚动位置即为最终滚到到的垂直位置,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetScrollView ().smoothScrollBy (@<水平滚动量>, @<垂直滚动量>))
+    }
+
+    方法 平滑滚动内容到 <公开 注释 = "将组件中的内容平滑滚到到所指定位置" 注释 = "注意本操作针对组件内容而不是组件自身">
+    参数 欲滚动到水平位置 <类型 = 整数 注释 = "提供欲滚动到的水平位置,单位像素." @常量参数 = 真>
+    参数 欲滚动到垂直位置 <类型 = 整数 注释 = "提供欲滚动到的垂直位置,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetScrollView ().smoothScrollTo (@<欲滚动到水平位置>, @<欲滚动到垂直位置>))
+    }
+
+    # 事件 ---
+
+    方法 已滚动至底部 <公开 定义事件 类型 = 整数 注释 = "当滚动容器滚动至底部时将响应本事件.">
+
+    方法 已滚动至顶部 <公开 定义事件 类型 = 整数 注释 = "当滚动容器滚动至底部时将响应本事件.">
+
+    方法 滚动位置已改变 <公开 定义事件 类型 = 整数 注释 = "当滚动容器的滚动位置发生改变时,本方法将被调用.">
+    参数 水平原点 <类型 = 整数 注释 = "当前水平滚动原点.">
+    参数 垂直原点 <类型 = 整数 注释 = "当前垂直滚动原点.">
+    参数 之前水平原点 <类型 = 整数 注释 = "上一个水平滚动原点.">
+    参数 之前垂直原点 <类型 = 整数 注释 = "上一个垂直滚动原点.">
+}
+
+# ===
+
+类 横向滚动容器 <公开 基础类 = 帧布局器 注释 = "支持对其中内容进行横向滚动的容器组件" 编辑时信息 = "14D540, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = HorizontalScrollView\none_child_enabled = true\nicon = \"res\\HorizontalScrollView.bmp\"\n\nself\n{\n    attr\n    {\n        name = overScrollMode\n        shown_name = \"越界阴影模式\"\n        desc = \"指定本组件滑动至尽头时持续滑动时的阴影模式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = always\n            shown_name = \"总是显示\"\n            desc = \"指定越界滚动后总是显示阴影\"\n        }\n\n        item\n        {\n            name = ifContentScrolls\n            shown_name = \"仅内容超出显示\"\n            desc = \"指定越界滚动后仅在内容超出可滚动时显示阴影\"\n        }\n\n        item\n        {\n            name = never\n            shown_name = \"隐藏\"\n            desc = \"指定越界滚动时不显示任何阴影\"\n        }\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL> (横向滚动容器, HorizontalScrollView)
+    #
+    # 属性 ---
+
+    方法 越界阴影模式 <公开 属性写 注释 = "设置当前滚动容器的越界滚动时的阴影模式.">
+    参数 模式 <类型 = 越界阴影模式>
+    {
+        @ GetHorizontalScrollView().setOverScrollMode(@<模式>);
+    }
+
+    方法 越界阴影模式 <公开 属性读 类型 = 越界阴影模式 注释 = "获取当前滚动容器的越界滚动时的阴影模式." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHorizontalScrollView().getOverScrollMode()
+    }
+
+    方法 最多可滚动次数 <公开 属性读 类型 = 整数 注释 = "返回本组件中的内容通过使用光标左/右键可以最多滚动的次数" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHorizontalScrollView ().getMaxScrollAmount ()
+    }
+
+    方法 是否拉伸填充 <公开 属性读 类型 = 逻辑型 注释 = "返回是否将本组件中的当前内容横向拉伸填充到本组件的可视区域" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHorizontalScrollView ().isFillViewport ()
+    }
+
+    方法 是否拉伸填充 <公开 属性写 注释 = "设置是否将本组件中的当前内容横向拉伸填充到本组件的可视区域">
+    参数 参_是否拉伸填充 <类型 = 逻辑型 注释 = "指定是否进行拉伸填充" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHorizontalScrollView ().setFillViewport (@<参_是否拉伸填充>))
+    }
+
+    方法 是否平滑滚动 <公开 属性读 类型 = 逻辑型 注释 = "返回当使用光标键滚动本组件内容时是否平滑滚动" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHorizontalScrollView ().isSmoothScrollingEnabled ()
+    }
+
+    方法 是否平滑滚动 <公开 属性写 注释 = "设置当使用光标键滚动本组件内容时是否平滑滚动">
+    参数 参_是否平滑滚动 <类型 = 逻辑型 注释 = "指定是否平滑滚动" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHorizontalScrollView ().setSmoothScrollingEnabled (@<参_是否平滑滚动>))
+    }
+
+    # 方法 ---
+
+    方法 光标左右滚动 <公开 注释 = "处理所指定的光标左右键滚动操作,进行对应的滚动.">
+    参数 滚动方向 <类型 = 整数 注释 = "-1:向左滚动; 1:向右滚动" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHorizontalScrollView ().arrowScroll (@<滚动方向> < 0 ? android.view.View.FOCUS_LEFT : android.view.View.FOCUS_RIGHT))
+    }
+
+    方法 光标首尾滚动 <公开 注释 = "处理所指定的Home/End键滚动操作,进行对应的滚动.">
+    参数 滚动方向 <类型 = 整数 注释 = "-1:向左滚动滚动到首部; 1:向右滚动到尾部" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHorizontalScrollView ().fullScroll (@<滚动方向> < 0 ? android.view.View.FOCUS_LEFT : android.view.View.FOCUS_RIGHT))
+    }
+
+    方法 光标翻页滚动 <公开 注释 = "处理所指定的PageUp/PageDown键滚动操作,进行对应的滚动.">
+    参数 滚动方向 <类型 = 整数 注释 = "-1:向左滚动一页; 1:向右滚动一页" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHorizontalScrollView ().pageScroll (@<滚动方向> < 0 ? android.view.View.FOCUS_LEFT : android.view.View.FOCUS_RIGHT))
+    }
+
+    方法 按键滚动 <公开 注释 = "解析所指定的按键事件,进行对应的滚动.">
+    参数 按键事件 <类型 = 按键事件类 注释 = "提供所欲处理的按键事件对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHorizontalScrollView ().executeKeyEvent (@<按键事件>))
+    }
+
+    方法 扫动滚动 <公开 注释 = "处理所指定的扫动操作,进行对应的滚动.">
+    参数 速度 <类型 = 整数 注释 = "扫动所触发的X向滚动初始速度." 注释 = "正数表示扫动方向为从左到右,此时本组件的内容将向左滚动." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHorizontalScrollView ().fling (@<速度>))
+    }
+
+    方法 平滑滚动内容 <公开 注释 = "将组件中的内容相对平滑滚动所指定的偏移量" 注释 = "注意本操作针对组件内容而不是组件自身">
+    参数 水平滚动量 <类型 = 整数 注释 = "提供水平方向欲滚动的增量,该增量值加上当前水平滚动位置即为最终滚到到的水平位置,单位像素." @常量参数 = 真>
+    参数 垂直滚动量 <类型 = 整数 注释 = "提供垂直方向欲滚动的增量,该增量值加上当前垂直滚动位置即为最终滚到到的垂直位置,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHorizontalScrollView ().smoothScrollBy (@<水平滚动量>, @<垂直滚动量>))
+    }
+
+    方法 平滑滚动内容到 <公开 注释 = "将组件中的内容平滑滚到到所指定位置" 注释 = "注意本操作针对组件内容而不是组件自身">
+    参数 欲滚动到水平位置 <类型 = 整数 注释 = "提供欲滚动到的水平位置,单位像素." @常量参数 = 真>
+    参数 欲滚动到垂直位置 <类型 = 整数 注释 = "提供欲滚动到的垂直位置,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHorizontalScrollView ().smoothScrollTo (@<欲滚动到水平位置>, @<欲滚动到垂直位置>))
+    }
+}
+
+类 越界阴影模式 <公开 注释 = "指定某些可被滚动容器的滚动越界阴影模式." @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 隐藏 <公开 值 = @android.view.View.OVER_SCROLL_NEVER 注释 = "始终不显示任何阴影." 编辑时信息 = "0, FAA9B, 0, 0">
+    常量 内容超出显示 <公开 值 = @android.view.View.OVER_SCROLL_IF_CONTENT_SCROLLS 注释 = "仅在内容超出容器高度时显示阴影." 编辑时信息 = "0, FAA9B, 0, 0">
+    常量 始终显示 <公开 值 = @android.view.View.OVER_SCROLL_ALWAYS 注释 = "滚动到尽头时始终显示一个阴影." 编辑时信息 = "0, FAA9B, 0, 0">
+}
+
+# ===
+
+类 日历框 <公开 基础类 = 窗口组件 注释 = "提供日历操作支持的组件" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = CalendarView\ndefault_event = \"日期被选择\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (日历框, CalendarView)
+    #
+    # 事件 ---
+
+    方法 日期被选择 <公开 定义事件 类型 = 整数 注释 = "当该日历框的任意日期被单击,即触发本事件.">
+    参数 年 <类型 = 整数 注释 = "返回一个年份整数,例如：2018">
+    参数 月 <类型 = 整数 注释 = "返回一个月份整数,例如：1" "">
+    参数 日 <类型 = 整数 注释 = "返回日的整数,例如：19">
+
+    # 属性 ---
+
+    方法 日期 <公开 属性读 类型 = 长整数 注释 = "  返回当前日期." 注释 = "  该值为自从1970年1月1日0时0分0秒到现在的毫秒数.可以使用" 注释 = "\"日历类\"的\"置毫秒时间\"写入该类型对象后获取具体的时间."
+            @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCalendarView ().getDate ()
+    }
+
+    方法 日期 <公开 属性写 注释 = "跳转到所指定的日期值" "">
+    参数 欲跳转到日期 <类型 = 长整数 注释 = "欲跳转到的日期值." 注释 = "该值为自从1970年1月1日0时0分0秒到现在的毫秒数." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCalendarView ().setDate (@<欲跳转到日期>))
+    }
+
+    方法 周首日 <公开 属性读 类型 = 整数 注释 = "返回本日历框每个周的第一天,返回值在1-7之间." 注释 = "1表示为周日,2表示为周一,依次类推." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCalendarView ().getFirstDayOfWeek ()
+    }
+
+    方法 周首日 <公开 属性写 注释 = "设置本日历框每个周的第一天">
+    参数 所欲设置的周首日 <类型 = 整数 注释 = "提供1-7之间的一个整数." 注释 = "1表示为周日,2表示为周一,依次类推." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCalendarView ().setFirstDayOfWeek (@<所欲设置的周首日>))
+    }
+
+    方法 最大支持日期 <公开 属性读 类型 = 长整数 注释 = "返回该日历框最大支持的日期值." 注释 = "该值为自从1970年1月1日0时0分0秒到现在的毫秒数." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCalendarView ().getMaxDate()
+    }
+
+    方法 最大支持日期 <公开 属性写 注释 = "设置该日历框最大支持的日期值">
+    参数 最大日期值 <类型 = 长整数 注释 = "指定该日历框最大支持的日期值." 注释 = "该值为自从1970年1月1日0时0分0秒到现在的毫秒数." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCalendarView ().setMaxDate (@<最大日期值>))
+    }
+
+    方法 最小支持日期 <公开 属性读 类型 = 长整数 注释 = "返回该日历框最小支持的日期值." 注释 = "该值为自从1970年1月1日0时0分0秒到现在的毫秒数." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCalendarView ().getMinDate ()
+    }
+
+    方法 最小支持日期 <公开 属性写 注释 = "设置该日历框最小支持的日期值">
+    参数 最小日期值 <类型 = 长整数 注释 = "指定该日历框最小支持的日期值." 注释 = "该值为自从1970年1月1日0时0分0秒到现在的毫秒数." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCalendarView ().setMinDate (@<最小日期值>))
+    }
+
+    # 方法 ---
+
+    方法 置日期 <公开 注释 = "将本日历框跳转到所指定的日期,并可选是否使用平滑滚动以及日期居中." "">
+    参数 欲设置的日期值 <类型 = 长整数 注释 = "提供日历框现行选中的日期值." 注释 = "该值为自从1970年1月1日0时0分0秒到现在的毫秒数." @常量参数 = 真>
+    参数 是否平滑滚动 <类型 = 逻辑型 注释 = "指定是否平滑滚动到所设置的日期" @常量参数 = 真 @默认值 = 真>
+    参数 居中显示 <类型 = 逻辑型 注释 = "指定是否将所设置的日期居中显示" @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetCalendarView ().setDate (@<欲设置的日期值>, @<是否平滑滚动>, @<居中显示>))
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # @Override protected void OnInitView (android.content.Context context, Object objInitData) {
+    #     super.OnInitView (context, objInitData);
+    #     GetCalendarView ().setOnDateChangeListener (new CalendarView.OnDateChangeListener (){
+    #         @Override public void onSelectedDayChange(CalendarView calendarView, int year, int month, int dayOfMonth){
+    #             @<日期被选择> (year, month + 1, dayOfMonth);
+    #         } } );
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 日期选择器 <公开 基础类 = 窗口组件 注释 = "本类封装了日期选择组件." 注释 = "使用该组件可以定位当前日期和查看年月周日" 编辑时信息 = "12FFED, 0, 0, 0"
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = DatePicker\ndefault_event = \"日期被改变\"\nicon = \"res\\DatePicker.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (日期选择器, DatePicker)
+    #
+    # 事件 ---
+
+    方法 日期被改变 <公开 定义事件 类型 = 整数 注释 = "当前日期选择器日期被改变事件">
+    参数 所选择年 <类型 = 整数 注释 = "当前选择年份">
+    参数 所选择月 <类型 = 整数 注释 = "当前选择月份">
+    参数 所选择日 <类型 = 整数 注释 = "当前选择天">
+
+    # 属性 ---
+
+    方法 年 <公开 属性读 类型 = 整数 注释 = "取得当前年份" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDatePicker ().getYear ()
+    }
+
+    方法 月 <公开 属性读 类型 = 整数 注释 = "取得当前月份" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDatePicker ().getMonth () + 1
+    }
+
+    方法 日 <公开 属性读 类型 = 整数 注释 = "取得当前日" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDatePicker ().getDayOfMonth ()
+    }
+
+    方法 最大日期 <公开 属性读 类型 = 长整数 注释 = "  获取日期选择器支持的最大日期值." 注释 = "  该值为自从1970年1月1日0时0分0秒到现在的毫秒数.可以使用"
+            注释 = "\"日历类\"的\"置毫秒时间\"写入该类型对象后获取具体的时间." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDatePicker ().getMaxDate ()
+    }
+
+    方法 最大日期 <公开 属性写 注释 = "  设置日期选择器支持的最大日期值." 注释 = "  该值为自从1970年1月1日0时0分0秒到现在的毫秒数.可以使用"
+            注释 = "\"日历类\"的\"置毫秒时间\"写入该类型对象后获取具体的时间.">
+    参数 参_最小日期 <类型 = 长整数 注释 = "时间戳格式的正确日期.该时间戳可以使用\"日历类\"的\"取毫秒时间\"方法获得." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDatePicker ().setMaxDate (@<参_最小日期>))
+    }
+
+    方法 最小日期 <公开 属性读 类型 = 长整数 注释 = "  获取日期选择器支持的最小日期值." 注释 = "  该值为自从1970年1月1日0时0分0秒到现在的毫秒数.可以使用"
+            注释 = "\"日历类\"的\"置毫秒时间\"写入该类型对象后获取具体的时间." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDatePicker ().getMinDate ()
+    }
+
+    方法 最小日期 <公开 属性写 注释 = "  设置日期选择器支持的最小日期值." 注释 = "  该值为自从1970年1月1日0时0分0秒到现在的毫秒数.可以使用"
+            注释 = "\"日历类\"的\"置毫秒时间\"写入该类型对象后获取具体的时间.">
+    参数 参_最小日期 <类型 = 长整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDatePicker ().setMinDate (@<参_最小日期>))
+    }
+
+    # 方法 ---
+
+    方法 初始化 <公开 注释 = "初始化本组件并且设置当前日期." 注释 = "在使用本组件之前必须首先调用本方法初始化.">
+    参数 参_年 <类型 = 整数 @常量参数 = 真>
+    参数 参_月 <类型 = 整数 @常量参数 = 真>
+    参数 参_日 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDatePicker ().init (@<参_年>, @<参_月> - 1, @<参_日>, new DatePicker.OnDateChangedListener(){
+        @    @Override public void onDateChanged(DatePicker view, int year, int monthOfYear, int dayOfMonth) {
+        @        @<日期被改变> (year, monthOfYear + 1, dayOfMonth);
+        @    }
+        @ }))
+    }
+
+    方法 置日期 <公开 注释 = "设置组件中的当前日期">
+    参数 参_年 <类型 = 整数 注释 = "年份" @常量参数 = 真>
+    参数 参_月 <类型 = 整数 注释 = "月份" @常量参数 = 真>
+    参数 参_日 <类型 = 整数 注释 = "日" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDatePicker ().updateDate (@<参_年>, @<参_月> - 1, @<参_日>))
+    }
+
+    方法 置点击时不弹键盘 <公开 注释 = "设置在点击本组件时不弹出输入键盘">
+    {
+        @ @m<RUN_UI_ACTION> (GetDatePicker ().setDescendantFocusability (DatePicker.FOCUS_BLOCK_DESCENDANTS))
+    }
+}
+
+# ===
+
+类 时间选择器 <公开 基础类 = 窗口组件 注释 = "本类封装了时间选择器,使用该组件可以定位当前时间和选择指定时间." 编辑时信息 = "1E5537, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = TimePicker\ndefault_event = \"时间被改变\"\nicon = \"res\\NumberPicker.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (时间选择器, TimePicker)
+    #
+    # 事件 ---
+
+    方法 时间被改变 <公开 定义事件 类型 = 整数 注释 = "改变时间后触发本事件">
+    参数 当前小时 <类型 = 整数 注释 = "改变后的当前小时">
+    参数 当前分钟 <类型 = 整数 注释 = "改变后的当前分钟">
+
+    # 属性 ---
+
+    方法 小时 <公开 属性读 类型 = 整数 注释 = "取得当前时间\"小时\"" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimePicker ().getCurrentHour ()
+    }
+
+    方法 小时2 <公开 属性读 类型 = 整数 注释 = "取得当前时间\"小时\"" 注释 = "此方法适用于安卓API版本23之后,之前请使用\"小时\"." @嵌入式方法 = "" @安卓.系统需求 = 23>
+    {
+        @ @sn<this>.GetTimePicker ().getHour ()
+    }
+
+    方法 分钟 <公开 属性读 类型 = 整数 注释 = "取得当前时间\"分钟\"" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimePicker ().getCurrentMinute ()
+    }
+
+    方法 分钟2 <公开 属性读 类型 = 整数 注释 = "取得当前时间\"分钟\"" 注释 = "此方法适用于安卓API版本23之后,之前请使用\"分钟\"." @嵌入式方法 = "" @安卓.系统需求 = 23>
+    {
+        @ @sn<this>.GetTimePicker ().getMinute ()
+    }
+
+    方法 小时 <公开 属性写 注释 = "设置当前时间\"小时\"">
+    参数 欲设置小时 <类型 = 整数 注释 = "如果以24小时制显示,有效值在 0-23之间,如果以12小时制显示,有效值在 0-11 之间." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimePicker ().setCurrentHour ((Integer)@<欲设置小时>))
+    }
+
+    方法 小时2 <公开 属性写 注释 = "设置当前时间\"小时\"" 注释 = "此方法适用于安卓API版本23之后,之前请使用\"小时\"." @安卓.系统需求 = 23>
+    参数 欲设置小时 <类型 = 整数 注释 = "如果以24小时制显示,有效值在 0-23之间,如果以12小时制显示,有效值在 0-11 之间." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimePicker ().setHour ((Integer)@<欲设置小时>))
+    }
+
+    方法 分钟 <公开 属性写 注释 = "设置当前时间\"分钟\"">
+    参数 欲设置分钟 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimePicker ().setCurrentMinute ((Integer)@<欲设置分钟>))
+    }
+
+    方法 分钟2 <公开 属性写 注释 = "设置当前时间\"分钟\"" 注释 = "此方法适用于安卓API版本23之后,之前请使用\"分钟\"." @安卓.系统需求 = 23>
+    参数 欲设置分钟 <类型 = 整数 注释 = "有效值在 0-59" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimePicker ().setMinute ((Integer)@<欲设置分钟>))
+    }
+
+    方法 时间24小时制 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件是否以24小时制显示时间" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetTimePicker ().is24HourView ()
+    }
+
+    方法 时间24小时制 <公开 属性写 注释 = "设置本组件是否以24小时制显示时间">
+    参数 是否24小时制 <类型 = 逻辑型 注释 = "假为12小时制,真为24小时制." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetTimePicker ().setIs24HourView ((Boolean)@<是否24小时制>))
+    }
+
+    方法 置点击时不弹键盘 <公开 注释 = "设置在点击本组件时不弹出输入键盘">
+    {
+        @ @m<RUN_UI_ACTION> (GetTimePicker ().setDescendantFocusability (TimePicker.FOCUS_BLOCK_DESCENDANTS))
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin 
+    #
+    # @Override protected void OnInitView (android.content.Context context, Object objInitData) {
+    #     super.OnInitView (context, objInitData);
+    #
+    #     GetTimePicker ().setOnTimeChangedListener (new TimePicker.OnTimeChangedListener() {
+    #        @Override public void onTimeChanged (TimePicker view, int hourOfDay, int minute) {
+    #             @<时间被改变> (hourOfDay, minute);
+    #        } });
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 搜寻框 <公开 基础类 = 窗口组件 注释 = "本类实现了对搜寻框的封装.用户可以输入一个搜索词条然后显示查询词条的结果列表." @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = SearchView" @java.导入 = "android.database.MatrixCursor">
+{
+
+    # @ @m<DEFINE_CONTROL> (搜寻框, SearchView)
+    #
+    # 属性--
+
+    方法 输入法选项 <公开 属性读 类型 = 整数 注释 = "返回当前输入法选项值." 注释 = "返回值为\"输入法选项\"类中的动作及状态常量组合值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSearchView ().getImeOptions ()
+    }
+
+    方法 输入法选项 <公开 属性写 注释 = "设置当前输入法选项值">
+    参数 选项值 <类型 = 整数 注释 = "为\"输入法选项\"类中的动作及状态常量组合值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSearchView ().setImeOptions (@<选项值>))
+    }
+
+    方法 输入类型 <公开 属性读 类型 = 整数 注释 = "返回搜寻框的输入类型." 注释 = "输入类型值由\"输入类型\"类中的各个常量值组合而成,具体请常见该类的说明." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSearchView ().getInputType ()
+    }
+
+    方法 输入类型 <公开 属性写 注释 = "设置搜寻框的输入类型.">
+    参数 输入类型值 <类型 = 整数 注释 = "输入类型值由\"输入类型\"类中的各个常量值组合而成,具体请常见该类的说明." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSearchView ().setInputType (@<输入类型值>))
+    }
+
+    方法 最大宽度 <公开 属性读 类型 = 整数 注释 = "返回当前组件的最大宽度" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSearchView ().getMaxWidth ()
+    }
+
+    方法 最大宽度 <公开 属性写 注释 = "设置当前组件的最大宽度">
+    参数 宽度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSearchView ().setMaxWidth (@<宽度>))
+    }
+
+    方法 内容 <公开 属性读 类型 = 文本型 注释 = "返回搜寻框中的当前欲搜索文本内容" @嵌入式方法 = "">
+    {
+        @ String.valueOf (@sn<this>.GetSearchView ().getQuery ())
+    }
+
+    方法 内容 <公开 属性写 注释 = "设置搜寻框的当前欲搜索文本内容">
+    参数 所设置内容 <类型 = 文本型 注释 = "欲设置的文本内容" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSearchView ().setQuery ((CharSequence)@<所设置内容>, false))
+    }
+
+    方法 提示 <公开 属性读 类型 = 文本型 注释 = "返回当前搜寻框的提示文本内容" @嵌入式方法 = "">
+    {
+        @ String.valueOf (@sn<this>.GetSearchView ().getQueryHint ())
+    }
+
+    方法 提示 <公开 属性写 注释 = "设置搜寻框的当前提示文本内容">
+    参数 提示内容 <类型 = 文本型 注释 = "欲设置的提示内容" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSearchView ().setQueryHint (@<提示内容>))
+    }
+
+    方法 图标模式 <公开 属性读 类型 = 逻辑型 注释 = "返回当前搜寻框是否以图标方式显示" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSearchView ().isIconified ()
+    }
+
+    方法 图标模式 <公开 属性写 注释 = "设置当前搜寻框是否以图标方式显示">
+    参数 是否以图标方式显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSearchView ().setIconified (@<是否以图标方式显示>))
+    }
+
+    方法 收缩模式 <公开 属性读 类型 = 逻辑型 注释 = "返回当前搜寻框是否可以收缩为图标方式显示" 返回值注释 = "返回\"真\"表示可以收缩为图标方式显示,返回\"假\"则不可以." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSearchView ().isIconfiedByDefault ()
+    }
+
+    方法 收缩模式 <公开 属性写 注释 = "设置当前搜寻框是否可以收缩为图标方式显示">
+    参数 是否图标化 <类型 = 逻辑型 注释 = "设置为\"真\"表示可以收缩为图标方式显示,设为\"假\"则不可以." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSearchView ().setIconifiedByDefault (@<是否图标化>))
+    }
+
+    方法 提交按钮 <公开 属性读 类型 = 逻辑型 注释 = "返回是否在搜寻框上面显示提交按钮" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSearchView ().isSubmitButtonEnabled ()
+    }
+
+    方法 提交按钮 <公开 属性写 注释 = "设置是否在搜寻框上面显示提交按钮">
+    参数 是否显示 <类型 = 逻辑型 注释 = "设置为\"真\"则显示,设置为\"假\"则不显示." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSearchView ().setSubmitButtonEnabled (@<是否显示>))
+    }
+
+    # 通常方法 ---
+
+    方法 折叠 <公开 注释 = "设置搜寻框折叠为图标显示">
+    {
+        @ @m<RUN_UI_ACTION> (GetSearchView ().onActionViewCollapsed ())
+    }
+
+    方法 展开 <公开 注释 = "设置搜寻框展开为非图标方式显示">
+    {
+        @ @m<RUN_UI_ACTION> (GetSearchView ().onActionViewExpanded ())
+    }
+
+    方法 搜索提示 <公开 属性写 注释 = "设置在下拉框中显示的所有文本项,每个文本项之间使用换行符分隔,每次执行本属性都将清除之前的提示内容.">
+    参数 提示内容 <类型 = 文本型 注释 = "提供在下拉框中显示的所有文本项,每个文本项之间使用换行符分隔." @常量参数 = 真>
+    {
+        @ mCursor  = new MatrixCursor (new String[] {"_id","vol_searchview_text"});
+        @ String[] itemAry = @<提示内容>.split ("\r\n|\n|\r"); 
+        @ for (int i = 0 ; i < itemAry.length ; i++)
+        @     mCursor.addRow (new Object[] {mCursor.getCount(), itemAry[i]}); 
+
+        @ int layout_id = android.R.layout.simple_list_item_1; 
+        @ final SimpleCursorAdapter adapter = new SimpleCursorAdapter (@dt<应用程序>.sGetApp(),
+        @         layout_id, mCursor, new String[] {"vol_searchview_text"}, new int[] {android.R.id.text1}, 0); 
+        @ @m<RUN_UI_ACTION> (GetSearchView ().setSuggestionsAdapter (adapter))
+    }
+
+    # 事件--
+
+    方法 被关闭 <公开 定义事件 类型 = 整数 注释 = "当前搜寻框被关闭">
+
+    方法 焦点被改变 <公开 定义事件 类型 = 整数 注释 = "当前搜寻框输入焦点被改变">
+    参数 是否得到焦点 <类型 = 逻辑型>
+
+    方法 提交文本 <公开 定义事件 类型 = 整数 注释 = "当前搜寻框点击提交按钮时触发本事件">
+    参数 提交内容 <类型 = 文本型 注释 = "欲提交内容">
+
+    方法 内容被改变 <公开 定义事件 类型 = 整数 注释 = "当前搜寻框的内容被改变">
+    参数 新的内容 <类型 = 文本型>
+
+    方法 搜索被点击 <公开 定义事件 类型 = 整数 注释 = "当前搜寻框的搜索按钮被单击">
+
+    方法 提示被选择 <公开 定义事件 类型 = 整数 注释 = "当前搜寻框的弹出建议被选择">
+    参数 选择序号 <类型 = 整数 注释 = "选择序号">
+    参数 提示内容 <类型 = 文本型 注释 = "当前所选择的提示内容">
+
+    方法 提示被单击 <公开 定义事件 类型 = 整数 注释 = "当前搜寻框的弹出建议被单击">
+    参数 选择序号 <类型 = 整数 注释 = "选择序号">
+    参数 提示内容 <类型 = 文本型 注释 = "当前所单击的提示内容">
+
+    # 本地代码--
+    # @begin 
+    #     @Override protected void OnInitView (android.content.Context context, Object objInitData) {
+    #         super.OnInitView (context, objInitData);
+    #         SearchView view = GetSearchView ();
+    #
+    #         view.setOnCloseListener (new SearchView.OnCloseListener() {
+    #             @Override public boolean onClose() { @<被关闭> (); return false;
+    #              } });
+    #
+    #         view.setOnQueryTextFocusChangeListener (new SearchView.OnFocusChangeListener() { 
+    #             @Override public void onFocusChange(View v, boolean hasFocus) {
+    #                 @<焦点被改变> (hasFocus);
+    #             } });
+    #
+    #         view.setOnQueryTextListener (new SearchView.OnQueryTextListener () {
+    #             @Override public boolean onQueryTextSubmit (String query) {
+    #                 if (query.length() > 0) {
+    #                     @<提交文本> (query);
+    #                     GetSearchView ().setIconified (true);
+    #                 }
+    #                 return true;
+    #             }
+    #             @Override public boolean onQueryTextChange(String newText) {
+    #                 @<内容被改变> (newText);
+    #                 return false;
+    #             } });
+    #
+    #         view.setOnSearchClickListener (new SearchView.OnClickListener() {
+    #             @Override public void onClick(View v) { @<搜索被点击> ();
+    #             } });
+    #
+    #         view.setOnSuggestionListener (new SearchView.OnSuggestionListener() {
+    #             @Override public boolean onSuggestionSelect(int position) {
+    #                 if (mCursor != null) {
+    #                     mCursor.moveToPosition(position);
+    #                     @<提示被选择> (position, mCursor.getString(1));
+    #                 }
+    #                 return false;
+    #             }
+    #             @Override public boolean onSuggestionClick(int position) {
+    #                 if (mCursor != null) {
+    #                     mCursor.moveToPosition(position);
+    #                     @<提示被单击> (position, mCursor.getString(1));
+    #                 }
+    #                 return false;
+    #             } });
+    #     }
+    #     
+    #     private MatrixCursor mCursor;
+    # @end
+}
+
+# ===
+
+类 数字选择器 <公开 基础类 = 窗口组件 注释 = "  本类实现了对\"数字选择器\"的封装,\"数字选择器\"可以显示数字和文本." 注释 = "  关于显示文本的特殊说明:"
+        注释 = "  本类中提供了\"取文本数组\"与\"置文本数组\",以供您获取和设置文本内容."
+        注释 = "  需要注意的是设置文本内容需要先设置\"最大值\"\"最小值\"\"当前值\",\"最大值\"应设为\"取数组成员数(参数)-1\""
+        注释 = "\"最小值\"不得等于大于\"最大值\",\"当前值\"不可大于\"最大值\"与小于\"最小值\",否则会出现异常甚至崩溃." 编辑时信息 = "CFFF3, 0, 0, 0"
+        @文档 = "category = \"窗口组件\"" @安卓.窗口组件.布局配置 = "native_class = NumberPicker\nicon = \"res\\NumberPicker.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (数字选择器, NumberPicker)
+
+    变量 变量_是否循环 <类型 = 逻辑型 值 = 真 注释 = "每次重置数据后循环滚动都将初始化.所以在这里定个变量固定一下.">
+
+    # 属性--
+
+    方法 最大值 <公开 属性读 类型 = 整数 注释 = "取得当前\"数字选择器\"可上滚到的最大数值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNumberPicker ().getMaxValue ()
+    }
+
+    方法 最大值 <公开 属性写 注释 = "设置当前\"数字选择器\"可上滚到的最大数值">
+    参数 设置值 <类型 = 整数 注释 = "欲设置的最大值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPicker ().setMaxValue (@<设置值>))
+    }
+
+    方法 最小值 <公开 属性读 类型 = 整数 注释 = "取得当前\"数字选择器\"可下滚到的最小数值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNumberPicker ().getMinValue ()
+    }
+
+    方法 最小值 <公开 属性写 注释 = "设置当前\"数字选择器\"可下滚到的最小数值">
+    参数 设置值 <类型 = 整数 注释 = "欲设置的最小值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPicker ().setMinValue(@<设置值>))
+    }
+
+    方法 当前值 <公开 属性读 类型 = 整数 注释 = "取得数字选择器的当前显示数值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNumberPicker ().getValue ()
+    }
+
+    方法 当前值 <公开 属性写 注释 = "设置数字选择器的当前显示数值">
+    参数 设置值 <类型 = 整数 注释 = "欲设置值不得大于\"最大值\",不得小于最小值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPicker ().setValue (@<设置值>))
+    }
+
+    方法 循环滚动 <公开 属性读 类型 = 逻辑型 注释 = "取得数字选择器当达到最小/最大值时是否可以循环滚动" 返回值注释 = "返回值为\"假\"不可以循环滚动,为\"真\"则可以循环滚动." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNumberPicker ().getWrapSelectorWheel ()
+    }
+
+    方法 循环滚动 <公开 属性写 注释 = "设置数字选择器当达到最小/最大值时是否可以循环滚动">
+    参数 是否循环 <类型 = 逻辑型 注释 = "设置值为\"假\"则不可以循环滚动,为\"真\"则可以循环滚动." @常量参数 = 真>
+    {
+        变量_是否循环 = 是否循环
+        @ @m<RUN_UI_ACTION> (GetNumberPicker ().setWrapSelectorWheel (@<是否循环>))
+    }
+
+    方法 滚动速度 <公开 属性写 注释 = "设置当上或下按钮被长按时,上下滚动速度,默认300毫秒.">
+    参数 速度值 <类型 = 长整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPicker ().setOnLongPressUpdateInterval (@<速度值>))
+    }
+
+    # 方法 ---
+
+    方法 取文本数组 <公开 类型 = "文本型[]" 注释 = "返回由\"置文本数组\"设置的数组数据" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNumberPicker ().getDisplayedValues ()
+    }
+
+    方法 置文本数组 <公开 注释 = "设置一组文本数组数据到数字选择器中">
+    参数 数组值 <类型 = "文本型 []" @常量参数 = 真>
+    {
+        @ final NumberPicker view = GetNumberPicker ();
+        @ @m<RUN_UI_ACTION> (
+        @     view.setWrapSelectorWheel (@<变量_是否循环>);
+        @     view.setMaxValue (@<数组值>.length - 1);
+        @     if (view.getMinValue () >= view.getMaxValue ())
+        @         view.setMinValue (0);
+        @     if (view.getValue () > view.getMaxValue () || view.getValue () < view.getMinValue ())
+        @         view.setValue (0);
+        @     view.setDisplayedValues (@<数组值>))
+    }
+
+    # 事件--
+
+    常量 滚动_闲置 <公开 类型 = 整数 值 = 0 注释 = "没有滚动">
+    常量 滚动_触摸滚动 <公开 类型 = 整数 值 = 1 注释 = "手指触摸滚动">
+    常量 滚动_触摸离开 <公开 类型 = 整数 值 = 2 注释 = "进行了长距滚动,手指离开了屏幕还在滚动.">
+
+    方法 滚动状态被改变 <公开 定义事件 类型 = 整数 注释 = "当数字选择器滚动状态被改变时触发本事件">
+    参数 滚动状态 <类型 = 整数 注释 = "该状态值为本类中的\"滚动_\"系列常量值之一">
+
+    方法 选择被改变 <公开 定义事件 类型 = 整数 注释 = "当用户在数字选择器选中一条项目之后触发本事件">
+    参数 旧的值 <类型 = 整数 注释 = "上一次选择的值">
+    参数 新的值 <类型 = 整数 注释 = "本次选择的值">
+
+    # 相关本地代码 ---
+    #
+    # @begin 
+    #
+    # @Override protected void OnInitView (android.content.Context context, Object objInitData) {
+    #     super.OnInitView (context, objInitData);
+    #     NumberPicker view = GetNumberPicker ();
+    #
+    #     view.setOnScrollListener(new NumberPicker.OnScrollListener() {
+    #         @Override  public void onScrollStateChange(NumberPicker view, int scrollState) {
+    #                 @<滚动状态被改变> (scrollState);
+    #         } });
+    #
+    #     view.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {
+    #         @Override public void onValueChange(NumberPicker picker, int oldVal, int newVal) {
+    #                 @<选择被改变> (oldVal, newVal);
+    #         }});
+    # }
+    #
+    # @end
+}

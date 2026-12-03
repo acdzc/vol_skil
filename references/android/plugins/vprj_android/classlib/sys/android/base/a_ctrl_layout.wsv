@@ -1,0 +1,663 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "安卓布局器类窗口组件支持" @文档 = "category = \"窗口组件.辅助类.布局器类组件\"">
+
+类 水平对齐方式 <公开 注释 = "提供子组件在父组件中/组件内容在组件中的水平对齐方式" @常量类 = 整数>
+{
+    常量 无 <公开 值 = 0 编辑时信息 = "0, C998D, 0, 0">
+    常量 左对齐 <公开 值 = 3 注释 = "在水平方向对齐到所处组件客户区的最左侧" 编辑时信息 = "0, C998D, 0, 0">
+    常量 充满 <公开 值 = 7 注释 = "在水平方向填满整个所处组件客户区可用空间" 编辑时信息 = "0, C998D, 0, 0">
+    常量 居中 <公开 值 = 1 注释 = "在所处组件客户区内水平居中" 编辑时信息 = "0, C998D, 0, 0">
+    常量 右对齐 <公开 值 = 5 注释 = "在水平方向对齐到所处组件客户区的最右侧" 编辑时信息 = "0, C998D, 0, 0">
+    常量 起始端 <公开 值 = 0x800003 注释 = "在水平方向对齐到所处组件客户区的起始端一侧." 注释 = "起始端是位于左侧还是右侧根据当前设备所处地域习惯决定." 编辑时信息 = "0, C998D, 0, 0">
+    常量 结束端 <公开 值 = 0x800005 注释 = "在水平方向对齐到所处组件客户区的结束端一侧." 注释 = "结束端是位于左侧还是右侧根据当前设备所处地域习惯决定." 编辑时信息 = "0, C998D, 0, 0">
+    常量 左对齐剪切 <公开 值 = 11 注释 = "在水平方向对齐到所处组件客户区的最左侧." 注释 = "当内容宽度超出所处容器的宽度时,剪切掉内容的右侧部分.">
+    常量 居中剪切 <公开 值 = 9 注释 = "在所处组件客户区内水平居中." 注释 = "当内容宽度超出所处容器的宽度时,剪切掉内容的左右两边.">
+    常量 右对齐剪切 <公开 值 = 13 注释 = "在水平方向对齐到所处组件客户区的最右侧." 注释 = "当内容宽度超出所处容器的宽度时,剪切掉内容的左侧部分.">
+    常量 起始端剪切 <公开 值 = 0x80000B 注释 = "在水平方向对齐到所处组件客户区的起始端一侧." 注释 = "起始端是位于左侧还是右侧根据当前设备所处地域习惯决定."
+            注释 = "当内容宽度超出所处容器的宽度时,剪切掉内容的结束端部分.">
+    常量 结束端剪切 <公开 值 = 0x80000D 注释 = "在水平方向对齐到所处组件客户区的结束端一侧." 注释 = "结束端是位于左侧还是右侧根据当前设备所处地域习惯决定."
+            注释 = "当内容宽度超出所处容器的宽度时,剪切掉内容的起始端部分.">
+}
+
+类 垂直对齐方式 <公开 注释 = "提供子组件在父组件中/组件内容在组件中的垂直对齐方式" @常量类 = 整数>
+{
+    常量 无 <公开 值 = 0>
+    常量 顶对齐 <公开 值 = 0x30 注释 = "在垂直方向对齐到所处组件客户区的顶边">
+    常量 充满 <公开 值 = 0x70 注释 = "在垂直方向填满整个所处组件客户区可用空间">
+    常量 居中 <公开 值 = 0x10 注释 = "在所处组件客户区内垂直居中">
+    常量 底对齐 <公开 值 = 0x50 注释 = "在垂直方向对齐到所处组件客户区的底边">
+    常量 顶对齐剪切 <公开 值 = 0xB0 注释 = "在垂直方向对齐到所处组件客户区的顶边." 注释 = "当内容高度超出所处容器的高度时,剪切掉内容的底边部分.">
+    常量 居中剪切 <公开 值 = 0x90 注释 = "在所处组件客户区内垂直居中." 注释 = "当内容高度超出所处容器的高度时,剪切掉内容的上下两边.">
+    常量 底对齐剪切 <公开 值 = 0xD0 注释 = "在垂直方向对齐到所处组件客户区的底边." 注释 = "当内容高度超出所处容器的高度时,剪切掉内容的顶边部分.">
+}
+
+# ---
+
+类 线性布局方向 <公开 注释 = "提供线性布局器的可用布局方向" @常量类 = 整数>
+{
+    常量 横向 <公开 值 = 0 注释 = "线性布局器将横向放置其中的所有子组件">
+    常量 纵向 <公开 值 = 1 注释 = "线性布局器将纵向放置其中的所有子组件">
+}
+
+类 分隔条显示方式 <公开 注释 = "提供线性布局器的分隔条显示方式" @常量类 = 整数>
+{
+    常量 不显示 <公开 值 = 0 注释 = "不显示分隔条">
+    常量 首组件前 <公开 值 = 1 注释 = "仅在第一个子组件的前方显示一个分隔条">
+    常量 组件中间 <公开 值 = 2 注释 = "在每个子组件的中间都显示分隔条">
+    常量 尾组件后 <公开 值 = 4 注释 = "仅在最后一个子组件的后方显示一个分隔条">
+}
+
+# ---
+
+类 线性布局器 <公开 基础类 = 窗口容器组件 注释 = "本布局器将其中的所有子组件按照当前所设置的布局方向顺序排列" 编辑时信息 = "16331D, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = LinearLayout\nhelper = \"layout_helper.LinearLayout.1\"\n\nself\n{\n    attr\n    {\n        name = @orientation\n        shown_name = \"布局方向\"\n        desc = \"指定具体布局方向\"\n        data_type = string\n        detail_type = enum\n        default_value = vertical  ; 默认使用纵向布局方式\n\n        item\n        {\n            name = @horizontal\n            shown_name = \"横向布局\"\n        }\n\n        item\n        {\n            name = @vertical\n            shown_name = \"纵向布局\"\n        }\n    }\n\n    attr\n    {\n        name = baselineAligned\n        shown_name = \"基线对齐\"\n        desc = \"指定布局中的所有组件是否依照其内容文本的字体基线进行纵向对齐,仅在布局方向为横向时有效.\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = @weightSum\n        shown_name = \"剩余空间总权重\"\n        desc = \"如果不指定本属性,则布局中所有\\\"剩余空间权重值\\\"大于0的组件基于的总权重值为所有组件权重值的和,否则为此处指定的值.\\r\\n通过  布局器组件.剩余空间总权重=100 写属性即可动态设置其组件的剩余空间权重.\\r\\n\"\n        data_type = double\n        default_value = 100  ; 默认为100\n    }\n\n    attr\n    {\n        name = @p_horz_align\n        shown_name = \"内容横向对齐\"\n        desc = \"指定组件中内容的横向对齐方式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @left\n            shown_name = \"左对齐\"\n            desc = \"指定组件中的内容横向向左对齐\"\n        }\n\n        item\n        {\n            name = @right\n            shown_name = \"右对齐\"\n            desc = \"指定组件中的内容横向向右对齐\"\n        }\n\n        item\n        {\n            name = @center_horizontal\n            shown_name = \"居中\"\n            desc = \"指定组件中的内容横向居中对齐\"\n        }\n    }\n\n    attr\n    {\n        name = @p_vert_align\n        shown_name = \"内容纵向对齐\"\n        desc = \"指定组件中内容的纵向对齐方式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @top\n            shown_name = \"顶对齐\"\n            desc = \"指定组件中的内容纵向顶部对齐\"\n        }\n\n        item\n        {\n            name = @bottom\n            shown_name = \"底对齐\"\n            desc = \"指定组件中的内容纵向底部对齐\"\n        }\n\n        item\n        {\n            name = @center_vertical\n            shown_name = \"居中\"\n            desc = \"指定组件中的内容纵向居中对齐\"\n        }\n    }\n}\n\nchild\n{\n    attr\n    {\n        name = @p_layout_horz_align\n        shown_name = \"横向对齐\"\n        desc = \"指定组件在所处布局器中的横向位置对齐方式,仅在布局方向为纵向的线性布局器中有效.\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @left\n            shown_name = \"左对齐\"\n            desc = \"指定组件在布局器中横向向左对齐\"\n        }\n\n        item\n        {\n            name = @right\n            shown_name = \"右对齐\"\n            desc = \"指定组件在布局器中横向向右对齐\"\n        }\n\n        item\n        {\n            name = @center_horizontal\n            shown_name = \"居中\"\n            desc = \"指定组件在布局器中横向居中对齐\"\n        }\n    }\n\n    attr\n    {\n        name = @p_layout_vert_align\n        shown_name = \"纵向对齐\"\n        desc = \"指定组件在所处布局器中的纵向位置对齐方式,仅在布局方向为横向的线性布局器中有效.\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @top\n            shown_name = \"顶对齐\"\n            desc = \"指定组件在布局器中纵向顶部对齐\"\n        }\n\n        item\n        {\n            name = @bottom\n            shown_name = \"底对齐\"\n            desc = \"指定组件在布局器中纵向底部对齐\"\n        }\n\n        item\n        {\n            name = @center_vertical\n            shown_name = \"居中\"\n            desc = \"指定组件在布局器中纵向居中对齐\"\n        }\n    }\n\n    attr\n    {\n        name = @layout_weight\n        shown_name = \"剩余空间权重\"\n        desc = \"指定将布局器中组件放置完后的剩余空间按多少比例补加到本组件上,比例值为本属性值除以总权重值.如果线性布局器指定了\\\"剩余空间权重值\\\"属性,则总权重值为该值,否则使用所有组件权重值的和.\\r\\n通过  布局器组件.置子组件剩余空间权重 (子组件名字, 50)   即可动态设置其组件的剩余空间权重.\\r\\n\"\n        data_type = double\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL> (线性布局器, LinearLayout)
+    #
+    # 属性 ---
+
+    方法 布局方向 <公开 属性读 类型 = 线性布局方向 注释 = "返回本组件的当前布局方向" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLinearLayout ().getOrientation ()
+    }
+
+    方法 布局方向 <公开 属性写 注释 = "设置本组件的当前布局方向.">
+    参数 所设置布局方向 <类型 = 线性布局方向 注释 = "提供所欲设置的布局方向" @常量参数 = 真>
+    {
+        如果 (布局方向 != 所设置布局方向)
+        {
+            @ @m<RUN_UI_ACTION> (GetLinearLayout ().setOrientation (@<所设置布局方向>))
+        }
+    }
+
+    方法 基线对齐 <公开 属性读 类型 = 逻辑型 注释 = "返回布局中的所有子组件是否依照其内容文本的字体基线进行纵向对齐" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLinearLayout ().isBaselineAligned ()
+    }
+
+    方法 基线对齐 <公开 属性写 注释 = "  指定布局中的所有子组件是否依照其内容文本的字体基线进行纵向对齐," 注释 = "仅在布局方向为横向时有效.">
+    参数 是否基线对齐 <类型 = 逻辑型>
+    {
+        如果 (基线对齐 != 是否基线对齐)
+        {
+            @ GetLinearLayout ().setBaselineAligned (@<是否基线对齐>);
+            重新布局 ()
+        }
+    }
+
+    方法 显示分隔条 <公开 属性读 类型 = 分隔条显示方式 注释 = "返回当前所设置的分隔条显示方式" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLinearLayout ().getShowDividers ()
+    }
+
+    方法 显示分隔条 <公开 属性写 注释 = "设置当前分隔条显示方式" 注释 = "注意: 如果设置了显示分隔条,还需要调用\"置分隔条图像\"方法为其设置有效图像后分隔条才会被实际显示出来.">
+    参数 欲设置显示方式 <类型 = 分隔条显示方式 注释 = "提供所欲设置的分隔条显示方式" @常量参数 = 真>
+    {
+        如果 (显示分隔条 != 欲设置显示方式)
+        {
+            @ @m<RUN_UI_ACTION> (GetLinearLayout ().setShowDividers (@<欲设置显示方式>))
+        }
+    }
+
+    方法 分隔条图像 <公开 属性写 注释 = "设置子组件之间的分隔条图像" 注释 = "注意: \"置分隔条图像\"方法调用后将覆盖本属性值">
+    参数 分隔条图像资源 <类型 = 可绘制资源 注释 = "提供具体的分隔条图像资源" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetLinearLayout ().setDividerDrawable (@<资源管理器.载入可绘制资源> (@<分隔条图像资源>)))
+    }
+
+    方法 分隔条间距 <公开 属性读 类型 = 整数 注释 = "返回当前所设置的附加在每个分隔条尾部的空白间距,单位像素." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLinearLayout ().getDividerPadding ()
+    }
+
+    方法 分隔条间距 <公开 属性写 注释 = "设置当前附加在每个分隔条尾部的空白间距,单位像素.">
+    参数 欲设置间距尺寸 <类型 = 整数 注释 = "提供所欲设置的间距尺寸,单位像素.">
+    {
+        如果 (分隔条间距 != 欲设置间距尺寸)
+        {
+            @ GetLinearLayout ().setDividerPadding (@<欲设置间距尺寸>);
+            重新布局 ()
+        }
+    }
+
+    方法 剩余空间总权重 <公开 属性读 类型 = 小数 注释 = "  返回当前所设置的剩余空间总权重值. 本属性的默认值为0." 注释 = "  线性布局器会根据布局中所有子组件被设置的剩余空间权重值来计算需要为其分配的具"
+            注释 = "体尺寸(纵向布局为高度,横向布局为宽度).如果本属性所指定的剩余空间总权重值大于0," 注释 = "则线性布局器会以此值作为总权重值进行按比例分配,如果小于等于0,则线性布局器会以"
+            注释 = "所有子组件的剩余空间权重值之和来作为总权重值." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetLinearLayout ().getWeightSum ()
+    }
+
+    方法 剩余空间总权重 <公开 属性写 注释 = "  设置当前剩余空间总权重值. 本属性的默认值为0." 注释 = "  线性布局器会根据布局中所有子组件被设置的剩余空间权重值来计算需要为其分配的具"
+            注释 = "体尺寸(纵向布局为高度,横向布局为宽度).如果本属性所指定的剩余空间总权重值大于0," 注释 = "则线性布局器会以此值作为总权重值进行按比例分配,如果小于等于0,则线性布局器会以"
+            注释 = "所有子组件的剩余空间权重值之和来作为总权重值.">
+    参数 欲设置的总权重值 <类型 = 小数 注释 = "  提供所欲设置的剩余空间总权重值,大于0表示提供了有效的属性值,小于等于0表示不使" 注释 = "用本属性进行尺寸空间分配.">
+    {
+        如果 (剩余空间总权重 != 欲设置的总权重值)
+        {
+            @ GetLinearLayout ().setWeightSum ((float)@<欲设置的总权重值>);
+            重新布局 ()  // 需要进行重新布局才会显示出效果
+        }
+    }
+
+    方法 内容水平对齐方式 <公开 属性写 注释 = "设置布局器内所有子组件的水平对齐方式" 注释 = "注意: 本属性仅当布局方向为纵向时才有效果">
+    参数 欲设置对齐方式 <类型 = 水平对齐方式 注释 = "提供所欲设置的内容对齐方式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetLinearLayout ().setHorizontalGravity (@<欲设置对齐方式>))
+    }
+
+    方法 内容垂直对齐方式 <公开 属性写 注释 = "设置布局器内所有子组件的垂直对齐方式" 注释 = "注意: 本属性仅当布局方向为横向时才有效果">
+    参数 欲设置对齐方式 <类型 = 垂直对齐方式 注释 = "提供所欲设置的内容对齐方式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetLinearLayout ().setVerticalGravity (@<欲设置对齐方式>))
+    }
+
+    # 方法 ---
+
+    方法 置分隔条图像 <公开 注释 = "设置子组件之间的分隔条图像." 注释 = "注意: 写入\"分隔条图像\"属性将覆盖本方法所设置的值">
+    参数 分隔条可绘制对象 <类型 = 可绘制对象类 注释 = "提供具体的分隔条图像,如无则提供空对象." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetLinearLayout ().setDividerDrawable (@<分隔条可绘制对象>))
+    }
+
+    方法 取分隔条图像 <公开 类型 = 可绘制对象类 注释 = "返回所设置的子组件分隔条的图像,如无则返回空对象." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetLinearLayout ().getDividerDrawable ()
+    }
+
+    方法 置子组件水平对齐方式 <公开 注释 = "设置所指定子组件在本布局器内的水平对齐方式" 注释 = "注意: 本设置项仅当布局方向为纵向时才有效果">
+    参数 子组件 <类型 = 窗口组件 注释 = "提供欲修改的在本布局器内的子组件对象" @常量参数 = 真>
+    参数 欲调整到对齐方式 <类型 = 水平对齐方式>
+    {
+        @ ViewGroup.LayoutParams pmLayout = @<子组件>.GetView ().getLayoutParams ();
+
+        @ if (pmLayout instanceof LinearLayout.LayoutParams) {
+        @     LinearLayout.LayoutParams pm = (LinearLayout.LayoutParams)pmLayout;
+
+        @     if ((pm.gravity & (android.view.Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK | android.view.Gravity.CLIP_HORIZONTAL)) != @<欲调整到对齐方式>) {
+        @         pm.gravity = (pm.gravity & ~(android.view.Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK | android.view.Gravity.CLIP_HORIZONTAL)) | @<欲调整到对齐方式>;
+        @         final LinearLayout.LayoutParams pmNew = pm;
+        @         @m<RUN_UI_ACTION> (@<子组件>.GetView ().setLayoutParams (pmNew))
+        @     } }
+    }
+
+    方法 置子组件垂直对齐方式 <公开 注释 = "设置所指定子组件在本布局器内的垂直对齐方式" 注释 = "注意: 本设置项仅当布局方向为横向时才有效果">
+    参数 子组件 <类型 = 窗口组件 注释 = "提供欲修改的在本布局器内的子组件对象" @常量参数 = 真>
+    参数 欲调整到对齐方式 <类型 = 垂直对齐方式>
+    {
+        @ ViewGroup.LayoutParams pmLayout = @<子组件>.GetView ().getLayoutParams ();
+
+        @ if (pmLayout instanceof LinearLayout.LayoutParams) {
+        @     LinearLayout.LayoutParams pm = (LinearLayout.LayoutParams)pmLayout;
+
+        @     if ((pm.gravity & (android.view.Gravity.VERTICAL_GRAVITY_MASK | android.view.Gravity.CLIP_VERTICAL)) != @<欲调整到对齐方式>) {
+        @         pm.gravity = (pm.gravity & ~(android.view.Gravity.VERTICAL_GRAVITY_MASK | android.view.Gravity.CLIP_VERTICAL)) | @<欲调整到对齐方式>;
+        @         final LinearLayout.LayoutParams pmNew = pm;
+        @         @m<RUN_UI_ACTION> (@<子组件>.GetView ().setLayoutParams (pmNew))
+        @     } }
+    }
+
+    方法 置子组件剩余空间权重 <公开 注释 = "  设置所指定子组件在本布局器内的剩余空间权重值." 注释 = "  线性布局器会根据布局中所有子组件被设置的剩余空间权重值来计算需要为其分配的具"
+            注释 = "体尺寸(纵向布局为高度,横向布局为宽度).如果\"剩余空间总权重\"属性值大于0,则线性布" 注释 = "局器会以该值作为总权重值进行按比例分配,如果小于等于0,则线性布局器会以所有子组件"
+            注释 = "的剩余空间权重值之和来作为总权重值." 注释 = "  使用本方法请注意以下几点:" 注释 = "  1. 根据需要为本布局器设置合适的\"剩余空间总权重\"属性值(其默认值为0);"
+            注释 = "  2. 根据需要将本布局器内所有相关子组件的\"需求高度\"和\"需求宽度\"设置为0(调用其" 注释 = "\"置需求高度(0)\"/\"置需求宽度(0)\"方法),以免子组件中的已有内容尺寸影响布局.">
+    参数 子组件 <类型 = 窗口组件 注释 = "提供欲修改的在本布局器内的子组件对象" @常量参数 = 真>
+    参数 剩余空间权重 <类型 = 小数 注释 = "提供所欲指定的剩余空间权重值">
+    {
+        @ ViewGroup.LayoutParams pmLayout = @<子组件>.GetView ().getLayoutParams ();
+
+        @ if (pmLayout instanceof LinearLayout.LayoutParams) {
+        @     LinearLayout.LayoutParams pm = (LinearLayout.LayoutParams)pmLayout;
+
+        @     if (@<小数类.小数近似相等> (pm.weight, @<剩余空间权重>) == false) {
+        @         pm.weight = (float)@<剩余空间权重>;
+        @         final LinearLayout.LayoutParams pmNew = pm;
+        @         @m<RUN_UI_ACTION> (@<子组件>.GetView ().setLayoutParams (pmNew))
+        @     } }
+    }
+
+    方法 取子组件剩余空间权重 <公开 类型 = 小数 注释 = "  返回所指定子组件在本布局器内的剩余空间权重值,如果不为本布局器内的子组件,将返回0."
+            注释 = "  线性布局器会根据布局中所有子组件被设置的剩余空间权重值来计算需要为其分配的具体尺" 注释 = "寸(纵向布局为高度,横向布局为宽度).如果\"剩余空间总权重\"属性值大于0,则线性布局器会以"
+            注释 = "该值作为总权重值进行按比例分配,如果小于等于0,则线性布局器会以所有子组件的剩余空间" 注释 = "权重值之和来作为总权重值." @禁止流程检查 = 真>
+    参数 子组件 <类型 = 窗口组件 注释 = "提供欲获取其权重值的在本布局器内的子组件对象">
+    {
+        @ ViewGroup.LayoutParams pmLayout = @<子组件>.GetView ().getLayoutParams ();
+
+        @ if (pmLayout instanceof LinearLayout.LayoutParams)
+        @     return (double)((LinearLayout.LayoutParams)pmLayout).weight;
+        @ else
+        @     return 0;
+    }
+}
+
+# ===
+
+类 单选组合框 <公开 基础类 = 线性布局器 注释 = "用作管理一组单选框的组合框" 注释 = "在其中,任何时候只能有一个单选框被选中." @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = RadioGroup\ndefault_event = \"被选中单选框改变\"">
+{
+
+    # @ @m<DEFINE_CONTROL> (单选组合框, RadioGroup)
+    #
+    # 事件 ---
+
+    方法 被选中单选框改变 <公开 定义事件 类型 = 整数 注释 = "当组合框内当前被选中单选框发生改变后发送此事件">
+    参数 被选中单选框ID <类型 = 整数 注释 = "提供最新被选中的单选框的ID,如果没有任何单选框被选中,则为-1.">
+
+    # 方法 ---
+
+    方法 选中单选框 <公开 注释 = "选中本组合框内指定的单选框">
+    参数 所欲选择单选框 <类型 = 单选框 注释 = "指定欲选中的单选框" 注释 = "如果提供空对象,则清除所有单选框的被选择状态." 注释 = "如果所提供单选框不位于本组合框内,将不进行任何操作." @默认值 = 空对象>
+    {
+        @ final int nID = (@<所欲选择单选框> == null ? -1 : @<所欲选择单选框>.GetView ().getId ());
+        @ @m<RUN_UI_ACTION> (GetRadioGroup ().check (nID))
+    }
+
+    方法 取被选中单选框 <公开 类型 = 单选框 注释 = "返回本组合框内当前被选中的单选框." 注释 = "如果当前未选中任何单选框,或者所选中单选框不为火山组件,将返回空对象." @禁止流程检查 = 真>
+    {
+        @ final int nID = GetRadioGroup ().getCheckedRadioButtonId ();
+        @ if (nID < 0)
+        @     return null;
+        @ @dt<窗口组件> vol_view = sSafeGetVolView (GetRadioGroup ().findViewById (nID));
+        @ if (vol_view == null || (vol_view instanceof @dt<单选框>) == false)
+        @     return null;
+        @ return (@dt<单选框>)vol_view;
+    }
+
+    方法 取被选中单选框ID <公开 类型 = 整数 注释 = "返回本组合框内当前被选中单选框的ID,如果当前未选中任何单选框,则返回-1." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRadioGroup ().getCheckedRadioButtonId ()
+    }
+
+    方法 取消选择 <公开 注释 = "取消当前所选择的单选框">
+    {
+        @ @m<RUN_UI_ACTION> (GetRadioGroup ().clearCheck ())
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # @Override
+    # protected void OnInitView (android.content.Context context, Object objInitData) {
+    #     super.OnInitView (context, objInitData);  // 必须调用基础类的方法
+    #     // 登记对应事件方法
+    #     GetRadioGroup ().setOnCheckedChangeListener (new RadioGroup.OnCheckedChangeListener () {
+    #             public void onCheckedChanged (RadioGroup group, int checkedId) {
+    #                 @<被选中单选框改变> (checkedId);
+    #             } } );
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 帧布局器 <公开 基础类 = 窗口容器组件 注释 = "本布局器中的每一个子组件都占据一帧,然后将这些帧叠加在一起显示." 编辑时信息 = "16EED8, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = FrameLayout\nhelper = \"layout_helper.FrameLayout.1\"\n\nchild\n{\n    attr\n    {\n        name = @p_layout_horz_align\n        shown_name = \"横向对齐\"\n        desc = \"指定组件在所处布局器中的横向位置对齐方式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @left\n            shown_name = \"左对齐\"\n            desc = \"指定组件在布局器中横向向左对齐\"\n        }\n\n        item\n        {\n            name = @right\n            shown_name = \"右对齐\"\n            desc = \"指定组件在布局器中横向向右对齐\"\n        }\n\n        item\n        {\n            name = @center_horizontal\n            shown_name = \"居中\"\n            desc = \"指定组件在布局器中横向居中对齐\"\n        }\n    }\n\n    attr\n    {\n        name = @p_layout_vert_align\n        shown_name = \"纵向对齐\"\n        desc = \"指定组件在所处布局器中的纵向位置对齐方式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = @top\n            shown_name = \"顶对齐\"\n            desc = \"指定组件在布局器中纵向顶部对齐\"\n        }\n\n        item\n        {\n            name = @bottom\n            shown_name = \"底对齐\"\n            desc = \"指定组件在布局器中纵向底部对齐\"\n        }\n\n        item\n        {\n            name = @center_vertical\n            shown_name = \"居中\"\n            desc = \"指定组件在布局器中纵向居中对齐\"\n        }\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL> (帧布局器, FrameLayout)
+    #
+    # 属性 ---
+
+    方法 前景图像 <公开 属性写 注释 = "设置本对象的前景图像." 注释 = "注意: 本属性所设置的值会被\"置前景\"方法所设置值覆盖">
+    参数 前景图像资源 <类型 = 可绘制资源 注释 = "提供前景图像的可绘制资源" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFrameLayout ().setForeground (@<资源管理器.载入可绘制资源> (@<前景图像资源>)))
+    }
+
+    # 方法 ---
+
+    方法 置前景 <公开 注释 = "设置本对象的前景图像." 注释 = "注意: 本方法所设置的值会被\"前景图像\"属性所设置值覆盖">
+    参数 欲设置前景图像 <类型 = 可绘制对象类 注释 = "提供前景图像的可绘制对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFrameLayout ().setForeground (@<欲设置前景图像>))
+    }
+
+    方法 置前景对齐方式 <公开 注释 = "设置本对象的前景图像的对齐方式">
+    参数 欲设置水平对齐方式 <类型 = 水平对齐方式 注释 = "提供所欲设置的水平对齐方式" @常量参数 = 真>
+    参数 欲设置垂直对齐方式 <类型 = 垂直对齐方式 注释 = "提供所欲设置的垂直对齐方式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFrameLayout ().setForegroundGravity (@<欲设置水平对齐方式> | @<欲设置垂直对齐方式>))
+    }
+
+    方法 置子组件对齐方式 <公开 注释 = "设置所指定子组件在本布局器内的对齐方式">
+    参数 子组件 <类型 = 窗口组件 注释 = "提供欲修改的在本布局器内的子组件对象" @常量参数 = 真>
+    参数 欲设置水平对齐方式 <类型 = 水平对齐方式 注释 = "提供所欲设置的水平对齐方式">
+    参数 欲设置垂直对齐方式 <类型 = 垂直对齐方式 注释 = "提供所欲设置的垂直对齐方式">
+    {
+        @ ViewGroup.LayoutParams pmLayout = @<子组件>.GetView ().getLayoutParams ();
+
+        @ if (pmLayout instanceof FrameLayout.LayoutParams) {
+        @     FrameLayout.LayoutParams pm = (FrameLayout.LayoutParams)pmLayout;
+
+        @     final int nNewGravity = (@<欲设置水平对齐方式> | @<欲设置垂直对齐方式>);
+        @     if (pm.gravity != nNewGravity) {
+        @         pm.gravity = nNewGravity;
+        @         final FrameLayout.LayoutParams pmNew = pm;
+        @         @m<RUN_UI_ACTION> (@<子组件>.GetView ().setLayoutParams (pmNew))
+        @     } }
+    }
+
+    方法 置子组件对齐方式2 <公开 注释 = "设置所指定子组件在本布局器内的对齐方式">
+    参数 子组件 <类型 = 窗口组件>
+    参数 对齐方式 <类型 = 整数 注释 = "参考\"对齐方式\"常量值.">
+    {
+        变量 布局 <参考 类型 = 安卓容器布局参数>
+        布局 = 子组件.取布局参数 ()
+        如果 (布局 属于 帧布局参数)
+        {
+            变量 帧布局 <参考 类型 = 帧布局参数>
+            帧布局 = (帧布局参数)布局
+            帧布局.对齐方式 = 对齐方式
+            子组件.置布局参数 (帧布局)
+        }
+    }
+
+    方法 置布局 <公开 类型 = 组件布局类 注释 = "删除本容器组件内的所有子组件,创建指定的组件布局,然后将其设置进本容器组件内." 返回值注释 = "成功返回所创建的组件布局对象(也可在之后读取\"布局内容\"属性获取),失败返回空对象."
+            @嵌入式方法 = "">
+    参数 欲添加组件布局 <类型 = 组件布局类 注释 = "提供欲置入的组件布局类" @需求类型 = 数据类型>
+    参数 支持挂接状态监听 <类型 = 逻辑型 注释 = "指定创建布局时是否支持其对挂接到窗口的状态进行监听" @默认值 = 假>
+    参数 用户对象1 <类型 = 对象类 注释 = "提供欲传送到\"组件布局类.通知_初始化\"通知的第1个用户对象" @默认值 = 空对象>
+    参数 用户对象2 <类型 = 对象类 注释 = "提供欲传送到\"组件布局类.通知_初始化\"通知的第2个用户对象" @默认值 = 空对象>
+    {
+        @ @sn<this>.SetLayoutContent (new @<欲添加组件布局> (), @<支持挂接状态监听>, @<用户对象1>, @<用户对象2>)
+    }
+
+    方法 布局内容 <公开 属性读 类型 = 组件布局类 注释 = "  如果本容器组件中的内容是通过调用\"置布局\"方法设置进去的," 注释 = "返回对应的组件布局对象,否则返回空对象." @禁止流程检查 = 真>
+    {
+        @ return m_objLayout;
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # private @dt<组件布局类> m_objLayout;
+    #
+    # public @dt<组件布局类> SetLayoutContent (@dt<组件布局类> objLayout, boolean blListenWindowAttachState, Object objUserData1, Object objUserData2) {
+    #     m_objLayout = objLayout.initAndAddIntoViewGroup (this, blListenWindowAttachState, null, objUserData1, objUserData2, true);
+    #     return m_objLayout;
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 组件布局类 <公开 注释 = "  本类为所有用户组件布局类的基础类,用作支持使用界面布局器设计其布局内容,使用" 注释 = "本类能够对所设计的布局内容进行最大限度地复用."
+        注释 = "  可以使用\"本类.创建布局\"/\"窗口容器组件.加入子布局\"/\"帧布局器.置布局\"方法创" 注释 = "建本类的布局内容."
+        注释 = "  注意: 所有基于本类创建的布局内容,均被封装在一个线性布局器组件内,该组件可以" 注释 = "通过读取\"布局内容\"属性获取." 编辑时信息 = "F1546, 0, 0, 0"
+        @文档 = "category = \"窗口组件.组件布局\"" @输出名 = "@AndroidLayout" @禁止创建对象 = 真
+        @可插入程序类 = "icon=\"res\\layout.bmp\"\r\nexplain=\"在所插入新布局器类上单击鼠标右键,选择\\\"设计xxx的界面布局\\\"菜单项即可可视化设计该布局器的界面内容.\"">
+{
+
+    # 通知 ---
+
+    方法 通知_初始化 <公开 注释 = "  当本类中所设计的布局已经创建内容完毕(线性布局器窗口组件,可以通过读取\"布局内容\"属性获取),"
+            注释 = "本通知被发送. 如果创建布局时指定了所需要加入的容器组件(即使用\"窗口容器组件.加入子布局\"或" 注释 = "\"帧布局器.置布局\"方法创建),则本通知发送时已经加入完毕."
+            注释 = "  用户可以在本通知中进行一些初始化操作." @虚拟方法 = 可覆盖>
+    参数 所加入到的容器组件 <类型 = 窗口容器组件 注释 = "  提供本类布局内容已经被加入到的容器组件,如未提供(即不为使用\"窗口容器组件.加入子布局\"或" 注释 = "\"帧布局器.置布局\"方法创建)则为空对象.">
+    参数 用户对象1 <类型 = 对象类 注释 = "  为调用\"本类.创建布局\"/\"窗口容器组件.加入子布局\"/\"帧布局器.置布局\"方法时所提供的" 注释 = "\"用户对象1\"参数值">
+    参数 用户对象2 <类型 = 对象类 注释 = "  为调用\"本类.创建布局\"/\"窗口容器组件.加入子布局\"/\"帧布局器.置布局\"方法时所提供的" 注释 = "\"用户对象2\"参数值">
+
+    方法 通知_挂接状态改变 <公开 注释 = "  当本类中所已经创建的布局内容组件(线性布局器窗口组件,可以通过读取\"布局内容\"属性获取)" 注释 = "被挂接进窗口或者从窗口中取消挂接时,本通知被发送."
+            注释 = "  如果本类中所创建的布局内容组件已经被挂接进窗口中,可以在当接收到从窗口中取消挂接通知" 注释 = "时(该通知在所处窗口被回退时也会被发送)进行一些清理工作."
+            注释 = "  注意: 只有在创建本布局时所提供的\"支持挂接状态监听\"参数值为真时,本通知才会被支持." @虚拟方法 = 可覆盖>
+    参数 挂接状态 <类型 = 逻辑型 注释 = "为真表示为被直接/间接挂接进窗口中,为假表示从窗口中取消挂接.">
+
+    # 属性 ---
+
+    方法 布局内容 <公开 属性读 类型 = 线性布局器 注释 = "返回根据本类布局建立的线性布局器窗口组件对象,如尚未建立或建立失败则返回空对象." @禁止流程检查 = 真>
+    {
+        @ return m_linearLayout;
+    }
+
+    # 方法 ---
+
+    方法 创建布局 <公开 类型 = 线性布局器 注释 = "创建并返回本类中所设计的布局内容组件(线性布局器窗口组件,也可以在之后通过读取\"布局内容\"属性获取)." 返回值注释 = "成功返回所创建的线性布局器窗口组件,失败返回空对象."
+            @禁止流程检查 = 真>
+    参数 所基于的窗口环境 <类型 = 安卓窗口环境 注释 = "提供所基于的安卓窗口环境,不能为空对象.">
+    参数 支持挂接状态监听 <类型 = 逻辑型 注释 = "指定创建布局时是否支持其对挂接到窗口的状态进行监听" @默认值 = 假>
+    参数 用户对象1 <类型 = 对象类 注释 = "提供欲传送到\"组件布局类.通知_初始化\"通知的第1个用户对象" @默认值 = 空对象>
+    参数 用户对象2 <类型 = 对象类 注释 = "提供欲传送到\"组件布局类.通知_初始化\"通知的第2个用户对象" @默认值 = 空对象>
+    {
+        @ if (m_linearLayout == null)  // 尚未创建?
+        @     initAndAddIntoViewGroup (@<所基于的窗口环境>, null, @<支持挂接状态监听>, null, @<用户对象1>, @<用户对象2>, false);
+        @ return m_linearLayout;
+    }
+
+    方法 创建布局对象 <公开 类型 = 组件布局类 注释 = "创建并返回本类实例对象.如需获取布局内容,请使用方法\"布局内容\"进行获取." 注释 = "本方法暂定适用于\"高级列表适配器\",作为返回布局对象所使用.不支持事件绑定."
+            @禁止流程检查 = 真>
+    参数 所基于的窗口环境 <类型 = 安卓窗口环境 注释 = "提供所基于的安卓窗口环境,不能为空对象.">
+    {
+        @ if (m_linearLayout == null)  // 尚未创建?
+        @     initAndAddIntoViewGroup (@<所基于的窗口环境>, null, false, null, null, null, false);
+        @ return this; // 返回布局类对象.
+    }
+
+    方法 取安卓窗口环境 <公开 类型 = 安卓窗口环境 注释 = "  返回本布局内容当前所处的安卓窗口环境对象." 注释 = "  注意: 当本对象尚未成功创建布局内容时(即\"布局内容\"属性返回空对象),"
+            注释 = "将返回空对象,否则将必定不返回空对象." @禁止流程检查 = 真>
+    {
+        @ return @an<m_context>;
+    }
+
+    方法 信息框 <公开 注释 = "在屏幕上显示一个信息框" 折叠>
+    参数 欲显示的图标资源 <类型 = 可绘制资源 注释 = "提供欲显示的图标,为\"(可绘制资源)空资源()\"表示无.">
+    参数 欲显示的内容文本 <类型 = 文本型 注释 = "提供欲显示的内容文本" @常量参数 = 真>
+    参数 欲显示的标题文本 <类型 = 文本型 注释 = "提供欲显示的标题文本" @默认值 = "信息:" @常量参数 = 真>
+    参数 关闭按钮文本 <类型 = 文本型 @常量参数 = 真 @默认值 = "关闭">
+    {
+        @ final android.graphics.drawable.Drawable objDrawable = @<资源管理器.载入可绘制资源> (@<欲显示的图标资源>);
+        @ @m<RUN_UI_ACTION> (new android.app.AlertDialog.Builder ((android.app.Activity)@an<m_context>).
+        @        setIcon (objDrawable).setPositiveButton (@<关闭按钮文本>, null).
+        @        setTitle (@<欲显示的标题文本>).setMessage (@<欲显示的内容文本>).show ())
+    }
+
+    方法 查找子组件 <公开 类型 = 窗口组件 注释 = "在本窗口内递归查找返回具有指定ID的子组件" 注释 = "注意:" 注释 = "  1. 本寻找操作是递归操作,也就是说,子组件内的子组件也会被查找;"
+            注释 = "  2. 如果未找到或者所找到的子组件不为火山窗口组件,将返回空对象." 注释 = "  3. 不能查找视图容器内的组件." 折叠 折叠2 @嵌入式方法 = "">
+    参数 欲查找组件ID <类型 = 整数 注释 = "提供所欲查找子组件的ID">
+    {
+        @ @dt<窗口组件>.sSafeGetVolView ((android.app.Activity)@an<m_context>.findViewById (@<欲查找组件ID>))
+    }
+
+    方法 取安卓窗口 <公开 类型 = 安卓窗口 注释 = " 返回本布局内容当前所处的安卓窗口对象." 折叠>
+    {
+        返回 ((安卓窗口)取安卓窗口环境 ())
+    }
+
+    方法 创建窗口组件 <公开 注释 = "动态创建并返回一个指定数据类型的窗口组件对象" 注释 = "如果所指定窗口组件数据类型不能创建实例,将返回空对象." 折叠 折叠2 @嵌入式方法 = "">
+    参数 欲创建窗口组件类 <类型 = 窗口组件 注释 = "提供所欲创建窗口组件的数据类型" @需求类型 = 数据类型 @返回值类型 = 0>
+    参数 初始化数据对象 <类型 = 对象类 注释 = "提供用来初始化被创建窗口组件内容的数据对象,为空对象表示无." @默认值 = 空对象>
+    {
+        @ @<欲创建窗口组件类>.@m<NEW_INSTANCE_METHOD_NAME> ((android.app.Activity)@an<m_context>, @<初始化数据对象>)
+    }
+
+    方法 载入窗口 <公开 注释 = "载入另外一个窗口,必须保证当前组件布局类创建成功,才能使用本方法." 折叠 @嵌入式方法 = "">
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 附带数据包 <类型 = 数据包类 注释 = "  提供欲传递到被载入窗口的\"通知_被创建\"方法的\"启动信息\"参数内的附带数据" 注释 = "包(可调用其\"取附带数据包\"方法取出),空对象表示无." @默认值 = 空对象>
+    参数 返回值请求码 <类型 = 整数 注释 = "  指定是否期待所载入窗口对象返回数据到本窗口对象." 注释 = "  如果本参数值不为0,则本窗口将等待所载入窗口的返回数据,该窗口在关闭前如果调用"
+            注释 = "\"置返回数据\"方法设置了返回到本窗口的返回数据,在该窗口被关闭后,将触发" 注释 = "\"通知_获得返回数据\"通知方法,用户程序可以覆盖此方法以获得该窗口的返回数据."
+            注释 = "  不同的请求码值可以用作区分来自不同被载入窗口的返回数据." @默认值 = 0>
+    {
+        @ @dt<安卓窗口>.sStartNewActivity ((android.app.Activity)@an<m_context>, @<欲载入窗口类>.class, @<附带数据包>, @<返回值请求码>, 0)
+    }
+
+    方法 载入窗口2 <公开 注释 = "载入另外一个窗口,支持传递指定载入参数数据过去,必须保证当前组件布局类创建成功,才能使用本方法." @嵌入式方法 = "">
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 欲传递参数 <注释 = "提供欲传递到被载入窗口的\"通知_被创建\"方法的所有参数数据." 注释 = "如果所传递数据不涉及到对象型数据,尽量使用\"载入窗口\"方法的\"附带数据包\"参数传递." @匹配类型 = 所有类型
+            @可扩展 = "">
+    {
+        @ @dt<安卓窗口>.sStartNewActivity ((android.app.Activity)@an<m_context>, @<欲载入窗口类>.class, null, 0, 0, @<欲传递参数>)
+    }
+
+    方法 载入窗口3 <公开 注释 = "载入另外一个窗口,支持传递指定载入参数数据过去,必须保证当前组件布局类创建成功,才能使用本方法." @嵌入式方法 = "">
+    参数 欲载入窗口类 <类型 = 安卓窗口 注释 = "提供欲载入窗口的定义类" @需求类型 = 数据类型>
+    参数 返回值请求码 <类型 = 整数 注释 = "  指定是否期待所载入窗口对象返回数据到本窗口对象." 注释 = "  如果本参数值不为0,则本窗口将等待所载入窗口的返回数据,该窗口在关闭前如果调用"
+            注释 = "\"置返回数据\"方法设置了返回到本窗口的返回数据,在该窗口被关闭后,将触发" 注释 = "\"通知_获得返回数据\"通知方法,用户程序可以覆盖此方法以获得该窗口的返回数据."
+            注释 = "  不同的请求码值可以用作区分来自不同被载入窗口的返回数据." @默认值 = 0>
+    参数 欲传递参数 <注释 = "提供欲传递到被载入窗口的\"通知_被创建\"方法的所有参数数据." 注释 = "如果所传递数据不涉及到对象型数据,尽量使用\"载入窗口\"方法的\"附带数据包\"参数传递." @匹配类型 = 所有类型
+            @可扩展 = "">
+    {
+        @ @dt<安卓窗口>.sStartNewActivity ((android.app.Activity)@an<m_context>, @<欲载入窗口类>.class, null, @<返回值请求码>, 0, @<欲传递参数>)
+    }
+
+    方法 关闭 <公开 注释 = " 关闭本窗口" 注释 = " 必须保证当前组件布局类创建成功,才能使用本方法." 折叠 折叠2>
+    参数 动画关闭 <类型 = 逻辑型 注释 = "是否动画关闭" @默认值 = 真>
+    参数 动画效果 <类型 = 整数 注释 = "提供窗口的动画切换模式,为\"窗口切换模式\"类中定义的常量值,默认无效果" @默认值 = 窗口切换模式.无>
+    {
+        取安卓窗口 ().关闭 ()
+        如果 (动画关闭)
+        {
+            取安卓窗口 ().播放窗口切换动画 (动画效果)
+        }
+    }
+
+    # 相关本地代码 ---
+
+    常量 布局对象保存ID <类型 = ID值资源 值 = "" 注释 = "用作在安卓View对象中保存其所对应的组件布局类对象">
+
+    # @begin
+    #
+    # private @dt<线性布局器> m_linearLayout;
+    # protected android.content.Context @an<m_context>;
+    #
+    # public @sn<current_class> initAndAddIntoViewGroup (@dt<窗口容器组件> container, boolean blListenWindowAttachState,
+    #         @dt<窗口组件> posControl, Object objUserData1, Object objUserData2, boolean blRemoveAllFirst) {
+    #     return initAndAddIntoViewGroup (container.GetView ().getContext (), container,
+    #             blListenWindowAttachState, posControl, objUserData1, objUserData2, blRemoveAllFirst);
+    # }
+    #
+    # private @sn<current_class> initAndAddIntoViewGroup (android.content.Context context, final @dt<窗口容器组件> container,
+    #         boolean blListenWindowAttachState, @dt<窗口组件> posControl, final Object objUserData1, final Object objUserData2,
+    #         final boolean blRemoveAllFirst) {
+    #     // 初始化相关成员
+    #     m_linearLayout = null;
+    #     @an<m_context> = context;  // 必须放在onCreateLayout的前面,该方法中会访问.
+    #
+    #     LinearLayout viewLayout = @an<onCreateLayout> ();  // 创建对应的组件
+    #     if (viewLayout == null)  // 创建失败?
+    #         return null;
+    #     viewLayout.setTag (@<布局对象保存ID>, this);  // 用作支持从View查询本对象
+    #     m_linearLayout = @dt<线性布局器>.@m<NEW_INSTANCE_AND_ATTACH_METHOD_NAME> (context, viewLayout);  // 建立对应的火山布局器对象
+    #   //  m_linearLayout.@n<线性布局器.置需求尺寸>(-1,-1); // 防止某些库载入布局强制要求填满父组件
+    #     // 用作发送挂接状态改变通知
+    #     if (blListenWindowAttachState) {  // 支持监听窗口挂接状态?
+    #         viewLayout.addOnAttachStateChangeListener (new View.OnAttachStateChangeListener () {
+    #             @Override public void onViewAttachedToWindow (View v) { @<通知_挂接状态改变> (true); }
+    #             @Override public void onViewDetachedFromWindow (View v) { @<通知_挂接状态改变> (false); }
+    #         } ) ;
+    #     }
+    #
+    #     if (container != null) {  // 指定了欲加入窗口容器组件?
+    #         final int nIndex = (posControl == null ? -1 : container.GetViewGroup ().indexOfChild (posControl.GetView ()));  // 获得加入索引
+    #         @m<RUN_UI_ACTION> (AddCreatedView (container, nIndex, objUserData1, objUserData2, blRemoveAllFirst))
+    #     }
+    #     else {
+    #         @<通知_初始化> (null, objUserData1, objUserData2);
+    #     }
+    #         
+    #     return this;
+    # }
+    #
+    # private void AddCreatedView (@dt<窗口容器组件> container, int nIndex, Object objUserData1, Object objUserData2, boolean blRemoveAllFirst) {
+    #     ViewGroup vg = container.GetViewGroup ();
+    #
+    #     int nRealIndex = nIndex;
+    #     if (blRemoveAllFirst) {  // 首先全部删除?
+    #         vg.removeAllViews ();
+    #         nRealIndex = -1;
+    #     }
+    #
+    #     if (nRealIndex < 0)
+    #         vg.addView (m_linearLayout.GetView ());
+    #     else
+    #         vg.addView (m_linearLayout.GetView (), nRealIndex);
+    #
+    #     @<通知_初始化> (container, objUserData1, objUserData2);
+    # }
+    #
+    # // 返回指定安卓View对象所对应的本组件布局对象
+    # public static @sn<current_class> sSafeGetLayoutObject (View view) {
+    #     if (view != null) {
+    #         Object obj = view.getTag (@<布局对象保存ID>);
+    #         if (obj != null && obj instanceof @sn<current_class>)
+    #             return (@sn<current_class>)obj;
+    #     }
+    #     return null;
+    # }
+    #
+    # // 由继承类实现
+    # protected LinearLayout @an<onCreateLayout> () {
+    #     return null;
+    # }
+    #
+    # @end
+}
+
+类 安卓容器布局参数 <公开 注释 = "用于控制容器布局参数" @别名 = "android.view.ViewGroup.LayoutParams" @禁止创建对象 = 真>
+{
+    方法 从尺寸创建 <公开 静态 类型 = 安卓容器布局参数 @嵌入式方法 = "">
+    参数 宽度值 <类型 = 整数>
+    参数 高度值 <类型 = 整数>
+    {
+        @ new @dt<安卓容器布局参数>(@<宽度值>,@<高度值>)
+    }
+
+    方法 复制创建 <公开 静态 类型 = 安卓容器布局参数 @嵌入式方法 = "">
+    参数 欲复制的对象 <类型 = 安卓容器布局参数>
+    {
+        @ new @dt<安卓容器布局参数>(@<欲复制的对象>)
+    }
+
+    变量 宽度 <公开 类型 = 整数 @输出名 = "width">
+    变量 高度 <公开 类型 = 整数 @输出名 = "height">
+}
+
+类 安卓布局参数 <公开 基础类 = 安卓容器布局参数 注释 = "用于定义和控制组件的各种属性和行为." @别名 = "android.view.WindowManager.LayoutParams">
+{
+    变量 透明度 <公开 类型 = 单精度小数 @输出名 = "alpha">
+    变量 遮罩透明度 <公开 类型 = 单精度小数 @输出名 = "dimAmount">
+    变量 左边 <公开 类型 = 整数 注释 = "组件对象相对于父容器的左边边距" @输出名 = "x">
+    变量 顶边 <公开 类型 = 整数 注释 = "组件对象相对于父容器的顶边边距" @输出名 = "y">
+    变量 对齐方式 <公开 类型 = 整数 注释 = "参考\"对齐方式\"中的常量值" @输出名 = "gravity">
+}
+
+类 安卓外边距布局参数 <公开 基础类 = 安卓容器布局参数 @禁止创建对象 = 真 @别名 = "android.view.ViewGroup.MarginLayoutParams">
+{
+    变量 左边距 <公开 类型 = 整数 注释 = "调整左外边距" @输出名 = "leftMargin">
+    变量 顶边距 <公开 类型 = 整数 注释 = "调整顶外边距" @输出名 = "topMargin">
+    变量 右边距 <公开 类型 = 整数 注释 = "调整右外边距" @输出名 = "rightMargin">
+    变量 底边距 <公开 类型 = 整数 注释 = "调整底外边距" @输出名 = "bottomMargin">
+    变量 开始边距 <公开 类型 = 整数 注释 = "调整开始边距" @输出名 = "startMargin">
+    变量 结束边距 <公开 类型 = 整数 注释 = "调整结束边距" @输出名 = "endMargin">
+}
+
+类 帧布局参数 <公开 基础类 = 安卓外边距布局参数 @禁止创建对象 = 真 @别名 = "android.widget.FrameLayout.LayoutParams">
+{
+    变量 对齐方式 <公开 类型 = 整数 注释 = "参考\"对齐方式\"中的常量值." @输出名 = "gravity">
+}
+
+类 对齐方式 <公开 注释 = "设置对齐方式">
+{
+    常量 无 <公开 类型 = 整数 值 = @android.view.Gravity.NO_GRAVITY>
+    常量 顶对齐 <公开 类型 = 整数 值 = @android.view.Gravity.TOP 注释 = "在垂直方向对齐组件到顶边位置">
+    常量 底对齐 <公开 类型 = 整数 值 = @android.view.Gravity.BOTTOM 注释 = "在垂直方向对齐组件到底边位置">
+    常量 左对齐 <公开 类型 = 整数 值 = @android.view.Gravity.LEFT 注释 = "在水平方向对齐组件到左侧位置">
+    常量 右对齐 <公开 类型 = 整数 值 = @android.view.Gravity.RIGHT 注释 = "在水平方向对齐组件到右侧位置">
+    常量 垂直居中 <公开 类型 = 整数 值 = @android.view.Gravity.CENTER_VERTICAL 注释 = "垂直方向居中">
+    常量 垂直填满父组件 <公开 类型 = 整数 值 = @android.view.Gravity.FILL_VERTICAL 注释 = "垂直方向填满父组件">
+    常量 水平居中 <公开 类型 = 整数 值 = @android.view.Gravity.CENTER_HORIZONTAL 注释 = "水平方向居中">
+    常量 水平填满父组件 <公开 类型 = 整数 值 = @android.view.Gravity.FILL_HORIZONTAL 注释 = "水平方向填满父组件">
+    常量 居中 <公开 类型 = 整数 值 = @android.view.Gravity.CENTER 注释 = "水平和垂直方向居中">
+    常量 填满父组件 <公开 类型 = 整数 值 = @android.view.Gravity.FILL 注释 = "在需要时拉伸组件的水平和垂直尺寸,使其完全填充其父容器.">
+    常量 垂直裁剪 <公开 类型 = 整数 值 = @android.view.Gravity.CLIP_VERTICAL 注释 = "表示沿垂直轴方向将组件的边缘裁剪至其容器边界">
+    常量 水平裁剪 <公开 类型 = 整数 值 = @android.view.Gravity.CLIP_HORIZONTAL 注释 = "表示沿水平轴方向将组件的边缘裁剪至其容器边界">
+    常量 起始端 <公开 类型 = 整数 值 = @android.view.Gravity.START 注释 = "将组件推至其容器在水平轴上的起始位置">
+    常量 结束端 <公开 类型 = 整数 值 = @android.view.Gravity.END 注释 = "将组件推至其容器在水平轴上的结束位置">
+    常量 左上角 <公开 类型 = 整数 值 = 0x30 注释 = "对齐组件到左上角位置">
+    常量 右上角 <公开 类型 = 整数 值 = 0x35 注释 = "对齐组件到右上角位置">
+    常量 左下角 <公开 类型 = 整数 值 = 0x53 注释 = "对齐组件到左下角位置">
+    常量 右下角 <公开 类型 = 整数 值 = 0x55 注释 = "对齐组件到右下角位置">
+}

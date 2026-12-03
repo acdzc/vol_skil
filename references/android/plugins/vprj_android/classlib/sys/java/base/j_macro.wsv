@@ -1,0 +1,204 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.Java.基本 <注释 = "提供封装项目时可以使用的一些常用嵌入宏" @文档 = "category = \"封装常用宏\"">
+
+# @begin
+# //用于初始化成员变量并返回
+# //var: 为一个成员变量.
+# //initExpr: 变量初始化来源方法
+# @def_macro VAR_INIT(var,initExpr)    \
+#     if (var == null) { \
+#         var = initExpr; \
+#     } \
+#     return var;
+#
+# //判断是否为空对象并决定是否执行某方法
+# @def_macro NOT_NULL(obj,cmd) \
+#   if(obj != null){            \
+#      cmd;                    \
+#    }
+#
+# @def_macro R_NOT_NULL(obj,value,cmd) \
+#   if(obj != null){                 \
+#      return cmd;                     \
+#    }else{                             \
+#       return value;                   \
+#    }    
+#    
+#
+# // 版本宏,大于等于指定版本时才执行.
+# //  api: 大于等于的api级别
+# //  cmd：所欲执行的指令文本
+# @def_macro RUN_API(api,cmd)  \
+#     if (android.os.Build.VERSION.SDK_INT >= api) {   \
+#         cmd;  \
+#      }
+#    
+# // 版本宏,大于等于指定版本时才执行,并返回指定值
+# //   value_e: 低于版本时返回的值
+# //   api: 大于等于的api级别
+# //   cmd: 所欲执行的指令文本
+# @def_macro R_RUN_API(api,value_e, cmd)  \
+#     if (android.os.Build.VERSION.SDK_INT >= api) {   \
+#         return cmd;          \
+#     } else  {  \
+#         return value_e;      \
+#     }
+#
+# // 抛出火山专用异常时使用
+# //   prompt: 异常提示信息文本
+# @def_macro THROW_VOL_EXCEPTION(prompt)  throw new RuntimeException ("[Volcano]: " + prompt)
+#
+# // 执行cmd,并俘获掉所有可能产生的异常.
+# @def_macro RUN_E(cmd)  \
+#     try {     \
+#         cmd;  \
+#     } catch (Exception e) { }
+#
+# // 执行cmd并返回结果,如果俘获到异常,则返回所指定值.
+# //   value_e: 发现异常时所返回的值
+# //   cmd: 所欲执行的指令文本
+# @def_macro R_RUN_E(value_e, cmd)  \
+#     try {                    \
+#         return cmd;          \
+#     } catch (Exception e) {  \
+#         return value_e;      \
+#     }
+#
+# @def_macro R_RUN_E2(value_e, cmd)  \
+#     try {                    \
+#         cmd;                 \
+#     } catch (Exception e) {  \
+#         return value_e;      \
+#     }
+#
+# @def_macro BOOL_RUN_E(cmd)  \
+#     try {                    \
+#         cmd;                 \
+#         return true;         \
+#     } catch (Exception e) {  \
+#         return false;        \
+#     }
+#
+# // 执行cmd,如果俘获到异常,则设置相关状态.
+# //   objState: 为一个"状态类"对象的名称,用作记录当前操作的处理状态.
+# //   cmd: 所欲执行的指令文本
+# @def_macro S_RUN_E(objState, cmd)  \
+#      if (@<objState> == null || @<objState.已失败> () == false) {  \  // 状态对象参数为空或当前不处于失败状态?
+#         try {                                                      \
+#              cmd;                                                  \
+#         } catch (Exception e) {                                    \  // io出错?
+#             if (@<objState> != null)                               \
+#                 @<objState.置状态> (@<状态类.失败>);                \  // 设置对应状态
+#         }                                                          \
+#     }
+#
+# // 执行cmd并返回结果,如果俘获到异常,则返回所指定值并设置相关状态.
+# //   value_e: 俘获到异常后所返回的值
+# //   objState: 为一个"状态类"对象的名称,用作记录当前操作的处理状态.
+# //   cmd: 所欲执行的指令文本
+# @def_macro SR_RUN_E(value_e, objState, cmd)  \
+#      if (@<objState> == null || @<objState.已失败> () == false) {  \  // 状态对象参数为空或当前不处于失败状态?
+#         try {                                                      \
+#             return cmd;                                            \
+#         } catch (Exception e) {                                    \  // 出错?
+#             if (@<objState> != null)                               \
+#                 @<objState.置状态> (@<状态类.失败>);                \  // 设置对应状态
+#         }                                                          \
+#     }                                                              \
+#     return value_e;  // 返回所提供的出错后的对应值
+#
+# // 执行cmd并返回结果,如果俘获到异常,则返回假并设置相关状态,否则返回真.
+# //   objState: 为一个"状态类"对象的名称,用作记录当前操作的处理状态.
+# //   cmd: 所欲执行的指令文本
+# @def_macro SB_RUN_E(objState, cmd)  \
+#      if (@<objState> == null || @<objState.已失败> () == false) {  \  // 状态对象参数为空或当前不处于失败状态?
+#         try {                                                      \
+#             cmd;                                                   \
+#             return true;                                           \
+#         } catch (Exception e) {                                    \  // 出错?
+#             if (@<objState> != null)                               \
+#                 @<objState.置状态> (@<状态类.失败>);                \  // 设置对应状态
+#         }                                                          \
+#     }                                                              \
+#     return false;
+#
+# // 执行cmd并返回结果,如果俘获到异常,则返回所指定值并设置相关状态. 支持设置EOF状态
+# @def_macro SR_RUN_E_EOF(fail_value, objState, cmd)  \
+#      if (@<objState> == null || @<objState.已失败> () == false) {  \  // 状态对象参数为空或当前不处于失败状态?
+#         try {                                                      \
+#             return cmd;                                            \
+#         } catch (java.io.EOFException eof) {                       \  // 已经到了数据尾部?
+#             if (@<objState> != null)                               \
+#                 @<objState.置状态> (@<状态类.已读到数据尾部>);       \  // 设置对应状态
+#         } catch (Exception e) {                                    \  // io出错?
+#             if (@<objState> != null)                               \
+#                 @<objState.置状态> (@<状态类.失败>);                \  // 设置对应状态
+#         }                                                          \
+#     }                                                              \
+#     return fail_value;  // 返回所提供的出错后的对应值
+#
+# // 执行cmd,如果俘获到异常,则返回假,否则返回真. 支持设置EOF状态
+# @def_macro SB_RUN_E_EOF(objState, cmd)  \
+#      if (@<objState> == null || @<objState.已失败> () == false) {  \  // 状态对象参数为空或当前不处于失败状态?
+#         try {                                                      \
+#             cmd;                                                   \
+#             return true;                                           \
+#         } catch (java.io.EOFException eof) {                       \  // 已经到了数据尾部?
+#             if (@<objState> != null)                               \
+#                 @<objState.置状态> (@<状态类.已读到数据尾部>);       \  // 设置对应状态
+#         } catch (Exception e) {                                    \  // io出错?
+#             if (@<objState> != null)                               \
+#                 @<objState.置状态> (@<状态类.失败>);                \  // 设置对应状态
+#         }                                                          \
+#     }                                                              \
+#     return false;
+#
+# // TRY_RET系列宏，以try/catch保护被执行代码，发生异常后将异常文本写入errmsg参数（其类型必须是"文本缓冲区"即StringBuilder）
+# // 针对不同的返回值类型细分为多个宏，其中前二者更常用、后二者更通用：
+# // TRY_RET_BOOL_OR_ERR
+# // TRY_RET_OBJ_OR_ERR
+# // TRY_RET_EXPR_OR_ERR
+# // TRY_RET_FIXED_OR_ERR
+# // 以上所有宏的errmsg参数都可以是null变量（但不能是null立即数），为null时忽略该参数，即不输出错误文本。
+#
+# // 返回逻辑值。执行成功返回true，执行失败返回false并改写参数errmsg。
+# @def_macro TRY_RET_BOOL_OR_ERR(errmsg,code_block) \
+#     @m<TRY_RET_FIXED_OR_ERR>(true,false,errmsg,code_block)
+#
+# // 返回对象。执行成功返回expr，执行失败返回null并改写参数errmsg。
+# @def_macro TRY_RET_OBJ_OR_ERR(errmsg,expr) \
+#     @m<TRY_RET_EXPR_OR_ERR>(null,errmsg,expr)
+#
+# // 返回任意表达式值。执行成功返回expr，执行失败返回fail_fixed并改写参数errmsg。
+# @def_macro TRY_RET_EXPR_OR_ERR(fail_fixed,errmsg,expr) \
+# try { \
+#     return expr; \
+# } catch(Exception exception) { \
+#     if(errmsg != null) @<可俘获异常类.取异常文本2>(exception, errmsg); \
+#     return fail_fixed; \
+# }
+#
+# // 返回固定值。执行成功返回ok_fixed，执行失败返回fail_fixed并改写参数errmsg。
+# // fixed用作表示固定值常量或表达式，即与code_block无关的值
+# @def_macro TRY_RET_FIXED_OR_ERR(ok_fixed,fail_fixed,errmsg,code_block) \
+# try { \
+#     code_block; \
+#     return ok_fixed; \
+# } catch(Exception e) { \
+#     if(errmsg != null) @<可俘获异常类.取异常文本2>(e, errmsg); \
+#     return fail_fixed; \
+# }
+#
+# // 非显式返回值。执行失败改写参数errmsg并执行fail_block。
+# // 参数fail_block可用于提前返回，且只能是很简单的语句，如return, return null等，不得干扰code_block参数。
+# @def_macro TRY_OR_ERR(errmsg,fail_block,code_block) \
+# try { \
+#     code_block; \
+# } catch(Exception e) { \
+#     if(errmsg != null) @<可俘获异常类.取异常文本2>(e, errmsg); \
+#     fail_block; \
+# }
+#
+# @end
+#

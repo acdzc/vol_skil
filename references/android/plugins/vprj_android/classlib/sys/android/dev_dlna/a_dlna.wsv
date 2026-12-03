@@ -1,0 +1,332 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓
+
+类 投屏管理类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "使用DLNA协议将媒体投放至支持DLNA协议的设备(机顶盒/电视)上进行展示播放." 注释 = "支持照片/音频/视频以及镜像投屏功能."
+        注释 = "注意:请勿在同一应用程序中创建多个本类实例(保证程序全局仅使用一个变量),否则可能会导致地址重用发生异常." 编辑时信息 = "F5546, 0, 0, 0"
+        @安卓.外部库 = "libs\\android-openGL-canvas-v1.4.0.0.aar\nlibs\\android-shell-1.0.0.aar\nlibs\\cling-core-2.1.2.jar\nlibs\\cling-support-2.1.2.jar\nlibs\\encoder-1.6.6.aar\nlibs\\javax.servlet-3.0.0.v201112011016.jar\nlibs\\jetty-client-8.1.22.v20160922.jar\nlibs\\jetty-continuation-8.1.22.v20160922.jar\nlibs\\jetty-http-8.1.22.v20160922.jar\nlibs\\jetty-io-8.1.22.v20160922.jar\nlibs\\jetty-security-8.1.22.v20160922.jar\nlibs\\jetty-server-8.1.22.v20160922.jar\nlibs\\jetty-servlet-8.1.22.v20160922.jar\nlibs\\jetty-util-8.1.22.v20160922.jar\nlibs\\nginxserver-release.aar\nlibs\\rtmp-1.6.6.aar\nlibs\\rtmp-client-3.0.1.aar\nlibs\\rtmplibs-release.aar\nlibs\\rtplibrary-1.6.6.aar\nlibs\\rtsp-1.6.6.aar\nlibs\\screening-release.aar\nlibs\\screenrecorder-release.aar\nlibs\\seamless-http-1.1.2.jar\nlibs\\seamless-swing-1.1.2.jar\nlibs\\seamless-util-1.1.2.jar\nlibs\\seamless-xml-1.1.2.jar\nlibs\\webserver-release.aar"
+        @安卓.附加清单 = "<\\@manifest\\@application > \n<service android:name=\"com.ykbjson.lib.screening.DLNABrowserService\" />\n<service android:name=\"com.ykbjson.lib.screenrecorder.ScreenRecorderServiceImpl\" />\n<activity android:name=\"com.ykbjson.lib.screening.RequestMediaProjectionActivity\"\n             android:theme=\"@style/RequestMediaProjectionActivityStyle\" />\n </@application>">
+{
+    方法 初始化 <公开 注释 = "初始化DLNA服务.">
+    {
+        @ mManager.init(@dt<应用程序>.sGetApp (), new com.ykbjson.lib.screening.listener.DLNAStateCallback(){
+        @     @Override
+        @     public void onConnected() {
+        @         mDLNAPlayer = new com.ykbjson.lib.screening.DLNAPlayer(@dt<应用程序>.sGetApp ());
+        @         mDLNAPlayer.setConnectListener(new com.ykbjson.lib.screening.listener.DLNADeviceConnectListener(){
+        @             @Override
+        @             public void onConnect(com.ykbjson.lib.screening.bean.DeviceInfo deviceInfo, int errorCode) {
+        @                 @<设备连接成功>(deviceInfo, errorCode);
+        @             }
+        @             @Override
+        @             public void onDisconnect(com.ykbjson.lib.screening.bean.DeviceInfo deviceInfo, int type, int errorCode) {
+        @                 @<设备已断开>(deviceInfo, type);
+        @             }
+        @         });
+        @         mDLNARegistryListener = new com.ykbjson.lib.screening.listener.DLNARegistryListener() {
+        @             @Override
+        @             public void onDeviceChanged(java.util.List<com.ykbjson.lib.screening.bean.DeviceInfo> deviceInfoList) {
+        @                 @<可用设备已更新>(deviceInfoList);
+        @             }
+        @         };
+        @         mManager.registerListener(mDLNARegistryListener);
+        @         @<初始化成功>();
+        @     }
+
+        @     @Override
+        @     public void onDisconnected() {
+        @         @<初始化失败>();
+        @     }
+        @ });
+    }
+
+    方法 释放资源 <公开 注释 = "在投屏结束后如后续不再使用,请调用本方法以关闭投屏服务释放内存.">
+    {
+        @ if (mDLNAPlayer != null) mDLNAPlayer.destroy();
+        @ mManager.unregisterListener(mDLNARegistryListener);
+        @ mManager.destroy();
+    }
+
+    方法 连接设备 <公开 注释 = "开始连接到指定投屏设备.">
+    参数 目标设备 <类型 = 投屏设备类>
+    {
+        @ if (mDLNAPlayer != null) mDLNAPlayer.connect(@<目标设备>);
+    }
+
+    方法 断开设备 <公开 注释 = "将当前已连接到的设备断开.">
+    {
+        @ if (mDLNAPlayer != null) mDLNAPlayer.disconnect();
+    }
+
+    方法 置投屏数据 <公开 注释 = "指定所欲投屏的数据,请在连接设备成功后调用.">
+    参数 数据 <类型 = 投屏数据类>
+    {
+        @ if (mDLNAPlayer != null) mDLNAPlayer.setDataSource(@<数据>);
+    }
+
+    方法 开始播放 <公开 注释 = "在连接到目标设备并置入数据后,调用本方法开始投屏.">
+    参数 标记 <类型 = 整数 注释 = "提供一个事件标记值,将会在操作结果事件中返回." @默认值 = 0 @常量参数 = 真>
+    {
+        @ if (mDLNAPlayer != null){
+        @      mDLNAPlayer.start(new com.ykbjson.lib.screening.listener.DLNAControlCallback(){
+        @         @Override
+        @         public void onSuccess(org.fourthline.cling.model.action.ActionInvocation invocation) {
+        @             @<操作成功>(@<标记>);
+        @         }
+        @         @Override
+        @         public void onReceived(org.fourthline.cling.model.action.ActionInvocation invocation, Object... extra) {}
+        @         @Override
+        @         public void onFailure(org.fourthline.cling.model.action.ActionInvocation invocation, int errorCode, String errorMsg) {
+        @             @<操作失败>(@<标记>, errorCode, errorMsg);
+        @         }
+        @     });
+        @ }
+    }
+
+    方法 暂停播放 <公开 注释 = "通知目标投屏设备暂停当前播放.">
+    参数 标记 <类型 = 整数 注释 = "提供一个事件标记值,将会在操作结果事件中返回." @默认值 = 0 @常量参数 = 真>
+    {
+        @ if (mDLNAPlayer != null){
+        @      mDLNAPlayer.pause(new com.ykbjson.lib.screening.listener.DLNAControlCallback(){
+        @         @Override
+        @         public void onSuccess(org.fourthline.cling.model.action.ActionInvocation invocation) {
+        @             @<操作成功>(@<标记>);
+        @         }
+        @         @Override
+        @         public void onReceived(org.fourthline.cling.model.action.ActionInvocation invocation, Object... extra) {}
+        @         @Override
+        @         public void onFailure(org.fourthline.cling.model.action.ActionInvocation invocation, int errorCode, String errorMsg) {
+        @             @<操作失败>(@<标记>, errorCode, errorMsg);
+        @         }
+        @     });
+        @ }
+    }
+
+    方法 停止播放 <公开 注释 = "通知目标投屏设备停止当前播放.">
+    参数 标记 <类型 = 整数 注释 = "提供一个事件标记值,将会在操作结果事件中返回." @默认值 = 0 @常量参数 = 真>
+    {
+        @ if (mDLNAPlayer != null){
+        @      mDLNAPlayer.stop(new com.ykbjson.lib.screening.listener.DLNAControlCallback(){
+        @         @Override
+        @         public void onSuccess(org.fourthline.cling.model.action.ActionInvocation invocation) {
+        @             @<操作成功>(@<标记>);
+        @         }
+        @         @Override
+        @         public void onReceived(org.fourthline.cling.model.action.ActionInvocation invocation, Object... extra) {}
+        @         @Override
+        @         public void onFailure(org.fourthline.cling.model.action.ActionInvocation invocation, int errorCode, String errorMsg) {
+        @             @<操作失败>(@<标记>, errorCode, errorMsg);
+        @         }
+        @     });
+        @ }
+    }
+
+    方法 跳转播放进度 <公开 注释 = "通知目标投屏跳转到指定时间点的播放进度.">
+    参数 目标时间 <类型 = 文本型>
+    参数 标记 <类型 = 整数 注释 = "提供一个事件标记值,将会在操作结果事件中返回." @默认值 = 0 @常量参数 = 真>
+    {
+        @ if (mDLNAPlayer != null){
+        @      mDLNAPlayer.seekTo(@<目标时间>, new com.ykbjson.lib.screening.listener.DLNAControlCallback(){
+        @         @Override
+        @         public void onSuccess(org.fourthline.cling.model.action.ActionInvocation invocation) {
+        @             @<操作成功>(@<标记>);
+        @         }
+        @         @Override
+        @         public void onReceived(org.fourthline.cling.model.action.ActionInvocation invocation, Object... extra) {}
+        @         @Override
+        @         public void onFailure(org.fourthline.cling.model.action.ActionInvocation invocation, int errorCode, String errorMsg) {
+        @             @<操作失败>(@<标记>, errorCode, errorMsg);
+        @         }
+        @     });
+        @ }
+    }
+
+    方法 置播放音量 <公开 注释 = "修改目标投屏设备的播放音量.">
+    参数 音量 <类型 = 长整数>
+    参数 标记 <类型 = 整数 注释 = "提供一个事件标记值,将会在操作结果事件中返回." @默认值 = 0 @常量参数 = 真>
+    {
+        @ if (mDLNAPlayer != null){
+        @      mDLNAPlayer.setVolume(@<音量>, new com.ykbjson.lib.screening.listener.DLNAControlCallback(){
+        @         @Override
+        @         public void onSuccess(org.fourthline.cling.model.action.ActionInvocation invocation) {
+        @             @<操作成功>(@<标记>);
+        @         }
+        @         @Override
+        @         public void onReceived(org.fourthline.cling.model.action.ActionInvocation invocation, Object... extra) {}
+        @         @Override
+        @         public void onFailure(org.fourthline.cling.model.action.ActionInvocation invocation, int errorCode, String errorMsg) {
+        @             @<操作失败>(@<标记>, errorCode, errorMsg);
+        @         }
+        @     });
+        @ }
+    }
+
+    方法 静音播放 <公开 注释 = "通知目标投屏设备是否静音播放.">
+    参数 静音 <类型 = 逻辑型>
+    参数 标记 <类型 = 整数 注释 = "提供一个事件标记值,将会在操作结果事件中返回." @默认值 = 0 @常量参数 = 真>
+    {
+        @ if (mDLNAPlayer != null){
+        @      mDLNAPlayer.mute(@<静音>, new com.ykbjson.lib.screening.listener.DLNAControlCallback(){
+        @         @Override
+        @         public void onSuccess(org.fourthline.cling.model.action.ActionInvocation invocation) {
+        @             @<操作成功>(@<标记>);
+        @         }
+        @         @Override
+        @         public void onReceived(org.fourthline.cling.model.action.ActionInvocation invocation, Object... extra) {}
+        @         @Override
+        @         public void onFailure(org.fourthline.cling.model.action.ActionInvocation invocation, int errorCode, String errorMsg) {
+        @             @<操作失败>(@<标记>, errorCode, errorMsg);
+        @         }
+        @     });
+        @ }
+    }
+
+    方法 开始搜寻设备 <公开 注释 = "主动搜寻当前可用的投屏设备." @嵌入式方法 = "">
+    {
+        @ @sn<this>.mManager.startBrowser()
+    }
+
+    方法 停止搜寻设备 <公开 注释 = "停止搜寻当前可用的投屏设备." @嵌入式方法 = "">
+    {
+        @ @sn<this>.mManager.stopBrowser()
+    }
+
+    # 事件 ---
+
+    方法 操作成功 <公开 定义事件 类型 = 整数 注释 = "当开始投屏后如调用了控制投屏设备的方法,目标设备响应成功本事件将被发送.">
+    参数 标记 <类型 = 整数>
+
+    方法 操作失败 <公开 定义事件 类型 = 整数 注释 = "当开始投屏后如调用了控制投屏设备的方法,如目标设备响应失败本事件将被发送.">
+    参数 标记 <类型 = 整数>
+    参数 错误码 <类型 = 整数>
+    参数 错误描述 <类型 = 文本型>
+
+    方法 初始化成功 <公开 定义事件 类型 = 整数 注释 = "DLNA服务初始化成功时本事件将被发送.">
+
+    方法 初始化失败 <公开 定义事件 类型 = 整数 注释 = "DLNA服务初始化失败时本事件将被发送.">
+
+    方法 设备连接成功 <公开 定义事件 类型 = 整数 注释 = "已连接到指定设备时本事件将被发送,此时可以开始播放.">
+    参数 设备 <类型 = 投屏设备类>
+    参数 状态码 <类型 = 整数 注释 = "100000表示连接成功.">
+
+    方法 设备已断开 <公开 定义事件 类型 = 整数 注释 = "有连接的设备断开时本事件将被发送.">
+    参数 设备 <类型 = 投屏设备类>
+    参数 类型 <类型 = 整数>
+
+    方法 可用设备已更新 <公开 定义事件 类型 = 整数 注释 = "当发现新的可用设备或有设备下线时本事件将被发送.">
+    参数 设备列表 <类型 = 投屏设备列表类 注释 = "当前可用的所有设备.">
+
+    # @begin
+    #
+    # @ protected com.ykbjson.lib.screening.DLNAPlayer mDLNAPlayer; //播放控制
+    # @ protected com.ykbjson.lib.screening.listener.DLNARegistryListener mDLNARegistryListener; //play监听
+    # @ public com.ykbjson.lib.screening.DLNAManager mManager = new com.ykbjson.lib.screening.DLNAManager();
+    #
+    # @end
+    #
+}
+
+类 投屏设备类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实例用于表示一个可投屏的目标设备,储存其基本信息." 编辑时信息 = "CBFF3, 0, 0, 0"
+        @别名 = "com.ykbjson.lib.screening.bean.DeviceInfo" @强制依赖 = "投屏管理类" @禁止创建对象 = 真>
+{
+    方法 名称 <公开 静态 属性读 类型 = 文本型 注释 = "取设备名称." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 投屏设备类>
+    {
+        @ @<欲操作本对象>.getName()
+    }
+
+    方法 规范名称 <公开 静态 属性读 类型 = 文本型 注释 = "取设备规范名称." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 投屏设备类>
+    {
+        @ @<欲操作本对象>.getDevice().getDetails().getFriendlyName()
+    }
+
+    方法 序列号 <公开 静态 属性读 类型 = 文本型 注释 = "取设备序列号." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 投屏设备类>
+    {
+        @ @<欲操作本对象>.getDevice().getDetails().getSerialNumber()
+    }
+
+    方法 UPC <公开 静态 属性读 类型 = 文本型 注释 = "取设备UPC码." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 投屏设备类>
+    {
+        @ @<欲操作本对象>.getDevice().getDetails().getUpc()
+    }
+}
+
+类 投屏数据类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类实例用于表示向目标投屏设备所传递的媒体数据." @别名 = "com.ykbjson.lib.screening.bean.MediaInfo"
+        @强制依赖 = "投屏管理类">
+{
+    常量 未知 <公开 类型 = 整数 值 = 0 注释 = "未知数据类型">
+    常量 图片 <公开 类型 = 整数 值 = 1 注释 = "表示该数据为图片数据">
+    常量 视频 <公开 类型 = 整数 值 = 2 注释 = "表示该数据为视频数据">
+    常量 音频 <公开 类型 = 整数 值 = 3 注释 = "表示该数据为音频数据">
+    常量 镜像 <公开 类型 = 整数 值 = 4 注释 = "表示该数据为镜像投屏数据">
+
+    方法 名称 <公开 静态 属性读 类型 = 文本型 注释 = "获取该数据的名称内容." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 投屏数据类>
+    {
+        @ @<欲操作本对象>.getMediaName()
+    }
+
+    方法 名称 <公开 静态 属性写 注释 = "设置该数据的名称内容,该字段通常会被投屏设备解析为标题.">
+    参数 欲操作本对象 <类型 = 投屏数据类>
+    参数 欲设置名称 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setMediaName(@<欲设置名称>);
+    }
+
+    方法 ID <公开 静态 属性读 类型 = 文本型 注释 = "获取该数据的ID." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 投屏数据类>
+    {
+        @ @<欲操作本对象>.getMediaId()
+    }
+
+    方法 ID <公开 静态 属性写 注释 = "设置该数据的ID.">
+    参数 欲操作本对象 <类型 = 投屏数据类>
+    参数 欲设置ID <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setMediaId(@<欲设置ID>);
+    }
+
+    方法 类型 <公开 静态 属性读 类型 = 整数 注释 = "获取该数据的类型." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 投屏数据类>
+    {
+        @ @<欲操作本对象>.getMediaType()
+    }
+
+    方法 类型 <公开 静态 属性写 注释 = "设置该数据的类型,用于告知目标投屏设备用哪种方式播放." 注释 = "具体类型请参考本类所提供的常量.">
+    参数 欲操作本对象 <类型 = 投屏数据类>
+    参数 欲设置类型 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.setMediaType(@<欲设置类型>);
+    }
+
+    方法 路径 <公开 静态 属性读 类型 = 文本型 注释 = "获取该数据的文件路径." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 投屏数据类>
+    {
+        @ @<欲操作本对象>.getUri()
+    }
+
+    方法 路径 <公开 静态 属性写 注释 = "设置该数据的文件路径.">
+    参数 欲操作本对象 <类型 = 投屏数据类>
+    参数 欲设置路径 <类型 = 文本型>
+    {
+        @ @<欲操作本对象>.setUri(@<欲设置路径>);
+    }
+}
+
+类 投屏设备列表类 <公开 基础类 = 列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供对投屏设备类列表数据类型的支持." @文档 = "category = \"文件操作.辅助类\""
+        @模板实现类 = "投屏设备类,投屏设备集合类,投屏设备列表枚举器类">
+
+类 投屏设备数组列表类 <公开 基础类 = 数组列表模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供对投屏设备类数组列表数据类型的支持." @文档 = "category = \"文件操作.辅助类\""
+        @模板实现类 = "投屏设备类,投屏设备列表类">
+
+类 投屏设备集合类 <公开 基础类 = 集合模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供对投屏设备类集合数据类型的支持." @文档 = "category = \"文件操作.辅助类\""
+        @模板实现类 = "投屏设备类, 投屏设备枚举器类">
+
+类 投屏设备枚举器类 <公开 基础类 = 枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供对投屏设备类枚举器类型的支持." @文档 = "category = \"文件操作.辅助类\""
+        @模板实现类 = "投屏设备类">
+
+类 投屏设备列表枚举器类 <公开 基础类 = 列表枚举器模板类 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类提供对投屏设备类列表枚举器数据类型的支持." @文档 = "category = \"文件操作.辅助类\""
+        @模板实现类 = "投屏设备类, 投屏设备枚举器类">

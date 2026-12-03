@@ -1,0 +1,71 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.雪花.ID生成
+
+类 ID编码格式 <公开 注释 = "提供ID的具体文本编码格式" @常量类 = 整数>
+{
+    常量 文本 <公开 值 = 0 注释 = "直接转换到文本">
+    常量 Base2 <公开 值 = 2 注释 = "Base2文本编码格式">
+    常量 Base32 <公开 值 = 32 注释 = "Base32文本编码格式">
+    常量 Base36 <公开 值 = 36 注释 = "Base36文本编码格式">
+    常量 Base58 <公开 值 = 58 注释 = "Base58文本编码格式">
+    常量 Base64 <公开 值 = 64 注释 = "Base64文本编码格式">
+}
+
+类 雪花算法类 <公开 注释 = "  雪花算法(Snowflake)是twitter公司内部分布式项目采用的ID生成算法."
+        注释 = "  Snowflake算法产生是为了满足Twitter每秒上万条消息的请求,每条消息都必须分配一条唯一的id," 注释 = "这些id还需要一些大致的顺序(方便客户端排序),并且在分布式系统中不同机器产生的 ID 必须不同."
+        注释 = "  本类支持在多线程环境中安全使用." @服务器.导入 = "github.com/bwmarrin/snowflake" @别名 = "snowflake.Node" @别名类型 = 本地类 @类用途 = 禁止创建对象>
+{
+    方法 创建 <公开 静态 类型 = 雪花算法类 注释 = "创建并返回一个本类对象" 返回值注释 = "成功返回所创建的本类对象,失败返回空对象." @禁止流程检查 = 真>
+    参数 结点ID <类型 = 长整数 注释 = "  提供本对象生成的所有ID值所处结点的ID,此值由用户自行定义,一般由\"机房+服务器编号\"组合构成," 注释 = "用作确保在分布式系统中不同服务器上所生成的ID值不同."
+            注释 = "  本参数值必须大于等于 0 且小于等于 1024 ,不然将失败.">
+    {
+        @ node, err := snowflake.NewNode(@<结点ID>)
+        @ if err != nil {
+        @     return nil
+        @ }
+        @ return node
+    }
+
+    方法 取ID <公开 静态 类型 = 长整数 注释 = "调用本方法生成并返回一个不重复的ID值" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 雪花算法类>
+    {
+        @ @<欲操作本对象>.Generate().Int64()
+    }
+
+    方法 ID到文本 <公开 静态 类型 = 文本型 注释 = "将所生成的ID转换到文本" @禁止流程检查 = 真>
+    参数 ID值 <类型 = 长整数 注释 = "提供通过\"取ID\"方法所生成的ID值">
+    参数 编码格式 <类型 = ID编码格式 注释 = "指定ID转换时所使用的编码格式" @默认值 = ID编码格式.文本>
+    {
+        @ id := snowflake.ParseInt64(@<ID值>)
+        @ switch @<编码格式> {
+        @ case 2:   return id.Base2()
+        @ case 32:  return id.Base32()
+        @ case 36:  return id.Base36()
+        @ case 58:  return id.Base58()
+        @ case 64:  return id.Base64()
+        @ default:  return id.String()
+        @ }
+    }
+
+    方法 文本到ID <公开 静态 类型 = 长整数 注释 = "将\"ID到文本\"方法返回的文本ID值转换回ID" @禁止流程检查 = 真>
+    参数 ID文本 <类型 = 文本型 注释 = "提供所欲转换的ID文本,必须为\"ID到文本\"方法的返回值.">
+    参数 编码格式 <类型 = ID编码格式 注释 = "提供使用\"ID到文本\"方法转换到\"ID文本\"参数值时所使用的编码格式" @默认值 = ID编码格式.文本>
+    参数 结果错误地址 <类型 = 错误接口地址 注释 = "如果不为空对象,失败则在其中填入转换后的结果错误信息.成功则填入空对象." @默认值 = 空对象>
+    {
+        @ var id snowflake.ID
+        @ var err error
+        @ switch @<编码格式> {
+        @ case 2:   id, err = snowflake.ParseBase2(@<ID文本>)
+        @ case 32:  id, err = snowflake.ParseBase32([]byte (@<ID文本>))
+        @ case 36:  id, err = snowflake.ParseBase36(@<ID文本>)
+        @ case 58:  id, err = snowflake.ParseBase58([]byte (@<ID文本>))
+        @ case 64:  id, err = snowflake.ParseBase64(@<ID文本>)
+        @ default:  id, err = snowflake.ParseString(@<ID文本>)
+        @ }
+        @ @<错误接口地址.写>(@<结果错误地址>, err)
+        @ return id.Int64()
+    }
+
+    #
+}

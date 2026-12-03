@@ -1,0 +1,838 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件
+
+类 超级动画文本框 <公开 基础类 = 文本框 注释 = "封装库 https://github.com/chenBingX/SuperTextView" 编辑时信息 = "103323, 0, 0, 0"
+        @文档 = "category = \"窗口组件\"" @安卓.外部库 = "lib\\ctrl_super_text_view.aar"
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n-keep class com.coorchice.library.gifdecoder.JNI { *; }"
+        @安卓.窗口组件.布局配置 = "native_class = com.coorchice.library.SuperTextView\n\nself\n{\n    attr\n    {\n        name = app.stv_corner\n        shown_name = \"圆角尺寸\"\n        desc = \"指定本组件所欲使用的圆角尺寸\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_left_top_corner\n        shown_name = \"启用左上圆角\"\n        desc = \"指定是否对左上角进行圆角处理\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_right_top_corner\n        shown_name = \"启用右上圆角\"\n        desc = \"指定是否对右上角进行圆角处理\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_left_bottom_corner\n        shown_name = \"启用左下圆角\"\n        desc = \"指定是否对左下角进行圆角处理\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_right_bottom_corner\n        shown_name = \"启用右下圆角\"\n        desc = \"指定是否对右下角进行圆角处理\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_solid\n        shown_name = \"填充颜色\"\n        desc = \"指定本组件所欲使用的填充颜色\"\n        data_type = string\n\tdetail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_stroke_width\n        shown_name = \"边框宽度\"\n        desc = \"指定本组件所欲使用的边框宽度\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_stroke_color\n        shown_name = \"边框颜色\"\n        desc = \"指定本组件所欲使用的边框颜色\"\n        data_type = string\n\tdetail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable\n        shown_name = \"状态图1\"\n        desc = \"指定组件所欲使用的状态图像1\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable_width\n        shown_name = \"状态图1宽度\"\n        desc = \"指定本组件所欲使用状态图1的宽度\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable_height\n        shown_name = \"状态图1高度\"\n        desc = \"指定本组件所欲使用状态图1的高度\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable_padding_left\n        shown_name = \"状态图1左内边距\"\n        desc = \"指定本组件所欲使用状态图1的左内边距\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable_padding_top\n        shown_name = \"状态图1顶内边距\"\n        desc = \"指定本组件所欲使用状态图1的顶内边距\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable_tint\n        shown_name = \"状态图1着色\"\n        desc = \"指定本组件所欲使用状态图1的颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable_rotate\n        shown_name = \"状态图1旋转度\"\n        desc = \"指定本组件所欲使用状态图1的旋转度数\"\n        data_type = double\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable2\n        shown_name = \"状态图2\"\n        desc = \"指定组件所欲使用的状态图像2\"\n        data_type = string\n        detail_type = drawable_res_file\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable2_width\n        shown_name = \"状态图2宽度\"\n        desc = \"指定本组件所欲使用状态图2的宽度\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable2_height\n        shown_name = \"状态图2高度\"\n        desc = \"指定本组件所欲使用状态图2的高度\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable2_padding_left\n        shown_name = \"状态图2左内边距\"\n        desc = \"指定本组件所欲使用状态图2的左内边距\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable2_padding_top\n        shown_name = \"状态图2顶内边距\"\n        desc = \"指定本组件所欲使用状态图2的顶内边距\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable2_tint\n        shown_name = \"状态图2着色\"\n        desc = \"指定本组件所欲使用状态图2的颜色\"\n        data_type = string\n\tdetail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable2_rotate\n        shown_name = \"状态图2旋转度\"\n        desc = \"指定本组件所欲使用状态图2的旋转度数\"\n        data_type = double\n    }\n\n    attr\n    {\n        name = app.stv_isShowState\n        shown_name = \"显示状态图1\"\n        desc = \"指定本组件的状态图1是否显示\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_drawableAsBackground\n        shown_name = \"状态图作为背景图\"\n        desc = \"指定是否将状态图1作为本组件的背景图进行显示\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_scaleType\n        shown_name = \"状态图缩放方式\"\n        desc = \"指定本组件所欲使用状态图的缩放方式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = fitXY\n            shown_name = \"缩放\"\n        }\n\n        item\n        {\n            name = fitCenter\n            shown_name = \"缩放居中\"\n        }\n\n        item\n        {\n            name = center\n            shown_name = \"居中显示\"\n        }\n    }\n\n    attr\n    {\n        name = app.stv_isShowState2\n        shown_name = \"显示状态图2\"\n        desc = \"指定本组件的状态图2是否显示\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_text_stroke\n        shown_name = \"启用文字描边\"\n        desc = \"指定本组件的文字描边功能是否启用\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_text_stroke_color\n        shown_name = \"文字描边颜色\"\n        desc = \"指定本组件的文字描边颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_text_stroke_width\n        shown_name = \"文字描边宽度\"\n        desc = \"指定本组件的文字描边宽度\"\n        data_type = double\n        detail_type = dim\n    }\n\n    attr\n    {\n        name = app.stv_text_fill_color\n        shown_name = \"文字填充颜色\"\n        desc = \"指定本组件的文字填充颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_autoAdjust\n        shown_name = \"启用动画器\"\n        desc = \"指定本组件的动画器功能是否启用\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable_layer\n        shown_name = \"状态图1绘制层级\"\n        desc = \"指定本组件所欲使用状态图1的绘制层级\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = beforeText\n            shown_name = \"文字之前\"\n        }\n\n        item\n        {\n            name = afterText\n            shown_name = \"文字之后\"\n        }\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable2_layer\n        shown_name = \"状态图2绘制层级\"\n        desc = \"指定本组件所欲使用状态图2的绘制层级\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = beforeText\n            shown_name = \"文字之前\"\n        }\n\n        item\n        {\n            name = afterText\n            shown_name = \"文字之后\"\n        }\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable_mode\n        shown_name = \"状态图1显示模式\"\n        desc = \"指定本组件所欲使用状态图1的显示模式/位置\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = left\n            shown_name = \"正左\"\n        }\n\n        item\n        {\n            name = top\n            shown_name = \"正上\"\n        }\n\n        item\n        {\n            name = right\n            shown_name = \"正右\"\n        }\n\n        item\n        {\n            name = bottom\n            shown_name = \"正下\"\n        }\n\n        item\n        {\n            name = center\n            shown_name = \"居中\"\n        }\n\n        item\n        {\n            name = fill\n            shown_name = \"填充\"\n        }\n\n        item\n        {\n            name = leftTop\n            shown_name = \"左上\"\n        }\n\n        item\n        {\n            name = rightTop\n            shown_name = \"右上\"\n        }\n\n        item\n        {\n            name = leftBottom\n            shown_name = \"左下\"\n        }\n\n        item\n        {\n            name = rightBottom\n            shown_name = \"右下\"\n        }\n    }\n\n    attr\n    {\n        name = app.stv_state_drawable2_mode\n        shown_name = \"状态图2显示模式\"\n        desc = \"指定本组件所欲使用状态图2的显示模式/位置\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = left\n            shown_name = \"正左\"\n        }\n\n        item\n        {\n            name = top\n            shown_name = \"正上\"\n        }\n\n        item\n        {\n            name = right\n            shown_name = \"正右\"\n        }\n\n        item\n        {\n            name = bottom\n            shown_name = \"正下\"\n        }\n\n        item\n        {\n            name = center\n            shown_name = \"居中\"\n        }\n\n        item\n        {\n            name = fill\n            shown_name = \"填充\"\n        }\n\n        item\n        {\n            name = leftTop\n            shown_name = \"左上\"\n        }\n\n        item\n        {\n            name = rightTop\n            shown_name = \"右上\"\n        }\n\n        item\n        {\n            name = leftBottom\n            shown_name = \"左下\"\n        }\n\n        item\n        {\n            name = rightBottom\n            shown_name = \"右下\"\n        }\n    }\n\n    attr\n    {\n        name = app.stv_shaderEnable\n        shown_name = \"启用渐变模式\"\n        desc = \"指定本组件的渐变模式是否启用\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_shaderStartColor\n        shown_name = \"渐变起始颜色\"\n        desc = \"指定本组件渐变功能的起始颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_shaderEndColor\n        shown_name = \"渐变结束颜色\"\n        desc = \"指定本组件渐变功能的结束颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_shaderMode\n        shown_name = \"渐变模式\"\n        desc = \"指定本组件渐变功能的模式,即渐变的方向\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = topToBottom\n            shown_name = \"从上至下\"\n        }\n\n        item\n        {\n            name = bottomToTop\n            shown_name = \"从下至上\"\n        }\n\n        item\n        {\n            name = leftToRight\n            shown_name = \"从左至右\"\n        }\n\n        item\n        {\n            name = rightToLeft\n            shown_name = \"从右至左\"\n        }\n    }\n\n    attr\n    {\n        name = app.stv_textShaderEnable\n        shown_name = \"启用文字渐变模式\"\n        desc = \"指定本组件的文字渐变模式是否启用\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.stv_textShaderStartColor\n        shown_name = \"文字渐变起始颜色\"\n        desc = \"指定本组件文字渐变功能的起始颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_textShaderEndColor\n        shown_name = \"文字渐变结束颜色\"\n        desc = \"指定本组件文字渐变功能的结束颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_textShaderMode\n        shown_name = \"文字渐变模式\"\n        desc = \"指定本组件文字渐变功能的模式,即渐变的方向\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = topToBottom\n            shown_name = \"从上至下\"\n        }\n\n        item\n        {\n            name = bottomToTop\n            shown_name = \"从下至上\"\n        }\n\n        item\n        {\n            name = leftToRight\n            shown_name = \"从左至右\"\n        }\n\n        item\n        {\n            name = rightToLeft\n            shown_name = \"从右至左\"\n        }\n    }\n\n    attr\n    {\n        name = app.stv_pressBgColor\n        shown_name = \"按压时背景颜色\"\n        desc = \"指定本组件在被按压状态下的背景颜色\"\n        data_type = string\n        detail_type = color\n    }\n\n    attr\n    {\n        name = app.stv_pressTextColor\n        shown_name = \"按压时文字颜色\"\n        desc = \"指定本组件在被按压状态下的文字颜色\"\n        data_type = string\n        detail_type = color\n    }\n}">
+{
+
+    # @ @m<DEFINE_CONTROL2> (超级动画文本框, SuperTextView, com.coorchice.library.SuperTextView)
+    #
+
+    方法 支持状态图单击 <公开 属性写 注释 = "指定本组件是否启用状态图单击事件的监听">
+    参数 启用 <类型 = 逻辑型 注释 = "提供真则开始监听,否则移除监听.">
+    {
+        @ if (@<启用>){
+        @     GetSuperTextView ().setOnDrawableClickedListener (new com.coorchice.library.SuperTextView.OnDrawableClickedListener(){
+        @         @Override
+        @         public void onDrawable1Clicked (com.coorchice.library.SuperTextView v)
+        @         {
+        @             @<状态图1被单击> ();
+        @         }
+
+        @         @Override
+        @         public void onDrawable2Clicked (com.coorchice.library.SuperTextView v)
+        @         {
+        @             @<状态图2被单击> ();
+        @         }
+        @     });
+        @ }else {
+        @     GetSuperTextView ().setOnDrawableClickedListener (null);
+        @ }
+    }
+
+    方法 取详细圆角信息 <公开 类型 = "小数[]" 注释 = "获取本组件设置详细的圆角信息,共4个圆角,每个圆角包含两个值." @禁止流程检查 = 真>
+    {
+        变量 返回内容 <参考 类型 = 浮点小数数组>
+        @ @<返回内容> = GetSuperTextView ().getCorners ();
+        @ return @<浮点小数数组.到小数数组> (@<返回内容>);
+    }
+
+    方法 取详细圆角信息2 <公开 类型 = "单精度小数[]" 注释 = "获取本组件设置详细的圆角信息,共4个圆角,每个圆角包含两个值." @嵌入式方法 = "">
+    {
+        @ GetSuperTextView ().getCorners ()
+    }
+
+    方法 圆角尺寸 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的圆角尺寸" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getCorner ()
+    }
+
+    方法 圆角尺寸 <公开 属性写 注释 = "设置本组件所欲使用的圆角尺寸">
+    参数 尺寸 <类型 = 小数 注释 = "提供所欲设置的圆角尺寸" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setCorner ((float)@<尺寸>))
+    }
+
+    方法 填充颜色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的填充颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getSolid ()
+    }
+
+    方法 填充颜色 <公开 属性写 注释 = "设置本组件所欲使用的填充颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置的颜色值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setSolid (@<颜色>))
+    }
+
+    方法 边框宽度 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的边框宽度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getStrokeWidth ()
+    }
+
+    方法 边框宽度 <公开 属性写 注释 = "设置本组件所欲使用的边框宽度">
+    参数 宽度 <类型 = 小数 注释 = "提供所欲设置的宽度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setStrokeWidth ((float)@<宽度>))
+    }
+
+    方法 边框颜色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的边框颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getStrokeColor ()
+    }
+
+    方法 边框颜色 <公开 属性写 注释 = "设置本组件所欲使用的边框颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置的颜色值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setStrokeColor (@<颜色>))
+    }
+
+    方法 启用文字描边 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件是否已启用文字描边功能" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isTextStroke ()
+    }
+
+    方法 启用文字描边 <公开 属性写 注释 = "设置本组件是否启用文字描边功能">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setTextStroke (@<启用>))
+    }
+
+    方法 文字描边颜色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的文字描边颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getTextStrokeColor ()
+    }
+
+    方法 文字描边颜色 <公开 属性写 注释 = "设置本组件所欲使用的文字描边颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置的颜色值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setTextStrokeColor (@<颜色>))
+    }
+
+    方法 文字填充颜色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的文字填充颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getTextFillColor ()
+    }
+
+    方法 文字填充颜色 <公开 属性写 注释 = "设置本组件所欲使用的文字填充颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置的颜色值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setTextFillColor (@<颜色>))
+    }
+
+    方法 文字描边宽度 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的文字描边宽度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getTextStrokeWidth ()
+    }
+
+    方法 文字描边宽度 <公开 属性写 注释 = "设置本组件所欲使用的文字描边宽度">
+    参数 宽度 <类型 = 小数 注释 = "提供所欲设置的宽度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setTextStrokeWidth ((float)@<宽度>))
+    }
+
+    方法 启用动画器 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件是否已启用动画器功能" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isAutoAdjust ()
+    }
+
+    方法 启用动画器 <公开 属性写 注释 = "设置本组件是否启用动画器功能">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setAutoAdjust (@<启用>))
+    }
+
+    方法 启用左上圆角 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件是否已启用左上圆角" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isLeftTopCornerEnable ()
+    }
+
+    方法 启用左上圆角 <公开 属性写 注释 = "设置本组件是否启用左上圆角">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setLeftTopCornerEnable (@<启用>))
+    }
+
+    方法 启用右上圆角 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件是否已启用右上圆角" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isRightTopCornerEnable ()
+    }
+
+    方法 启用右上圆角 <公开 属性写 注释 = "设置本组件是否启用右上圆角">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setRightTopCornerEnable (@<启用>))
+    }
+
+    方法 启用左下圆角 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件是否已启用左下圆角" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isLeftBottomCornerEnable ()
+    }
+
+    方法 启用左下圆角 <公开 属性写 注释 = "设置本组件是否启用左下圆角">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setLeftBottomCornerEnable (@<启用>))
+    }
+
+    方法 启用右下圆角 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件是否已启用右下圆角" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isRightBottomCornerEnable ()
+    }
+
+    方法 启用右下圆角 <公开 属性写 注释 = "设置本组件是否启用右下圆角">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setRightBottomCornerEnable (@<启用>))
+    }
+
+    方法 取状态图1对象 <公开 类型 = 可绘制对象类 注释 = "获取本组件所设置的状态图1图像对象" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getDrawable ()
+    }
+
+    方法 置状态图1对象 <公开 注释 = "设置本组件的状态图1图像对象">
+    参数 图像 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable (@<图像>))
+    }
+
+    方法 取状态图2对象 <公开 类型 = 可绘制对象类 注释 = "获取本组件所设置的状态图2图像对象" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getDrawable2 ()
+    }
+
+    方法 置状态图2对象 <公开 注释 = "设置本组件的状态图2图像对象">
+    参数 图像 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable2 (@<图像>))
+    }
+
+    方法 状态图1 <公开 属性写 注释 = "设置本组件所欲使用的状态图1图像资源">
+    参数 资源 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable (@<资源>))
+    }
+
+    方法 状态图2 <公开 属性写 注释 = "设置本组件所欲使用的状态图2图像资源">
+    参数 资源 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable2 (@<资源>))
+    }
+
+    方法 置状态图1位图 <公开 注释 = "设置本组件的状态图1位图对象">
+    参数 图像 <类型 = 位图类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable (@<图像>))
+    }
+
+    方法 置状态图2位图 <公开 注释 = "设置本组件的状态图2位图对象">
+    参数 图像 <类型 = 位图类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable2 (@<图像>))
+    }
+
+    方法 显示状态图1 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件所设置的状态图1显示状态" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isShowState ()
+    }
+
+    方法 显示状态图1 <公开 属性写 注释 = "设置本组件的状态图1显示状态">
+    参数 显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setShowState (@<显示>))
+    }
+
+    方法 显示状态图2 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件所设置的状态图2显示状态" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isShowState2 ()
+    }
+
+    方法 显示状态图2 <公开 属性写 注释 = "设置本组件的状态图2显示状态">
+    参数 显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setShowState2 (@<显示>))
+    }
+
+    方法 状态图作为背景图 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件的当前状态图1是否被作为背景图" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isDrawableAsBackground ()
+    }
+
+    方法 状态图作为背景图 <公开 属性写 注释 = "设置本组件的当前状态图1是否被作为背景图">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawableAsBackground (@<启用>))
+    }
+
+    方法 状态图1绘制层级 <公开 属性读 类型 = 整数 注释 = "获取本组件状态图1的绘制层级" 返回值注释 = "返回0表示文字在上,返回1表示文字在下." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getStateDrawableLayer ().code
+    }
+
+    方法 状态图1绘制层级 <公开 属性写 注释 = "设置本组件状态图1的绘制层级">
+    参数 层级 <类型 = 整数 注释 = "提供0表示文字在上,提供1表示文字在下." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setStateDrawableLayer (com.coorchice.library.SuperTextView.DrawableLayer.valueOf (@<层级>)))
+    }
+
+    方法 状态图2绘制层级 <公开 属性读 类型 = 整数 注释 = "获取本组件状态图2的绘制层级" 返回值注释 = "返回0表示文字在上,返回1表示文字在下." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getStateDrawable2Layer ().code
+    }
+
+    方法 状态图2绘制层级 <公开 属性写 注释 = "设置本组件状态图2的绘制层级">
+    参数 层级 <类型 = 整数 注释 = "提供0表示文字在上,提供1表示文字在下." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setStateDrawable2Layer (com.coorchice.library.SuperTextView.DrawableLayer.valueOf (@<层级>)))
+    }
+
+    方法 状态图1显示模式 <公开 属性读 类型 = 超级动画文本框状态图模式 注释 = "获取本组件状态图1的显示模式" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getStateDrawableMode ().code
+    }
+
+    方法 状态图1显示模式 <公开 属性写 注释 = "设置本组件状态图1的显示模式">
+    参数 模式 <类型 = 超级动画文本框状态图模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setStateDrawableMode (com.coorchice.library.SuperTextView.DrawableMode.valueOf (@<模式>)))
+    }
+
+    方法 状态图2显示模式 <公开 属性读 类型 = 超级动画文本框状态图模式 注释 = "获取本组件状态图2的显示模式" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getStateDrawable2Mode ().code
+    }
+
+    方法 状态图2显示模式 <公开 属性写 注释 = "设置本组件状态图2的显示模式">
+    参数 模式 <类型 = 超级动画文本框状态图模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setStateDrawable2Mode (com.coorchice.library.SuperTextView.DrawableMode.valueOf (@<模式>)))
+    }
+
+    方法 状态图1宽度 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的状态图1宽度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getDrawableWidth ()
+    }
+
+    方法 状态图1宽度 <公开 属性写 注释 = "设置本组件的状态图1宽度">
+    参数 宽度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawableWidth ((float)@<宽度>))
+    }
+
+    方法 状态图2宽度 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的状态图2宽度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getDrawable2Width ()
+    }
+
+    方法 状态图2宽度 <公开 属性写 注释 = "设置本组件的状态图2宽度">
+    参数 宽度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable2Width ((float)@<宽度>))
+    }
+
+    方法 状态图1高度 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的状态图1高度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getDrawableHeight ()
+    }
+
+    方法 状态图1高度 <公开 属性写 注释 = "设置本组件的状态图1高度">
+    参数 高度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawableHeight ((float)@<高度>))
+    }
+
+    方法 状态图2高度 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的状态图2高度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getDrawable2Height ()
+    }
+
+    方法 状态图2高度 <公开 属性写 注释 = "设置本组件的状态图2高度">
+    参数 高度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable2Height ((float)@<高度>))
+    }
+
+    方法 状态图1左内边距 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的状态图1左内边距" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getDrawablePaddingLeft ()
+    }
+
+    方法 状态图1左内边距 <公开 属性写 注释 = "设置本组件的状态图1左内边距">
+    参数 边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawablePaddingLeft ((float)@<边距>))
+    }
+
+    方法 状态图2左内边距 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的状态图2左内边距" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getDrawable2PaddingLeft ()
+    }
+
+    方法 状态图2左内边距 <公开 属性写 注释 = "设置本组件的状态图2左内边距">
+    参数 边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable2PaddingLeft ((float)@<边距>))
+    }
+
+    方法 状态图1顶内边距 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的状态图1顶内边距" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getDrawablePaddingTop ()
+    }
+
+    方法 状态图1顶内边距 <公开 属性写 注释 = "设置本组件的状态图1顶内边距">
+    参数 边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawablePaddingTop ((float)@<边距>))
+    }
+
+    方法 状态图2顶内边距 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的状态图2顶内边距" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getDrawable2PaddingTop ()
+    }
+
+    方法 状态图2顶内边距 <公开 属性写 注释 = "设置本组件的状态图2顶内边距">
+    参数 边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable2PaddingTop ((float)@<边距>))
+    }
+
+    方法 状态图1着色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的状态图1的着色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getDrawableTint ()
+    }
+
+    方法 状态图1着色 <公开 属性写 注释 = "设置本组件状态图1的着色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawableTint (@<颜色>))
+    }
+
+    方法 状态图2着色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的状态图2的着色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getDrawable2Tint ()
+    }
+
+    方法 状态图2着色 <公开 属性写 注释 = "设置本组件状态图2的着色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable2Tint (@<颜色>))
+    }
+
+    方法 状态图1旋转度 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的状态图1旋转角度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getDrawableRotate ()
+    }
+
+    方法 状态图1旋转度 <公开 属性写 注释 = "设置本组件的状态图1旋转角度">
+    参数 角度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawableRotate ((float)@<角度>))
+    }
+
+    方法 状态图2旋转度 <公开 属性读 类型 = 小数 注释 = "获取本组件所设置的状态图2旋转角度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSuperTextView ().getDrawable2Rotate ()
+    }
+
+    方法 状态图2旋转度 <公开 属性写 注释 = "设置本组件的状态图2旋转角度">
+    参数 角度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setDrawable2Rotate ((float)@<角度>))
+    }
+
+    方法 渐变起始颜色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的渐变起始颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getShaderStartColor ()
+    }
+
+    方法 渐变起始颜色 <公开 属性写 注释 = "设置本组件所欲使用的渐变起始颜色" @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setShaderStartColor (@<颜色>))
+    }
+
+    方法 渐变结束颜色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的渐变结束颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getShaderEndColor ()
+    }
+
+    方法 渐变结束颜色 <公开 属性写 注释 = "设置本组件所欲使用的渐变结束颜色" @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setShaderEndColor (@<颜色>))
+    }
+
+    方法 渐变模式 <公开 属性读 类型 = 超级动画文本框渐变模式 注释 = "获取本组件渐变功能所使用的模式" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getShaderMode ().code
+    }
+
+    方法 渐变模式 <公开 属性写 注释 = "设置本组件渐变功能所欲使用的模式">
+    参数 模式 <类型 = 超级动画文本框渐变模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setShaderMode (com.coorchice.library.SuperTextView.ShaderMode.valueOf (@<模式>)))
+    }
+
+    方法 启用渐变模式 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件的渐变模式启用状态" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isShaderEnable ()
+    }
+
+    方法 启用渐变模式 <公开 属性写 注释 = "设置本组件是否启用渐变模式">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setShaderEnable (@<启用>))
+    }
+
+    方法 文字渐变起始颜色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的文字渐变起始颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getTextShaderStartColor ()
+    }
+
+    方法 文字渐变起始颜色 <公开 属性写 注释 = "设置本组件所欲使用的文字渐变起始颜色" @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setTextShaderStartColor (@<颜色>))
+    }
+
+    方法 文字渐变结束颜色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的文字渐变结束颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getTextShaderEndColor ()
+    }
+
+    方法 文字渐变结束颜色 <公开 属性写 注释 = "设置本组件所欲使用的文字渐变结束颜色" @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setTextShaderEndColor (@<颜色>))
+    }
+
+    方法 文字渐变模式 <公开 属性读 类型 = 超级动画文本框渐变模式 注释 = "获取本组件文字渐变功能所使用的模式" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getTextShaderMode ().code
+    }
+
+    方法 文字渐变模式 <公开 属性写 注释 = "设置本组件文字渐变功能所欲使用的模式">
+    参数 模式 <类型 = 超级动画文本框渐变模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setTextShaderMode (com.coorchice.library.SuperTextView.ShaderMode.valueOf (@<模式>)))
+    }
+
+    方法 启用文字渐变模式 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件的文字渐变模式启用状态" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().isTextShaderEnable ()
+    }
+
+    方法 启用文字渐变模式 <公开 属性写 注释 = "设置本组件是否启用文字渐变模式">
+    参数 启用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setTextShaderEnable (@<启用>))
+    }
+
+    方法 按压时背景颜色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的按压时背景颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getPressBgColor ()
+    }
+
+    方法 按压时背景颜色 <公开 属性写 注释 = "设置本组件所欲使用的按压时背景颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setPressBgColor (@<颜色>))
+    }
+
+    方法 按压时文字颜色 <公开 属性读 类型 = 整数 注释 = "获取本组件所设置的按压时文字颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getPressTextColor ()
+    }
+
+    方法 按压时文字颜色 <公开 属性写 注释 = "设置本组件所欲使用的按压时文字颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setPressTextColor (@<颜色>))
+    }
+
+    方法 动画播放帧率 <公开 属性读 类型 = 整数 注释 = "获取本组件在播放动画时的最大帧率" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getFrameRate ()
+    }
+
+    方法 动画播放帧率 <公开 属性写 注释 = "设置本组件在播放动画时的最大帧率">
+    参数 帧率 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setFrameRate (@<帧率>))
+    }
+
+    方法 置状态图1地址 <公开 注释 = "加载指定网络地址的图像作为状态图1的图像" @安卓.权限需求 = 安卓权限.访问网络>
+    参数 图像地址 <类型 = 文本型 注释 = "提供所欲加载图像的地址" @常量参数 = 真>
+    参数 作为背景图 <类型 = 逻辑型 注释 = "是否同时将加载出来的状态图1置为背景图像" @常量参数 = 真 @默认值 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setUrlImage (@<图像地址>, @<作为背景图>))
+    }
+
+    方法 置状态图2地址 <公开 注释 = "加载指定网络地址的图像作为状态图2的图像" @安卓.权限需求 = 安卓权限.访问网络>
+    参数 图像地址 <类型 = 文本型 注释 = "提供所欲加载图像的地址" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setUrlImage2 (@<图像地址>))
+    }
+
+    方法 启动动画 <公开 注释 = "开始播放本组件上的动画(如果有).">
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().startAnim ())
+    }
+
+    方法 停止动画 <公开 注释 = "停止播放本组件上的动画(如果有).">
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().stopAnim ())
+    }
+
+    方法 状态图缩放方式 <公开 属性读 类型 = 超级动画文本框缩放模式 注释 = "获取本组件所使用的状态图缩放方式(如果使用了状态图1作为背景图)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getScaleType ().code
+    }
+
+    方法 状态图缩放方式 <公开 属性写 注释 = "设置本组件所欲使用的状态图缩放方式(如果使用了状态图1作为背景图).">
+    参数 缩放方式 <类型 = 超级动画文本框缩放模式 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetSuperTextView ().setScaleType (com.coorchice.library.SuperTextView.ScaleType.valueOf (@<缩放方式>)))
+    }
+
+    方法 取尾部动画器 <公开 类型 = 超级动画文本框动画基础类 注释 = "获取本组件上所添加的最后一个动画器(如果不存在将返回空对象)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSuperTextView ().getAdjuster ()
+    }
+
+    方法 取指定动画器 <公开 类型 = 超级动画文本框动画基础类 注释 = "获取本组件上指定索引处的一个动画器(如果不存在将返回空对象)." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数 注释 = "提供所欲获取动画器对应的索引">
+    {
+        @ @sn<this>.GetSuperTextView ().getAdjuster (@<索引>)
+    }
+
+    方法 删除指定动画器 <公开 注释 = "删除本组件上指定索引处的一个动画器" @嵌入式方法 = "">
+    参数 索引 <类型 = 整数 注释 = "提供所欲删除动画器对应的索引">
+    {
+        @ @sn<this>.GetSuperTextView ().removeAdjuster (@<索引>)
+    }
+
+    方法 添加指定动画器 <公开 注释 = "在本组件上添加一个动画器(最大支持添加3个,超出3个将会始终替换最后一个动画器)." @嵌入式方法 = "">
+    参数 动画器 <类型 = 超级动画文本框动画基础类 注释 = "提供所欲删除动画器对应的索引">
+    {
+        @ @sn<this>.GetSuperTextView ().addAdjuster (@<动画器>)
+    }
+
+    方法 初始化内容 <注释 = "仅用作继承类初始化组件的内容" 注释 = "此时组件对象已经准备就绪,可以在其中进行譬如修改相关属性/加入子组件之类的工作." @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境 注释 = "提供本窗口组件所处的安卓窗口环境对象,必定不为空对象.">
+    参数 数据对象 <类型 = 对象类 注释 = "提供用来初始化组件内容的数据对象,为空对象表示无.">
+    {
+        父对象.初始化内容 (环境对象, 数据对象)  // 调用基础类中的被覆盖虚拟方法
+        支持状态图单击 = 真
+    }
+
+    方法 状态图1被单击 <公开 定义事件 类型 = 整数 注释 = "当本组件中的状态图1所在区域被单击时将发送本事件">
+
+    方法 状态图2被单击 <公开 定义事件 类型 = 整数 注释 = "当本组件中的状态图2所在区域被单击时将发送本事件">
+}
+
+类 超级动画文本框动画基础类 <公开 编辑时信息 = "18331B, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "com.coorchice.library.SuperTextView.Adjuster" @强制依赖 = "超级动画文本框" @禁止创建对象 = 真>
+{
+    方法 取动画绘制层级 <公开 静态 类型 = 整数 注释 = "获取当前动画器绘制动画的层级" 返回值注释 = "返回0表示在背景层和状态图层之间;返回1表示在状态图层和文字层之间;返回2表示在最顶层." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动画基础类>
+    {
+        @ @<欲操作本对象>.getOpportunity ().code
+    }
+
+    方法 置动画绘制层级 <公开 静态 注释 = "设置当前动画器绘制动画的层级" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动画基础类>
+    参数 层级 <类型 = 整数 注释 = "提供0表示在背景层和状态图层之间;提供1表示在状态图层和文字层之间;提供2表示在最顶层.">
+    {
+        @ @<欲操作本对象>.setOpportunity (com.coorchice.library.SuperTextView.Adjuster.Opportunity.valueOf (@<层级>))
+    }
+}
+
+类 超级动画文本框按下动画类 <公开 基础类 = 超级动画文本框动画基础类 注释 = "内置一个类似按钮按下效果的动画器类." 注释 = "可通过\"超级动画文本框按下动画类.创建\"方法获取本类实例."
+        编辑时信息 = "6FFF9, 0, 0, 0" @文档 = "category = \"辅助类\"" @别名 = "com.coorchice.library.adjuster.RippleAdjuster" @禁止创建对象 = 真>
+{
+    方法 创建 <公开 静态 类型 = 超级动画文本框按下动画类 注释 = "创建本动画器实例对象" @嵌入式方法 = "">
+    参数 颜色 <类型 = 整数 注释 = "提供所欲显示的颜色">
+    {
+        @ new com.coorchice.library.adjuster.RippleAdjuster (@<颜色>)
+    }
+}
+
+类 超级动画文本框动画类 <公开 基础类 = 超级动画文本框动画基础类 注释 = "可通过定义本类对象中所提供的事件进行自定义动画的处理" 编辑时信息 = "104434, 0, 0, 0" @文档 = "category = \"辅助类\"">
+{
+
+    # @begin
+    #
+    # @ protected @dt<超级动画文本框> volView;
+    #
+    # @Override
+    # protected void adjust(com.coorchice.library.SuperTextView v, android.graphics.Canvas canvas){
+    #     @<动画处理> (volView, canvas);
+    # }
+    #
+    # @Override
+    # public void onAttach(com.coorchice.library.SuperTextView v){
+    #     if (v != null){
+    #         volView = new @dt<超级动画文本框> (v.getContext(), v, null);
+    #         volView.@an<onInitControlContent> (v.getContext(), null);
+    #     }
+    #     @<已附加到组件> (volView);
+    # }
+    #
+    # @Override
+    # public void onDetach(com.coorchice.library.SuperTextView v){
+    #     @<已取消附加到组件> (volView);
+    #     volView = null;
+    # }
+    #
+    # @Override
+    # public boolean onTouch(com.coorchice.library.SuperTextView v, android.view.MotionEvent event){
+    #     return @<触摸事件> (volView, event) != 0;
+    # }
+    #
+    # @end
+
+    方法 动画处理 <公开 定义事件 类型 = 整数 注释 = "当目标组件需要播放动画时将发送本事件,可在此事件下进行动画的绘制.">
+    参数 目标组件 <类型 = 超级动画文本框 注释 = "需要进行动画处理的目标组件对象">
+    参数 画板 <类型 = 画板类 注释 = "在该画板上进行动画的绘制">
+
+    方法 触摸事件 <公开 定义事件 类型 = 整数 注释 = "当用户触摸了目标组件后将发送本事件." 返回值注释 = "返回1表示本事件已经被处理且不再需要进行默认处理,返回0表示未被处理或需要继续进行默认处理.">
+    参数 目标组件 <类型 = 超级动画文本框 注释 = "被触摸的目标组件对象">
+    参数 触摸动作 <类型 = 动作事件类 注释 = "提供具体的被触摸动作信息">
+
+    方法 已附加到组件 <公开 定义事件 类型 = 整数 注释 = "当该动画器对象成功添加至目标组件上时将发送本事件.">
+    参数 目标组件 <类型 = 超级动画文本框 注释 = "目标组件对象">
+
+    方法 已取消附加到组件 <公开 定义事件 类型 = 整数 注释 = "当该动画器对象从目标组件被移除时将发送本事件.">
+    参数 目标组件 <类型 = 超级动画文本框 注释 = "目标组件对象">
+}
+
+类 超级动画文本框状态图模式 <公开 编辑时信息 = "35552, 0, 0, 0" @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 正左 <公开 值 = 0>
+    常量 正上 <公开 值 = 1>
+    常量 正右 <公开 值 = 2>
+    常量 正下 <公开 值 = 3>
+    常量 居中 <公开 值 = 4>
+    常量 填充 <公开 值 = 5>
+    常量 左上 <公开 值 = 6>
+    常量 右上 <公开 值 = 7>
+    常量 左下 <公开 值 = 8>
+    常量 右下 <公开 值 = 9>
+}
+
+类 超级动画文本框渐变模式 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 从上至下 <公开 值 = 0>
+    常量 从下至上 <公开 值 = 1>
+    常量 从左至右 <公开 值 = 2>
+    常量 从右至左 <公开 值 = 3>
+}
+
+类 超级动画文本框缩放模式 <公开 @文档 = "category = \"辅助类\"" @常量类 = 整数>
+{
+    常量 缩放 <公开 值 = 0>
+    常量 缩放居中 <公开 值 = 1>
+    常量 居中 <公开 值 = 2>
+}
+
+类 超级动画文本框动图类 <公开 基础类 = 可绘制对象类 编辑时信息 = "E998B, 0, 0, 0" @文档 = "category = \"辅助类\""
+        @别名 = "com.coorchice.library.gifdecoder.GifDrawable" @禁止创建对象 = 真>
+{
+    方法 取宽度 <公开 静态 类型 = 整数 注释 = "取Gif图像的宽度" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.getWidth ()
+    }
+
+    方法 取高度 <公开 静态 类型 = 整数 注释 = "取Gif图像的高度" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.getHeight ()
+    }
+
+    方法 取总帧数 <公开 静态 类型 = 整数 注释 = "取Gif图像的总帧数" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.getFrameCount ()
+    }
+
+    方法 取当前帧间隔 <公开 静态 类型 = 整数 注释 = "取Gif图像当前帧间隔时间" 返回值注释 = "单位:毫秒" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.getFrameDuration ()
+    }
+
+    方法 置当前帧间隔 <公开 静态 注释 = "设置Gif图像当前帧间隔时间" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    参数 间隔 <类型 = 整数 注释 = "单位:毫秒">
+    {
+        @ @<欲操作本对象>.setFrameDuration (@<间隔>)
+    }
+
+    方法 取当前帧位置 <公开 静态 类型 = 整数 注释 = "取Gif图像当前帧位置" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.getCurrentFrame ()
+    }
+
+    方法 跳到指定帧 <公开 静态 类型 = 整数 注释 = "跳转到Gif图像指定帧开始播放" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    参数 帧数 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.gotoFrame (@<帧数>)
+    }
+
+    方法 取指定帧图像 <公开 静态 类型 = 位图类 注释 = "提取Gif图像指定帧图像" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    参数 帧数 <类型 = 整数>
+    {
+        @ @<欲操作本对象>.getFrame (@<帧数>)
+    }
+
+    方法 播放 <公开 静态 注释 = "开始播放Gif图像" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.play ()
+    }
+
+    方法 是否正在播放 <公开 静态 类型 = 逻辑型 注释 = "获取当前是否正在播放Gif图像" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.isPlaying ()
+    }
+
+    方法 停止播放 <公开 静态 注释 = "停止播放Gif图像" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.stop ()
+    }
+
+    方法 是否已销毁 <公开 静态 类型 = 逻辑型 注释 = "获取当前Gif图像对象是否已被销毁" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.isDestroy ()
+    }
+
+    方法 销毁 <公开 静态 注释 = "销毁当前Gif图像对象,不能再继续使用." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.destroy ()
+    }
+
+    方法 启用严格模式 <公开 静态 注释 = "指定当前图像是否启用严格模式播放,启用会带来一些性能负担." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ @<欲操作本对象>.setStrict (@<启用>)
+    }
+
+    方法 是否已启用严格模式 <公开 静态 类型 = 逻辑型 注释 = "获取当前图像是否已启用严格模式播放" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 超级动画文本框动图类>
+    {
+        @ @<欲操作本对象>.isStrict ()
+    }
+}

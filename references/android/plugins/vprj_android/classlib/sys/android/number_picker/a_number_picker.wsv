@@ -1,0 +1,165 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.组件.高级数字选择器
+
+类 高级数字选择器 <公开 基础类 = 窗口组件 注释 = "高级数字选择器,本组件实现了数字选择器的全部功能,且使用方法与数字选择器一致."
+        注释 = "开源地址:https://github.com/Carbs0126/NumberPickerView" 编辑时信息 = "10EA99, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = \"cn.carbswang.android.numberpickerview.library.NumberPickerView\"\nicon = \"icon\\WMNumberPicker.bmp\"\n\n self{\n\n     attr{\n         name = app.npv_ShowDivider\n         shown_name = \"显示分割线\"\n         desc = \"是否显示多个选项之间的分隔线\"\n         data_type = boolean\n\n     }\n\n     attr{\n         name = app.npv_DividerColor\n         shown_name = \"分割线颜色\"\n         desc = \"设置多个选项之间的分割线颜色\"\n         data_type = string\n         detail_type = color\n     }\n\n\n     attr{\n         name = app.npv_ShownCount\n         shown_name = \"显示数量\"\n         desc = \"设置选择器显示选项数量\"\n         data_type = int\n     }\n\n     attr{\n         name = app.npv_TextSizeNormal\n         shown_name = \"正常文本尺寸\"\n         data_type = double\n         detail_type = font_size\n     }\n\n     attr{\n         name = app.npv_TextSizeSelected\n         shown_name = \"选中文本尺寸\"\n         data_type = double\n         detail_type = font_size\n     }\n\n     attr{\n         name = app.npv_TextColorNormal\n         shown_name = \"正常文本颜色\"\n         desc = \"正常选项(未选中)文本颜色\"\n         data_type = string\n         detail_type = color\n     }\n\n     attr{\n         name = app.npv_TextColorSelected\n         shown_name = \"选中文本颜色\"\n         desc = \"选中选项(选中)文本颜色\"\n         data_type = string\n         detail_type = color\n     }\n\n     attr{\n         name = app.npv_WrapSelectorWheel\n         shown_name = \"循环滚动\"\n         data_type = boolean\n     }\n\n     attr{\n         name = app.npv_HintText\n         shown_name = \"说明文本\"\n         desc = \"设置选项说明文本\"\n         data_type = string\n     }\n\n     attr{\n         name = app.npv_TextColorHint\n         shown_name = \"说明文本颜色\"\n         desc = \"设置说明文本(选项右侧)文本颜色\"\n         data_type = string\n         detail_type = color\n     }\n\n\n     attr{\n         name = app.npv_TextSizeHint\n         shown_name = \"说明文本尺寸\"\n         desc = \"设置说明文本(选项右侧)文本尺寸\"\n         data_type = double\n         detail_type = font_size\n     }\n\n     attr{\n         name = app.npv_MarginStartOfHint\n         shown_name = \"说明间距\"\n         desc = \"设置说明文本与选项之间的距离\"\n         data_type = double\n         detail_type = dim\n     }\n\n}"
+        @安卓.外部库 = "libs\\NumberPickerView-1.2.0.aar">
+{
+
+    # @ @m<DEFINE_CONTROL2> (高级数字选择器, NumberPickerView, cn.carbswang.android.numberpickerview.library.NumberPickerView)
+    # 事件------
+
+    方法 选项被改变 <公开 定义事件 类型 = 整数 注释 = "当数字选择器选项被改变后,将触发本事件.">
+    参数 旧选择索引 <类型 = 整数 注释 = "上一次选项索引.">
+    参数 新选择索引 <类型 = 整数 注释 = "当前选项索引.">
+
+    方法 滚动状态被改变 <公开 定义事件 类型 = 整数 注释 = "当数字选择器滚动状态被改变后,将会立即触发本事件.">
+    参数 当前状态 <类型 = 整数 注释 = "0=已停止滚动" 注释 = "1=正在触摸滚动" 注释 = "2=正在滚动,此滚动状态为扫动触发.">
+
+    # 读写属性------
+
+    方法 扫动摩擦力 <公开 属性写 注释 = "  设置当手指在数字选择器上扫动时所应用的摩擦力,此系数越大,扫动时摩擦" 注释 = "力越大,所能滚动距离,也就越短.">
+    参数 摩擦力系数 <类型 = 小数 注释 = "提供所欲设置的摩擦力系数" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setFriction (((float)@<摩擦力系数>) * android.view.ViewConfiguration.get(GetNumberPickerView ().getContext ()).getScrollFriction() ))
+    }
+
+    方法 最大值 <公开 属性读 类型 = 整数 注释 = "取得当前\"数字选择器\"可上滚到的最大数值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNumberPickerView ().getMaxValue ()
+    }
+
+    方法 最大值 <公开 属性写 注释 = "设置当前\"数字选择器\"可上滚到的最大数值">
+    参数 设置值 <类型 = 整数 注释 = "欲设置的最大值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setMaxValue (@<设置值>))
+    }
+
+    方法 最小值 <公开 属性读 类型 = 整数 注释 = "取得当前\"数字选择器\"可下滚到的最小数值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNumberPickerView ().getMinValue ()
+    }
+
+    方法 最小值 <公开 属性写 注释 = "设置当前\"数字选择器\"可下滚到的最小数值">
+    参数 设置值 <类型 = 整数 注释 = "欲设置的最小值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setMinValue(@<设置值>))
+    }
+
+    方法 当前值 <公开 属性读 类型 = 整数 注释 = "取得数字选择器的当前显示数值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNumberPickerView ().getValue ()
+    }
+
+    方法 当前值 <公开 属性写 注释 = "设置数字选择器的当前显示数值">
+    参数 设置值 <类型 = 整数 注释 = "欲设置值不得大于\"最大值\",不得小于最小值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setValue (@<设置值>))
+    }
+
+    方法 循环滚动 <公开 属性写 注释 = "设置数字选择器是否可以循环滚动">
+    参数 是否循环滚动 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setWrapSelectorWheel (@<是否循环滚动>))
+    }
+
+    方法 循环滚动 <公开 属性读 类型 = 逻辑型 注释 = "取得数字选择器是否可以循环滚动" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNumberPickerView ().getWrapSelectorWheel ()
+    }
+
+    方法 提示文本 <公开 属性写 注释 = "设置数组选择器选项右侧的提示文本内容.">
+    参数 所欲设置文本内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setHintText (@<所欲设置文本内容>))
+    }
+
+    方法 提示文本颜色 <公开 属性写 注释 = "设置数字选择器选项右侧的提示文本颜色." @值细节类型 = 颜色>
+    参数 所欲设置文本颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setHintTextColor (@<所欲设置文本颜色>))
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置正常情况下(未选中)选项文本颜色." @值细节类型 = 颜色>
+    参数 所欲设置文本颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setNormalTextColor (@<所欲设置文本颜色>))
+    }
+
+    方法 选中文本颜色 <公开 属性写 注释 = "设置选中后的文本颜色." @值细节类型 = 颜色>
+    参数 所欲设置文本颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setSelectedTextColor (@<所欲设置文本颜色>))
+    }
+
+    方法 分隔条颜色 <公开 属性写 注释 = "设置数字选择器选项之间的分隔条颜色." 注释 = "如果本属性被设为0,则不会显示分隔条." @值细节类型 = 颜色>
+    参数 所欲设置颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setDividerColor (@<所欲设置颜色>))
+    }
+
+    方法 文本字体 <公开 属性写 注释 = "设置选项文本字体.">
+    参数 所欲设置字体 <类型 = 字体类 注释 = "所欲设置的字体对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setContentTextTypeface (@<所欲设置字体>))
+    }
+
+    方法 提示文本字体 <公开 属性写 注释 = "设置选项文本字体.">
+    参数 所欲设置字体 <类型 = 字体类 注释 = "所欲设置的字体对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetNumberPickerView ().setHintTextTypeface (@<所欲设置字体>))
+    }
+
+    # 普通方法------
+
+    方法 停止滚动 <公开 注释 = "停止当前数字选择器的滚动行为.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetNumberPickerView ().stopScrolling ())
+    }
+
+    方法 平滑滚动 <公开 注释 = "设置数组选择器从指定索引滚动至目标索引,其滚动过程为平滑滚动.">
+    参数 起始滚动索引 <类型 = 整数 注释 = "起始滚动的索引,如果本参数为-1,则默认从当前值开始滚动." @常量参数 = 真>
+    参数 所欲滚动至目标索引 <类型 = 整数 注释 = "所欲滚动至选项索引,此值不可为空." @常量参数 = 真>
+    参数 是否触发事件 <类型 = 逻辑型 注释 = "设置是否在滚动完毕之后,立即触发事件\"选项被改变\"." @常量参数 = 真 @默认值 = 假>
+    {
+        如果 (起始滚动索引 == -1)
+        {
+            @ @m<RUN_UI_ACTION> ( GetNumberPickerView ().smoothScrollToValue (@<所欲滚动至目标索引>, @<是否触发事件>))
+        }
+        否则
+        {
+            @ @m<RUN_UI_ACTION> ( GetNumberPickerView ().smoothScrollToValue (@<起始滚动索引>, @<所欲滚动至目标索引>, @<是否触发事件>))
+        }
+    }
+
+    方法 置文本数组 <公开 注释 = "设置一组文本数组数据到数字选择器中.">
+    参数 所欲设置文本数组 <类型 = "文本型 []" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetNumberPickerView ().setDisplayedValues (@<所欲设置文本数组>))
+    }
+
+    方法 取文本数组 <公开 类型 = "文本型 []" 注释 = "返回由\"置文本数组\"设置的数组数据" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetNumberPickerView ().getDisplayedValues ()
+    }
+
+    # 本地代码------
+    # @ protected void OnInitView (android.content.Context context, Object objInitData) {
+    # @     super.OnInitView (context, objInitData);
+    # @     GetNumberPickerView ().setOnValueChangedListener (new cn.carbswang.android.numberpickerview.library.NumberPickerView.OnValueChangeListener () {
+    # @         @Override
+    # @         public void onValueChange(cn.carbswang.android.numberpickerview.library.NumberPickerView picker, int oldVal, int newVal) {
+    # @             @<选项被改变> (oldVal, newVal);
+    # @         }
+    # @     });
+    #
+    # @     GetNumberPickerView ().setOnScrollListener (new cn.carbswang.android.numberpickerview.library.NumberPickerView.OnScrollListener  () {
+    # @         @Override
+    # @         public void onScrollStateChange (cn.carbswang.android.numberpickerview.library.NumberPickerView view, int scrollState) {
+    # @             @<滚动状态被改变> (scrollState);
+    # @         }
+    # @     });
+    # @ }
+}

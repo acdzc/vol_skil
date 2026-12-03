@@ -1,0 +1,265 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件
+
+类 九宫格图片框 <公开 基础类 = 图片框 注释 = "\"九宫格图片列表\"组件中用于显示图片的图片框组件,本组件可以在图片上显示数字内容." 折叠 编辑时信息 = "9DFF6, 0, 0, 0"
+        @文档 = "category = \"窗口组件\"" @安卓.窗口组件.布局配置 = "native_class = com.lzy.ninegrid.NineGridViewWrapper" @强制依赖 = "九宫格图片列表">
+{
+
+    # @ @m<DEFINE_CONTROL2> (九宫格图片框, NineGridViewWrapper, com.lzy.ninegrid.NineGridViewWrapper)
+
+    方法 更多数量 <公开 属性读 类型 = 整数 注释 = "读取显示在图片上的更多数量文本" @禁止流程检查 = 真>
+    {
+        @ return GetNineGridViewWrapper().getMoreNum();
+    }
+
+    方法 更多数量 <公开 属性写 注释 = "设置显示在图片上的更多数量文本" "">
+    参数 数量 <类型 = 整数>
+    {
+        @ GetNineGridViewWrapper().setMoreNum(@<数量>);
+    }
+
+    方法 遮罩颜色 <公开 属性读 类型 = 整数 注释 = "读取遮罩图片使用的颜色" @禁止流程检查 = 真>
+    {
+        @ return GetNineGridViewWrapper().getMaskColor();
+    }
+
+    方法 遮罩颜色 <公开 属性写 注释 = "设置遮罩图片使用的颜色" @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数>
+    {
+        @ GetNineGridViewWrapper().setMaskColor(@<颜色>);
+    }
+
+    方法 文本颜色 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetNineGridViewWrapper().getTextColor();
+    }
+
+    方法 文本颜色 <公开 属性写 @值细节类型 = 颜色>
+    参数 颜色 <类型 = 整数>
+    {
+        @ GetNineGridViewWrapper().setTextColor(@<颜色>);
+    }
+
+    方法 文本字体尺寸 <公开 属性读 类型 = 小数 @禁止流程检查 = 真>
+    {
+        @ return (double)GetNineGridViewWrapper().getTextSize();
+    }
+
+    方法 文本字体尺寸 <公开 属性写>
+    参数 尺寸 <类型 = 小数>
+    {
+        @ GetNineGridViewWrapper().setTextSize((float)@<尺寸>);
+    }
+}
+
+类 九宫格图片列表 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"创世魂\"封装." 注释 = "本类仅用作快速实现类似QQ空间,微信朋友圈,微博主页等展示图片的九宫格控件."
+        注释 = "开源地址:https://github.com/jeasonlzy/NineGridView" 编辑时信息 = "FAFF0, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.外部库 = "lib\\ninegridview-0.2.1.aar" @安卓.外部库 = "..\\ctrl_photo_view\\lib\\photoView-2.0.0.jar" @强制依赖 = "兼容系列基础类"
+        @安卓.编译时系统需求 = 28
+        @安卓.窗口组件.布局配置 = "native_class = com.lzy.ninegrid.NineGridView\nicon = \"icon\\icon.bmp\"\nhelper = \"layout_helper.LinearLayout.1\"\ncategory = \"扩展组件\"\n\nself\n{\n  \n\n    attr\n    {\n        name = app.ngv_singleImageSize\n        shown_name = \"单图尺寸\"\n        desc = \"只显示一张图片时的最大图片大小.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n    attr\n    {\n        name = app.ngv_singleImageRatio\n        shown_name = \"单图宽高比\"\n        desc = \"只显示一张图片时图片宽高比.\\r\\n\"\n        data_type = double\n    }\n   attr\n    {\n        name = app.ngv_gridSpacing\n        shown_name = \"图片间距\"\n        desc = \"网格显示图片时，图片之间的间距，默认3dp.\\r\\n\"\n        data_type = double\n        detail_type = dim\n    }\n   attr\n    {\n        name = app.ngv_maxSize\n        shown_name = \"最大显示数量\"\n        desc = \"设置显示图片数量,默认最大9张.\\r\\n\"\n        data_type = int\n    }\n\n\n    attr\n    {\n        name =  app.ngv_mode\n        shown_name = \"显示模式\"\n        desc = \"设置九宫格图片的显示模式\"\n        data_type = string\n        detail_type = enum\n\n        item\n        {\n            name = fill\n            shown_name = \"顺序显示\"\n            desc = \"按照添加顺序依次显示\"\n        }\n\n        item\n        {\n            name = grid\n            shown_name = \"宫格显示\"\n            desc = \"显示4张图片时采用2*2的布局\"\n        }\n\n    }\n\n}">
+{
+
+    # @begin 
+    # @m<DEFINE_CONTROL2> (九宫格图片列表, NineGridView, com.lzy.ninegrid.NineGridView)
+    # public static @dt<九宫格图片列表> GetToNineGridView (com.lzy.ninegrid.NineGridView view) {
+    #   @m<ToVolview>(view,@dt<九宫格图片列表>)
+    # }
+    # @end
+
+    方法 适配器 <公开 属性写 注释 = "设置适配器">
+    参数 适配器对象 <类型 = 九宫格图片适配器基础类>
+    {
+        @ GetNineGridView().setAdapter(@<适配器对象>);
+    }
+
+    方法 图片间距 <公开 属性写>
+    参数 间距 <类型 = 整数>
+    {
+        @ GetNineGridView().setGridSpacing(@<间距>);
+    }
+
+    方法 单图尺寸 <公开 属性写 注释 = "设置只有一张图片时的尺寸">
+    参数 尺寸 <类型 = 整数>
+    {
+        @ GetNineGridView().setSingleImageSize(@<尺寸>);
+    }
+
+    方法 单图宽高比 <公开 属性写 注释 = "设置只有一张图片时的宽高比">
+    参数 宽高比 <类型 = 单精度小数>
+    {
+        @ GetNineGridView().setSingleImageRatio(@<宽高比>);
+    }
+
+    方法 最大图片数量 <公开 属性写>
+    参数 数量 <类型 = 整数>
+    {
+        @ GetNineGridView().setMaxSize(@<数量>);
+    }
+
+    方法 最大图片数量 <公开 属性读 类型 = 整数 @禁止流程检查 = 真>
+    {
+        @ return GetNineGridView().getMaxSize();
+    }
+
+    方法 置加载器 <公开 静态 @嵌入式方法 = "">
+    参数 加载器 <类型 = 九宫格图片加载基础类>
+    {
+        @ com.lzy.ninegrid.NineGridView.setImageLoader((com.lzy.ninegrid.NineGridView.ImageLoader)@<加载器>)
+    }
+}
+
+类 九宫格图片加载基础类 <公开 注释 = "用于构造九宫图图片加载器" 折叠 @文档 = "category = \"辅助类\""
+        @java.后缀文本 = "implements com.lzy.ninegrid.NineGridView.ImageLoader">
+{
+
+    # @begin
+    # @Override public void onDisplayImage(android.content.Context context, android.widget.ImageView imageView, String url) {
+    #     @<显示图片>(context,@dt<图片框>.GetToImageView(imageView),url);
+    #  }
+    # @Override public android.graphics.Bitmap getCacheImage(String url) {
+    #     return @<显示缓存图片>(url);
+    #  }
+    # @end
+
+    方法 显示图片 <公开 注释 = "用于构造九宫格图片显示" @虚拟方法 = 可覆盖>
+    参数 当前环境 <类型 = 安卓环境>
+    参数 图片框组件 <类型 = 图片框 注释 = "九宫格中的图片框组件">
+    参数 地址 <类型 = 文本型 注释 = "图片加载地址">
+
+    方法 显示缓存图片 <公开 类型 = 位图类 注释 = "用于显示换成图片" @虚拟方法 = 可覆盖>
+    参数 地址 <类型 = 文本型 注释 = "图片加载地址">
+    {
+        返回 (空对象)
+    }
+}
+
+类 九宫格图片适配器 <公开 注释 = "使用此适配器,内部实现了一个单击九宫格图片可以实现图片预览的效果." 注释 = "如果不想要此效果可以继承\"九宫格图片适配器基础类\"覆盖\"图片被单击\"方法即可." 折叠
+        @文档 = "category = \"辅助类\"" @禁止创建对象 = 真 @别名 = "com.lzy.ninegrid.NineGridViewAdapter">
+{
+    方法 创建 <公开 静态 类型 = 九宫格图片适配器基础类 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 图片信息 <类型 = 九宫格图片列表类>
+    {
+        @ new com.lzy.ninegrid.preview.NineGridViewClickAdapter(@<所处窗口>,@<图片信息>)
+    }
+}
+
+类 九宫格图片适配器基础类 <公开 @文档 = "category = \"辅助类\"" @别名 = "com.lzy.ninegrid.NineGridViewAdapter">
+
+类 九宫格图片自定义适配器 <公开 基础类 = 九宫格图片适配器基础类 注释 = "用于自定义九宫格图片适配器" @文档 = "category = \"辅助类\"" @禁止创建对象 = 真
+        "//@java.后缀文本" = "extends com.lzy.ninegrid.NineGridViewAdapter">
+{
+
+    # @begin
+    # public @sn<current_class>(android.content.Context context, @dt<九宫格图片列表类> imageInfo) {  super(context, imageInfo);}
+    # @Override protected void onImageItemClick(android.content.Context context, com.lzy.ninegrid.NineGridView nineGridView, int index, @dt<九宫格图片列表类> imageInfo)  {
+    #     @<图片被单击>((@dt<安卓窗口>)context,@dt<九宫格图片列表>.GetToNineGridView(nineGridView),index,imageInfo);
+    #  }
+    #  @Override protected android.widget.ImageView generateImageView(android.content.Context context) {
+    #     @dt<九宫格返回图片框> RimageView = new @dt<九宫格返回图片框>();
+    #     if(@<生成图片方式>((@dt<安卓窗口>)context,RimageView) == 1){ return RimageView.m_NineGridViewWrapper.GetNineGridViewWrapper(); }
+    #      com.lzy.ninegrid.NineGridViewWrapper imageView = new com.lzy.ninegrid.NineGridViewWrapper((@dt<安卓窗口>)context);
+    #      imageView.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+    #      imageView.setImageResource(@<资源反射工具类.取可绘制资源ID>("ic_default_color"));
+    #      return @dt<图片框>.GetToImageView(imageView).GetImageView();
+    #  }
+    # @end
+
+    方法 创建 <公开 静态 类型 = 九宫格图片自定义适配器 折叠 @嵌入式方法 = "">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 图片信息 <类型 = 九宫格图片列表类>
+    {
+        @ new @dt<九宫格图片自定义适配器>(@<所处窗口>,@<图片信息>)
+    }
+
+    方法 取图片列表 <公开 静态 类型 = 九宫格图片列表类 折叠 @禁止流程检查 = 真>
+    参数 当前对象 <类型 = 九宫格图片自定义适配器>
+    {
+        @ return @<当前对象>.getImageInfo();
+    }
+
+    方法 生成图片方式 <公开 定义事件 类型 = 整数 注释 = "生成图片框容器的方式,默认点击图片后,图片会有蒙板效果." 注释 = "添加本事件并返回1可以自定义效果,否则使用默认效果.">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 欲返回的组件 <类型 = 九宫格返回图片框>
+
+    方法 图片被单击 <公开 定义事件 类型 = 整数 注释 = "如果要实现图片点击的逻辑,添加本事件即可.">
+    参数 所处窗口 <类型 = 安卓窗口>
+    参数 当前组件 <类型 = 九宫格图片列表>
+    参数 图片索引 <类型 = 整数>
+    参数 图片信息列表 <类型 = 九宫格图片列表类>
+}
+
+类 九宫格返回图片框 <公开 @文档 = "category = \"辅助类\"">
+{
+    变量 图片框 <公开 参考 类型 = 九宫格图片框 @输出名 = "m_NineGridViewWrapper">
+}
+
+类 九宫格图片信息类 <公开 折叠 @文档 = "category = \"辅助类\"" @别名 = "com.lzy.ninegrid.ImageInfo">
+{
+    方法 图片宽度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 九宫格图片信息类>
+    {
+        @ @<当前对象>.imageViewWidth
+    }
+
+    方法 图片宽度 <公开 静态 属性写>
+    参数 当前对象 <类型 = 九宫格图片信息类>
+    参数 宽度 <类型 = 整数>
+    {
+        @ @<当前对象>.imageViewWidth = @<宽度>;
+    }
+
+    方法 图片高度 <公开 静态 属性读 类型 = 整数 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 九宫格图片信息类>
+    {
+        @ @<当前对象>.imageViewHeight
+    }
+
+    方法 图片高度 <公开 静态 属性写>
+    参数 当前对象 <类型 = 九宫格图片信息类>
+    参数 高度 <类型 = 整数>
+    {
+        @ @<当前对象>.imageViewHeight = @<高度>;
+    }
+
+    方法 原图地址 <公开 静态 属性读 类型 = 文本型 折叠 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 九宫格图片信息类>
+    {
+        @ @<当前对象>.bigImageUrl
+    }
+
+    方法 原图地址 <公开 静态 属性写 折叠>
+    参数 当前对象 <类型 = 九宫格图片信息类>
+    参数 地址 <类型 = 文本型>
+    {
+        @ @<当前对象>.bigImageUrl = @<地址>;
+    }
+
+    方法 缩略图地址 <公开 静态 属性读 类型 = 文本型 @嵌入式方法 = "">
+    参数 当前对象 <类型 = 九宫格图片信息类>
+    {
+        @ @<当前对象>.thumbnailUrl
+    }
+
+    方法 缩略图地址 <公开 静态 属性写>
+    参数 当前对象 <类型 = 九宫格图片信息类>
+    参数 地址 <类型 = 文本型>
+    {
+        @ @<当前对象>.thumbnailUrl = @<地址>;
+    }
+}
+
+# 列表类--
+
+类 九宫格图片集合类 <公开 基础类 = 集合模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "九宫格图片信息类,九宫格图片枚举器类">
+
+类 九宫格图片数据集类 <公开 基础类 = 数据集模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "九宫格图片信息类,九宫格图片集合类">
+
+类 九宫格图片枚举器类 <公开 基础类 = 枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "九宫格图片信息类">
+
+类 九宫格图片列表类 <公开 基础类 = 列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "九宫格图片信息类, 九宫格图片集合类, 九宫格图片列表枚举器类">
+
+类 九宫格图片列表枚举器类 <公开 基础类 = 列表枚举器模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "九宫格图片信息类, 九宫格图片枚举器类">
+
+类 九宫格图片数组类 <公开 基础类 = 数组列表模板类 @文档 = "category = \"辅助类.列表\"" @模板实现类 = "九宫格图片信息类, 九宫格图片列表类">

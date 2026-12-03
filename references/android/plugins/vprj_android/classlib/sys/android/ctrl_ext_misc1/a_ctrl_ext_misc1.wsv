@@ -1,0 +1,2828 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.杂类1 <注释 = "提供一系列的杂类窗口组件">
+
+类 高级选择夹 <公开 基础类 = 横向滚动容器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类可配合视图容器,实现高级选择夹标签联动多个布局以切换画面." 注释 = "具体实现效果请查看本类例程."
+        注释 = "开源地址：https://github.com/H07000223/FlycoTabLayout" 折叠 编辑时信息 = "19553C, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.flyco.tablayout.SlidingTabLayout\nicon = \"icon\\SlidingTabLayout.bmp\"\nadd_child_disabled = true\ncategory = \"扩展组件\"\nself\n{\n\n   attr{\n      name = app.tl_indicator_color\n      shown_name = \"指示器颜色\"\n      desc = \"用于设置指示器颜色.\"\n      data_type = string\n\tdetail_type = color\n   }\n\n  attr{\n      name = app.tl_indicator_height\n      shown_name = \"指示器高度\"\n      desc = \"用于设置指示器高度.\"\n      data_type = double\n      detail_type = dim\n   }\n\n  attr{\n      name = app.tl_indicator_width\n      shown_name = \"指示器宽度\"\n      desc = \"用于设置指示器宽度.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_width_equal_title\n      shown_name = \"指示器对齐标签宽度\"\n      desc = \"用于设置指示器对齐标签宽度.\"\n      data_type = boolean\n   }\n\n\n\n  attr{\n      name = app.tl_indicator_margin_left\n      shown_name = \"指示器左外边距\"\n      desc = \"用于设置指示器左边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_margin_top\n      shown_name = \"指示器顶外边距\"\n      desc = \"用于设置指示器顶边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_margin_right\n      shown_name = \"指示器右外边距\"\n      desc = \"用于设置指示器右边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_margin_bottom\n      shown_name = \"指示器底外边距\"\n      desc = \"用于设置指示器底边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_corner_radius\n      shown_name = \"指示器圆角度数\"\n      desc = \"用于设置指示器圆角度数.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_gravity\n      shown_name = \"指示器对齐方式\"\n      desc = \"用于设置指示器对齐方式.\"\n       data_type = string\n        detail_type = enum\n    item\n        {\n            name = TOP\n            shown_name = \"顶对齐\"\n        }\n\n        item\n        {\n            name = BOTTOM\n            shown_name = \"底对齐\"\n        }\n\n   }\n  attr{\n       name = app.tl_indicator_style\n       shown_name = \"指示器样式\"\n       desc = \"用于设置指示器样式.\"\n       data_type = string\n        detail_type = enum\n     item\n        {\n            name = NORMAL\n            shown_name = \"常规线条\"\n        }\n\n        item\n        {\n            name = TRIANGLE\n            shown_name = \"三角形\"\n        }\n      item\n        {\n            name = BLOCK\n            shown_name = \"背景色块\"\n        }\n\n   }\n\n  attr{\n      name = app.tl_underline_color\n      shown_name = \"下划线颜色\"\n      desc = \"用于设置下划线颜色.\"\n      data_type = string\n\tdetail_type = color\n   }\n attr{\n      name = app.tl_underline_height\n      shown_name = \"下划线高度\"\n      desc = \"设置下划线高度\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_underline_gravity\n      shown_name = \"下划线对齐方式\"\n      desc = \"用于设置下划线对齐方式.\"\n       data_type = string\n        detail_type = enum\n    item\n        {\n            name = TOP\n            shown_name = \"顶对齐\"\n        }\n\n        item\n        {\n            name = BOTTOM\n            shown_name = \"底对齐\"\n        }\n   }\n\n attr{\n      name = app.tl_divider_color\n      shown_name = \"分割线颜色\"\n      desc = \"设置分割线颜色\"\n      data_type = string\n\tdetail_type = color\n   }\n attr{\n      name = app.tl_divider_width\n      shown_name = \"分割线宽度\"\n      desc = \"设置分割线宽度\"\n      data_type = double\n      detail_type = dim\n   }\n\n attr{\n      name = app.tl_divider_padding\n      shown_name = \"分割线上下内边距\"\n      desc = \"设置分割线上边和下面的内边距\"\n      data_type = double\n      detail_type = dim\n   }\n attr{\n      name = app.tl_tab_padding\n      shown_name = \"标签左右内边距\"\n      desc = \"设置标签左右内边距\"\n      data_type = double\n      detail_type = dim\n   }\n\n attr{\n      name = app.tl_tab_space_equal\n      shown_name = \"标签空间平等\"\n      desc = \"设置高级选择夹标签是否平分所有可布局空间\"\n      data_type = boolean\n   }\nattr{\n      name = app.tl_tab_width\n      shown_name = \"标签宽度\"\n      desc = \"设置标签固定宽度\"\n      data_type = double\n      detail_type = dim\n   }\n\nattr{\n      name = app.tl_textSelectColor\n      shown_name = \"现行选中文本颜色\"\n      desc = \"选中标签后的文本颜色\"\n     data_type = string\n\tdetail_type = color\n   }\nattr{\n      name = app.tl_textUnselectColor\n      shown_name = \"未选中文字颜色\"\n      desc = \"设置标签未选中文字颜色\"\n      data_type = string\n\tdetail_type = color\n   }\nattr{\n      name = app.tl_textsize\n      shown_name = \"字体大小\"\n      desc = \"设置标签字体大小\"\n      data_type = double\n      detail_type = font_size\n   }\nattr{\n      name = app.tl_textBold\n      shown_name = \"文字加粗\"\n      desc = \"设置标题文字加粗风格\"\n      data_type = string\n       detail_type = enum\n    item\n        {\n            name = NONE\n            shown_name = \"不设置\"\n        }\n\n        item\n        {\n            name = SELECT\n            shown_name = \"选择后加粗\"\n        }\n         item\n        {\n            name = BOTH\n            shown_name = \"加粗\"\n        }\n    \n   }\nattr{\n      name = app.tl_textAllCaps\n      shown_name = \"文本大写\"\n      desc = \"设置所有字母大写\"\n      data_type = boolean\n   }\n\n\n}"
+        @java.导入 = "com.flyco.tablayout.SlidingTabLayout" "//@java.外部源文件" = "sliding_tab\\java\\OnTabSelectListener.java"
+        "//@java.外部源文件" = "sliding_tab\\java\\SlidingTabLayout.java" "//@安卓.外部资源" = "sliding_tab\\res"
+        @安卓.外部库 = "sliding_tab\\flycoTabLayout-3.0.0.aar" @强制依赖 = "兼容系列基础类">
+{
+
+    # @ @m<DEFINE_CONTROL> (高级选择夹, SlidingTabLayout)
+    # 属性 ---
+
+    方法 现行选中项 <公开 属性读 类型 = 整数 注释 = "获取当前高级选择夹的现行选中索引." 返回值注释 = "返回选中索引值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingTabLayout().getCurrentTab()
+    }
+
+    方法 现行选中项 <公开 属性写 注释 = "设置当前高级选择夹的现行选中索引." 注释 = "注意:本方法将默认提供画面切换过渡动画,如想自己定义是否显示动画,请使用 \"设置现行选中项()\" 方法.">
+    参数 索引 <类型 = 整数 注释 = "提供所欲设置选中的索引." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setCurrentTab(@<索引>) )
+    }
+
+    方法 标签内边距 <公开 属性写 注释 = "设置高级选择夹标签内边距大小.">
+    参数 内边距 <类型 = 小数 注释 = "提供所欲设置内边距." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setTabPadding((float)@<内边距>) )
+    }
+
+    方法 标签内边距 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹标签内边距大小." 返回值注释 = "返回标签的内边距" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getTabPadding()
+    }
+
+    方法 指示器对齐标签宽度 <公开 属性写 注释 = "设置高级选择夹的指示器是否跟随标签的宽度(宽度保持一致).">
+    参数 是否跟随 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setIndicatorWidthEqualTitle(@<是否跟随>) )
+    }
+
+    方法 标签空间平等 <公开 属性写 注释 = "设置高级选择夹标签是否平分所有可布局空间.">
+    参数 是否平等 <类型 = 逻辑型 注释 = "欲平分则提供真,否则提供假." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setTabSpaceEqual(@<是否平等>) )
+    }
+
+    方法 标签空间平等 <公开 属性读 类型 = 逻辑型 注释 = "获取高级选择夹标签是否平分所有空间." 返回值注释 = "平分则返回真,否则假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingTabLayout().isTabSpaceEqual()
+    }
+
+    方法 标签宽度 <公开 属性写 注释 = "设置高级选择夹标签宽度值.">
+    参数 宽度 <类型 = 小数 注释 = "提供所欲设置宽度." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setTabWidth((float)@<宽度>) )
+    }
+
+    方法 标签宽度 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹标签宽度值." 返回值注释 = "返回标签宽度." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getTabWidth()
+    }
+
+    方法 指示器样式 <公开 属性写 注释 = "设置高级选择夹指示器样式,参考\"选择夹指示器样式\"中的常量值.">
+    参数 样式 <类型 = 整数 注释 = "提供所欲设置样式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setIndicatorStyle(@<样式>) )
+    }
+
+    方法 指示器样式 <公开 属性读 类型 = 整数 注释 = "获取高级选择夹指示器样式." 返回值注释 = "返回高级选择夹指示器样式." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingTabLayout().getIndicatorStyle()
+    }
+
+    方法 指示器颜色 <公开 属性写 注释 = "设置高级选择夹指示器颜色值.">
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setIndicatorColor(@<颜色>) )
+    }
+
+    方法 指示器颜色 <公开 属性读 类型 = 整数 注释 = "获取高级选择夹指示器颜色值." 返回值注释 = "返回指示器颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingTabLayout().getIndicatorColor()
+    }
+
+    方法 指示器高度 <公开 属性写 注释 = "设置高级选择夹指示器高度值.">
+    参数 高度 <类型 = 小数 注释 = "提供所欲设置指示器高度值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setIndicatorHeight((float)@<高度>) )
+    }
+
+    方法 指示器高度 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹指示器高度值" 返回值注释 = "返回指示器高度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getIndicatorHeight()
+    }
+
+    方法 指示器宽度 <公开 属性写 注释 = "设置高级选择夹指示器宽度值." 注释 = "注意:如果使用了指示器对齐标签宽度,最好就不要使用本方法设置宽度." 注释 = "否则将会出现指示器宽度与高级选择夹标签文本错位.">
+    参数 宽度 <类型 = 小数 注释 = "提供所欲设置指示器宽度值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setIndicatorWidth((float)@<宽度>) )
+    }
+
+    方法 指示器宽度 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹指示器宽度值" 返回值注释 = "返回指示器宽度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getIndicatorWidth()
+    }
+
+    方法 指示器圆角度数 <公开 属性写 注释 = "设置高级选择夹指示器圆角度数">
+    参数 圆角度数 <类型 = 小数 注释 = "提供所欲设置的圆角度数值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setIndicatorCornerRadius((float)@<圆角度数>) )
+    }
+
+    方法 指示器圆角度数 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹指示器圆角度数" 返回值注释 = "返回指示器圆角度数." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getIndicatorCornerRadius()
+    }
+
+    方法 指示器左外边距 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹指示器左外边距" 返回值注释 = "返回指示器左外边距,单位为像素." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getIndicatorMarginLeft()
+    }
+
+    方法 指示器右外边距 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹指示器右外边距" 返回值注释 = "返回指示器右外边距,单位为像素." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getIndicatorMarginRight()
+    }
+
+    方法 指示器上外边距 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹指示器上外边距" 返回值注释 = "返回指示器上外边距,单位为像素." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getIndicatorMarginTop()
+    }
+
+    方法 指示器下外边距 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹指示器下外边距" 返回值注释 = "返回指示器下外边距,单位为像素." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getIndicatorMarginBottom()
+    }
+
+    方法 指示器顶对齐 <公开 属性写 注释 = "设置高级选择夹指示器垂直对齐方式">
+    参数 是否顶对齐 <类型 = 逻辑型 注释 = "如果提供真则顶对齐,否则底部对齐." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setIndicatorGravity(@<是否顶对齐> ? 48 : 80) )
+    }
+
+    方法 下划线颜色 <公开 属性写 注释 = "设置高级选择夹当前的下划线颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setUnderlineColor(@<颜色>) )
+    }
+
+    方法 下划线颜色 <公开 属性读 类型 = 整数 注释 = "获取高级选择夹当前的下划线颜色" 返回值注释 = "返回下划线颜色值" @嵌入式方法 = "">
+    {
+        @ (int)@sn<this>.GetSlidingTabLayout().getUnderlineColor()
+    }
+
+    方法 下划线高度 <公开 属性写 注释 = "设置高级选择夹当前的下划线高度">
+    参数 高度 <类型 = 小数 注释 = "提供所欲设置下划线高度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setUnderlineHeight((float)@<高度>) )
+    }
+
+    方法 下划线高度 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹当前的下划线高度" 返回值注释 = "返回下划线高度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getUnderlineHeight()
+    }
+
+    方法 下划线顶对齐 <公开 属性写 注释 = "设置高级选择夹当前的下划线对齐方式">
+    参数 是否顶对齐 <类型 = 逻辑型 注释 = "如果提供真则顶对齐,否则底对齐." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setUnderlineGravity(@<是否顶对齐> ? 48 : 80) )
+    }
+
+    方法 分割线颜色 <公开 属性写 注释 = "设置高级选择夹当前的分割线颜色值">
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setDividerColor(@<颜色>) )
+    }
+
+    方法 分割线颜色 <公开 属性读 类型 = 整数 注释 = "获取高级选择夹当前的分割线颜色值" 返回值注释 = "返回颜色值" @嵌入式方法 = "">
+    {
+        @ (int)@sn<this>.GetSlidingTabLayout().getDividerColor()
+    }
+
+    方法 分割线宽度 <公开 属性写 注释 = "设置高级选择夹当前的分割线宽度">
+    参数 宽度 <类型 = 小数 注释 = "提供所欲设置的分割线宽度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setDividerWidth((float)@<宽度>) )
+    }
+
+    方法 分割线宽度 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹当前的分割线宽度" 返回值注释 = "返回分割线宽度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getDividerWidth()
+    }
+
+    方法 分割线内边距 <公开 属性写 注释 = "设置高级选择夹当前的分割线内边距大小">
+    参数 内边距 <类型 = 小数 注释 = "提供所欲设置内边距" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setDividerPadding((float)@<内边距>) )
+    }
+
+    方法 分割线内边距 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹当前的分割线内边距大小" 返回值注释 = "返回内边距大小" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getDividerPadding()
+    }
+
+    方法 字体大小 <公开 属性写 注释 = "设置高级选择夹标签当前的文字大小">
+    参数 大小 <类型 = 小数 注释 = "提供所欲设置大小" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setTextsize((float)@<大小>) )
+    }
+
+    方法 字体大小 <公开 属性读 类型 = 小数 注释 = "获取高级选择夹标签当前的文字大小" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSlidingTabLayout().getTextsize()
+    }
+
+    方法 现行选中文字颜色 <公开 属性写 注释 = "设置高级选择夹标签当前选择项的文字颜色">
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setTextSelectColor(@<颜色>) )
+    }
+
+    方法 现行选中文字颜色 <公开 属性读 类型 = 整数 注释 = "获取高级选择夹标签当前选择项的文字颜色" 返回值注释 = "返回颜色值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingTabLayout().getTextSelectColor()
+    }
+
+    方法 未选中文字颜色 <公开 属性写 注释 = "设置高级选择夹标签未选中的文字颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setTextUnselectColor(@<颜色>) )
+    }
+
+    方法 未选中文字颜色 <公开 属性读 类型 = 整数 注释 = "获取高级选择夹标签未选中的文字颜色" 返回值注释 = "返回颜色值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingTabLayout().getTextUnselectColor()
+    }
+
+    方法 文字加粗 <公开 属性写 注释 = "设置标题文字加粗风格">
+    参数 是否加粗 <类型 = 整数 注释 = "0:不加粗;1:选中加粗;2:加粗" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setTextBold(@<是否加粗>) )
+    }
+
+    方法 文字加粗 <公开 属性读 类型 = 整数 注释 = "获取标题文字加粗风格" 返回值注释 = "0:不加粗;1:选中加粗;2:加粗" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingTabLayout().getTextBold()
+    }
+
+    方法 文本大写 <公开 属性写 注释 = "设置标题文字大写.">
+    参数 是否大写 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setTextAllCaps(@<是否大写>) )
+    }
+
+    方法 标签单击切换 <公开 属性写 注释 = "设置标签是否支持单击切换页面,不设置默认为真.">
+    参数 是否支持 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setSnapOnTabClick(@<是否支持>) )
+    }
+
+    方法 标签数量 <公开 属性读 类型 = 整数 注释 = "获取当前高级选择夹所有标签数量." 返回值注释 = "返回当前高级选择夹所有标签数量." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSlidingTabLayout().getTabCount()
+    }
+
+    # 方法 ---
+
+    方法 更新数据 <公开 注释 = "用于更新当前显示,例如添加新标签后,需要调用本方法更新UI.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().notifyDataSetChanged() )
+    }
+
+    方法 标签选择监听 <公开 注释 = "设置本方法以接收标签被选择事件.">
+    参数 监听 <类型 = 逻辑型>
+    {
+        @ if (@<监听>){
+        @     com.flyco.tablayout.listener.OnTabSelectListener listener = new com.flyco.tablayout.listener.OnTabSelectListener(){
+        @     @Override public void onTabSelect(int position) { @<标签被选择>(position); } 
+        @     @Override public void onTabReselect(int position) { @<标签被重新选择>(position); } 
+        @     };
+        @     GetSlidingTabLayout().setOnTabSelectListener(listener);
+        @ }else{
+        @     GetSlidingTabLayout().setOnTabSelectListener(null);
+        @ }
+    }
+
+    方法 取指定标签组件 <公开 类型 = 文本框 注释 = "取高级选择夹组件内的标题标签对象" 返回值注释 = "返回文本框窗口组件." @禁止流程检查 = 真>
+    参数 索引 <类型 = 整数 注释 = "欲取组件在高级选择夹中的索引位置.">
+    {
+        @ return new @dt<文本框> (GetSlidingTabLayout().getTitleView(@<索引>).getContext(), GetSlidingTabLayout().getTitleView(@<索引>), null);
+    }
+
+    方法 设置现行选中项 <公开 注释 = "设置当前高级选择夹标签的现行选中索引">
+    参数 索引 <类型 = 整数 注释 = "欲设置选中的索引." @常量参数 = 真>
+    参数 过渡动画 <类型 = 逻辑型 注释 = "设置是否需要显示一个页面切换的过渡动画,提供真则显示." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setCurrentTab(@<索引>, @<过渡动画>) )
+    }
+
+    方法 设置指示器外边距 <公开 注释 = "设置高级选择夹指示器的外边距">
+    参数 左边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    参数 上边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    参数 右边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    参数 下边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setIndicatorMargin((float)@<左边距>, (float)@<上边距>, (float)@<右边距>, (float)@<下边距>) )
+    }
+
+    方法 关联视图容器 <公开 注释 = "  注意:此方法是关联页面的主要方法" 注释 = "  关联之前必须将欲关联的视图容器一切初始化完毕(例如设置视图容器的相应页面),而且"
+            注释 = "标题数组的下标必须等于视图容器所添加的页面数量,否则将出现不可预料的错误." @java.导入.安卓X忽略 = "android.support.v4.view.ViewPager"
+            @java.导入.安卓X = "androidx.viewpager.widget.ViewPager">
+    参数 容器 <类型 = 视图容器 注释 = "欲与高级选择夹组件关联的视图容器." 编辑时信息 = "4DFFB, 0, 0, 0" @常量参数 = 真>
+    参数 标题数组 <类型 = "文本型 []" 注释 = "欲欲视图容器页面相关联的所有标题,注意:数组成员必须等于所提供的页面数量." 编辑时信息 = "4DFFB, 0, 0, 0" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setViewPager((ViewPager)@<容器>.GetView(),@<标题数组>) )
+    }
+
+    方法 关联视图容器X <公开 注释 = "  注意:此方法是关联安卓X版本的视图容器." 注释 = "  关联之前必须将欲关联的视图容器一切初始化完毕(例如设置视图容器的相应页面),而且"
+            注释 = "标题数组的下标必须等于视图容器所添加的页面数量,否则将出现不可预料的错误." @java.导入.安卓X忽略 = "android.support.v4.view.ViewPager"
+            @java.导入.安卓X = "androidx.viewpager.widget.ViewPager">
+    参数 容器 <类型 = 视图容器X 注释 = "欲与高级选择夹组件关联的视图容器." 编辑时信息 = "23FFD, 0, 0, 0" @常量参数 = 真>
+    参数 标题数组 <类型 = "文本型 []" 注释 = "欲欲视图容器页面相关联的所有标题,注意:数组成员必须等于所提供的页面数量." 编辑时信息 = "23FFD, 0, 0, 0" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setViewPager((ViewPager)@<容器>.GetView(),@<标题数组>) )
+    }
+
+    方法 显示未读红点 <公开 注释 = "指定标签上显示未读红点">
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().showDot(@<标签索引>))
+    }
+
+    方法 隐藏未读消息 <公开 注释 = "隐藏指定标签的未读消息">
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().hideMsg(@<标签索引>))
+    }
+
+    方法 显示未读消息数 <公开 注释 = "在指定标签上显示未读消息数">
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    参数 消息数 <类型 = 整数 注释 = "提供显示的消息数" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().showMsg(@<标签索引>,@<消息数>))
+    }
+
+    方法 置未读消息数偏移 <公开 注释 = "设置未读消息偏移,原点为文字的右上角." 注释 = "当控件高度固定,消息提示位置易控制,显示效果佳.">
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    参数 左边距 <类型 = 小数 @常量参数 = 真>
+    参数 底边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSlidingTabLayout().setMsgMargin(@<标签索引>,(float)@<左边距>,(float)@<底边距>))
+    }
+
+    方法 取消息组件 <公开 类型 = 标签消息组件 注释 = "取出标签显示消息数的组件." @禁止流程检查 = 真>
+    参数 标签索引 <类型 = 整数>
+    {
+        @ return new @dt<标签消息组件> (GetSlidingTabLayout().getMsgView(@<标签索引>).getContext(), GetSlidingTabLayout().getMsgView(@<标签索引>), null);
+    }
+
+    # 事件 ---
+
+    方法 标签被选择 <公开 定义事件 类型 = 整数 注释 = "标签被选中将会响应该事件,前提是已经设置标签选中被监听.">
+    参数 索引 <类型 = 整数 注释 = "返回被选中标签索引值.">
+
+    方法 标签被重新选择 <公开 定义事件 类型 = 整数 注释 = "标签被二次选中将会响应该事件,前提是已经设置标签选中被监听.">
+    参数 索引 <类型 = 整数 注释 = "返回被二次选中标签索引值.">
+}
+
+类 分段选项卡 <公开 基础类 = 帧布局器 注释 = "本组件适合数量较小的导航选择(2-4个),轻量级导航组件." 注释 = "" 折叠 @java.导入 = "com.flyco.tablayout.SegmentTabLayout"
+        @安卓.窗口组件.布局配置 = "native_class = com.flyco.tablayout.SegmentTabLayout\nicon = \"icon\\SegmentTabLayout.bmp\"\nadd_child_disabled = true\ncategory = \"扩展组件\"\nself\n{\n\n   attr{\n      name = app.tl_indicator_color\n      shown_name = \"指示器颜色\"\n      desc = \"用于设置指示器颜色.\"\n      data_type = string\n\tdetail_type = color\n   }\n\n  attr{\n      name = app.tl_indicator_height\n      shown_name = \"指示器高度\"\n      desc = \"用于设置指示器高度.\"\n      data_type = double\n      detail_type = dim\n   }\n\n  attr{\n      name = app.tl_indicator_width\n      shown_name = \"指示器宽度\"\n      desc = \"用于设置指示器宽度.\"\n      data_type = double\n      detail_type = dim\n   }\n\n\n  attr{\n      name = app.tl_indicator_margin_left\n      shown_name = \"指示器左外边距\"\n      desc = \"用于设置指示器左边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_margin_top\n      shown_name = \"指示器顶外边距\"\n      desc = \"用于设置指示器顶边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_margin_right\n      shown_name = \"指示器右外边距\"\n      desc = \"用于设置指示器右边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_margin_bottom\n      shown_name = \"指示器底外边距\"\n      desc = \"用于设置指示器底边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_corner_radius\n      shown_name = \"指示器圆角度数\"\n      desc = \"用于设置指示器圆角度数.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_gravity\n      shown_name = \"指示器对齐方式\"\n      desc = \"用于设置指示器对齐方式.\"\n       data_type = string\n        detail_type = enum\n    item\n        {\n            name = TOP\n            shown_name = \"顶对齐\"\n        }\n\n        item\n        {\n            name = BOTTOM\n            shown_name = \"底对齐\"\n        }\n\n   }\n  attr{\n       name = app.tl_indicator_style\n       shown_name = \"指示器样式\"\n       desc = \"用于设置指示器样式.\"\n       data_type = string\n        detail_type = enum\n     item\n        {\n            name = NORMAL\n            shown_name = \"常规线条\"\n        }\n\n        item\n        {\n            name = TRIANGLE\n            shown_name = \"三角形\"\n        }\n      item\n        {\n            name = BLOCK\n            shown_name = \"背景色块\"\n        }\n\n   }\n  attr{\n      name = app.tl_indicator_anim_enable\n      shown_name = \"启用指示器动画\"\n      desc = \"设置指示器动画是否开启\"\n      data_type = boolean\n   }\n attr{\n      name = app.tl_indicator_anim_duration\n      shown_name = \"指示器动画持续时间\"\n      desc = \"设置指示器动画持续时间\"\n      data_type = int\n   }\n attr{\n      name = app.tl_indicator_bounce_enable\n      shown_name = \"启用指示器回弹效果\"\n      desc = \"设置指示器支持动画回弹效果\"\n      data_type = boolean\n   }\n  attr{\n      name = app.tl_underline_color\n      shown_name = \"下划线颜色\"\n      desc = \"用于设置下划线颜色.\"\n      data_type = string\n\tdetail_type = color\n   }\n attr{\n      name = app.tl_underline_height\n      shown_name = \"下划线高度\"\n      desc = \"设置下划线高度\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_underline_gravity\n      shown_name = \"下划线对齐方式\"\n      desc = \"用于设置下划线对齐方式.\"\n       data_type = string\n        detail_type = enum\n    item\n        {\n            name = TOP\n            shown_name = \"顶对齐\"\n        }\n\n        item\n        {\n            name = BOTTOM\n            shown_name = \"底对齐\"\n        }\n   }\n\n attr{\n      name = app.tl_divider_color\n      shown_name = \"分割线颜色\"\n      desc = \"设置分割线颜色\"\n      data_type = string\n\tdetail_type = color\n   }\n attr{\n      name = app.tl_divider_width\n      shown_name = \"分割线宽度\"\n      desc = \"设置分割线宽度\"\n      data_type = double\n      detail_type = dim\n   }\n\n attr{\n      name = app.tl_divider_padding\n      shown_name = \"分割线上下内边距\"\n      desc = \"设置分割线上边和下面的内边距\"\n      data_type = double\n      detail_type = dim\n   }\n attr{\n      name = app.tl_tab_padding\n      shown_name = \"标签左右内边距\"\n      desc = \"设置标签左右内边距\"\n      data_type = double\n      detail_type = dim\n   }\n\n attr{\n      name = app.tl_tab_space_equal\n      shown_name = \"标签空间平等\"\n      desc = \"设置高级选择夹标签是否平分所有可布局空间\"\n      data_type = boolean\n   }\nattr{\n      name = app.tl_tab_width\n      shown_name = \"标签宽度\"\n      desc = \"设置标签固定宽度\"\n      data_type = double\n      detail_type = dim\n   }\n\nattr{\n      name = app.tl_textSelectColor\n      shown_name = \"现行选中文本颜色\"\n      desc = \"选中标签后的文本颜色\"\n     data_type = string\n\tdetail_type = color\n   }\nattr{\n      name = app.tl_textUnselectColor\n      shown_name = \"未选中文字颜色\"\n      desc = \"设置标签未选中文字颜色\"\n      data_type = string\n\tdetail_type = color\n   }\nattr{\n      name = app.tl_textsize\n      shown_name = \"字体大小\"\n      desc = \"设置标签字体大小\"\n      data_type = double\n      detail_type = font_size\n   }\nattr{\n      name = app.tl_textBold\n      shown_name = \"文字加粗\"\n      desc = \"设置标题文字加粗风格\"\n      data_type = string\n       detail_type = enum\n    item\n        {\n            name = NONE\n            shown_name = \"不设置\"\n        }\n\n        item\n        {\n            name = SELECT\n            shown_name = \"选择后加粗\"\n        }\n         item\n        {\n            name = BOTH\n            shown_name = \"加粗\"\n        }\n    \n   }\n attr{\n      name = app.tl_textAllCaps\n      shown_name = \"文本大写\"\n      desc = \"设置所有字母大写\"\n      data_type = boolean\n   }\n  attr{\n      name = app.tl_bar_color\n      shown_name = \"背景颜色\"\n      desc = \"设置选项卡背景色\"\n        data_type = string\n        detail_type = color\n   }\n  attr{\n      name = app.tl_bar_stroke_color\n      shown_name = \"边框颜色\"\n      desc = \"设置选项卡边框颜色\"\n        data_type = string\n        detail_type = color\n   }\n  attr{\n      name = app.tl_bar_stroke_width\n      shown_name = \"边框宽度\"\n      desc = \"设置选项卡边框宽度\"\n        data_type = int\n   }\n}"
+        @文档 = "category = \"窗口组件\"" @强制依赖 = "高级选择夹">
+{
+
+    # @ @m<DEFINE_CONTROL> (分段选项卡, SegmentTabLayout)
+
+    方法 现行选中项 <公开 属性读 类型 = 整数 注释 = "获取当前选项卡的现行选中索引." 返回值注释 = "返回选中索引值" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSegmentTabLayout().getCurrentTab()
+    }
+
+    方法 现行选中项 <公开 属性写 注释 = "设置当前选项卡的现行选中索引." 折叠>
+    参数 索引 <类型 = 整数 注释 = "提供所欲设置选中的索引." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setCurrentTab(@<索引>) )
+    }
+
+    方法 标签内边距 <公开 属性写 注释 = "设置选项卡标签内边距大小." 折叠>
+    参数 内边距 <类型 = 小数 注释 = "提供所欲设置内边距." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setTabPadding((float)@<内边距>) )
+    }
+
+    方法 标签内边距 <公开 属性读 类型 = 小数 注释 = "获取选项卡标签内边距大小." 返回值注释 = "返回标签的内边距" 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getTabPadding()
+    }
+
+    方法 标签空间平等 <公开 属性写 注释 = "设置选项卡标签是否平分所有可布局空间." 折叠>
+    参数 是否平等 <类型 = 逻辑型 注释 = "欲平分则提供真,否则提供假." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setTabSpaceEqual(@<是否平等>) )
+    }
+
+    方法 标签空间平等 <公开 属性读 类型 = 逻辑型 注释 = "获取选项卡标签是否平分所有空间." 返回值注释 = "平分则返回真,否则假." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSegmentTabLayout().isTabSpaceEqual()
+    }
+
+    方法 标签宽度 <公开 属性写 注释 = "设置选项卡标签宽度值." 折叠>
+    参数 宽度 <类型 = 小数 注释 = "提供所欲设置宽度." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setTabWidth((float)@<宽度>) )
+    }
+
+    方法 标签宽度 <公开 属性读 类型 = 小数 注释 = "获取选项卡标签宽度值." 返回值注释 = "返回标签宽度." 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getTabWidth()
+    }
+
+    方法 指示器颜色 <公开 属性写 注释 = "设置选项卡指示器颜色值." 折叠 @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setIndicatorColor(@<颜色>) )
+    }
+
+    方法 指示器颜色 <公开 属性读 类型 = 整数 注释 = "获取选项卡指示器颜色值." 返回值注释 = "返回指示器颜色" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSegmentTabLayout().getIndicatorColor()
+    }
+
+    方法 指示器高度 <公开 属性写 注释 = "设置选项卡指示器高度值." 折叠>
+    参数 高度 <类型 = 小数 注释 = "提供所欲设置指示器高度值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setIndicatorHeight((float)@<高度>) )
+    }
+
+    方法 指示器高度 <公开 属性读 类型 = 小数 注释 = "获取选项卡指示器高度值" 返回值注释 = "返回指示器高度" 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getIndicatorHeight()
+    }
+
+    方法 指示器圆角度数 <公开 属性写 注释 = "设置选项卡指示器圆角度数" 折叠>
+    参数 圆角度数 <类型 = 小数 注释 = "提供所欲设置的圆角度数值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setIndicatorCornerRadius((float)@<圆角度数>) )
+    }
+
+    方法 指示器圆角度数 <公开 属性读 类型 = 小数 注释 = "获取选项卡指示器圆角度数" 返回值注释 = "返回指示器圆角度数." 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getIndicatorCornerRadius()
+    }
+
+    方法 指示器左外边距 <公开 属性读 类型 = 小数 注释 = "获取选项卡指示器左外边距" 返回值注释 = "返回指示器左外边距,单位为像素." 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getIndicatorMarginLeft()
+    }
+
+    方法 指示器右外边距 <公开 属性读 类型 = 小数 注释 = "获取选项卡指示器右外边距" 返回值注释 = "返回指示器右外边距,单位为像素." 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getIndicatorMarginRight()
+    }
+
+    方法 指示器上外边距 <公开 属性读 类型 = 小数 注释 = "获取选项卡指示器上外边距" 返回值注释 = "返回指示器上外边距,单位为像素." 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getIndicatorMarginTop()
+    }
+
+    方法 指示器下外边距 <公开 属性读 类型 = 小数 注释 = "获取选项卡指示器下外边距" 返回值注释 = "返回指示器下外边距,单位为像素." 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getIndicatorMarginBottom()
+    }
+
+    方法 指示器动画持续时间 <公开 属性写 注释 = "设置选项卡指示器动画持续时间,单位毫秒" 折叠>
+    参数 持续时间 <类型 = 长整数>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setIndicatorAnimDuration(@<持续时间>) )
+    }
+
+    方法 指示器动画持续时间 <公开 属性读 类型 = 长整数 注释 = "读取指示器动画持续时间" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSegmentTabLayout().getIndicatorAnimDuration()
+    }
+
+    方法 启用指示器动画 <公开 属性写 注释 = "设置选项卡指示器动画是否启用." 折叠>
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setIndicatorAnimEnable(@<是否启用>) )
+    }
+
+    方法 启用指示器动画 <公开 属性读 类型 = 逻辑型 注释 = "读取指示器动画是否启用" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSegmentTabLayout().isIndicatorAnimEnable()
+    }
+
+    方法 分割线颜色 <公开 属性写 注释 = "设置选项卡当前的分割线颜色值" 折叠>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setDividerColor(@<颜色>) )
+    }
+
+    方法 分割线颜色 <公开 属性读 类型 = 整数 注释 = "获取选项卡当前的分割线颜色值" 返回值注释 = "返回颜色值" 折叠 @嵌入式方法 = "">
+    {
+        @ (int)@sn<this>.GetSegmentTabLayout().getDividerColor()
+    }
+
+    方法 分割线宽度 <公开 属性写 注释 = "设置选项卡当前的分割线宽度" 折叠>
+    参数 宽度 <类型 = 小数 注释 = "提供所欲设置的分割线宽度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setDividerWidth((float)@<宽度>) )
+    }
+
+    方法 分割线宽度 <公开 属性读 类型 = 小数 注释 = "获取选项卡当前的分割线宽度" 返回值注释 = "返回分割线宽度" 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getDividerWidth()
+    }
+
+    方法 分割线内边距 <公开 属性写 注释 = "设置选项卡当前的分割线内边距大小" 折叠>
+    参数 内边距 <类型 = 小数 注释 = "提供所欲设置内边距" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setDividerPadding((float)@<内边距>) )
+    }
+
+    方法 分割线内边距 <公开 属性读 类型 = 小数 注释 = "获取选项卡当前的分割线内边距大小" 返回值注释 = "返回内边距大小" 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getDividerPadding()
+    }
+
+    方法 字体大小 <公开 属性写 注释 = "设置选项卡标签当前的文字大小" 折叠>
+    参数 大小 <类型 = 小数 注释 = "提供所欲设置大小" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setTextsize((float)@<大小>) )
+    }
+
+    方法 字体大小 <公开 属性读 类型 = 小数 注释 = "获取选项卡标签当前的文字大小" 折叠 @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetSegmentTabLayout().getTextsize()
+    }
+
+    方法 现行选中文字颜色 <公开 属性写 注释 = "设置选项卡标签当前选择项的文字颜色" 折叠>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setTextSelectColor(@<颜色>) )
+    }
+
+    方法 现行选中文字颜色 <公开 属性读 类型 = 整数 注释 = "获取选项卡标签当前选择项的文字颜色" 返回值注释 = "返回颜色值." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSegmentTabLayout().getTextSelectColor()
+    }
+
+    方法 未选中文字颜色 <公开 属性写 注释 = "设置选项卡标签未选中的文字颜色" 折叠 @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setTextUnselectColor(@<颜色>) )
+    }
+
+    方法 未选中文字颜色 <公开 属性读 类型 = 整数 注释 = "获取选项卡标签未选中的文字颜色" 返回值注释 = "返回颜色值." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSegmentTabLayout().getTextUnselectColor()
+    }
+
+    方法 文字加粗 <公开 属性写 注释 = "设置标题文字加粗风格" 折叠>
+    参数 是否加粗 <类型 = 整数 注释 = "0:不加粗;1:选中加粗;2:加粗" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setTextBold(@<是否加粗>) )
+    }
+
+    方法 文字加粗 <公开 属性读 类型 = 整数 注释 = "获取标题文字加粗风格" 返回值注释 = "0:不加粗;1:选中加粗;2:加粗" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSegmentTabLayout().getTextBold()
+    }
+
+    方法 文本大写 <公开 属性写 注释 = "设置标题文字大写." 折叠>
+    参数 是否大写 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setTextAllCaps(@<是否大写>) )
+    }
+
+    方法 标签数量 <公开 属性读 类型 = 整数 注释 = "获取当前选项卡所有标签数量." 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSegmentTabLayout().getTabCount()
+    }
+
+    # 方法 ---
+
+    方法 更新数据 <公开 注释 = "用于更新当前显示,例如添加新标签后,需要调用本方法更新界面." 折叠>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().notifyDataSetChanged() )
+    }
+
+    方法 标签选择监听 <公开 注释 = "设置本方法以接收标签被选择事件." 折叠>
+    参数 监听 <类型 = 逻辑型>
+    {
+        @ if (@<监听>){
+        @     com.flyco.tablayout.listener.OnTabSelectListener listener = new com.flyco.tablayout.listener.OnTabSelectListener(){
+        @     @Override public void onTabSelect(int position) { @<标签被选择>(position); } 
+        @     @Override public void onTabReselect(int position) { @<标签被重新选择>(position); } 
+        @     };
+        @     GetSegmentTabLayout().setOnTabSelectListener(listener);
+        @ }else{
+        @     GetSegmentTabLayout().setOnTabSelectListener(null);
+        @ }
+    }
+
+    方法 取指定标签组件 <公开 类型 = 文本框 注释 = "取选项卡组件内的指定索引位置的文本框对象" 返回值注释 = "返回文本框窗口组件." 折叠 @禁止流程检查 = 真>
+    参数 索引 <类型 = 整数 注释 = "从0开始">
+    {
+        @ return new @dt<文本框> (GetSegmentTabLayout().getTitleView(@<索引>).getContext(), GetSegmentTabLayout().getTitleView(@<索引>), null);
+    }
+
+    方法 设置指示器外边距 <公开 注释 = "设置选项卡指示器的外边距" 折叠>
+    参数 左边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    参数 上边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    参数 右边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    参数 下边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setIndicatorMargin((float)@<左边距>, (float)@<上边距>, (float)@<右边距>, (float)@<下边距>) )
+    }
+
+    方法 显示未读红点 <公开 注释 = "指定标签上显示未读红点" 折叠>
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().showDot(@<标签索引>))
+    }
+
+    方法 隐藏未读消息 <公开 注释 = "隐藏指定标签的未读消息" 折叠>
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().hideMsg(@<标签索引>))
+    }
+
+    方法 显示未读消息数 <公开 注释 = "在指定标签上显示未读消息数" 折叠>
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    参数 消息数 <类型 = 整数 注释 = "提供显示的消息数" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().showMsg(@<标签索引>,@<消息数>))
+    }
+
+    方法 置未读消息数偏移 <公开 注释 = "设置未读消息偏移,原点为文字的右上角." 注释 = "当控件高度固定,消息提示位置易控制,显示效果佳.">
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    参数 左边距 <类型 = 小数 @常量参数 = 真>
+    参数 底边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setMsgMargin(@<标签索引>,(float)@<左边距>,(float)@<底边距>))
+    }
+
+    方法 取消息组件 <公开 类型 = 标签消息组件 注释 = "取出标签显示消息数的组件." 折叠 @禁止流程检查 = 真>
+    参数 标签索引 <类型 = 整数>
+    {
+        @ return new @dt<标签消息组件> (GetSegmentTabLayout().getMsgView(@<标签索引>).getContext(), GetSegmentTabLayout().getMsgView(@<标签索引>), null);
+    }
+
+    方法 添加标签 <公开 注释 = "在选项卡中添加标签" 编辑时信息 = "8FFF7, 0, 0, 0">
+    参数 标签数组 <类型 = "文本型 []" 编辑时信息 = "8FFF7, 0, 0, 0" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSegmentTabLayout().setTabData(@<标签数组>))
+    }
+
+    # 事件 ---
+
+    方法 标签被选择 <公开 定义事件 类型 = 整数 注释 = "标签被选中将会响应该事件,前提是已经设置标签选中被监听.">
+    参数 索引 <类型 = 整数 注释 = "返回被选中标签索引值.">
+
+    方法 标签被重新选择 <公开 定义事件 类型 = 整数 注释 = "标签被二次选中将会响应该事件,前提是已经设置标签选中被监听.">
+    参数 索引 <类型 = 整数 注释 = "返回被二次选中标签索引值.">
+}
+
+类 导航选择夹 <公开 基础类 = 帧布局器 注释 = "本组件和高级选择夹相比,本组件可脱离视图容器单独使用." 注释 = "并且本组件还支持给选择夹的标签设置图标,实现底部或顶部导航效果."
+        注释 = "注:本组件不支持横向滚动,如果需要滚动自行嵌套横向滚动容器实现." 折叠 @java.导入 = "com.flyco.tablayout.CommonTabLayout"
+        @安卓.窗口组件.布局配置 = "native_class = com.flyco.tablayout.CommonTabLayout\nicon = \"icon\\SlidingTabLayout.bmp\"\nadd_child_disabled = true\ncategory = \"扩展组件\"\nself\n{\n\n   attr{\n      name = app.tl_indicator_color\n      shown_name = \"指示器颜色\"\n      desc = \"用于设置指示器颜色.\"\n      data_type = string\n\tdetail_type = color\n   }\n\n  attr{\n      name = app.tl_indicator_height\n      shown_name = \"指示器高度\"\n      desc = \"用于设置指示器高度.\"\n      data_type = double\n      detail_type = dim\n   }\n\n  attr{\n      name = app.tl_indicator_width\n      shown_name = \"指示器宽度\"\n      desc = \"用于设置指示器宽度.\"\n      data_type = double\n      detail_type = dim\n   }\n\n  attr{\n      name = app.tl_indicator_margin_left\n      shown_name = \"指示器左外边距\"\n      desc = \"用于设置指示器左边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n\n  attr{\n      name = app.tl_indicator_margin_top\n      shown_name = \"指示器顶外边距\"\n      desc = \"用于设置指示器顶边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n\n  attr{\n      name = app.tl_indicator_margin_right\n      shown_name = \"指示器右外边距\"\n      desc = \"用于设置指示器右边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n\n  attr{\n      name = app.tl_indicator_margin_bottom\n      shown_name = \"指示器底外边距\"\n      desc = \"用于设置指示器底边距,设置了指示器宽度后本属性无效.\"\n      data_type = double\n      detail_type = dim\n   }\n\n  attr{\n      name = app.tl_indicator_corner_radius\n      shown_name = \"指示器圆角度数\"\n      desc = \"用于设置指示器圆角度数.\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_gravity\n      shown_name = \"指示器对齐方式\"\n      desc = \"用于设置指示器对齐方式.\"\n       data_type = string\n        detail_type = enum\n    item\n        {\n            name = TOP\n            shown_name = \"顶对齐\"\n        }\n\n        item\n        {\n            name = BOTTOM\n            shown_name = \"底对齐\"\n        }\n\n   }\n  attr{\n       name = app.tl_indicator_style\n       shown_name = \"指示器样式\"\n       desc = \"用于设置指示器样式.\"\n       data_type = string\n        detail_type = enum\n     item\n        {\n            name = NORMAL\n            shown_name = \"常规线条\"\n        }\n\n        item\n        {\n            name = TRIANGLE\n            shown_name = \"三角形\"\n        }\n      item\n        {\n            name = BLOCK\n            shown_name = \"背景色块\"\n        }\n\n   }\n\n  attr{\n      name = app.tl_underline_color\n      shown_name = \"下划线颜色\"\n      desc = \"用于设置下划线颜色.\"\n      data_type = string\n\tdetail_type = color\n   }\n attr{\n      name = app.tl_underline_height\n      shown_name = \"下划线高度\"\n      desc = \"设置下划线高度\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_underline_gravity\n      shown_name = \"下划线对齐方式\"\n      desc = \"用于设置下划线对齐方式.\"\n       data_type = string\n        detail_type = enum\n    item\n        {\n            name = TOP\n            shown_name = \"顶对齐\"\n        }\n\n        item\n        {\n            name = BOTTOM\n            shown_name = \"底对齐\"\n        }\n   }\n\n attr{\n      name = app.tl_divider_color\n      shown_name = \"分割线颜色\"\n      desc = \"设置分割线颜色\"\n      data_type = string\n\tdetail_type = color\n   }\n attr{\n      name = app.tl_divider_width\n      shown_name = \"分割线宽度\"\n      desc = \"设置分割线宽度\"\n      data_type = double\n      detail_type = dim\n   }\n\n attr{\n      name = app.tl_divider_padding\n      shown_name = \"分割线上下内边距\"\n      desc = \"设置分割线上边和下面的内边距\"\n      data_type = double\n      detail_type = dim\n   }\n attr{\n      name = app.tl_tab_padding\n      shown_name = \"标签左右内边距\"\n      desc = \"设置标签左右内边距\"\n      data_type = double\n      detail_type = dim\n   }\n\n attr{\n      name = app.tl_tab_space_equal\n      shown_name = \"标签空间平等\"\n      desc = \"设置高级选择夹标签是否平分所有可布局空间\"\n      data_type = boolean\n   }\nattr{\n      name = app.tl_tab_width\n      shown_name = \"标签宽度\"\n      desc = \"设置标签固定宽度\"\n      data_type = double\n      detail_type = dim\n   }\n\nattr{\n      name = app.tl_textSelectColor\n      shown_name = \"现行选中文本颜色\"\n      desc = \"选中标签后的文本颜色\"\n     data_type = string\n\tdetail_type = color\n   }\nattr{\n      name = app.tl_textUnselectColor\n      shown_name = \"未选中文字颜色\"\n      desc = \"设置标签未选中文字颜色\"\n      data_type = string\n\tdetail_type = color\n   }\nattr{\n      name = app.tl_textsize\n      shown_name = \"字体大小\"\n      desc = \"设置标签字体大小\"\n      data_type = double\n      detail_type = font_size\n   }\nattr{\n      name = app.tl_textBold\n      shown_name = \"文字加粗\"\n      desc = \"设置标题文字加粗风格\"\n      data_type = string\n       detail_type = enum\n    item\n        {\n            name = NONE\n            shown_name = \"不设置\"\n        }\n\n        item\n        {\n            name = SELECT\n            shown_name = \"选择后加粗\"\n        }\n         item\n        {\n            name = BOTH\n            shown_name = \"加粗\"\n        }\n    \n   }\nattr{\n      name = app.tl_textAllCaps\n      shown_name = \"文本大写\"\n      desc = \"设置所有字母大写\"\n      data_type = boolean\n   }\n  attr{\n      name = app.tl_iconVisible\n      shown_name = \"图标可视\"\n      desc = \"设置图标是否可视\"\n      data_type = boolean\n   }\n  attr{\n      name = app.tl_iconWidth\n      shown_name = \"图标宽度\"\n      desc = \"设置图标固定宽度\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_iconHeight\n      shown_name = \"图标高度\"\n      desc = \"设置图标固定高度\"\n      data_type = double\n      detail_type = dim\n   }\n attr{\n      name = app.tl_iconMargin\n      shown_name = \"图标边距\"\n      desc = \"设置图标与文字间距\"\n      data_type = double\n      detail_type = dim\n   }\n  attr{\n      name = app.tl_indicator_anim_enable\n      shown_name = \"启用指示器动画\"\n      desc = \"设置指示器动画是否开启\"\n      data_type = boolean\n   }\n attr{\n      name = app.tl_indicator_anim_duration\n      shown_name = \"指示器动画持续时间\"\n      desc = \"设置指示器动画持续时间\"\n      data_type = int\n   }\n attr{\n      name = app.tl_indicator_bounce_enable\n      shown_name = \"启用指示器回弹效果\"\n      desc = \"设置指示器支持动画回弹效果\"\n      data_type = boolean\n   }\n\n attr{\n      name = app.tl_iconGravity\n      shown_name = \"图标对齐方式\"\n      desc = \"设置图标显示位置\"\n      data_type = string\n       detail_type = enum\n    item\n        {\n            name = TOP\n            shown_name = \"顶对齐\"\n        }\n\n        item\n        {\n            name = RIGHT\n            shown_name = \"右对齐\"\n        }\n         item\n        {\n            name = BOTTOM\n            shown_name = \"底对齐\"\n        }\n        item\n        {\n            name = LEFT\n            shown_name = \"左对齐\"\n        }\n   }\n\n\n}"
+        @文档 = "category = \"窗口组件\"" @强制依赖 = "高级选择夹">
+{
+
+    # @ @m<DEFINE_CONTROL> (导航选择夹, CommonTabLayout)
+
+    方法 现行选中项 <公开 属性读 类型 = 整数 注释 = "获取当前选择夹的现行选中索引." 返回值注释 = "返回选中索引值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().getCurrentTab()
+    }
+
+    方法 现行选中项 <公开 属性写 注释 = "设置当前选择夹的现行选中索引.">
+    参数 索引 <类型 = 整数 注释 = "提供所欲设置选中的索引." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setCurrentTab(@<索引>) )
+    }
+
+    方法 标签内边距 <公开 属性写 注释 = "设置选择夹标签内边距大小.">
+    参数 内边距 <类型 = 小数 注释 = "提供所欲设置内边距." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setTabPadding((float)@<内边距>) )
+    }
+
+    方法 标签内边距 <公开 属性读 类型 = 小数 注释 = "获取选择夹标签内边距大小." 返回值注释 = "返回标签的内边距" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getTabPadding()
+    }
+
+    方法 标签空间平等 <公开 属性写 注释 = "设置选择夹标签是否平分所有可布局空间.">
+    参数 是否平等 <类型 = 逻辑型 注释 = "欲平分则提供真,否则提供假." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setTabSpaceEqual(@<是否平等>) )
+    }
+
+    方法 标签空间平等 <公开 属性读 类型 = 逻辑型 注释 = "获取选择夹标签是否平分所有空间." 返回值注释 = "平分则返回真,否则假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().isTabSpaceEqual()
+    }
+
+    方法 标签宽度 <公开 属性写 注释 = "设置选择夹标签宽度值.">
+    参数 宽度 <类型 = 小数 注释 = "提供所欲设置宽度." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setTabWidth((float)@<宽度>) )
+    }
+
+    方法 标签宽度 <公开 属性读 类型 = 小数 注释 = "获取选择夹标签宽度值." 返回值注释 = "返回标签宽度." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getTabWidth()
+    }
+
+    方法 指示器样式 <公开 属性写 注释 = "设置选择夹指示器样式,参考\"选择夹指示器样式\"中的常量值.">
+    参数 样式 <类型 = 整数 注释 = "提供所欲设置样式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIndicatorStyle(@<样式>) )
+    }
+
+    方法 指示器样式 <公开 属性读 类型 = 整数 注释 = "获取选择夹指示器样式." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().getIndicatorStyle()
+    }
+
+    方法 指示器颜色 <公开 属性写 注释 = "设置选择夹指示器颜色值.">
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色值" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIndicatorColor(@<颜色>) )
+    }
+
+    方法 指示器颜色 <公开 属性读 类型 = 整数 注释 = "获取选择夹指示器颜色值." 返回值注释 = "返回指示器颜色" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().getIndicatorColor()
+    }
+
+    方法 指示器高度 <公开 属性写 注释 = "设置选择夹指示器高度值.">
+    参数 高度 <类型 = 小数 注释 = "提供所欲设置指示器高度值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIndicatorHeight((float)@<高度>) )
+    }
+
+    方法 指示器高度 <公开 属性读 类型 = 小数 注释 = "获取选择夹指示器高度值" 返回值注释 = "返回指示器高度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIndicatorHeight()
+    }
+
+    方法 指示器宽度 <公开 属性写 注释 = "设置选择夹指示器宽度值." 注释 = "注意:如果使用了指示器对齐标签宽度,最好就不要使用本方法设置宽度." 注释 = "否则将会出现指示器宽度与选择夹标签文本错位.">
+    参数 宽度 <类型 = 小数 注释 = "提供所欲设置指示器宽度值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIndicatorWidth((float)@<宽度>) )
+    }
+
+    方法 指示器宽度 <公开 属性读 类型 = 小数 注释 = "获取选择夹指示器宽度值" 返回值注释 = "返回指示器宽度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIndicatorWidth()
+    }
+
+    方法 指示器圆角度数 <公开 属性写 注释 = "设置选择夹指示器圆角度数">
+    参数 圆角度数 <类型 = 小数 注释 = "提供所欲设置的圆角度数值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIndicatorCornerRadius((float)@<圆角度数>) )
+    }
+
+    方法 指示器圆角度数 <公开 属性读 类型 = 小数 注释 = "获取选择夹指示器圆角度数" 返回值注释 = "返回指示器圆角度数." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIndicatorCornerRadius()
+    }
+
+    方法 指示器左外边距 <公开 属性读 类型 = 小数 注释 = "获取选择夹指示器左外边距" 返回值注释 = "返回指示器左外边距,单位为像素." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIndicatorMarginLeft()
+    }
+
+    方法 指示器右外边距 <公开 属性读 类型 = 小数 注释 = "获取选择夹指示器右外边距" 返回值注释 = "返回指示器右外边距,单位为像素." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIndicatorMarginRight()
+    }
+
+    方法 指示器上外边距 <公开 属性读 类型 = 小数 注释 = "获取选择夹指示器上外边距" 返回值注释 = "返回指示器上外边距,单位为像素." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIndicatorMarginTop()
+    }
+
+    方法 指示器下外边距 <公开 属性读 类型 = 小数 注释 = "获取选择夹指示器下外边距" 返回值注释 = "返回指示器下外边距,单位为像素." @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIndicatorMarginBottom()
+    }
+
+    方法 指示器顶对齐 <公开 属性写 注释 = "设置选择夹指示器垂直对齐方式">
+    参数 是否顶对齐 <类型 = 逻辑型 注释 = "如果提供真则顶对齐,否则底部对齐." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIndicatorGravity(@<是否顶对齐> ? 48 : 80) )
+    }
+
+    方法 指示器动画持续时间 <公开 属性写 注释 = "设置选择夹指示器动画持续时间,单位毫秒">
+    参数 持续时间 <类型 = 长整数>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIndicatorAnimDuration(@<持续时间>) )
+    }
+
+    方法 指示器动画持续时间 <公开 属性读 类型 = 长整数 注释 = "读取指示器动画持续时间" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().getIndicatorAnimDuration()
+    }
+
+    方法 启用指示器动画 <公开 属性写 注释 = "设置选择夹指示器动画是否启用.">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIndicatorAnimEnable(@<是否启用>) )
+    }
+
+    方法 启用指示器动画 <公开 属性读 类型 = 逻辑型 注释 = "读取指示器动画是否启用" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().isIndicatorAnimEnable()
+    }
+
+    方法 下划线颜色 <公开 属性写 注释 = "设置选择夹当前的下划线颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setUnderlineColor(@<颜色>) )
+    }
+
+    方法 下划线颜色 <公开 属性读 类型 = 整数 注释 = "获取选择夹当前的下划线颜色" 返回值注释 = "返回下划线颜色值" @嵌入式方法 = "">
+    {
+        @ (int)@sn<this>.GetCommonTabLayout().getUnderlineColor()
+    }
+
+    方法 下划线高度 <公开 属性写 注释 = "设置选择夹当前的下划线高度">
+    参数 高度 <类型 = 小数 注释 = "提供所欲设置下划线高度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setUnderlineHeight((float)@<高度>) )
+    }
+
+    方法 下划线高度 <公开 属性读 类型 = 小数 注释 = "获取选择夹当前的下划线高度" 返回值注释 = "返回下划线高度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getUnderlineHeight()
+    }
+
+    方法 下划线顶对齐 <公开 属性写 注释 = "设置选择夹当前的下划线对齐方式">
+    参数 是否顶对齐 <类型 = 逻辑型 注释 = "如果提供真则顶对齐,否则底对齐." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setUnderlineGravity(@<是否顶对齐> ? 48 : 80) )
+    }
+
+    方法 分割线颜色 <公开 属性写 注释 = "设置选择夹当前的分割线颜色值">
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setDividerColor(@<颜色>) )
+    }
+
+    方法 分割线颜色 <公开 属性读 类型 = 整数 注释 = "获取选择夹当前的分割线颜色值" 返回值注释 = "返回颜色值" @嵌入式方法 = "">
+    {
+        @ (int)@sn<this>.GetCommonTabLayout().getDividerColor()
+    }
+
+    方法 分割线宽度 <公开 属性写 注释 = "设置选择夹当前的分割线宽度">
+    参数 宽度 <类型 = 小数 注释 = "提供所欲设置的分割线宽度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setDividerWidth((float)@<宽度>) )
+    }
+
+    方法 分割线宽度 <公开 属性读 类型 = 小数 注释 = "获取选择夹当前的分割线宽度" 返回值注释 = "返回分割线宽度" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getDividerWidth()
+    }
+
+    方法 分割线内边距 <公开 属性写 注释 = "设置选择夹当前的分割线内边距大小">
+    参数 内边距 <类型 = 小数 注释 = "提供所欲设置内边距" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setDividerPadding((float)@<内边距>) )
+    }
+
+    方法 分割线内边距 <公开 属性读 类型 = 小数 注释 = "获取选择夹当前的分割线内边距大小" 返回值注释 = "返回内边距大小" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getDividerPadding()
+    }
+
+    方法 字体大小 <公开 属性写 注释 = "设置选择夹标签当前的文字大小">
+    参数 大小 <类型 = 小数 注释 = "提供所欲设置大小" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setTextsize((float)@<大小>) )
+    }
+
+    方法 字体大小 <公开 属性读 类型 = 小数 注释 = "获取选择夹标签当前的文字大小" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getTextsize()
+    }
+
+    方法 现行选中文字颜色 <公开 属性写 注释 = "设置选择夹标签当前选择项的文字颜色">
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setTextSelectColor(@<颜色>) )
+    }
+
+    方法 现行选中文字颜色 <公开 属性读 类型 = 整数 注释 = "获取选择夹标签当前选择项的文字颜色" 返回值注释 = "返回颜色值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().getTextSelectColor()
+    }
+
+    方法 未选中文字颜色 <公开 属性写 注释 = "设置选择夹标签未选中的文字颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置颜色值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setTextUnselectColor(@<颜色>) )
+    }
+
+    方法 未选中文字颜色 <公开 属性读 类型 = 整数 注释 = "获取选择夹标签未选中的文字颜色" 返回值注释 = "返回颜色值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().getTextUnselectColor()
+    }
+
+    方法 文字加粗 <公开 属性写 注释 = "设置标题文字加粗风格">
+    参数 是否加粗 <类型 = 整数 注释 = "0:不加粗;1:选中加粗;2:加粗" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setTextBold(@<是否加粗>) )
+    }
+
+    方法 文字加粗 <公开 属性读 类型 = 整数 注释 = "获取标题文字加粗风格" 返回值注释 = "0:不加粗;1:选中加粗;2:加粗" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().getTextBold()
+    }
+
+    方法 文本大写 <公开 属性写 注释 = "设置标题文字大写.">
+    参数 是否大写 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setTextAllCaps(@<是否大写>) )
+    }
+
+    方法 标签数量 <公开 属性读 类型 = 整数 注释 = "获取当前选择夹所有标签数量." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().getTabCount()
+    }
+
+    方法 图标可视 <公开 属性写 注释 = "设置是否显示图标">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIconVisible(@<是否显示>) )
+    }
+
+    方法 图标可视 <公开 属性读 类型 = 逻辑型 注释 = "图标是否显示" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetCommonTabLayout().isIconVisible() 
+    }
+
+    方法 图标宽度 <公开 属性写 注释 = "设置图标宽度,单位dp">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIconWidth((float)@<尺寸>) )
+    }
+
+    方法 图标宽度 <公开 属性读 类型 = 小数 注释 = "获取图标宽度,单位dp" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIconWidth() 
+    }
+
+    方法 图标高度 <公开 属性写 注释 = "设置图标高度,单位dp">
+    参数 尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIconHeight((float)@<尺寸>) )
+    }
+
+    方法 图标高度 <公开 属性读 类型 = 小数 注释 = "获取图标高度,单位dp" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIconHeight() 
+    }
+
+    方法 图标外边距 <公开 属性写 注释 = "设置是否图标外边距,单位dp">
+    参数 外边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIconMargin((float)@<外边距>) )
+    }
+
+    方法 图标外边距 <公开 属性读 类型 = 小数 注释 = "获取图标外边距" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIconMargin() 
+    }
+
+    方法 图标对齐方式 <公开 属性写 注释 = "设置图标显示位置">
+    参数 位置 <类型 = 整数 注释 = "可提供水平对齐方式或垂直对齐方式的常量内容" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIconGravity(@<位置>) )
+    }
+
+    方法 图标对齐方式 <公开 属性读 类型 = 整数 注释 = "获取图标位置" @嵌入式方法 = "">
+    {
+        @ (double)@sn<this>.GetCommonTabLayout().getIconGravity() 
+    }
+
+    # 方法 ---
+
+    方法 更新数据 <公开 注释 = "用于更新当前显示,例如添加新标签后,需要调用本方法更新UI.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().notifyDataSetChanged() )
+    }
+
+    方法 标签选择监听 <公开 注释 = "设置本方法以接收标签被选择事件.">
+    参数 监听 <类型 = 逻辑型>
+    {
+        @ if (@<监听>){
+        @     com.flyco.tablayout.listener.OnTabSelectListener listener = new com.flyco.tablayout.listener.OnTabSelectListener(){
+        @     @Override public void onTabSelect(int position) { @<标签被选择>(position); } 
+        @     @Override public void onTabReselect(int position) { @<标签被重新选择>(position); } 
+        @     };
+        @     GetCommonTabLayout().setOnTabSelectListener(listener);
+        @ }else{
+        @     GetCommonTabLayout().setOnTabSelectListener(null);
+        @ }
+    }
+
+    方法 取指定图片框组件 <公开 类型 = 图片框 注释 = "取选择夹组件内的指定索引位置的图片框对象" 返回值注释 = "返回图片框窗口组件." @禁止流程检查 = 真>
+    参数 索引 <类型 = 整数 注释 = "从0开始">
+    {
+        @ return new @dt<图片框> (GetCommonTabLayout().getIconView(@<索引>).getContext(), GetCommonTabLayout().getIconView(@<索引>), null);
+    }
+
+    方法 取指定标签组件 <公开 类型 = 文本框 注释 = "取选择夹组件内的指定索引位置的文本框对象" 返回值注释 = "返回文本框窗口组件." @禁止流程检查 = 真>
+    参数 索引 <类型 = 整数 注释 = "从0开始">
+    {
+        @ return new @dt<文本框> (GetCommonTabLayout().getTitleView(@<索引>).getContext(), GetCommonTabLayout().getTitleView(@<索引>), null);
+    }
+
+    方法 设置指示器外边距 <公开 注释 = "设置选择夹指示器的外边距">
+    参数 左边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    参数 上边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    参数 右边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    参数 下边距 <类型 = 小数 注释 = "单位为DP(见\"尺寸单位.DP\"常量值处的说明)" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setIndicatorMargin((float)@<左边距>, (float)@<上边距>, (float)@<右边距>, (float)@<下边距>) )
+    }
+
+    方法 显示未读红点 <公开 注释 = "指定标签上显示未读红点">
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().showDot(@<标签索引>))
+    }
+
+    方法 隐藏未读消息 <公开 注释 = "隐藏指定标签的未读消息">
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().hideMsg(@<标签索引>))
+    }
+
+    方法 显示未读消息数 <公开 注释 = "在指定标签上显示未读消息数">
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    参数 消息数 <类型 = 整数 注释 = "提供显示的消息数" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().showMsg(@<标签索引>,@<消息数>))
+    }
+
+    方法 置未读消息数偏移 <公开 注释 = "设置未读消息偏移,原点为文字的右上角." 注释 = "当控件高度固定,消息提示位置易控制,显示效果佳.">
+    参数 标签索引 <类型 = 整数 注释 = "从0开始" @常量参数 = 真>
+    参数 左边距 <类型 = 小数 @常量参数 = 真>
+    参数 底边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setMsgMargin(@<标签索引>,(float)@<左边距>,(float)@<底边距>))
+    }
+
+    方法 取消息组件 <公开 类型 = 标签消息组件 注释 = "取出标签显示消息数的组件." @禁止流程检查 = 真>
+    参数 标签索引 <类型 = 整数>
+    {
+        @ return new @dt<标签消息组件> (GetCommonTabLayout().getMsgView(@<标签索引>).getContext(), GetCommonTabLayout().getMsgView(@<标签索引>), null);
+    }
+
+    方法 添加标签 <公开 注释 = "在选择夹中添加标签" 编辑时信息 = "8FFF7, 0, 0, 0">
+    参数 标签数组 <类型 = 选择夹信息数组类 编辑时信息 = "8FFF7, 0, 0, 0">
+    {
+        @ @m<RUN_UI_ACTION> ( GetCommonTabLayout().setTabData(@<标签数组>))
+    }
+
+    # 事件 ---
+
+    方法 标签被选择 <公开 定义事件 类型 = 整数 注释 = "标签被选中将会响应该事件,前提是已经设置标签选中被监听.">
+    参数 索引 <类型 = 整数 注释 = "返回被选中标签索引值.">
+
+    方法 标签被重新选择 <公开 定义事件 类型 = 整数 注释 = "标签被二次选中将会响应该事件,前提是已经设置标签选中被监听.">
+    参数 索引 <类型 = 整数 注释 = "返回被二次选中标签索引值.">
+}
+
+类 选择夹信息数组类 <公开 折叠 @文档 = "category = \"窗口组件.辅助类\"" @别名 = "java.util.ArrayList<com.flyco.tablayout.listener.CustomTabEntity>">
+{
+    方法 创建 <公开 静态 类型 = 选择夹信息数组类 注释 = "创建添加标签方法所使用的选择夹信息数组对象" 返回值注释 = "失败返回空对象" @禁止流程检查 = 真 @安卓.使用D8生成DEX = 真>
+    参数 标签数组 <类型 = "文本型 []" 注释 = "提供标签名称数组">
+    参数 选中图标数组 <类型 = "可绘制资源 []" 注释 = "可空,如果要提供图标务必保证图标数组数量和标题数组数量一致." @默认值 = 空对象>
+    参数 未选中图标数组 <类型 = "可绘制资源 []" 注释 = "可空,如果要提供图标务必保证图标数组数量和标题数组数量一致." @默认值 = 空对象>
+    {
+        开始俘获异常 ()
+        {
+            @ @dt<选择夹信息数组类> mTabEntities = new java.util.ArrayList<>();
+            @ for (int i = 0; i < @<标签数组>.length; i++) {
+            @    mTabEntities.add(new @dt<内部_Tab实现接口>(@<标签数组>[i],@<未选中图标数组> == null ? 0 : @<选中图标数组>[i], @<未选中图标数组> == null ? 0 : @<未选中图标数组>[i]));
+            @ }
+            @ return mTabEntities;
+        }
+        俘获所有异常 ()
+        返回 (空对象)
+    }
+}
+
+类 内部_Tab实现接口 <折叠 @文档 = "category = \"窗口组件.辅助类\"" @java.后缀文本 = "implements com.flyco.tablayout.listener.CustomTabEntity">
+{
+
+    # @begin
+    #     public String title;
+    #     public int selectedIcon;
+    #     public int unSelectedIcon;
+    #     public @dt<内部_Tab实现接口>(String title, int selectedIcon, int unSelectedIcon) {
+    #         this.title = title;
+    #         this.selectedIcon = selectedIcon;
+    #         this.unSelectedIcon = unSelectedIcon;
+    #     }
+    #     @Override   public String getTabTitle() {
+    #         return title;
+    #     }
+    #     @Override   public int getTabSelectedIcon() {
+    #         return selectedIcon;
+    #     }
+    #     @Override  public int getTabUnselectedIcon() {
+    #         return unSelectedIcon;
+    #     }
+    # @end
+}
+
+类 选择夹指示器样式 <公开 折叠 @文档 = "category = \"窗口组件.辅助类\"">
+{
+    常量 常规线条 <公开 类型 = 整数 值 = 0>
+    常量 三角形 <公开 类型 = 整数 值 = 1>
+    常量 背景色块 <公开 类型 = 整数 值 = 2>
+}
+
+类 标签消息组件 <公开 基础类 = 文本框 注释 = "高级选择夹标签消息组件" 折叠 @文档 = "category = \"窗口组件\"" @java.导入 = "com.flyco.tablayout.widget.MsgView"
+        @安卓.窗口组件.布局配置 = "native_class = com.flyco.tablayout.widget.MsgView\nicon = \"icon\\MsgView.bmp\"\nadd_child_disabled = true\ncategory = \"扩展组件\""
+        @强制依赖 = "高级选择夹">
+{
+
+    # @ @m<DEFINE_CONTROL> (标签消息组件, MsgView)
+
+    方法 消息背景色 <公开 属性写 注释 = "设置消息背景色" @值细节类型 = 颜色支持透明>
+    参数 颜色值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetMsgView().setBackgroundColor(@<颜色值>))
+    }
+
+    方法 消息背景色 <公开 属性读 类型 = 整数 注释 = "读取消息背景色" @嵌入式方法 = "">
+    {
+        @ GetMsgView().getBackgroundColor()
+    }
+
+    方法 消息圆角度数 <公开 属性写 注释 = "设置消息圆角度数">
+    参数 度数 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetMsgView().setCornerRadius(@<度数>))
+    }
+
+    方法 消息圆角度数 <公开 属性读 类型 = 整数 注释 = "读取消息圆角度数" @嵌入式方法 = "">
+    {
+        @ GetMsgView().getCornerRadius()
+    }
+
+    方法 笔划宽度 <公开 属性写 注释 = "设置笔画DP宽度">
+    参数 宽度 <类型 = 整数 注释 = "单位dp" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetMsgView().setStrokeWidth(@<宽度>))
+    }
+
+    方法 笔划宽度 <公开 属性读 类型 = 整数 注释 = "读取笔画DP宽度" @嵌入式方法 = "">
+    {
+        @ GetMsgView().getStrokeWidth()
+    }
+
+    方法 笔画颜色 <公开 属性写 注释 = "设置笔画颜色" @值细节类型 = 颜色支持透明>
+    参数 颜色值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetMsgView().setStrokeColor(@<颜色值>))
+    }
+
+    方法 笔画颜色 <公开 属性读 类型 = 整数 注释 = "读取笔画颜色" @嵌入式方法 = "">
+    {
+        @ GetMsgView().getStrokeColor()
+    }
+
+    方法 圆角单位高度 <公开 属性写 注释 = "设置组件高度匹配圆角度数" "">
+    参数 是否设置 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetMsgView().setIsRadiusHalfHeight(@<是否设置>))
+    }
+
+    方法 圆角单位高度 <公开 属性读 类型 = 逻辑型 注释 = "读取是否设置组件高度匹配圆角度数" @嵌入式方法 = "">
+    {
+        @ GetMsgView().getIsRadiusHalfHeight()
+    }
+
+    方法 宽高相等 <公开 属性写 注释 = "设置为宽高相等">
+    参数 是否设置 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetMsgView().setIsWidthHeightEqual(@<是否设置>))
+    }
+
+    方法 宽高相等 <公开 属性读 类型 = 逻辑型 注释 = "读取是否设置了宽高相等" @嵌入式方法 = "">
+    {
+        @ GetMsgView().getIsWidthHeightEqual()
+    }
+}
+
+# ===
+
+类 安卓视图容器 <公开 基础类 = 安卓窗口容器组件 注释 = "安卓视图容器基础类" 编辑时信息 = "18BFE7, 0, 0, 0" @文档 = "category = \"窗口组件.辅助类\""
+        @别名 = "android.support.v4.view.ViewPager" @扩展属性表 = "androidx_native_class=\"androidx.viewpager.widget.ViewPager\"">
+
+类 安卓视图容器本地类 <公开 基础类 = 安卓视图容器 注释 = "重写ViewPager,允许用户指定是否可通过滑动来切换页面." 折叠 @文档 = "category = \"窗口组件.辅助类\"">
+{
+
+    # @begin
+    #
+    # public boolean isCanScroll = true;
+    #
+    # private int currentIndex;
+    # private int height = 0;
+    # //保存view对应的索引
+    # private java.util.HashMap<Integer, android.view.View> mChildrenViews = new java.util.LinkedHashMap<Integer, android.view.View>();
+    # private boolean isWrapContentHeight;
+    #
+    # public @dt<安卓视图容器本地类> (android.content.Context context) {
+    #     this(context, null);
+    # }
+    #
+    # public @dt<安卓视图容器本地类> (android.content.Context context, android.util.AttributeSet attrs) {
+    #     super(context, attrs);
+    # } 
+    #
+    # @Override
+    # public boolean onTouchEvent(android.view.MotionEvent ev) {  //处理viewPager多点触控bug,见:https://stackoverflow.com/questions/6919292/pointerindex-out-of-range-android-multitouch
+    #     try {
+    #         return isCanScroll && super.onTouchEvent(ev);  // 限制滑动切换页面
+    #     } catch (IllegalArgumentException ex) {
+    #         ex.printStackTrace();
+    #     }
+    #     return false;
+    # }
+    #
+    # @Override
+    # public boolean onInterceptTouchEvent(android.view.MotionEvent ev) {   //处理viewPager多点触控bug,见:https://stackoverflow.com/questions/6919292/pointerindex-out-of-range-android-multitouch
+    #     try {
+    #         return isCanScroll && super.onInterceptTouchEvent(ev);  // 限制滑动切换页面
+    #     } catch (IllegalArgumentException ex) {
+    #         ex.printStackTrace();
+    #     }
+    #     return false;
+    # }
+    #
+    # @Override
+    # protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+    #     if (!isWrapContentHeight){
+    #         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    #         return;
+    #     }
+    #     if (mChildrenViews.size() > currentIndex && mChildrenViews.get(currentIndex) != null) {
+    #         android.view.View child = mChildrenViews.get(currentIndex);
+    #         child.measure(widthMeasureSpec, android.view.View.MeasureSpec.makeMeasureSpec(0, android.view.View.MeasureSpec.UNSPECIFIED));
+    #         height = child.getMeasuredHeight();
+    #     }
+    #     if (mChildrenViews.size() != 0) {
+    #         heightMeasureSpec = android.view.View.MeasureSpec.makeMeasureSpec(height, android.view.View.MeasureSpec.EXACTLY);
+    #     }
+    #     super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    # }
+    #
+    # public void resetHeight(int current) {
+    #     currentIndex = current;
+    #     if (mChildrenViews.size() > current) {
+    #         android.view.ViewGroup.LayoutParams layoutParams = getLayoutParams();
+    #         if (layoutParams == null) {
+    #             layoutParams = new android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, height);
+    #         } else {
+    #             layoutParams.height = height;
+    #         }
+    #         setLayoutParams(layoutParams);
+    #     }
+    # }
+    #
+    # public void setViewForPosition(android.view.View view, int position) {
+    #     mChildrenViews.put(position, view);
+    # }
+    #
+    # public void setWrapContentHeight(boolean isWrapContentHeight){
+    #     this.isWrapContentHeight = isWrapContentHeight;
+    # }
+    #
+    # public boolean getWrapContentHeight(){
+    #     return this.isWrapContentHeight;
+    # }
+    #
+    # @Override public boolean executeKeyEvent(android.view.KeyEvent event) {
+    #         if (!isCanScroll) {  
+    #             switch (event.getKeyCode()) {   // 拦截所有可能导致页面切换的按键
+    #                 case android.view.KeyEvent.KEYCODE_DPAD_LEFT:
+    #                 case android.view.KeyEvent.KEYCODE_DPAD_RIGHT:
+    #                 case android.view.KeyEvent.KEYCODE_DPAD_UP:
+    #                 case android.view.KeyEvent.KEYCODE_DPAD_DOWN:
+    #                 case android.view.KeyEvent.KEYCODE_DPAD_CENTER:
+    #                 case android.view.KeyEvent.KEYCODE_PAGE_UP:
+    #                 case android.view.KeyEvent.KEYCODE_PAGE_DOWN:
+    #                 case android.view.KeyEvent.KEYCODE_MOVE_HOME:
+    #                 case android.view.KeyEvent.KEYCODE_MOVE_END:
+    #                     return false;
+    #             }
+    #         }
+    #         return super.executeKeyEvent(event);
+    #     }
+    # @end
+}
+
+类 视图容器 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本控件相当于一个布局管理器,可以理解为一个大广告牌,用于切换当前显示的布局."
+        注释 = "注意:该容器不是一个真正意义上的布局器,所以不允许直接拥有子控件." 注释 = "只能通过初始化视图容器来设置子布局的视图,具体使用方法请查看本类实例." 注释 = "" 注释 = "" 折叠
+        @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = @安卓视图容器本地类\nadd_child_disabled = true\nicon = \"icon\\ViewPager.bmp\""
+        @java.导入.安卓X忽略 = "android.support.v4.view.ViewPager\nandroid.support.v4.view.PagerAdapter"
+        @java.导入.安卓X = "androidx.viewpager.widget.ViewPager\nandroidx.viewpager.widget.PagerAdapter" @强制依赖 = "兼容系列基础类\n高级兼容系列基础类"
+        @安卓.编译时系统需求 = 28>
+{
+
+    # @begin
+    #     @m<DEFINE_CONTROL2> (视图容器, ViewPager, @dt<安卓视图容器本地类>)
+    #     private PagerAdapter adapter;
+    #     private boolean mIsSettingPageSilently = true; // 用于设置是否触发事件
+    #     protected void OnInitView (android.content.Context context, Object objInitData) {
+    #         super.OnInitView (context, objInitData);
+    #         @<类_初始化>();
+    #     }
+    # @end
+    #
+    # 状态常量 ---
+
+    常量 正在拖动 <公开 类型 = 整数 值 = 1 注释 = "表示用户当前正在拖动页面">
+    常量 空闲状态 <公开 类型 = 整数 值 = 0 注释 = "表示用户当前没有执行任何操作">
+    常量 处于最终位置 <公开 类型 = 整数 值 = 2 注释 = "表示当前控件正在计算最终位置.">
+
+    变量 组件列表 <参考 类型 = 窗口组件列表类>
+
+    方法 类_初始化 <折叠>
+    {
+        组件列表 = 新建对象 (窗口组件数组类)
+        @ adapter = new PagerAdapter() {
+        @     @Override public int getCount() { return @<组件列表>.size(); }
+        @     @Override public boolean isViewFromObject(View view, Object object) { return view == object; }
+        @     @Override public void destroyItem(android.view.ViewGroup container, int position, Object object) { container.removeView((android.view.View)object); }
+        @     @Override public Object instantiateItem(android.view.ViewGroup container, int position) { 
+        @         android.view.View view = @<组件列表>.get(position).GetView();
+        @         container.addView(view); 
+        @         return view;
+        @         }
+        @     @Override public int getItemPosition(Object object) {
+        @         return POSITION_NONE;
+        @         }
+        @ };
+        @ @m<RUN_UI_ACTION> ( GetViewPager ().setAdapter (adapter) )
+    }
+
+    # 初始化方法 ---
+
+    方法 初始化视图容器 <公开 注释 = "本方法可多次调用,例如动态像容器列表中新增数据后,可再次调用本方法.">
+    参数 欲设置容器列表 <类型 = 窗口容器组件列表类 @常量参数 = 真>
+    {
+        如果 (欲设置容器列表.取成员数 () < 1)
+        {
+            返回
+        }
+        否则
+        {
+            变量 i <类型 = 整数>
+            循环 (, 欲设置容器列表.取成员数 (), i)
+            {
+                组件列表.添加成员 (欲设置容器列表.取成员 (i))
+            }
+            通知数据已改变 ()
+        }
+    }
+
+    # 属性 ---
+
+    方法 自适应内容高度 <公开 属性写 注释 = "设置当前视图容器的高度是否自动匹配内容组件的高度.">
+    参数 启用 <类型 = 逻辑型>
+    {
+        @ GetViewPager().setWrapContentHeight(@<启用>);
+    }
+
+    方法 自适应内容高度 <公开 属性读 类型 = 逻辑型 注释 = "获取当前视图容器的高度是否自动匹配内容组件的高度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewPager().getWrapContentHeight()
+    }
+
+    方法 可否滑动 <公开 属性写 注释 = "  设置当前视图容器是否允许通过滑动来切换页面." 注释 = "  请注意: 如果您将本属性值设为了假,那么视图容器将无法通过滑动切换页面,您必须通过属性\"现行选中项\"或"
+            注释 = "方法\"置现行选中项(页面索引, 是否动画)\"的方式来切换页面">
+    参数 可否滑动 <类型 = 逻辑型>
+    {
+        @ GetViewPager().isCanScroll = @<可否滑动>;
+    }
+
+    方法 可否滑动 <公开 属性读 类型 = 逻辑型 注释 = "检查当前视图容器是否允许通过滑动来切换页面." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewPager().isCanScroll
+    }
+
+    方法 能否向左滚动 <公开 属性读 类型 = 逻辑型 注释 = "检查当前视图容器是否能向左滚动,例如当前索引页为0,则不能向左滚动." 返回值注释 = "能滚动则返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewPager().canScrollHorizontally(-1)
+    }
+
+    方法 能否向右滚动 <公开 属性读 类型 = 逻辑型 注释 = "检查当前视图容器是否能向右滚动,例如当前索引页为最后一个页面,则不能向右滚动." 返回值注释 = "能滚动则返回真,否则返回假." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewPager().canScrollHorizontally(1)
+    }
+
+    方法 现行选中项 <公开 属性读 类型 = 整数 注释 = "取当前视图容器现行选中项" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewPager().getCurrentItem()
+    }
+
+    方法 现行选中项 <公开 属性写 注释 = "设置当前视图容器现行选中项" "">
+    参数 索引 <类型 = 整数 注释 = "欲设置选中的索引" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetViewPager().setCurrentItem(@<索引>) )
+    }
+
+    方法 页面数量 <公开 属性读 类型 = 整数 注释 = "获取当前容器所有可用页面数量" 返回值注释 = "返回页面数量" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetViewPager().getAdapter().getCount()
+    }
+
+    # 普通方法 ---
+
+    方法 处理触摸事件 <公开 注释 = "可用于在\"被触摸\"事件下处理同步滚动问题." 注释 = "例如\"视图容器1\"被触摸滚动的时候想让\"视图容器2\"同步滚动."
+            注释 = "在添加\"视图容器1\"的被触摸事件后调用\"视图容器2.处理触摸事件 (触摸动作)\"即可实现." 注释 = "注意:\"视图容器\"组件需要将\"支持触摸\"属性设置为真." @嵌入式方法 = "">
+    参数 动作事件 <类型 = 动作事件类 编辑时信息 = "3DFFC, 0, 0, 0">
+    {
+        @ @sn<this>.GetViewPager().onTouchEvent(@<动作事件>);
+    }
+
+    方法 添加自适应高度组件 <公开 注释 = "如果视图容器启用了\"自适应内容高度\"属性,需调用此方法加入需要匹配其高度的组件对象." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数 注释 = "该组件对应此视图容器的索引位置.">
+    参数 组件对象 <类型 = 窗口组件>
+    {
+        @ @sn<this>.GetViewPager().setViewForPosition(@<组件对象>.GetView(), @<索引>)
+    }
+
+    方法 刷新自适应高度 <公开 注释 = "如果视图容器启用了\"自适应内容高度\"属性,在视图容器页面有改变时需调用本方法重新计算高度." @嵌入式方法 = "">
+    参数 索引 <类型 = 整数 注释 = "此视图容器当前所显示页面的索引.">
+    {
+        @ @sn<this>.GetViewPager().resetHeight(@<索引>)
+    }
+
+    方法 置现行选中项 <公开 注释 = "设置当前视图容器现行选中项" "">
+    参数 索引 <类型 = 整数 注释 = "欲设置选中的索引" @常量参数 = 真>
+    参数 是否显示动画 <类型 = 逻辑型 注释 = "设置是否显示页面切换动画" @常量参数 = 真>
+    参数 是否触发事件 <类型 = 逻辑型 注释 = "切换页面时是否触发事件" @默认值 = 真>
+    {
+        @ mIsSettingPageSilently = @<是否触发事件>;
+        @ @m<RUN_UI_ACTION> ( GetViewPager().setCurrentItem(@<索引>, @<是否显示动画>) )
+        @ mIsSettingPageSilently = true;    //恢复事件,防止滑动页面无法触发事件.
+    }
+
+    方法 支持页面改变监听 <公开 注释 = "调用本方法以接收页面被改变一系列事件.">
+    参数 是否监听 <类型 = 逻辑型 注释 = "提供真则添加监听事件,提供假则移除相关监听事件.">
+    {
+        @ if(@<是否监听>){
+        @     ViewPager.OnPageChangeListener listener = new ViewPager.OnPageChangeListener(){
+        @         @Override public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels){ 
+        @             if(!mIsSettingPageSilently) return;  
+        @             @<页面开始滚动>(position, (double)positionOffset, positionOffsetPixels); 
+        @         }
+        @         @Override public void onPageScrollStateChanged(int state) { 
+        @            if(!mIsSettingPageSilently) return;  
+        @            @<页面滚动状态改变>(state); 
+        @         }
+        @         @Override public void onPageSelected(int position) { 
+        @            if(!mIsSettingPageSilently) return;  
+        @            @<页面被选择>(position); 
+        @        } 
+        @    };
+        @     GetViewPager().addOnPageChangeListener(listener);
+        @ }else{
+        @     GetViewPager().clearOnPageChangeListeners();
+        @ }
+    }
+
+    方法 添加组件 <公开 注释 = "将所指定火山组件加入到该视图容器中." 注释 = "该方法为容器类方法,如果欲添加新页面至视图容器中,请使用\"添加新页面()\"方法.">
+    参数 欲置入火山组件 <类型 = 窗口组件 注释 = "欲置入的火山组件.请注意,本组件不可为添加在窗口中的组件." @常量参数 = 真>
+    参数 索引 <类型 = 整数 注释 = "欲置入组件索引位置." @常量参数 = 真>
+    参数 宽度模式 <类型 = 整数 注释 = "-2为自动宽度,-1为匹配父视图高度.默认为自动宽度" @默认值 = -2 @常量参数 = 真 "">
+    参数 高度模式 <类型 = 整数 注释 = "-2为自动高度,-1为匹配父视图高度.默认为自动高度" @默认值 = -2 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(GetViewPager().addView (@<欲置入火山组件>.GetView(), @<索引>, new ViewGroup.LayoutParams(@<宽度模式>, @<高度模式>)))
+    }
+
+    方法 添加新页面 <公开 注释 = "将新的窗口组件添加至当前视图容器中,每添加一个容器都将新增一页.">
+    参数 欲新增页面 <类型 = 窗口组件 注释 = "欲置入的火山组件.请注意,本组件不可为添加在窗口中的组件.">
+    {
+        组件列表.添加成员 (欲新增页面)
+        通知数据已改变 ()
+    }
+
+    方法 插入新页面 <公开 注释 = "将新的窗口组件插入至当前视图容器指定页面处,每插入一个容器都将新增一页.">
+    参数 欲插入索引 <类型 = 整数>
+    参数 欲插入组件 <类型 = 窗口组件 注释 = "欲置入的火山组件.请注意,本组件不可为添加在窗口中的组件.">
+    {
+        组件列表.插入成员 (欲插入索引, 欲插入组件)
+        通知数据已改变 ()
+    }
+
+    方法 删除指定页面 <公开 注释 = "删除当前容器组件中已有的页面组件.">
+    参数 欲删除容器索引 <类型 = 整数 注释 = "欲删除的页面所处的索引位置.">
+    {
+        组件列表.删除指定位置成员 (欲删除容器索引)
+        通知数据已改变 ()
+    }
+
+    方法 清空所有页面 <公开 注释 = "将当前容器组件中所有页面全部清空.">
+    {
+        组件列表.删除所有成员 ()
+        通知数据已改变 ()
+    }
+
+    方法 取指定页面组件 <公开 类型 = 窗口组件 注释 = "返回当前容器组件中已添加的指定索引处的组件对象.">
+    参数 欲取索引 <类型 = 整数>
+    {
+        返回 (组件列表.取成员 (欲取索引))
+    }
+
+    方法 取当前所有页面列表 <公开 类型 = 窗口组件列表类 注释 = "返回当前容器组件中已添加的所有组件列表.">
+    {
+        返回 (组件列表)
+    }
+
+    方法 关闭页面数限定 <公开 注释 = "在空闲状态下,将视图层次结构中当前页面任一侧应保留的页数设置为空闲状态" 注释 = "超出此限制的页面将在需要时从适配器重新创建,相应代价就是用户可能会感觉稍有卡顿."
+            注释 = "本方法是作为优化提供的,应当将该设置项保持在较低水平,如不设置默认为1.">
+    参数 限定数 <类型 = 整数 注释 = "欲设置限定数量,不要设置太高,可能会为此付出更大的内存占用.">
+    {
+        @ GetViewPager().setOffscreenPageLimit(@<限定数>);
+    }
+
+    方法 相邻页面间距 <公开 注释 = "设置页面之间的间距">
+    参数 间距 <类型 = 整数 注释 = "欲设置相邻页面之间的距离(单位:像素)" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetViewPager().setPageMargin(@<间距>) )
+    }
+
+    方法 相邻页面间距画面 <公开 注释 = "设置一个可绘制对象用于填充页面之间的边距.">
+    参数 绘制对象 <类型 = 可绘制对象类 注释 = "欲设置用于填充的可绘制对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetViewPager().setPageMarginDrawable(@<绘制对象>) )
+    }
+
+    方法 通知数据已改变 <公开 注释 = "通知该视图容器的适配器更新数据.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetViewPager().getAdapter().notifyDataSetChanged() )
+    }
+
+    方法 置页面效果 <公开 注释 = "注:本方法对重复调用效果不友好,例如:使用了效果A动态切换效果B,可能会导致效果混乱." 注释 = "然而实际软件开发中只需要一种效果即可,无需动态切换,所以本方法并不影响正常使用."
+            编辑时信息 = "86FF7, 0, 0, 0"
+            @java.导入 = "com.ocnyang.pagetransformerhelp.cardtransformer.AlphaAndScalePageTransformer\ncom.ocnyang.pagetransformerhelp.cardtransformer.AlphaPageTransformer\ncom.ocnyang.pagetransformerhelp.cardtransformer.CascadingPageTransformer\ncom.ocnyang.pagetransformerhelp.cardtransformer.RotateDownPageTransformer\ncom.ocnyang.pagetransformerhelp.transformer.AccordionTransformer\ncom.ocnyang.pagetransformerhelp.transformer.BackgroundToForegroundTransformer\ncom.ocnyang.pagetransformerhelp.transformer.CubeInTransformer\ncom.ocnyang.pagetransformerhelp.transformer.CubeOutTransformer\ncom.ocnyang.pagetransformerhelp.transformer.DefaultTransformer\ncom.ocnyang.pagetransformerhelp.transformer.DepthPageTransformer\ncom.ocnyang.pagetransformerhelp.transformer.FlipHorizontalTransformer\ncom.ocnyang.pagetransformerhelp.transformer.FlipVerticalTransformer\ncom.ocnyang.pagetransformerhelp.transformer.ForegroundToBackgroundTransformer\ncom.ocnyang.pagetransformerhelp.transformer.ParallaxTransformer\ncom.ocnyang.pagetransformerhelp.transformer.RotateDownTransformer\ncom.ocnyang.pagetransformerhelp.transformer.RotateUpTransformer\ncom.ocnyang.pagetransformerhelp.transformer.ScaleInOutTransformer\ncom.ocnyang.pagetransformerhelp.transformer.StackTransformer\ncom.ocnyang.pagetransformerhelp.transformer.TabletTransformer\ncom.ocnyang.pagetransformerhelp.transformer.ZoomInTransformer\ncom.ocnyang.pagetransformerhelp.transformer.ZoomOutSlideTransformer\ncom.ocnyang.pagetransformerhelp.transformer.ZoomOutTranformer"
+            @安卓.外部库 = "ViewPager_libs\\pagetransformerhelp-1.0.1.aar">
+    参数 欲设置的效果 <类型 = 视图容器页面效果 编辑时信息 = "86FF7, 0, 0, 0" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetViewPager().setPageTransformer(true,(ViewPager.PageTransformer)@dt<流程控制类>.choose((int)@<欲设置的效果>,new AccordionTransformer(),new BackgroundToForegroundTransformer(),new CubeInTransformer(),new CubeOutTransformer(),new DefaultTransformer(),new DepthPageTransformer(),new FlipVerticalTransformer(),new FlipHorizontalTransformer(),new ForegroundToBackgroundTransformer(),new ParallaxTransformer(),new RotateDownTransformer(),new RotateUpTransformer(),new ScaleInOutTransformer(),new StackTransformer(),new TabletTransformer(),new ZoomInTransformer(),new ZoomOutSlideTransformer(),new ZoomOutTranformer(),new AlphaPageTransformer(),new CascadingPageTransformer(),new RotateDownPageTransformer(),new AlphaAndScalePageTransformer())))
+    }
+
+    方法 翻页 <公开 注释 = "向左或向右切换视图容器">
+    参数 向左翻页 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetViewPager().arrowScroll(@<向左翻页> ? android.view.View.FOCUS_LEFT : android.view.View.FOCUS_RIGHT))
+    }
+
+    # 事件 ---
+
+    方法 页面滚动状态改变 <公开 定义事件 类型 = 整数 注释 = "如欲接收本事件,请确保已调用过 支持页面改变监听()方法.">
+    参数 状态 <类型 = 整数 注释 = "具体状态值使用视图容器中的三个常量值." 注释 = "  1.视图容器.正在拖动" 注释 = "  2.视图容器.处于最终位置" 注释 = "  3.视图容器.空闲状态">
+
+    方法 页面开始滚动 <公开 定义事件 类型 = 整数 注释 = "如欲接收本事件,请确保已调用过 支持页面改变监听()方法.">
+    参数 索引 <类型 = 整数 注释 = "当前处于滚动的页面索引">
+    参数 距离原页面偏移 <类型 = 小数 注释 = "取值范围:[0-1]">
+    参数 位置偏移 <类型 = 整数 注释 = "以像素为单位,表示与原位置的偏移量">
+
+    方法 页面被选择 <公开 定义事件 类型 = 整数 注释 = "如欲接收本事件,请确保已调用过 支持页面改变监听()方法.">
+    参数 索引 <类型 = 整数 注释 = "当前处于选中状态的页面索引">
+}
+
+类 视图容器页面效果 <公开 折叠 @文档 = "category = \"视图容器.辅助类\"" @常量类 = 整数>
+{
+    常量 横幅_折叠 <公开 值 = 0>
+    常量 横幅_背景到前景 <公开 值 = 1 注释 = "下一页容器会从当前容器右侧位置逐渐放大并替换当前页">
+    常量 横幅_内立方体 <公开 值 = 2>
+    常量 横幅_外立方体 <公开 值 = 3>
+    常量 横幅_平移连续 <公开 值 = 4>
+    常量 横幅_从小到大缩放 <公开 值 = 5 注释 = "下一页容器会从小到大放大替换当前页">
+    常量 横幅_垂直翻转 <公开 值 = 6>
+    常量 横幅_水平翻转 <公开 值 = 7>
+    常量 横幅_前景到背景 <公开 值 = 8 注释 = "当前页会逐渐向左缩小,同时下一页会从右侧向左平移划入.">
+    常量 横幅_平移裁剪 <公开 值 = 9 注释 = "平移过程中逐渐裁剪显示">
+    常量 横幅_向下旋转 <公开 值 = 10>
+    常量 横幅_向上旋转 <公开 值 = 11>
+    常量 横幅_平移缩放 <公开 值 = 12>
+    常量 横幅_平移堆叠 <公开 值 = 13>
+    常量 横幅_平移旋转 <公开 值 = 14>
+    常量 横幅_缩小 <公开 值 = 15>
+    常量 横幅_缩小后平移 <公开 值 = 16>
+    常量 横幅_放大模糊 <公开 值 = 17>
+    常量 卡片_平移模糊 <公开 值 = 18 注释 = "切换时为平移效果,前后页模糊展示." 注释 = "使用本效果务必将\"视图容器1.关闭页面数限定()\"方法设置为3.">
+    常量 卡片_堆叠旋转 <公开 值 = 19 注释 = "上一页向左侧切斜." 注释 = "使用本效果务必将\"视图容器1.关闭页面数限定()\"方法设置为3.">
+    常量 卡片_倾斜旋转 <公开 值 = 20 注释 = "当前页居中,前后页呈倾斜样式." 注释 = "使用本效果务必将\"视图容器1.关闭页面数限定()\"方法设置为3.">
+    常量 卡片_放大当前页 <公开 值 = 21 注释 = "当前页放大,前后页面缩小展示." 注释 = "使用本效果务必将\"视图容器1.关闭页面数限定()\"方法设置为3.">
+}
+
+# ===
+
+类 窗口组件指示器 <公开 基础类 = 文本框 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "该类实质上是一个可视控件,但是不允许在布局设计器中创建使用," 注释 = "继承于文本框,所以文本框所有方法该控件均能使用."
+        注释 = "本控件不允许直接创建在布局器中,仅能依附已有控件所存在." 注释 = "例如现在需要给 按钮1 添加一个角标/指示器: 窗口组件指示器.创建新指示器(按钮1)" 注释 = "具体使用方法请查看实例." 折叠 @禁止创建对象 = 真
+        @文档 = "category = \"窗口组件\"" @java.外部源文件 = "sliding_tab\\java\\VolDevBadgeView.java">
+{
+
+    # @ @m<DEFINE_ABS_CONTROL> (窗口组件指示器, VolDevBadgeView)
+    # 常量 ---
+
+    常量 位于组件左上 <公开 类型 = 整数 值 = 1>
+    常量 位于组件右上 <公开 类型 = 整数 值 = 2>
+    常量 位于组件左下 <公开 类型 = 整数 值 = 3>
+    常量 位于组件右下 <公开 类型 = 整数 值 = 4>
+    常量 位于组件中间 <公开 类型 = 整数 值 = 5>
+
+    # 创建方法 ---
+
+    方法 创建新指示器 <公开 静态 类型 = 窗口组件指示器 注释 = "创建一个指示器依附于指定窗口组件上." 注释 = "注意:本方法用于创建在非按钮组件上,如果是按钮组件需要使用指示器,请使用 创建按钮指示器() 方法."
+            返回值注释 = "返回指示器对象." @禁止流程检查 = 真>
+    参数 欲依附窗口组件 <类型 = 窗口组件 注释 = "提供所欲依附的窗口组件对象.">
+    {
+        @ return new @dt<窗口组件指示器> (@<欲依附窗口组件>.GetView().getContext(), new VolDevBadgeView (@<欲依附窗口组件>.GetView().getContext(), @<欲依附窗口组件>.GetView()), null);
+    }
+
+    方法 创建新指示器2 <公开 静态 类型 = 窗口组件指示器 注释 = "创建一个指示器依附于指定安卓窗口组件上." 注释 = "注意:本方法用于创建在非按钮安卓组件上,如果是按钮安卓组件需要使用指示器,请使用 创建新指示器3() 方法."
+            返回值注释 = "返回指示器对象." @禁止流程检查 = 真>
+    参数 欲依附安卓窗口组件 <类型 = 安卓窗口组件 注释 = "提供所欲依附的安卓窗口组件对象.">
+    {
+        @ return new @dt<窗口组件指示器> (@<欲依附安卓窗口组件>.getContext(), new VolDevBadgeView (@<欲依附安卓窗口组件>.getContext(), @<欲依附安卓窗口组件>), null);
+    }
+
+    方法 创建新指示器3 <公开 静态 类型 = 窗口组件指示器 注释 = "创建一个指示器依附于指定安卓窗口组件上." 返回值注释 = "返回指示器对象." @禁止流程检查 = 真 @安卓.系统需求 = 21>
+    参数 欲依附安卓窗口组件 <类型 = 安卓窗口组件 注释 = "提供所欲依附的安卓窗口组件对象.">
+    {
+        @ if (@<欲依附安卓窗口组件> instanceof android.widget.Button){
+        @     if (android.os.Build.VERSION.SDK_INT >= 21){ //处理按钮特殊情况
+        @         @<欲依附安卓窗口组件>.setStateListAnimator(null);
+        @     }
+        @ }
+        @ return new @dt<窗口组件指示器> (@<欲依附安卓窗口组件>.getContext(), new VolDevBadgeView (@<欲依附安卓窗口组件>.getContext(), @<欲依附安卓窗口组件>), null);
+    }
+
+    方法 创建按钮指示器 <公开 静态 类型 = 窗口组件指示器 注释 = "创建一个指示器依附于指定按钮上." 注释 = "由于安卓5.0以上,按钮会自动处于布局最顶层,所以创建按钮的指示器需要特殊处理." 返回值注释 = "返回指示器对象."
+            @禁止流程检查 = 真 @安卓.系统需求 = 21>
+    参数 欲依附按钮对象 <类型 = 按钮 注释 = "提供所欲依附的按钮对象.">
+    {
+        @ if (android.os.Build.VERSION.SDK_INT >= 21) //按钮这个始终处于布局最顶层属性是5.0开始的,所以这里判断一下.
+        @     @<欲依附按钮对象>.GetView().setStateListAnimator(null); //解决按钮始终处于顶层问题.
+        @ android.content.Context context = @<欲依附按钮对象>.GetView().getContext ();
+        @ @dt<窗口组件指示器> objControl = new @dt<窗口组件指示器> (context, new VolDevBadgeView (@<欲依附按钮对象>.GetView().getContext(), @<欲依附按钮对象>.GetView()), null);
+        @ objControl.@an<onInitControlContent> (context, null);
+        @ return objControl;
+    }
+
+    # 属性 ---
+
+    方法 显示状态 <公开 属性读 类型 = 逻辑型 注释 = "获取本指示器当前是否处于何种显示状态" 返回值注释 = "返回真则表示当前指示器可见,否则表示不可见." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetVolDevBadgeView().isShown()
+    }
+
+    方法 显示状态 <公开 属性写 注释 = "设置本指示器当前是否处于何种显示状态">
+    参数 状态 <类型 = 逻辑型 注释 = "真则表示显示指示器,否则表示隐藏指示器.">
+    {
+        @ if (@<状态>){
+        @     @m<RUN_UI_ACTION> ( GetVolDevBadgeView().show() )
+        @ }else{
+        @     @m<RUN_UI_ACTION> ( GetVolDevBadgeView().hide() )
+        @ }
+    }
+
+    方法 显示方位 <公开 属性读 类型 = 整数 注释 = "获取本指示器当前处于组件的位置." 返回值注释 = "返回位置常量,具体方位请查看本类常量值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetVolDevBadgeView().getBadgePosition()
+    }
+
+    方法 显示方位 <公开 属性写 注释 = "设置本指示器处于控件的何种方位,注意该方法仅在创建后未显示前设置有效.">
+    参数 方位 <类型 = 整数 注释 = "具体方位值请查看本类常量值." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().setBadgePosition(@<方位>) )
+    }
+
+    方法 背景颜色 <公开 属性读 类型 = 整数 注释 = "获取本指示器当前背景颜色." 返回值注释 = "返回颜色值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetVolDevBadgeView().getBadgeBackgroundColor()
+    }
+
+    方法 背景颜色 <公开 属性写 注释 = "设置本指示器背景颜色">
+    参数 颜色 <类型 = 整数 注释 = "提供所欲设置的背景色" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().setBadgeBackgroundColor(@<颜色>) )
+    }
+
+    方法 水平外边距 <公开 属性读 类型 = 整数 注释 = "获取本指示器当前水平外边距." 返回值注释 = "返回水平外边距" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetVolDevBadgeView().getHorizontalBadgeMargin()
+    }
+
+    方法 水平外边距 <公开 属性写 注释 = "设置本指示器水平外边距">
+    参数 边距 <类型 = 整数 注释 = "提供所欲设置边距." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().setHorizontalBadgeMargin(@<边距>) )
+    }
+
+    方法 垂直外边距 <公开 属性读 类型 = 整数 注释 = "获取本指示器当前垂直外边距." 返回值注释 = "返回垂直外边距" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetVolDevBadgeView().getVerticalBadgeMargin()
+    }
+
+    方法 垂直外边距 <公开 属性写 注释 = "设置本指示器垂直外边距">
+    参数 边距 <类型 = 整数 注释 = "提供所欲设置边距." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().setVerticalBadgeMargin(@<边距>) )
+    }
+
+    # 普通方法 ---
+
+    方法 显示 <公开 注释 = "直接显示指示器">
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().show() )
+    }
+
+    方法 动画显示 <公开 注释 = "带默认动画显示指示器">
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().show(true) )
+    }
+
+    方法 隐藏 <公开 注释 = "直接隐藏指示器">
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().hide() )
+    }
+
+    方法 动画隐藏 <公开 注释 = "带默认动画隐藏指示器">
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().hide(true) )
+    }
+
+    方法 切换可视状态 <公开 注释 = "直接切换当前指示器的可视状态,如当前为不可视状态,调用该方法将会显示指示器,反之亦然.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().toggle() )
+    }
+
+    方法 动画切换可视状态 <公开 注释 = "带默认动画切换当前指示器的可视状态,如当前为不可视状态,调用该方法将会显示指示器,反之亦然.">
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().toggle(true) )
+    }
+
+    方法 增加数字 <公开 注释 = "如果指示器当前的文本为数字,可使用本方法直接增加显示数字.">
+    参数 欲增加数量 <类型 = 整数 注释 = "提供所欲增加数字" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().increment(@<欲增加数量>) )
+    }
+
+    方法 减少数字 <公开 注释 = "如果指示器当前的文本为数字,可使用本方法直接减少显示数字.">
+    参数 欲减少数量 <类型 = 整数 注释 = "提供所欲减少数字" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetVolDevBadgeView().decrement(@<欲减少数量>) )
+    }
+}
+
+# ===
+
+类 动画图像类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本类用于绘制动画图像,例如:GIF动图." 折叠 @别名 = "android.graphics.Movie"
+        @文档 = "category = \"GIF动画框.辅助类\"" @禁止创建对象 = 真>
+{
+    方法 创建自字节数组 <公开 静态 类型 = 动画图像类 注释 = "使用指定的字节数组资源创建本类实例对象." @嵌入式方法 = "">
+    参数 数据 <类型 = "字节 []" 注释 = "提供所欲使用的字节数据.">
+    参数 首字节偏移 <类型 = 整数 注释 = "提供所欲开始使用的首字节偏移,(偏移前的位置将被丢弃).">
+    参数 数据长度 <类型 = 整数 注释 = "提供所欲使用当前数据的字节长度.">
+    {
+        @ android.graphics.Movie.decodeByteArray(@<数据>, @<首字节偏移>, @<数据长度>)
+    }
+
+    方法 创建自字节数组2 <公开 静态 类型 = 动画图像类 注释 = "使用指定的字节数组资源创建本类实例对象." @禁止流程检查 = 真>
+    参数 数据 <类型 = "字节 []" 注释 = "提供所欲使用的字节数据.">
+    {
+        @ return android.graphics.Movie.decodeByteArray(@<数据>, 0, @<数据>.length);
+    }
+
+    方法 创建自文件 <公开 静态 类型 = 动画图像类 注释 = "使用指定的文件路径资源创建本类实例对象." @嵌入式方法 = "">
+    参数 文件路径 <类型 = 文本型 注释 = "提供所欲使用的文件路径.">
+    {
+        @ android.graphics.Movie.decodeFile(@<文件路径>)
+    }
+
+    方法 创建自输入流 <公开 静态 类型 = 动画图像类 注释 = "使用指定的文件路径资源创建本类实例对象." @嵌入式方法 = "">
+    参数 流对象 <类型 = 输入流 注释 = "提供所欲使用的输入流对象.">
+    {
+        @ android.graphics.Movie.decodeStream(@<流对象>)
+    }
+
+    # 属性 ---
+
+    方法 动画时长 <公开 静态 属性读 类型 = 整数 注释 = "获取当前动画的持续时长." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 动画图像类>
+    {
+        @ @<欲操作本对象>.duration()
+    }
+
+    方法 透明 <公开 静态 属性读 类型 = 逻辑型 注释 = "获取当前动画是否为透明." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 动画图像类>
+    {
+        @ @<欲操作本对象>.isOpaque()
+    }
+
+    方法 宽度 <公开 静态 属性读 类型 = 整数 注释 = "获取当前动画宽度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 动画图像类>
+    {
+        @ @<欲操作本对象>.width()
+    }
+
+    方法 高度 <公开 静态 属性读 类型 = 整数 注释 = "获取当前动画高度." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 动画图像类>
+    {
+        @ @<欲操作本对象>.height()
+    }
+
+    # 方法 ---
+
+    方法 绘制 <公开 静态 注释 = "绘制当前动画资源到指定的画板对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 动画图像类>
+    参数 画板对象 <类型 = 画板类 注释 = "提供所欲绘制的画板对象.">
+    参数 横坐标 <类型 = 小数 注释 = "提供所欲使用的横坐标.">
+    参数 纵坐标 <类型 = 小数 注释 = "提供所欲使用的纵坐标.">
+    {
+        @ @<欲操作本对象>.draw(@<画板对象>, (float)@<横坐标>, (float)@<纵坐标>)
+    }
+
+    方法 绘制2 <公开 静态 注释 = "绘制当前动画资源到指定的画板对象." @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 动画图像类>
+    参数 画板对象 <类型 = 画板类 注释 = "提供所欲绘制的画板对象.">
+    参数 画笔对象 <类型 = 画笔类 注释 = "提供所欲使用的画笔.">
+    参数 横坐标 <类型 = 小数 注释 = "提供所欲使用的横坐标.">
+    参数 纵坐标 <类型 = 小数 注释 = "提供所欲使用的纵坐标.">
+    {
+        @ @<欲操作本对象>.draw(@<画板对象>, (float)@<横坐标>, (float)@<纵坐标>, @<画笔对象>)
+    }
+
+    方法 置持续时间 <公开 静态 类型 = 逻辑型 注释 = "设置当前动画的持续时长." 返回值注释 = "返回是否设置成功" @嵌入式方法 = "">
+    参数 欲操作本对象 <类型 = 动画图像类>
+    参数 时长 <类型 = 整数 注释 = "单位:毫秒.">
+    {
+        @ @<欲操作本对象>.setTime(@<时长>)
+    }
+}
+
+类 GIF动画框 <公开 基础类 = 图片框 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本组件实现对GIF动画图片的载入支持."
+        注释 = "开源地址:https://github.com/koral--/android-gif-drawable" 注释 = "" 折叠 @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = pl.droidsonroids.gif.GifImageView\nicon = \"icon\\gif.bmp\""
+        @java.导入 = "pl.droidsonroids.gif.GifDrawable" @安卓.外部库.安卓X忽略 = "gif_libs\\android-gif-drawable-1.2.25.aar"
+        @安卓.外部库.安卓X = "gif_libs\\androidx\\android-gif-drawable-1.2.29.aar"
+        @安卓.Gradle附加脚本 = "app\\proguard-rules.pro,  global,  \n-keep public class pl.droidsonroids.gif.GifIOException{<init>(int, java.lang.String);}"
+        @强制依赖 = "兼容系列基础类\n高级兼容系列基础类">
+{
+
+    # @ @m<DEFINE_CONTROL2> (GIF动画框, GifImageView, pl.droidsonroids.gif.GifImageView)
+
+    方法 使用安卓X <公开 静态 注释 = "安卓X用户无需调用本方法,本方法仅作用兼容处理." 编辑时信息 = "4AFFB, 0, 0, 0" @废弃 = 警告>
+    {
+
+    }
+
+    方法 动画资源 <公开 属性写 注释 = "使用可绘制资源设置动画图片资源." 折叠>
+    参数 资源 <类型 = 可绘制资源 注释 = "提供所欲使用的可绘制资源." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GifDrawable gif = new GifDrawable(@<应用程序.取资源管理器>(),@<资源>);
+        @ GetGifImageView ().setImageResource (@<资源>))
+    }
+
+    方法 动画资源2 <公开 属性写 注释 = "使用图片文件路径设置动画图片资源." 折叠>
+    参数 资源 <类型 = 文本型 注释 = "提供所欲使用的图片路径,例如:\"sdcard/abc.gif\"." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GifDrawable gif = new GifDrawable(@<资源>);
+        @ GetGifImageView ().setImageDrawable (gif))
+    }
+
+    方法 动画资源3 <公开 属性写 注释 = "使用图片输入流设置动画图片资源." 折叠>
+    参数 资源 <类型 = 输入流 注释 = "提供所欲设置的资源输入流对象." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GifDrawable gif = new GifDrawable(@<资源>);
+        @ GetGifImageView ().setImageDrawable (gif))
+    }
+
+    方法 当前动画状态 <公开 属性读 类型 = 逻辑型 注释 = "获取当前动画播放状态." 返回值注释 = "如果处于播放状态则返回真,否则返回假." 折叠 @禁止流程检查 = 真>
+    {
+        @ @m<R_RUN_E>(false,((GifDrawable)GetImageView ().getDrawable ()).isRunning ())
+    }
+
+    方法 当前动画状态 <公开 属性写 注释 = "设置当前动画播放状态." 折叠>
+    参数 是否停止 <类型 = 逻辑型 注释 = "如果提供真,动画将会停止播放." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (
+        @     if(@<是否停止>==true){
+        @       ((GifDrawable)GetImageView ().getDrawable ()).stop();
+        @       return; }
+        @     ((GifDrawable)GetImageView ().getDrawable ()).start()  )
+    }
+
+    方法 动画时长 <公开 属性读 类型 = 整数 注释 = "获取当前动画播放时间." 折叠 @禁止流程检查 = 真>
+    {
+        @  @m<R_RUN_E>(0,((GifDrawable)GetImageView ().getDrawable ()).getDuration ())
+    }
+
+    方法 动画时长 <公开 属性写 注释 = "废弃,可通过\"置播放速度()\"设置播放速度." 折叠 @废弃 = 错误>
+    参数 时长 <类型 = 整数 @常量参数 = 真>
+    {
+        // @ @m<RUN_UI_ACTION> (GetGifImageView ().setMovieTime (@<时长>))
+    }
+
+    方法 置动画资源 <公开 注释 = "使用字节数组设置动画图片资源." 折叠>
+    参数 资源 <类型 = "字节 []" 注释 = "提供所欲设置的字节资源." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GifDrawable gif = new GifDrawable(@<资源>);
+        @ GetGifImageView ().setImageDrawable (gif))
+    }
+
+    方法 置播放速度 <公开 注释 = "设置播放速度,比如(2)以两倍速度播放." 折叠>
+    参数 速度 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(((GifDrawable)GetImageView ().getDrawable ()).setSpeed((float)@<速度>))
+    }
+
+    方法 置播放位置 <公开 注释 = "跳转到gif指定帧." 折叠>
+    参数 帧位置 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION>(((GifDrawable)GetImageView ().getDrawable ()).setSpeed(@<帧位置>))
+    }
+
+    方法 释放 <公开 注释 = "释放内存">
+    {
+        @ @m<RUN_E>(((GifDrawable)GetImageView ().getDrawable ()).recycle())
+    }
+
+    方法 重新播放 <公开 注释 = "从头开始播放">
+    {
+        @ @m<RUN_E>(((GifDrawable)GetImageView ().getDrawable ()).reset())
+    }
+}
+
+# ===
+
+类 安卓垂直刷新容器 <基础类 = 安卓窗口容器组件 注释 = "安卓垂直刷新容器基础类" @文档 = "category = \"窗口组件.辅助类\""
+        @别名 = "android.support.v4.widget.SwipeRefreshLayout"
+        @扩展属性表 = "androidx_native_class=\"androidx.swiperefreshlayout.widget.SwipeRefreshLayout\"">
+
+类 安卓垂直刷新容器本地类 <公开 基础类 = 安卓垂直刷新容器 注释 = "安卓垂直刷新容器基础类" 折叠 @文档 = "category = \"窗口组件.辅助类\"">
+{
+
+    # @begin
+    # public @dt<安卓垂直刷新容器本地类> (android.content.Context context) {
+    #     this(context, null);
+    # }
+    #
+    # public @dt<安卓垂直刷新容器本地类> (android.content.Context context, android.util.AttributeSet attrs) {
+    #     super(context, attrs);
+    # } 
+    # @end
+}
+
+类 垂直刷新容器 <公开 基础类 = 窗口容器组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本组件用于提供一个可以使用户通过垂直滑动手势刷新组件/内容的布局." 折叠 @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = @安卓垂直刷新容器本地类\none_child_enabled = true\nhelper = \"layout_helper.FrameLayout.1\"\nicon = \"icon\\SwipeRefreshLayout.bmp\""
+        @java.导入.安卓X忽略 = "android.support.v4.widget.SwipeRefreshLayout"
+        @java.导入.安卓X = "androidx.swiperefreshlayout.widget.SwipeRefreshLayout" @安卓.编译时系统需求 = 28
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-core-ui-28.0.0.aar,..\\..\\..\\shared\\extern_lib\\common\\com-android-support-compat-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-swiperefreshlayout-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-coordinatorlayout-28.0.0.aar"
+        @安卓.外部库.安卓X忽略 = "..\\..\\..\\shared\\extern_lib\\common\\com-android-support-interpolator-28.0.0.aar" @强制依赖 = "高级兼容系列基础类"
+        @安卓.使用D8生成DEX = 真>
+{
+
+    # @ @m<DEFINE_CONTROL2> (垂直刷新容器, SwipeRefreshLayout, @dt<安卓垂直刷新容器本地类>)
+    # 属性 ---
+
+    方法 支持刷新监听 <公开 属性写 注释 = "设置本组件是否支持下拉刷新监听." 折叠>
+    参数 是否监听 <类型 = 逻辑型>
+    {
+        @ if (@<是否监听>){
+        @     GetSwipeRefreshLayout().setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+        @         @Override public void onRefresh() { @<刷新已开始>(); }
+        @     });
+        @ }else{
+        @     GetSwipeRefreshLayout().setOnRefreshListener(null);
+        @ }
+    }
+
+    方法 支持嵌套滑动 <公开 属性写 注释 = "设置本组件是否启用嵌套滑动机制.">
+    参数 是否启用 <类型 = 逻辑型>
+    {
+        @ GetSwipeRefreshLayout().setNestedScrollingEnabled(@<是否启用>);
+    }
+
+    方法 支持嵌套滑动 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件是否启用嵌套滑动机制." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSwipeRefreshLayout ().isNestedScrollingEnabled ()
+    }
+
+    方法 显示刷新 <公开 属性写 注释 = "设置本组件是否主动显示刷新进度.">
+    参数 是否显示 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSwipeRefreshLayout ().setRefreshing (@<是否显示>) )
+    }
+
+    方法 显示刷新 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件是否正在显示刷新进度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSwipeRefreshLayout ().isRefreshing ()
+    }
+
+    方法 可用 <公开 属性写 注释 = "设置本组件是否可用.">
+    参数 是否可用 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSwipeRefreshLayout ().setEnabled (@<是否可用>) )
+    }
+
+    方法 可用 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件是否可用." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSwipeRefreshLayout ().isEnabled ()
+    }
+
+    方法 子组件是否可滚动 <公开 属性读 类型 = 逻辑型 注释 = "获取本组件所包含的子组件是否支持向上滚动(如列表框)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSwipeRefreshLayout ().canChildScrollUp ()
+    }
+
+    方法 进度圆圈直径 <公开 属性读 类型 = 整数 注释 = "获取本组件所包含的进度圆圈的直径(单位:像素)." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetSwipeRefreshLayout ().getProgressCircleDiameter ()
+    }
+
+    方法 进度圆圈尺寸 <公开 属性写 注释 = "设置进度圆圈的尺寸规格.">
+    参数 尺寸 <类型 = 整数 注释 = "可选值如下:" 注释 = "1:(默认大小);" 注释 = "0:(大尺寸)." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> ( GetSwipeRefreshLayout ().setSize (@<尺寸>) )
+    }
+
+    # 方法 ---
+
+    方法 设置加载监听 <公开 注释 = "设置本组件是否支持上滑加载监听(仅支持列表类型组件).">
+    参数 是否监听 <类型 = 逻辑型>
+    参数 欲监听列表 <类型 = 列表组件基础类 注释 = "提供所欲设置监听的列表/表格,或者其继承组件类.">
+    参数 首次响应 <类型 = 逻辑型 注释 = "是否监听首次滑动至底部事件,如果提供真,当列表滑至底部将立即触发加载事件." 注释 = "如提供假,当列表滑至底部,需要第二次拖动才会触发加载事件." @默认值 = 假>
+    {
+        @ if (@<是否监听>){
+        @     @<欲监听列表>.GetAbsListView ().setOnScrollListener(new LoadListener(new LoadListener.LoadCallBack(){
+        @         @Override public void load() { @<加载已开始>(); }
+        @     }, @<首次响应>));
+        @ }else{
+        @     @<欲监听列表>.GetAbsListView ().setOnScrollListener(null);
+        @ }
+    }
+
+    方法 置进度圆圈颜色资源 <公开 注释 = "设置进度动画圈所使用的颜色,第一个颜色将是响应于用户滑动手势所显示的颜色." @嵌入式方法 = "">
+    参数 颜色资源 <类型 = 颜色值资源 @可扩展 = "">
+    {
+        @ @sn<this>.GetSwipeRefreshLayout ().setColorSchemeResources(@<颜色资源>)
+    }
+
+    方法 置进度圆圈颜色 <公开 注释 = "设置进度动画圈所使用的颜色,第一个颜色将是响应于用户滑动手势所显示的颜色." @嵌入式方法 = "">
+    参数 颜色值 <类型 = 整数 @可扩展 = "">
+    {
+        @ @sn<this>.GetSwipeRefreshLayout ().setColorSchemeColors(@<颜色值>)
+    }
+
+    # 事件 ---
+
+    方法 刷新已开始 <公开 定义事件 类型 = 整数 注释 = "欲监听加载开始事件,请先调用\"支持刷新监听\".">
+
+    方法 加载已开始 <公开 定义事件 类型 = 整数 注释 = "欲监听加载开始事件,请先调用\"设置加载监听()\".">
+
+    # // 定义加载监听类 ---
+    # @begin
+    #
+    # static class LoadListener implements android.widget.AbsListView.OnScrollListener {
+    #     
+    #     public interface LoadCallBack {
+    #             void load();
+    #     }
+    #
+    #     private int getLastVisiblePosition = 0, lastVisiblePositionY = 0;
+    #     private LoadCallBack mCallback;
+    #     private boolean isfirst = true;
+    #
+    #     public LoadListener(LoadCallBack callback, boolean first) {
+    #         this.mCallback = callback;
+    #         this.isfirst = first;
+    #     }
+    #
+    #     public void onScrollStateChanged(android.widget.AbsListView view, int scrollState) {
+    #         if (scrollState == android.widget.AbsListView.OnScrollListener.SCROLL_STATE_IDLE) {//滚动到底部?
+    #             if (view.getLastVisiblePosition() == (view.getCount() - 1)) {
+    #                 android.view.View v = view.getChildAt(view.getChildCount() - 1);
+    #                 if (null == v) return; //列表没数据的时候会报空对象.
+    #                 int[] location = new int[2];
+    #                 v.getLocationOnScreen(location);//取在整个屏幕内的绝对坐标
+    #                 int y = location[1];
+    #                 if (view.getLastVisiblePosition() != getLastVisiblePosition && lastVisiblePositionY != y){
+    #                     if (mCallback != null && isfirst == true) mCallback.load(); //首次到达底部.
+    #                     getLastVisiblePosition = view.getLastVisiblePosition();
+    #                     lastVisiblePositionY = y;
+    #                     return;
+    #                 } else if (view.getLastVisiblePosition() == getLastVisiblePosition && lastVisiblePositionY == y){
+    #                     if (mCallback != null) mCallback.load(); //二次拖动.
+    #                 }
+    #             }
+    #             getLastVisiblePosition = 0;
+    #             lastVisiblePositionY = 0;
+    #         }
+    #     }
+    #
+    #     public void onScroll(android.widget.AbsListView arg0, int arg1, int arg2, int arg3) {}
+    #
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 热词框 <公开 基础类 = 窗口容器组件 注释 = "本组件实现了自动计算热词宽度,并且换行显示的功能,常用于搜索界面显示热搜词." 注释 = "组件大致使用方法:" 注释 = "    1.在您的窗口中添加本组件."
+        注释 = "    2.定义一个文本数组或文本数组类对象,并为其添加内容." 注释 = "    3.使用本组件方法\"置内容\"或\"置数组内容\",将内容填充到热词组件中."
+        注释 = "如果您熟悉火山组件方法,您可以使用方法\"取热词组件()\",获取指定热词的组件,本方法将返回一个文本框类型对象," 注释 = "您可以使用该对象改变文本颜色,文本尺寸等设置." 折叠
+        编辑时信息 = "1B2A8F, 0, 0, 0"
+        @安卓.窗口组件.布局配置 = "native_class = \"@热词框相对布局类\"\nadd_child_disabled\ndefault_event = \"项目被点击\"\nicon = \"icon\\hot.bmp\"\ncategory = \"扩展组件\""
+        @java.导入 = "android.view.*\nandroid.view.View.*" @文档 = "category = \"窗口组件\"" "">
+{
+
+    # @ @m<DEFINE_CONTROL2> (热词框, CRelativeLayout, @dt<热词框相对布局类>)
+
+    变量 行内容 <参考 类型 = 热词框行内容类 折叠 "">
+    变量 行尺寸 <类型 = 整数>
+    变量 ""
+    变量 条目行距 <类型 = 整数 值 = 15 注释 = "热词组件的行距">
+    变量 条目边距 <类型 = 整数 值 = 15 注释 = "热词组件的边距">
+    变量 文本行距 <类型 = 整数 值 = 15 注释 = "热词组件的文本内容行距(上面和下面的距离)">
+    变量 文本边距 <类型 = 整数 值 = 15 注释 = "热词组件的文本内容边距(左边和右边的距离)">
+    变量 ""
+    变量 内容颜色 <类型 = 整数 值 = 0xFF000000 注释 = "热词组件的文本颜色">
+    变量 内容尺寸 <类型 = 整数 值 = 16 注释 = "热词组件的文本尺寸">
+    变量 ""
+    变量 子组件背景色 <类型 = 整数 值 = 0xFFFFFFFF 注释 = "热词组件的背景色">
+    变量 子组件背景数据 <类型 = 可绘制资源 注释 = "热词组件所使用的背景数据">
+    变量 ""
+    变量 背景模式 <类型 = 逻辑型 值 = 真 注释 = "真为使用背景数据, 假为使用背景色">
+    变量 当前组件热词数据 <参考 类型 = 文本列表类>
+
+    # 组件事件----
+
+    方法 项目被点击 <公开 定义事件 类型 = 整数 注释 = "当热词框中的热词被点击时,将触发本事件." 折叠>
+    参数 所点击热词ID <类型 = 整数 注释 = "当前所点击的热词ID,起始值为1.">
+    参数 所点击热词组件 <类型 = 文本框 注释 = "当前所点击的热词组件(实际是一个文本框组件).">
+
+    # 读写属性----
+
+    方法 项目边距 <公开 属性读 类型 = 整数 注释 = "获取热词与热词之间水平像素距离.">
+    {
+        返回 (条目边距)
+    }
+
+    方法 项目边距 <公开 属性写 注释 = "设置热词与热词之间水平像素距离." 注释 = "请注意:修改此属性后不会立即生效,将在重新\"置内容\"或\"置数组内容\"后应用生效.">
+    参数 所设DP边距 <类型 = 整数 注释 = "所欲设置的热词边距,您传入的整数值(DP值)会自动转换为像素单位">
+    {
+        条目边距 = (整数)DP到像素 (所设DP边距)
+        置内容 (当前组件热词数据)
+    }
+
+    方法 项目行距 <公开 属性读 类型 = 整数 注释 = "获取热词与热词之间的上下像素距离.">
+    {
+        返回 (条目行距)
+    }
+
+    方法 项目行距 <公开 属性写 注释 = "设置热词与热词之间的左右像素距离." 注释 = "请注意:修改此属性后不会立即生效,将在重新\"置内容\"或\"置数组内容\"后应用生效.">
+    参数 所设DP行距 <类型 = 整数 注释 = "所欲设置的热词行距,您传入的整数值(DP值)会自动转换为像素单位">
+    {
+        条目行距 = (整数)DP到像素 (所设DP行距)
+        置内容 (当前组件热词数据)
+    }
+
+    方法 内容边距 <公开 属性读 类型 = 整数 注释 = "获取热词文本内容的两边像素距离.">
+    {
+        返回 (文本边距)
+    }
+
+    方法 内容边距 <公开 属性写 注释 = "设置热词文本内容的两边像素距离." 注释 = "该属性修改后将会立即生效.">
+    参数 所设DP边距 <类型 = 整数 注释 = "所欲设置的内容边距,您传入的整数值(DP值)会自动转换为像素单位">
+    {
+        文本边距 = (整数)DP到像素 (所设DP边距)
+        更新设置_热词组件 ()
+    }
+
+    方法 内容行距 <公开 属性读 类型 = 整数 注释 = "获取热词文本内容的上下像素距离.">
+    {
+        返回 (文本行距)
+    }
+
+    方法 内容行距 <公开 属性写 注释 = "设置热词文本内容的上下像素距离." 注释 = "该属性修改后将会立即生效.">
+    参数 所设DP行距 <类型 = 整数 注释 = "所欲设置的内容行距,您传入的整数值(DP值)会自动转换为像素单位">
+    {
+        文本行距 = (整数)DP到像素 (所设DP行距)
+        更新设置_热词组件 ()
+    }
+
+    方法 文本颜色 <公开 属性读 类型 = 整数 注释 = "获取热词组件文本颜色." @禁止流程检查 = 真>
+    {
+        返回 (内容颜色)
+    }
+
+    方法 文本颜色 <公开 属性写 注释 = "设置热词组件文本颜色." 注释 = "该属性修改后将会立即生效." @值细节类型 = 颜色>
+    参数 所设颜色 <类型 = 整数 注释 = "所欲设置的文本颜色">
+    {
+        内容颜色 = 所设颜色
+        更新设置_热词组件 ()
+    }
+
+    方法 文本尺寸 <公开 属性读 类型 = 整数 注释 = "获取热词文本尺寸." @禁止流程检查 = 真>
+    {
+        返回 (内容尺寸)
+    }
+
+    方法 文本尺寸 <公开 属性写 注释 = "设置热词文本尺寸." 注释 = "该属性修改后将会立即生效.">
+    参数 所设尺寸 <类型 = 整数 注释 = "所欲设置的字体尺寸">
+    {
+        内容尺寸 = 所设尺寸
+        更新设置_热词组件 ()
+    }
+
+    方法 条目背景色 <公开 属性读 类型 = 整数 注释 = "获取热词背景色.">
+    {
+        返回 (子组件背景色)
+    }
+
+    方法 条目背景色 <公开 属性写 注释 = "设置热词背景色." 注释 = "该属性修改后将会立即生效,并且此方法会覆盖\"条目背景图\"所设的背景图." @值细节类型 = 颜色>
+    参数 所设颜色值 <类型 = 整数 注释 = "所欲设置的背景颜色" 编辑时信息 = "5FFFA, 0, 0, 0">
+    {
+        背景模式 = 假
+        子组件背景色 = 所设颜色值
+        更新设置_热词组件 ()
+    }
+
+    方法 条目背景图 <公开 属性写 注释 = "设置热词背景图数据." 注释 = "您可以通过本方法为热词组件设置背景图或XML格式的可绘制数据," 注释 = "此方法会覆盖\"条目背景色\"属性所设的背景色.">
+    参数 所设背景数据 <类型 = 可绘制资源>
+    {
+        如果 (所设背景数据 == 空资源 ())
+        {
+            背景模式 = 假
+            返回
+        }
+        子组件背景数据 = 所设背景数据
+        背景模式 = 真
+        更新设置_热词组件 ()
+    }
+
+    # 普通方法----
+
+    方法 置指定条目背景色 <公开 类型 = 逻辑型 注释 = "为指定热词条目设置背景颜色." 返回值注释 = "修改指定热词条目背景色成功返回真,否则返回假.">
+    参数 指定热词条目索引 <类型 = 整数 注释 = "所欲修改背景颜色的热词条目索引," 注释 = "  索引值从1开始,第一个热词为1,第二个热词为2,一次类推.">
+    参数 所欲设置颜色值 <类型 = 整数 注释 = "所欲设置背景色" "">
+    {
+        如果 (指定热词条目索引 > 取子组件数目 () + 1 || 指定热词条目索引 < 1)
+        {
+            返回 (假)
+        }
+        变量 欲设组件 <参考 类型 = 文本框>
+        欲设组件 = (文本框)取热词组件 (指定热词条目索引)
+        欲设组件.背景图 = (可绘制资源)空资源 ()
+        欲设组件.背景色 = 所欲设置颜色值
+        返回 (真)
+    }
+
+    方法 置数组内容 <公开 注释 = "为当前热词组件添加数据." 注释 = "如果您欲添加的内容为\"文本数组类\",请使用\"置内容\"方法.">
+    参数 热词文本数组 <类型 = "文本型 []" 注释 = "传入文本数组型对象,如果该文本数组对象的数组成员数为0,则热词框不添加任何数据.">
+    {
+        变量 文本数组对象 <类型 = 文本数组类>
+        变量 计次 <类型 = 整数>
+        循环 (0, 取数组成员数 (热词文本数组), 计次)
+        {
+            文本数组对象.添加成员 (热词文本数组 [计次])
+        }
+        置内容 (文本数组对象)
+    }
+
+    方法 置内容 <公开 注释 = "为当前热词组件添加数据." 注释 = "如果您欲添加的内容为\"文本数组\",请使用\"置数组内容\"方法.">
+    参数 欲添加文本列表对象 <类型 = 文本列表类 注释 = "传入以填充数据的文本列表类对象,如果该文本列表类对象为空对象或没有成员,则热词框不添加任何数据.">
+    {
+        变量 计次 <类型 = 整数>
+        变量 背景 <类型 = 可绘制资源 值 = "hotword\\res\\bg_hotwordview.xml">
+        重置 ()
+        删除所有子组件 ()
+        如果 (欲添加文本列表对象 == 空对象)
+        {
+            返回
+        }
+        当前组件热词数据 = 欲添加文本列表对象
+        循环 (1, 欲添加文本列表对象.取成员数 () + 1, 计次)
+        {
+            变量 tv <参考 类型 = 文本框 注释 = "这是热词框中的热词组件,以文本框来显示,可自行更改为按钮或其他带有显示文本功能的组件.">
+            tv = 创建窗口组件 (文本框)
+            tv.ID = 计次
+            tv.内容 = 欲添加文本列表对象.取成员 (计次 - 1)
+            tv.置内容对齐方式 (水平对齐方式.居中, 垂直对齐方式.居中)
+            tv.上内边距 = 文本行距
+            tv.下内边距 = 文本行距
+            tv.左内边距 = 文本边距
+            tv.右内边距 = 文本边距
+            如果 (背景模式 == 真)
+            {
+                如果 (子组件背景数据 == 空资源 ())
+                {
+                    tv.背景图 = 背景
+                }
+                否则
+                {
+                    tv.背景图 = 子组件背景数据
+                }
+            }
+            否则
+            {
+                tv.背景色 = 子组件背景色
+            }
+            tv.文本颜色 = 内容颜色
+            tv.文本字体尺寸 = 内容尺寸
+            @ @<tv>.GetView().setOnClickListener (new android.view.View.OnClickListener() {
+            @        @Override public void onClick (View v) {
+            @            @<项目被点击> (v.getId(), (@dt<文本框>)sSafeGetVolView(v));
+            @        }
+            @ });
+            @ GetViewGroup().addView (@<tv>.GetView(), new android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT,android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+    }
+
+    方法 取热词数量 <公开 类型 = 整数 注释 = "取得当前热词框中的热词数量." 注释 = "请注意:如果您未使用方法\"置内容\"或\"置数组内容\"为热词框添加数据,此方法将返回0." @禁止流程检查 = 真>
+    {
+        @ int count = 0;
+        @ for (int i=0; i<mHotWordLine.size(); i++) {
+        @    count += mHotWordLine.get(i).@n<热词框行内容类.内容数量> ();
+        @ }
+        @ return count;
+    }
+
+    方法 取热词组件 <公开 类型 = 文本框 注释 = "取得指定ID的热词文本组件." 注释 = "请注意:如果您未使用方法\"置内容\"填充热词数据,本方法将无效,并且返回\"空对象\"">
+    参数 所取组件ID <类型 = 整数 注释 = "指定热词ID,例如,第一个热词为1,第二个为2,以此类推.">
+    {
+        如果 (所取组件ID > 取子组件数目 () + 1 || 所取组件ID < 1)
+        {
+            返回 (空对象)
+        }
+        返回 ((文本框)取子组件 (所取组件ID - 1))
+    }
+
+    # 私有方法----
+
+    方法 更新设置_热词组件 <注释 = "私有方法" 注释 = "本方法用于更新用户设置的文本参数,例如文本尺寸,文本颜色,文本边距等.">
+    {
+        如果 (取热词数量 () == 0)
+        {
+            返回
+        }
+        变量 背景 <类型 = 可绘制资源 值 = "hotword\\res\\bg_hotwordview.xml">
+        变量 计次 <类型 = 整数>
+        循环 (1, 取热词数量 () + 1, 计次)
+        {
+            变量 tv <参考 类型 = 文本框>
+            tv = 取热词组件 (计次)
+            tv.置内容对齐方式 (水平对齐方式.居中, 垂直对齐方式.居中)
+            tv.上内边距 = 文本行距
+            tv.下内边距 = 文本行距
+            tv.左内边距 = 文本边距
+            tv.右内边距 = 文本边距
+            如果 (背景模式 == 真)
+            {
+                如果 (子组件背景数据 == 空资源 ())
+                {
+                    tv.背景图 = 背景
+                }
+                否则
+                {
+                    tv.背景图 = 子组件背景数据
+                }
+            }
+            否则
+            {
+                tv.背景色 = 子组件背景色
+            }
+            tv.文本颜色 = 内容颜色
+            tv.文本字体尺寸 = 内容尺寸
+        }
+    }
+
+    方法 测量内容尺寸 <注释 = "私有方法" 注释 = "组件内部测量热词位置.">
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        变量 m宽度 <类型 = 整数>
+        变量 m高度 <类型 = 整数>
+        变量 m宽度模式 <类型 = 整数>
+        变量 m高度模式 <类型 = 整数>
+        @ @<m宽度> = android.view.View.MeasureSpec.getSize (@<宽度>) -  GetView ().getPaddingLeft () -  GetView ().getPaddingRight ();
+        @ @<m高度> = android.view.View.MeasureSpec.getSize (@<高度>) - GetView ().getPaddingBottom () - GetView ().getPaddingTop ();
+        @ @<m宽度模式> = android.view.View.MeasureSpec.getMode (@<宽度>);
+        @ @<m高度模式> = android.view.View.MeasureSpec.getMode (@<高度>);
+        重置 ()
+        变量 计次 <类型 = 整数>
+        循环 (0, 取子组件数目 (), 计次)
+        {
+            变量 v <参考 类型 = 窗口组件>
+            v = 取子组件 (计次)
+            @  int childWidthMeasureSpec = MeasureSpec.makeMeasureSpec(@<m宽度>, @<m宽度模式> == MeasureSpec.EXACTLY ? MeasureSpec.AT_MOST :  @<m宽度模式>);
+            @  int childHeightMeasureSpec = MeasureSpec.makeMeasureSpec(@<m高度>, @<m高度模式> == MeasureSpec.EXACTLY ? MeasureSpec.AT_MOST : @<m高度模式>);
+            @  @<v>.GetView().measure(childWidthMeasureSpec, childHeightMeasureSpec);
+            如果 (行内容 == 空对象)
+            {
+                行内容 = 新建对象 (热词框行内容类)
+                行内容.绑定组件 (本对象, 条目边距)
+            }
+            @ int measuredWidth = @<v>.GetView().getMeasuredWidth();
+            @ @<行尺寸> +=  measuredWidth;
+            如果 (行尺寸 <= m宽度)
+            {
+                行内容.添加内容 ((文本框)v)
+                行尺寸 = 行尺寸 + 条目边距
+            }
+            否则
+            {
+                新建行 ()
+                行内容.添加内容 ((文本框)v)
+                行尺寸 = 行尺寸 + v.取宽度 ()
+                行尺寸 = 行尺寸 + 条目边距
+            }
+
+        }
+        @  if (@<行内容> != null &&  !mHotWordLine.contains(@<行内容>)) {
+        @    mHotWordLine.add (@<行内容>);
+        @  }
+        变量 总高度 <类型 = 整数 值 = 0 编辑时信息 = "5BFFA, 0, 0, 0">
+        @ for (int i=0; i<mHotWordLine.size(); i++)
+        @     @<总高度> += mHotWordLine.get(i).@n<热词框行内容类.高度>();
+        @ @<总高度> += @<条目行距> * (mHotWordLine.size()-1);
+        @ @<总高度> += GetView().getPaddingBottom ();
+        @ @<总高度> += GetView().getPaddingTop ();
+        @ GetCRelativeLayout().setMeasuredDimensionEx (android.view.View.MeasureSpec.getSize(@<宽度>), GetView().resolveSize(@<总高度>, @<高度>));
+    }
+
+    方法 调整子组件 <注释 = "私有方法" 注释 = "组件内部计算热词顶部位置方法.">
+    参数 是否改变 <类型 = 逻辑型>
+    参数 左边 <类型 = 整数>
+    参数 顶边 <类型 = 整数>
+    参数 右边 <类型 = 整数>
+    参数 底边 <类型 = 整数>
+    {
+        变量 左边距离 <类型 = 整数>
+        变量 顶边距离 <类型 = 整数>
+        左边距离 = 左内边距
+        顶边距离 = 上内边距
+        @ for (int i=0; i<mHotWordLine.size(); i++) {
+        @    @dt<热词框行内容类> mLine;
+        @    mLine = mHotWordLine.get(i);
+        @    mLine.@n<热词框行内容类.调整布局> (@<左边距离>, @<顶边距离>);
+        @    @<顶边距离> +=  mLine.@n<热词框行内容类.高度>() + @<条目行距>;
+        @ }
+    }
+
+    方法 重置 <注释 = "私有方法" 注释 = "重置热词框内容变量.">
+    {
+        @ if (mHotWordLine.size () != 0) {
+        @     mHotWordLine.clear();
+        行内容 = 新建对象 (热词框行内容类)
+        行内容.绑定组件 (本对象, 条目边距)
+        行尺寸 = 0
+        @ }
+    }
+
+    方法 新建行 <注释 = "私有方法" 注释 = "另起一行容纳热词.">
+    {
+        如果 (行内容 != 空对象)
+        {
+            @ mHotWordLine.add (@<行内容>);
+        }
+        行内容 = 新建对象 (热词框行内容类)
+        行内容.绑定组件 (本对象, 条目边距)
+        行尺寸 = 0
+    }
+
+    # 本地代码----
+    # @begin
+    #     private java.util.List<@dt<热词框行内容类>> mHotWordLine;
+    #     protected void OnInitView (android.content.Context context, Object objInitData) {
+    #         super.OnInitView (context, objInitData);
+    #         @<行内容> = new @dt<热词框行内容类> ();
+    #         mHotWordLine = new java.util.ArrayList<@dt<热词框行内容类>> ();
+    #         GetCRelativeLayout().setOnLayoutListener (new @dt<热词框相对布局类>.OnLayoutListener(){
+    #             @Override public void onLayout (boolean changed, int l, int t, int r, int b) {
+    #                 @<调整子组件> (changed, l, t, r, b);
+    #             }
+    #             @Override public void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+    #                 @<测量内容尺寸> (widthMeasureSpec, heightMeasureSpec);
+    #             }
+    #         });
+    #     }
+    # @end
+}
+
+类 热词框相对布局类 <公开 注释 = "本类为\"热词框\"的容器实现类." 注释 = "用户不可直接使用本类." 折叠 @外部基础类 = "android.widget.RelativeLayout"
+        @文档 = "category = \"热词框.辅助类\"">
+{
+
+    # @begin
+    #     public @dt<热词框相对布局类> (android.content.Context context) { this(context, null); }
+    #     public @dt<热词框相对布局类> (android.content.Context context, android.util.AttributeSet attrs) {this(context, attrs, 0); }
+    #     public @dt<热词框相对布局类> (android.content.Context context, android.util.AttributeSet attrs, int i) { super(context, attrs, i); this.context = context;}
+    #
+    #     public android.content.Context context;
+    #     private OnLayoutListener layoutListener;
+    #     public interface OnLayoutListener {
+    #         void onLayout (boolean changed, int l, int t, int r, int b);
+    #         void onMeasure(int widthMeasureSpec, int heightMeasureSpec);
+    #     }
+    #     public void setOnLayoutListener (OnLayoutListener l) {
+    #         layoutListener = l;
+    #     }
+    #     @Override protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+    #         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    #         if (layoutListener != null)
+    #             layoutListener.onMeasure(widthMeasureSpec,heightMeasureSpec);
+    #     }
+    #     @Override protected void onLayout(boolean changed, int l, int t, int r, int b) {
+    #         super.onLayout(changed, l, t, r, b);
+    #         if (layoutListener != null)
+    #             layoutListener.onLayout (changed, l, t, r, b);
+    #     }
+    #     public void setMeasuredDimensionEx (int measuredWidth, int measuredHeight) {
+    #         setMeasuredDimension (measuredWidth, measuredHeight);
+    #     }
+    # @end
+}
+
+类 热词框行内容类 <公开 注释 = "本类用于将\"热词框\"中的热词组件保存到列表中." 注释 = "本类由\"热词框\"组件创建并使用,用户不得直接使用本类." 折叠 @禁止创建对象 = 真
+        @java.导入 = "android.view.*\nandroid.view.View.*" @文档 = "category = \"热词框.辅助类\"">
+{
+
+    # @ private java.util.List<@dt<窗口组件>> views = new java.util.ArrayList <@dt<窗口组件>> ();
+    # @ private @dt<热词框> mView;
+
+    变量 m高度 <类型 = 整数>
+    变量 m边距 <类型 = 整数>
+
+    方法 绑定组件 <公开 注释 = "将本类绑定到\"热词框\"." 折叠>
+    参数 绑定热词框组件 <类型 = 热词框 注释 = "所欲绑定的\"热词框\"组件对象.">
+    参数 热词框边距 <类型 = 整数 注释 = "所欲设置的\"热词框\"组件边距.">
+    {
+        @ mView = @<绑定热词框组件>;
+        m边距 = 热词框边距
+    }
+
+    方法 添加内容 <公开 注释 = "将\"热词框\"创建的热词文本框添加到列表中." 折叠>
+    参数 热词组件对象 <类型 = 文本框 注释 = "所欲添加的\"热词框\"中的热词组件(实际是文本框组件)">
+    {
+        @ views.add(@<热词组件对象>);
+        @ if (@<m高度> < @<热词组件对象>.GetView().getMeasuredHeight()) {
+        @     @<m高度> = @<热词组件对象>.GetView().getMeasuredHeight();
+        @ }
+    }
+
+    方法 内容数量 <公开 类型 = 整数 注释 = "取得当前列表中的热词文本框数量" 折叠 @禁止流程检查 = 真>
+    {
+        @ return views.size();
+    }
+
+    方法 高度 <公开 类型 = 整数 注释 = "取得当前高度." 折叠>
+    {
+        返回 (m高度)
+    }
+
+    方法 调整布局 <公开 注释 = "调整\"热词框\"布局." 折叠>
+    参数 左边 <类型 = 整数>
+    参数 顶边 <类型 = 整数>
+    {
+        变量 宽度 <类型 = 整数>
+        变量 当前左边 <类型 = 整数>
+        变量 计次 <类型 = 整数>
+        @ if (mView == null) {
+        @    return;
+        @ }
+        @ @<宽度> = mView.GetCRelativeLayout().getMeasuredWidth () - mView.GetCRelativeLayout().getPaddingLeft() - mView.GetCRelativeLayout().getPaddingRight();
+        当前左边 = 左边
+        @ for (@<计次>=0; @<计次><views.size(); @<计次>++) {
+        {
+            @ @dt<窗口组件> v = views.get(@<计次>);
+            @ v.GetView().layout (@<当前左边>, @<顶边>, @<当前左边> + v.GetView().getMeasuredWidth(), @<顶边> + v.GetView().getMeasuredHeight());
+            @ @<当前左边> = @<当前左边> + v.GetView().getMeasuredWidth() + @<m边距>;
+        }
+        @ }
+    }
+}
+
+# ===
+
+类 圆形图片框 <公开 基础类 = 窗口组件 编辑时信息 = "D0FF2, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.窗口组件.布局配置 = "native_class = com.hs.wlgh.RoundImageView\nicon = \"icon\\RoundImageView.bmp\""
+        @java.导入 = "com.hs.wlgh.RoundImageView\nandroid.graphics.drawable.Drawable\nandroid.graphics.drawable.BitmapDrawable\nandroid.graphics.Bitmap\nandroid.graphics.BitmapFactory\nandroid.widget.ImageView\nandroid.widget.ImageView.ScaleType\nandroid.view.View.OnClickListener\njava.io.IOException\njava.io.File"
+        @java.外部源文件 = "round_image_view\\RoundImageView.java">
+{
+
+    # @ @m<DEFINE_CONTROL> (圆形图片框, RoundImageView)
+
+    常量 旋转特效资源 <公开 类型 = 属性动画资源 值 = "round_image_view\\Animation.xml">
+
+    方法 开启旋转特效 <公开 注释 = "开启圆形图片框图片自动旋转效果" 折叠>
+    参数 当前所在窗口 <类型 = 安卓窗口 注释 = "在当前圆形图片框所在窗口下调用例子如下： 例如：圆形图片框1.开启旋转特效(本对象,特效资源.旋转特效资源)">
+    参数 属性动画资源 <类型 = 属性动画资源 注释 = "属性动画类资源XML文件">
+    {
+        @ final android.view.animation.Animation operatingAnim = android.view.animation.AnimationUtils.loadAnimation(@<当前所在窗口>, @<属性动画资源>);
+        @ android.view.animation.LinearInterpolator lin = new android.view.animation.LinearInterpolator();
+        @ operatingAnim.setInterpolator(lin);
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().startAnimation(operatingAnim))
+    }
+
+    方法 关闭旋转特效 <公开 注释 = "停止圆形图片框图片自动旋转效果">
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().clearAnimation())
+    }
+
+    方法 置图片 <公开 注释 = "设置可绘制对象类图片资源">
+    参数 绘制对象图片 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().setImageDrawable (@<绘制对象图片>))
+    }
+
+    方法 图片 <公开 属性写 注释 = "设置可绘制资源图片为资源图片">
+    参数 图片 <类型 = 可绘制资源 注释 = "可绘制资源" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().setImageResource (@<图片>))
+    }
+
+    方法 取图片 <公开 类型 = 可绘制对象类 注释 = "返回图片框中所显示的图片对象" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRoundImageView ().getDrawable ()
+    }
+
+    方法 置图片位图 <公开 注释 = "将所指定的位图对象置入本图片框中">
+    参数 位图对象 <类型 = 位图类 注释 = "提供所欲设置的位图对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().setImageBitmap (@<位图对象>))
+    }
+
+    方法 置图片数据 <公开 注释 = "载入所指定的图片字节数据,置入本图片框中." 折叠>
+    参数 图片字节数据 <类型 = "字节 []" 注释 = "欲置入的图片字节数据,为空对象表示清除图片框内容." @常量参数 = 真>
+    {
+        @ if (@<图片字节数据> != null && @<图片字节数据>.length > 0) { 
+        @     @m<RUN_UI_ACTION> (GetRoundImageView().setImageBitmap (android.graphics.BitmapFactory.decodeByteArray(@<图片字节数据>,0,@<图片字节数据>.length)))
+        @ }
+        @ else {
+        @     @m<RUN_UI_ACTION> (GetRoundImageView().setImageBitmap (null))
+        @ }
+    }
+
+    方法 边框样式 <公开 折叠>
+    参数 边框宽度 <类型 = 整数 @常量参数 = 真>
+    参数 边框颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().setCustomAttributes(@<边框宽度>,@<边框颜色>))
+    }
+
+    方法 边界自适应 <公开 属性读 类型 = 逻辑型 注释 = "返回图片框是否自动调整边界来确保所显示图片的纵横比不变" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRoundImageView ().getAdjustViewBounds()
+    }
+
+    方法 边界自适应 <公开 属性写 注释 = "设置图片框是否自动调整边界来确保所显示图片的纵横比不变" 折叠>
+    参数 边界是否自适应图片 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView ().setAdjustViewBounds (@<边界是否自适应图片>))
+    }
+
+    方法 文本基线位于底部 <公开 属性读 类型 = 逻辑型 注释 = "返回本组件的文本基线是否位于其底部" 折叠 @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRoundImageView ().getBaselineAlignBottom ()
+    }
+
+    方法 文本基线位于底部 <公开 属性写 注释 = "设置本组件的文本基线是否位于其底部." 注释 = "设置本属性值将覆盖\"文本基线偏移\"属性值">
+    参数 是否位于底部 <类型 = 逻辑型 注释 = "指定基线是否位于组件底部" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView ().setBaselineAlignBottom (@<是否位于底部>))
+    }
+
+    方法 文本基线偏移 <公开 属性写 注释 = "设置本组件的基线相对组件顶部的纵向偏移量,单位像素.">
+    参数 偏移量 <类型 = 整数 注释 = "指定所欲设置的具体文本基线纵向偏移量,单位像素." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView ().setBaseline (@<偏移量>))
+    }
+
+    方法 颜色过滤器 <公开 属性读 类型 = 颜色过滤器类 注释 = "返回本组件中当前所设置的颜色过滤器,如无则返回空对象." @禁止流程检查 = 真>
+    {
+        @ return GetRoundImageView ().getColorFilter ();
+    }
+
+    方法 颜色过滤器 <公开 属性写 注释 = "设置本组件中的当前颜色过滤器." 注释 = "注意: 本属性值将被\"置颜色过滤器\"方法调用覆盖">
+    参数 所欲设置的颜色过滤器 <类型 = 颜色过滤器类 注释 = "提供所欲设置的颜色过滤器对象,如果为空对象,则取消当前颜色过滤器." 注释 = "注: 颜色过滤器类对象可以使用\"颜色过滤器类\"中的相关静态方法创建." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView ().setColorFilter (@<所欲设置的颜色过滤器>))
+    }
+
+    方法 最大扩展宽度 <公开 属性读 类型 = 整数 注释 = "返回\"边界自适应\"属性为真时最大允许图片框扩展到的宽度" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRoundImageView ().getMaxWidth ()
+    }
+
+    方法 最大扩展宽度 <公开 属性写 注释 = "设置\"边界自适应\"属性为真时最大允许图片框扩展到的宽度." 注释 = "注意: 要想本属性起作用,必须满足以下要求:" 注释 = "  1. \"边界自适应\"属性为真;"
+            注释 = "  2. 组件的需求宽度为\"等于内容尺寸\",见\"窗口组件.置需求宽度\"方法.">
+    参数 所欲设置的宽度 <类型 = 整数 注释 = "指定所欲设置的最大允许扩展宽度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView ().setMaxWidth (@<所欲设置的宽度>))
+    }
+
+    方法 最大扩展高度 <公开 属性读 类型 = 整数 注释 = "返回\"边界自适应\"属性为真时最大允许图片框扩展到的高度" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRoundImageView ().getMaxHeight ()
+    }
+
+    方法 最大扩展高度 <公开 属性写 注释 = "设置\"边界自适应\"属性为真时最大允许图片框扩展到的高度." 注释 = "注意: 要想本属性起作用,必须满足以下要求:" 注释 = "  1. \"边界自适应\"属性为真;"
+            注释 = "  2. 组件的需求高度为\"等于内容尺寸\",见\"窗口组件.置需求高度\"方法.">
+    参数 所欲设置的高度 <类型 = 整数 注释 = "指定所欲设置的最大允许扩展高度" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView ().setMaxHeight (@<所欲设置的高度>))
+    }
+
+    方法 内边距剪切 <公开 属性读 类型 = 逻辑型 注释 = "返回图片框是否在所设置的内边距处剪切掉所显示的图片" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRoundImageView ().getCropToPadding ()
+    }
+
+    方法 内边距剪切 <公开 属性写 注释 = "  设置图片框是否在所设置的内边距处剪切掉所显示的图片," 注释 = "从而避免图片覆盖掉组件内边距所保留的空白空间.">
+    参数 是否保留内边距 <类型 = 逻辑型 注释 = "指定是否保留内边距不受图片显示的影响" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView ().setCropToPadding (@<是否保留内边距>))
+    }
+
+    方法 图片透明度 <公开 属性读 类型 = 整数 注释 = "返回图片显示时所使用的Alpha通道透明度,0表示完全透明,255表示完全不透明." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetRoundImageView().getImageAlpha ()
+    }
+
+    方法 图片透明度 <公开 属性写 注释 = "设置图片显示时所使用的Alpha通道透明度">
+    参数 所欲设置透明度 <类型 = 整数 注释 = "提供所欲设置的Alpha值,0表示完全透明,255表示完全不透明." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().setImageAlpha(@<所欲设置透明度>))
+    }
+
+    方法 缩放方式 <公开 属性读 类型 = 图片缩放方式 注释 = "返回图片显示时的缩放方式" 折叠 @禁止流程检查 = 真>
+    {
+        @ final ImageView.ScaleType s = GetRoundImageView().getScaleType ();
+        @ if (s != null) {
+        @     switch (s) {
+        @         case FIT_XY:  return @<图片缩放方式.缩放>;
+        @         case FIT_START:  return @<图片缩放方式.缩放居左上>;
+        @         case FIT_CENTER:  return @<图片缩放方式.缩放居中>;
+        @         case FIT_END:  return @<图片缩放方式.缩放居右下>;
+        @         case CENTER_CROP:  return @<图片缩放方式.缩放剪切居中>;
+        @         case CENTER:  return @<图片缩放方式.不缩放居中>;
+        @         case CENTER_INSIDE:  return @<图片缩放方式.内置居中>;
+        @     } }
+        @ return @<图片缩放方式.缩放居中>;
+    }
+
+    方法 缩放方式 <公开 属性写 注释 = "设置图片显示时的缩放方式" 折叠>
+    参数 所欲设置缩放方式 <类型 = 图片缩放方式 "">
+    {
+        @ final ImageView.ScaleType s =
+        @     (@<所欲设置缩放方式> == @<图片缩放方式.缩放> ? ImageView.ScaleType.FIT_XY :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居左上> ? ImageView.ScaleType.FIT_START :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居中> ? ImageView.ScaleType.FIT_CENTER :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居右下> ? ImageView.ScaleType.FIT_END :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放剪切居中> ? ImageView.ScaleType.CENTER_CROP :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.不缩放居中> ? ImageView.ScaleType.CENTER :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.内置居中> ? ImageView.ScaleType.CENTER_INSIDE :
+        @     ImageView.ScaleType.FIT_CENTER);
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().setScaleType (s))
+    }
+
+    方法 绘制矩阵 <公开 属性读 类型 = 矩阵类 注释 = "返回绘制图片时所使用的矩阵数据" 折叠 @禁止流程检查 = 真>
+    {
+        @ return GetRoundImageView().getImageMatrix ();
+    }
+
+    方法 绘制矩阵 <公开 属性写 注释 = "设置绘制图片时所使用的矩阵数据" 折叠>
+    参数 所欲设置的矩阵 <类型 = 矩阵类 注释 = "提供所欲设置进去的矩阵对象" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().setImageMatrix (@<所欲设置的矩阵>))
+    }
+
+    方法 图像级别 <公开 属性写 注释 = "设置本组件中图片当前所使用的图像级别." 注释 = "\"级别\"用作支持本组件中的图片在不同的级别时动态显示不同的图像" 折叠>
+    参数 所欲设置的级别 <类型 = 整数 注释 = "提供所欲设置的当前图像级别,有效值从0到10000." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().setImageLevel (Math.max (0, Math.min (10000, @<所欲设置的级别>))))
+    }
+
+    # 方法 ---
+
+    方法 清除颜色过滤器 <公开 注释 = "清除本组件所已经设置的颜色过滤器" 折叠>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView().clearColorFilter ())
+    }
+
+    方法 置颜色过滤器 <公开 注释 = "设置本组件的颜色过滤器." 注释 = "注意: 本方法所设置值将被\"颜色过滤器\"属性值所覆盖">
+    参数 着色颜色 <类型 = 整数 注释 = "提供用作着色的颜色" @常量参数 = 真>
+    参数 混合方式 <类型 = 图像混合方式 注释 = "提供具体的图像颜色混合方式" @默认值 = 图像混合方式.源图像居上 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetRoundImageView ().setColorFilter (@<着色颜色>, @dt<着色器类>.sGetPorterDuffMode (@<混合方式>)))
+    }
+}
+
+#

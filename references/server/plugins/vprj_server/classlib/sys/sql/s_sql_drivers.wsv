@@ -1,0 +1,54 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.数据库 <@文档 = "category = \"数据库\"">
+
+类 SQLite数据库驱动 <公开 "">
+{
+    方法 使用 <公开 静态 注释 = "使用来自 modernc.org/sqlite 的 SQLite3 驱动程序. 使用本驱动,可能需要从远端服务器下载GO模块." 注释 = "  驱动名称: \"sqlite\""
+            注释 = "  数据源格式: \"file:dbfile?opt1=v1&opt2=v2\" 的 URL 形式." 注释 = "  参看 https://github.com/mattn/go-sqlite3" 注释 = ""
+            注释 = "选项附加在 SQLite 数据库文件名之后,数据库文件名和选项之间用?(问号)分隔. 选项应使用 URL 编码(参见\"URL操作类.查询转义()\"方法)" @服务器.导入 = "modernc.org/sqlite > _">
+}
+
+类 MySQL数据库驱动 <公开 "">
+{
+    方法 使用 <公开 静态 注释 = "使用来自 github.com/go-sql-driver/mysql 的 MySQL 驱动程序." 注释 = "  驱动名称: \"mysql\""
+            注释 = "  数据源格式: \"[username[:password]@][protocol[(address)]]/dbname[?param1=value1&...&paramN=valueN]\""
+            注释 = "  参看 https://github.com/go-sql-driver/mysql/?tab=readme-ov-file#dsn-data-source-name" 注释 = ""
+            注释 = "一个完全的数据源名称是这样的:" 注释 = "  username:password@protocol(address)/dbname?param=value"
+            注释 = "除了数据库名称外,所有值都是可选的. 因此,最简单的数据源:" 注释 = "" 注释 = "  /dbname" 注释 = "" 注释 = "如果不想预选数据库,请将 dbname 留空:" 注释 = "" 注释 = "  /"
+            注释 = "" 注释 = "这与空文本的效果相同." @服务器.导入 = "github.com/go-sql-driver/mysql > _">
+}
+
+类 SQLServer数据库驱动 <公开 "">
+{
+    方法 使用 <公开 静态 注释 = "使用来自 github.com/microsoft/go-mssqldb 的 MS SQL Server 驱动程序. 使用本驱动,可能需要从远端服务器下载GO模块."
+            注释 = "  驱动名称: \"sqlserver\"" 注释 = "  数据源格式: \"sqlserver://username:password@host/instance?param1=value&param2=value\""
+            注释 = "  参看 https://github.com/microsoft/go-mssqldb" @服务器.导入 = "github.com/microsoft/go-mssqldb > _">
+}
+
+类 ODBC数据库驱动 <公开 "">
+{
+    方法 使用 <公开 静态 @服务器.导入 = "github.com/alexbrainman/odbc > _">
+}
+
+类 Oracle数据库驱动 <公开 @服务器.导入 = "github.com/sijms/go-ora/v2 > go_ora">
+{
+    方法 使用 <公开 静态 注释 = "使用来自 github.com/sijms/go-ora 的 Oracle 数据库驱动程序. 使用本驱动,可能需要从远端服务器下载GO模块." 注释 = "  驱动名称: \"oracle\""
+            注释 = "  数据源格式: 使用\"创建URL()\"方法生成." 注释 = "  参看 https://github.com/sijms/go-ora">
+    {
+        @ var _ go_ora.DBVersion
+    }
+
+    方法 创建URL <公开 静态 类型 = 文本型 注释 = "根据服务器,端口,服务名,用户名,密码和额外选项创建数据源URL. 返回值可以用于打开数据库." @嵌入式方法 = "">
+    参数 服务器 <类型 = 文本型>
+    参数 端口 <类型 = 整数>
+    参数 服务名 <类型 = 文本型>
+    参数 用户名 <类型 = 文本型>
+    参数 密码 <类型 = 文本型>
+    参数 选项 <类型 = 文本到文本哈希表>
+    {
+        @ go_ora.BuildUrl(@<服务器>, @<端口>, @<服务名>, @<用户名>, @<密码>, @<选项>)
+    }
+}
+
+#

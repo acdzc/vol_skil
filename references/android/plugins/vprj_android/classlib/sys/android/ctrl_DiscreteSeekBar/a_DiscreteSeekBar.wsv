@@ -1,0 +1,127 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.窗口组件
+
+类 气泡定位条 <公开 基础类 = 窗口组件 注释 = "★ 本类由\"创世魂\"封装." 注释 = "本组件实现了一个带气泡的定位条组件,当拖动定位按钮时会显示一个气泡提示,用于提示当前进度."
+        注释 = "开源地址：https://github.com/AnderWeb/discreteSeekBar" 编辑时信息 = "137FEC, 0, 0, 0" @文档 = "category = \"窗口组件\""
+        @安卓.外部库 = "lib\\discrete-seekbar-1.0.1.aar"
+        @安卓.窗口组件.布局配置 = "native_class = org.adw.library.widgets.discreteseekbar.DiscreteSeekBar\nicon = \"icon\\DiscreteSeekBar.bmp\"\n\n\nself\n{\n  attr\n    {\n        name = app.dsb_max\n        shown_name = \"最大进度值\"\n        desc = \"指定进度条最大进度值,默认为100.\\r\\n\"\n        data_type = int\n    }\n  attr\n    {\n        name = app.dsb_min\n        shown_name = \"最小进度值\"\n        desc = \"指定定位条最小进度值,默认为0.\\r\\n\"\n        data_type = int\n    }\n    attr\n    {\n        name = app.dsb_value\n        shown_name = \"当前进度值\"\n        desc = \"定义默认进度值,介于最小进度和最大进度值之间.\\r\\n\"\n        data_type = int\n    }\n\t\n   attr\n    {\n        name = app.dsb_progressColor\n        shown_name = \"进度和滑块颜色\"\n        desc = \"设置定位条的进度颜色和滑块颜色\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\nattr\n    {\n        name = app.dsb_trackColor\n        shown_name = \"进度背景色\"\n        desc = \"设置定位条进度背景色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\n\n  attr\n    {\n        name = app.dsb_indicatorColor\n        shown_name = \"气泡颜色\"\n        desc = \"设置定位条气泡背景色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\n\n attr\n    {\n        name = app.dsb_rippleColor\n        shown_name = \"按下焦点颜色\"\n        desc = \"按下定位条时产生涟漪效果的颜色.\\r\\n\"\n        data_type = string\n        detail_type = color\n    }\n\n  attr\n    {\n        name = app.dsb_trackHeight\n        shown_name = \"轨道高度\"\n        desc = \"指定定位条轨道高度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n        min_value = 0\n    }\n  attr\n    {\n        name = app.dsb_scrubberHeight\n        shown_name = \"进度高度\"\n        desc = \"指定定位条进度高度.\\r\\n\"\n        data_type = double\n        detail_type = dim\n        min_value = 0\n    }\n    attr\n    {\n        name = app.dsb_thumbSize\n        shown_name = \"滑块尺寸\"\n        desc = \"指定定位条滑稽尺寸.\\r\\n\"\n        data_type = double\n        detail_type = dim\n        min_value = 0\n    }\n    attr\n    {\n        name = app.dsb_indicatorSeparation\n        shown_name = \"滑块到气泡距离\"\n        desc = \"指定定位条滑块到气泡提示之间的距离.\\r\\n\"\n        data_type = double\n        detail_type = dim\n        min_value = 0\n    }\n\n\n\n  attr\n    {\n        name = app.dsb_indicatorFormatter\n        shown_name = \"文本格式\"\n        desc = \"应用于气泡指示器内的文本格式.\\r\\n例如：百分之%03d, 会显示出“百分之XXX”，%d表示显示数值, 0后面的3表示数字显示的位数.\\r\\n参考资料:https://developer.android.google.cn/reference/java/util/Formatter.html\\r\\n\"\n        data_type = string\n    }\n\n    attr\n    {\n        name = app.dsb_allowTrackClickToDrag\n        shown_name = \"允许轨迹单击拖动\"\n        desc = \"允许在拇指圆圈外单击以启动拖动,默认为真.\\r\\n\"\n        data_type = boolean\n    }\n\n    attr\n    {\n        name = app.dsb_indicatorPopupEnabled\n        shown_name = \"显示气泡指示器\"\n        desc = \"拖动时是否显示气泡指示器,默认为真.\\r\\n\"\n        data_type = boolean\n    }\n\n}"
+        @java.导入 = "org.adw.library.widgets.discreteseekbar.DiscreteSeekBar" @强制依赖 = "兼容系列基础类">
+{
+
+    # @ @m<DEFINE_CONTROL2> (气泡定位条, DiscreteSeekBar, org.adw.library.widgets.discreteseekbar.DiscreteSeekBar)
+
+    方法 最大进度值 <公开 属性读 类型 = 整数 注释 = "返回本定位条所允许的最大进度值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDiscreteSeekBar ().getMax ()
+    }
+
+    方法 最大进度值 <公开 属性写 注释 = "设置本定位条所允许的最大进度值." 注释 = "本属性的默认值是100.">
+    参数 所欲设置的最大进度值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setMax (@<所欲设置的最大进度值>))
+    }
+
+    方法 最小进度值 <公开 属性读 类型 = 整数 注释 = "返回本定位条所允许的最小进度值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDiscreteSeekBar ().getMin ()
+    }
+
+    方法 最小进度值 <公开 属性写 注释 = "设置本定位条所允许的最大进度值.">
+    参数 所欲设置的最大进度值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setMin (@<所欲设置的最大进度值>))
+    }
+
+    方法 当前进度值 <公开 属性读 类型 = 整数 注释 = "返回本定位条的当前进度值" @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetDiscreteSeekBar ().getProgress ()
+    }
+
+    方法 当前进度值 <公开 属性写 注释 = "设置本定位条的当前进度值">
+    参数 所欲设置的当前进度值 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setProgress (@<所欲设置的当前进度值>))
+    }
+
+    方法 按下焦点颜色 <公开 属性写 注释 = "按下定位条时产生涟漪效果的颜色." @值细节类型 = 颜色>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setRippleColor (@<颜色值>))
+    }
+
+    方法 按下焦点颜色表 <公开 属性写 注释 = "按下定位条时产生涟漪效果的颜色.">
+    参数 颜色值 <类型 = 颜色表类>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setRippleColor (@<颜色值>))
+    }
+
+    方法 进度背景色 <公开 属性写 注释 = "设置滑块后的进度背景颜色" @值细节类型 = 颜色>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setTrackColor (@<颜色值>))
+    }
+
+    方法 进度背景色表 <公开 属性写 注释 = "设置滑块后的进度背景颜色">
+    参数 颜色值 <类型 = 颜色表类>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setTrackColor (@<颜色值>))
+    }
+
+    方法 显示气泡指示器 <公开 属性写 注释 = "拖动定位条时是否显示气泡指示器">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setIndicatorPopupEnabled (@<是否显示>))
+    }
+
+    方法 进度颜色 <公开 属性写 注释 = "设置滑块前的进度颜色" @值细节类型 = 颜色>
+    参数 颜色值 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setScrubberColor (@<颜色值>))
+    }
+
+    方法 进度颜色表 <公开 属性写 注释 = "设置滑块前的进度颜色">
+    参数 颜色值 <类型 = 颜色表类>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setScrubberColor (@<颜色值>))
+    }
+
+    方法 置滑块颜色 <公开>
+    参数 滑块颜色 <类型 = 整数>
+    参数 气泡颜色 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setThumbColor(@<滑块颜色>,@<气泡颜色>))
+    }
+
+    方法 置滑块颜色表 <公开>
+    参数 滑块颜色 <类型 = 颜色表类>
+    参数 气泡颜色 <类型 = 整数>
+    {
+        @ @m<RUN_UI_ACTION> (GetDiscreteSeekBar ().setThumbColor(@<滑块颜色>,@<气泡颜色>))
+    }
+
+    方法 初始化内容 <注释 = "仅用作继承类初始化组件的内容" 注释 = "此时组件对象已经准备就绪,可以在其中进行譬如修改相关属性/加入子组件之类的工作." 折叠2 @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境 注释 = "提供本窗口组件所处的安卓窗口环境对象,必定不为空对象.">
+    参数 数据对象 <类型 = 对象类 注释 = "提供用来初始化组件内容的数据对象,为空对象表示无.">
+    {
+        父对象.初始化内容 (环境对象, 数据对象)  // 调用基础类中的被覆盖虚拟方法
+        @     GetDiscreteSeekBar ().setOnProgressChangeListener (new DiscreteSeekBar.OnProgressChangeListener () {
+        @             @Override public void onProgressChanged (DiscreteSeekBar seekBar, int progress, boolean fromUser) {
+        @                 @<定位位置改变> (progress, fromUser);
+        @             }
+        @             @Override public void onStartTrackingTouch (DiscreteSeekBar seekBar) {
+        @                 @<开始拖动> ();
+        @             }
+        @             @Override public void onStopTrackingTouch (DiscreteSeekBar seekBar) {
+        @                 @<结束拖动> ();
+        @             } } );
+    }
+
+    方法 定位位置改变 <公开 定义事件 类型 = 整数 注释 = "当定位条的当前滑块位置被改变后发送此事件">
+    参数 当前进度位置 <类型 = 整数 注释 = "提供定位条的当前进度位置,从0到最大允许进度值.">
+    参数 为用户拖动 <类型 = 逻辑型 注释 = "提供此改变事件是否是因为用户触摸拖动定位条滑块导致的(为假表示为程序所设置的)">
+
+    方法 开始拖动 <公开 定义事件 类型 = 整数 注释 = "当用户通过手指触摸开始拖动定位条的滑块时,发送本事件.">
+
+    方法 结束拖动 <公开 定义事件 类型 = 整数 注释 = "当用户结束拖动定位条的滑块后,发送本事件.">
+}

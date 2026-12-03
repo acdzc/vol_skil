@@ -1,0 +1,621 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件.列表字母导航 <注释 = "by 北京时间零点.">
+
+类 安卓字母导航列表布局器实现类 <公开 注释 = "本类禁止用户使用,本类只为\"字母导航列表布局器\"组件提供基础方法和属性." @外部基础类 = "android.widget.RelativeLayout"
+        @安卓.外部资源 = "sidelayout\\res" @文档 = "category = \"字母导航列表布局器.辅助类\"">
+{
+    常量 ViewId <类型 = ID值资源 值 = "" 注释 = "俩ID值,设置到View和TextView中,用来在相对布局中进行组件位置设置." 编辑时信息 = "43FFB, 0, 0, 0" "">
+    常量 TextId <类型 = ID值资源 值 = "" 编辑时信息 = "43FFB, 0, 0, 0">
+
+    # @begin // 普通状态字体
+    #     private int       m_animDuration = 300;
+    #     private int       m_text_color = 0xFF000000;
+    #     private boolean   m_isfollowlist = true;
+    #     private float     m_text_size  = (float)@<资源管理器.SP到像素> (12);
+    #     private int       m_text_select_color = 0xFF63B0AB;
+    #     private float     m_padding_left     = (float)@<资源管理器.DP到像素> (7);
+    #     // 这个是字母提示文本框坐标位置, 左顶右底中间.
+    #     private int       m_textview_pos     = 0; 
+    #     private float     m_textview_size    = 48;
+    #     private int       m_textview_color   = 0xFF000000;
+    #     private int       m_bar_select_color = 0xFFEEEEEE;
+    #     private int       m_bar_color        = 0;
+    #     //大致一行高度.
+    #     private int     m_lineheight;
+    #     private sidebar  m_view;
+    #     private android.widget.TextView m_textview;
+    #     private android.graphics.Paint m_paint = new android.graphics.Paint ();
+    #     private String[] az = {"A", "B", "C", "D", "E", "F", "G", "H", "I","J",  "K",  "L", "M", "N", "O", "P", "Q", "R", "S", "T","U",  "V","W", "X", "Y", "Z", "#" };
+    #     private OnItemChange mChange;
+    #     public double getPadding () { 
+    #         return (float) m_padding_left; 
+    #     }
+    #     public double getTextSize () { 
+    #         return (double)m_text_size; 
+    #     }
+    #     public void setTextSize (double size) {
+    #             m_text_size = (float)size;
+    #             m_view.invalidate ();
+    #             setPadding (m_padding_left);
+    #     }
+    #     public int  getChoose () { 
+    #         return m_view.getChoose(); 
+    #     }
+    #     public void setChoose (int pos) { 
+    #         m_view.setChoose(pos); 
+    #     }
+    #     public interface OnItemChange {
+    #         void onItem (int pos, String str);
+    #     }
+    #
+    #     public @dt<安卓字母导航列表布局器实现类> (android.content.Context context) {
+    #         this(context, null);
+    #     }
+    #
+    #     public @dt<安卓字母导航列表布局器实现类> (android.content.Context context, android.util.AttributeSet attrs) {
+    #         this(context, attrs, 0);
+    #     }
+    #
+    #     public @dt<安卓字母导航列表布局器实现类> (android.content.Context context, android.util.AttributeSet attrs, int defStyleAttr) {
+    #         super(context, attrs, defStyleAttr);
+    #         android.content.res.TypedArray typedArray = context.obtainStyledAttributes(attrs, @sn<startup_package>.R.styleable.HSSideView);
+    #         if (typedArray != null) {
+    #             m_animDuration = typedArray.getInt(@sn<startup_package>.R.styleable.HSSideView_animDuration, m_animDuration);
+    #             m_text_color = typedArray.getColor(@sn<startup_package>.R.styleable.HSSideView_textColor, m_text_color);
+    #             m_bar_select_color = typedArray.getColor(@sn<startup_package>.R.styleable.HSSideView_selectbackcolor, m_bar_select_color);
+    #             m_textview_pos = typedArray.getInt(@sn<startup_package>.R.styleable .HSSideView_textviewpos, m_textview_pos);
+    #             m_text_size = typedArray.getDimension(@sn<startup_package>.R.styleable.HSSideView_textSize, m_text_size);
+    #             m_text_select_color = typedArray.getColor(@sn<startup_package>.R.styleable.HSSideView_seltextColor, m_text_select_color);
+    #             m_padding_left = typedArray.getDimension(@sn<startup_package>.R.styleable.HSSideView_leftpad, m_padding_left);
+    #             m_isfollowlist = typedArray.getBoolean(@sn<startup_package>.R.styleable.HSSideView_followlist, m_isfollowlist);
+    #             String azs = typedArray.getString(@sn<startup_package>.R.styleable.HSSideView_texts);
+    #             if (azs!=null && azs!="")
+    #                 setTexts(azs);
+    #         }
+    #         initView (context);
+    #     }
+    #     // 重写布局器的addView, 每次添加组件,都将组件放置到最底部,不会遮挡住view和textview.
+    #     @Override
+    #     public void addView(android.view.View child, int index, android.view.ViewGroup.LayoutParams params) {
+    #         super.addView(child,0, params);
+    #     }
+    #     // 创建View和ListView.
+    #     private void initView (android.content.Context context) {
+    #         android.widget.RelativeLayout.LayoutParams lp;
+    #         m_paint.setAntiAlias(true);  //设置抗锯齿
+    #         m_paint.setTextSize(m_text_size);  //设置字母字体大小
+    #         m_paint.setColor(m_text_color);  //设置字体颜色
+    #         m_paint.setTextAlign(android.graphics.Paint.Align.CENTER);
+    #         m_paint.setFakeBoldText(true);
+    #         lp = new android.widget.RelativeLayout.LayoutParams(-2,-1);
+    #            
+    #         m_view = new sidebar (context);
+    #         m_view.setId (@<ViewId>);
+    #         m_view.setPadding((int)m_padding_left, 0, (int)m_padding_left, 0);
+    #         int w = (int)m_paint.measureText("W") + (int) m_padding_left * 2; // 粗略计算所需宽度.
+    #         lp = new android.widget.RelativeLayout.LayoutParams(w,-1);
+    #         lp.addRule(android.widget.RelativeLayout.ALIGN_PARENT_RIGHT);
+    #         addView(m_view, lp);        
+    #
+    #         m_textview =  @dt<文本框>.@m<NEW_INSTANCE_METHOD_NAME> (context, null).GetTextView ();
+    #         m_textview.setId (@<TextId>);
+    #         m_textview.setTextSize(48);
+    #         m_textview.setTextColor (0xFF000000);
+    #         m_textview.setVisibility(android.view.View.GONE);
+    #         m_textview.setTextAlignment(android.view.View.TEXT_ALIGNMENT_CENTER);
+    #         lp = new LayoutParams(-2,-2);
+    #         if (m_textview_pos == 1)
+    #             lp.addRule(android.widget.RelativeLayout.CENTER_IN_PARENT);
+    #         else if (m_textview_pos == 0) {
+    #             lp.addRule(android.widget.RelativeLayout.LEFT_OF, m_view.getId());
+    #             m_textview.setPadding(0, 0, 180, 0);
+    #         }
+    #         addView(m_textview, lp);
+    #     }
+    #     public boolean  getFollowList () { 
+    #         return m_isfollowlist; 
+    #     }
+    #     public void setFollowList (boolean is) { 
+    #         m_isfollowlist = is; 
+    #         if (is == false) setChoose (-1);
+    #     }
+    #     public void setTexts (String texts) {
+    #         setTexts(texts.replaceAll(" ", "").split (","));
+    #     }
+    #     public void setTexts (String[] texts) {
+    #         az = texts;
+    #     }
+    #     public String[] getTexts () { 
+    #         return az; 
+    #     }
+    #     public void setPadding (double pad) {
+    #         m_padding_left = (float) pad;
+    #         int w = (int)m_paint.measureText("W") + (int) m_padding_left * 2;
+    #         android.widget.RelativeLayout.LayoutParams lp = new android.widget.RelativeLayout.LayoutParams (w,-1);
+    #         lp.addRule(android.widget.RelativeLayout.ALIGN_PARENT_RIGHT);
+    #         m_view.setLayoutParams (lp); 
+    #     }
+    #     public void setTextColor (int color) {
+    #             m_text_color = color;
+    #             m_view.invalidate ();
+    #     }
+    #     public int getTextColor () { 
+    #         return m_text_color; 
+    #     }
+    #     public int getSelectTextColor () { 
+    #         return m_text_select_color; 
+    #     }
+    #     public void setSelectTextColor (int color) {
+    #             m_text_select_color = color;
+    #             m_view.invalidate ();
+    #     }
+    #     public int getSelectTipTextColor () { 
+    #         return m_text_select_color; 
+    #     }
+    #     public void setTipTextSize (double size) {
+    #             m_textview_size = (float)size;
+    #             m_textview.setTextSize (m_textview_size);
+    #     }
+    #     public double getTipTextSize () { 
+    #         return (double)m_textview_size; 
+    #     }
+    #     public int getTipTextColor () { 
+    #         return m_textview_color; 
+    #     }
+    #     public void setTipTextColor (int color) {
+    #             m_textview_color = color;
+    #             m_textview.setTextColor (m_textview_color);
+    #     }    
+    #     class sidebar extends android.view.View {
+    #         private int m_choose = -1;
+    #         private int m_tmp_pos;
+    #         public int  getChoose () { return m_choose; }
+    #         public void setChoose (int pos) {
+    #             m_choose = pos;
+    #             invalidate ();
+    #         }
+    #         public sidebar (android.content.Context context) {
+    #             super (context);
+    #             setBackgroundDrawable(new android.graphics.drawable.ColorDrawable (0));
+    #         }
+    #             
+    #         @Override
+    #         protected void onDraw (android.graphics.Canvas canvas) {
+    #             super.onDraw(canvas);
+    #             // 获取焦点改变背景颜色.
+    #             int height = getHeight();
+    #             int width = getWidth();
+    #             m_lineheight = height / az.length - 5;
+    #             for (int i = 0; i < az.length; i++) {
+    #                 m_tmp_pos = m_tmp_pos + m_lineheight;
+    #                 android.graphics.Rect textRect = new android.graphics.Rect (0, m_tmp_pos, (int)width, m_tmp_pos - m_lineheight);
+    #                 m_paint.setColor(m_text_color);  //设置字体颜色
+    #                 // 选中的状态
+    #                 if (i == m_choose) {
+    #                     m_paint.setColor(m_text_select_color);
+    #                 }
+    #                 android.graphics.Paint.FontMetrics fontMetrics = m_paint.getFontMetrics();
+    #                 float distance=(fontMetrics.bottom - fontMetrics.top)/2 - fontMetrics.bottom;
+    #                 float baseline= textRect.centerY()+distance;
+    #                 canvas.drawText(az[i], textRect.centerX () , baseline, m_paint);
+    #             }
+    #             m_tmp_pos = 0;
+    #         }
+    #
+    #         @Override
+    #         public boolean dispatchTouchEvent (android.view.MotionEvent event) {
+    #             final int action = event.getAction();
+    #             final float y = event.getY();
+    #             final int c = (int) (y / (getHeight() - az.length * 5) * az.length);
+    #             android.view.animation.AlphaAnimation mHideAnimation = null;
+    #             switch (action) {
+    #                 case android.view.MotionEvent.ACTION_UP:
+    #                     mHideAnimation = new android.view.animation.AlphaAnimation(1.0f, 0.0f);
+    #                     mHideAnimation.setDuration(m_animDuration);
+    #                     mHideAnimation.setAnimationListener(new android.view.animation.Animation.AnimationListener() {
+    #                         @Override
+    #                         public void onAnimationStart(android.view.animation.Animation animation) { }
+    #                         @Override
+    #                         public void onAnimationEnd(android.view.animation.Animation animation) {
+    #                             m_textview.setVisibility(android.view.View.GONE);
+    #                         }
+    #                         @Override
+    #                         public void onAnimationRepeat(android.view.animation.Animation animation) { }
+    #                     });
+    #                     m_textview.startAnimation(mHideAnimation);
+    #                     setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+    #                     invalidate();
+    #                     if (!m_isfollowlist)
+    #                         m_choose = -1;
+    #                     break;
+    #                 case android.view.MotionEvent.ACTION_MOVE :
+    #                     setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(m_bar_select_color));
+    #                 default:
+    #                     if (c >= 0 && c < az.length) {
+    #                         m_choose = c;
+    #                         invalidate();
+    #                     }
+    #                     if (mHideAnimation != null) {
+    #                         mHideAnimation.cancel();
+    #                         mHideAnimation = null;
+    #                     }
+    #                     if (c < 0 || c >= az.length)
+    #                         return true;
+    #                     if (m_textview_pos == 0)
+    #                         m_textview.setTranslationY(c * m_lineheight - m_lineheight / 2);
+    #                     m_textview.setAlpha(1.0f);
+    #                     m_textview.setVisibility(android.view.View.VISIBLE);
+    #                     m_textview.setText(az[m_choose]);
+    #                     break;
+    #             }
+    #             if (mChange!= null && c >= 0 && c < az.length)
+    #                 mChange.onItem(c, az[c]);
+    #             return true;
+    #         }
+    #     }
+    #     public void setOnItemChange (OnItemChange l) {
+    #         mChange = l;
+    #     }
+    #     public int getTextViewPos () { 
+    #         return m_textview_pos; 
+    #     }
+    #     public void setTextViewPos (int pos) {
+    #         m_textview_pos = pos;
+    #         android.widget.RelativeLayout.LayoutParams lp = new LayoutParams(-2,-2);
+    #         if (m_textview_pos == 1) {
+    #             lp.addRule(android.widget.RelativeLayout.CENTER_IN_PARENT);
+    #             m_textview.setPadding(0, 0, 0, 0);
+    #             m_textview.setTranslationY(0);
+    #         } else if (m_textview_pos == 0) {
+    #             lp.addRule(android.widget.RelativeLayout.LEFT_OF, m_view.getId());
+    #             m_textview.setPadding(0, 0, 180, 0);
+    #         }
+    #         m_textview.setLayoutParams (lp);
+    #     }
+    # @end
+}
+
+类 返回布局数据类 <公开 基础类 = 对象数据适配信息 注释 = "本类通过字母导航列表布局器事件\"取对象项目视图\"传递给用户." @文档 = "category = \"字母导航列表布局器.辅助类\"">
+{
+    变量 字母文本框 <公开 参考 类型 = 文本框 注释 = "所欲显示字母的文本框.">
+    变量 字母框父布局 <公开 参考 类型 = 窗口容器组件 注释 = "字母文本框的父布局.">
+}
+
+类 提示框位置 <公开 注释 = "本类定义了字母导航列表布局器字母提示框的位置" @文档 = "category = \"字母导航列表布局器.辅助类\"" @常量类 = 整数>
+{
+    常量 跟随 <公开 值 = 0 注释 = "字母提示框靠近字母栏显示,并且跟随所选中字母位置显示.">
+    常量 居中 <公开 值 = 1 注释 = "字母提示框居中显示.">
+}
+
+类 字母导航列表布局器 <公开 基础类 = 窗口容器组件 注释 = "  本布局实现了对布局器内的自定义列表框表项数据进行排序,且可通过字母导航栏进行快速定位." 注释 = ""
+        注释 = "  本布局器只支持\"自定义列表框\", 通过\"绑定列表\"绑定列表组件之后,您不得再监听列表框的任何事件." 注释 = "列表框事件将由本布局器事件代替,由于本布局器接管了列表框所有事件,所以您也无法通过列表框的事件"
+        注释 = "\"取对象项目视图\"来创建表项组件,您必须通过本布局器事件\"取对象项目视图\"来代替列表框的事件,使用" 注释 = "方法与列表框一样." 注释 = "" 注释 = "  请注意:"
+        注释 = "    1.本组件,是一个布局器,并非为列表框,您需要在本布局器内添加列表框,并且使用本组件方法\"" 注释 = "绑定列表\"本组件才可以正常运行,且,在您为列表框添加完毕数据后,必须使用本组件方法\"排序\"才会将"
+        注释 = "表项按照A-Z的方式进行正确排序,且排序过程中,将会自动把0-9以及标点符号排到列表框最下面." 注释 = "" 注释 = "    2.如果您需要将列表框嵌套进垂直刷新容器中,请千万不要直接将本布局器放到垂直刷新容器中,这样"
+        注释 = "会造成滑动冲突,即列表框往上滑动时,不管是否达到列表框顶部,都将会触发垂直刷新容器的刷新事件,您" 注释 = "需要将列表框放到垂直刷新容器中,然后再把垂直刷新容器放到本布局器中." 注释 = ""
+        注释 = "    3.在您设计表项布局时,请您一定要注意,表项根布局,其高度必须为\"匹配内容高度\",且表项布局分为两" 注释 = "部分,上面一部分为字母区域,即显示首拼字母,每个字母只会显示一个,下半部分为表项内容布局,即显示表项."
+        编辑时信息 = "B7FF4, 0, 0, 0"
+        @安卓.窗口组件.布局配置 = "native_class = @安卓字母导航列表布局器实现类\nicon = \"icon\\HSSideView.bmp\"\nhelper = \"layout_helper.LinearLayout.1\"\nadd_child_enabled = true\ndefault_event = \"导航被改变\"\ncategory = \"列表表格类型组件\"\n\nself{\n     attr{\n         name = app.texts\n         shown_name = \"字母导航文本\"\n         desc = \"设置字母导航文本,多个文本使用逗号分隔\"\n         data_type = string\n         default_value = \"A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z\"\n     }\n\n     attr{\n         name = app.textColor\n         shown_name = \"字母颜色\"\n         desc = \"设置字母栏字母文本颜色\"\n         data_type = string\n         detail_type = color\n     }\n\n     attr{\n         name = app.seltextColor\n         shown_name = \"选中字母颜色\"\n         desc = \"设置字母栏选中字母文本颜色\"\n         data_type = string\n         detail_type = color\n     }\n\n     attr{\n         name = app.backColor\n         shown_name = \"字母栏背景色\"\n         desc = \"设置字母栏背景颜色\"\n         data_type = string\n         detail_type = color\n     }\n     attr{\n         name = app.selectbackcolor\n         shown_name = \"字母栏滑动背景色\"\n         desc = \"设置字母栏触摸时背景颜色\"\n         data_type = string\n         detail_type = color\n     }\n\n     attr{\n         name = app.leftpad\n         shown_name = \"字母边距\"\n         desc = \"设置字母栏字母左右边距\"\n         data_type = double\n         detail_type = dim\n     }\n     attr{\n         name = app.textSize\n         shown_name = \"字母尺寸\"\n         desc = \"设置字母栏字母文本尺寸\"\n         data_type = double\n         detail_type = font_size\n     }\n\n     attr{\n         name = app.animDuration\n         shown_name = \"提示框动画时长\"\n         desc = \"设置字母提示框消失动画时长\"\n         data_type = int\n     }\n     attr{\n         name = app.followlist\n         shown_name = \"跟随列表滚动项\"\n         desc = \"设置字母栏选中项是否跟随列表框滚动而改变\"\n         data_type = boolean\n         default_value = true\n     }\n     attr{\n         name = app.textviewpos\n         shown_name = \"提示框位置\"\n         desc = \"设置提示框显示位置, 默认为跟随选中项\"\n         data_type = string\n         detail_type = enum\n         default_value = center\n         item{ \n              name = center\n              shown_name = \"居中显示\"\n              desc = \"指定指示点显示位置为左对齐\"\n         }\n         item{ \n              name = follow\n              shown_name = \"跟随\"\n              desc = \"指定指示点显示位置为居中对齐\"\n         }\n     }\n\n\n}"
+        @文档 = "category = \"窗口组件\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (字母导航列表布局器, HSSideView, @dt<安卓字母导航列表布局器实现类>)
+
+    变量 自定义列表框1 <参考 类型 = 自定义列表框>
+
+    # 事件,包含列表框事件------
+
+    方法 正在滚动 <公开 定义事件 类型 = 整数 注释 = "当用户正在滚动列表框时不断发送此事件">
+    参数 首可视项目索引 <类型 = 整数 注释 = "提供当前首可视项目的索引位置" 注释 = "注意: 如果\"可视项目数目\"参数值为0,则本参数值无效.">
+    参数 可视项目数目 <类型 = 整数 注释 = "提供当前可视项目的总共数目(只有一部分可视的项目也算)">
+    参数 总共项目数目 <类型 = 整数 注释 = "提供列表框内全部项目的数目">
+
+    方法 表项被单击 <公开 定义事件 类型 = 整数 注释 = "当前某项目被单击时本事件被发送">
+    参数 所单击表项索引 <类型 = 整数 注释 = "提供当前被单击项目在适配器项目集中的索引位置,必定有效.">
+
+    方法 表项被长按 <公开 定义事件 类型 = 整数 注释 = "当某项目被长按时本事件被发送" 返回值注释 = "返回1表示此长按事件已经被处理并取消掉后续处理,返回0表示未被处理需要进行后续处理.">
+    参数 所长按表项索引 <类型 = 整数 注释 = "提供当前被长按项目在适配器项目集中的索引位置,必定有效">
+
+    方法 导航被改变 <公开 定义事件 类型 = 整数 注释 = "当字母栏选择被改变时,将会立即触发本事件.">
+    参数 现行导航索引 <类型 = 整数 注释 = "当前选择导航索引">
+    参数 现行导航文本 <类型 = 文本型 注释 = "当前导航文本,即A-Z的文本内容.">
+
+    方法 取对象项目视图 <公开 定义事件 类型 = 整数 注释 = "  用户必须处理该事件以获得对应当前列表项目的显示视图." 注释 = "  请注意: 您必须在本事件下进行表项组件的创建,且,您所创建的表项组件,必须分为两部分,"
+            注释 = "上半部分为字母区域,这个区域将显示首拼字母,下半部分为表项区域,这个区域是正常表项,完" 注释 = "成表项布局创建之后,您必须为\"项目信息.所返回组件\"这个变量,设置为所创建的布局器,除此"
+            注释 = "之外,您还需设置\"项目信息.字母文本框\"此文本框用来显示字母,\"项目信息.字母框父布局\"," 注释 = "您的字母文本框,必须在字母框父布局中,本布局器进行列表排序时,将会根据条件,自动隐藏这个"
+            注释 = "字母框父布局.">
+    参数 当前表项索引 <类型 = 整数 注释 = "当前表项索引.">
+    参数 项目信息 <类型 = 返回布局数据类 注释 = "您必须为此参数设置正确的布局器以及相关组件,请阅读本方法注释.">
+
+    # 读写属性------
+
+    方法 导航跟随列表 <公开 属性读 类型 = 逻辑型 注释 = "取得导航选中项是否跟随列表的滚动而改变." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSSideView ().getFollowList ()
+    }
+
+    方法 导航跟随列表 <公开 属性写 注释 = "  设置导航选中项是否跟随列表的滚动而改变." 注释 = "  请注意: 如果开启本属性,则当所绑定的列表框滚动时,会自动取得列表框首个可见项目,并且取"
+            注释 = "其首拼,然后设置导航的选中为指定拼音位置.">
+    参数 是否跟随列表 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setFollowList (@<是否跟随列表>))
+    }
+
+    方法 现行选中项 <公开 属性写 注释 = "设置导航现行选中项." 注释 = "请注意: 本属性只有在开启\"导航跟随列表\"时,才会起效.">
+    参数 所欲设置选中项 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setChoose (@<所欲设置选中项>))
+    }
+
+    方法 现行选中项 <公开 属性读 类型 = 整数 注释 = "取得导航现行选中项." 注释 = "请注意: 本属性只有在开启\"导航跟随列表\"时,才会起效." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSSideView ().getChoose ()
+    }
+
+    方法 导航文本 <公开 属性写 注释 = "设置字母导航栏字母文本." 注释 = "请注意: 本属性所设置的文本值,字母之间必须用逗号分隔,例如A,B,C,D.">
+    参数 所欲设置导航文本 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setTexts (@<所欲设置导航文本>))
+    }
+
+    方法 字母边距 <公开 属性写 注释 = "设置字母导航栏字母两边(左边与右边)的边距,字母将水平居中显示,单位为DP.">
+    参数 所欲设置边距 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setPadding (@<资源管理器.DP到像素> (@<所欲设置边距>)))
+    }
+
+    方法 字母边距 <公开 属性读 类型 = 小数 注释 = "取得字母导航栏字母两边(左边与右边)的边距,单位为DP" @禁止流程检查 = 真>
+    {
+        @ return @<资源管理器.DP到像素> (GetHSSideView ().getPadding ());
+    }
+
+    方法 字体尺寸 <公开 属性写 注释 = "设置导航栏字母字体尺寸,单位为SP.">
+    参数 所欲设置字体尺寸 <类型 = 小数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setTextSize (@<资源管理器.SP到像素> (@<所欲设置字体尺寸>)))
+    }
+
+    方法 字体尺寸 <公开 属性读 类型 = 小数 注释 = "取得导航栏字母字体尺寸,单位为SP." @禁止流程检查 = 真>
+    {
+        @ return @<资源管理器.像素到SP> (GetHSSideView ().getTextSize ());
+    }
+
+    方法 字体颜色 <公开 属性写 注释 = "设置导航栏字母文本颜色." @值细节类型 = 颜色>
+    参数 所欲设置颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setTextColor (@<所欲设置颜色>))
+    }
+
+    方法 字体颜色 <公开 属性读 类型 = 整数 注释 = "取得导航栏字母文本颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSSideView ().getTextColor ()
+    }
+
+    方法 选中字体颜色 <公开 属性写 注释 = "设置导航栏选中字母文本颜色." @值细节类型 = 颜色>
+    参数 所欲设置颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setSelectTextColor (@<所欲设置颜色>))
+    }
+
+    方法 选中字体颜色 <公开 属性读 类型 = 整数 注释 = "取得导航栏选中字母文本颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSSideView ().getSelectTextColor ()
+    }
+
+    方法 提示字体尺寸 <公开 属性写 注释 = "设置字母提示框字体尺寸,单位为SP.">
+    参数 所欲设置字体尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setTipTextSize ((int)@<资源管理器.SP到像素> (@<所欲设置字体尺寸>)))
+    }
+
+    方法 提示字体尺寸 <公开 属性读 类型 = 整数 注释 = "取得字母提示框字体尺寸,单位为SP." @禁止流程检查 = 真>
+    {
+        @ return (int) @<资源管理器.像素到SP> (GetHSSideView ().getTipTextSize ());
+    }
+
+    方法 提示字体颜色 <公开 属性写 注释 = "设置字母提示框文本颜色." @值细节类型 = 颜色>
+    参数 所欲设置颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setTipTextColor (@<所欲设置颜色>))
+    }
+
+    方法 提示字体颜色 <公开 属性读 类型 = 整数 注释 = "取得字母提示框文本颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSSideView ().getTipTextColor ()
+    }
+
+    方法 提示框位置 <公开 属性写 注释 = "设置字母提示框位置.">
+    参数 所欲设置位置 <类型 = 提示框位置 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setTextViewPos (@<所欲设置位置>))
+    }
+
+    方法 提示框位置 <公开 属性读 类型 = 提示框位置 注释 = "取得字母提示框位置." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSSideView ().getTextViewPos ()
+    }
+
+    # 普通方法------
+
+    方法 绑定列表框 <公开 注释 = "  绑定自定义列表框." 注释 = "  请注意: 绑定列表框组件之后,本类将会接管列表框的所有事件,您不得再次为该列表框挂接事件,"
+            注释 = "如果您欲添加列表框的常用事件,例如 正在滚动, 表项被单击, 表项被长按, 取对象项目视图,请添" 注释 = "加本类事件进行代替.">
+    参数 所欲绑定列表 <类型 = 自定义列表框 注释 = "所欲绑定的列表框.">
+    {
+        自定义列表框1 = 所欲绑定列表
+        挂接事件 (自定义列表框1)
+    }
+
+    方法 取导航文本 <公开 类型 = "文本型[]" 注释 = "取得字母导航栏文本数组." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetHSSideView ().getTexts ()
+    }
+
+    方法 置导航文本 <公开 注释 = "设置字母导航栏文本数组.">
+    参数 所欲设置文本数组 <类型 = "文本型 []" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetHSSideView ().setTexts (@<所欲设置文本数组>))
+    }
+
+    方法 取首拼首位置 <公开 类型 = 整数 注释 = "取得指定字母在列表框中第一次出现的索引位置.">
+    参数 字母 <类型 = 文本型>
+    {
+        变量 计次 <类型 = 整数>
+        循环 (0, 自定义列表框1.适配器.取项目数 (), 计次)
+        {
+            变量 信息 <参考 类型 = 列表表项信息类>
+            信息 = (列表表项信息类)自定义列表框1.适配器.取项目 (计次)
+            如果 (文本相等 (字母, 信息.表项首拼, 真))
+            {
+                返回 (计次)
+            }
+        }
+        返回 (-1)
+    }
+
+    方法 排序 <公开 注释 = "对列表框数据进行排序.">
+    {
+        变量 适配器 <参考 类型 = 对象数据适配器>
+        适配器 = 自定义列表框1.适配器
+        @ @dt<列表表项信息类>[] a = new @dt<列表表项信息类>[@<适配器>.mItemDataList.size()];
+        @ @<适配器>.mItemDataList.toArray(a);
+        @ java.util.Arrays.sort(a, (java.util.Comparator) null);
+        @ java.util.ListIterator<Object> i = @<适配器>.mItemDataList.listIterator();
+        @ for (int j = 0; j < a.length; j++) {
+        @     i.next();
+        @     i.set((@dt<列表表项信息类>) a[j]);
+        @ }
+    }
+
+    # 列表框事件挂接------
+
+    方法 自定义列表框_项目被单击 <接收事件 类型 = 整数 注释 = "当前某项目被单击时本事件被发送">
+    参数 来源对象 <类型 = 自定义列表框 注释 = "提供事件产生的具体来源对象">
+    参数 标记值 <类型 = 整数 注释 = "用户调用\"挂接事件\"命令时所提供的\"标记值\"参数值,非此方式挂接事件则本参数值固定为0.">
+    参数 被单击项目索引 <类型 = 整数 注释 = "提供当前被单击项目在适配器项目集中的索引位置,必定有效.">
+    {
+        返回 (表项被单击 (被单击项目索引))
+    }
+
+    方法 自定义列表框_项目被长按 <接收事件 类型 = 整数 注释 = "当某项目被长按时本事件被发送" 返回值注释 = "返回1表示此长按事件已经被处理并取消掉后续处理,返回0表示未被处理需要进行后续处理.">
+    参数 来源对象 <类型 = 自定义列表框 注释 = "提供事件产生的具体来源对象">
+    参数 标记值 <类型 = 整数 注释 = "用户调用\"挂接事件\"命令时所提供的\"标记值\"参数值,非此方式挂接事件则本参数值固定为0.">
+    参数 被长按项目索引 <类型 = 整数 注释 = "提供当前被长按项目在适配器项目集中的索引位置,必定有效.">
+    {
+        返回 (表项被长按 (被长按项目索引))
+    }
+
+    方法 自定义列表框_取对象项目视图 <接收事件 类型 = 整数 注释 = "用户必须处理该事件以获得对应当前列表项目的显示视图">
+    参数 来源对象 <类型 = 自定义列表框 注释 = "提供事件产生的具体来源对象">
+    参数 标记值 <类型 = 整数 注释 = "用户调用\"挂接事件\"命令时所提供的\"标记值\"参数值,非此方式挂接事件则本参数值固定为0.">
+    参数 项目信息 <类型 = 对象数据适配信息>
+    {
+        变量 布局器 <类型 = 返回布局数据类>
+        变量 信息 <参考 类型 = 列表表项信息类>
+        取对象项目视图 (项目信息.项目索引位置, 布局器)
+        如果 (布局器.字母框父布局 == 空对象 || 布局器.字母文本框 == 空对象)
+        {
+            返回 (0)
+        }
+        项目信息.所返回组件 = 布局器.所返回组件
+        信息 = (列表表项信息类)来源对象.适配器.取项目 (项目信息.项目索引位置)
+        如果 (项目信息.项目索引位置 == 取首拼首位置 (信息.表项首拼))
+        {
+            布局器.字母框父布局.可视 = 组件可视状态.可视
+            布局器.字母文本框.内容 = 信息.表项首拼
+        }
+        否则
+        {
+            布局器.字母框父布局.可视 = 组件可视状态.完全隐藏
+        }
+        返回 (0)
+    }
+
+    方法 自定义列表框_正在滚动 <接收事件 类型 = 整数 注释 = "当用户正在滚动列表框时不断发送此事件">
+    参数 来源对象 <类型 = 自定义列表框 注释 = "提供事件产生的具体来源对象">
+    参数 标记值 <类型 = 整数 注释 = "用户调用\"挂接事件\"命令时所提供的\"标记值\"参数值,非此方式挂接事件则本参数值固定为0.">
+    参数 首可视项目索引 <类型 = 整数 注释 = "提供当前首可视项目的索引位置" 注释 = "注意: 如果\"可视项目数目\"参数值为0,则本参数值无效.">
+    参数 可视项目数目 <类型 = 整数 注释 = "提供当前可视项目的总共数目(只有一部分可视的项目也算)">
+    参数 总共项目数目 <类型 = 整数 注释 = "提供列表框内全部项目的数目">
+    {
+        如果 (导航跟随列表 == 假)
+        {
+            返回 (0)
+        }
+        如果 (总共项目数目 > 0)
+        {
+            变量 信息 <参考 类型 = 列表表项信息类>
+            变量 计次 <类型 = 整数>
+            信息 = (列表表项信息类)来源对象.适配器.取项目 (首可视项目索引)
+            循环 (0, 取数组成员数 (取导航文本 ()), 计次)
+            {
+                如果 (信息.表项首拼 == 取导航文本 () [计次])
+                {
+                    现行选中项 = 计次
+                    跳出循环
+                }
+            }
+        }
+        返回 (0)
+    }
+
+    # 本地代码------
+    # @ protected void OnInitView (android.content.Context context, Object objInitData) {
+    # @     super.OnInitView (context, objInitData);
+    # @        GetHSSideView ().setOnItemChange(new @dt<安卓字母导航列表布局器实现类>.OnItemChange() {
+    # @            @Override
+    # @            public void onItem(int pos, String str) {
+    # @                @<导航被改变> (pos, str);
+    # @            }
+    # @        });
+    # @ }
+}
+
+类 列表表项信息类 <公开 注释 = "字母导航列表布局器表项信息类." 注释 = "请注意: 如果您要创建自己的表项信息类,请一定要继承本类." 编辑时信息 = "155540, 0, 0, 0"
+        @java.后缀文本 = "implements java.lang.Comparable<Object>" @文档 = "category = \"字母导航列表布局器.辅助类\"">
+{
+    变量 类_表项拼音 <类型 = 文本型>
+    变量 类_表项首拼 <类型 = 文本型>
+
+    方法 表项首拼 <公开 属性写 注释 = "设置当前表项文本首拼,\"字母导航列表布局器\"将根据首拼进行排序.">
+    参数 文本内容 <类型 = 文本型>
+    {
+        类_表项拼音 = 拼音转换工具类.取拼音 (文本内容)
+        类_表项首拼 = 拼音转换工具类.取文本首字母 (文本内容)
+        类_表项首拼 = 文本到大写 (类_表项首拼)
+        如果 (正则文本匹配 (类_表项首拼, "[A-Z]") == 假)
+        {
+            类_表项首拼 = "#"
+        }
+    }
+
+    方法 表项首拼 <公开 属性读 类型 = 文本型 注释 = "取得当前表项文本首拼.">
+    {
+        返回 (类_表项首拼)
+    }
+
+    方法 比较 <公开 类型 = 整数 注释 = "  对所添加数据,以A-Z的排序方式,进行排序." 注释 = "  请注意: 本方法不得由用户调用,您必须通过\"字母导航列表布局器\"组件的方法\"排序\"来调用,如果您需要自行实现"
+            注释 = "排序,请重写本方法." @虚拟方法 = 可覆盖>
+    参数 列表表项信息 <类型 = 列表表项信息类 注释 = "所欲比较的表项信息对象.">
+    {
+        如果 (文本相等 (类_表项首拼, "#") && 文本相等 (列表表项信息.类_表项首拼, "#") == 假)
+        {
+            返回 (1)
+        }
+        否则 (文本相等 (类_表项首拼, "#") == 假 && 文本相等 (列表表项信息.类_表项首拼, "#") == 真)
+        {
+            返回 (-1)
+        }
+        否则
+        {
+            返回 (文本比较 (类_表项拼音, 列表表项信息.类_表项拼音, 真))
+        }
+    }
+
+    # @begin
+    #     @Override // 重写Comparable的compareTo,由排序方法调用.
+    #     public int compareTo(Object another) {
+    #         return @<比较> ((@dt<列表表项信息类>)another);
+    #     }
+    # @end
+}

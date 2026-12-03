@@ -1,0 +1,339 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓
+
+类 花式按钮 <公开 基础类 = 线性布局器 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "封装代码/作者: https://github.com/medyo/Fancybuttons"
+        注释 = "本组件可用于快速创建一个带图标或背景的按钮." 注释 = "字体图标使用教程：http://bbs.voldp.com/forum.php?mod=viewthread&tid=6178"
+        编辑时信息 = "EFFF1, 0, 0, 0" @文档 = "category = \"窗口组件\"" @安卓.外部库 = "lib\\fancybuttons-1.9.1.aar"
+        @安卓.窗口组件.布局配置 = "native_class = mehdi.sakout.fancybuttons.FancyButton\nicon = \"icon\\FancyButton.bmp\"\nadd_child_disabled = true\ncategory = \"扩展组件\""
+        "//@安卓.Gradle依赖" = "implementation 'com.github.medyo:fancybuttons:1.9.1'">
+{
+
+    # @ @m<DEFINE_CONTROL2> (花式按钮, FancyButton, mehdi.sakout.fancybuttons.FancyButton)
+    # @ private @dt<文本框> volText;
+    # @ private @dt<图片框> volImage;
+    # @ private @dt<文本框> volImageText; //用作转换火山对应的组件类型.
+
+    方法 图片框组件 <公开 属性读 类型 = 图片框 注释 = " 返回按钮用于显示一般图片资源的图片框组件." 注释 = " \"图标\"和\"图标资源\"属性设置的图片会显示在此图片框上." 返回值注释 = "如果组件暂未初始化将返回空对象."
+            @禁止流程检查 = 真>
+    {
+        @ if (volImage == null && GetFancyButton().getIconImageObject() != null){
+        @     volImage =  @dt<图片框>.GetToImageView(GetFancyButton().getIconImageObject());
+        @ }
+        @ return volImage;
+    }
+
+    方法 图标文本框组件 <公开 属性读 类型 = 文本框 注释 = " 返回显示字体图标的文本框组件." 注释 = " \"字体图标\"属性设置的图标将显示在此组件上." 返回值注释 = "如果组件暂未初始化将返回空对象." @禁止流程检查 = 真>
+    {
+        @ if (volImageText == null && GetFancyButton().getIconFontObject() != null){
+        @     volImageText = @dt<文本框>.GetToTextView(GetFancyButton ().getIconFontObject());
+        @ }
+        @ return volImageText;
+    }
+
+    方法 文本框组件 <公开 属性读 类型 = 文本框 注释 = "返回按钮用户显示标题文本的组件." 返回值注释 = "如果组件暂未初始化将返回空对象." @禁止流程检查 = 真>
+    {
+        @ if (volText == null && GetFancyButton().getTextViewObject() != null){
+        @     volText = @dt<文本框>.GetToTextView(GetFancyButton ().getTextViewObject());
+        @ }
+        @ return volText;
+    }
+
+    方法 标题 <公开 属性读 类型 = 文本型 注释 = "返回按钮的标题内容文本." @嵌入式方法 = "">
+    {
+        @ String.valueOf (@sn<this>.GetFancyButton().getText())
+    }
+
+    方法 标题 <公开 属性写 注释 = "使用文本设置花式按钮中的当前标题内容.">
+    参数 欲设置的文本内容 <类型 = 文本型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setText (@<欲设置的文本内容>))
+    }
+
+    方法 图标 <公开 属性读 类型 = 可绘制对象类 注释 = "返回花式按钮所使用的图标." @禁止流程检查 = 真>
+    {
+        @ return GetFancyButton().getIconImageObject().getDrawable ();
+    }
+
+    方法 图标 <公开 属性写 注释 = "设置花式按钮所使用的图标.">
+    参数 所欲使用图标 <类型 = 可绘制对象类 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setIconResource (@<所欲使用图标>))
+    }
+
+    方法 图标资源 <公开 属性写 注释 = "设置花式按钮所使用的图标.">
+    参数 所欲使用图标 <类型 = 可绘制资源 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setIconResource (@<所欲使用图标>))
+    }
+
+    方法 字体图标 <公开 属性写 注释 = "设置花式按钮所使用的字体图标,本组件已内部集成了FFontAwesome.">
+    参数 所欲使用图标 <类型 = 文本型 注释 = "例如:\\uf082" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setIconResource (@<所欲使用图标>))
+    }
+
+    方法 字体图标尺寸 <公开 属性写 注释 = "仅用于设置字体图标的大小.">
+    参数 图标尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setFontIconSize (@<图标尺寸>))
+    }
+
+    方法 图标位置 <公开 属性读 类型 = 花式按钮图标位置 注释 = "返回花式按钮所显示图标的位置." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getIconPosition()
+    }
+
+    方法 图标位置 <公开 属性写 注释 = "设置花式按钮所显示图标的位置.">
+    参数 图标位置 <类型 = 花式按钮图标位置 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setIconPosition (@<图标位置>))
+    }
+
+    方法 水平对齐方式 <公开 属性写 注释 = "设置按钮的标题文本内容在组件内的水平对齐方式">
+    参数 欲设置对齐方式 <类型 = 水平对齐方式 注释 = "提供所欲设置的内容水平对齐方式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setTextGravity (@<欲设置对齐方式> |
+        @     (GetFancyButton ().getTextViewObject().getGravity () & ~(android.view.Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK | android.view.Gravity.CLIP_HORIZONTAL))))
+    }
+
+    方法 垂直对齐方式 <公开 属性写 注释 = "设置按钮的标题文本内容在组件内的垂直对齐方式">
+    参数 欲设置对齐方式 <类型 = 垂直对齐方式 注释 = "提供所欲设置的内容垂直对齐方式" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setTextGravity (@<欲设置对齐方式> |
+        @     (GetFancyButton ().getTextViewObject().getGravity () & ~(android.view.Gravity.VERTICAL_GRAVITY_MASK | android.view.Gravity.CLIP_VERTICAL))))
+    }
+
+    方法 字体尺寸 <公开 属性读 类型 = 整数 注释 = "返回按钮的标题内容文本尺寸." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getTextSize()
+    }
+
+    方法 字体尺寸 <公开 属性写 注释 = "设置花式按钮中的当前标题文本尺寸.">
+    参数 尺寸 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setTextSize (@<尺寸>))
+    }
+
+    方法 字体颜色 <公开 属性读 类型 = 整数 注释 = "返回按钮的标题内容文本颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getTextColor()
+    }
+
+    方法 自定义字体 <公开 属性写 注释 = "设置花式按钮所欲使用的自定义字体文件,仅用于设置按钮的标题字体.">
+    参数 字体文件名 <类型 = 文本型 注释 = "注意:所提供字体文件必须为资产文件,例如:abc.ttf" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setCustomTextFont (@<字体文件名>))
+    }
+
+    方法 自定义图标字体 <公开 属性写 注释 = "设置花式按钮所欲使用的自定义字体文件,仅用于设置按钮的图标字体,用于提供图标使用.">
+    参数 字体文件名 <类型 = 文本型 注释 = "注意:所提供字体文件必须为资产文件,例如:abc.ttf" @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setCustomIconFont (@<字体文件名>))
+    }
+
+    方法 字体颜色 <公开 属性写 注释 = "设置花式按钮中的当前标题文本颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setTextColor (@<颜色>))
+    }
+
+    方法 禁用时字体颜色 <公开 属性读 类型 = 整数 注释 = "返回按钮被禁用时(许可=假)的标题内容文本颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getDisableTextColor()
+    }
+
+    方法 禁用时字体颜色 <公开 属性写 注释 = "设置花式按钮被禁用时(许可=假)所使用的文本颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setDisableTextColor (@<颜色>))
+    }
+
+    方法 禁用 <公开 属性读 类型 = 逻辑型 注释 = "返回花式按钮当前的禁用状态." @嵌入式方法 = "">
+    {
+        @ !@sn<this>.GetFancyButton().isEnabled()
+    }
+
+    方法 禁用 <公开 属性写 注释 = "设置花式按钮当前的禁用状态." 注释 = "注意:不要使用父类的许可属性,对此按钮实例无效,请使用本方法设置按钮的许可状态.">
+    参数 是否禁用 <类型 = 逻辑型 注释 = "设置真禁用,假则取消." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setEnabled (@<是否禁用> ? false : true))
+    }
+
+    方法 使用系统字体 <公开 属性读 类型 = 逻辑型 注释 = "返回花式按钮当前是否使用系统字体." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getUsingSystemFont()
+    }
+
+    方法 使用系统字体 <公开 属性写 注释 = "设置花式按钮当前是否使用系统字体">
+    参数 是否使用系统字体 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setUsingSystemFont (@<是否使用系统字体>))
+    }
+
+    方法 空心效果 <公开 属性读 类型 = 逻辑型 注释 = "返回花式按钮当前是否使用了空心效果." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getGhost()
+    }
+
+    方法 空心效果 <公开 属性写 注释 = "设置花式按钮当前是否使用空心效果.">
+    参数 是否使用空心 <类型 = 逻辑型 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setGhost (@<是否使用空心>))
+    }
+
+    方法 自动大写 <公开 属性读 类型 = 逻辑型 注释 = "返回是否自动将花式按钮的内容文本转换为大写." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getTextAllCaps()
+    }
+
+    方法 自动大写 <公开 属性写 注释 = "设置是否自动将花式按钮的内容文本转换为大写.">
+    参数 是否自动大写 <类型 = 逻辑型 注释 = "提供是否自动将输入内容转换为大写." @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setTextAllCaps (@<是否自动大写>))
+    }
+
+    方法 图标颜色 <公开 属性写 注释 = "设置花式按钮中图标组件的字体颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setIconColor (@<颜色>))
+    }
+
+    方法 边框宽度 <公开 属性读 类型 = 整数 注释 = "返回按钮当前所使用的边框宽度." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getBorderWidth()
+    }
+
+    方法 边框宽度 <公开 属性写 注释 = "设置按钮当前所使用的边框宽度.">
+    参数 宽度 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setBorderWidth (@<宽度>))
+    }
+
+    方法 边框颜色 <公开 属性读 类型 = 整数 注释 = "返回按钮当前所使用的边框颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getBorderColor()
+    }
+
+    方法 边框颜色 <公开 属性写 注释 = "设置花式按钮所使用的边框颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setBorderColor (@<颜色>))
+    }
+
+    方法 背景颜色 <公开 属性读 类型 = 整数 注释 = "返回按钮当前所使用的背景颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getBackgroundColor()
+    }
+
+    方法 背景颜色 <公开 属性写 注释 = "设置花式按钮所使用的背景颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setBackgroundColor (@<颜色>))
+    }
+
+    方法 焦点背景色 <公开 属性读 类型 = 整数 注释 = "返回按钮拥有焦点时所使用的背景颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getFocusBackgroundColor()
+    }
+
+    方法 焦点背景色 <公开 属性写 注释 = "设置花式按钮在拥有焦点时所使用的背景颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setFocusBackgroundColor (@<颜色>))
+    }
+
+    方法 禁用时背景色 <公开 属性读 类型 = 整数 注释 = "返回按钮被禁用(禁用=真)时所使用的背景颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getDisableBackgroundColor()
+    }
+
+    方法 禁用时背景色 <公开 属性写 注释 = "设置花式按钮在被禁用时(禁用=真)时所使用的背景颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setDisableBackgroundColor (@<颜色>))
+    }
+
+    方法 禁用时边框色 <公开 属性读 类型 = 整数 注释 = "返回按钮被禁用(禁用=真)时所使用的边框颜色." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetFancyButton().getDisableBorderColor()
+    }
+
+    方法 禁用时边框色 <公开 属性写 注释 = "设置花式按钮在被禁用时(禁用=真)时所使用的边框颜色.">
+    参数 颜色 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setDisableBorderColor (@<颜色>))
+    }
+
+    方法 置图标内边距 <公开 注释 = "设置花式按钮的图标内边距.">
+    参数 左 <类型 = 整数 @常量参数 = 真>
+    参数 顶 <类型 = 整数 @常量参数 = 真>
+    参数 右 <类型 = 整数 @常量参数 = 真>
+    参数 底 <类型 = 整数 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setIconPadding (@<左>, @<顶>, @<右>, @<底>))
+    }
+
+    方法 置圆角度 <公开 注释 = "设置花式按钮所欲使用的圆角.">
+    参数 左上 <类型 = 整数>
+    参数 右上 <类型 = 整数>
+    参数 左下 <类型 = 整数>
+    参数 右下 <类型 = 整数>
+    {
+        @ final int[] i = new int[4];
+        @ i[0] = @<左上>;
+        @ i[1] = @<右上>;
+        @ i[2] = @<左下>;
+        @ i[3] = @<右下>;
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().setRadius (i))
+    }
+
+    方法 初始化内容 <注释 = "仅用作继承类初始化组件的内容" 注释 = "此时组件对象已经准备就绪,可以在其中进行譬如修改相关属性/加入子组件之类的工作." @虚拟方法 = 可覆盖>
+    参数 环境对象 <类型 = 安卓窗口环境 注释 = "提供本窗口组件所处的安卓窗口环境对象,必定不为空对象.">
+    参数 数据对象 <类型 = 对象类 注释 = "提供用来初始化组件内容的数据对象,为空对象表示无.">
+    {
+        父对象.初始化内容 (环境对象, 数据对象)  // 调用基础类中的被覆盖虚拟方法
+        支持单击 = 真  // 按钮默认支持单击
+    }
+
+    方法 图标缩放方式 <公开 属性读 类型 = 图片缩放方式 注释 = "返回按钮图标显示时的缩放方式." @禁止流程检查 = 真>
+    {
+        @ if (GetFancyButton ().getIconImageObject() == null) return @<图片缩放方式.缩放居中>;
+        @ final ImageView.ScaleType s = GetFancyButton ().getIconImageObject().getScaleType ();
+        @ if (s != null) {
+        @     switch (s) {
+        @         case FIT_XY:  return @<图片缩放方式.缩放>;
+        @         case FIT_START:  return @<图片缩放方式.缩放居左上>;
+        @         case FIT_CENTER:  return @<图片缩放方式.缩放居中>;
+        @         case FIT_END:  return @<图片缩放方式.缩放居右下>;
+        @         case CENTER_CROP:  return @<图片缩放方式.缩放剪切居中>;
+        @         case CENTER:  return @<图片缩放方式.不缩放居中>;
+        @         case CENTER_INSIDE:  return @<图片缩放方式.内置居中>;
+        @     } }
+        @ return @<图片缩放方式.缩放居中>;
+    }
+
+    方法 图标缩放方式 <公开 属性写 注释 = "设置按钮图标显示时的缩放方式." 注释 = "注意:如果使用了字体图标本方法将无效.">
+    参数 所欲设置缩放方式 <类型 = 图片缩放方式 "">
+    {
+        @ if (GetFancyButton ().getIconImageObject() == null) return;
+        @ final ImageView.ScaleType s =
+        @     (@<所欲设置缩放方式> == @<图片缩放方式.缩放> ? ImageView.ScaleType.FIT_XY :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居左上> ? ImageView.ScaleType.FIT_START :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居中> ? ImageView.ScaleType.FIT_CENTER :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放居右下> ? ImageView.ScaleType.FIT_END :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.缩放剪切居中> ? ImageView.ScaleType.CENTER_CROP :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.不缩放居中> ? ImageView.ScaleType.CENTER :
+        @     @<所欲设置缩放方式> == @<图片缩放方式.内置居中> ? ImageView.ScaleType.CENTER_INSIDE :
+        @     ImageView.ScaleType.FIT_CENTER);
+        @ @m<RUN_UI_ACTION> (GetFancyButton ().getIconImageObject().setScaleType (s))
+    }
+}
+
+类 花式按钮图标位置 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "用于定义花式按钮中图标所显示的位置." @常量类 = 整数>
+{
+    常量 左侧 <公开 值 = 1 注释 = "图标将会显示在按钮标题的左边.">
+    常量 右侧 <公开 值 = 2 注释 = "图标将会显示在按钮标题的右边.">
+    常量 顶部 <公开 值 = 3 注释 = "图标将会显示在按钮标题的上方.">
+    常量 底部 <公开 值 = 4 注释 = "图标将会显示在按钮标题的下方.">
+}

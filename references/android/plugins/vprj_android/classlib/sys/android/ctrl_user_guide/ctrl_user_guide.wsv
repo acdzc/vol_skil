@@ -1,0 +1,940 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.组件
+
+类 引导浮层基础类 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "仅内部使用,请查看\"引导浮层\"." 编辑时信息 = "173FE8, 0, 0, 0"
+        @java.导入 = "android.content.Context\nandroid.content.res.TypedArray\nandroid.graphics.Bitmap\nandroid.graphics.BitmapFactory\nandroid.graphics.BlurMaskFilter\nandroid.graphics.Canvas\nandroid.graphics.Paint\nandroid.graphics.PorterDuff\nandroid.graphics.PorterDuffXfermode\nandroid.graphics.Rect\nandroid.graphics.RectF\nandroid.graphics.drawable.BitmapDrawable\nandroid.util.AttributeSet\nandroid.view.MotionEvent\nandroid.view.View\njava.util.ArrayList\njava.util.LinkedHashMap\njava.util.Map\ncom.voldp.ctrl.MeasureUtil"
+        @外部基础类 = "android.view.View" @安卓.外部库 = "libs\\ctrl_user_guide.jar.jar" @禁止创建对象 = 真 @安卓.外部资源 = "res">
+{
+
+    # @begin
+    #
+    # public static final int VIEWSTYLE_RECT = 0;
+    # public static final int VIEWSTYLE_CIRCLE = 1;
+    # public static final int VIEWSTYLE_OVAL = 2;
+    # public static final int MASKBLURSTYLE_SOLID = 0;
+    # public static final int MASKBLURSTYLE_NORMAL = 1;
+    # private Bitmap fgBitmap; // 前景
+    # private Bitmap jtUpLeft,jtUpRight,jtUpCenter,jtDownRight,jtDownLeft,jtDownCenter; // 指示箭头
+    # private Canvas mCanvas; // 绘制蒙版层的画布
+    # private Paint mPaint; // 绘制蒙版层画笔
+    # private int screenW,screenH; // 屏幕宽高
+    # private View targetView;
+    # private boolean touchOutsideCancel = true;
+    # private int borderWitdh = 10; // 边界余量
+    # private int offestMargin = 10; // 光圈放大偏移值
+    # private int margin = 10;
+    # private int highLightStyle = VIEWSTYLE_CIRCLE;
+    # public int maskblurstyle = MASKBLURSTYLE_NORMAL;
+    # private Bitmap tipBitmap;
+    # private int radius;
+    # private int maskColor = 0x99000000; // 蒙版层颜色
+    # private OnDismissListener onDismissListener;
+    # private int statusBarHeight = 0; // 状态栏高度
+    # private ArrayList <View> targetViews;
+    # private ArrayList <Integer> tipViews;
+    # private Rect tipViewHitRect;
+    # private boolean showArrow = true; // 是否显示指示箭头
+    # private int jtUpLeftMoveX,jtUpRightMoveX,jtUpCenterMoveX,jtDownRightMoveX,jtDownLeftMoveX,jtDownCenterMoveX;
+    # private int tipViewMoveX;
+    # private LinkedHashMap <View,Integer> tipViewMoveXMap = new LinkedHashMap <View,Integer>();
+    # private int tipViewMoveY;
+    # private LinkedHashMap <View,Integer> tipViewMoveYMap = new LinkedHashMap <View,Integer>();
+    #
+    # public @dt<引导浮层基础类>(Context context) {
+    #     this(context, null);
+    # }
+    #
+    # public @dt<引导浮层基础类>(Context context, AttributeSet set) {
+    #     this(context, set, -1);
+    # }
+    #
+    # public @dt<引导浮层基础类>(Context context, AttributeSet attrs, int defStyleAttr) {
+    #     super(context, attrs, defStyleAttr);
+    #     if (attrs != null) {
+    #         TypedArray array = context.obtainStyledAttributes(attrs, @sn<startup_package>.R.styleable.UserGuideView);
+    #         highLightStyle = array.getInt(@sn<startup_package>.R.styleable.UserGuideView_HighlightViewStyle, VIEWSTYLE_RECT);
+    #         maskblurstyle = array.getInt(@sn<startup_package>.R.styleable.UserGuideView_MaskBlurStyle, MASKBLURSTYLE_SOLID);
+    #         BitmapDrawable drawable = (BitmapDrawable) array.getDrawable(@sn<startup_package>.R.styleable.UserGuideView_tipView);
+    #         maskColor = array.getColor(@sn<startup_package>.R.styleable.UserGuideView_maskColor, maskColor);
+    #         if (drawable != null) {
+    #             tipBitmap = drawable.getBitmap();
+    #         }
+    #         BitmapDrawable jtUpCenter = (BitmapDrawable) array.getDrawable(@sn<startup_package>.R.styleable.UserGuideView_indicator_arrow_up_center);
+    #         BitmapDrawable jtUpLeft = (BitmapDrawable) array.getDrawable(@sn<startup_package>.R.styleable.UserGuideView_indicator_arrow_up_left);
+    #         BitmapDrawable jtUpRight = (BitmapDrawable) array.getDrawable(@sn<startup_package>.R.styleable.UserGuideView_indicator_arrow_up_right);
+    #         BitmapDrawable jtDownCenter = (BitmapDrawable) array.getDrawable(@sn<startup_package>.R.styleable.UserGuideView_indicator_arrow_down_center);
+    #         BitmapDrawable jtDownLeft = (BitmapDrawable) array.getDrawable(@sn<startup_package>.R.styleable.UserGuideView_indicator_arrow_down_left);
+    #         BitmapDrawable jtDownRight = (BitmapDrawable) array.getDrawable(@sn<startup_package>.R.styleable.UserGuideView_indicator_arrow_down_right);
+    #         if (jtUpCenter != null) {
+    #             this.jtUpCenter = jtUpCenter.getBitmap();
+    #         } else {
+    #             this.jtUpCenter = BitmapFactory.decodeResource(getResources(), @sn<startup_package>.R.drawable.jt_up_center);
+    #         }
+    #         if (jtUpLeft != null) {
+    #             this.jtUpLeft = jtUpLeft.getBitmap();
+    #         } else {
+    #             this.jtUpLeft = BitmapFactory.decodeResource(getResources(), @sn<startup_package>.R.drawable.jt_up_left);
+    #         }
+    #         if (jtUpRight != null) {
+    #             this.jtUpRight = jtUpRight.getBitmap();
+    #         } else {
+    #             this.jtUpRight = BitmapFactory.decodeResource(getResources(), @sn<startup_package>.R.drawable.jt_up_right);
+    #         }
+    #         if (jtDownCenter != null) {
+    #             this.jtDownCenter = jtDownCenter.getBitmap();
+    #         } else {
+    #             this.jtDownCenter = BitmapFactory.decodeResource(getResources(), @sn<startup_package>.R.drawable.jt_down_center);
+    #         }
+    #         if (jtDownLeft != null) {
+    #             this.jtDownLeft = jtDownLeft.getBitmap();
+    #         } else {
+    #             this.jtDownLeft = BitmapFactory.decodeResource(getResources(), @sn<startup_package>.R.drawable.jt_down_left);
+    #         }
+    #         if (jtDownRight != null) {
+    #             this.jtDownRight = jtDownRight.getBitmap();
+    #         } else {
+    #             this.jtDownRight = BitmapFactory.decodeResource(getResources(), @sn<startup_package>.R.drawable.jt_down_right);
+    #         }
+    #         array.recycle();
+    #     }
+    #     // 计算参数
+    #     cal(context);
+    #     // 初始化对象
+    #     init(context);
+    # }
+    #
+    # private void cal(Context context) {
+    #     int[] screenSize = MeasureUtil.getScreenSize(context);
+    #     screenW = screenSize[0];
+    #     screenH = screenSize[1];
+    # }
+    #
+    # private void init(Context context) {
+    #     mPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
+    #
+    #     mPaint.setARGB(0, 255, 0, 0);
+    #     mPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+    #     BlurMaskFilter.Blur blurStyle = null;
+    #     switch (maskblurstyle) {
+    #         case MASKBLURSTYLE_SOLID:
+    #             blurStyle = BlurMaskFilter.Blur.SOLID;
+    #             break;
+    #         case MASKBLURSTYLE_NORMAL:
+    #             blurStyle = BlurMaskFilter.Blur.NORMAL;
+    #             break;
+    #     }
+    #
+    #     mPaint.setMaskFilter(new BlurMaskFilter(15, blurStyle));
+    #
+    #     fgBitmap = MeasureUtil.createBitmapSafely(screenW, screenH, Bitmap.Config.ARGB_8888, 2);
+    #     if (fgBitmap == null) {
+    #         throw new RuntimeException("out of memery cause fgbitmap create fail");
+    #     }
+    #     mCanvas = new Canvas(fgBitmap);
+    #     mCanvas.drawColor(maskColor);
+    #     this.setVisibility(View.GONE);
+    # }
+    #
+    # public void setArrowUpCenter(int resId) {
+    #     jtUpCenter = BitmapFactory.decodeResource(getResources(), resId);
+    # }
+    #
+    # public void setHighLightStyle(int style) {
+    #     this.highLightStyle = style;
+    # }
+    #
+    # public int getHighLightStyle() {
+    #     return this.highLightStyle;
+    # }
+    #
+    # public void setArrowUpCenter(Bitmap src) {
+    #     this.jtUpCenter = src;
+    # }
+    #
+    # public Bitmap getArrowUpCenter() {
+    #     return this.jtUpCenter;
+    # }
+    #
+    # public void setArrowUpLeft(int resId) {
+    #     jtUpLeft = BitmapFactory.decodeResource(getResources(), resId);
+    # }
+    #
+    # public void setArrowUpLeft(Bitmap src) {
+    #     this.jtUpLeft = src;
+    # }
+    #
+    # public Bitmap getArrowUpLeft() {
+    #     return this.jtUpLeft;
+    # }
+    #
+    # public void setArrowUpRight(int resId) {
+    #     jtUpRight = BitmapFactory.decodeResource(getResources(), resId);
+    # }
+    #
+    # public void setArrowUpRight(Bitmap src) {
+    #     this.jtUpRight = src;
+    # }
+    #
+    # public Bitmap getArrowUpRight() {
+    #     return this.jtUpRight;
+    # }
+    #
+    # public void setArrowDownCenter(int resId) {
+    #     jtDownCenter = BitmapFactory.decodeResource(getResources(), resId);
+    # }
+    #
+    # public void setArrowDownCenter(Bitmap src) {
+    #     this.jtDownCenter = src;
+    # }
+    #
+    # public Bitmap getArrowDownCenter() {
+    #     return this.jtDownCenter;
+    # }
+    #
+    # public void setArrowDownLeft(int resId) {
+    #     jtDownLeft = BitmapFactory.decodeResource(getResources(), resId);
+    # }
+    #
+    # public void setArrowDownLeft(Bitmap src) {
+    #     this.jtDownLeft = src;
+    # }
+    #
+    # public Bitmap getArrowDownLeft() {
+    #     return this.jtDownLeft;
+    # }
+    #
+    # public void setArrowDownRight(int resId) {
+    #     jtDownRight = BitmapFactory.decodeResource(getResources(), resId);
+    # }
+    #
+    # public void setArrowDownRight(Bitmap src) {
+    #     this.jtDownRight = src;
+    # }
+    #
+    # public Bitmap getArrowDownRight() {
+    #     return this.jtDownRight;
+    # }
+    #
+    # @Override protected void onDraw(Canvas canvas) {
+    #     if (targetView == null) {
+    #         return;
+    #     }
+    #     canvas.drawBitmap(fgBitmap, 0, 0, null);
+    #     int left = 0;
+    #     int top = 0;
+    #     int right = 0;
+    #     int bottom = 0;
+    #     int vWidth = targetView.getWidth();
+    #     int vHeight = targetView.getHeight();
+    #
+    #     Rect tagetRect = new Rect();
+    #     targetView.getGlobalVisibleRect(tagetRect);
+    #     tagetRect.offset(0, -statusBarHeight);
+    #     left = tagetRect.left - offestMargin;
+    #     top = tagetRect.top - offestMargin;
+    #     right = tagetRect.right + offestMargin;
+    #     bottom = tagetRect.bottom + offestMargin;
+    #
+    #     if (left == 0) {
+    #         left += borderWitdh;
+    #     } else if (top == 0) {
+    #         top += borderWitdh;
+    #     } else if (right == screenW) {
+    #         right -= borderWitdh;
+    #     } else if (bottom == screenH) {
+    #         bottom -= borderWitdh;
+    #     }
+    #     // 绘制高亮框
+    #     switch (highLightStyle) {
+    #     case VIEWSTYLE_RECT:
+    #         RectF rect = new RectF(left, top, right, bottom);
+    #         mCanvas.drawRoundRect(rect, 20, 20, mPaint);
+    #         break;
+    #     case VIEWSTYLE_CIRCLE:
+    #         radius = vWidth < vHeight ? vWidth / 2 + 2 * offestMargin: vHeight / 2 + 2 * offestMargin;
+    #         if (radius < 50) {
+    #             radius = 100;
+    #         }
+    #         mCanvas.drawCircle(left + offestMargin + vWidth / 2, top + offestMargin + vHeight / 2, radius, mPaint);
+    #         break;
+    #     case VIEWSTYLE_OVAL:
+    #         RectF rectf = new RectF(left, top, right, bottom);
+    #         mCanvas.drawOval(rectf, mPaint);
+    #         break;
+    #
+    #     }
+    #
+    #     tipViewMoveX = getTipViewMoveX();
+    #     tipViewMoveY = getTipViewMoveY();
+    #
+    #     // 绘制箭头和提示view
+    #     if (bottom < screenH / 2 || (screenH / 2 - top > bottom - screenH / 2)) { // top
+    #         int jtTop = getUpJtTop(bottom, vHeight);
+    #         if (right < screenW / 2 || (screenW / 2 - left > right - screenW / 2)) { //left
+    #             if (showArrow) {
+    #                 canvas.drawBitmap(jtUpLeft, left + vWidth / 2 + jtUpLeftMoveX, jtTop, null);
+    #             }
+    #             int tipTop = showArrow ? jtTop + jtUpLeft.getHeight() : jtTop;
+    #             if (tipBitmap != null) {
+    #                 canvas.drawBitmap(tipBitmap, left + vWidth / 2 + tipViewMoveX, tipTop + tipViewMoveY, null);
+    #                 tipViewHitRect = new Rect(left + vWidth / 2 + tipViewMoveX, tipTop + tipViewMoveY, left + vWidth / 2 + tipBitmap.getWidth(), tipTop + tipBitmap.getHeight());
+    #             }
+    #         } else if (screenW / 2 - 10 <= right - offestMargin - vWidth / 2 && right - offestMargin - vWidth / 2 <= screenW / 2 + 10) { // center
+    #             if (showArrow) {
+    #                 canvas.drawBitmap(jtUpCenter, left + offestMargin + vWidth / 2 - jtUpCenter.getWidth() / 2 + jtUpCenterMoveX, jtTop, null);
+    #             }
+    #             if (tipBitmap != null) {
+    #                 int tipLeft = left + offestMargin + vWidth / 2 - tipBitmap.getWidth() / 2;
+    #                 int tipTop = showArrow ? jtTop + jtUpCenter.getHeight() : jtTop;
+    #                 canvas.drawBitmap(tipBitmap, tipLeft + tipViewMoveX, tipTop + tipViewMoveY, null);
+    #                 tipViewHitRect = new Rect(tipLeft + tipViewMoveX, tipTop + tipViewMoveY, tipLeft + tipBitmap.getWidth(), tipTop + tipBitmap.getHeight());
+    #             }
+    #         } else {
+    #             if (showArrow) {
+    #                 canvas.drawBitmap(jtUpRight, left + vWidth / 2 - 100 - margin + jtUpRightMoveX, jtTop, null);
+    #             }
+    #             if (tipBitmap != null) {
+    #                 int tipLeft = left + vWidth / 2 - 100 - tipBitmap.getWidth() / 2;
+    #                 int tipTop = showArrow ? jtTop + jtUpRight.getHeight() : jtTop;
+    #                 // 如果提示图片超出屏幕右边界
+    #                 if (tipLeft + tipBitmap.getWidth() > screenW) {
+    #                     tipLeft = screenW - tipBitmap.getWidth() - borderWitdh;
+    #                 }
+    #                 canvas.drawBitmap(tipBitmap, tipLeft + tipViewMoveX, tipTop + tipViewMoveY, null);
+    #                 tipViewHitRect = new Rect(tipLeft + tipViewMoveX, tipTop + tipViewMoveY, tipLeft + tipBitmap.getWidth(), tipTop + tipBitmap.getHeight());
+    #             }
+    #         }
+    #     } else { // bottom
+    #         int jtTop = getDownJTtop(jtDownLeft, top, vHeight);
+    #         int jtDownCenterTop = getDownJTtop(jtDownCenter, top, vHeight);
+    #         if (right < screenW / 2 || (screenW / 2 - left > right - screenW / 2)) { // 左
+    #             if (showArrow) {
+    #                 canvas.drawBitmap(jtDownLeft, left + vWidth / 2 + jtDownLeftMoveX, jtTop, null);
+    #             }
+    #             if (tipBitmap != null) {
+    #                 int tipLeft = left + vWidth / 2;
+    #                 int tipTop = showArrow ? jtTop - tipBitmap.getHeight() : top - tipBitmap.getHeight() - margin;
+    #                 canvas.drawBitmap(tipBitmap, tipLeft + tipViewMoveX, tipTop + tipViewMoveY, null);
+    #                 tipViewHitRect = new Rect(tipLeft + tipViewMoveX, tipTop + tipViewMoveY, tipLeft + tipBitmap.getWidth(), showArrow ? jtTop: top);
+    #             }
+    #         } else if (screenW / 2 - 10 <= right - offestMargin - vWidth / 2 && right - offestMargin - vWidth / 2 <= screenW / 2 + 10) { // 如果基本在中间(screenW/2-10<=target的中线<=screenW/2+10)
+    #             if (showArrow) {
+    #                 canvas.drawBitmap(jtDownCenter, left + offestMargin + vWidth / 2 - jtDownCenter.getWidth() / 2 + jtDownCenterMoveX, jtDownCenterTop, null);
+    #             }
+    #             if (tipBitmap != null) {
+    #                 int tipLeft = left + offestMargin + vWidth / 2 - tipBitmap.getWidth() / 2;
+    #                 int tipTop = showArrow ? jtDownCenterTop - tipBitmap.getHeight() : top - tipBitmap.getHeight() - margin;
+    #                 canvas.drawBitmap(tipBitmap, tipLeft + tipViewMoveX, tipTop + tipViewMoveY, null);
+    #                 tipViewHitRect = new Rect(tipLeft + tipViewMoveX, tipTop + tipViewMoveY, tipLeft + tipBitmap.getWidth(), showArrow ? jtDownCenterTop: top);
+    #             }
+    #         } else { // 右
+    #             if (showArrow) {
+    #                 canvas.drawBitmap(jtDownRight, left + vWidth / 2 - 100 - margin + jtDownRightMoveX, jtTop, null);
+    #             }
+    #             if (tipBitmap != null) {
+    #                 int tipLeft = left + vWidth / 2 - 100 - tipBitmap.getWidth() / 2 - margin;
+    #                 // 如果提示图片超出屏幕右边界
+    #                 if (tipLeft + tipBitmap.getWidth() > screenW) {
+    #                     tipLeft = screenW - tipBitmap.getWidth() - borderWitdh;
+    #                 }
+    #                 int tipTop = showArrow ? jtTop - tipBitmap.getHeight() : top - tipBitmap.getHeight() - margin;
+    #                 canvas.drawBitmap(tipBitmap, tipLeft + tipViewMoveX, tipTop + tipViewMoveY, null);
+    #                 tipViewHitRect = new Rect(tipLeft + tipViewMoveX, tipTop + tipViewMoveY, tipLeft + tipBitmap.getWidth(), showArrow ? jtTop: top);
+    #             }
+    #         }
+    #     }
+    #
+    # }
+    #
+    # private int getUpJtTop(int targetBottom, int targetHeight) {
+    #     int jtTop = 0;
+    #     if (highLightStyle == VIEWSTYLE_CIRCLE) {
+    #         jtTop = targetBottom + (radius - targetHeight / 2) + margin + offestMargin;
+    #     } else {
+    #         jtTop = targetBottom + margin + offestMargin;
+    #     }
+    #     return jtTop;
+    # }
+    #
+    # private int getDownJTtop(Bitmap jtBitmap, int trgetTop, int targetHeight) {
+    #     int jtTop = 0;
+    #     if (highLightStyle == VIEWSTYLE_CIRCLE) {
+    #         jtTop = trgetTop - (radius - targetHeight / 2) - jtBitmap.getHeight() - margin - offestMargin;
+    #     } else {
+    #         jtTop = trgetTop - jtBitmap.getHeight() - margin - offestMargin;
+    #     }
+    #     return jtTop;
+    # }
+    #
+    # public void setHighLightView(View targetView) {
+    #     if (this.targetView != null && targetView != null && this.targetView != targetView) {
+    #         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    #         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    #         mCanvas.drawPaint(paint);
+    #         mCanvas.drawColor(maskColor);
+    #     }
+    #     this.targetView = targetView;
+    #     invalidate();
+    #     setVisibility(VISIBLE);
+    # }
+    #
+    # public void setHighLightView(@dt<窗口组件>...targetView) {
+    #     if (targetView != null) {
+    #         targetViews = new ArrayList <View> ();
+    #         for (int i = 0; i < targetView.length; i++) {
+    #             targetViews.add(i, targetView[i].GetView());
+    #         }
+    #         setHighLightView(targetView[0]);
+    #         targetViews.remove(0);
+    #     }
+    # }
+    #
+    # public void setHighLightView(LinkedHashMap <View, Integer> targetsWithTipViews) {
+    #     if (targetsWithTipViews != null) {
+    #         targetViews = new ArrayList <View> ();
+    #         tipViews = new ArrayList <Integer>();
+    #         for (Map.Entry <View, Integer> entry: targetsWithTipViews.entrySet()) {
+    #             targetViews.add(entry.getKey());
+    #             tipViews.add(entry.getValue());
+    #         }
+    #         tipBitmap = getBitmapFromResId(tipViews.get(0));
+    #         tipViews.remove(0);
+    #         setHighLightView(targetViews.get(0));
+    #         targetViews.remove(0);
+    #     }
+    # }
+    #
+    # public void setTouchOutsideDismiss(boolean cancel) {
+    #     this.touchOutsideCancel = cancel;
+    # }
+    #
+    # public boolean getTouchOutsideDismiss() {
+    #     return this.touchOutsideCancel;
+    # }
+    #
+    # public void setBorderWidth(int borderWidth) {
+    #     this.borderWitdh = borderWidth;
+    # }
+    #
+    # public int getBorderWidth() {
+    #     return this.borderWitdh;
+    # }
+    #
+    # public void setTipView(Bitmap bitmap) {
+    #     this.tipBitmap = bitmap;
+    # }
+    #
+    # public void setTipView(int resId) {
+    #     this.tipBitmap = getBitmapFromResId(resId);
+    # }
+    #
+    # public Bitmap getTipView() {
+    #     return this.tipBitmap;
+    # }
+    #
+    # public Bitmap getBitmapFromResId(int resId) {
+    #     return BitmapFactory.decodeResource(getResources(), resId);
+    # }
+    #
+    # public void setTipView(View tipView, int width, int height) {
+    #     Bitmap tipBitmap = MeasureUtil.drawViewToBitmap(tipView, width, height);
+    #     if (null != tipBitmap) {
+    #         setTipView(tipBitmap);
+    #     }
+    # }
+    #
+    # public void setMaskColor(int maskColor) {
+    #     this.maskColor = maskColor;
+    # }
+    #
+    # public int getMaskColor() {
+    #     return this.maskColor;
+    # }
+    #
+    # public void setStatusBarHeight(int statusBarHeight) {
+    #     this.statusBarHeight = statusBarHeight;
+    # }
+    #
+    # public int getStatusBarHeight() {
+    #     return this.statusBarHeight;
+    # }
+    #
+    # @Override public boolean onTouchEvent(MotionEvent event) {
+    #     switch (event.getAction()) {
+    #     case MotionEvent.ACTION_UP:
+    #         //
+    #         if (touchOutsideCancel) {
+    #             if (targetViews == null || targetViews.size() == 0) {
+    #                 this.setVisibility(View.GONE);
+    #                 if (this.onDismissListener != null) {
+    #                     onDismissListener.onDismiss(@dt<引导浮层基础类>.this);
+    #                 }
+    #             } else {
+    #                 tipBitmap = getBitmapFromResId(tipViews.get(0));
+    #                 tipViews.remove(0);
+    #                 setHighLightView(targetViews.get(0));
+    #                 targetViews.remove(0);
+    #             }
+    #             return true;
+    #         } else {
+    #             int touchX = (int) event.getX();
+    #             int touchY = (int) event.getY();
+    #             if (tipViewHitRect != null && tipViewHitRect.contains(touchX, touchY)) {
+    #                 if (targetViews == null || targetViews.size() == 0) {
+    #                     this.setVisibility(View.GONE);
+    #                     if (this.onDismissListener != null) {
+    #                         onDismissListener.onDismiss(@dt<引导浮层基础类>.this);
+    #                     }
+    #                 } else {
+    #                     tipBitmap = getBitmapFromResId(tipViews.get(0));
+    #                     tipViews.remove(0);
+    #                     setHighLightView(targetViews.get(0));
+    #                     targetViews.remove(0);
+    #                 }
+    #                 return true;
+    #             }
+    #         }
+    #     }
+    #     return true;
+    # }
+    #
+    # public int getMargin() {
+    #     return margin;
+    # }
+    #
+    # public void setMargin(int margin) {
+    #     this.margin = margin;
+    # }
+    #
+    # public int getOffestMargin() {
+    #     return offestMargin;
+    # }
+    #
+    # public boolean isShowArrow() {
+    #     return showArrow;
+    # }
+    #
+    # public void setShowArrow(boolean showArrow) {
+    #     this.showArrow = showArrow;
+    # }
+    #
+    # public void setOffestMargin(int offestMargin) {
+    #     this.offestMargin = offestMargin;
+    # }
+    #
+    # public void setOnDismissListener(OnDismissListener listener) {
+    #     this.onDismissListener = listener;
+    # }
+    #
+    # public interface OnDismissListener {
+    #     public void onDismiss(@dt<引导浮层基础类> userGuideView);
+    # }
+    #
+    # public int getArrowUpLeftMoveX() {
+    #     return jtUpLeftMoveX;
+    # }
+    #
+    # public void setArrowUpLeftMoveX(int jtUpLeftMoveX) {
+    #     this.jtUpLeftMoveX = jtUpLeftMoveX;
+    # }
+    #
+    # public int getArrowUpRightMoveX() {
+    #     return jtUpRightMoveX;
+    # }
+    #
+    # public void setArrowUpRightMoveX(int jtUpRightMoveX) {
+    #     this.jtUpRightMoveX = jtUpRightMoveX;
+    # }
+    #
+    # public int getArrowUpCenterMoveX() {
+    #     return jtUpCenterMoveX;
+    # }
+    #
+    # public void setArrowUpCenterMoveX(int jtUpCenterMoveX) {
+    #     this.jtUpCenterMoveX = jtUpCenterMoveX;
+    # }
+    #
+    # public int getArrowDownRightMoveX() {
+    #     return jtDownRightMoveX;
+    # }
+    #
+    # public void setArrowDownRightMoveX(int jtDownRightMoveX) {
+    #     this.jtDownRightMoveX = jtDownRightMoveX;
+    # }
+    #
+    # public int getArrowDownLeftMoveX() {
+    #     return jtDownLeftMoveX;
+    # }
+    #
+    # public void setArrowDownLeftMoveX(int jtDownLeftMoveX) {
+    #     this.jtDownLeftMoveX = jtDownLeftMoveX;
+    # }
+    #
+    # public int getArrowDownCenterMoveX() {
+    #     return jtDownCenterMoveX;
+    # }
+    #
+    # public void setArrowDownCenterMoveX(int jtDownCenterMoveX) {
+    #     this.jtDownCenterMoveX = jtDownCenterMoveX;
+    # }
+    #
+    # public void setTipViewMoveX(View highlightView, int tipViewMoveX) {
+    #     tipViewMoveXMap.put(highlightView, tipViewMoveX);
+    # }
+    #
+    # public void setTipViewMoveY(View highlightView, int tipViewMoveY) {
+    #     tipViewMoveYMap.put(highlightView, tipViewMoveY);
+    # }
+    #
+    # private int getTipViewMoveX() {
+    #     Integer moveX = tipViewMoveXMap.get(targetView);
+    #     return moveX == null ? 0 : moveX;
+    # }
+    #
+    # private int getTipViewMoveY() {
+    #     Integer moveY = tipViewMoveYMap.get(targetView);
+    #     return moveY == null ? 0 : moveY;
+    # }
+    #
+    # public boolean isListener() {
+    #     return this.onDismissListener != null;
+    # }
+    #
+    # @end
+}
+
+类 引导浮层 <公开 基础类 = 窗口组件 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "本组件用于对指定组件设置一个高亮的显示效果,以引导用户关注." 编辑时信息 = "18553D, 0, 0, 0"
+        @文档 = "category = \"窗口组件\"" @安卓.外部资源 = "res" @安卓.窗口组件.布局配置 = "native_class = @引导浮层基础类\nicon = \"icon\\UserGuide.bmp\"">
+{
+
+    # @ @m<DEFINE_CONTROL2> (引导浮层, UserGuide, @dt<引导浮层基础类>)
+    #
+    # @ public void setHighLightView(final @dt<窗口组件>... views){
+    # @     @m<RUN_UI_ACTION> (GetUserGuide().setHighLightView(views))
+    # @ }
+    #
+
+    方法 外部点击取消 <公开 属性读 类型 = 逻辑型 注释 = "设置是否允许点击提示组件之外的区域以取消浮层." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getTouchOutsideDismiss()
+    }
+
+    方法 外部点击取消 <公开 属性写 注释 = "设置是否允许点击提示组件之外的区域以取消浮层.">
+    参数 允许取消 <类型 = 逻辑型>
+    {
+        @ GetUserGuide().setTouchOutsideDismiss(@<允许取消>);
+    }
+
+    方法 中上箭头资源 <公开 属性写 注释 = "设置指向朝上居中的箭头图标资源.">
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ GetUserGuide().setArrowUpCenter(@<资源>);
+    }
+
+    方法 中上箭头位图 <公开 属性写 注释 = "使用位图对象设置指向朝上居中的箭头图标.">
+    参数 图像 <类型 = 位图类>
+    {
+        @ GetUserGuide().setArrowUpCenter(@<图像>);
+    }
+
+    方法 中上箭头位图 <公开 属性读 类型 = 位图类 注释 = "取指向上居中的箭头图标位图对象." @禁止流程检查 = 真>
+    {
+        @ return GetUserGuide().getArrowUpCenter();
+    }
+
+    方法 左上箭头资源 <公开 属性写 注释 = "设置指向左上角的箭头图标资源.">
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ GetUserGuide().setArrowUpLeft(@<资源>);
+    }
+
+    方法 左上箭头位图 <公开 属性写 注释 = "使用位图对象设置指向左上角的箭头图标.">
+    参数 图像 <类型 = 位图类>
+    {
+        @ GetUserGuide().setArrowUpLeft(@<图像>);
+    }
+
+    方法 左上箭头位图 <公开 属性读 类型 = 位图类 注释 = "取左上角的箭头图标位图对象." @禁止流程检查 = 真>
+    {
+        @ return GetUserGuide().getArrowUpLeft();
+    }
+
+    方法 右上箭头资源 <公开 属性写 注释 = "设置指向右上角的箭头图标资源.">
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ GetUserGuide().setArrowUpRight(@<资源>);
+    }
+
+    方法 右上箭头位图 <公开 属性写 注释 = "使用位图对象设置指向右上角的箭头图标.">
+    参数 图像 <类型 = 位图类>
+    {
+        @ GetUserGuide().setArrowUpRight(@<图像>);
+    }
+
+    方法 右上箭头位图 <公开 属性读 类型 = 位图类 注释 = "取右上角的箭头图标位图对象." @禁止流程检查 = 真>
+    {
+        @ return GetUserGuide().getArrowUpRight();
+    }
+
+    方法 中下箭头资源 <公开 属性写 注释 = "设置指向朝下居中的箭头图标资源.">
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ GetUserGuide().setArrowDownCenter(@<资源>);
+    }
+
+    方法 中下箭头位图 <公开 属性写 注释 = "使用位图对象设置指向朝下居中的箭头图标.">
+    参数 图像 <类型 = 位图类>
+    {
+        @ GetUserGuide().setArrowDownCenter(@<图像>);
+    }
+
+    方法 中下箭头位图 <公开 属性读 类型 = 位图类 注释 = "取指向下居中的箭头图标位图对象." @禁止流程检查 = 真>
+    {
+        @ return GetUserGuide().getArrowDownCenter();
+    }
+
+    方法 左下箭头资源 <公开 属性写 注释 = "设置指向左下角的箭头图标资源.">
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ GetUserGuide().setArrowDownLeft(@<资源>);
+    }
+
+    方法 左下箭头位图 <公开 属性写 注释 = "使用位图对象设置指向左下角的箭头图标.">
+    参数 图像 <类型 = 位图类>
+    {
+        @ GetUserGuide().setArrowDownLeft(@<图像>);
+    }
+
+    方法 左下箭头位图 <公开 属性读 类型 = 位图类 注释 = "取左下角的箭头图标位图对象." @禁止流程检查 = 真>
+    {
+        @ return GetUserGuide().getArrowDownLeft();
+    }
+
+    方法 右下箭头资源 <公开 属性写 注释 = "设置指向右下角的箭头图标资源.">
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ GetUserGuide().setArrowDownRight(@<资源>);
+    }
+
+    方法 右下箭头位图 <公开 属性写 注释 = "使用位图对象设置指向右下角的箭头图标.">
+    参数 图像 <类型 = 位图类>
+    {
+        @ GetUserGuide().setArrowDownRight(@<图像>);
+    }
+
+    方法 右下箭头位图 <公开 属性读 类型 = 位图类 注释 = "取右下角的箭头图标位图对象." @禁止流程检查 = 真>
+    {
+        @ return GetUserGuide().getArrowDownRight();
+    }
+
+    方法 置组件高亮 <公开 注释 = "设置欲对其进行高亮显示的组件对象.">
+    参数 组件 <类型 = 窗口组件 @常量参数 = 真>
+    {
+        @ @m<RUN_UI_ACTION> (GetUserGuide().setHighLightView(@<组件>.GetView()))
+    }
+
+    方法 置多组件高亮 <公开 注释 = "同时对多个组件设置高亮." @嵌入式方法 = "">
+    参数 组件 <类型 = 窗口组件 @可扩展 = "">
+    {
+        @ @sn<this>.setHighLightView(@<组件>)
+    }
+
+    方法 状态栏高度 <公开 属性写 注释 = "设置此设备的状态栏高度,浮层将会根据此高度精确的绘制高亮区域.">
+    参数 高度 <类型 = 整数>
+    {
+        @ GetUserGuide().setStatusBarHeight(@<高度>);
+    }
+
+    方法 额外边框宽度 <公开 属性写 注释 = "如果目标高亮组件有额外的边框,使用本方法设置边框宽以使浮层精确计算目标高亮区域.">
+    参数 宽度 <类型 = 整数>
+    {
+        @ GetUserGuide().setBorderWidth(@<宽度>);
+    }
+
+    方法 状态栏高度 <公开 属性读 类型 = 整数 注释 = "获取所设置的状态栏高度值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getStatusBarHeight()
+    }
+
+    方法 额外边框宽度 <公开 属性读 类型 = 整数 注释 = "获取所设置的额外边框宽度值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getBorderWidth()
+    }
+
+    方法 提示图像资源 <公开 属性写 注释 = "设置所欲显示的提示图像资源.">
+    参数 资源 <类型 = 可绘制资源>
+    {
+        @ GetUserGuide().setTipView(@<资源>);
+    }
+
+    方法 提示图像位图 <公开 属性写 注释 = "设置所欲显示的提示图像.">
+    参数 图像 <类型 = 位图类>
+    {
+        @ GetUserGuide().setTipView(@<图像>);
+    }
+
+    方法 提示图像位图 <公开 属性读 类型 = 位图类 注释 = "获取所设置的提示位图对象." @禁止流程检查 = 真>
+    {
+        @ return GetUserGuide().getTipView();
+    }
+
+    方法 置提示组件对象 <公开 注释 = "将指定组件对象设置为提示图." 注释 = "注意:所显示并非真实窗口组件,此方法将根据所提供的组件对象生成位图并显示.">
+    参数 组件 <类型 = 窗口组件>
+    参数 宽度 <类型 = 整数>
+    参数 高度 <类型 = 整数>
+    {
+        @ GetUserGuide().setTipView(@<组件>.GetView(), @<宽度>, @<高度>);
+    }
+
+    方法 箭头间距 <公开 属性写 注释 = "设置指向箭头图标与提示图像之间的间距.">
+    参数 间距 <类型 = 整数>
+    {
+        @ GetUserGuide().setMargin(@<间距>);
+    }
+
+    方法 箭头间距 <公开 属性读 类型 = 整数 注释 = "获取指向箭头图标与提示图像之间的间距." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getMargin()
+    }
+
+    方法 高亮光圈偏移 <公开 属性写 注释 = "设置高亮光圈(即高亮区域)放大偏移值,即放大光圈的偏移值.">
+    参数 偏移 <类型 = 整数>
+    {
+        @ GetUserGuide().setOffestMargin(@<偏移>);
+    }
+
+    方法 高亮光圈偏移 <公开 属性读 类型 = 整数 注释 = "获取所设置的高亮光圈偏移值." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getOffestMargin()
+    }
+
+    方法 显示箭头 <公开 属性写 注释 = "设置是否显示指向高亮区域的箭头图标.">
+    参数 是否显示 <类型 = 逻辑型>
+    {
+        @ GetUserGuide().setShowArrow(@<是否显示>);
+    }
+
+    方法 显示箭头 <公开 属性读 类型 = 逻辑型 注释 = "获取当前是否显示指向高亮区域的箭头图标." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().isShowArrow()
+    }
+
+    方法 高亮光圈风格 <公开 属性写 注释 = "设置高亮光圈的显示风格(形状).">
+    参数 风格 <类型 = 引导浮层高亮风格>
+    {
+        @ GetUserGuide().setHighLightStyle(@<风格>);
+    }
+
+    方法 高亮光圈风格 <公开 属性读 类型 = 引导浮层高亮风格 注释 = "获取当前设置的高亮光圈显示风格." @禁止流程检查 = 真>
+    {
+        @ return GetUserGuide().getHighLightStyle();
+    }
+
+    方法 支持关闭监听 <公开 属性写 注释 = "是否监听浮层被关闭的事件.">
+    参数 是否支持 <类型 = 逻辑型>
+    {
+        如果 (是否支持)
+        {
+            @ GetUserGuide().setOnDismissListener(new @dt<引导浮层基础类>.OnDismissListener (){
+            @     @Override
+            @     public void onDismiss(@dt<引导浮层基础类> v) {
+            @         @<浮层已关闭>();
+            @     }
+            @ });
+        }
+        否则
+        {
+            @ GetUserGuide().setOnDismissListener(null);
+        }
+    }
+
+    方法 支持关闭监听 <公开 属性读 类型 = 逻辑型 注释 = "获取是否已监听了浮层被关闭事件." @禁止流程检查 = 真 @强制输出 = 真>
+    {
+        @ return GetUserGuide().isListener();
+    }
+
+    方法 左上箭头水平偏移 <公开 属性写 注释 = "设置左上角箭头图标的水平位移,通常不需要手动设置,如果对位置要求较高可用其做位置微调.">
+    参数 偏移位置 <类型 = 整数 注释 = "大于0则向右位移,小于0则向左位移.">
+    {
+        @ GetUserGuide().setArrowUpLeftMoveX(@<偏移位置>);
+    }
+
+    方法 左上箭头水平偏移 <公开 属性读 类型 = 整数 注释 = "返回左上角箭头图标的水平位移." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getArrowUpLeftMoveX()
+    }
+
+    方法 左下箭头水平偏移 <公开 属性写 注释 = "设置左下角箭头图标的水平位移,通常不需要手动设置,如果对位置要求较高可用其做位置微调.">
+    参数 偏移位置 <类型 = 整数 注释 = "大于0则向右位移,小于0则向左位移.">
+    {
+        @ GetUserGuide().setArrowDownLeftMoveX(@<偏移位置>);
+    }
+
+    方法 左下箭头水平偏移 <公开 属性读 类型 = 整数 注释 = "返回左下角箭头图标的水平位移." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getArrowDownLeftMoveX()
+    }
+
+    方法 右上箭头水平偏移 <公开 属性写 注释 = "设置右上角箭头图标的水平位移,通常不需要手动设置,如果对位置要求较高可用其做位置微调.">
+    参数 偏移位置 <类型 = 整数 注释 = "大于0则向右位移,小于0则向左位移.">
+    {
+        @ GetUserGuide().setArrowUpRightMoveX(@<偏移位置>);
+    }
+
+    方法 右上箭头水平偏移 <公开 属性读 类型 = 整数 注释 = "返回右上角箭头图标的水平位移." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getArrowUpRightMoveX()
+    }
+
+    方法 右下箭头水平偏移 <公开 属性写 注释 = "设置右下角箭头图标的水平位移,通常不需要手动设置,如果对位置要求较高可用其做位置微调.">
+    参数 偏移位置 <类型 = 整数 注释 = "大于0则向右位移,小于0则向左位移.">
+    {
+        @ GetUserGuide().setArrowDownRightMoveX(@<偏移位置>);
+    }
+
+    方法 右下箭头水平偏移 <公开 属性读 类型 = 整数 注释 = "返回右下角箭头图标的水平位移." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getArrowDownRightMoveX()
+    }
+
+    方法 中上箭头水平偏移 <公开 属性写 注释 = "设置中上箭头图标的水平位移,通常不需要手动设置,如果对位置要求较高可用其做位置微调.">
+    参数 偏移位置 <类型 = 整数 注释 = "大于0则向右位移,小于0则向左位移.">
+    {
+        @ GetUserGuide().setArrowUpCenterMoveX(@<偏移位置>);
+    }
+
+    方法 中上箭头水平偏移 <公开 属性读 类型 = 整数 注释 = "返回中上箭头图标的水平位移." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getArrowUpCenterMoveX()
+    }
+
+    方法 中下箭头水平偏移 <公开 属性写 注释 = "设置中下箭头图标的水平位移,通常不需要手动设置,如果对位置要求较高可用其做位置微调.">
+    参数 偏移位置 <类型 = 整数 注释 = "大于0则向右位移,小于0则向左位移.">
+    {
+        @ GetUserGuide().setArrowDownCenterMoveX(@<偏移位置>);
+    }
+
+    方法 中下箭头水平偏移 <公开 属性读 类型 = 整数 注释 = "返回中下箭头图标的水平位移." @嵌入式方法 = "">
+    {
+        @ @sn<this>.GetUserGuide().getArrowDownCenterMoveX()
+    }
+
+    方法 置指定提示图像垂直偏移 <公开 注释 = "设置提示图像的垂直偏移,通常不需要手动设置,如果对位置要求较高可用其做位置微调.">
+    参数 高亮组件 <类型 = 窗口组件 注释 = "提供与目标提示图像所对应的高亮组件.">
+    参数 偏移位置 <类型 = 整数 注释 = "大于0则向上位移,小于0则向下位移.">
+    {
+        @ GetUserGuide().setTipViewMoveY(@<高亮组件>.GetView(), @<偏移位置>);
+    }
+
+    # 事件 ---
+
+    方法 浮层已关闭 <公开 定义事件 类型 = 整数 注释 = "当浮层被关闭时将响应本事件." 注释 = "注意:需要将\"关闭监听\"属性置为真才会发送本事件.">
+}
+
+类 引导浮层高亮风格 <公开 注释 = "★ 本类由\"飞翔的企鹅\"封装." @常量类 = 整数>
+{
+    常量 矩形 <公开 值 = 0>
+    常量 圆形 <公开 值 = 1>
+    常量 椭圆形 <公开 值 = 2>
+}

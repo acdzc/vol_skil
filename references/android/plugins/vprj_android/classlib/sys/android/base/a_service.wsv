@@ -1,0 +1,389 @@
+<火山程序 类型 = "通常" 版本 = 1 />
+
+包 火山.安卓.基本 <注释 = "安卓服务程序部件支持" @文档 = "category = \"服务\"">
+
+类 绑定接口类 <公开 注释 = "用作服务输出绑定后的对外功能接口对象" @文档 = "category = \"服务.辅助类\"" @别名 = "android.os.IBinder" @禁止创建对象 = 真>
+
+类 绑定对象基础类 <公开 基础类 = 绑定接口类 注释 = "服务定义将对外提供的功能接口对象类时所使用的基础类" @别名 = "android.os.Binder">
+
+# ---
+
+类 服务绑定器 <公开 注释 = "用作绑定所指定的服务">
+{
+
+    # 事件 ---
+
+    方法 服务已连接 <公开 定义事件 类型 = 整数 注释 = "当调用\"绑定服务\"方法成功绑定到所指定服务后,本事件被发送.">
+    参数 功能接口对象 <类型 = 绑定接口类 注释 = "  提供所绑定服务的\"通知_被绑定\"方法所返回的对象,用户在使用该对象前" 注释 = "需要先将其数据类型强制转换到对应的实际数据类型."
+            注释 = "  注意: 由于\"服务\"的\"通知_被绑定\"方法可能返回空对象,因此此参数也可" 注释 = "能为空对象.">
+
+    方法 服务已断开 <公开 定义事件 类型 = 整数 注释 = "当所绑定的服务被异常终止时,本事件被发送." 注释 = "可能会因为以下原因导致服务被异常终止:" 注释 = "  1. 服务的宿主程序崩溃或被用户终止;"
+            注释 = "  2. 远程服务的网络连接断开." 注释 = "如果所绑定的服务位于本程序内部,则此事件不会发生." 注释 = "当用户调用\"解绑服务\"方法解除与服务的绑定时,本事件不会发生.">
+
+    # 方法 ---
+
+    方法 绑定服务 <公开 类型 = 逻辑型 注释 = "绑定所指定类名的服务,如果该服务尚未启动,则自动将其启动." 注释 = "注意:" 注释 = "  1. 绑定成功在不再需要使用服务后,必须调用\"解绑服务\"进行解绑;"
+            注释 = "  2. 如果当前已经绑定到了服务,必须首先调用\"解绑服务\"进行解绑后才能再次绑定." 返回值注释 = "成功返回真,失败返回假." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境 注释 = "  提供所使用的安卓环境对象,不能为空对象." 注释 = "  仅当此环境对象保持在活动状态时,被绑定的服务才会被系统认为需要运行.譬如如果此环境对象为窗口"
+            注释 = "对象,则仅当该窗口处于活动状态时,此服务才会保持在运行状态." 注释 = "  另外,本参数不能为\"广播接收器\"对象,因为其存在非常短暂.如果在广播接收器类对象中需要启动服务,"
+            注释 = "请执行\"应用程序\"类的\"启动服务\"/\"启动服务2\"方法.">
+    参数 所绑定服务类 <类型 = 安卓服务 注释 = "提供欲绑定服务的定义类" @需求类型 = 数据类型>
+    参数 附带数据包 <类型 = 数据包类 注释 = "  提供欲传递到被绑定服务的\"通知_被绑定\"方法的\"启动信息\"参数内的附带数据包(可调用其\"取附带数" 注释 = "据包\"方法取出),空对象表示无." @默认值 = 空对象>
+    {
+        @ @sn<this>.myBindService (@<环境对象>, @<所绑定服务类>.class, @<附带数据包>)
+    }
+
+    方法 绑定服务2 <公开 类型 = 逻辑型 注释 = "绑定所指定类名的服务,如果该服务尚未启动,则自动将其启动." 注释 = "注意: 绑定成功在不再需要使用服务后,必须调用\"解绑服务\"进行解绑."
+            返回值注释 = "成功返回真,失败返回假." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境 注释 = "  提供所使用的安卓环境对象,不能为空对象." 注释 = "  仅当此环境对象保持在活动状态时,被绑定的服务才会被系统认为需要运行.譬如如果此环境对象为窗口"
+            注释 = "对象,则仅当该窗口处于活动状态时,此服务才会保持在运行状态." 注释 = "  另外,本参数不能为\"广播接收器\"对象,因为其存在非常短暂.如果在广播接收器类对象中需要启动服务,"
+            注释 = "请执行\"应用程序\"类的\"启动服务\"/\"启动服务2\"方法.">
+    参数 所绑定服务类 <类型 = 安卓服务 注释 = "提供欲绑定服务的定义类" @需求类型 = 数据类型>
+    参数 欲传递参数 <注释 = "提供欲传递到欲绑定服务的\"通知_被绑定\"方法的所有参数数据" 注释 = "如果所传递数据不涉及到对象型数据,尽量使用\"绑定服务\"方法的\"附带数据包\"参数传递." @匹配类型 = 所有类型
+            @可扩展 = "">
+    {
+        @ @sn<this>.myBindService (@<环境对象>, @<所绑定服务类>.class, null, @<欲传递参数>)
+    }
+
+    方法 解绑服务 <公开 注释 = "解除当前已经绑定的服务" 注释 = "注意本方法调用后,不要再使用先前所获得的功能接口对象." @嵌入式方法 = "">
+    参数 环境对象 <类型 = 安卓环境 注释 = "提供绑定时所使用的安卓环境对象,不能为空对象.">
+    {
+        @ @sn<this>.myUnbindService (@<环境对象>)
+    }
+
+    方法 取功能接口对象 <公开 类型 = 绑定接口类 注释 = "返回被成功绑定的功能接口对象,为空对象表示尚未成功绑定/已经解除绑定/该服务未提供功能接口对象.">
+    {
+        返回 (被绑定功能对象)
+    }
+
+    # 成员变量 ---
+
+    变量 被绑定功能对象 <参考 类型 = 绑定接口类 注释 = "记录被成功绑定的功能接口对象,为空对象表示尚未成功绑定/已经解除绑定/该服务未提供功能接口对象.">
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # private android.content.ServiceConnection m_conn = new android.content.ServiceConnection () {
+    #     @Override public void onServiceConnected (android.content.ComponentName name, android.os.IBinder service) {
+    #         @<被绑定功能对象> = service;
+    #         @<服务已连接> (service);
+    #     }
+    #
+    #     @Override public void onServiceDisconnected (android.content.ComponentName name) {
+    #         RemovData ();  // 删除已有数据
+    #         @<服务已断开> ();
+    #     }
+    # };
+    #
+    # public static final String cs_strServiceBindParams = "@service_bind_params";  // 用作传递参数到被启动服务
+    # int m_nParamDataIdentifier;  // 用作记录所传递的参数数据
+    #
+    # public boolean myBindService (android.content.Context context, Class clsService, android.os.Bundle bundle, Object... params) {
+    #     if (@<被绑定功能对象> != null)  // 已经绑定了其它服务?
+    #         return false;
+    #
+    #     if (android.content.BroadcastReceiver.class.isAssignableFrom (clsService))  // 为广播接收器?
+    #         return false;  // 不允许绑定
+    #
+    #     RemovData ();  // 删除已有数据
+    #     @dt<全局数据存储器类> objCache = @dt<应用程序>.sGetGlobalDataCache ();  // 获得全局缓冲区对象
+    #
+    #     @m<RUN_E> (
+    #         android.content.Intent objIntent = new android.content.Intent (context, clsService);
+    #
+    #         if (bundle != null)
+    #             objIntent.putExtras (bundle);
+    #
+    #         if (params != null && params.length > 0) {
+    #             m_nParamDataIdentifier = objCache.Push (params);  // 压入待传递参数数据
+    #             objIntent.putExtra (cs_strServiceBindParams, m_nParamDataIdentifier);  // 传递服务绑定参数数据
+    #         }
+    #
+    #         if (context.bindService (objIntent, m_conn, android.content.Context.BIND_AUTO_CREATE))
+    #             return true)
+    #
+    #     RemovData ();  // 如果出错,清除可能被记录的参数数据.
+    #     return false;
+    # }
+    #
+    # public void myUnbindService (android.content.Context context) {
+    #     @m<RUN_E> (context.unbindService (m_conn));
+    #     RemovData ();  // 删除已有数据
+    # }
+    #
+    # // 删除当前已有数据
+    # void RemovData () {
+    #     @<被绑定功能对象> = null;
+    #
+    #     // 删除可能存在的参数数据
+    #     if (m_nParamDataIdentifier != 0) {
+    #         @dt<应用程序>.sGetGlobalDataCache ().Remove (m_nParamDataIdentifier);
+    #         m_nParamDataIdentifier = 0;
+    #     }
+    # }
+    #
+    # @end
+}
+
+# ---
+
+类 服务 <公开 基础类 = 安卓服务 注释 = "安卓服务程序部件类的基础类" 注释 = "注意: 用户不能直接定义本类或其继承类的实例,本类实例由安卓系统根据需要自动创建." @禁止创建对象 = 真
+        @可插入程序类 = "icon=\"res\\service.bmp\"">
+{
+
+    # 虚拟方法 ---
+
+    方法 通知_被创建 <公开 注释 = "当服务被创建后本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_将被销毁 <公开 注释 = "在本服务被关闭销毁之前本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_被启动一次 <公开 注释 = "每当用户调用\"应用程序\"类的\"启动服务\"/\"启动服务2\"方法启动本服务时,本方法就会被调用一次."
+            注释 = "注意: 如果通过调用\"服务绑定器\"类的\"绑定服务\"方法间接创建本服务,本方法不会被调用." @虚拟方法 = 可覆盖>
+    参数 启动信息 <类型 = 启动信息类 注释 = "  提供启动本服务时所传递过来的启动信息,必定不为空对象.">
+    参数 载入参数 <类型 = "对象类 []" 注释 = "  提供启动本服务时所传递过来的所有参数(\"应用程序\"类的\"启动服务2\"方法传递)" 注释 = "  注意: 启动本服务时所传递过来的所有基本数据类型参数均已经被自动转换为对应的"
+            注释 = "封装类对象,所以取用时需要使用对象类的对应\"对象到xxx\"方法将其转换回去.">
+    参数 参数数目 <类型 = 整数 注释 = "  提供\"载入参数\"数组的成员数目,如果为0,则\"载入参数\"可能为空对象.">
+
+    方法 通知_被绑定 <公开 类型 = 绑定接口类 注释 = "当用户调用\"服务绑定器\"类的\"绑定服务\"/\"绑定服务2\"方法绑定到本服务时,本方法被调用." 返回值注释 = "返回本服务对外提供的绑定功能接口对象,如无则返回空对象."
+            @虚拟方法 = 可覆盖>
+    参数 启动信息 <类型 = 启动信息类 注释 = "  提供绑定本服务时所传递过来的启动信息,必定不为空对象.">
+    参数 绑定参数 <类型 = "对象类 []" 注释 = "  提供绑定本服务时所传递过来的所有参数(\"服务绑定器\"类的\"绑定服务2\"方法传递)"
+            注释 = "  注意: 绑定本服务时所传递过来的所有基本数据类型参数均已经被自动转换为对应的" 注释 = "封装类对象,所以取用时需要使用对象类的对应\"对象到xxx\"方法将其转换回去.">
+    参数 参数数目 <类型 = 整数 注释 = "  提供\"绑定参数\"数组的成员数目,如果为0,则\"绑定参数\"可能为空对象.">
+    {
+        返回 (空对象)  // 默认返回空对象
+    }
+
+    方法 通知_被解除所有绑定 <公开 注释 = "当用户调用\"应用程序\"类的\"解除绑定服务\"方法解除了所有与本服务之间的绑定后,本方法被调用." @虚拟方法 = 可覆盖>
+
+    # 普通方法 ---
+
+    方法 停止 <公开 注释 = "停止本服务的运行" 注释 = "注意: 如果服务已经被绑定,则在其被解绑之前,将无法停止服务." @嵌入式方法 = "">
+    {
+        @ @sn<this>.stopSelf ()
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # @Override public void onCreate () {
+    #     super.onCreate ();
+    #
+    #     @dt<应用程序>.sPermitDiskAndNetworkOperInsideUIThread ();
+    #     @<通知_被创建> ();
+    # }
+    #
+    # @Override public int onStartCommand (android.content.Intent intent, int flags, int startId) {
+    #     final int nResult = super.onStartCommand (intent, flags, startId);
+    #     // 获得启动服务时所传递过来的参数
+    #     Object[] aryParams = (intent == null ? null : @dt<应用程序>.sGetGlobalDataCache ().Pop (
+    #             intent.getIntExtra (@dt<应用程序>.cs_strServiceStartParams, 0)));
+    #     @<通知_被启动一次> (intent, aryParams, (aryParams == null ? 0 : aryParams.length));
+    #     return nResult;
+    # }
+    #
+    # @Override public void onDestroy () {
+    #     @<通知_将被销毁> ();
+    #     super.onDestroy ();
+    # }
+    #
+    # @Override public @dt<绑定接口类> onBind (android.content.Intent intent) {
+    #     // 获得绑定服务时所传递过来的参数
+    #     Object[] aryParams = @dt<应用程序>.sGetGlobalDataCache ().Pop (
+    #             intent.getIntExtra (@dt<服务绑定器>.cs_strServiceBindParams, 0));
+    #     return @<通知_被绑定> (intent, aryParams, (aryParams == null ? 0 : aryParams.length));
+    # }
+    #
+    # @Override public boolean onUnbind (android.content.Intent intent) {
+    #     @<通知_被解除所有绑定> ();
+    #     return false;
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 安卓异步服务 <基础类 = 安卓服务 注释 = "在一个单独线程中处理服务启动通知的安卓服务程序部件类的基础类" 注释 = "注意: 用户不能直接定义本类或其继承类的实例,本类实例由安卓系统根据需要自动创建."
+        @文档 = "category = \"服务.辅助类\"" @别名 = "android.app.IntentService" @禁止创建对象 = 真>
+
+类 异步服务 <公开 基础类 = 安卓异步服务 注释 = "  为基于线程异步处理功能的服务封装类" 注释 = "  本服务会创建一个单独的线程来处理所有来自用户的启动请求,每当用户调用应用程序的\"启动服务\"/\"启动服务2\""
+        注释 = "方法启动一次本服务时,本类会将该请求压入到队列中,然后在所创建的线程中顺序处理(即顺序调用\"被启动一次\"" 注释 = "方法),因此不会出现\"被启动一次\"方法被同时调用的情况."
+        注释 = "  当所有的启动请求被处理完毕后,本服务会自动停止,不需要用户去手动调用\"停止服务\"方法." @禁止创建对象 = 真>
+{
+
+    # 虚拟方法 ---
+
+    方法 通知_被创建 <公开 注释 = "当服务被创建后本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_将被销毁 <公开 注释 = "在本服务被关闭销毁之前本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_被启动一次 <公开 注释 = "每当用户调用\"应用程序\"类的\"启动服务\"/\"启动服务2\"方法启动本服务时,本方法就会被调用一次." 注释 = "注意:"
+            注释 = "  1. 如果通过调用\"服务绑定器\"类的\"绑定服务\"方法间接启动本服务,本方法不会被调用." 注释 = "  2. 本方法将在另一个线程里面执行,必须处理好多线程冲突,但是不会存在多个本方法被同时执"
+            注释 = "行的情况.也就是说,可以在本方法中安全访问本类内部的数据." @虚拟方法 = 可覆盖>
+    参数 启动信息 <类型 = 启动信息类 注释 = "  提供启动本服务时所传递过来的启动信息,必定不为空对象.">
+    参数 载入参数 <类型 = "对象类 []" 注释 = "  提供启动本服务时所传递过来的所有参数(\"应用程序\"类的\"启动服务2\"方法传递)" 注释 = "  注意: 启动本服务时所传递过来的所有基本数据类型参数均已经被自动转换为对应的"
+            注释 = "封装类对象,所以取用时需要使用对象类的对应\"对象到xxx\"方法将其转换回去.">
+    参数 参数数目 <类型 = 整数 注释 = "  提供\"载入参数\"数组的成员数目,如果为0,则\"载入参数\"可能为空对象.">
+
+    方法 通知_被绑定 <公开 类型 = 绑定接口类 注释 = "当用户调用\"服务绑定器\"类的\"绑定服务\"/\"绑定服务2\"方法绑定到本服务时,本方法被调用." 返回值注释 = "返回本服务对外提供的绑定功能接口对象,如无则返回空对象."
+            @虚拟方法 = 可覆盖>
+    参数 启动信息 <类型 = 启动信息类 注释 = "  提供绑定本服务时所传递过来的启动信息,必定不为空对象.">
+    参数 绑定参数 <类型 = "对象类 []" 注释 = "  提供绑定本服务时所传递过来的所有参数(\"服务绑定器\"类的\"绑定服务2\"方法传递)"
+            注释 = "  注意: 绑定本服务时所传递过来的所有基本数据类型参数均已经被自动转换为对应的" 注释 = "封装类对象,所以取用时需要使用对象类的对应\"对象到xxx\"方法将其转换回去.">
+    参数 参数数目 <类型 = 整数 注释 = "  提供\"绑定参数\"数组的成员数目,如果为0,则\"绑定参数\"可能为空对象.">
+    {
+        返回 (空对象)
+    }
+
+    方法 通知_被解除所有绑定 <公开 注释 = "当用户调用\"应用程序\"类的\"解除绑定服务\"方法解除了所有与本服务之间的绑定后,本方法被调用." @虚拟方法 = 可覆盖>
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # public @dt<异步服务> () {
+    #     super ("vol_service");
+    # }
+    #
+    # @Override protected void onHandleIntent (android.content.Intent intent) {
+    #     // 获得启动服务时所传递过来的参数
+    #     Object[] aryParams = @dt<应用程序>.sGetGlobalDataCache ().Pop (
+    #             intent.getIntExtra (@dt<应用程序>.cs_strServiceStartParams, 0));
+    #     @<通知_被启动一次> (intent, aryParams, (aryParams == null ? 0 : aryParams.length));
+    # }
+    #
+    # @Override public void onCreate () {
+    #     super.onCreate ();
+    #
+    #     @dt<应用程序>.sPermitDiskAndNetworkOperInsideUIThread ();
+    #     @<通知_被创建> ();
+    # }
+    #
+    # @Override public void onDestroy () {
+    #     @<通知_将被销毁> ();
+    #     super.onDestroy ();
+    # }
+    #
+    # @Override public @dt<绑定接口类> onBind (android.content.Intent intent) {
+    #     // 获得绑定服务时所传递过来的参数
+    #     Object[] aryParams = @dt<应用程序>.sGetGlobalDataCache ().Pop (
+    #             intent.getIntExtra (@dt<服务绑定器>.cs_strServiceBindParams, 0));
+    #     return @<通知_被绑定> (intent, aryParams, (aryParams == null ? 0 : aryParams.length));
+    # }
+    #
+    # @Override public boolean onUnbind (android.content.Intent intent) {
+    #     @<通知_被解除所有绑定> ();
+    #     return false;
+    # }
+    #
+    # @end
+}
+
+# ===
+
+类 安卓VPN服务 <公开 基础类 = 安卓服务 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "VPN服务的基类." 注释 = "仅支持API14以上设备运行该服务."
+        @文档 = "category = \"服务.VPN服务.辅助类\"" @别名 = "android.net.VpnService" @禁止创建对象 = 真>
+
+类 VPN服务 <公开 基础类 = 安卓VPN服务 注释 = "★ 本类由\"飞翔的企鹅\"封装." 注释 = "VPN服务(VpnService)是应用程序扩展和构建自己的VPN解决方案的基础类."
+        注释 = "通常它会创建虚拟网络接口,配置地址以及路由规则,并将文件描述符返回给应用程序."
+        注释 = "接口在Internet协议(IP)上运行,因此始终使用IP标头启动数据包,然后应用程序通过隧道处理和与远程服务器交换数据包来完成VPN连接."
+        注释 = "由于VPN服务可以被用来拦截网络请求的数据包,所以安卓在此服务的做了以下安全限制:" 注释 = "1,应用程序首次创建VPN连接时需要用户操作(确认操作)."
+        注释 = "2,在同一设备上系统一次只能运行一个VPN连接,创建新接口时,当前运行的接口将会被停用.." 注释 = "3,在VPN连接的生命周期内显示系统管理的通知(系统会显示VPN连接的信息)."
+        注释 = "4,系统管理的对话框提供当前VPN连接的信息,并且它还提供了一个断开连接的按钮." 编辑时信息 = "12CCBA, 0, 0, 0" @文档 = "category = \"服务.VPN服务\""
+        @安卓.附加清单 = "<. android:permission=\"android.permission.BIND_VPN_SERVICE\"> <intent-filter> <action android:name=\"android.net.VpnService\"/> </intent-filter> </.>"
+        @禁止创建对象 = 真>
+{
+
+    # 虚拟方法 ---
+
+    方法 通知_被创建 <公开 注释 = "当VPN服务被创建后本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_将被销毁 <公开 注释 = "在本VPN服务被关闭销毁之前本方法被调用" @虚拟方法 = 可覆盖>
+
+    方法 通知_被启动一次 <公开 注释 = "每当用户调用\"应用程序\"类的\"启动VPN服务\"/\"启动VPN服务2\"方法启动本服务时,本方法就会被调用一次."
+            注释 = "注意: 如果通过调用\"服务绑定器\"类的\"绑定服务\"方法间接创建本服务,本方法不会被调用." @虚拟方法 = 可覆盖>
+    参数 启动信息 <类型 = 启动信息类 注释 = "  提供启动本服务时所传递过来的启动信息,必定不为空对象.">
+    参数 载入参数 <类型 = "对象类 []" 注释 = "  提供启动本服务时所传递过来的所有参数(\"应用程序\"类的\"启动服务2\"方法传递)" 注释 = "  注意: 启动本服务时所传递过来的所有基本数据类型参数均已经被自动转换为对应的"
+            注释 = "封装类对象,所以取用时需要使用对象类的对应\"对象到xxx\"方法将其转换回去.">
+    参数 参数数目 <类型 = 整数 注释 = "  提供\"载入参数\"数组的成员数目,如果为0,则\"载入参数\"可能为空对象.">
+
+    方法 通知_被绑定 <公开 类型 = 绑定接口类 注释 = "当用户调用\"服务绑定器\"类的\"绑定服务\"/\"绑定服务2\"方法绑定到本服务时,本方法被调用." 返回值注释 = "返回本服务对外提供的绑定功能接口对象,如无则返回空对象."
+            @虚拟方法 = 可覆盖>
+    参数 启动信息 <类型 = 启动信息类 注释 = "  提供绑定本服务时所传递过来的启动信息,必定不为空对象.">
+    参数 绑定参数 <类型 = "对象类 []" 注释 = "  提供绑定本服务时所传递过来的所有参数(\"服务绑定器\"类的\"绑定服务2\"方法传递)"
+            注释 = "  注意: 绑定本服务时所传递过来的所有基本数据类型参数均已经被自动转换为对应的" 注释 = "封装类对象,所以取用时需要使用对象类的对应\"对象到xxx\"方法将其转换回去.">
+    参数 参数数目 <类型 = 整数 注释 = "  提供\"绑定参数\"数组的成员数目,如果为0,则\"绑定参数\"可能为空对象.">
+    {
+        返回 (空对象)  // 默认返回空对象
+    }
+
+    方法 通知_被解除所有绑定 <公开 注释 = "当用户调用\"应用程序\"类的\"解除绑定服务\"方法解除了所有与本服务之间的绑定后,本方法被调用." @虚拟方法 = 可覆盖>
+
+    方法 通知_服务被停用 <公开 注释 = "当用户调用本类的\"停止\"方法停止了本服务后,本方法将被调用." 注释 = "注意:当用户在系统上主动禁用(断开)了当前已启用的VPN服务,本方法也将被调用." @虚拟方法 = 可覆盖>
+
+    # 普通方法 ---
+
+    方法 停止 <公开 注释 = "停止本VPN服务的运行" 注释 = "注意: 如果VPN服务已经被绑定,则在其被解绑之前,将无法停止服务." @嵌入式方法 = "">
+    {
+        @ @sn<this>.stopSelf ()
+    }
+
+    # 静态方法 ---
+
+    方法 准备连接 <公开 静态 注释 = "调用本方法以告诉设备准备进行VPN连接,此时系统通常会弹出类似于授权的警告提醒用户同意进行该VPN连接.">
+    参数 当前所处窗口 <类型 = 安卓窗口>
+    参数 请求码 <类型 = 整数 注释 = "请求结果将会在\"通知_获得返回数据\"方法中返回.">
+    {
+        @ android.content.Intent intent = android.net.VpnService.prepare(@<当前所处窗口>.getApplicationContext());
+        @ if (null != intent)
+        @     @<当前所处窗口>.startActivityForResult(intent, @<请求码>); //发起请求.
+        @ // else
+        @ //    @<当前所处窗口>.onActivityResult(@<请求码>, -1, null); //为空? 表示已经拿到连接权限.
+    }
+
+    # 相关本地代码 ---
+    #
+    # @begin
+    #
+    # @Override public void onCreate () {
+    #     super.onCreate ();
+    #
+    #     @dt<应用程序>.sPermitDiskAndNetworkOperInsideUIThread ();
+    #     @<通知_被创建> ();
+    # }
+    #
+    # @Override public int onStartCommand (android.content.Intent intent, int flags, int startId) {
+    #     final int nResult = super.onStartCommand (intent, flags, startId);
+    #     // 获得启动服务时所传递过来的参数
+    #     Object[] aryParams = (intent == null ? null : @dt<应用程序>.sGetGlobalDataCache ().Pop (
+    #             intent.getIntExtra (@dt<应用程序>.cs_strServiceStartParams, 0)));
+    #     @<通知_被启动一次> (intent, aryParams, (aryParams == null ? 0 : aryParams.length));
+    #     return nResult;
+    # }
+    #
+    # @Override public void onDestroy () {
+    #     @<通知_将被销毁> ();
+    #     super.onDestroy ();
+    # }
+    #
+    # @Override public @dt<绑定接口类> onBind (android.content.Intent intent) {
+    #     // 获得绑定服务时所传递过来的参数
+    #     Object[] aryParams = @dt<应用程序>.sGetGlobalDataCache ().Pop (
+    #             intent.getIntExtra (@dt<服务绑定器>.cs_strServiceBindParams, 0));
+    #     return @<通知_被绑定> (intent, aryParams, (aryParams == null ? 0 : aryParams.length));
+    # }
+    #
+    # @Override public boolean onUnbind (android.content.Intent intent) {
+    #     @<通知_被解除所有绑定> ();
+    #     return false;
+    # }
+    #
+    # @Override public void onRevoke () {
+    #     @<通知_服务被停用> ();
+    # }
+    #
+    # @end
+}
